@@ -1,0 +1,3 @@
+# Master snapshot crosswalk execution
+JST 2026/11/29 18:39:06
+Colab execution 8: all six unique snapshot candidates matched published counts (7191,7547,7557,8735,8971,10192), no duplicate codes. Crosswalk 45076 rows. Common changed fields 6899,7547,7367,7750,8364; new candidates 648,10,1368,1221,1828; removed 292,0,190,985,607. Width 122 before r02 and 150 from r02. Snapshot dates 20180221,20190906,20200306,20220218,20240517,20260501. Not fiscal-year snapshots; field index comparison across layouts not semantic mapping. No successor mapping or analytical clearance. Files master_v1/snapshot_audit.json, crosswalk_candidate.csv, crosswalk_summary.json. Source https://colab.research.google.com/drive/1hNKqMXS5qGor1c2VP1mgFKFKgtgdDlHX
