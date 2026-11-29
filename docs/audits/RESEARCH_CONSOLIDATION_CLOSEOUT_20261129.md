@@ -14,4 +14,10 @@
 
 ## 終了判定
 
-合理的な探索を終了し、未発見資料を取得台帳へ引き継ぐ。整理工程の完了判定にはPRの最終監査とテストの成功を要する。次工程は政策適用時系列と東洋経済Rtを先行し、通常医療、救急分母、重症医療を続ける。新規取得は今回の監査範囲外。[不足データ台帳](../../data/metadata/consolidation/acquisition_gaps.csv) · [例外管理](../../data/metadata/consolidation/exception_registry.csv) · [A～F判定](../../data/metadata/consolidation/readiness_followup.csv) · [検証結果](../../data/metadata/consolidation/closeout_quality.json)
+合理的な探索を終了し、未発見資料を取得台帳へ引き継ぐ。既存成果の整理工程は完了と判定する。正式分析は系列ごとの採用条件に従う。次工程は政策適用時系列と東洋経済Rtを先行し、通常医療、救急分母、重症医療を続ける。新規取得は今回の監査範囲外。[不足データ台帳](../../data/metadata/consolidation/acquisition_gaps.csv) · [例外管理](../../data/metadata/consolidation/exception_registry.csv) · [A～F判定](../../data/metadata/consolidation/readiness_followup.csv) · [検証結果](../../data/metadata/consolidation/closeout_quality.json)
+
+## 実行結果
+
+2026-11-29T09:57:26.507832+09:00～2026-11-29T09:57:38.138658+09:00（JST、11.63秒）。追跡ファイル814件のハッシュを取得し、CSV・XLSX 653件を読込、エラー0件。その他161件は形式別読込対象外。完全重複173組・余剰344件、同名別ハッシュ候補2組。台帳エラー0。復旧20件とDrive移管台帳2件のリポジトリ側ハッシュ、保護対象のGitHub疫学データ13件、週次代表171件、READMEのローカルリンクを確認した。Drive MASTER6点は前回の開始・終了SHA-256一致記録を参照し、今回の読み直しは行っていない。
+
+ローカル自動テスト10件成功。監査実行時のコミット 7180b3a は最新mainから3コミット先行し、競合なし。コミット差分の代表的な認証情報パターンは一致0件。原資料由来のCRLFはハッシュ保全のため維持した。[該当コミットのActions](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46208873751)
