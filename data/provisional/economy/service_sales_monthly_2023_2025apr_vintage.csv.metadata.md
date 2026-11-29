@@ -1,0 +1,3 @@
+# Provisional service sales transcription
+Recorded 2026-11-29 23:45 JST (minute precision)
+Source: https://www.stat.go.jp/info/headline/pdf/202504.pdf, Statistics Bureau monthly report No.182, service industry monthly sales table, 2023–2025 January. 25 months, 6 series, 150 values. 2024 Nov/Dec and 2025 Jan marked preliminary as published. Unit pending verification; do not use for analysis. Earlier baseline not yet acquired. Parsed table transcription, not graph estimates. PDF binary, reuse conditions, independent cell verification pending. GitHub readback checks transcription only. No statistical analysis.
