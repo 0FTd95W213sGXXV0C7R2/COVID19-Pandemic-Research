@@ -1,5 +1,11 @@
 # Project Status
 
+## 2026-11-29 研究データ集約監査
+
+[集約の最終監査](docs/audits/RESEARCH_CONSOLIDATION_CLOSEOUT_20261129.md)と[不足データ台帳](data/metadata/consolidation/acquisition_gaps.csv)を参照。
+
+最新の実測値と残作業は[品質監査報告書](docs/DATA_QUALITY_REPORT.md)、台帳・再現手順・分析資料への入口は[研究データ管理](docs/RESEARCH_DATA_MANAGEMENT.md)を参照。
+
 最終更新：2026-11-25 JST
 
 > **進捗・取得状況の正本はGitHubのみ。** 30項目のファイル単位の根拠・判定は [docs/GITHUB_CANONICAL_PROGRESS_20261125.md](docs/GITHUB_CANONICAL_PROGRESS_20261125.md) を参照。Notion・会話履歴の進捗記述は過去時点の履歴であり、現行状態の判定には使用しない。
@@ -216,3 +222,5 @@ The new research plan supersedes the previous "Immediate Priorities" and any ins
 - Existing data blobs were moved without changing their contents. Only path references in methodology documents were updated.
 - The protected Excel workbook remains in Google Drive and was not copied, modified, or moved.
 - The Rt reconstruction remains separate from the legacy MASTER Rt series; the wave boundaries remain provisional and W09 remains ongoing/unconfirmed.
+
+2026-11-29 追補。GitHubから20ファイル、Driveから監査集計1ファイルを復旧・移管した。代表台帳とA～F判定を登録した。 [最終レビュー](docs/audits/RESEARCH_CONSOLIDATION_PR6_FINAL_REVIEW_20261129.md)

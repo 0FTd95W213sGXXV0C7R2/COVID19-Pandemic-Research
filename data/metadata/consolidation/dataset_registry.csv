@@ -1,0 +1,13 @@
+dataset_id,name,purpose,ethical_issue,variables,period,region,frequency,source,evidence_path,acquisition,quality,adoption,gap
+EPI,疫学とRt,流行負荷,資源配分,症例・死亡・重症・病床・Rt・波,2020–2023,日本,日・週,EpiForecasts・厚労省等,MASTER_01_Epidemiology,一部収録,既存監査あり,系列別判断,東洋経済原本未確認
+WEEKLY,週次入院調査,病床逼迫,公平性,入院者・確保病床・重症,2020-12～2024-03,日本・都道府県,週,厚生労働省,data/metadata/mhlw/weekly_inpatient_survey_manifest.json,原本あり,構造照合,条件付き,定義変更をまたぐ接続保留
+GMIS,G-MIS,施設の受入能力,資源配分,病床・施設報告,2021-12～2024-03,日本・医療施設,不定間隔,厚生労働省,data/metadata/mhlw/gmis_all_snapshots_manifest.json,原本あり,構造照合,保留,施設構成と継続報告
+FDMA,救急搬送困難,救急アクセス,治療機会の不平等,搬送困難・疑い区分,原表期間は監査JSON,日本・消防本部,週,消防庁,data/metadata/fdma/emergency_transport/manifest.json,原本と構造化あり,座標確認,条件付き,分母の定義
+NONCOVID,通常医療,診療影響,治療機会,診療件数・治療期間,研究別,日本・研究施設,研究別,公表論文等,data/metadata/non_covid_access/source_manifest.json,一部収録,出典別,保留,残存する診療指標の原表を同定し再取得。教育4 CSVは対象外
+WORKER,医療従事者,現場負担,互恵性,勤務・心理・離職,研究別,日本,研究別,原著・公的資料,data/processed/rebuild_2026/healthcare_workers,一部収録,既存記録,保留,代表性と分母
+FAMILY,患者・家族,面会・意思決定,尊厳・自律,制限・支援・経験,研究別,日本,研究別,原著・通知,data/metadata/rebuild_2026/patient_family,一部収録,既存記録,候補,比較可能な件数
+POLICY,政策・行動制限,制度と実施,比例性,発出・発効・対象,未確定,日本,日候補,行政機関,data/metadata/source_registry.csv,出典登録,未検証,保留,発効と運用の分離
+ECONOMY,経済・雇用・支援,負担と支援,公平性,申請・給付・雇用・所得,資料別,日本,資料別,中小企業庁等,data/economy/support_policy,一部収録,原セル照合記録,支援政策738行は分析採用不可,意味的検証と他PR統合
+EDU,教育,学習機会,世代間公平,欠席・不登校・ICT,2017–2024年度候補,日本・都道府県,年度,文部科学省,docs/FINAL_DATA_REQUIREMENTS.md,現行main確認保留,未照合,保留,教育PRと原典
+ETHICS,倫理規範,評価基準,妥当性・透明性,公平性・害軽減・相互性,資料別,日本中心,文書,学会等,docs/FINAL_RESEARCH_POLICY.md,方針確定,文書レビュー,方針,実証評価未了
+CODE,再現コード,追跡可能性,透明性,取得・抽出・監査,版別,日本中心,版,リポジトリ,scripts,一部収録,テストあり,工程別,外部依存

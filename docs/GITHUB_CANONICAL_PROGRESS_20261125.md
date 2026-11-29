@@ -598,3 +598,9 @@ Mori et al.の本文集計は監査文書に整理されているが、補足資
 - 2024-02-02アーカイブ表示とPDF本文2/7の不一致は、アーカイブ表示と前回取得時のPDF本文記録を併記する。今回PDF本文を再取得できていないため再確認未了であり、どちらかを誤りと断定しない。
 - 詳細監査：docs/audits/MHLW_HOSPITAL_STATUS_WEEKLY_SCHEMA_AUDIT_20261126.md Section 8。
 - 更新日：2026-11-26 JST。
+
+## 2026-11-29 追補
+
+基準ツリーの実ファイル監査、MASTER照合、移管の実績を更新した。 [品質監査報告書](DATA_QUALITY_REPORT.md)
+
+最終探索を終了し、教育4 CSVの誤分類を訂正した。東洋経済Rtは再取得対象。支援政策738行は正式分析採用を保留。 [最終監査](audits/RESEARCH_CONSOLIDATION_CLOSEOUT_20261129.md)
