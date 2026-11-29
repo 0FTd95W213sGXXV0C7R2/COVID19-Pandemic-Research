@@ -608,3 +608,5 @@ Mori et al.の本文集計は監査文書に整理されているが、補足資
 病院報告の全国80原表を独立再抽出し、重複保持版と分析用を登録した。[病院報告の統合監査](audits/non_covid_access/HOSPITAL_REPORT_INTEGRATION_20261129.md)
 
 工程5（2026-11-29T19:33:34+09:00 JST）は部分完了。NDB・DPC優先候補784,011行を原表座標で照合。年度定義と利用条件の残課題により分析採用0行。[監査](audits/non_covid_access/PRIORITY_VALIDATION_PHASE1.md)
+
+工程5（2026-11-29T19:44:53+09:00 JST）追補。NDB第11回の入院月別7系列70行を条件付き採用。比較は2024年6月～2025年3月の同一公費範囲に限定。保留783,333行、除外608行。 [意味的検証](audits/non_covid_access/PRIORITY_SEMANTIC_VALIDATION_20261129.md)
