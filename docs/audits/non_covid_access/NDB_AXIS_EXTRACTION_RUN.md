@@ -1,0 +1,3 @@
+# NDB axis extraction execution result
+JST 2026/11/29 17:56:53
+Saved Colab execution_count=1, stdout: files=386, prefecture_candidate=5421591, month=1138284, errors=[], analysis_ready=False. Total 6559875. Output files not independently inspected; region semantics, scope, completeness, hashes and duplicates pending. Source notebook https://colab.research.google.com/drive/1hNKqMXS5qGor1c2VP1mgFKFKgtgdDlHX .
