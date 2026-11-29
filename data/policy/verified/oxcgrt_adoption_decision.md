@@ -35,3 +35,6 @@ V3_Vaccine Financial Support (summary),0..5,0,0
 V4_Mandatory Vaccination (summary),0..1,751,0
 
 ```
+
+## 2026-11-29 22:22:38 JST — closeout update
+Python reproduction completed successfully; see p01_python_reproduction_20261129.md. Vaccine semantic review recorded in p01_vaccine_semantic_closeout.md (3337 missing, 7623 nonmissing). Conditional national descriptive use only; fiscal exclusions and epidemiological holds remain. No statistical analysis authorized. Local implementation and policy effectiveness are not validated. Historical pending statements above superseded only to this extent.
