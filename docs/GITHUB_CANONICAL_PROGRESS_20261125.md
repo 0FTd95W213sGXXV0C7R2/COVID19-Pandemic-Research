@@ -606,3 +606,5 @@ Mori et al.の本文集計は監査文書に整理されているが、補足資
 最終探索を終了し、教育4 CSVの誤分類を訂正した。東洋経済Rtは再取得対象。支援政策738行は正式分析採用を保留。 [最終監査](audits/RESEARCH_CONSOLIDATION_CLOSEOUT_20261129.md)
 
 病院報告の全国80原表を独立再抽出し、重複保持版と分析用を登録した。[病院報告の統合監査](audits/non_covid_access/HOSPITAL_REPORT_INTEGRATION_20261129.md)
+
+工程5（2026-11-29T19:33:34+09:00 JST）は部分完了。NDB・DPC優先候補784,011行を原表座標で照合。年度定義と利用条件の残課題により分析採用0行。[監査](audits/non_covid_access/PRIORITY_VALIDATION_PHASE1.md)
