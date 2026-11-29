@@ -1,0 +1,2 @@
+JST 2026-11-29T18:32:43.981507+09:00
+Colab master_v1: 227 links, 226 parsed, 99810 candidate records. h28 32 files/13640; h30 28/16982; r01 9/8440; r02 70/16874; r04 51/24578; r06 36/19296. Exception s_oshirase_20160314.zip no CSV member; likely explanatory archive, not established missing master. Snapshot counts and field definitions not verified; no successor mapping; analysis_ready false. Source https://colab.research.google.com/drive/1hNKqMXS5qGor1c2VP1mgFKFKgtgdDlHX
