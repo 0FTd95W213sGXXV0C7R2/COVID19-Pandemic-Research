@@ -1,0 +1,2 @@
+JST 2026/11/29 18:13:23
+厚労省利用規約 https://www.mhlw.go.jp/chosakuken/index.html §1.1,1.4 と NDB FAQ https://www.mhlw.go.jp/content/12400000/001568663.pdf Q002を原文確認。PDL1.0原則適用、出典・加工明示、個別例外と第三者権利の確認必要。公開リポジトリ自体は禁止条件ではない。個別確認未完了、実データpush未実施。
