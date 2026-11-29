@@ -1,5 +1,9 @@
 # COVID-19 Pandemic Research
 
+## 2026-11-29 研究データ集約監査
+
+最新の実測値と残作業は[品質監査報告書](docs/DATA_QUALITY_REPORT.md)、台帳・再現手順・分析資料への入口は[研究データ管理](docs/RESEARCH_DATA_MANAGEMENT.md)を参照。
+
 新型コロナウイルス感染症パンデミックにおける医療面・倫理面の問題を、既存データと公的資料に基づいて分析し、将来のパンデミック対策を検討する研究。
 
 ## Research Objectives

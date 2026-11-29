@@ -1,5 +1,9 @@
 # Project Status
 
+## 2026-11-29 研究データ集約監査
+
+最新の実測値と残作業は[品質監査報告書](docs/DATA_QUALITY_REPORT.md)、台帳・再現手順・分析資料への入口は[研究データ管理](docs/RESEARCH_DATA_MANAGEMENT.md)を参照。
+
 最終更新：2026-11-25 JST
 
 > **進捗・取得状況の正本はGitHubのみ。** 30項目のファイル単位の根拠・判定は [docs/GITHUB_CANONICAL_PROGRESS_20261125.md](docs/GITHUB_CANONICAL_PROGRESS_20261125.md) を参照。Notion・会話履歴の進捗記述は過去時点の履歴であり、現行状態の判定には使用しない。
