@@ -1,0 +1,3 @@
+# e-Stat reuse gate
+Recorded 2026-11-30T00:41:07 JST
+Source https://www.e-stat.go.jp/terms-of-use ; sections 1, 2, 3, 6. Numeric data and simple tables freely reusable. For processed content attribute source and disclose processing, avoid implying government authorship. Third-party rights and separate terms remain exceptions. Standard terms compatible with CC BY 4.0. General reuse gate for published household survey numeric tables passes in principle, not a blanket clearance of third-party content. Attribution: 家計調査結果（総務省統計局）を加工して作成. Codex excluded per user decision; independent tasks may proceed while XLS blocked. No statistical analysis.
