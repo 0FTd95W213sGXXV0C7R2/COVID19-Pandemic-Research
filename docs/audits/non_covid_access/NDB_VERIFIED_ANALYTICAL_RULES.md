@@ -1,0 +1,4 @@
+# Verified NDB analytical rules
+JST 2026/11/29 14:51:27
+Source: https://www.mhlw.go.jp/content/12400000/001568663.pdf Q002,003,005,006,012,013; https://www.mhlw.go.jp/chosakuken/index.html sections 1.1,1.4.
+Preserve masks as missing; secondary suppression can cover >=10; edition-specific thresholds required. Public expense scope changed at edition 10. Provider geography not residence. Require code and bundled payment mapping across fee revisions. Flag extreme observations rather than automatic deletion. Attribution and modification disclosure required; exceptions must be checked. These are verified general rules, not row-level certification. No data transfer or row-level application performed.
