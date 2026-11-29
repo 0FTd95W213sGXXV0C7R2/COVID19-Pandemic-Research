@@ -1,0 +1,5 @@
+# C05 official reuse and comparability gate
+Recorded 2026-11-30T00:33:15 JST
+Official sources checked: https://www.stat.go.jp/data/kakei/longtime/index.html and https://www.stat.go.jp/info/riyou.html .
+Statistics Bureau terms: PDL1.0, numeric data freely usable, attribution and disclosure of processing required for edited content, third-party exceptions apply. Bureau-hosted statistical numeric data reuse gate passes in principle; e-Stat specific terms and individual exceptions not independently checked. Attribution: 家計調査結果（総務省統計局）を加工して作成.
+2018 January survey method change; adjustment estimates revised retrospectively on 2019-02-08. Adjustment tables use 2015 classification. January 2025 classification revision changed table format. Keep adjusted and original separate, do not assume comparability across breaks. Growth table contains nominal and real growth, three household groups; adjustment amount table contains two household groups. Local XLS files exist but xlrd/python_calamine/olefile absent; no worksheet extraction this turn. Formal adoption remains pending. No analysis.
