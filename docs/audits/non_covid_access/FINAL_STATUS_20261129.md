@@ -1,0 +1,3 @@
+# Final audit — incomplete
+JST 2026/11/29 18:14:01
+947 priority sources acquired; 386 axis files, 6559875 rows internally verified; monthly panel 1138284, comparator candidates 471624. Three transfer files 5319109 rows verified in Colab, not pushed (public repo gate). Official terms https://www.mhlw.go.jp/chosakuken/index.html and FAQ https://www.mhlw.go.jp/content/12400000/001568663.pdf Q002,003,005,006,012,013 reconfirmed. General reuse allowed with attribution and processing disclosure; individual exceptions not reviewed. Code continuity, raw-cell reconciliation, cross-file duplicates and post-push verification remain outstanding. No analytical readiness certification. Ten-turn target not met. Drive originals retained.
