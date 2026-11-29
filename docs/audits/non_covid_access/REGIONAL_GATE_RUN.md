@@ -1,0 +1,3 @@
+# Main binary verification and regional consolidation
+JST 2026/11/29 18:44:46
+Colab execution 9: fresh main clone, all 3 binary hashes and row counts matched, 5319109 rows, no malformed rows. 386 axis files matched metadata hashes. Regional candidate 5421591 rows, 60490368 bytes, SHA256 b811855b4345990f5cc3f2bbac5803feba84960afc884f0869142cda1d7472f9. Drive gate_v1/regional_candidate.csv.gz and report.json. All regional rows hold_unverified_geography_unit_definition, pending_individual_review, analysis_ready False. Raw reconciliation, semantic mapping, rights review and regional transfer pending. Source https://colab.research.google.com/drive/1hNKqMXS5qGor1c2VP1mgFKFKgtgdDlHX
