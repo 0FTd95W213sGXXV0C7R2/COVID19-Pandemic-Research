@@ -1,0 +1,2 @@
+JST 2026/11/29 18:27:30
+PR #11 merged: 2739726fc6038d2b562c6f185c53909659c86895. Merge commit lists all three binaries and main manifest matches verified archive manifest. 5319109 provisional rows. No fresh binary hash on main performed. Regional candidates 5421591 rows remain Drive only. Individual rights review, raw reconciliation, code/period/unit/coverage comparability remain incomplete; analysis_ready remains false. Extended deadline not fully met. https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/pull/11
