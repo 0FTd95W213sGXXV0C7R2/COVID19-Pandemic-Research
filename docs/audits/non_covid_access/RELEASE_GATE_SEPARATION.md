@@ -1,0 +1,3 @@
+# Release gate separation
+JST: 2026/11/29 14:24:54
+Official terms https://www.mhlw.go.jp/chosakuken/index.html : PDL1.0 default absent separate rights notation; attribution and modification disclosure required. NDB index https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177182.html directs users to edition-specific guides. Separate redistribution gate (source provenance, exceptions, attribution) from statistical gate (units, suppression, comparability). Provisional data may be archived after redistribution gate passes, without changing analysis_ready. Neither gate is certified for all sources yet. No binary transfer performed.
