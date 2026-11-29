@@ -228,3 +228,7 @@ The new research plan supersedes the previous "Immediate Priorities" and any ins
 - The Rt reconstruction remains separate from the legacy MASTER Rt series; the wave boundaries remain provisional and W09 remains ongoing/unconfirmed.
 
 2026-11-29 追補。GitHubから20ファイル、Driveから監査集計1ファイルを復旧・移管した。代表台帳とA～F判定を登録した。 [最終レビュー](docs/audits/RESEARCH_CONSOLIDATION_PR6_FINAL_REVIEW_20261129.md)
+
+工程5（2026-11-29T19:33:34+09:00 JST）は部分完了。NDB・DPC優先候補784,011行を原表座標で照合。年度定義と利用条件の残課題により分析採用0行。[監査](docs/audits/non_covid_access/PRIORITY_VALIDATION_PHASE1.md)
+
+工程5（2026-11-29T19:44:53+09:00 JST）追補。NDB第11回の7系列70行を条件付き採用。 [意味的検証](docs/audits/non_covid_access/PRIORITY_SEMANTIC_VALIDATION_20261129.md)
