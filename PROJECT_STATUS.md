@@ -220,3 +220,5 @@ The new research plan supersedes the previous "Immediate Priorities" and any ins
 - Existing data blobs were moved without changing their contents. Only path references in methodology documents were updated.
 - The protected Excel workbook remains in Google Drive and was not copied, modified, or moved.
 - The Rt reconstruction remains separate from the legacy MASTER Rt series; the wave boundaries remain provisional and W09 remains ongoing/unconfirmed.
+
+2026-11-29 追補。GitHubから20ファイル、Driveから監査集計1ファイルを復旧・移管した。代表台帳とA～F判定を登録した。 [最終レビュー](docs/audits/RESEARCH_CONSOLIDATION_PR6_FINAL_REVIEW_20261129.md)

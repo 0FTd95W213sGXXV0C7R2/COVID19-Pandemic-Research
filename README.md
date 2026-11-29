@@ -55,3 +55,5 @@ GitHub is the canonical basis for subsequent analysis. Japanese epidemiology ind
 [GitHub中心の成果物管理方針](docs/GITHUB_FIRST_STORAGE_POLICY_20261129.md) — Google Driveは一時保管・確認用。研究成果・進捗の正本はGitHub。既存成果の移管と統合索引整備は未完了。
 
 - [成果物整理の進捗・棚卸し台帳（2026-11-29）](docs/STORAGE_CONSOLIDATION_STATUS_20261129.md)
+
+2026-11-29 追補。GitHubから20ファイル、Driveから監査集計1ファイルを復旧・移管した。代表台帳とA～F判定を登録した。 [最終レビュー](docs/audits/RESEARCH_CONSOLIDATION_PR6_FINAL_REVIEW_20261129.md)

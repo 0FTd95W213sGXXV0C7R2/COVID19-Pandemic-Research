@@ -4,14 +4,15 @@ import csv
 import hashlib
 import json
 import re
+from urllib.parse import urlsplit, unquote
 import shutil
 import subprocess
 import sys
 import time
 from collections import Counter, defaultdict
-from datetime import datetime, date, timedelta
+from datetime import datetime, date
 from pathlib import Path
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
 from zoneinfo import ZoneInfo
 
 from openpyxl import load_workbook
@@ -32,7 +33,7 @@ def sha(path):
 def tracked(ref):
     entries = {}
     tree = subprocess.check_output(['git','ls-tree','-r','-z',ref],cwd=ROOT)
-    for entry in tree.decode().strip('\0').split('\0'):
+    for entry in tree.decode().split('\0')[:-1]:
         metadata,path = entry.split('\t',1)
         mode,kind,blob = metadata.split()
         if kind=='blob' and mode!='120000':
@@ -133,7 +134,7 @@ def weekly_check(entries):
 def support_check():
     base = ROOT/'data/economy/support_policy'
     data = {p.stem:csv_rows(p) for p in sorted(base.glob('d381*.csv'))}
-    fields = ('figure','indicator','period','value','unit','source_member','sheet','cell','verification','source_url')
+    fields = tuple(data['d381h_integrated'][0])
     key = lambda row: tuple(row.get(k,'') for k in fields)
     full,eligible,provisional = (data['d381'+k] for k in ('h_integrated','j_analysis_eligible','j_provisional'))
     return dict(counts={k:len(v) for k,v in data.items()},
@@ -143,11 +144,13 @@ def support_check():
 
 
 def transfer(src, destination, expected, apply=False):
-    if destination.exists() or destination.is_symlink():
-        raise FileExistsError(destination)
     if sha(src)!=expected:
         raise ValueError('Source SHA-256 mismatch')
     inspect(src)
+    if destination.exists() or destination.is_symlink():
+        if destination.is_symlink() or not destination.is_file() or sha(destination)!=expected:
+            raise FileExistsError(destination)
+        return {'sha256':expected,'bytes':src.stat().st_size,'copied':False}
     if apply:
         destination.parent.mkdir(parents=True,exist_ok=True)
         with src.open('rb') as source,destination.open('xb') as target:
@@ -205,6 +208,22 @@ def validate_registries():
         path = ROOT/moved['path']
         if not path.is_file() or sha(path)!=moved['sha256']:
             errors.append(moved['path'])
+    recovery = REG/'github_recovery.csv'
+    if recovery.exists():
+        for row in csv_rows(recovery):
+            path = ROOT/row['path']
+            if not path.is_file() or sha(path)!=row['sha256']:
+                errors.append(row['path'])
+    for name in ('README.md','PROJECT_STATUS.md','docs/RESEARCH_DATA_MANAGEMENT.md','docs/DATA_QUALITY_REPORT.md'):
+        path = ROOT/name
+        # Check explicit new management links and their linked local files.
+        content = path.read_text()
+        if name in ('README.md','PROJECT_STATUS.md'):
+            content = content.split('## 2026-11-29 研究データ集約監査',1)[-1].split('## ',1)[0]
+        for target in re.findall(r'\]\(([^)]+)\)',content):
+            link = urlsplit(target)
+            if not link.scheme and link.path and not (path.parent/unquote(link.path)).exists():
+                errors.append(f'{name}: {target}')
     return errors
 
 
@@ -214,6 +233,11 @@ def run(ref,out,check):
     files = []
     errors = []
     tree = tracked(ref)
+    if tree!=tracked('HEAD'):
+        raise ValueError('Audit ref must match the checked-out tree')
+    files_changed = subprocess.check_output(['git','diff','--name-only','HEAD'],cwd=ROOT).decode().splitlines()
+    if files_changed:
+        raise ValueError('Working tree differs from HEAD: '+', '.join(files_changed))
     for name,blob in tree.items():
         path = ROOT/name
         row = dict(path=name,filename=path.name,extension=path.suffix,bytes=None,sha256='',git_blob=blob,
@@ -226,7 +250,7 @@ def run(ref,out,check):
                 row.update(state='readable',metadata=json.dumps(info,ensure_ascii=False))
                 if any(re.search('source_url|canonical_url|file_sha256',c) for c in info.get('header',[])):
                     row['source_evidence']='出典列あり'
-        except (OSError,ValueError,csv.Error,InvalidFileException,ET.ParseError) as exc:
+        except (OSError,ValueError,csv.Error,InvalidFileException,ET.ParseError,BadZipFile) as exc:
             row['state']='read_error'
             errors.append(dict(path=name,error=str(exc)))
         files.append(row)
@@ -257,7 +281,7 @@ def run(ref,out,check):
     (out/'audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     (out/'duplicates.json').write_text(json.dumps(dict(exact=exact,same_name_candidates=candidates),ensure_ascii=False,indent=2)+'\n')
     (out/'summary.md').write_text(f"# 実ファイル監査\n\n{report['finished_jst']}。{len(files)}ファイル、完全重複の余剰{report['extra_exact_files']}件、読込エラー{len(errors)}件。\n")
-    if check and (errors or report['registry_errors'] or not all(master.values()) or support['eligible_unverified'] or not support['partition_matches']):
+    if check and (errors or report['registry_errors'] or not all(master.values()) or support['eligible_unverified'] or not support['partition_matches'] or report['fdma']['counts'].get('hash_mismatch') or report['fdma']['counts'].get('value_pending')):
         raise SystemExit(1)
 
 

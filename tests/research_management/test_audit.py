@@ -19,6 +19,8 @@ class AuditTests(unittest.TestCase):
             self.assertFalse(dst.exists())
             self.assertTrue(transfer(src,dst,sha(src),True)['copied'])
             self.assertEqual(sha(src),sha(dst))
+            self.assertFalse(transfer(src,dst,sha(src),True)['copied'])
+            dst.write_text('conflict')
             with self.assertRaises(FileExistsError):
                 transfer(src,dst,sha(src),True)
 
@@ -30,3 +32,40 @@ class AuditTests(unittest.TestCase):
         result = support_check()
         self.assertTrue(result['partition_matches'])
         self.assertEqual(result['eligible_unverified'],0)
+
+    def test_representative_identity(self):
+        from followup import representatives
+        rows = list(representatives())
+        self.assertEqual(len(rows),171)
+        self.assertEqual(len({r['sha256'] for r in rows}),171)
+        self.assertEqual(sum(r['same_byte_copies'] for r in rows),513)
+
+    def test_gmis_raw_and_normalized_counts(self):
+        from followup import gmis_variants
+        rows = list(gmis_variants())
+        self.assertEqual(len(rows),43)
+        self.assertEqual(len({r['raw_header'] for r in rows}),3)
+        self.assertEqual(len({r['normalized_header'] for r in rows}),1)
+
+    def test_invalid_xlsx_is_detected(self):
+        from zipfile import BadZipFile
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)/'fixture.xlsx'
+            p.write_bytes(b'not a workbook')
+            with self.assertRaises(BadZipFile):
+                inspect(p)
+
+    def test_drive_scope_excludes_removed_parent(self):
+        from drive import reachable
+        self.assertEqual(reachable({'root':'root','files':{
+            'kept':{'parents':['root']},'child':{'parents':['kept']},
+            'old':{'parents':[]},'outside':{'parents':['old']}}}),{'kept','child'})
+
+    def test_drive_pagination_continues_on_empty_page(self):
+        from unittest.mock import patch
+        from drive import children
+        with patch('drive.request',side_effect=[
+            {'files':[],'nextPageToken':'opaque'},
+            {'files':[{'id':'file'}]}]) as request:
+            self.assertEqual(children('folder','dummy'),[{'id':'file'}])
+            self.assertIn('pageToken=opaque',request.call_args.args[0])

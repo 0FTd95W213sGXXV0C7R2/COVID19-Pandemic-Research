@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import time
+from tempfile import NamedTemporaryFile
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, quote
 from urllib.request import Request, urlopen
@@ -45,6 +46,16 @@ def checkpoint(path,state):
     staging.replace(path)
 
 
+def reachable(state):
+    ancestors = {state['root']}
+    while True:
+        current = ancestors | {i for i, item in state['files'].items()
+                               if ancestors.intersection(item.get('parents',[]))}
+        if current == ancestors:
+            return current - {state['root']}
+        ancestors = current
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('folder')
@@ -71,6 +82,9 @@ def main():
             missing = sorted(set(pending)-set(state['done']))
             by_folder = dict(zip(missing,pool.map(lambda f:children(f,token),missing)))
             for folder,items in by_folder.items():
+                for prior in state['files'].values():
+                    if folder in prior.get('parents',[]):
+                        prior['parents'].remove(folder)
                 for item in items:
                     old = state['files'].get(item['id'],{})
                     if old.get('modifiedTime')==item.get('modifiedTime') and old.get('sha256'):
@@ -78,27 +92,31 @@ def main():
                     state['files'][item['id']] = item
                 state['done'].append(folder)
                 checkpoint(args.checkpoint,state)
-            pending = [i for i,f in state['files'].items() if args.recursive and i not in state['done']
+            pending = [i for i,f in state['files'].items() if args.recursive and i in reachable(state) and i not in state['done']
                        and f['mimeType']=='application/vnd.google-apps.folder']
         if args.download_id:
             if not args.downloads:
                 p.error('--downloads is required with --download-id')
             args.downloads.mkdir(parents=True,exist_ok=True)
+        allowed = reachable(state)
         for i in dict.fromkeys(args.download_id):
-            if i not in state['files']:
+            if i not in allowed:
                 p.error('Download ID outside enumerated scope')
             target = args.downloads/i
             record = state['files'][i]
             if record.get('sha256') and target.exists() and sha(target)==record['sha256']:
                 continue
             def consume(response):
-                with target.open('xb') as out:
+                with staging.open('wb') as out:
                     while chunk := response.read(1024*1024):
                         out.write(chunk)
-            request(API+'/'+quote(i,safe='')+'?alt=media',token,consume)
-            if 'size' in record and target.stat().st_size!=int(record['size']):
-                raise ValueError('Drive size mismatch')
-            record['sha256'] = sha(target)
+            with NamedTemporaryFile(dir=args.downloads) as tmp:
+                staging = Path(tmp.name)
+                request(API+'/'+quote(i,safe='')+'?alt=media',token,consume)
+                if 'size' in record and staging.stat().st_size!=int(record['size']):
+                    raise ValueError('Drive size mismatch')
+                os.link(staging,target)
+                record['sha256'] = sha(target)
             checkpoint(args.checkpoint,state)
 
 
