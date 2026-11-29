@@ -1,0 +1,2 @@
+JST 2026-11-29T18:24:54.073792+09:00
+Colab execution 6 cloned archive branch and verified HEAD 4bb6b7e973a63f93959b2f0fddde0bb8231aff1b. All three files matched manifest SHA256, bytes and rows: integrated 727557/6774715, DPC 3453268/35910993, monthly 1138284/16026979. Total 5319109 rows, malformed 0, analysis_ready 0. Fiscal periods, units, code revisions, facility coverage, suppression remain pending; no cross-year pooling. Rights screening automated only. Source https://colab.research.google.com/drive/1hNKqMXS5qGor1c2VP1mgFKFKgtgdDlHX
