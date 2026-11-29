@@ -1,0 +1,3 @@
+# C05 actual local date header validation
+Recorded 2026-11-30T00:36:27 JST
+Python csv.reader strict CP932 on original three files. Forward-fill year from header row 2, strip spaces and 月 from header row 4; compare every month with expected sequence. Monthly 321/321 (2000-01–2026-09), items 2015–19 60/60, items 2020–24 60/60. Total 441 header comparisons, zero mismatch. All 142965 numeric tokens pass regex, unique row IDs, expected row widths. All five original SHA256 match registered ledger. This is an independent validation, not execution of scripts/normalize_kakei_originals.py. xlrd import failed; XLS extraction remains blocked. No statistical analysis.
