@@ -1,0 +1,4 @@
+# OxCGRT Japan compact national v1
+Source: https://github.com/OxCGRT/covid-policy-dataset/blob/main/data/OxCGRT_compact_national_v1.csv
+Source blob: 9dacbe049b034904ab7a2656a983d7fd367766fd; CC BY 4.0, Oxford COVID-19 Government Response Tracker.
+Extract Japan,JPN NAT_TOTAL rows, retain all 56 source columns and original values, normalize line endings to LF. 1096 unique dates 20200101–20221231. Registered CSV blob 2d73e4610c9e1533ad95dfeedbe3265b0df312da; exact readback matched extraction. Four indices numerically matched all 4384 corresponding daily index values. Blank flags may be structural; do not impute. E3, E4, H4 each 504 blanks. Regional raw directory covers AUS BRA CAN CHN GBR IND USA, not Japan. Existing domestic panel retained. Codebook-specific validity and adoption review pending. No analysis performed.
