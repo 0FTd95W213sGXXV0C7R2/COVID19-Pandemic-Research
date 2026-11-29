@@ -1,0 +1,3 @@
+# Monthly candidate panel execution
+JST 2026/11/29 18:06:24
+Saved Colab execution 3: 386 files, month 1138284, region 5421591. Monthly candidate SHA256 35650808843c65b9f218860a37a48998fdf8db4606468465383d3eacb1b070e0. 2019–22 billing candidate 471624, numeric 309414, unresolved 162210. Other 666660 held. All analysis_ready=false and release_status=pending_individual_review. Code continuity and scope not verified. Output bytes not independently retrieved. Source https://colab.research.google.com/drive/1hNKqMXS5qGor1c2VP1mgFKFKgtgdDlHX
