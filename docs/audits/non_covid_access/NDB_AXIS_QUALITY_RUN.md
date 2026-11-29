@@ -1,0 +1,3 @@
+# Axis quality audit
+JST 2026/11/29 18:00:41
+Saved notebook https://colab.research.google.com/drive/1hNKqMXS5qGor1c2VP1mgFKFKgtgdDlHX reports 386 files, 6559875 rows, numeric 4051874, unresolved_symbol 2508001, duplicates 0 within files, errors []. However printed groups sum to 6559875 (month 1138284, region 5421591), inconsistent with reported totals; audit cannot be accepted until reconciled. Units unconfirmed for 2019–21 monthly and all region candidates. No raw-cell reconciliation or cross-file duplicate check. Preserve all data and analysis_ready=false.
