@@ -1,0 +1,2 @@
+Recorded 2026-11-30T00:09:17 JST
+Source: 家計調査結果（総務省統計局） https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000040270646 . Two-or-more households. Original rows 1–10: 世帯数分布(抽出率調整), 集計世帯数, 世帯人員(人), 18歳未満人員(人), 65歳以上人員(人), うち無職者人員(人), 有業人員(人), 世帯主の年齢(歳), 持家率(％), 家賃・地代を支払っている世帯の割合(％). Row 1 scale definition pending. Row 6 interpreted as subset of row 5, pending official definition. 321 months, 3210 values, overlap 1200 comparisons, 0 numerical mismatches. No interpolation. Provisional; C05/X01. No analysis.
