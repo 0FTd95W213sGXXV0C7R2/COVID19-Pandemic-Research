@@ -20,7 +20,7 @@
 | Resource allocation ethics | Mori et al.本文由来の監査記録あり。補足ファイルの実監査は未完了 |
 | Patient/family autonomy and dignity | 現在確認できるのは主に出典登録。構造化された証拠データは未整備 |
 | Healthcare worker burden and reciprocity | 現在確認できるのは主に出典登録。構造化された証拠データは未整備 |
-| Policy / governance | 出典候補はあるが、政策時系列・通知・議事録の体系的整理は未完了 |
+| Policy / governance | 国の都道府県指定177期間・日次85,869行を再構築し条件付き採用。自治体実施範囲・一部公示日・日内時刻は保留。[監査](docs/audits/POLICY_PANEL_FINAL_QA_20261129.md) |
 | Integration and recommendations | 未完了 |
 
 ## Existing Data Assets
