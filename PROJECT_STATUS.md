@@ -2,6 +2,8 @@
 
 ## 2026-11-29 研究データ集約監査
 
+[集約の最終監査](docs/audits/RESEARCH_CONSOLIDATION_CLOSEOUT_20261129.md)と[不足データ台帳](data/metadata/consolidation/acquisition_gaps.csv)を参照。
+
 最新の実測値と残作業は[品質監査報告書](docs/DATA_QUALITY_REPORT.md)、台帳・再現手順・分析資料への入口は[研究データ管理](docs/RESEARCH_DATA_MANAGEMENT.md)を参照。
 
 最終更新：2026-11-25 JST
