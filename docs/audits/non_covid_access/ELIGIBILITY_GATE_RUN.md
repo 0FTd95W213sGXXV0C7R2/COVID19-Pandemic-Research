@@ -1,0 +1,3 @@
+## Eligibility gate execution 11
+JST 2026/11/29 18:54:54
+Regional 5421591 all hold; monthly 1138284, candidate_only 471624 (309414 numeric,162210 unresolved), hold 666660; crosswalk 45076 unverified. Master records.jsonl.gz 4263941 bytes SHA256 55c8097addc0333489c14ba41ee4915019f97978c29f511ca0a3163859789982; decompressed SHA256 matches original 0a5052cee65742094b25e149196fbbb14a8f684e8554896567e248f271da82ab. No raw reconciliation, semantic equivalence, individual redistribution clearance or binary upload. No analytical clearance. Source https://colab.research.google.com/drive/1hNKqMXS5qGor1c2VP1mgFKFKgtgdDlHX
