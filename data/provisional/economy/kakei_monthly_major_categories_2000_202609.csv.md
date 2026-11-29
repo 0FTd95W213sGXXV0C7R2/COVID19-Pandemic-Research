@@ -1,0 +1,2 @@
+Recorded 2026-11-30T00:07:29 JST
+Source: 家計調査結果（総務省統計局）, https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000040270646 . Two-or-more households, nominal yen, unadjusted. Ten major categories in original order: 食料、住居、光熱・水道、家具・家事用品、被服及び履物、保健医療、交通・通信、教育、教養娯楽、その他の消費支出. Select hierarchy 2, major codes 1–10, middle/minor '-'. 321 months, 3210 values, overlap 1200/1200 exact against both item tables. No interpolation. Provisional pending semantic comparability and redistribution review. Original ledger data/metadata/kakei_originals_20261129.md. No analysis.
