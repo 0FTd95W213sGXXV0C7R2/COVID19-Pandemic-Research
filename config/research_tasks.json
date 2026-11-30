@@ -45,6 +45,37 @@
         "data/metadata/a05/monthly_revision_comparison.csv",
         "data/metadata/a05/monthly_symbol_exceptions.csv"
       ]
+    },
+    {
+      "id": "A04-03",
+      "script": "scripts/audit_mhlw_gmis_all_snapshots.py",
+      "inputs": [
+        "data/metadata/mhlw/gmis_all_snapshots_manifest.json"
+      ],
+      "manifest": true,
+      "depends_on": [
+        "A04-02"
+      ],
+      "outputs": [
+        "data/audits/mhlw/gmis_all_snapshots_audit.json"
+      ]
+    },
+    {
+      "id": "A01-02",
+      "script": "scripts/build_fdma_weekly_long.py",
+      "inputs": [
+        "data/raw/fdma/emergency_transport/coronavirus_data.xlsx",
+        "data/audits/fdma/emergency_transport/source_manifest.json"
+      ],
+      "depends_on": [
+        "A01-01"
+      ],
+      "outputs": [
+        "data/processed/fdma/emergency_transport/weekly_long.csv",
+        "data/metadata/fdma/emergency_transport/manifest.json",
+        "data/audits/fdma/emergency_transport/normalized_dataset_build_audit.json",
+        "docs/data_dictionary/FDMA_EMERGENCY_TRANSPORT_WEEKLY.md"
+      ]
     }
   ]
 }
