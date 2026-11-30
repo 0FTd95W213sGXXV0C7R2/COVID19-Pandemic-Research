@@ -1,0 +1,52 @@
+name: A05 age archive and audit
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p data/raw/a05/workforce
+          p=data/raw/a05/workforce/a05-age-baseline-46373142092.zip
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/15355755137/zip > "$p"
+          echo "f6d5853ac191a1d07668cb89a5fc0421e15863539b7f37d53043afe6074814ad  $p" | sha256sum -c
+          python - <<'PY'
+          import zipfile,json,hashlib,pathlib,datetime,collections
+          reports=[]
+          for p in sorted(pathlib.Path("data/raw/a05/workforce").glob("*.zip")):
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None
+                  m=json.loads(z.read("manifest.json"))
+                  for t in m["tables"]:
+                      keys=set(); axes={}; symbols=collections.Counter(); n=0
+                      assert t["status"]=="raw_candidate"
+                      for f in t["files"]:
+                          b=z.read(f["name"])
+                          assert len(b)==f["bytes"] and hashlib.sha256(b).hexdigest()==f["sha256"]
+                          d=json.loads(b)["GET_STATS_DATA"]["STATISTICAL_DATA"]
+                          for a in d["CLASS_INF"]["CLASS_OBJ"]:
+                              c=a["CLASS"]; c=c if isinstance(c,list) else [c]
+                              axes[a["@id"]]={"name":a["@name"],"codes":{x["@code"]:x["@name"] for x in c}}
+                          for v in d["DATA_INF"]["VALUE"]:
+                              k=tuple(sorted((k,x) for k,x in v.items() if k.startswith("@") and k[1:] in axes))
+                              assert k not in keys
+                              keys.add(k); n+=1
+                              for k1,x in k: assert x in axes[k1[1:]]["codes"]
+                              try: float(v["$"])
+                              except (ValueError,TypeError): symbols[str(v.get("$"))]+=1
+                      reports.append({"id":t["id"],"cells":n,"axes":axes,"symbols":dict(symbols),"status":"structural_candidate"})
+          assert len(reports)==6
+          pathlib.Path("data/metadata/a05/age_workforce_structural_audit.json").write_text(json.dumps({"recorded_jst":datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),"tables":reports},ensure_ascii=False,indent=2))
+          print([(x["id"],x["cells"],x["symbols"]) for x in reports])
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$p" data/metadata/a05/age_workforce_structural_audit.json
+          git commit -m 'Archive baseline and audit six source tables'
+          git push origin HEAD:main
+        env:
+          GH_TOKEN: ${{ github.token }}
