@@ -1,0 +1,43 @@
+name: A05 workforce next batch
+on: workflow_dispatch
+permissions:
+  actions: read
+  contents: write
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p data/raw/a05/workforce
+          p=data/raw/a05/workforce/physician-2024-15355800761.zip
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/15355800761/zip > "$p"
+          echo "12557f893070c938039cc786689dfb3a0c351e02de21df364a12b2f8c73e396b  $p" | sha256sum -c
+          unzip -t "$p"
+          curl -fL --retry 2 'https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040155751&fileKind=1' -o data/raw/a05/workforce/physician-2022-000040155751.csv
+          python - <<'PY'
+          import pathlib,zipfile,json,hashlib,csv,io,datetime
+          root=pathlib.Path("data/raw/a05/workforce")
+          with zipfile.ZipFile(root/"physician-2024-15355800761.zip") as z:
+              b=z.read("physician2024.csv")
+              m=json.loads(z.read("manifest.json"))
+              assert hashlib.sha256(b).hexdigest()==m["sha256"] and len(b)==m["bytes"]
+          records=[]
+          for year,b,sid in [(2024,b,"000040383752"),(2022,(root/"physician-2022-000040155751.csv").read_bytes(),"000040155751")]:
+              for enc in ["utf-8-sig","cp932"]:
+                  try: s=b.decode(enc);break
+                  except UnicodeDecodeError:continue
+              else: raise ValueError("encoding")
+              rows=list(csv.reader(io.StringIO(s)))
+              assert len(rows)>47 and "医師" in s and "北海道" in s
+              records.append({"year":year,"source":"https://www.e-stat.go.jp/stat-search/files?layout=dataset&stat_infid="+sid,"sha256":hashlib.sha256(b).hexdigest(),"bytes":len(b),"encoding":enc,"rows":len(rows),"header_sample":rows[:12],"status":"candidate"})
+          pathlib.Path("data/metadata/a05/physician_batch_audit.json").write_text(json.dumps({"recorded_jst":datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),"tables":records},ensure_ascii=False,indent=2))
+          PY
+          git ls-files > data/metadata/a05/repository_inventory.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$p" data/raw/a05/workforce/physician-2022-000040155751.csv data/metadata/a05/physician_batch_audit.json data/metadata/a05/repository_inventory.txt
+          git commit -m 'Archive physician candidates and repository inventory'
+          git push origin HEAD:main
+        env:
+          GH_TOKEN: ${{ github.token }}
