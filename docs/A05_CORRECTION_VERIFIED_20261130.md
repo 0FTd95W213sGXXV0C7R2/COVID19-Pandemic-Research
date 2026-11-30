@@ -1,0 +1,2 @@
+Recorded JST: 2026/11/30 15:27:01
+Official PDF https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/08/dl/seigo2_r06.pdf p2, extracted lines 18–43 and 57–82: 26 rows compared, 25 changed combined national long-term bed counts; 9 component columns identical. Verified CSV supersedes previous unverified transcription for use. 2017 corrected PDF https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/08/dl/toukei_h29.pdf pp40–41 covers tables 2 AND 3, hospital counts/beds and clinic/dental counts by owner. Exact corrected cells pending errata Excel review. No adoption.
