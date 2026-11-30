@@ -1,0 +1,18 @@
+name: A05 revision workbook inspection
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/a05_notice_inspect.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data/metadata/a05/nursing_revision_workbook_inspection.json
+          git diff --cached --quiet || git commit -m "Record revision workbook inspection"
+          git push
