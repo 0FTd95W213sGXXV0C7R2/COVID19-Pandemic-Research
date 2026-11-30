@@ -68,3 +68,25 @@
 - GitHubに保存したCSVを再取得し、4週×52本部＝208行であることを確認。
 - 2024-04-08～2025-03-30の51週のうち、今回までに10週分を暫定登録。残り41週。なお2024-06-03週も登録済みだが当該バッチへの再収録はしていない。
 - **限界**：PDF全文バイナリのSHA256、画像でのセル検査、52本部の名称正規化、訂正履歴、再配布条件は未検証。抽出テキスト由来の表記揺れがあるため本部名一致には利用不可。正式採用・率計算・統計分析は禁止。
+
+## 2026-11-30T22:06:05.815+09:00 JST：7週単位の定常取得開始（2024-06-17～2024-08-04）
+- ユーザー指定：以降は1回7週ずつの取得・照合・登録を行う。実行不能な週があれば未検証のまま無理に採用せず、失敗と週番号を報告する。
+- 追加CSV：`data/provisional/fdma/a01_20240617_20240729_seven_week_pdf_text.csv`。7週×52消防本部×6数値＝2,184値。
+- 原PDF：https://www.fdma.go.jp/disaster/coronavirus-situ/items/r6/coronavirus_kekka_r60617.pdf
+  - https://www.fdma.go.jp/disaster/coronavirus-situ/items/r6/coronavirus_kekka_r60624.pdf
+  - https://www.fdma.go.jp/disaster/coronavirus-situ/items/r6/coronavirus_kekka_r60701.pdf
+  - https://www.fdma.go.jp/disaster/coronavirus-situ/items/r6/coronavirus_kekka_r60708.pdf
+  - https://www.fdma.go.jp/disaster/coronavirus-situ/items/r6/coronavirus_kekka_r60715.pdf
+  - https://www.fdma.go.jp/disaster/coronavirus-situ/items/r6/coronavirus_kekka_r60722.pdf
+  - https://www.fdma.go.jp/disaster/coronavirus-situ/items/r6/coronavirus_kekka_r60729.pdf
+- PDF第1頁の表から各週52本部を抽出し、[搬送困難今回,前週,前年同期,出動今回,前週,前年同期]の6列を52本部分再集計。全7週の公表合計42列に対し42列一致、差異0。
+  - 2024-06-17 [2556,2528,2617,64022,65410,64653]
+  - 2024-06-24 [2608,2556,2757,66629,64022,66803]
+  - 2024-07-01 [2922,2608,2994,73222,66629,68737]
+  - 2024-07-08 [3553,2922,3634,75088,73222,74814]
+  - 2024-07-15 [4105,3553,4357,76775,75088,77623]
+  - 2024-07-22 [4417,4105,4465,79465,76775,79880]
+  - 2024-07-29 [4000,4417,4412,78678,79465,79079]
+- GitHub main登録後、ファイルを再取得して7週×52本部＝364行を確認。
+- **2024年度（2024-04-08～2025-03-30）51週中、17週を暫定転記、残り34週。**
+- PDF原本バイナリ保存・SHA256・独立全セル照合・消防本部名OCR表記の精査・版管理は未完。ここで行ったのはPDFテキスト抽出と公表総計の整合性確認のみ。正式採用・率計算・統計分析は未実施。
