@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f data/metadata/a01/fdma_2024fy_digital_text_cell_audit_20261130.json data/metadata/a01/fdma_2024fy_digital_text_cell_issues_20261130.csv
+          git add -f data/metadata/a01/fdma_2024fy_digital_text_cell_audit_20261130.json data/metadata/a01/fdma_2024fy_digital_text_cell_issues_20261130.csv data/metadata/a01/fdma_2024fy_text_layer_name_reconciliation_20261130.csv data/metadata/a01/fdma_2024fy_text_layer_name_reconciliation_20261130.json
           if ! git diff --cached --quiet; then
             git commit -m 'audit(A01): persist digital PDF text-layer versus provisional CSV cell comparison'
             git pull --rebase origin main
