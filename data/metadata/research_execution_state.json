@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-11-30T21:25:35.927+09:00",
+  "recorded_jst": "2026-11-30T21:29:38.668+09:00",
   "tasks": {
     "A04-02": {
       "id": "A04-02",
@@ -409,8 +409,8 @@
     }
   },
   "a04_acquisition_gate": {
-    "recorded_jst": "2026-11-30T21:25:35.927+09:00",
-    "phase": "existing_source_audit_reconciliation",
+    "recorded_jst": "2026-11-30T21:29:38.668+09:00",
+    "phase": "raw_sha256_and_raw_cell_extract_succeeded",
     "evidence": "data/metadata/a04/existing_source_quality_crosscheck_20261130.json",
     "review_doc": "docs/A04_EXISTING_SOURCE_QUALITY_GATE_20261130.md",
     "gmis": {
@@ -439,9 +439,22 @@
     "ecmo": "not_confirmed",
     "ventilator": "not_confirmed",
     "methods": "secondary consolidation of repository audits only; no fresh binary re-download, no time series constructed",
-    "next": "Verify original weekly nonnumeric tokens/merged headers/footnotes and official facility coverage changes; source ICU/ECMO/ventilator independently",
+    "next": "Compare original footnotes and 2023-10 official reporting change, independently identify ICU/ECMO/ventilator sources, then proceed A01 and A03/A02/E00 according to master plan; no analysis",
     "analysis_authorized": false,
     "latest_diagnostic": "data/metadata/a04/weekly_schema_gmis_coverage_diagnostic_20261130.json",
-    "latest_diagnostic_scope": "Per-schema count summary from stored weekly workbook structural audits; per-snapshot G-MIS aggregate missingness and reporting counts; not raw-cell re-extraction"
+    "latest_diagnostic_scope": "Per-schema count summary from stored weekly workbook structural audits; per-snapshot G-MIS aggregate missingness and reporting counts; not raw-cell re-extraction",
+    "success_run_url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46418967905",
+    "source_cell_audit": "data/metadata/a04/source_cell_verification_audit.json",
+    "source_cell_audit_jst": "2026-11-30T21:28:47.431034+09:00",
+    "weekly_original_cell_inventory": "data/metadata/a04/weekly_original_cells.csv",
+    "weekly_original_cells": 17296,
+    "weekly_hospitalized_numeric": 8037,
+    "weekly_severe_numeric": 8032,
+    "weekly_severe_annotated_tokens": 5,
+    "weekly_moderate_ii_numeric": 1222,
+    "gmis_prefecture_source_coverage": "data/metadata/a04/gmis_prefecture_source_coverage.csv",
+    "gmis_sources_verified": 43,
+    "official_context": "data/metadata/a04/gmis_2023_official_notice_review_20261130.json",
+    "result_document": "docs/A04_RAW_SOURCE_VERIFICATION_RESULT_20261130.md"
   }
 }
