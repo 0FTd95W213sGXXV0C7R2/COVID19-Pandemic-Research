@@ -1,0 +1,3 @@
+# LFS cell format flags
+Recorded 2026-11-30T09:59:34 JST
+Source https://www.e-stat.go.jp/stat-search/files?stat_infid=000031831358 . Reexecuted verify_lfs.py: 27756 cells, zero mismatches. Extracted 270 format flags directly from workbook, adjusted parentheses 54, adjusted angle brackets 108, original angle brackets 108. CSV SHA256 locally e5dcc5d429b90090589c27cbfe2bb6cd66e18a051ce83402134a45567ac6561d. Registered data/provisional/employment/labor_cell_flags.csv and scripts/extract_lfs_flags.py and scripts/verify_lfs.py; all three GitHub text readbacks match uploaded Drive text. Existing numerical files unchanged. Header/footer warning remains. Remote byte hash not computed. Formal adoption pending full gate review. No new source acquisition or statistical analysis.
