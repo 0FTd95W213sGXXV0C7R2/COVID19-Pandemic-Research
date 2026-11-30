@@ -1,0 +1,22 @@
+name: A05 historical monthly acquisition
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests==2.32.5
+      - run: python scripts/acquire_a05_historical_monthly.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a05-historical-monthly-${{ github.run_id }}
+          path: artifacts/a05-historical/
+          retention-days: 14
