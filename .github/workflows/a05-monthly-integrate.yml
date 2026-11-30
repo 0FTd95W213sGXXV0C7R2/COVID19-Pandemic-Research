@@ -1,0 +1,17 @@
+name: Integrate A05 monthly candidate versions
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/integrate_a05_monthly.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/a05/monthly_integrated_versions_candidate.csv data/metadata/a05/monthly_integration_audit.json
+          git commit -m 'Integrate monthly candidate versions without selecting revisions'
+          git push origin HEAD:main
