@@ -1,0 +1,3 @@
+# A05 catalog audit
+Recorded JST: 2026/11/30 13:37:20
+Run 46354295566; artifact 15347970504; downloaded ZIP SHA256 independently matched 5b383beaf733666b0752b829ebe7b52db4173ccfd7aa32d32bebdc273d7da0a5; ZIP test passed. 1648 rows; 144 duplicate occurrences all differ in metadata; no deduplication or adoption. Counts 2017:505, 2018:86, 2019:86, 2020:363, 2021:84, 2022:84, 2023:356, 2024:84. T14 2020 DB ID 0002013834: 病院の病床数，病床の規模・都道府県－指定都市・特別区・中核市（再掲）・精神科病院－一般病院別. https://www.e-stat.go.jp/dbview?sid=0002013834 ; browser timed out, API catalog evidence only. Raw values not acquired. Analysis suspended.
