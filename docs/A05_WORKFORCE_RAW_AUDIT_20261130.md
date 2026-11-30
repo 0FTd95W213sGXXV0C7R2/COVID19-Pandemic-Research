@@ -1,0 +1,3 @@
+# A05 workforce raw audit
+Recorded JST: 2026/11/30 16:20:18
+Run 46372798146, artifact 15355640148. ZIP 115392 bytes, SHA256 9f73010e72e51c530e0e1e393ad36635f233057edd61f83dbdecf5bbda2b8e98. Independently downloaded, ZIP test passed, all five inner file hashes and lengths matched manifest. Cell counts: 0004026841 384; 0003448418 5472; 0004001660, 0004012968, 0004026268 each 2736. Total 14064. All area axes contain 48 categories. Population age axis 19, sex 3; 2021 additional population axis 2. Semantic adoption pending. Source: https://www.e-stat.go.jp/terms-of-use (general numerical data reuse allowed; API-specific terms pending). Archive workflow registered, not run. No analysis.
