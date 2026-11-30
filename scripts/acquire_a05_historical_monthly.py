@@ -31,11 +31,11 @@ def acquire(ym):
         records.append(dict(url=u,final_url=resp.url,file=str(p.relative_to(out)),bytes=len(resp.content),sha256=hashlib.sha256(resp.content).hexdigest(),acquired_jst=now(),content_type=resp.headers.get("Content-Type")))
         return resp
     try:
-        resp=get(url,"index.html"); parser=Links(); parser.feed(resp.text)
+        resp=get(url,"index.html"); parser=Links(); parser.feed(resp.content.decode(resp.apparent_encoding or "utf-8", errors="replace"))
         candidates=[]
         for href,label in parser.links:
             u=urljoin(resp.url,href)
-            if re.search(r"\.(pdf|xls|xlsx|zip|csv)$",urlparse(u).path,re.I) and any(t in label for t in ["結果の概要","図表データ","都道府県別"]): candidates.append((u,label))
+            if re.search(r"\.(pdf|xls|xlsx|zip|csv)$",urlparse(u).path,re.I) and urlparse(u).hostname=="www.mhlw.go.jp": candidates.append((u,label))
         for i,(u,label) in enumerate(dict.fromkeys(candidates)):
             try: get(u,f"{i:02d}"+Path(urlparse(u).path).suffix)
             except Exception as e: records.append(dict(url=u,error=str(e)))
