@@ -136,10 +136,16 @@ def audit_gmis():
             coded=defaultdict(set)
             overall=Counter()
             for row in rows[hi+1:]:
-                if len(row)<=max(pos[x] for x in required):continue
-                pref=row[pos["都道府県"]].strip();code=row[pos["医療機関コード"]].strip()
-                if not pref or not code:continue
-                coded[pref].add(code)
+                if not any(str(x).strip() for x in row):
+                    continue
+                # The archived structural auditor counts every non-empty data row,
+                # padding short rows to header width. Mirror it exactly, but flag
+                # incomplete records as unknown rather than silently dropping them.
+                row = row + [""] * max(0, len(head) - len(row))
+                pref=row[pos["都道府県"]].strip() or "(missing prefecture)"
+                code=row[pos["医療機関コード"]].strip()
+                if code:
+                    coded[pref].add(code)
                 z=stat[pref];z["total"]+=1
                 status=row[pos["報告状況"]].strip()
                 if status=="報告済み":z["reported"]+=1
