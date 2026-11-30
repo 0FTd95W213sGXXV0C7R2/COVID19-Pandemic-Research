@@ -1,0 +1,2 @@
+Recorded JST: 2026/11/30 13:57:38
+Source: artifact 15348487294 audit.json. Executed local Python comparison of normalized NFKC labels, @level and normalized parent label resolved via @parentCode. E39 axes reordered by meaning. Common categories: T7 owner 31, bed 18; T14 size 15, hospital type 3; T24 owner 30, bed 2. Zero hierarchy differences among these 99 common labels. Geographic hierarchy not included in this test. Definition equivalence, duplicate normalized labels, dates, notes, denominator and code crosswalk remain pending. No statistical analysis or adoption.
