@@ -25,6 +25,11 @@ HEAD = ["week_start", "week_end", "prefecture", "fire_department",
 CENTERS = [[138, 165, 192, 266, 293, 320],
            [528, 555, 582, 656, 683, 710]]
 NUM = re.compile(r"\d[\d,]*\Z")
+NORMALIZED = ROOT / "data/metadata/a01/fdma_2024fy_text_layer_name_reconciliation_20261130.csv"
+NAME_SUMMARY = ROOT / "data/metadata/a01/fdma_2024fy_text_layer_name_reconciliation_20261130.json"
+NAME_FIELDS = ["week_start", "row_number", "prefecture", "original_csv_name",
+               "pdf_digital_text_name", "normalized_name", "method", "visual_verified",
+               "source_pdf_sha256", "source_csv"]
 
 def now():
     return datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
@@ -96,6 +101,7 @@ def main():
     per_week = []
     counts = Counter()
     variants = Counter()
+    name_corrections = []
     for week, reference in sorted(weeks.items()):
         pdf = RAW / f"fdma_{week}.pdf"
         if not pdf.is_file():
@@ -117,6 +123,17 @@ def main():
             numeric_equal = 0
             for row_number, (actual, row) in enumerate(zip(extracted, reference), 1):
                 if actual["name"] != row["fire_department"]:
+                    name_corrections.append({
+                        "week_start": week, "row_number": row_number,
+                        "prefecture": row["prefecture"],
+                        "original_csv_name": row["fire_department"],
+                        "pdf_digital_text_name": actual["name"],
+                        "normalized_name": actual["name"],
+                        "method": "PDF_DIGITAL_TEXT_ROW_ALIGNED_CANDIDATE",
+                        "visual_verified": "false",
+                        "source_pdf_sha256": hashlib.sha256(binary).hexdigest(),
+                        "source_csv": row["_file"],
+                    })
                     counts["name_mismatches"] += 1
                     variants[(row["fire_department"], actual["name"])] += 1
                     current_issues += 1
@@ -183,6 +200,38 @@ def main():
         writer = csv.DictWriter(file, fieldnames=fields)
         writer.writeheader()
         writer.writerows(issues)
+    # Generate a reproducible name-only reconciliation, preserving all source CSVs.
+    if counts.get("parsed_weeks", 0) == 51 and counts.get("numeric_mismatches", 0) == 0:
+        if len(name_corrections) != counts.get("name_mismatches", 0):
+            raise ValueError("Name reconciliation row count differs from source audit")
+        if len({(x["week_start"], x["row_number"]) for x in name_corrections}) != len(name_corrections):
+            raise ValueError("Duplicate week and row keys")
+        with NORMALIZED.open("w", encoding="utf-8", newline="") as out:
+            writer = csv.DictWriter(out, fieldnames=NAME_FIELDS)
+            writer.writeheader()
+            writer.writerows(name_corrections)
+        variants_by_pair = Counter(
+            (x["original_csv_name"], x["normalized_name"]) for x in name_corrections
+        )
+        NAME_SUMMARY.write_text(json.dumps({
+            "recorded_at_jst": now(),
+            "source_audit": OUTPUT.relative_to(ROOT).as_posix(),
+            "source_issues": ISSUES.relative_to(ROOT).as_posix(),
+            "scope": "PDF digital text name reconciliation; NOT independent visual verification",
+            "weeks_parsed": counts["parsed_weeks"],
+            "rows_total": summary["csv_rows"],
+            "numeric_checked": counts["numeric_compared"],
+            "numeric_mismatches": counts.get("numeric_mismatches", 0),
+            "names_identical": counts["names_identical"],
+            "names_reconciled_from_pdf_digital_text": len(name_corrections),
+            "name_variants": [
+                {"original_csv": a, "pdf_digital_text": b, "rows": n}
+                for (a, b), n in sorted(variants_by_pair.items(), key=lambda item: (-item[1], item[0]))
+            ],
+            "name_reconciliation_csv": NORMALIZED.relative_to(ROOT).as_posix(),
+            "original_provisional_csv_unchanged": True,
+            "adoption": "NOT_APPROVED; independent PDF image, revision and terms audits pending"
+        }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"counts": dict(counts), "issues": len(issues),
                       "summary": str(OUTPUT), "examples": issues[:6]},
                      ensure_ascii=False))
