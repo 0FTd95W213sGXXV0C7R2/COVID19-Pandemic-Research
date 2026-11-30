@@ -1,0 +1,41 @@
+name: A01 FDMA 44308 original-cell integrity
+on:
+  push:
+    paths:
+      - scripts/a01_fdma_original_cell_integrity.py
+      - .github/workflows/a01-fdma-original-cell-integrity.yml
+      - data/requests/run_a01_fdma_original_cell_integrity.txt
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: a01-fdma-original-cell-integrity
+  cancel-in-progress: false
+jobs:
+  fdma-a01:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned original workbook parser
+        run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - name: Compare all 44308 normalized observations to original Excel cells
+        run: python scripts/a01_fdma_original_cell_integrity.py
+      - name: Persist audit even after validation errors
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if test -f data/metadata/a01/fdma_weekly_source_cell_integrity.json; then
+            git add -f data/metadata/a01/fdma_weekly_source_cell_integrity.json
+            if ! git diff --cached --quiet; then
+              git commit -m "audit(A01): record raw-cell comparisons and unresolved source issues"
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
