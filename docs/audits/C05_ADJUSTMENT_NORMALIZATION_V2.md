@@ -1,0 +1,3 @@
+# C05 adjustment normalization v2
+Recorded 2026-11-30T09:31:48 JST
+Actual local execution of normalize_adjustments_v2.py against batch_20261130_091719.zip completed all 20 sheets. 34788 exported nonempty period cells: 33368 type 2, 1420 type 1; 288 lack source column 6 code. Row 20 col 17 of adjusted_amount_01 has label 臨時収入・賞与 at col 14 and value 4122, no code. Removed mandatory code check, retained mandatory label check and coordinates; no inferred codes. Output https://drive.google.com/file/d/1-HB1HxJr8HNvvH_s27yAADTtdYTxWk6z/view?usp=drivesdk. Full independent workbook comparison, period-cell completeness and semantic checks pending; provisional only. Source https://www.stat.go.jp/data/kakei/longtime/index.html . No analysis.
