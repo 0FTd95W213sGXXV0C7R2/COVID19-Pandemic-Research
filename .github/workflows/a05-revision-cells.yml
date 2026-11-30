@@ -1,0 +1,19 @@
+name: A05 revision cell comparison
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install openpyxl
+      - run: python scripts/a05_revision_cells.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data/metadata/a05/nursing2024_revision_cell_audit.json
+          git diff --cached --quiet || git commit -m "Record revision cell comparison"
+          git push
