@@ -1,0 +1,2 @@
+Recorded JST: 2026/11/30 15:06:41
+Run 46363541000 returned 74 missing, zero cells. Independently downloaded artifact 15351041171; inspected 2022-01/01.xlsx sheet 都道府県別にみた施設数及び病床数: 47 prefecture names in order, rows 9–55, column 2. Previous normalizer stripped 京都 to 京. Preserve exact canonical names before stripping suffix; add identity regression assertions. Local XLS reader unavailable; full run pending. Official source https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/m17/is1712.html . No adoption or analysis.
