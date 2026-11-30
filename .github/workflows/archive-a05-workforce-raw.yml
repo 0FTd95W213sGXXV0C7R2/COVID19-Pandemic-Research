@@ -1,0 +1,24 @@
+name: Archive A05 workforce raw
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p data/raw/a05/workforce
+          p=data/raw/a05/workforce/a05-workforce-raw-46372798146.zip
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/15355640148/zip > "$p"
+          echo "9f73010e72e51c530e0e1e393ad36635f233057edd61f83dbdecf5bbda2b8e98  $p" | sha256sum -c
+          unzip -t "$p"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$p"
+          git commit -m 'Archive A05 workforce source data'
+          git push origin HEAD:main
+        env:
+          GH_TOKEN: ${{ github.token }}
