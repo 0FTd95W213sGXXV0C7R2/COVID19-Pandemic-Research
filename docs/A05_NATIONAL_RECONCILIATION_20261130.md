@@ -1,0 +1,2 @@
+Recorded JST: 2026/11/30 15:23:58
+Run 46365926144 commit 541dd77: 306 groups, 252 exact numeric, 54 zero compatible, no discrepancies. Official 2024 annual survey notation https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/24/dl/01tyousa06.pdf p2 defines dash as no count; monthly specific applicability remains pending. https://www.mhlw.go.jp/content/10700000/001255014.pdf confirms delayed reporting reflected in submission month. Historic audit uses archived nationwide header and 47 prefecture values; 666 expected groups, execution pending. No adoption.
