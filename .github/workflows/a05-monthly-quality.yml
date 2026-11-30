@@ -1,0 +1,17 @@
+name: A05 monthly quality gate
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/audit_a05_monthly_quality.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/a05/monthly_revision_comparison.csv data/metadata/a05/monthly_symbol_exceptions.csv data/metadata/a05/monthly_quality_gate.json
+          git commit -m 'Audit revision pairs and unresolved symbols'
+          git push origin HEAD:main
