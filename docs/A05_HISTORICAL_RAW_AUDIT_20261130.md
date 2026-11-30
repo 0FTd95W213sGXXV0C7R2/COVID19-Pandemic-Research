@@ -1,0 +1,2 @@
+Recorded JST: 2026/11/30 14:52:02
+Run 46361977220 artifact 15351041171. Independently downloaded ZIP 23052557 bytes SHA256 f5e4a741842f382543f9cfecfca5fd8f58cd9de0e5f4e80d7459d1061b78b377 matches upload. ZIP CRC pass; 228/228 manifest files match bytes and SHA256, 74 HTML, 80 PDF, 38 XLS, 36 XLSX, plus manifest. 74 candidate months, zero acquisition errors. Table content and reuse review pending. Archive workflow registered, not executed. Source example https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/m18/is1810.html . No analytical adoption.
