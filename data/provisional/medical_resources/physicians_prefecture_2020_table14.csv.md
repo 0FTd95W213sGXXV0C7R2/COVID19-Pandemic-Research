@@ -1,0 +1,3 @@
+# Source metadata
+Recorded 2026-11-30T10:15:22 JST
+Source: https://www.mhlw.go.jp/toukei/saikin/hw/ishi/20/dl/R02_toukeihyo.pdf printed page 41 table 14, 2020-12-31. Manual transcription of physician columns only, national and 47 prefectures, workplace geography, persons, not FTE. Male/female columns refer to medical facility workers only. Code 00 national, 01–47 assigned in standard prefecture order. No blank values. Prefecture sums 339623,323700,249878,73822; national 339623,323700,249878,73822; sex subtotal discrepancies 0. City recapitulations excluded. PDF binary, independent cell reconciliation, reuse conditions and prior-year coverage pending. Provisional; no statistical analysis. Previous dataset duplication not checked.
