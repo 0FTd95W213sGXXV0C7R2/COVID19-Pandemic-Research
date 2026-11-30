@@ -1,0 +1,24 @@
+name: A05 workforce independent regeneration
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Regenerate from eight official tables
+        run: python scripts/a05_workforce_independent_regeneration.py
+      - name: Commit regenerated candidate and detailed audit
+        if: always()
+        run: |
+          git config user.name research-bot
+          git config user.email research-bot@users.noreply.github.com
+          for p in data/metadata/a05/workforce_independent_regenerated.csv data/metadata/a05/workforce_independent_regeneration_audit.json; do
+            if [ -f "$p" ]; then git add -f -- "$p"; fi
+          done
+          git diff --cached --quiet || git commit -m "Record A05 independent 2304-cell regeneration audit"
+          git push origin main
