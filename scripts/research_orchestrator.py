@@ -1,4 +1,5 @@
 """Initial offline audit runner; success does not imply dataset acceptance."""
+import time
 import argparse, concurrent.futures, datetime, hashlib, json, pathlib, subprocess, sys, tempfile, os
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
@@ -10,6 +11,9 @@ def digest(p):
         for b in iter(lambda:f.read(1048576),b""): h.update(b)
     return h.hexdigest()
 def hashes(paths): return {p:digest(p) for p in sorted(set(paths))}
+def existing_hashes(paths):
+    try: return hashes(paths)
+    except FileNotFoundError: return None
 def save(data):
     STATE.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.NamedTemporaryFile(mode="w",encoding="utf-8",dir=STATE.parent,delete=False) as f:
@@ -31,12 +35,19 @@ def run(t,old,force):
             if not extra: raise ValueError("No manifest source paths")
             paths+=extra
         d["inputs"]=hashes(paths)
-        if not force and old.get("status") in ("executed","cached") and old.get("inputs")==d["inputs"] and old.get("outputs")==hashes(t["outputs"]):
+        if not force and old.get("status") in ("executed","cached") and old.get("inputs")==d["inputs"] and old.get("outputs") is not None and old.get("outputs")==existing_hashes(t["outputs"]):
             d.update(status="cached",outputs=old["outputs"]);return d
         log=ROOT/"artifacts/research_execution"/(t["id"]+".log")
         log.parent.mkdir(parents=True,exist_ok=True)
-        with log.open("w",encoding="utf-8") as f:
-            p=subprocess.run([sys.executable,t["script"]],stdout=f,stderr=subprocess.STDOUT,timeout=1800)
+        for attempt in range(1,4):
+            d["attempts"]=attempt
+            try:
+                with log.open("a",encoding="utf-8") as f:
+                    p=subprocess.run([sys.executable,t["script"]],stdout=f,stderr=subprocess.STDOUT,timeout=1800)
+                break
+            except (subprocess.TimeoutExpired, BlockingIOError):
+                if attempt==3: raise
+                time.sleep(attempt*2)
         d.update(returncode=p.returncode,log=str(log.relative_to(ROOT)))
         if p.returncode: raise RuntimeError("Nonzero exit; inspect log")
         d.update(status="executed",outputs=hashes(t["outputs"]))
@@ -51,11 +62,25 @@ def main():
     tasks=json.loads((ROOT/"config/research_tasks.json").read_text())["tasks"]
     old=json.loads(STATE.read_text()).get("tasks",{}) if STATE.exists() else {}
     state={"recorded_jst":now(),"tasks":dict(old),"scope":"initial_four_audits","status":"running"}
+    pending={t["id"]:t for t in tasks}
+    if len(pending)!=len(tasks): raise ValueError("Duplicate task ID")
+    known=set(pending)
+    if any(set(t.get("depends_on",[]))-known for t in tasks): raise ValueError("Unknown dependency")
+    done={}
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1,min(args.workers,4))) as ex:
-        futures={ex.submit(run,t,old.get(t["id"],{}),args.force):t["id"] for t in tasks}
-        for f in concurrent.futures.as_completed(futures):
-            d=f.result();state["tasks"][d["id"]]=d;state["recorded_jst"]=now();save(state);print(d["id"],d["status"],flush=True)
-    state["status"]="failed_tasks_present" if any(state["tasks"][t["id"]]["status"]=="failed" for t in tasks) else "execution_complete"
+        while pending:
+            ready=[t for t in pending.values() if set(t.get("depends_on",[]))<=done.keys()]
+            if not ready: raise ValueError("Dependency cycle")
+            futures={}
+            for t in ready:
+                k=t["id"];del pending[k]
+                if any(done[x]["status"] not in ("executed","cached") for x in t.get("depends_on",[])):
+                    done[k]={"id":k,"status":"blocked","finished_jst":now()}
+                else: futures[ex.submit(run,t,old.get(k,{}),args.force)]=k
+            for f in concurrent.futures.as_completed(futures):
+                d=f.result();done[d["id"]]=d;state["tasks"].update(done);state["recorded_jst"]=now();save(state);print(d["id"],d["status"],flush=True)
+            state["tasks"].update(done);save(state)
+    state["status"]="execution_complete" if all(d["status"] in ("executed","cached") for d in done.values()) else "failed_tasks_present"
     save(state)
     return int(state["status"]=="failed_tasks_present")
 if __name__=="__main__": sys.exit(main())
