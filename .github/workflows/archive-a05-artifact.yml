@@ -25,6 +25,6 @@ jobs:
           printf 'Source: e-Stat https://www.e-stat.go.jp/dbview?sid=0002013827 and https://www.e-stat.go.jp/dbview?sid=0002013844\nOriginal acquisition: 2026-11-30 13:16:49 JST (artifact creation)\nArchived: %s\nRaw archive; analytical adoption pending.\n' "$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M:%S JST')" > data/raw/a05/2020/README.txt
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/raw/a05/2020/estat-a05-raw-46352148875.zip data/raw/a05/2020/README.txt
+          git add -f data/raw/a05/2020/estat-a05-raw-46352148875.zip data/raw/a05/2020/README.txt
           git commit -m 'Archive verified A05 original artifact'
           git push origin HEAD:main
