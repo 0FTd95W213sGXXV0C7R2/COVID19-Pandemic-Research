@@ -1,0 +1,22 @@
+name: A05 official source batch
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python scripts/a05_official_source_batch.py
+      - run: |
+          git config user.name research-bot
+          git config user.email research-bot@users.noreply.github.com
+          git add data/metadata/a05/official_source_batch_audit.json
+          if [ -d data/raw/a05/workforce/official_sources ]; then
+            find data/raw/a05/workforce/official_sources -type f -exec git add -f -- {} +
+          fi
+          git diff --cached --quiet || git commit -m "Record A05 official source batch audit"
+          git push origin main
