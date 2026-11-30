@@ -1,0 +1,35 @@
+name: A05 catalog reduce
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  reduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import json,pathlib,re,datetime
+          from urllib.parse import urlparse,parse_qs
+          p=pathlib.Path("data/metadata/a05")
+          d=json.loads((p/"workforce_deep_catalog.json").read_text())
+          out={}
+          for t in d["results"]:
+              for l in t["links"]:
+                  q=parse_qs(urlparse(l["url"]).query)
+                  sid=(q.get("stat_infid") or q.get("statInfId") or [""])[0]
+                  if not sid:continue
+                  k=(t["year"],sid)
+                  v=out.setdefault(k,{"year":t["year"],"id":sid,"labels":set(),"contexts":set()})
+                  v["labels"].add(l["label"]);v["contexts"].add(l["context"])
+          rows=[dict(v,labels=sorted(v["labels"]),contexts=sorted(v["contexts"])) for v in out.values()]
+          selected=[v for v in rows if re.search("住所地|医療施設従事医師|主たる業務",str(v["labels"])+str(v["contexts"]))]
+          (p/"workforce_catalog_unique.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+          (p/"workforce_catalog_targets.json").write_text(json.dumps({"recorded_jst":datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),"unique":len(rows),"targets":selected,"status":"candidate"},ensure_ascii=False,indent=2))
+          print("unique",len(rows),"targets",len(selected))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/a05/workforce_catalog_unique.json data/metadata/a05/workforce_catalog_targets.json
+          git commit -m 'Deduplicate existing workforce catalog'
+          git push origin HEAD:main
