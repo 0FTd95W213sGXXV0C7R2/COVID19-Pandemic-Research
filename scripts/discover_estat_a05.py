@@ -5,10 +5,10 @@ from datetime import datetime, timezone, timedelta
 # Official specification: https://www.e-stat.go.jp/api/api-info/e-stat-manual3-0
 out = Path("artifacts/a05-catalog")
 out.mkdir(parents=True, exist_ok=True)
-records, manifest = [], []
+records, manifest, duplicates = [], [], []
 key = os.environ["ESTAT_APP_ID"]
 for year in range(2017, 2025):
-    pos, seen, count = 1, set(), 0
+    pos, seen, count = 1, {}, 0
     while True:
         params = dict(appId=key, statsCode="00450021", surveyYears=str(year), limit=500, startPosition=pos)
         try:
@@ -31,8 +31,9 @@ for year in range(2017, 2025):
         for t in tables:
             sid = t["@id"]
             if sid in seen:
-                raise RuntimeError(f"Duplicate ID in {year}: {sid}")
-            seen.add(sid)
+                duplicates.append(dict(year=year, stats_id=sid, position=pos, identical=seen[sid]==t))
+            else:
+                seen[sid]=t
             title = json.dumps(t.get("TITLE", ""), ensure_ascii=False)
             records.append(dict(query_year=year, stats_id=sid, title=title, survey_date=t.get("SURVEY_DATE",""), candidate=any(w in title for w in ("病院","病床","診療所","施設")), url="https://www.e-stat.go.jp/dbview?sid="+sid))
         count += len(tables)
@@ -49,4 +50,6 @@ with (out / "catalog.csv").open("w",encoding="utf-8",newline="") as f:
     writer.writeheader()
     writer.writerows(records)
 (out / "manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
+(out / "duplicates.json").write_text(json.dumps(duplicates,ensure_ascii=False,indent=2),encoding="utf-8")
+print(f"Duplicate occurrences: {len(duplicates)}")
 print(f"Catalog entries: {len(records)}; candidate flag is preliminary only.")
