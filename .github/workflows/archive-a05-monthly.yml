@@ -1,0 +1,30 @@
+name: Archive A05 monthly
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify original archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data/raw/a05/monthly
+          target=data/raw/a05/monthly/estat-a05-monthly-46359877992.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/15349473257/zip > "$target"
+          echo "0ec974bcc007dd38c129b851ef52bea083609f2e1331d3091fc29911231670a9  $target" | sha256sum -c -
+          unzip -t "$target"
+          printf 'Source: https://www.e-stat.go.jp/dbview?sid=0004011640\nOriginal acquisition: 2026-11-30 14:29:26 JST (artifact creation)\nArchived: %s\nRaw archive; analytical adoption pending.\n' "$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M:%S JST')" > data/raw/a05/monthly/README.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/a05/monthly/estat-a05-monthly-46359877992.zip data/raw/a05/monthly/README.txt
+          git commit -m 'Archive verified A05 monthly'
+          git push origin HEAD:main
