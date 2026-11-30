@@ -1,0 +1,3 @@
+# C05 adjustment cell match
+Recorded 2026-11-30T09:33:12 JST
+Direct local Python csv/zipfile comparison of kakei_adjustment_v2.csv against batch_20261130_091719.zip exported CSVs. 34788 rows, 34788 unique (sheet,source_row,source_column), zero mismatches in (cell_type,value). All 1420 type-1 values are literal '-'; meaning not yet established. Blank item codes: 臨時収入・賞与 144, 非耐久財 144. This verifies output against exported cells, not extraction completeness or original XLS. No imputation or analysis. Source https://www.stat.go.jp/data/kakei/longtime/index.html . Data https://drive.google.com/file/d/1-HB1HxJr8HNvvH_s27yAADTtdYTxWk6z/view .
