@@ -1,0 +1,30 @@
+name: Archive A05 annual tables
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify original archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data/raw/a05/annual
+          target=data/raw/a05/annual/estat-a05-annual-46355050132.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/15347852275/zip > "$target"
+          echo "0b52d71d81f30e67d2232a06b9c7f0ad1c7be60f89de14cbbb731623b9d4171c  $target" | sha256sum -c -
+          unzip -t "$target"
+          printf 'Source: e-Stat getMetaInfo/getStatsData; data/metadata/a05_annual_candidate_crosswalk.csv\nOriginal acquisition: 2026-11-30 13:47:56 JST (artifact creation)\nArchived: %s\nRaw archive; analytical adoption pending.\n' "$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M:%S JST')" > data/raw/a05/annual/README.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/a05/annual/estat-a05-annual-46355050132.zip data/raw/a05/annual/README.txt
+          git commit -m 'Archive verified A05 annual tables'
+          git push origin HEAD:main
