@@ -1,0 +1,2 @@
+Recorded JST: 2026/11/30 13:58:47
+Source: artifact 15348487294 audit.json. Executed local Python audit: 3903 category definitions across 24 tables; zero duplicate NFKC+strip labels within each axis. All 24 tables have exactly 47 level-2 definitions with parent 00100, and all 47 codes observed. This is coverage, not definition equivalence. Code crosswalk, notes, denominator and adoption pending. No statistical analysis.
