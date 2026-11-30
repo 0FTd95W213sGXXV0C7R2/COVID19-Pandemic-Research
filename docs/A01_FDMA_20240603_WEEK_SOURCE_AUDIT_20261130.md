@@ -90,3 +90,18 @@
 - GitHub main登録後、ファイルを再取得して7週×52本部＝364行を確認。
 - **2024年度（2024-04-08～2025-03-30）51週中、17週を暫定転記、残り34週。**
 - PDF原本バイナリ保存・SHA256・独立全セル照合・消防本部名OCR表記の精査・版管理は未完。ここで行ったのはPDFテキスト抽出と公表総計の整合性確認のみ。正式採用・率計算・統計分析は未実施。
+
+## 2026-11-30T22:08:43.607+09:00 JST：2024年8月5日～9月22日分・7週追加（7週バッチ2回目）
+- 新規CSV：`data/provisional/fdma/a01_20240805_20240916_seven_week_pdf_text.csv`。
+- 7週×52消防本部×6指標＝364消防本部週・2,184値を一次PDFテキストから暫定転記し、週別公表合計42列中42列が完全一致。
+- 週別[搬送困難今回,前週,前年同期,救急出動今回,前週,前年同期]と原PDF：
+- 2024-08-05: [3902,4000,5273,74939,78678,77513] / https://www.fdma.go.jp/disaster/coronavirus-situ/items/r6/coronavirus_kekka_r60805.pdf
+- 2024-08-12: [3637,3902,5357,72760,74939,76713] / https://www.fdma.go.jp/disaster/coronavirus-situ/items/r6/coronavirus_kekka_r60812.pdf
+- 2024-08-19: [3117,3637,5356,69821,72760,75301] / https://www.fdma.go.jp/disaster/coronavirus-situ/items/r6/coronavirus_kekka_r60819.pdf
+- 2024-08-26: [2341,3117,4710,62548,69821,72366] / https://www.fdma.go.jp/disaster/coronavirus-situ/items/r6/coronavirus_kekka_r60826.pdf
+- 2024-09-02: [2439,2341,4312,65068,62548,68523] / https://www.fdma.go.jp/disaster/coronavirus-situ/items/r6/coronavirus_kekka_r60902.pdf
+- 2024-09-09: [2552,2439,4349,65305,65068,69952] / https://www.fdma.go.jp/disaster/coronavirus-situ/items/r6/coronavirus_kekka_r60909.pdf
+- 2024-09-16: [2654,2552,4154,64376,65305,67611] / https://www.fdma.go.jp/disaster/coronavirus-situ/items/r6/coronavirus_kekka_r60916.pdf
+- GitHubへ登録したCSVの再取得結果は7週各52行・全364行。
+- 2024年度2024-04-08～2025-03-30の51週に対する暫定転記は24週／51週。**残27週**。次バッチは2024-09-23開始週から7週。
+- PDF原本バイナリSHA256、PDF画面での独立原セル検査、消防本部名のOCR文字化け・正規化、版と訂正履歴、利用条件の確認は未完。PDF抽出値の公表合計との一致を正式採用や分析の許可と解釈しない。比率・推測統計・政策評価は未着手。
