@@ -1,0 +1,2 @@
+Recorded JST: 2026/11/30 13:51:19
+Run 46355717877 artifact 15348342130 upload successful, 9 files, 268167 bytes, reported SHA256 e5fd9d77aa1789636c6cb7b52c9347754d766191e28058f746a6bcf359bd01db. Official catalog https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003300547 rechecked: 2017 E39, displayed 68913 cells. Actual cell count and independent hash verification pending; archive workflow prepared. Crosswalk updated; annual bulk script retains historical 20-table assumption and requires revision before rerun. No analytical adoption.
