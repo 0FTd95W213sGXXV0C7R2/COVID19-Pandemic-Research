@@ -1,0 +1,3 @@
+# Source and limitations
+2026-11-30T10:07:16 JST
+Source: https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040115205 (2023-08-08), PDF text lines 19–63 and 136–146. 47 rows, 470 values in units of 10,000 persons. Triangle marks transcribed as minus signs. Table 1 male/female counts and total/male/female published year-on-year changes; table 2 total counts for 2019Q2/2020Q2. Counts and differences must not be combined. Other category is short-hours employed other minus short-hours actually working other; not an exhaustive residual. Rounded figures not forced to sum. PDF page screenshot failed (cache miss); no binary hash. Manually transcribed, needs independent check. 15 continuous quarters not yet covered. Provisional only; no analysis.
