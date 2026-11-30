@@ -43,7 +43,7 @@ jobs:
       - name: Capture selected official PDFs and independent raw binary hashes
         env:
           FDMA_START: ${{ inputs.start || '' }}
-          FDMA_COUNT: ${{ inputs.count || '7' }}
+          FDMA_COUNT: ${{ inputs.count || '2' }}
         run: |
           START="${FDMA_START:-$(cat data/requests/a01_fdma_pdf_batch_start.txt)}"
           echo "FDMA batch start: $START"
