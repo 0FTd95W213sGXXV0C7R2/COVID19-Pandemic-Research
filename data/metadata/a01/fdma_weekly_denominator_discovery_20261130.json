@@ -1,0 +1,69 @@
+{
+  "recorded_jst": "2026-11-30T21:34:31.505+09:00",
+  "purpose": "A01 weekly 52-fire-department dispatch denominators: primary-source discovery, no statistical analysis",
+  "official_sources": [
+    {
+      "publisher": "総務省消防庁",
+      "url": "https://www.fdma.go.jp/disaster/coronavirus-situ/items/coronavirus_kekka.pdf",
+      "title": "各消防本部からの救急搬送困難事案に係る状況調査（抽出）の結果（各週比較）",
+      "report_date": "2024-04-09",
+      "reference_week_start": "2024-04-01",
+      "reference_week_end": "2024-04-07",
+      "fields": [
+        "都道府県名",
+        "消防本部名",
+        "搬送困難事案件数:今回/前週/前年同期",
+        "救急出動件数:今回/前週/前年同期"
+      ],
+      "representative_text_extracted_cells": {
+        "all_52_departments": {
+          "transport_difficulty_current": 2680,
+          "ambulance_dispatches_current": 60603,
+          "ambulance_dispatches_previous_week": 63946,
+          "ambulance_dispatches_previous_year_comparator": 57201
+        },
+        "sapporo": {
+          "transport_difficulty_current": 85,
+          "ambulance_dispatches_current": 2015
+        },
+        "tokyo": {
+          "transport_difficulty_current": 1446,
+          "ambulance_dispatches_current": 16402
+        }
+      },
+      "evidence_status": "official PDF table text extracted and inspected via web; original PDF not yet independently downloaded, hashed or transcribed into 52-department table; screenshot retrieval failed and no visual proof is claimed",
+      "acceptance": "candidate_only"
+    },
+    {
+      "publisher": "総務省消防庁",
+      "url": "https://www.fdma.go.jp/disaster/coronavirus-situ/post-1.html",
+      "title": "救急搬送困難事案に係る状況調査について",
+      "description": "Official listing of subsequent weekly reports and 2024-04-04 methodological notice",
+      "evidence_status": "official HTML listing examined",
+      "acceptance": "source_catalog_candidate"
+    },
+    {
+      "publisher": "総務省消防庁",
+      "url": "https://www.fdma.go.jp/disaster/coronavirus/post-1.html",
+      "title": "新型コロナウイルス感染症に伴う救急搬送困難事案に係る状況調査について",
+      "description": "Official source of original 2020-03 to 2025-03 Excel series and reporting context",
+      "evidence_status": "official HTML listing examined and source already stored in repo",
+      "acceptance": "reference"
+    }
+  ],
+  "critical_interpretation": [
+    "The 2024-04-01 reference week's 52-department denominator is present in one primary PDF; full time series of department-week denominators is not yet extracted or verified.",
+    "The original 2020-2025 Excel workbook contains difficulty cases and is not automatically a matching weekly dispatch count dataset.",
+    "The 2024-04-01 Excel header printed end date anomaly (2024-04-08) must be checked against 2024-04-01 to 2024-04-07 in the PDF. Do not silently rewrite source header.",
+    "52 departments form a restricted observation population, not all departments in Japan. Annual national dispatches cannot be used as department-week denominators.",
+    "No denominator imputation or rate calculation allowed until source-level crosswalk, source rights, version and cell reconciliation pass."
+  ],
+  "next_actions": [
+    "Download and hash the official PDF at fixed URL and check title/date/department rows/aggregate against original week and report revision.",
+    "Enumerate weekly PDF publication links by year from official pages and identify exact source weeks, noting missing weeks and revised releases.",
+    "Extract each official PDF's dispatch counts by department and week, recording original PDF page, table cell or text location, and SHA256; reconcile 52-department total.",
+    "Join only after exact department name and calendar week matching and documentation of changed reporting scheme; keep incomplete intervals hold."
+  ],
+  "stage": "candidate_source_identified_not_acquired_as_normalized_denominator",
+  "analysis_authorized": false
+}
