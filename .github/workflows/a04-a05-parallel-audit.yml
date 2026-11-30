@@ -1,0 +1,41 @@
+name: A04 A05 parallel audit
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/audit_a04_gmis_reuse.py
+      - run: |
+          python - <<'PY'
+          import csv,io,re,unicodedata,zipfile,pathlib,json,datetime
+          p=pathlib.Path("data/raw/a05/workforce")
+          with zipfile.ZipFile(p/"physician-2024-15355800761.zip") as z: b=z.read("physician2024.csv")
+          result=[]
+          for y,raw,cols in [(2024,b,(2,3)),(2022,(p/"physician-2022-000040155751.csv").read_bytes(),(3,4))]:
+              rows=list(csv.reader(io.StringIO(raw.decode("cp932"))))
+              found={}
+              for row in rows[6:]:
+                  if not row:continue
+                  s=unicodedata.normalize("NFKC",row[0]).strip()
+                  m=re.fullmatch(r"([0-9]{2})([^0-9]+)",s)
+                  if not m:continue
+                  k=int(m[1])
+                  if not 1<=k<=47:continue
+                  assert k not in found
+                  found[k]=[int(row[c]) for c in cols]
+              assert set(found)==set(range(1,48))
+              national=[int(rows[5][c]) for c in cols]
+              sums=[sum(v[i] for v in found.values()) for i in range(2)]
+              result.append({"year":y,"regions":len(found),"national":national,"sum":sums,"match":national==sums})
+          pathlib.Path("data/metadata/a05/physician_regional_audit.json").write_text(json.dumps({"recorded_jst":datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),"results":result},indent=2))
+          print(result)
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/mhlw/gmis_bed_candidate_cells.csv data/metadata/mhlw/gmis_reuse_batch_audit.json data/metadata/a05/physician_regional_audit.json
+          git commit -m 'Save A04 and A05 candidate audits'
+          git push origin HEAD:main
