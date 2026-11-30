@@ -1,0 +1,2 @@
+Recorded JST: 2026/11/30 15:26:09
+Verified official page https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/m21/is2112.html : December 2021 month-end preliminary survey, published 2022-03-03, table 3 prefectural facilities and beds, Excel download link. Archived workbook identity still pending. Official terms https://www.mhlw.go.jp/chosakuken/index.html : PDL1.0 applies unless otherwise specified; attribution and processing disclosure required; logos and separately licensed content excluded. Individual archive exceptions remain pending. No adoption or statistical analysis.
