@@ -1,0 +1,2 @@
+記録日時 JST: 2026/11/30 14:16:25
+Inputs population_candidate.csv blob e301d6e7a9c8825e4d9029ba91d77c159c781e82, category_crosswalk.csv blob f93412c251bc58353d6cd7f5950e7e7b10ca885c. Direct year/code join: 0/1128. NFKC, trim, remove prefecture suffix 県/府, 東京 normalization, retain 北海道. Year/name match: 1128/1128; unique year/series/axis/facility code 1128. Output data/metadata/a05/population_region_crosswalk.csv. Candidate mapping only; denominator vintage and notes unresolved. No statistical analysis.
