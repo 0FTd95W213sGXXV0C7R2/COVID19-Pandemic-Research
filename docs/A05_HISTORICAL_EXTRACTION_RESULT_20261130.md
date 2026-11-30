@@ -1,0 +1,2 @@
+JST 2026/11/30 15:13:52
+Run 46364337737: 74 unique region layouts, 31302 raw cells, commit 7367f14. Inspected all 74 headers from historical_t3_region_audit.json: seven layout variants, same nine series; 2021-12 header date blank. Official source https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/m17/is1701.html identifies T3 and month-end approximate counts, published 2017-03-24. Normalization candidate only; corrections and comparability pending.
