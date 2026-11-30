@@ -42,7 +42,7 @@ jobs:
           assert all(x['human_visual_verified']=='false' and x['review_decision']=='PENDING' for x in rows)
           for row in rows:
               binary=Path(row['evidence_png']).read_bytes()
-              assert binary[:8]==b'\\x89PNG\\r\\n\\x1a\\n'
+              assert binary[:8]==bytes([137,80,78,71,13,10,26,10])
               assert hashlib.sha256(binary).hexdigest()==row['evidence_sha256']
           print('125/125 PNGs valid; human visual review remains 0/125')
           PY
