@@ -1,0 +1,3 @@
+# Provenance
+2026-11-30T10:20:41 JST
+Source https://www.mhlw.go.jp/toukei/saikin/hw/ishi/18/dl/toukeihyo.pdf printed p41 PDF page16, table14, lines1491–1538. Manual transcription of all 48 rows × 12 counts, persons, workplace geography, 2018-12-31. City recapitulations excluded. Codes 00 national and 01–47 standard order assigned. Sex columns only for facility subgroup. All 12 prefecture sums equal national values, all 144 sex subtotal checks pass. No empty cells. GitHub readback true. Independent source check, original binary, redistribution and duplicate review pending. Provisional, no analysis.
