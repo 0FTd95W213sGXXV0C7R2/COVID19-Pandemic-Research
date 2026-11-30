@@ -1,0 +1,19 @@
+name: A05 current revision audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/a05_revision_current.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data/metadata/a05/workforce_current_revision_audit.json
+          if test -f data/raw/a05/workforce/revision/000040510343.xlsx; then git add -f data/raw/a05/workforce/revision/000040510343.xlsx; fi
+          git diff --cached --quiet || git commit -m "Record current official revision comparison"
+          git push
