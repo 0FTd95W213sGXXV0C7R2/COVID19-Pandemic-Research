@@ -1,0 +1,18 @@
+name: A05 workforce deep catalog
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests beautifulsoup4
+      - run: python scripts/a05_workforce_deep_catalog.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/a05/workforce_deep_catalog.json
+          git commit -m 'Record detailed official workforce catalog'
+          git push origin HEAD:main
