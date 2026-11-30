@@ -1,0 +1,56 @@
+name: A01 FDMA 2024-FY PDF digital-text cell comparison
+
+on:
+  push:
+    paths:
+      - scripts/a01_fdma_compare_pdf_digital_cells.py
+      - .github/workflows/a01-fdma-pdf-csv-comparison.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: a01-fdma-pdf-csv-comparison
+  cancel-in-progress: false
+
+jobs:
+  compare-cells:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install independent digital PDF parser
+        run: python -m pip install --disable-pip-version-check pymupdf==1.26.5
+      - name: Compare all PDF text cells with 51 weekly provisional CSV tables
+        id: compare
+        continue-on-error: true
+        run: python scripts/a01_fdma_compare_pdf_digital_cells.py
+      - name: Record full comparison results even if some weeks cannot be parsed
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/a01/fdma_2024fy_digital_text_cell_audit_20261130.json data/metadata/a01/fdma_2024fy_digital_text_cell_issues_20261130.csv
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(A01): persist digital PDF text-layer versus provisional CSV cell comparison'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Require all 51 weeks parsed and no numeric cell mismatches
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report=json.loads(Path('data/metadata/a01/fdma_2024fy_digital_text_cell_audit_20261130.json').read_text())
+          c=report['counts']
+          print(c)
+          assert c.get('parsed_weeks',0)==51, 'One or more PDFs could not be parsed; see issue CSV'
+          assert c.get('numeric_compared',0)==15912, 'Numeric cell coverage incomplete'
+          assert c.get('numeric_mismatches',0)==0, 'Numeric mismatches found; see issue CSV'
+          PY
