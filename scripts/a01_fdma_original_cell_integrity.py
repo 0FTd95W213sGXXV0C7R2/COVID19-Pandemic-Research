@@ -25,8 +25,8 @@ def main():
     source_sha=hashlib.sha256(original).hexdigest()
     assert source_sha==meta["source"]["sha256"],"Original workbook SHA256 differs from manifest"
     assert SOURCE.stat().st_size==meta["source"]["bytes"]
-    wb=load_workbook(SOURCE,read_only=True,data_only=True)
-    wb_formula=load_workbook(SOURCE,read_only=True,data_only=False)
+    wb=load_workbook(SOURCE,read_only=False,data_only=True)
+    wb_formula=load_workbook(SOURCE,read_only=False,data_only=False)
     totals=Counter()
     issue_rows=[]
     groups=defaultdict(set)
