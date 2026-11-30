@@ -17,14 +17,19 @@ for year,id in [(2018,'000031860656'),(2022,'000040125252'),(2024,'000040298297'
         else:
             with urllib.request.urlopen('https://www.e-stat.go.jp/stat-search/file-download?statInfId='+id+'&fileKind=1',timeout=35) as f: b=f.read()
         rows=list(csv.reader(io.StringIO(b.decode('cp932'))))
+        path.write_bytes(b)
+        a.update(path=str(path),sha256=hashlib.sha256(b).hexdigest(),headers=rows[:7],sample=rows[7:10])
         header=norm(''.join(c for r in rows[:6] for c in r))
         assert '就業保健師' in header and '准看護師' in header and '人口10万対' in header
-        assert str(year) in header or (year==2018 and '平成30' in header)
-        assert any([norm(c) for c in r[1:9]]==jobs+jobs for r in rows[:7])
+        assert str(year) in header or (year==2018 and '平成30' in header), 'year header'
+        assert any([norm(c).replace('数','') for c in r[1:9]]==jobs+jobs for r in rows[:7]), 'profession header'
         seen=set(); local=[]
         for i,r in enumerate(rows,1):
             if not r: continue
-            name=norm(r[0])
+            name=re.sub(r'^\d{2}', '', norm(r[0]))
+            if name not in regions:
+                matches=[n for n in regions if n.rstrip('県府都')==name]
+                if len(matches)==1: name=matches[0]
             if name not in regions: continue
             code=regions[name]; assert code not in seen; seen.add(code)
             assert len(r)>=9
@@ -37,7 +42,9 @@ for year,id in [(2018,'000031860656'),(2022,'000040125252'),(2024,'000040298297'
             assert sum(Decimal(r[4]) for r in rr if r[1]!='00')==next(Decimal(r[4]) for r in rr if r[1]=='00')
         path.write_bytes(b); out.extend(local)
         a.update(rows=len(local),sha256=hashlib.sha256(b).hexdigest(),path=str(path))
-    except Exception as e: a['error']=repr(e)
+    except Exception as e:
+        import traceback
+        a['error']=traceback.format_exc()
     audits.append(a)
 try:
     local=[]
