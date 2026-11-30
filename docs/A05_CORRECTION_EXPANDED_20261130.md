@@ -1,0 +1,2 @@
+Recorded JST: 2026/11/30 15:17:08
+Supersedes incomplete four-row correction discovery in A05_CORRECTION_CELL_AUDIT_20261130.md. Official PDF https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/08/dl/seigo2_r06.pdf page 2 lines 18–42 and 57–81: 25 months Jan 2022–Jan 2024. CSV data/metadata/a05/national_longterm_beds_corrections.csv. Separate components unchanged in printed table; no direct prefecture overwrite. Page 1 graphic not verified. Current e-Stat table title confirmed at https://www.e-stat.go.jp/dbview?sid=0004011640. Version mapping and adoption pending.
