@@ -1,0 +1,50 @@
+{
+  "tasks": [
+    {
+      "id": "A01-01",
+      "script": "scripts/audit_fdma_weekly_headers.py",
+      "inputs": [
+        "data/raw/fdma/emergency_transport/coronavirus_data.xlsx",
+        "data/audits/fdma/emergency_transport/source_manifest.json"
+      ],
+      "outputs": [
+        "data/audits/fdma/emergency_transport/weekly_header_and_values_audit.json"
+      ]
+    },
+    {
+      "id": "A04-01",
+      "script": "scripts/audit_mhlw_weekly_inpatient_survey.py",
+      "inputs": [
+        "data/metadata/mhlw/weekly_inpatient_survey_manifest.json"
+      ],
+      "manifest": true,
+      "outputs": [
+        "data/audits/mhlw/weekly_inpatient_survey_audit.json"
+      ]
+    },
+    {
+      "id": "A04-02",
+      "script": "scripts/audit_a04_gmis_reuse.py",
+      "inputs": [
+        "data/metadata/mhlw/gmis_all_snapshots_manifest.json"
+      ],
+      "manifest": true,
+      "outputs": [
+        "data/metadata/mhlw/gmis_reuse_batch_audit.json",
+        "data/metadata/mhlw/gmis_bed_candidate_cells.csv"
+      ]
+    },
+    {
+      "id": "A05-01",
+      "script": "scripts/audit_a05_monthly_quality.py",
+      "inputs": [
+        "data/metadata/a05/monthly_integrated_versions_candidate.csv"
+      ],
+      "outputs": [
+        "data/metadata/a05/monthly_quality_gate.json",
+        "data/metadata/a05/monthly_revision_comparison.csv",
+        "data/metadata/a05/monthly_symbol_exceptions.csv"
+      ]
+    }
+  ]
+}
