@@ -1,0 +1,40 @@
+name: A05 workforce repair batch
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import urllib.request,pathlib,hashlib,json,datetime,concurrent.futures,csv,io
+          root=pathlib.Path("data/raw/a05/workforce/recovery");root.mkdir(parents=True,exist_ok=True)
+          def run(t):
+              name,sid,k=t
+              url=f"https://www.e-stat.go.jp/stat-search/file-download?statInfId={sid}&fileKind={k}"
+              d=dict(name=name,id=sid,url=url)
+              try:
+                  with urllib.request.urlopen(url,timeout=40) as r:b=r.read()
+                  assert b and b"<html" not in b[:1000].lower()
+                  p=root/f"{name}_{sid}_{k}.raw";p.write_bytes(b)
+                  d.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),path=str(p),status="raw_candidate")
+                  for enc in ["utf-8-sig","cp932"]:
+                      try:
+                          rows=list(csv.reader(io.StringIO(b.decode(enc))))
+                          d.update(encoding=enc,rows=len(rows),header=rows[:8]);break
+                      except (UnicodeError,csv.Error):pass
+              except Exception as e:d.update(status="error",error=repr(e))
+              return d
+          tasks=[("physician2018","000031889120",k) for k in (0,1)]+[("nursing2018_employment","000031860677",1),("nursing2018_duration","000031860689",1),("nursing2024_fte","000040298314",1),("nursing2024_employment","000040298318",1)]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:results=list(ex.map(run,tasks))
+          pathlib.Path("data/metadata/a05/workforce_recovery_batch.json").write_text(json.dumps({"recorded_jst":datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),"results":results},ensure_ascii=False,indent=2))
+          print([(d["name"],d["status"],d.get("bytes"),d.get("error")) for d in results])
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/a05/workforce_recovery_batch.json
+          git add -f data/raw/a05/workforce/recovery
+          git commit -m 'Archive workforce recovery candidates'
+          git push origin HEAD:main
