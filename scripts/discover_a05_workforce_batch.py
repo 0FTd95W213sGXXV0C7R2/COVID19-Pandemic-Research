@@ -7,12 +7,20 @@ tasks=[(code,y) for code,ys in [("00450026",[2018,2020,2022,2024]),("00450027",[
 def run(t):
  code,y=t
  try:
-  r=requests.get(base,params={"appId":app,"statsCode":code,"surveyYears":str(y),"limit":1000},timeout=60);r.raise_for_status()
-  d=r.json()["GET_STATS_LIST"]; result=d["RESULT"]
-  if str(result["STATUS"])!="0":raise ValueError(str(result))
-  info=d.get("DATALIST_INF",{})
-  tables=info.get("TABLE_INF",[])
-  if isinstance(tables,dict):tables=[tables]
+  tables=[]
+  start=1
+  while True:
+   r=requests.get(base,params={"appId":app,"statsCode":code,"surveyYears":str(y),"limit":1000,"startPosition":start},timeout=60);r.raise_for_status()
+   d=r.json()["GET_STATS_LIST"]; result=d["RESULT"]
+   if str(result["STATUS"])!="0":raise ValueError(str(result))
+   info=d.get("DATALIST_INF",{})
+   batch=info.get("TABLE_INF",[])
+   if isinstance(batch,dict):batch=[batch]
+   tables.extend(batch)
+   nxt=info.get("RESULT_INF",{}).get("NEXT_KEY")
+   if not nxt:break
+   if int(nxt)<=start:raise ValueError("non advancing pagination")
+   start=int(nxt)
   return {"code":code,"year":y,"status":"catalog_only","total":info.get("NUMBER"),"tables":tables}
  except Exception as e:return {"code":code,"year":y,"status":"error","error":str(e).replace(app,"[redacted]")}
 with ThreadPoolExecutor(max_workers=6) as ex: rows=list(ex.map(run,tasks))
