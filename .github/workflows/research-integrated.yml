@@ -1,0 +1,48 @@
+name: Integrated research audit
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Re-run unchanged audits
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: research-integrated
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install openpyxl==3.1.5
+      - run: python -m py_compile scripts/research_orchestrator.py
+      - name: Run audits
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          if [ "$FORCE" = "true" ]; then
+            python scripts/research_orchestrator.py --force
+          else
+            python scripts/research_orchestrator.py
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-audit-results
+          path: |
+            artifacts/research_execution/
+            data/metadata/research_execution_state.json
+            data/audits/fdma/emergency_transport/
+            data/audits/mhlw/weekly_inpatient_survey_audit.json
+            data/metadata/mhlw/gmis_reuse_batch_audit.json
+            data/metadata/mhlw/gmis_bed_candidate_cells.csv
+            data/metadata/a05/monthly_quality_gate.json
+            data/metadata/a05/monthly_revision_comparison.csv
+            data/metadata/a05/monthly_symbol_exceptions.csv
+          retention-days: 7
