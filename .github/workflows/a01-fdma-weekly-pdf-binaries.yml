@@ -71,7 +71,8 @@ jobs:
           cp artifacts/a01_fdma_pdf_raw/manifest.json "$MANIFEST"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$RAW_DIR" "$MANIFEST"
+          git add -f "$RAW_DIR"/fdma_*.pdf
+          git add -f "$MANIFEST"
           if ! git diff --cached --quiet; then
             git commit -m "archive(A01): retain seven FDMA original PDFs with SHA256 and JST provenance"
             git pull --rebase origin main
