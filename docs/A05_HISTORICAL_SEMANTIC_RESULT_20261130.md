@@ -1,0 +1,2 @@
+Recorded JST: 2026/11/30 15:15:16
+Run 46364942217, commit 19e53fa: 31302 numeric, 74 months, 9 series, 47 prefectures; 73 header dates matched, December 2021 missing. Official publication https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/m21/is2112.html explicitly identifies December 2021 month-end preliminary counts, published 2022-03-03, and lists prefectural table 3. Date supported by publication metadata, not workbook header. Corrections, current e-Stat comparability and reuse still pending. No adoption or analysis.
