@@ -1,0 +1,3 @@
+# Provenance
+Recorded 2026-11-30T10:22:43 JST
+Source: https://www.mhlw.go.jp/toukei/saikin/hw/ishi/20/dl/R02_toukeihyo.pdf printed p41, PDF page16, extracted lines1521–1568. Manual transcription from retrieved PDF text. 48 rows, 8 indicators, persons, workplace geography, 2020-12-31. Sex columns refer only to facility subgroup. Codes 00 national, 01–47 assigned standard order. City recapitulations excluded. All eight sums and 96 sex subtotals match. No blanks. Original binary, independent second transcription, reuse and duplication review pending. Provisional, no statistical analysis. CSV readback true.
