@@ -1,0 +1,5 @@
+# C02/C05 archive storage and scope
+Recorded 2026-11-30T09:26:30 JST
+Archive: https://drive.google.com/file/d/1lW6tmCvstvom4jauMIqSHBRrSiXGReBd/view
+Local SHA256 d21e59711cbce6f2fd64e1877d38bab58f723806f7edcdcf624226ca4f2ddbbb; 957883 bytes; 29 members; CRC passed. Drive upload success; remote byte hash not checked.
+Inspected all 20 household exported CSV headers: adjustment amounts 4 sheets (2018 monthly, new/old household book, two-plus and worker households); growth 6 monthly, 4 quarterly, 6 annual sheets, all 2018–2019. These are baseline survey-change auxiliary materials, not pandemic observations. Monthly/quarterly headers row 12, year row 10; annual year row 10. Data starts row 14, period columns start 11 for two-plus and 17 for worker/nonworker. Labels spread across columns 9–15 in worker tables; preserve coordinates and hierarchy. No independent XLS extraction or full normalization performed this turn. Source https://www.stat.go.jp/data/kakei/longtime/index.html and https://www.e-stat.go.jp/stat-search/files?stat_infid=000031831358 . No analysis.
