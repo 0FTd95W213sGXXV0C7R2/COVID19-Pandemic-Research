@@ -28,7 +28,7 @@ for year,id in [(2018,'000031860656'),(2022,'000040125252'),(2024,'000040298297'
             if not r: continue
             name=re.sub(r'^\d{2}', '', norm(r[0]))
             if name not in regions:
-                matches=[n for n in regions if n.rstrip('県府都')==name]
+                matches=[n for n in regions if n[:-1]==name and n[-1] in '県府都']
                 if len(matches)==1: name=matches[0]
             if name not in regions: continue
             code=regions[name]; assert code not in seen; seen.add(code)
