@@ -1,0 +1,3 @@
+# Provisional source record
+Recorded 2026-11-30T12:44:15.292 JST
+Source https://www.mhlw.go.jp/toukei/saikin/hw/eisei/20/dl/gaikyo.pdf summary table 1; full table transcription from official Tokyo mirror https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/20sannkou1eiseigyousei . 48 rows, eight indicators, persons and FTE separately. Codes assigned in printed prefecture order (00 national). Prefecture sum minus national: 0, 0, 0, 0, 0, 0, 0, 0 in column order. No imputation. Updated e-Stat table https://www.e-stat.go.jp/stat-search/files?stat_infid=000032156320 dated 2023-02-01 not reconciled. Original binary, independent transcription, reuse and duplicates pending. No formal adoption or analysis. CSV readback true.
