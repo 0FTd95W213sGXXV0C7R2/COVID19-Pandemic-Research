@@ -1,0 +1,3 @@
+# C05 split/master reconciliation
+2026-11-30T10:13:49 JST
+Actual container execution using Python csv.DictReader: 20 local split CSVs and master kakei_adjustment_v2.csv each contain 34788 unique (sheet, source_row, source_column) keys. Missing 0, extra 0, full row differences 0. Numeric type 33368, text type 1420. All 20 calculated local git blob SHA1 match previously recorded remote IDs in C05_ADJUSTMENT_BLOB_VERIFICATION.md (not fresh remote fetch). This confirms split/master equivalence, not independent XLS validity. xlrd absent. e-Stat 0003024374 web fetch timed out. No new acquisition or adoption. Source https://www.stat.go.jp/data/kakei/longtime/index.html .
