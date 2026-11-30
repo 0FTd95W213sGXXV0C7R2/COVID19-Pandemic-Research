@@ -1,0 +1,3 @@
+# C05 adjustment GitHub registration
+Recorded 2026-11-30T09:44:01 JST
+All 20 files fetched from main at data/provisional/economy/adjustments/. Amount rows 1476,1956,1476,1956; growth rows 2952,2952,3912,3912,3912,3912,984,984,1304,1304,246,246,326,326,326,326. Total 34788. All headers identical. Growth 05 initially 404 then create returned 422 existing file; subsequent fetch succeeded and matched Drive transfer text exactly (3912 rows). All files present; full remote byte hash and independent XLS verification remain pending. Hyphen semantics unresolved. Provisional only. Source https://www.stat.go.jp/data/kakei/longtime/index.html . No statistical analysis.
