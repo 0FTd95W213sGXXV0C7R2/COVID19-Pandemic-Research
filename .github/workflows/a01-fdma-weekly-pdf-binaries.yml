@@ -5,6 +5,7 @@ on:
     paths:
       - scripts/a01_fdma_capture_weekly_pdf_binaries.py
       - .github/workflows/a01-fdma-weekly-pdf-binaries.yml
+      - data/requests/a01_fdma_pdf_batch_start.txt
   workflow_dispatch:
     inputs:
       start:
@@ -20,7 +21,7 @@ on:
         options: ['1', '2', '3', '4', '5', '6', '7']
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: a01-fdma-pdf-raw-${{ github.ref }}-${{ inputs.start || 'initial' }}
@@ -41,13 +42,41 @@ jobs:
         run: python -m pip install --disable-pip-version-check pypdf==5.9.0
       - name: Capture selected official PDFs and independent raw binary hashes
         env:
-          FDMA_START: ${{ inputs.start || '2024-04-08' }}
+          FDMA_START: ${{ inputs.start || '' }}
           FDMA_COUNT: ${{ inputs.count || '7' }}
         run: |
+          START="${FDMA_START:-$(cat data/requests/a01_fdma_pdf_batch_start.txt)}"
+          echo "FDMA batch start: $START"
           python scripts/a01_fdma_capture_weekly_pdf_binaries.py \
-            --start "$FDMA_START" \
+            --start "$START" \
             --count "$FDMA_COUNT" \
             --out artifacts/a01_fdma_pdf_raw
+      - name: Permanently archive validated source PDFs and manifest into main
+        if: success()
+        env:
+          FDMA_START: ${{ inputs.start || '' }}
+        run: |
+          START="${FDMA_START:-$(cat data/requests/a01_fdma_pdf_batch_start.txt)}"
+          RAW_DIR=data/raw/fdma/weekly_pdf_2024fy
+          MANIFEST="data/metadata/a01/fdma_2024fy_pdf_binary_manifest_$(echo "$START" | tr -d '-').json"
+          mkdir -p "$RAW_DIR" data/metadata/a01
+          for pdf in artifacts/a01_fdma_pdf_raw/fdma_*.pdf; do
+            target="$RAW_DIR/$(basename "$pdf")"
+            if test -f "$target" && ! cmp -s "$pdf" "$target"; then
+              echo "::error::Existing archived source is different: $target"
+              exit 1
+            fi
+            cp "$pdf" "$target"
+          done
+          cp artifacts/a01_fdma_pdf_raw/manifest.json "$MANIFEST"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$RAW_DIR" "$MANIFEST"
+          if ! git diff --cached --quiet; then
+            git commit -m "archive(A01): retain seven FDMA original PDFs with SHA256 and JST provenance"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
       - name: Preserve PDFs and per-week SHA256 manifest as workflow artifact
         if: always()
         uses: actions/upload-artifact@v4
