@@ -1,0 +1,17 @@
+name: Normalize A05 historical T3 candidates
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/normalize_a05_historical_t3.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/a05/historical_t3_normalized_candidate.csv data/metadata/a05/historical_t3_semantic_audit.json
+          git commit -m 'Normalize nine historical T3 series and audit date labels'
+          git push origin HEAD:main
