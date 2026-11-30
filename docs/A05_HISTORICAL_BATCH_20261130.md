@@ -1,0 +1,2 @@
+Recorded JST: 2026/11/30 14:42:19
+74 candidate months, four workers, source links verified for two examples: https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/m17/is1712.html and https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/m18/is1806.html . Other URL patterns unverified. Submission-month limitation: https://www.mhlw.go.jp/toukei/list/dl/79-1c_20241122.pdf . Workflow pending execution; raw candidates only, no adoption or analysis.
