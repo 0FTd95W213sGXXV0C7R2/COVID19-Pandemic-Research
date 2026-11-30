@@ -1,0 +1,21 @@
+name: A05 nursing totals integration
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/a05_nursing_totals.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          for f in data/raw/a05/workforce/nursing_totals/*.csv; do
+            if [ -f "$f" ]; then git add -f -- "$f"; fi
+          done
+          git add -- data/metadata/a05/nursing_integrated_candidate.csv data/metadata/a05/nursing_integration_audit.json
+          git diff --cached --quiet || git commit -m "Integrate nursing totals with source provenance"
+          git push
