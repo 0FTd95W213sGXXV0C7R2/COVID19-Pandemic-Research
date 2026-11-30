@@ -1,0 +1,30 @@
+name: Archive A05 T14
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify original archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data/raw/a05/2020/t14
+          target=data/raw/a05/2020/t14/estat-a05-t14-46354563028.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/15347726652/zip > "$target"
+          echo "177e7fc5589431575034aaed453ae2dc72844bfa2db9f43fe3512ca010bb1b19  $target" | sha256sum -c -
+          unzip -t "$target"
+          printf 'Source: https://www.e-stat.go.jp/dbview?sid=0002013834\nOriginal acquisition: 2026-11-30 13:39:00 JST (artifact creation)\nArchived: %s\nRaw archive; analytical adoption pending.\n' "$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M:%S JST')" > data/raw/a05/2020/t14/README.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/a05/2020/t14/estat-a05-t14-46354563028.zip data/raw/a05/2020/t14/README.txt
+          git commit -m 'Archive verified A05 T14'
+          git push origin HEAD:main
