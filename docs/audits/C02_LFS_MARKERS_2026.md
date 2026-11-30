@@ -1,0 +1,3 @@
+# C02 LFS definitions
+Recorded 2026-11-30T09:53:08 JST
+Official September 2026 bulletin https://www.stat.go.jp/data/roudou/sokuhou/tsuki/pdf/gaiyou.pdf p6 defines 0 below display unit, dash no applicable value, ellipsis not surveyed/tabulated/calculated, asterisk ratio not calculated due to small denominator. JSIC revision 14 applied January 2026. Retain distinct markers. Table 2 employment status is a candidate for absence counts; actual columns and historical coverage not verified. Existing acquisition script retrieved from main; does not yet cover additional listings. No new raw acquisition or analysis this turn.
