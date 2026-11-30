@@ -1,0 +1,3 @@
+# C05 adjustment coverage
+Recorded 2026-11-30T09:34:47 JST
+Actual local Python csv/zipfile check: expected coordinate set independently selected from exported sheets, row >=14 and columns >=11 with year/month labels in row 10 or 12. Compared against kakei_adjustment_v2.csv. Amount sheets 1476,1956,1476,1956; growth sheets 2952,2952,3912,3912,3912,3912,984,984,1304,1304,246,246,326,326,326,326. Total 34788; missing 0, extra 0. Scope: nonempty exported period cells only; not independent XLS extraction. Marker '-' semantics unresolved. Source https://www.stat.go.jp/data/kakei/longtime/index.html . No analysis.
