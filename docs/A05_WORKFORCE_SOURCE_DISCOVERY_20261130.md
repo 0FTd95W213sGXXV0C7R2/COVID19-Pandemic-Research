@@ -1,0 +1,2 @@
+記録日時: 2026/11/30 15:57:26 JST
+2024医師統計表9 https://www.mhlw.go.jp/toukei/saikin/hw/ishi/24/dl/R06_toukeihyo.pdf 確認。全国届出医師347772、医療施設従事331092。北海道13633、13040。単位人、従業地、2024-12-31。調査定義 https://www.mhlw.go.jp/toukei/saikin/hw/ishi/24/dl/R06_toukei.pdf 、隔年 https://www.mhlw.go.jp/toukei/saikin/hw/ishi/24/dl/R06_2houdou.pdf 。対象2018,2020,2022,2024（他年補間なし）。全地域原表取得・既存ファイル照合未完了。看護職は衛生行政報告例隔年報候補、原表未確認。出典一覧 https://www.mhlw.go.jp/toukei/itiran/index.html 。採用・分析なし。
