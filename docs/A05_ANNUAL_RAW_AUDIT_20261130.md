@@ -1,0 +1,2 @@
+Recorded JST: 2026/11/30 13:48:38
+Run 46355050132 artifact 15347852275. Local SHA256 matched 0b52d71d81f30e67d2232a06b9c7f0ad1c7be60f89de14cbbb731623b9d4171c. ZIP test passed; 81 payload hashes matched manifest; 40 completed endpoints, 20 tables, 529508 cells. Prior 2020 count 89526 per prior audit. Semantic equivalence, duplicate/code checks, archival and adoption pending. API reference https://www.e-stat.go.jp/api/api-info/e-stat-manual3-0 (replaceSpChar=0). No analysis.
