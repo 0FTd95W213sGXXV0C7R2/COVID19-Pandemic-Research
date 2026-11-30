@@ -1,0 +1,30 @@
+name: Archive A05 historical monthly
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify original archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data/raw/a05/monthly/historical
+          target=data/raw/a05/monthly/historical/mhlw-a05-historical-46361977220.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/15351041171/zip > "$target"
+          echo "f5e4a741842f382543f9cfecfca5fd8f58cd9de0e5f4e80d7459d1061b78b377  $target" | sha256sum -c -
+          unzip -t "$target"
+          printf 'Source: https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/\nOriginal acquisition: 2026-11-30 14:48:29 JST (artifact creation)\nArchived: %s\nRaw archive; analytical adoption pending.\n' "$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M:%S JST')" > data/raw/a05/monthly/historical/README.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/a05/monthly/historical/mhlw-a05-historical-46361977220.zip data/raw/a05/monthly/historical/README.txt
+          git commit -m 'Archive verified A05 monthly'
+          git push origin HEAD:main
