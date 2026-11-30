@@ -1,0 +1,64 @@
+name: A05 workforce integrity audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit existing raw bytes and prefecture rows
+        run: |
+          python - <<'PY'
+          import csv, hashlib, json, pathlib, re, unicodedata
+          from datetime import datetime, timezone, timedelta
+          root=pathlib.Path('.')
+          manifest=json.loads((root/'data/metadata/a05/workforce_recovery_batch.json').read_text())
+          prefs='北海道 青森 岩手 宮城 秋田 山形 福島 茨城 栃木 群馬 埼玉 千葉 東京 神奈川 新潟 富山 石川 福井 山梨 長野 岐阜 静岡 愛知 三重 滋賀 京都 大阪 兵庫 奈良 和歌山 鳥取 島根 岡山 広島 山口 徳島 香川 愛媛 高知 福岡 佐賀 長崎 熊本 大分 宮崎 鹿児島 沖縄'.split()
+          def norm(s):
+              return re.sub(r'\s+', '', unicodedata.normalize('NFKC',s))
+          def region(s):
+              s=norm(s)
+              if s in ('全国','総数'): return '全国'
+              for p in prefs:
+                  if s==p or (p!='北海道' and s in [p+'県',p+'府',p+'都']): return p
+              return None
+          results=[]
+          for item in manifest['results']:
+              if not item.get('path'): continue
+              b=(root/item['path']).read_bytes()
+              digest=hashlib.sha256(b).hexdigest()
+              a={'path':item['path'],'id':item['id'],'url':item['url'],'bytes':len(b),'sha256':digest,'hash_match':digest==item['sha256'],'size_match':len(b)==item['bytes'],'acceptance':'hold'}
+              try:
+                  rows=list(csv.reader(b.decode(item['encoding']).splitlines()))
+                  a['encoding']=item['encoding']
+                  a['headers']=rows[:min(8,len(rows))]
+                  found={}
+                  for i,row in enumerate(rows):
+                      if row and region(row[0]): found.setdefault(region(row[0]),[]).append((i+1,row))
+                  a['missing_prefectures']=[p for p in prefs if p not in found]
+                  a['duplicate_region_labels']={p:[i for i,r in v] for p,v in found.items() if len(v)>1}
+                  a['national_rows']=found.get('全国',[])
+                  a['region_count']=sum(p in found for p in prefs)
+                  a['column_reconciliation']=[]
+                  if all(len(found.get(p,[]))==1 for p in ['全国']+prefs):
+                      rr=[found[p][0][1] for p in ['全国']+prefs]
+                      for c in range(1,min(map(len,rr))):
+                          vals=[norm(r[c]).replace(',','') for r in rr]
+                          if all(re.fullmatch(r'[0-9]+',v) for v in vals):
+                              n=int(vals[0]); total=sum(map(int,vals[1:]))
+                              a['column_reconciliation'].append({'column_1based':c+1,'national':n,'prefecture_sum':total,'difference':n-total})
+                  a['non_numeric_region_cells']=sorted(set(norm(v) for vs in found.values() for _,r in vs for v in r[1:] if not re.fullmatch(r'[0-9]+(?:\.[0-9]+)?',norm(v).replace(',',''))))
+              except Exception as e: a['error']=repr(e)
+              results.append(a)
+          out=root/'data/metadata/a05/workforce_integrity_audit.json'
+          out.write_text(json.dumps({'recorded_jst':datetime.now(timezone(timedelta(hours=9))).isoformat(),'results':results,'note':'Structural checks only; region labels in first column; decimal reconciliation and semantic acceptance not evaluated.'},ensure_ascii=False,indent=2))
+          PY
+      - name: Save audit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add data/metadata/a05/workforce_integrity_audit.json
+          git commit -m "Audit existing A05 workforce raw integrity"
+          git push
