@@ -138,9 +138,17 @@ checks=[]
 for k,r in new_index.items():
     prev=old_index.get(k)
     numeric=prev is not None and decimal(prev["value"])==decimal(r["value"])
-    provenance=(prev is not None and prev["source_id"]==r["source_id"] and
-                (k[2]=="nursing" and k[0]=="2020" or (prev["source_path"]==r["source_path"] and
-                 prev["source_row"]==r["source_row"] and prev["source_column"]==r["source_column"])))
+    if prev is not None and k[2]=="nursing" and k[0]=="2020":
+        api=json.loads(prev["source_row"])
+        tab=str(250+10*JOBS.index(k[3])+(40 if k[4]=="rate" else 0)).zfill(4)
+        provenance=(prev["source_id"]=="0004026841" and r["source_id"]=="000032156320"
+                    and prev["source_path"]=="data/metadata/a05/nursing_2020_candidate.csv"
+                    and api["@tab"]==tab and api["@area"]==k[1]+"000"
+                    and api["@time"]=="2020000000" and decimal(api["$"])==decimal(r["value"]))
+    else:
+        provenance=(prev is not None and prev["source_id"]==r["source_id"]
+                    and prev["source_path"]==r["source_path"]
+                    and prev["source_row"]==r["source_row"] and prev["source_column"]==r["source_column"])
     checks.append({"key":list(k),"value_equal":numeric,"provenance_equal":provenance} if numeric and provenance else
                   {"key":list(k),"value_equal":numeric,"provenance_equal":provenance,"new":r,"existing":prev})
 summary={"rows":len(checks),"value_matches":sum(c["value_equal"] for c in checks),
