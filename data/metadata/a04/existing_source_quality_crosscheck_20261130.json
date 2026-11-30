@@ -1,0 +1,381 @@
+{
+  "recorded_jst": "2026-11-30T21:20:58.817+09:00",
+  "stage": "A04_existing_audits_cross_checked_no_analysis",
+  "input_paths": [
+    "data/audits/mhlw/gmis_all_snapshots_audit.json",
+    "data/audits/mhlw/weekly_inpatient_survey_audit.json",
+    "data/metadata/mhlw/gmis_reuse_batch_audit.json",
+    "docs/RESEARCH_DATA_ACQUISITION_MASTER_PLAN_20261129.md",
+    "docs/DATA_ACQUISITION_COMPLETION_GATE_20261129.md"
+  ],
+  "input_blob_sha": {
+    "gmis_audit": "1e073ffa1312144d128ab951343adace83162ade",
+    "weekly_audit": "bdaf1eb214f2763cf0b95ec358a095b7e38b7412"
+  },
+  "gmis": {
+    "snapshots": 43,
+    "date_range": [
+      "2021-12-01",
+      "2024-03-06"
+    ],
+    "facility_observation_rows": 116214,
+    "reported_rows": 113049,
+    "unreported_rows": 3165,
+    "source_schema_variants": 3,
+    "numeric_field_completeness": {
+      "secured_beds": {
+        "numeric": 115565,
+        "blank": 649,
+        "non_numeric": 0
+      },
+      "immediately_available_beds": {
+        "numeric": 113031,
+        "blank": 3183,
+        "non_numeric": 0
+      },
+      "inpatients": {
+        "numeric": 112997,
+        "blank": 3217,
+        "non_numeric": 0
+      }
+    },
+    "duplicate_facility_codes_in_snapshots": 0,
+    "observation_date_mismatch_rows": 0,
+    "adjacent_pairs": 42,
+    "largest_coverage_shift": {
+      "from": "2023-09-06",
+      "to": "2023-11-01",
+      "days_between": 56,
+      "previous_facilities": 3195,
+      "current_facilities": 2215,
+      "intersection": 2175,
+      "union": 3235,
+      "jaccard": 0.6723338485316847,
+      "previous_only": 1020,
+      "current_only": 40
+    },
+    "notes": [
+      "Counts describe archived audits rather than independent re-download of all binary raw files.",
+      "Missing values must not be treated as zeros; some unreported rows can retain older entered values.",
+      "Dates are snapshots with irregular intervals; no daily interpolation.",
+      "Site coverage is not a stable panel across the 2023-09-06 to 2023-11-01 coverage change.",
+      "Facility-level observations are different population/granularity from prefectural weekly survey.",
+      "The raw 2021-12-01 column abbreviations are provisionally harmonized; semantic equivalence remains unproven."
+    ]
+  },
+  "weekly": {
+    "snapshots": 171,
+    "date_range": [
+      "2020-12-23",
+      "2024-03-27"
+    ],
+    "prefecture_observation_rows": 8037,
+    "missing_prefecture_names": 0,
+    "schema_variants": 9,
+    "schema_inventory": [
+      {
+        "schema_id": "6745ac0f25",
+        "snapshots": 2,
+        "first_date": "2020-12-23",
+        "last_date": "2020-12-30",
+        "representative_snapshot": "2020-12-23",
+        "hospitalization_labels": [
+          {
+            "column_1based": 5,
+            "label": "（２）入院者数（入院確定者数を含む）"
+          }
+        ],
+        "severity_labels": [
+          {
+            "column_1based": 10,
+            "label": "うち重症者数"
+          }
+        ],
+        "reserved_bed_labels": [
+          {
+            "column_1based": 7,
+            "label": "確保病床数 (注４)"
+          },
+          {
+            "column_1based": 8,
+            "label": "確保病床数に対する使用率"
+          },
+          {
+            "column_1based": 12,
+            "label": "確保病床数 （注４）"
+          },
+          {
+            "column_1based": 13,
+            "label": "確保病床数に対する使用率"
+          }
+        ],
+        "quality_scope": "headers only; semantic equivalence and note definitions not validated"
+      },
+      {
+        "schema_id": "5ff08f9bbd",
+        "snapshots": 10,
+        "first_date": "2021-01-06",
+        "last_date": "2021-03-17",
+        "representative_snapshot": "2021-01-06",
+        "hospitalization_labels": [
+          {
+            "column_1based": 5,
+            "label": "（２）入院者数（入院確定者数を含む）"
+          }
+        ],
+        "severity_labels": [
+          {
+            "column_1based": 10,
+            "label": "うち重症者数"
+          }
+        ],
+        "reserved_bed_labels": [],
+        "quality_scope": "headers only; semantic equivalence and note definitions not validated"
+      },
+      {
+        "schema_id": "f3472b74b1",
+        "snapshots": 1,
+        "first_date": "2021-01-13",
+        "last_date": "2021-01-13",
+        "representative_snapshot": "2021-01-13",
+        "hospitalization_labels": [
+          {
+            "column_1based": 5,
+            "label": "（２）入院者数（入院確定者数を含む）"
+          }
+        ],
+        "severity_labels": [
+          {
+            "column_1based": 10,
+            "label": "うち重症者数"
+          }
+        ],
+        "reserved_bed_labels": [],
+        "quality_scope": "headers only; semantic equivalence and note definitions not validated"
+      },
+      {
+        "schema_id": "9bf2552d51",
+        "snapshots": 10,
+        "first_date": "2021-03-24",
+        "last_date": "2021-05-26",
+        "representative_snapshot": "2021-03-24",
+        "hospitalization_labels": [
+          {
+            "column_1based": 5,
+            "label": "（２）入院者数（入院確定者数を含む）"
+          }
+        ],
+        "severity_labels": [
+          {
+            "column_1based": 10,
+            "label": "うち重症者数"
+          }
+        ],
+        "reserved_bed_labels": [],
+        "quality_scope": "headers only; semantic equivalence and note definitions not validated"
+      },
+      {
+        "schema_id": "72624e14af",
+        "snapshots": 29,
+        "first_date": "2021-06-02",
+        "last_date": "2021-12-15",
+        "representative_snapshot": "2021-06-02",
+        "hospitalization_labels": [
+          {
+            "column_1based": 5,
+            "label": "（２）①-1 入院者数"
+          }
+        ],
+        "severity_labels": [],
+        "reserved_bed_labels": [],
+        "quality_scope": "headers only; semantic equivalence and note definitions not validated"
+      },
+      {
+        "schema_id": "534cb4f6b8",
+        "snapshots": 40,
+        "first_date": "2021-12-22",
+        "last_date": "2022-09-21",
+        "representative_snapshot": "2021-12-22",
+        "hospitalization_labels": [
+          {
+            "column_1based": 3,
+            "label": "（２）①-1 入院者数"
+          }
+        ],
+        "severity_labels": [
+          {
+            "column_1based": 12,
+            "label": "（２）②-1 うち重症者数"
+          }
+        ],
+        "reserved_bed_labels": [
+          {
+            "column_1based": 4,
+            "label": "（２）①-2うち、確保病床に入院している者数"
+          }
+        ],
+        "quality_scope": "headers only; semantic equivalence and note definitions not validated"
+      },
+      {
+        "schema_id": "ac15de1f12",
+        "snapshots": 32,
+        "first_date": "2022-09-28",
+        "last_date": "2023-05-03",
+        "representative_snapshot": "2022-09-28",
+        "hospitalization_labels": [
+          {
+            "column_1based": 3,
+            "label": "（２）①-1 入院者数"
+          }
+        ],
+        "severity_labels": [
+          {
+            "column_1based": 12,
+            "label": "（２）②-1 うち重症者数"
+          }
+        ],
+        "reserved_bed_labels": [
+          {
+            "column_1based": 4,
+            "label": "（２）①-2うち、確保病床に入院している者数"
+          }
+        ],
+        "quality_scope": "headers only; semantic equivalence and note definitions not validated"
+      },
+      {
+        "schema_id": "910a6b6ca1",
+        "snapshots": 21,
+        "first_date": "2023-05-10",
+        "last_date": "2023-09-27",
+        "representative_snapshot": "2023-05-10",
+        "hospitalization_labels": [
+          {
+            "column_1based": 2,
+            "label": "（１）①-1 入院者数 （在院者数）"
+          }
+        ],
+        "severity_labels": [
+          {
+            "column_1based": 9,
+            "label": "（１）②-1 うち重症者数"
+          },
+          {
+            "column_1based": 10,
+            "label": "（１）②-2 うち、確保病床に入院している重症者数"
+          }
+        ],
+        "reserved_bed_labels": [
+          {
+            "column_1based": 3,
+            "label": "（１）①-2 うち、確保病床に入院している者数"
+          },
+          {
+            "column_1based": 4,
+            "label": "（１）①-3 うち、確保病床外に入院している者数"
+          },
+          {
+            "column_1based": 10,
+            "label": "（１）②-2 うち、確保病床に入院している重症者数"
+          },
+          {
+            "column_1based": 11,
+            "label": "（１）②-3 うち、確保病床外に入院している者数"
+          }
+        ],
+        "quality_scope": "headers only; semantic equivalence and note definitions not validated"
+      },
+      {
+        "schema_id": "5cf78895c1",
+        "snapshots": 26,
+        "first_date": "2023-10-04",
+        "last_date": "2024-03-27",
+        "representative_snapshot": "2023-10-04",
+        "hospitalization_labels": [
+          {
+            "column_1based": 2,
+            "label": "（１）①-1 在院者数"
+          }
+        ],
+        "severity_labels": [
+          {
+            "column_1based": 9,
+            "label": "（１）②ｰ1 うち中等症Ⅱ 患者数"
+          },
+          {
+            "column_1based": 10,
+            "label": "（１）②-2 うち、確保病床に入院している中等症Ⅱ患者数"
+          },
+          {
+            "column_1based": 11,
+            "label": "（１）②-3 うち、確保病床外に入院している中等症Ⅱ患者数"
+          },
+          {
+            "column_1based": 15,
+            "label": "（１）③-1 うち重症者数"
+          },
+          {
+            "column_1based": 16,
+            "label": "（１）③-2 うち、確保病床に入院している重症者数"
+          },
+          {
+            "column_1based": 17,
+            "label": "（１）③-3 うち、確保病床外に入院している重症者数"
+          }
+        ],
+        "reserved_bed_labels": [
+          {
+            "column_1based": 3,
+            "label": "（１）①-2 うち、確保病床に入院している者数"
+          },
+          {
+            "column_1based": 4,
+            "label": "（１）①-3 うち、確保病床外に入院している者数"
+          },
+          {
+            "column_1based": 10,
+            "label": "（１）②-2 うち、確保病床に入院している中等症Ⅱ患者数"
+          },
+          {
+            "column_1based": 11,
+            "label": "（１）②-3 うち、確保病床外に入院している中等症Ⅱ患者数"
+          },
+          {
+            "column_1based": 16,
+            "label": "（１）③-2 うち、確保病床に入院している重症者数"
+          },
+          {
+            "column_1based": 17,
+            "label": "（１）③-3 うち、確保病床外に入院している重症者数"
+          }
+        ],
+        "quality_scope": "headers only; semantic equivalence and note definitions not validated"
+      }
+    ],
+    "critical_breaks": [
+      "2021-06-02",
+      "2021-12-22",
+      "2022-09-28",
+      "2023-05-10",
+      "2023-10-04"
+    ],
+    "notes": [
+      "2023-05-10 and 2023-10-04 reflect substantive labels and scope changes. Do not splice series without definitions and footnotes.",
+      "Some header cells are blank because of merged/group headings: bare column labels are not definitive data dictionary.",
+      "The 2024-03-27 sample includes non-numeric tokens for 29 prefectures in some subcategory columns; inspect symbols and source notes before any numeric treatment.",
+      "No ICU, ECMO, or invasive ventilator usage series is proven by either header audit."
+    ]
+  },
+  "gate": {
+    "gmis_bed_candidate": "hold_not_accepted",
+    "weekly_patient_and_severity_candidate": "hold_not_accepted",
+    "icu_ecmo_ventilator": "not_verified_from_these_two_sources",
+    "analysis": "prohibited_until_user_explicitly_authorizes",
+    "next_actions": [
+      "Extract each weekly workbook with date-specific full header and note mapping; preserve prefecture, source row/cell, source document and missing symbol",
+      "Create G-MIS per-snapshot per-prefecture coverage and reported/unreported/missingness tables; independently verify raw CSV on spot checks",
+      "Investigate September-November 2023 G-MIS facility coverage drop with the official notice before time-series aggregation",
+      "Keep ICU, ECMO, ventilator sources separate pending official definitions and raw retrieval",
+      "Run raw-cell spot-check, provenance, rights and regeneration tests before changing hold status"
+    ]
+  }
+}
