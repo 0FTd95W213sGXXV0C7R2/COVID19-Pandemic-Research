@@ -1,0 +1,19 @@
+name: Extract A05 population
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 scripts/extract_a05_population.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/a05/population_candidate.csv data/metadata/a05/population_audit.json
+          git commit -m 'Save audited population candidate and provenance'
+          git push origin HEAD:main
