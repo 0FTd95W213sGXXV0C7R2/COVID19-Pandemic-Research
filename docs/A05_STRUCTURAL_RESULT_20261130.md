@@ -1,0 +1,2 @@
+Recorded JST: 2026/11/30 13:54:05
+Run 46356059420 job 141640300197: 24/24 structural_pass True; 687947 cells; no duplicate or undefined codes; counts match. Artifact 15348487294, 43561 bytes, SHA256 reported 3e2ffc0d7feba55a84c798895d98f379e932db80dc1abd318afe5ca50531fc42. Source https://www.e-stat.go.jp/api/api-info/e-stat-manual3-0 checked; special characters preserved by default or replaceSpChar=0. Semantic comparability and adoption pending. No statistical analysis.
