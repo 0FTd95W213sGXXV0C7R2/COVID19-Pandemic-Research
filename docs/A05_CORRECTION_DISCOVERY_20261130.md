@@ -1,0 +1,3 @@
+Recorded JST: 2026/11/30 15:15:55
+Source verified: https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/08/seigo.html
+Official index lists corrections to 2017 annual medical facilities survey/hospital report statistical tables pp40–41; February 2024 monthly medical facilities preliminary results p2 and downloadable figures; February and December 2024 hospital reports p1 and downloadable figures. Correction documents and affected cells not yet checked. No inference that historical monthly series are correction-free. Keep 31302 historical normalized rows pending adoption. Verify current e-Stat version against correction documents. Source discovery only; no analysis.
