@@ -1,0 +1,30 @@
+name: Archive A05 2017 E39
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify original archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data/raw/a05/2017/e39
+          target=data/raw/a05/2017/e39/estat-a05-2017-e39-46355717877.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/15348342130/zip > "$target"
+          echo "e5fd9d77aa1789636c6cb7b52c9347754d766191e28058f746a6bcf359bd01db  $target" | sha256sum -c -
+          unzip -t "$target"
+          printf 'Source: https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003300547\nOriginal acquisition: 2026-11-30 13:50:31 JST (artifact creation)\nArchived: %s\nRaw archive; analytical adoption pending.\n' "$(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M:%S JST')" > data/raw/a05/2017/e39/README.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/a05/2017/e39/estat-a05-2017-e39-46355717877.zip data/raw/a05/2017/e39/README.txt
+          git commit -m 'Archive verified A05 2017 E39'
+          git push origin HEAD:main
