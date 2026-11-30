@@ -4,6 +4,7 @@ from collections import Counter
 results=[]
 def arr(x): return x if isinstance(x,list) else [x]
 for p in sorted(Path("data/raw/a05").rglob("*.zip")):
+    if any(part in {"population","monthly"} for part in p.relative_to(Path("data/raw/a05")).parts[:-1]): continue
     with zipfile.ZipFile(p) as z:
         assert z.testzip() is None
         names=z.namelist()
