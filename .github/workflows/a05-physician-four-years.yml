@@ -1,0 +1,40 @@
+name: A05 physician four years
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import urllib.request,csv,io,json,pathlib,hashlib,datetime,concurrent.futures,unicodedata,re
+          root=pathlib.Path("data/raw/a05/workforce/physician_workplace");root.mkdir(parents=True,exist_ok=True)
+          def run(t):
+              y,sid=t
+              url="https://www.e-stat.go.jp/stat-search/file-download?statInfId="+sid+"&fileKind=1"
+              d={"year":y,"id":sid,"url":url}
+              try:
+                  with urllib.request.urlopen(url,timeout=45) as res:b=res.read()
+                  for enc in ("utf-8-sig","cp932"):
+                      try:s=b.decode(enc);break
+                      except UnicodeDecodeError:continue
+                  else:raise ValueError("encoding")
+                  rows=list(csv.reader(io.StringIO(s)))
+                  assert "医師" in s and "北海道" in s and len(rows)>47
+                  p=root/f"{y}_{sid}.csv";p.write_bytes(b)
+                  d.update(status="candidate",sha256=hashlib.sha256(b).hexdigest(),bytes=len(b),encoding=enc,rows=len(rows),header=rows[:12],path=str(p))
+              except Exception as e:d.update(status="error",error=str(e))
+              return d
+          tasks=[(2018,"000031889120"),(2020,"000032179746"),(2022,"000040155753"),(2024,"000040383754")]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex: result=list(ex.map(run,tasks))
+          pathlib.Path("data/metadata/a05/physician_workplace_batch.json").write_text(json.dumps({"recorded_jst":datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),"results":result},ensure_ascii=False,indent=2))
+          print([(x["year"],x["status"],x.get("rows")) for x in result])
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/a05/physician_workplace_batch.json
+          git add -f data/raw/a05/workforce/physician_workplace/*.csv || true
+          git commit -m 'Save physician workplace source candidates'
+          git push origin HEAD:main
