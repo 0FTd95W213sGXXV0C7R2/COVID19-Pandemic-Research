@@ -1,0 +1,2 @@
+Recorded JST: 2026/11/30 15:20:07
+Run 46365492618 commit 1c126e1 verified: 40608 keys, 41454 rows, 846 revision pairs, 80 dash symbols. Historical MHLW symbol convention https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/06/tyousa.html states dash means no count, but target-period convention not yet verified; retain raw symbols. MHLW https://www.mhlw.go.jp/content/10700000/000996743.pdf explains monthly preliminary submission timing, including late forms. No causal analysis or adoption. Quality workflow registered; execution pending.
