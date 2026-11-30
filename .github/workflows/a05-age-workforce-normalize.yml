@@ -1,0 +1,33 @@
+name: A05 age workforce normalize
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/normalize_a05_age_workforce.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/a05/age_population_candidate.csv data/metadata/a05/nursing_2020_candidate.csv data/metadata/a05/age_workforce_normalization.json
+          git commit -m 'Save normalized candidate cells'
+          git push origin HEAD:main
+  physician:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir -p evidence
+          curl -fL --retry 2 'https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040383752&fileKind=1' -o evidence/physician2024.csv
+          python - <<'PY'
+          import pathlib,hashlib,json,datetime
+          p=pathlib.Path("evidence/physician2024.csv"); b=p.read_bytes()
+          assert b and b"<html" not in b[:1000].lower()
+          pathlib.Path("evidence/manifest.json").write_text(json.dumps({"source":"https://www.e-stat.go.jp/stat-search/files?layout=dataset&stat_infid=000040383752","sha256":hashlib.sha256(b).hexdigest(),"bytes":len(b),"recorded_jst":datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),"status":"candidate"},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: physician-2024-candidate
+          path: evidence/
