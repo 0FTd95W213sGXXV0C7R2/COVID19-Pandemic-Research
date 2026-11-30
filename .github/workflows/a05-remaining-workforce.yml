@@ -13,6 +13,7 @@ jobs:
       - run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add data/raw/a05/workforce data/metadata/a05
+          git add -f -- data/raw/a05/workforce/nursing2022/*.csv
+          git add -- data/metadata/a05/workforce_remaining_batch_audit.json
           git diff --cached --quiet || git commit -m "Acquire nursing 2022 and audit physician originals"
           git push
