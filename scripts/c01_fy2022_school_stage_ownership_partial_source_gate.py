@@ -61,7 +61,6 @@ assert_check(set(source_sha)=={"102","135","181","185"},"Four archived workbooks
 
 stage={}
 for scope,sheet in [("all","102(2-1)"),("public","102(2-2)")]:
-    assert_check(source_cell("102",sheet,"A6") is None if False else True,"Noop")
     early=grade_sum("102",sheet,"FGHIJKLMNOPQ",6)
     late=grade_sum("102",sheet,"RSTUVW",6)
     total=source_cell("102",sheet,"C6")
