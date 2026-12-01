@@ -1,0 +1,39 @@
+name: C01 FY2023-2024 elementary junior official stage-owner source QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2023_2024_school_stage_owner_source_reconciliation.py
+      - data/metadata/c01/c01_fy2023_2024_school_basic_48_75_102_original_archive_20261201.json
+      - .github/workflows/c01-fy2023-2024-school-stage-owner-audit.yml
+  workflow_dispatch:
+concurrency:
+  group: c01-2023-2024-school-stage-qa
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  original-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit 2023 and 2024 exact original e-Stat school grade and ownership source cells
+        run: python scripts/c01_fy2023_2024_school_stage_owner_source_reconciliation.py
+      - name: Preserve status and failing source-cell details
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2023_2024_elementary_junior_ownership_school_stage_source_reconciliation_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2023_2024_elementary_junior_ownership_school_stage_source_reconciliation_20261201.json docs/C01_FY2023_2024_ELEMENTARY_JUNIOR_SCHOOL_STAGE_PRIMARY_OWNER_AUDIT_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): save FY2023-2024 original school-stage ownership source reconciliations'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
