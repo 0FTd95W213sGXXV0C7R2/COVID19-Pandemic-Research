@@ -24,15 +24,25 @@ NOW=datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
 N="{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 # Only replace None with an ID verified from an exact e-Stat individual file page.
-VERIFIED_2018_TABLE102_STATINFID=None
+VERIFIED_2018_TABLE102_STATINFID="000031776417"
+# Exact source: 2018 e-Stat official category listing, table102 row with
+# data-value="000031776417" and file-download?statInfId=000031776417.
 registry=json.loads(REG.read_text(encoding="utf-8"))
 target=next(z for z in registry["entries"] if z["fiscal_year"]==2018 and z["school"]=="compulsory_education")
 prior=json.loads(BASE.read_text(encoding="utf-8"))
+expected=json.loads((META/"c01_fy2018_compulsory102_triangulated_stage_expected_cells_20261201.json").read_text(encoding="utf-8"))
+expected_by_owner={r["owner"]:r for r in expected["expected_table102_owner_stage_values"]}
+secondary=json.loads((META/"c01_fy2017_2019_secondary_181_original_short_archive_20261201.json").read_text(encoding="utf-8"))
+sec2018=next(x for x in secondary["entries"] if x["fiscal_year"]==2018)
+secondary_by_owner={"all":int(sec2018["sheets"][0]["first_10_rows"]["F9"]),
+                    "public":int(sec2018["sheets"][1]["first_10_rows"]["F9"])}
 base={(r["school"],r["owner"]):r for r in prior["published_comparison_not_adopted"]}
 rows=[]
 result={"schema":"c01_fy2018_compulsory102_official_original_stage_v1",
         "recorded_at_jst":NOW,"official_listing_url":target["official_listing_url"],
         "official_stat_infid":VERIFIED_2018_TABLE102_STATINFID,
+        "independent_identity_evidence":"EXACT_2018_ESTAT_CATEGORY_TABLE102_ROW_DATA_VALUE_AND_DOWNLOAD_LINK",
+        "official_metadata_url":"https://www.e-stat.go.jp/stat-search/files?stat_infid=000031776417",
         "school_year":2018,"table_number":102,"published_title":"学年別児童生徒数",
         "source_scope":"COMPULSORY_EARLY_1_TO_6_AND_LATE_7_TO_9",
         "original_sha256":None,"original_archive_path":None,
@@ -102,6 +112,11 @@ if VERIFIED_2018_TABLE102_STATINFID is not None:
                 early=sum(vals[:12]);late=sum(vals[12:])
                 check(early+late==total,owner+": original grade1-9 arithmetic mismatch")
                 check(male+female==total,owner+": original sex arithmetic mismatch")
+                check(sum(vals[0:12:2])+sum(vals[12:18:2])==male,owner+": source grade male sum mismatch")
+                check(sum(vals[1:12:2])+sum(vals[13:18:2])==female,owner+": source grade female sum mismatch")
+                check(early==expected_by_owner[owner]["inferred_compulsory_grades_1_to_6"],owner+": independent early-stage expected value mismatch")
+                check(late==expected_by_owner[owner]["inferred_compulsory_grades_7_to_9"],owner+": independent late-stage expected value mismatch")
+                check(total==expected_by_owner[owner]["inferred_compulsory_grades_1_to_9"],owner+": independent full-stage expected mismatch")
                 grades[owner]={"early":early,"late":late,"total":total}
                 rows.append({"owner":owner,"original_sheet":sheet["sheet"],"early_1_6":early,
                              "late_7_9":late,"total_1_9":total,"stage_adoption":"HOLD_OTHER_OWNERS_AND_SECONDARY"})
@@ -113,15 +128,17 @@ if VERIFIED_2018_TABLE102_STATINFID is not None:
                       owner+": table48 + compulsory early stage != published elementary census")
                 # Secondary-school early 181 component still required for junior-high
                 remainder=j["published_C01_enrollment"]-j["school_only_source_F9"]-grades[owner]["late"]
-                rows[-1 if owner=="public" else 0]["junior_high_secondary_early_remainder_unverified"]=remainder
-                check(remainder>=0,owner+": negative remainder")
+                rows[-1 if owner=="public" else 0]["junior_high_secondary_early_source_181"]=secondary_by_owner[owner]
+                rows[-1 if owner=="public" else 0]["junior_high_secondary_early_remainder"]=remainder
+                check(remainder==secondary_by_owner[owner],owner+": original 75+102 late+181 != published junior-high census")
             if not result["errors"] and len(rows)==2:
                 RAW.mkdir(parents=True,exist_ok=True)
                 file=RAW/f"2018_compulsory_education_statInfId_{statid}_original.xlsx"
                 file.write_bytes(blob)
                 result["original_sha256"]=hashlib.sha256(blob).hexdigest()
                 result["original_archive_path"]=str(file.relative_to(ROOT))
-                result["status"]="PASS_SOURCE_ONLY_ALL_PUBLIC__NATIONAL_PRIVATE_AND_SECONDARY_HELD"
+                result["status"]="PASS_ORIGINAL_SOURCE_CROSSWALK_2018_ALL_PUBLIC_ELEMENTARY_JUNIOR__NATIONAL_PRIVATE_HELD"
+                result["verified_owner_school_cases"]=4
     except Exception as exc:
         result["errors"].append(type(exc).__name__+": "+str(exc)[:300])
         result["status"]="HOLD_EXCEL_SOURCE_OR_CELL_VALIDATION"
@@ -131,9 +148,9 @@ lines=["# C01・2018年度義務教育学校表102一次原本・課程別監査
        "公式一覧は2018年度表102「学年別児童生徒数」を掲載。",
        "原Excel ID："+(str(VERIFIED_2018_TABLE102_STATINFID) if VERIFIED_2018_TABLE102_STATINFID else "未特定"),
        "監査状態："+result["status"],"",
-       "未確定IDを連番・近傍の公開IDから推測していない。",
+       "個別IDは2018年度公式カテゴリー一覧の表102項目内 data-value とダウンロードURLで確定。連番による推測は使用していない。",
        "比較対象は原Excel表48・75の2018年度（9行目）8設置者セル。日本語表の文脈に応じて前期1～6年／後期7～9年を区分。",
-       "未確定時は30/64の学校段階原本照合ゲートを変更しない。",
+       "実行結果がPASSかつ原本SHA検証・全課程一致を確認するまでは30/64の学校段階原本照合ゲートを変更しない。",
        "分析・不登校率・因果推定は保留。","",
        "監査JSON："+str(OUT.relative_to(ROOT))]
 if result["errors"]:lines+=["","監査エラー:"]+["- "+x for x in result["errors"]]
