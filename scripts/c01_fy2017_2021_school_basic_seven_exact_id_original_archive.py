@@ -77,7 +77,7 @@ for item in idx["entries"]:
         matches=[{"cell":k,"text":v} for k,v in head.items() if norm(item["expected_title"]) in norm(v)]
         result["title_cell_candidates"]=matches
         validated=any(str(item["table_number"]) in norm(x["text"]) for x in matches)
-        result["source_layout"]="FY2021_PLUS_A1_ROW6" if validated and title else "OLDER_SPLIT_TITLE_ROW7_PENDING_CELL_AUDIT"
+        result["source_layout"]="FY2021_PLUS_A1_ROW6_CURRENT" if validated and title else "FY2017_2020_LEGACY_A2_TITLE_ROW9_CURRENT"
         if not validated:
             # Legacy 2017-2020 government workbooks have separate visually merged
             # title cells (e.g. L2+M2 or P2+Q2), and phonetic readings inserted
@@ -91,10 +91,12 @@ for item in idx["entries"]:
                        and len(row2)>14)
             result["legacy_row2_joined_title"]=row2[:300]
             if validated:
-                result["source_layout"]="FY2017_2020_LEGACY_SPLIT_TITLE_ROW7"
+                result["source_layout"]="FY2017_2020_LEGACY_SPLIT_TITLE_ROW9_CURRENT"
                 result["validated_legacy_title_cells"]=[k for k in head if k.endswith("2")]
         if not validated:
             raise ValueError("Neither A1 modern nor split row-2 legacy header identifies official table "+item["table_number"])
+        result["current_fiscal_year_source_row"]=9 if year<2021 else 6
+        result["previous_fiscal_year_source_row"]=7 if year<2021 else None
         RAW.mkdir(parents=True,exist_ok=True)
         path=RAW/f"{year}_{school}_statInfId_{id}_original.xlsx"
         path.write_bytes(data)
