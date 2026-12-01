@@ -43,13 +43,13 @@ def parse_book(blob):
             for c in xml.iter(NS+"c"):
                 k=c.get("r","")
                 m=re.search(r"\d+$",k)
-                if not m or int(m.group())>35:continue
+                if not m or int(m.group())>65:continue
                 v=c.find(NS+"v")
                 raw=v.text if v is not None else None
                 if c.get("t")=="inlineStr":raw="".join(t.text or "" for t in c.iter(NS+"t"))
                 if c.get("t")=="s" and raw is not None:raw=shared[int(raw)]
                 if raw is not None:cells[k]=str(raw)[:140]
-            sheets.append({"sheet":name,"source_cells_first_35_rows":cells})
+            sheets.append({"sheet":name,"source_cells_first_65_rows":cells})
         return sheets
 session=requests.Session()
 session.headers.update({"User-Agent":"Mozilla/5.0 (original-source academic verification)",
@@ -70,12 +70,51 @@ for item in SOURCES:
         blob=r.content
         sheets=parse_book(blob)
         test(len(sheets)>=1,f"{year} original table95 no worksheets")
-        test(all(re.fullmatch(r"95\(\d+-\d+\)",s["sheet"]) for s in sheets),
-             f"{year} original 95 expected numbered worksheet naming")
+        test(len(sheets)==1 and sheets[0]["sheet"]=="95",
+             f"{year} original table95 expected the single named worksheet 95")
         for s in sheets:
             title=" ".join(v for k,v in s["source_cells_first_35_rows"].items()
                            if re.search(r"[12]$",k))
             test("95" in title,f"{year} sheet {s['sheet']} original numbered title missing")
+            cells=s["source_cells_first_35_rows"]
+            expect="30" if year==2018 else "令和元年度"
+            test(expect in cells.get("B10",""),f"{year}: current-year row10 label invalid")
+            test("学校" in cells.get("S1",""),f"{year}: header school name missing")
+            totals={k:int(cells[k+"10"]) for k in ("F","I","K","AB")}
+            test(totals["F"]==totals["I"]+totals["K"]+totals["AB"],
+                 f"{year}: original source ownership total unequal")
+            test(totals["AB"]==0,f"{year}: original number of private compulsory schools not zero")
+            expected_total=82 if year==2018 else 94
+            expected_national=2 if year==2018 else 3
+            test(totals["F"]==expected_total and totals["I"]==expected_national,
+                 f"{year}: cross-year source owner-school numbers changed unexpectedly")
+            prefectures=[]
+            for idx in range(12,59):
+                loc=cells.get("C"+str(idx))
+                vals={col:int(cells[col+str(idx)]) if cells.get(col+str(idx),"").isdecimal() else None
+                      for col in ("F","I","K","AB")}
+                test(bool(loc) and all(v is not None for v in vals.values()),
+                     f"{year}: missing prefecture source cell {idx}")
+                if loc and all(v is not None for v in vals.values()):
+                    test(vals["F"]==vals["I"]+vals["K"]+vals["AB"],
+                         f"{year}/{loc}: source owner school counts mismatch")
+                    prefectures.append({"prefecture":loc,"source_row":idx,
+                                        "total_school_count":vals["F"],
+                                        "national_school_count":vals["I"],
+                                        "public_school_count":vals["K"],
+                                        "private_school_count":vals["AB"]})
+            test(len(prefectures)==47 and len({p["prefecture"] for p in prefectures})==47,
+                 f"{year}: not 47 unique prefectures")
+            for key,col in (("total_school_count","F"),("national_school_count","I"),
+                            ("public_school_count","K"),("private_school_count","AB")):
+                test(sum(p[key] for p in prefectures)==totals[col],
+                     f"{year}: 47 prefectures {key} do not sum national row10")
+            row["owner_school_counts_original_F10_I10_K10_AB10"]={
+                "all":totals["F"],"national":totals["I"],
+                "public":totals["K"],"private":totals["AB"]}
+            row["prefecture_count"]=len(prefectures)
+            row["prefecture_source_rows"]=prefectures
+            row["owner_grade_meaning"]="SCHOOL_COUNTS_ONLY__PRIVATE_ZERO_SCHOOLS_NOT_GRADE_CELLS"
         if not errors:
             RAW.mkdir(parents=True,exist_ok=True)
             file=RAW/f"{year}_compulsory_education_schoolcount_95_statInfId_{id}_original.xlsx"
@@ -98,6 +137,7 @@ obj={"schema":"c01_fy2018_2019_compulsory_schoolcount95_original_primary_audit_v
      "recorded_at_jst":NOW,"source_table_number":95,"source_workbooks":result,
      "integrity_checks":checks,"errors":errors,"passed":not errors,
      "owner_grade_adoption":"HOLD_TABLE95_IS_SCHOOL_COUNTS_NOT_GRADE_ENROLLMENT",
+     "private_school_evidence":"INDEPENDENT_ORIGINAL_TABLE95_ZERO_PRIVATE_SCHOOLS_IN_2018_AND_2019",
      "direct_original_coverage":"38_OF_64_UNCHANGED",
      "rate_and_statistical_analysis":"NOT_PERFORMED"}
 OUT.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -113,7 +153,8 @@ for r in result:
             f"- SHA256：{r['original_sha256'] or '未確認'}",
             f"- 元表シート：{', '.join(s['sheet'] for s in r['worksheets'])}",
             f"- 状態：{r['status']}"]
-lines+=["","2018・2019年度の国立・私立の在籍分母4区分ずつは、設置者別の学年別独立資料が確認されるまでHOLD。",
+lines+=["","表95の国立学校数は2018年2校・2019年3校、公立は80校・91校、私立0校。47都道府県の設置者学校数を全国合計と照合した。",
+        "私立0校という独立原本証拠と学年別人数の直接原セルは異なるため、2018・2019年度の国立・私立分母計8区分は学年別独立資料が確認されるまでHOLD。",
         "2017～2024年度C01の独立照合38/64、残26/64を維持。",
         "統計分析・不登校率・因果推定は実施していない。",
         "結果JSON："+str(OUT.relative_to(ROOT))]
