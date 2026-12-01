@@ -115,7 +115,7 @@ def main():
       "結果JSON：data/metadata/p01/"+NAME+".json",
       "結果項目別CSV：data/metadata/p01/"+NAME+"_fields.csv",
       ""];
-    (D/"P01_OXCGRT_CODEBOOK_SEMANTIC_BOUNDARY_20261201.md").write_text(report.join("\n")+"\n",encoding="utf-8")
+    (D/"P01_OXCGRT_CODEBOOK_SEMANTIC_BOUNDARY_20261201.md").write_text("\n".join(report)+"\n",encoding="utf-8")
     print(json.dumps({"recorded_at_jst":result["recorded_at_jst"],"passes":result["passed_domains"],"flags":len(flags),"issues":errors},ensure_ascii=False))
     if errors:raise SystemExit("P01 codebook audit requires field review")
 if __name__=="__main__":main()
