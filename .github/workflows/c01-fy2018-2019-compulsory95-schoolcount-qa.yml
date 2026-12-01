@@ -1,0 +1,39 @@
+name: C01 FY2018-2019 compulsory95 official original school-count QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2018_2019_compulsory95_original_schoolcount_qa.py
+      - .github/workflows/c01-fy2018-2019-compulsory95-schoolcount-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-2018-2019-compulsory95
+  cancel-in-progress: false
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check requests==2.32.3
+      - run: python scripts/c01_fy2018_2019_compulsory95_original_schoolcount_qa.py
+      - name: Preserve source books and non-adoption records
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2018_2019_compulsory95_prefecture_schoolcount_source_audit_20261201.json docs/C01_FY2018_2019_COMPULSORY95_PREFECTURE_SCHOOLCOUNT_SOURCE_QA_20261201.md || true
+          for y in 2018 2019; do
+            git add -f data/raw/education/c01/school_basic_2017_2021/$y'_compulsory_education_schoolcount_95_'*.xlsx || true
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): preserve FY2018-19 table95 original school-count sources and owner-stage HOLD'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
