@@ -33,11 +33,33 @@ source95old=obj("c01_fy2018_2019_compulsory95_prefecture_schoolcount_source_audi
 targets_history=obj("c01_fy2017_2021_compulsory_national_private_unpublished_source_targets_20261201.json")
 municipal_sources=obj("c01_fy2017_2021_municipality_compulsory_grade_original_sources_20261201.json")
 municipal_grade_qa=obj("c01_fy2017_2021_municipality_vs_published102_original_9grade_source_qa_20261201.json")
+municipal_scope_qa=obj("c01_fy2017_2021_municipality_original_grade_owner_scope_boundary_20261201.json")
+municipal_archive_secondary=obj("c01_fy2017_2021_compulsory_municipality_original_source_archive_20261201.json")
 checks=0;errors=[]
 def test(good,msg):
     global checks
     checks+=1
     if not good:errors.append(msg)
+# Verify official original municipal grade-owner scope, and forbid
+# incorrectly promoting reconstructed national/private grades as direct originals.
+test(municipal_scope_qa["passed"] is True and municipal_scope_qa["checks_total"]>=94
+     and not municipal_scope_qa["errors"] and
+     len(municipal_scope_qa["year_source_audits"])==5 and
+     municipal_scope_qa["original_grade_owner_direct_cases"]==10 and
+     municipal_scope_qa["missing_national_private_original_grade_owner_cases"]==10,
+     "Municipality original owner-grade scope boundary QA not PASS")
+test(municipal_archive_secondary["passed"] is True and
+     len(municipal_archive_secondary["original_workbooks"])==6 and
+     not municipal_archive_secondary["errors"],
+     "Original municipality six Excel sources not archived")
+for row in municipal_archive_secondary["original_workbooks"]:
+    x=ROOT/row["original_archive_path"]
+    test(x.is_file() and hashlib.sha256(x.read_bytes()).hexdigest()==row["original_sha256"] if x.is_file() else False,
+         "Independent official municipality original source SHA missing/changed: "+str(row["year"])+"/"+str(row["table_number"]))
+test(all(not x["national_grade_owner_source_direct"] and
+         not x["private_grade_owner_source_direct"] for x in municipal_scope_qa["year_source_audits"]),
+     "Do not promote all/public municipality owner grade residual to direct source")
+
 # Independently published municipal survey and annual published report table102
 # have original source equality for FY2017-2021, 9 grades each, all and public.
 # National/private source remains HOLD, regardless of the residual arithmetic.
@@ -244,7 +266,7 @@ for y in range(2017,2025):
     expected_year=8 if y>=2022 else 4 if y in (2017,2018,2019,2020,2021) else 0
     test(year_counts[str(y)]["direct"]==expected_year,
          f"{y}: invalid year-specific original source coverage")
-result={"schema":"c01_fy2017_2024_school_stage_scope_owner_original_coverage_v7",
+result={"schema":"c01_fy2017_2024_school_stage_scope_owner_original_coverage_v8",
 "recorded_at_jst":NOW,"owner_rows":rows,"year_summary":year_counts,
 "original_C01_pdf_enrollment_cells":len(rows),"direct_independent_school_stage_source_cases":direct,
 "independent_school_stage_source_holds":len(rows)-direct,
@@ -253,6 +275,9 @@ result={"schema":"c01_fy2017_2024_school_stage_scope_owner_original_coverage_v7"
 "independent_municipality_vs_102_grade_2017_2021_source_comparisons":municipal_grade_qa["original_grade_year_owner_cases"],
 "independent_municipality_vs_102_grade_2017_2021_checks":municipal_grade_qa["source_checks"],
 "municipal_national_private_9grade_source_status":"HOLD_MUNICIPALITY_SOURCES_ONLY_ALL_AND_PUBLIC",
+"municipal_original_owner_scope_source_checks":municipal_scope_qa["checks_total"],
+"municipal_original_owner_scope_years":len(municipal_scope_qa["year_source_audits"]),
+"municipal_scope_no_national_private_original":"VERIFIED_IN_THE_SIX_SOURCE_WORKBOOKS_ONLY",
 "school_count_2017_2021_original_prefecture_rows":source95five["source_prefecture_rows"],
 "school_count_2017_2021_original_cells_verified":source95five["count_direct_original_owner_cells"],
 "school_count_2021_fukushima_private_Y15_status":"MISSING_SOURCE_CELL_ARITHMETIC_DERIVED_NOT_DIRECT",
@@ -279,6 +304,8 @@ lines+=["","2022～2024年度は国公私立・全国計×小中の構成成分�
 "2017～2021年度の市町村別集計の学年別原Excel6冊を保全し、報告書掲載の表102（別原本）と全国計・公立10組×9学年×男女を独立照合。805検査・不一致0。",
 "市町村別原表の『全国計』『公立』から国立・私立を差し引いても、それは独立した国立・私立学年別原セルの発見には該当しない。直接照合は44/64、20組HOLDを継続。",
 "市町村別原本対表102検証：data/metadata/c01/c01_fy2017_2021_municipality_vs_published102_original_9grade_source_qa_20261201.json",
+"市町村別6原本の全設置者区分監査：data/metadata/c01/c01_fy2017_2021_municipality_original_grade_owner_scope_boundary_20261201.json",
+"2017～2020の表5（各16シート）は学年別原表が計・公立のみ。2021の表4/5（各48シート）は別原表で計・公立のみ。国立／私立の独立原セルは保留。",
 "2017～2019年の私立義務教育学校0校、2020～2021年1校を原表95で検証。2021年福島県Y15は原セル空欄のため設置者加法から0を算術補完（原セル直接値ではない）。",
 "2017～2021年の旧未掲載集計には2022年式の表7・9が掲載されず、該当10件の探索対象を明示的に修正。他分類の有無は引き続き調査対象。",
 "表95設置者別学校数監査：data/metadata/c01/c01_fy2017_2021_compulsory95_owner_schoolcount_47pref_original_qa_20261201.json",
