@@ -1,0 +1,35 @@
+name: C01 FY2018 table48-75 original owner grade arithmetic
+on:
+  push:
+    paths:
+      - scripts/c01_fy2018_table48_75_original_owner_grade_qa.py
+      - .github/workflows/c01-fy2018-table48-75-original-owner-grade-qa.yml
+  workflow_dispatch:
+concurrency:
+  group: c01-2018-48-75-grade
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/c01_fy2018_table48_75_original_owner_grade_qa.py
+      - name: Preserve QA and report
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/metadata/c01/c01_fy2018_school_basic_48_75_source_owner_grade_arithmetic_qa_20261201.json docs/C01_FY2018_TABLE48_75_SOURCE_OWNER_GRADE_QA_20261201.md || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): preserve FY2018 table48-75 owner grade arithmetic and missing stage holds'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
