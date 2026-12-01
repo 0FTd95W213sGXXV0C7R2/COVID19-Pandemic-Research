@@ -1,0 +1,45 @@
+name: A01 FDMA 51-week current PDF binary equality audit
+on:
+  push:
+    paths:
+      - scripts/a01_fdma_compare_51_remote_binaries.py
+      - .github/workflows/a01-fdma-remote-binary-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: a01-fdma-remote-binary-audit
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare all 51 archived PDFs to current FDMA bytes
+        run: python scripts/a01_fdma_compare_51_remote_binaries.py
+      - name: Record complete results even when changed or unavailable
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/a01/fdma_2024fy_remote_binary_comparison_20261201.csv data/metadata/a01/fdma_2024fy_remote_binary_comparison_20261201.json docs/A01_FDMA_2024FY_REMOTE_BINARY_COMPARISON_20261201.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(A01): compare all 51 archived PDF binary SHA256 values with FDMA live sources'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Require exact matches across all 51 weeks
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path('data/metadata/a01/fdma_2024fy_remote_binary_comparison_20261201.json').read_text(encoding='utf-8'))
+          assert x['records_checked']==51 and x['all_51_match'], x['counts']
+          print('All 51 live FDMA PDF binaries match their archived originals')
+          PY
