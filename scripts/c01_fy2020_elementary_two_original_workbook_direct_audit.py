@@ -45,7 +45,7 @@ def original(school):
             for c in root.iter(NS+"c"):
                 key=c.get("r","")
                 row=re.search(r"\d+$",key)
-                if not row or int(row.group())>6: continue
+                if not row or int(row.group())>9: continue
                 v=c.find(NS+"v")
                 value=v.text if v is not None else None
                 if c.get("t")=="inlineStr":
