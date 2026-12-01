@@ -1,0 +1,42 @@
+name: C01 archive FY2022 compulsory school national and private grade originals
+on:
+  push:
+    paths:
+      - scripts/c01_fy2022_compulsory_owner_7_9_original_archive.py
+      - .github/workflows/c01-fy2022-compulsory-owner-7-9-archive.yml
+  workflow_dispatch:
+concurrency:
+  group: c01-fy2022-compulsory-7-9
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  original-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests==2.32.3 beautifulsoup4==4.12.3
+      - name: Identify official unmodified national/private grade workbooks
+        run: python scripts/c01_fy2022_compulsory_owner_7_9_original_archive.py
+      - name: Save exact original bytes and official file-ID evidence
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2022_compulsory_education_unpublished_owner_7_9_original_sha_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2022_compulsory_education_unpublished_owner_7_9_original_sha_20261201.json
+            for f in data/raw/education/c01/school_basic_2022_stage_tables/2022_school_basic_unpublished_compulsory_table_*.xlsx; do
+              if test -f "$f"; then git add -f "$f"; fi
+            done
+            if ! git diff --cached --quiet; then
+              git commit -m 'data(C01): archive compulsory national and private 2022 original grade Excel tables'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
