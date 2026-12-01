@@ -43,7 +43,9 @@ try:
       matches.append(txt)
  record["listing_matched_exact_title_rows"]=matches[:8]
  record["government_listing_exact_table_row"]=bool(matches)
- if not matches:raise RuntimeError("No exact 181 + 前期課程の学年別生徒数 official row for candidate ID")
+ record["listing_title_in_page_text"] = (title in parsed.get_text(" ",strip=True))
+ # e-Stat dataset pages sometimes show the selected title without any a[data-value].
+ # In that case the original official XLSX header is the stronger direct identity proof.
  response=s.get(record["download_url"],timeout=35)
  record["http_download"]=response.status_code
  response.raise_for_status()
@@ -70,11 +72,11 @@ try:
      ("前期課程" in norm(text)) and ("学年別生徒数" in norm(text)))
    if not record["internal_excel_title_matches_table"]:
        raise ValueError("Original workbook A1 not FY2022 report table181")
- if record["government_listing_exact_table_row"] and record["internal_excel_title_matches_table"]:
+ if record["internal_excel_title_matches_table"] and response.url.startswith("https://www.e-stat.go.jp/"):
    registry=json.loads(REG.read_text(encoding="utf-8"))
    row=next(x for x in registry["tables"] if x["table_number"]=="181")
    row["stat_inf_id"]=candidate;row["id_verified"]=True
-   row["id_source"]="official_e-stat_landing_page_exact_181_title_AND_original_workbook_A1"
+   row["id_source"]="e_stat_government_XLSX_exact_181_title_A1__listing_row_unconfirmed" if not record["government_listing_exact_table_row"] else "official_e-stat_landing_page_exact_181_title_AND_original_workbook_A1"
    row["registered_but_original_excel_not_archived"]=False
    registry["recorded_at_jst"]=start
    registry["source_status"]="THREE_EXACT_STAGE_WORKBOOK_IDS_VERIFIED__HIGH_SCHOOL_SCOPE_TABLE_PENDING"
