@@ -1,0 +1,58 @@
+{
+  "schema": "c01_2017_2021_alternative_primary_source_discovery_v1",
+  "recorded_at_jst": "2026-12-01T22:20:00+09:00",
+  "scope": "FY2017-2021 national/private school-stage enrollment original-source discovery; no statistical promotion",
+  "context": {
+    "prior_independent_original_direct": 44,
+    "prior_total_cases": 64,
+    "prior_hold_cases": 20,
+    "municipality_six_excel_scope": "all/public direct only; national/private grade original absent in six examined sources"
+  },
+  "findings": [
+    {
+      "source": "e-Stat school basic survey FY2022 municipal compulsory school unpublished collection",
+      "url": "https://www.e-stat.go.jp/stat-search/files?cycle=0&layout=datalist&page=1&tclass1=000001172319&tclass2=000001203560&tclass3=000001203585&tclass4=000001203586&tclass5=000001203591&toukei=00400001&tstat=000001011528",
+      "finding": "2022 collection includes separately titled 学年別児童生徒数 国立/私立; reference for differing publication structure, not evidence of 2017-2021 original cells",
+      "classification": "CONFIRMED_LATER_YEAR_COMPARATOR_ONLY"
+    },
+    {
+      "source": "e-Stat school basic survey FY2019 compulsory official category",
+      "url": "https://www.e-stat.go.jp/stat-search/files?cycle=0&layout=datalist&month=0&page=1&tclass1=000001135783&tclass2=000001135784&tclass3=000001135785&tclass4=000001135791&toukei=00400001&tstat=000001011528&year=20190",
+      "finding": "Official FY2019 school type listing exists; no newly authenticated independent national/private 9-grade original cells in this pass",
+      "classification": "CANDIDATE_CATEGORY_NOT_SOURCE_VERIFIED"
+    },
+    {
+      "source": "MEXT School Basic Survey public aggregation description",
+      "url": "https://www.mext.go.jp/b_menu/toukei/chousa01/kihon/suikei/1404966.htm",
+      "finding": "Aggregation scope and table definitions; published explanation does not itself authenticate historical national/private grade cells",
+      "classification": "METHODOLOGY_ONLY"
+    },
+    {
+      "source": "MEXT 2019 school basic survey overview",
+      "url": "https://www.mext.go.jp/b_menu/toukei/chousa01/kihon/kekka/k_detail/1419591_00001.htm",
+      "finding": "Official annual overview accessible; overview enrollment totals cannot replace independent grade-owner stage-level original data",
+      "classification": "SUMMARY_ONLY"
+    }
+  ],
+  "promotion_gate": {
+    "requires": "FY-specific original XLSX or official primary table with explicit school_type, national/private owner, grade (or proven exact stage subtotal), year, direct numeric cell and sheet coordinates, SHA256 and independent PDF reconciliation",
+    "prohibited": [
+      "all minus public residual treated as direct national/private cell",
+      "2022 publication layout projected backwards",
+      "school counts treated as enrollment",
+      "2017-2021 national/private hold removed without independent direct source"
+    ]
+  },
+  "result": {
+    "new_independently_verified_original_cases": 0,
+    "independent_original_direct": 44,
+    "total": 64,
+    "hold": 20,
+    "analysis": "HOLD_NONATTENDANCE_RATES_CROSSYEAR_CAUSAL_INFERENCE"
+  },
+  "follow_up": [
+    "Inspect historical annual school-basic source categories for independent owner-grade XLSX",
+    "Search MEXT statistical yearbook original workbooks specifically for 2017-2021 direct grades with ownership",
+    "Record a cell-level source map before promoting any hold"
+  ]
+}
