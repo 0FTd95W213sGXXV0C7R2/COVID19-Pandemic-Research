@@ -58,6 +58,31 @@ def school_total(category):
     if len(matches)!=1:raise RuntimeError("Absenteeism denominator source count missing for "+category)
     return int(matches[0]["enrolled_original_headcount"])
 high=next(x for x in hs if x["fiscal_year"]=="2022" and x["school_ownership"]=="all")
+# FY2022 high-school enrollment denominators by three ownership sectors,
+# using explicit original School Basic Survey (not the dropout survey).
+owner_addresses={"national":("F8","C8"),"public":("F9","C9"),"private":("F10","C10"),
+                 "all":("F7","C7")}
+high_school_ownership=[]
+for owner,(basic_addr,later_addr) in owner_addresses.items():
+    basic_main=cell135("135(8-1)",basic_addr)
+    sec_later=cell("185","185(4-1)",later_addr)
+    matched=[z for z in hs if z["fiscal_year"]=="2022" and z["school_ownership"]==owner]
+    if len(matched)!=1:raise RuntimeError("Original high-school denominator ownership missing: "+owner)
+    published=int(matched[0]["enrolled_published_headcount"])
+    high_school_ownership.append({
+        "fiscal_year":2022,"school_ownership":owner,
+        "school_basic_main_course":basic_main,
+        "school_basic_original_source_cell":"135(8-1)!"+basic_addr,
+        "secondary_later_course":sec_later,
+        "secondary_later_original_source_cell":"185(4-1)!"+later_addr,
+        "published_absenteeism_enrolled":published,
+        "arithmetic_match":basic_main+sec_later==published})
+if any(not q["arithmetic_match"] for q in high_school_ownership):
+    raise RuntimeError("2022 high-school ownership source reconciliation mismatch")
+for field in ("school_basic_main_course","secondary_later_course","published_absenteeism_enrolled"):
+    if sum(r[field] for r in high_school_ownership if r["school_ownership"]!="all") != next(
+        r[field] for r in high_school_ownership if r["school_ownership"]=="all"):
+        raise RuntimeError("2022 high-school owner source subtotal disagreement: "+field)
 cases=[
 {"school":"elementary","components":[{"label":"standalone_elementary","source":"government school-basic 2022 published school-type compilation","value":b["standalone_elementary"],"source_cell":"school_type_scope.year2022_basic_school_types_census_counts.standalone_elementary","direct_e_stat_cell_rechecked":False},
 {"label":"compulsory_school_grades_1_to_6","source":"original e-Stat table102 102(2-1) F6:Q6","value":early,"source_cells":["102(2-1)!"+x+"6" for x in "FGHIJKLMNOPQ"],"direct_e_stat_cell_rechecked":True}],
@@ -86,9 +111,10 @@ out={"schema":"c01_fy2022_school_stage_national_source_arithmetic_reconciliation
      "high_school_135_all_students_original_total":hs135_total,
      "high_school_135_main_course_original_total":hs135_main,
      "high_school_135_non_main_course_difference":hs135_total-hs135_main,
+     "high_school_2022_ownership_source_reconciliations":high_school_ownership,
      "reconciliations":cases,
      "claims":"2022 national school-stage original-source arithmetic reconciliation only; no independent data modelling",
-     "cross_year_analytic_status":"HOLD","subsector_owner_match":"NOT_YET_AUDITED",
+     "cross_year_analytic_status":"HOLD","subsector_owner_match":"HIGH_SCHOOL_2022_FOUR_OWNER_SOURCE_CELLS_VERIFIED__ELEMENTARY_JUNIOR_OWNER_STAGES_PENDING",
      "high_school_programme_scope_match":"SOURCE_MAIN_COURSE_PLUS_SECONDARY_LATER_MATCH__OWNER_CELLS_PENDING"}
 outpath=M/"c01_fy2022_school_basic_vs_absenteeism_national_stage_source_reconciliation_20261201.json"
 outpath.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
