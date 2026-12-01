@@ -28,7 +28,7 @@ def get_original_national_f9(path):
         if "xl/sharedStrings.xml" in z.namelist():
             s=ET.fromstring(z.read("xl/sharedStrings.xml"))
             shared=["".join(t.text or "" for t in v.findall(".//x:t",ns)) for v in s.findall("x:si",ns)]
-        for name in sorted(x for x in z.namelist() if re.fullmatch(r"xl/worksheets/sheet[0-9]+\\.xml",x)):
+        for name in sorted(x for x in z.namelist() if x.startswith("xl/worksheets/sheet") and x.endswith(".xml")):
             doc=ET.fromstring(z.read(name))
             cells={}
             for c in doc.findall(".//x:sheetData/x:row/x:c",ns):
