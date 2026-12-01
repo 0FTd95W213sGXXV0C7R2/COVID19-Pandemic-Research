@@ -1,6 +1,6 @@
 # C01 2024年度高校5-1-2欠席期間別人数 e-Stat Excel原本監査
 
-記録日時（日本時間）：2026-12-01T13:55:56+09:00
+記録日時（日本時間）：2026-12-01T13:58:12+09:00
 公式表：https://www.e-stat.go.jp/stat-search/files?stat_infid=000040366368
 修正版PDF：https://www.mext.go.jp/content/20260116-mxt_jidou02-100002753_1_3.pdf
 
