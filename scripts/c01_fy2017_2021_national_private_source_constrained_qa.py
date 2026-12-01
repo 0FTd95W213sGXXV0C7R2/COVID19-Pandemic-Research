@@ -69,7 +69,9 @@ for year in (2017,2020,2021):
     elementary={}
     for owner,i in (("all",0),("national",1),("public",2),("private",3)):
         entry=elem["sheets"][i]
-        elementary[owner]=val(entry["first10"],("F9" if year!=2021 else "C7"),scope+"/48/"+owner)
+        elementary[owner]=val(entry["first10"],("F9" if year!=2021 else "C6"),scope+"/48/"+owner)
+        if year==2021:
+            check(entry["first10"].get("A6","").startswith("令和3") and entry["first10"].get("B6")=="計",scope+"/48/"+owner+": FY2021 current-year original row6 invalid")
     if year==2021:
         verify_file(jr21["archive_path"],jr21["original_sha256"],scope+"/75")
         junior={o:val(jr21["sheets"][i]["first9"],"C7",scope+"/75/"+o)
