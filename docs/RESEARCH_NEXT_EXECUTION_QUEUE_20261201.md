@@ -36,3 +36,17 @@
 - `docs/RESEARCH_DATA_ACQUISITION_MASTER_PLAN_20261129.md`（上位計画に矛盾しない範囲）
 - `docs/DATA_ACQUISITION_COMPLETION_GATE_20261129.md`
 - `docs/A01_PUBLIC_SOURCES_ONLY_CLOSEOUT_20261201.md`
+
+
+---
+
+## P01着手後の実績追記（日本時間：2026-12-01T12:10:40+09:00）
+
+- GitHub内既存政策データの棚卸し：`docs/P01_EXISTING_SOURCE_INVENTORY_AND_NEXT_AUDIT_20261201.md`。
+- GitHub Actionsで保存済みOxCGRT全国4指数とcompact national原表を再照合：2020–2022年の1096日 × 4指数 = **4384セルすべて一致**。日付重複0、56列の原データ構造を確認。
+- 4指数日次CSVは1155日（2020-01-01～2023-02-28）で各指数の2023年欠測59日を保持し、補間なし。
+- 原本2ファイルのSHA256とライセンス記録確認。新規データのダウンロード・数値解析・採用ステータス変更なし。
+- 結果：`docs/P01_OXCGRT_EXISTING_ARCHIVE_RECHECK_20261201.md`、`data/metadata/p01/p01_oxcgrt_existing_archive_recheck_20261201.json`。
+- 成功したGitHub Actions：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46566505643 。
+
+**次に実行する作業は、P01の未完了な政策項目の意味論的監査・国内政策の法的適用範囲の原典調査、次いでP02の既存人流・遵守データの棚卸し。** P01の既存指数を再取得しない。行政照会なし・統計分析停止を維持。
