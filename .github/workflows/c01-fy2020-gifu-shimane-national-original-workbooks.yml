@@ -1,0 +1,42 @@
+name: C01 2020 Gifu Shimane original national owner-grade workbook discovery
+on:
+  push:
+    paths:
+      - scripts/c01_fy2020_gifu_shimane_original_owner_grade_discovery.py
+      - data/metadata/c01/c01_fy2020_national_four_school_original_source_targets_20261201.json
+      - .github/workflows/c01-fy2020-gifu-shimane-national-original-workbooks.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-fy2020-gifu-shimane-original-workbooks
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install legacy Excel original inspection library
+        run: python -m pip install --quiet xlrd==2.0.1
+      - name: Archive and inspect Gifu XLS and Shimane XLSX original owner-grade scope
+        run: python scripts/c01_fy2020_gifu_shimane_original_owner_grade_discovery.py
+      - name: Save original SHA256, JST evidence and source files
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2020_gifu_shimane_original_workbooks_acquisition_qa_20261201.json docs/C01_FY2020_GIFU_SHIMANE_ORIGINAL_OWNER_GRADE_SOURCE_SCOPE_20261201.md || true
+          for f in data/raw/education/c01/fy2020_prefecture_compulsory_originals/*; do
+            if test -f "$f"; then git add -f "$f"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): archive FY2020 Gifu/Shimane original source workbooks and JST owner-grade scope QA'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
