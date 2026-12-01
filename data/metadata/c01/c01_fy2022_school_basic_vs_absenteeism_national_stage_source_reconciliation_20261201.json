@@ -1,0 +1,112 @@
+{
+  "schema": "c01_fy2022_school_stage_national_source_arithmetic_reconciliation_v1",
+  "recorded_at_jst": "2026-12-01T15:05:48+09:00",
+  "source_original_excel_tables": [
+    102,
+    181,
+    185
+  ],
+  "unmodified_original_xlsx_sha256": {
+    "102": "4dec1b3742f8d1b0a1898a4c1cbfe2afd332a09f3054ffd36691f7c34782d30b",
+    "181": "cf327cb713c92290b97f114654e2d10442ea464e6243ca2839386ca2e8c48142",
+    "185": "d92f571c9fed16ef0f33f1be5c34a28b2e9efff83aefce08f7c03b505ba010d4"
+  },
+  "compulsory_education_grades_1_to_6": 45383,
+  "compulsory_education_grades_7_to_9": 22416,
+  "compulsory_education_original_total": 67799,
+  "secondary_school_early_original_total": 17759,
+  "secondary_school_later_original_total": 15608,
+  "reconciliations": [
+    {
+      "school": "elementary",
+      "components": [
+        {
+          "label": "standalone_elementary",
+          "source": "government school-basic 2022 published school-type compilation",
+          "value": 6151305,
+          "source_cell": "school_type_scope.year2022_basic_school_types_census_counts.standalone_elementary",
+          "direct_e_stat_cell_rechecked": false
+        },
+        {
+          "label": "compulsory_school_grades_1_to_6",
+          "source": "original e-Stat table102 102(2-1) F6:Q6",
+          "value": 45383,
+          "source_cells": [
+            "102(2-1)!F6",
+            "102(2-1)!G6",
+            "102(2-1)!H6",
+            "102(2-1)!I6",
+            "102(2-1)!J6",
+            "102(2-1)!K6",
+            "102(2-1)!L6",
+            "102(2-1)!M6",
+            "102(2-1)!N6",
+            "102(2-1)!O6",
+            "102(2-1)!P6",
+            "102(2-1)!Q6"
+          ],
+          "direct_e_stat_cell_rechecked": true
+        }
+      ],
+      "published_absenteeism_denominator": 6196688,
+      "sum_of_source_components": 6196688,
+      "difference_source_sum_minus_absenteeism_denominator": 0,
+      "source_cell_arithmetic_match": true,
+      "adoption": "CONDITIONAL_NATIONAL_SOURCE_CELL_RECONCILIATION__STANDALONE_ESTAT_SOURCE_UNVERIFIED"
+    },
+    {
+      "school": "junior_high",
+      "components": [
+        {
+          "label": "standalone_junior_high",
+          "source": "government school-basic 2022 published school-type compilation",
+          "value": 3205220,
+          "direct_e_stat_cell_rechecked": false
+        },
+        {
+          "label": "compulsory_school_grades_7_to_9",
+          "source": "original e-Stat table102 102(2-1) R6:W6",
+          "value": 22416,
+          "direct_e_stat_cell_rechecked": true
+        },
+        {
+          "label": "secondary_school_early_course",
+          "source": "original e-Stat table181 181(4-1)!C6",
+          "value": 17759,
+          "direct_e_stat_cell_rechecked": true
+        }
+      ],
+      "published_absenteeism_denominator": 3245395,
+      "sum_of_source_components": 3245395,
+      "difference_source_sum_minus_absenteeism_denominator": 0,
+      "source_cell_arithmetic_match": true,
+      "adoption": "CONDITIONAL_NATIONAL_SOURCE_CELL_RECONCILIATION__STANDALONE_ESTAT_SOURCE_UNVERIFIED"
+    },
+    {
+      "school": "high_school",
+      "components": [
+        {
+          "label": "standalone_high_school_all_students",
+          "source": "government school-basic 2022 published school-type compilation (scope not reconciled to long-absence eligible programs)",
+          "value": 2956900,
+          "direct_e_stat_cell_rechecked": false
+        },
+        {
+          "label": "secondary_school_later_course",
+          "source": "original e-Stat table185 185(4-1)!C7",
+          "value": 15608,
+          "direct_e_stat_cell_rechecked": true
+        }
+      ],
+      "published_absenteeism_denominator": 2963517,
+      "sum_of_source_components": 2972508,
+      "difference_source_sum_minus_absenteeism_denominator": 8991,
+      "source_cell_arithmetic_match": false,
+      "adoption": "HOLD_SOURCE_SCHOOL_PROGRAMME_SCOPE_MISMATCH"
+    }
+  ],
+  "claims": "2022 national school-stage original-source arithmetic reconciliation only; no independent data modelling",
+  "cross_year_analytic_status": "HOLD",
+  "subsector_owner_match": "NOT_YET_AUDITED",
+  "high_school_programme_scope_match": "HOLD_PUBLISHED_STANDALONE_TOTAL_NOT_EQUIVALENT_TO_ABSENCE_DENOMINATOR"
+}
