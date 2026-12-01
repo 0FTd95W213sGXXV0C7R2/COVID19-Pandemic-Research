@@ -1,0 +1,37 @@
+name: C01 archive eight MEXT official school-absence annual report PDFs
+on:
+  push:
+    paths:
+      - scripts/c01_mext_annual_original_reports.py
+      - .github/workflows/c01-mext-annual-original-reports.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests==2.32.3 pymupdf==1.24.14
+      - name: Download and inspect 8 official report originals
+        run: python scripts/c01_mext_annual_original_reports.py
+      - name: Preserve source SHA provenance and original bytes
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_mext_fy2017_2024_eight_official_reports_source_integrity_20261201.json; then
+            git add -f data/metadata/c01/c01_mext_fy2017_2024_eight_official_reports_source_integrity_20261201.json docs/C01_2017_2024_MEXT_ANNUAL_REPORTS_ORIGINAL_PROVENANCE_20261201.md
+            if test -d data/raw/education/c01; then git add -f data/raw/education/c01/; fi
+            if ! git diff --cached --quiet; then
+              git commit -m 'data(C01): archive MEXT FY2017-24 official school absenteeism PDF originals'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
