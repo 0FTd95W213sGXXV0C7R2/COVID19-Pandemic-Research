@@ -73,10 +73,10 @@ for item in SOURCES:
         test(len(sheets)==1 and sheets[0]["sheet"]=="95",
              f"{year} original table95 expected the single named worksheet 95")
         for s in sheets:
-            title=" ".join(v for k,v in s["source_cells_first_35_rows"].items()
+            title=" ".join(v for k,v in s["source_cells_first_65_rows"].items()
                            if re.search(r"[12]$",k))
             test("95" in title,f"{year} sheet {s['sheet']} original numbered title missing")
-            cells=s["source_cells_first_35_rows"]
+            cells=s["source_cells_first_65_rows"]
             expect="30" if year==2018 else "令和元年度"
             test(expect in cells.get("B10",""),f"{year}: current-year row10 label invalid")
             test("学校" in cells.get("S1",""),f"{year}: header school name missing")
