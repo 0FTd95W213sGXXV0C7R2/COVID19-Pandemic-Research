@@ -1,0 +1,37 @@
+name: C01 FY2017-2024 independently audited school stage coverage v9
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2024_school_stage_coverage_v9_2018_national_originals.py
+      - data/metadata/c01/c01_fy2018_two_university_original_pdf_sha256_archive_20261201.json
+      - .github/workflows/c01-fy2017-2024-school-stage-coverage-v9.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-2017-2024-school-stage-coverage-v9
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify complete 2018 national grade sources and versioned 46/64 owner stage gate
+        run: python scripts/c01_fy2017_2024_school_stage_coverage_v9_2018_national_originals.py
+      - name: Commit v9 coverage source register and JST report
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_2024_school_stage_source_ownership_coverage_gate_v9_20261201.json docs/C01_FY2017_2024_SCHOOL_STAGE_SOURCE_COVERAGE_V9_20261201.md || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): promote two FY2018 national owner stage cases, v9 46/64'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
