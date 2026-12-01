@@ -1,0 +1,37 @@
+name: C01 2017-2021 national-private compulsory primary source publication boundary
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2021_compulsory_owner_grade_publication_scope_qa.py
+      - data/metadata/c01/c01_fy2017_2021_compulsory_owner_grade_publication_scope_20261201.json
+      - .github/workflows/c01-fy2017-2021-compulsory-owner-publication-boundary.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-compulsory-owner-grade-historical-source-scope
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate source categories and prevent unfounded direct-grade promotion
+        run: python scripts/c01_fy2017_2021_compulsory_owner_grade_publication_scope_qa.py
+      - name: Save JST QA output and source audit report
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_2021_compulsory_owner_grade_publication_scope_qa_20261201.json docs/C01_FY2017_2021_COMPULSORY_OWNER_GRADE_PUBLICATION_SCOPE_20261201.md || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): save owner-grade source publication boundary QA and JST evidence'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
