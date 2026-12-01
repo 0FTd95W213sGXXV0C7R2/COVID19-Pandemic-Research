@@ -62,7 +62,7 @@ def valid_title(sheets,table):
     head=sheets[0]["first10"]
     title="".join(norm(v) for k,v in head.items() if k.endswith("1") or k.endswith("2"))
     needed={181:("前","期","課","程","学","年","別","生","徒","数"),48:("学","年","別","児","童","数"),75:("学","年","別","生","徒","数"),102:("学","年","別","児","童","生","徒","数")}[table]
-    return str(table) in title and all(x in title for x in needed)
+    return (str(table) in title and all(x in title for x in needed)) or (\n        all(re.fullmatch(str(table)+r"\\(\\d+-\\d+\\)",s["sheet"]) for s in sheets)\n        and len(sheets)>=2\n        and all(x in "".join(norm(v) for k,v in sheets[0]["first10"].items() if k.endswith("3") or k.endswith("4")) for x in ("区","分"))\n    )
 def extract_id(a):
     possibles=[]
     for key in ("data-value","data-stat-infid","data-statinfid","href","data-href"):
