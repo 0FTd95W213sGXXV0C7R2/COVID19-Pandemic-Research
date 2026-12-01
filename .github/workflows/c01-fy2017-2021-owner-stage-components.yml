@@ -1,0 +1,37 @@
+name: C01 FY2017-2021 national private stage component arithmetic QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2021_national_private_stage_components_arithmetic_qa.py
+      - data/metadata/c01/c01_fy2017_2021_national_private_stage_components_scope_arithmetic_20261201.json
+      - .github/workflows/c01-fy2017-2021-owner-stage-components.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-2017-2021-national-private-stage-components
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify twenty owner stage identities and hold safeguards
+        run: python scripts/c01_fy2017_2021_national_private_stage_components_arithmetic_qa.py
+      - name: Store JST integrity QA and component comparison table
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_2021_national_private_stage_components_arithmetic_qa_20261201.json docs/C01_FY2017_2021_NATIONAL_PRIVATE_COMPONENT_ARITHMETIC_QA_20261201.md || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): save national/private source-stage arithmetic verification'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
