@@ -1,0 +1,40 @@
+name: C01 2017-2024 school stage original source ownership coverage audit
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2024_school_stage_source_coverage_gate.py
+      - .github/workflows/c01-fy2017-2024-school-stage-coverage.yml
+      - data/metadata/c01/c01_fy2023_2024_elementary_junior_ownership_school_stage_source_reconciliation_20261201.json
+      - data/metadata/c01/c01_fy2022_school_basic_six_workbooks_owner_denominator_reconciliation_20261201.json
+  workflow_dispatch:
+concurrency:
+  group: c01-2017-2024-school-stage-source-coverage
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify 64 original school owner cells and exact 24/40 stage-source status
+        run: python scripts/c01_fy2017_2024_school_stage_source_coverage_gate.py
+      - name: Preserve JST coverage gate and error diagnostics
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2017_2024_school_stage_source_ownership_coverage_gate_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2017_2024_school_stage_source_ownership_coverage_gate_20261201.json docs/C01_FY2017_2024_SCHOOL_STAGE_SOURCE_OWNERSHIP_COVERAGE_GATE_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): save 2017-2024 original school-stage source coverage and holds'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
