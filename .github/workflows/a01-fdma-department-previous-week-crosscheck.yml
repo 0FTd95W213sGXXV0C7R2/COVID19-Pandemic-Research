@@ -1,0 +1,46 @@
+name: A01 FDMA 5200 adjacent-week department cell checks
+on:
+  push:
+    paths:
+      - scripts/a01_fdma_department_previous_week_crosscheck.py
+      - .github/workflows/a01-fdma-department-previous-week-crosscheck.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: a01-fdma-department-previous-week-crosscheck
+  cancel-in-progress: false
+jobs:
+  crosscheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare 50 boundaries times 52 departments times two measures
+        run: python scripts/a01_fdma_department_previous_week_crosscheck.py
+      - name: Preserve per-cell audit evidence
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/a01/fdma_2024fy_department_previous_week_crosscheck_20261201.csv data/metadata/a01/fdma_2024fy_department_previous_week_crosscheck_20261201.json docs/A01_FDMA_2024FY_DEPARTMENT_PREVIOUS_WEEK_CROSSCHECK_20261201.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(A01): compare 5200 department-level previous-week cells'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Verify all 5200 rows were compared
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('data/metadata/a01/fdma_2024fy_department_previous_week_crosscheck_20261201.json')
+          d=json.loads(p.read_text(encoding='utf-8'))
+          assert d['comparisons']==5200 and d['counts'].get('PREFECTURE_ALIGNMENT_MISMATCH',0)==0, d['counts']
+          print('5200 comparisons recorded; differences remain candidates only')
+          PY
