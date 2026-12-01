@@ -23,6 +23,8 @@ def read_csv(filename):
 reg = read_csv("c01_fy2017_2024_school_type_long_absence_definition_audit_20261201.csv")
 hs = read_csv("c01_fy2017_2024_high_school_enrollment_denominator_source_cells_20261201.csv")
 enrolled24 = read_csv("c01_fy2024_school_enrollment_and_nonattendance_original_table_cells_20261201.csv")
+elem_jr = read_csv("c01_fy2017_2023_elementary_junior_enrollment_original_cells_20261201.csv")
+prev_numerators = read_csv("c01_fy2017_2022_school_establishment_original_pdf_cell_audit_20261201.csv")
 duration = json.loads((META / "c01_fy2017_2024_high_school_native_duration_definition_crosswalk_20261201.json").read_text(encoding="utf-8"))
 official = json.loads((META / "c01_mext_fy2017_2024_eight_official_reports_source_integrity_20261201.json").read_text(encoding="utf-8"))
 sources = {int(x["fiscal_year"]): x for x in official["documents"]}
@@ -39,6 +41,7 @@ expected_school_types = {"elementary", "junior_high", "high_school"}
 check(len(reg) == 24, "definition register must have 24 rows", "structure")
 check(len(hs) == 32, "high school denominator register must have 32 rows", "structure")
 check(len(enrolled24) == 16, "2024 enrollment source register must have 16 rows", "structure")
+check(len(elem_jr) == 84, "2017–2023 elementary/junior enrollment register must have 84 rows", "structure")
 check(len(duration["annual_records"]) == 8, "duration definition register must have 8 years", "structure")
 for year in range(2017, 2025):
     year_defs = [x for x in reg if int(x["fiscal_year"]) == year]
@@ -83,8 +86,8 @@ for year in range(2017, 2025):
             check(row["enrollment_reference_date_and_census_scope_status"].startswith("2024-05-01"),
                   f"{year}/{row['school_ownership']}: enrollment reference date missing", "reference_date")
         else:
-            check(row["enrollment_reference_date_and_census_scope_status"].startswith("UNVERIFIED"),
-                  f"{year}/{row['school_ownership']}: unjustified historical enrollment reference date", "reference_date")
+            check(row["enrollment_reference_date_and_census_scope_status"].startswith(f"{year}-05-01_VERIFIED_IN_ORIGINAL_HIGH_SCHOOL"),
+                  f"{year}/{row['school_ownership']}: yearly May 1 high-school enrollment reference date not audited", "reference_date")
     dr = [x for x in duration["annual_records"] if x["fiscal_year"] == year]
     check(len(dr) == 1, f"{year}: native period register", "duration_integrity")
     if len(dr) == 1 and len(his) == 4:
@@ -113,6 +116,60 @@ for name in ("elementary", "junior_high", "elementary_and_junior_high", "high_sc
               f"2024 {name}: official source mismatch", "source_reference")
         check(row["rate_calculation_status"] == "NOT_COMPUTED",
               f"2024 {name}: derived rate forbidden", "research_gate")
+
+# Verify the 84 newly transcribed elementary/junior ownership-source records.
+# Old-school census reference dates are not inferred from the high-school footnote.
+previous = {(int(x["fiscal_year"]),x["school_type"]): x for x in prev_numerators}
+for year in range(2017,2024):
+    subs = [x for x in elem_jr if int(x["fiscal_year"])==year]
+    check(len(subs)==12, f"{year}: expected 12 school × ownership rows", "elementary_junior_source")
+    school_rows = {}
+    for school in ("elementary","junior_high","elementary_and_junior_high"):
+        group={x["school_ownership"]:x for x in subs if x["school_type"]==school}
+        check(set(group)==expected_owners, f"{year}/{school}: missing/duplicate ownership", "elementary_junior_source")
+        school_rows[school]=group
+        if set(group)!=expected_owners:
+            continue
+        for field in ("enrolled_original_headcount","nonattendance_original_headcount"):
+            own_sum=sum(int(group[o][field]) for o in ("national","public","private"))
+            check(own_sum==int(group["all"][field]),
+                  f"{year}/{school}: invalid {field} owner sum", "elementary_junior_source")
+        for ownership,row in group.items():
+            check(row["primary_pdf_url"]==sources[year]["official_url"] and
+                  row["primary_pdf_sha256"]==sources[year]["sha256"],
+                  f"{year}/{school}/{ownership}: original report SHA/URL mismatch", "source_reference")
+            check(row["analysis_status"].startswith("HOLD"),
+                  f"{year}/{school}/{ownership}: unsanctioned analysis upgrade", "research_gate")
+            if year == 2023:
+                check(row["reference_date"]=="2023-05-01" and
+                      row["reference_date_status"]=="PRIMARY_TABLE_FOOTNOTE_VERIFIED",
+                      f"{year}/{school}/{ownership}: reference date mismatch", "reference_date")
+            else:
+                check(row["reference_date"]=="" and "UNVERIFIED" in row["reference_date_status"],
+                      f"{year}/{school}/{ownership}: unjustified May1 census date", "reference_date")
+            if year<=2022 and school in ("elementary","junior_high"):
+                expected=previous.get((year,school))
+                key={"national":"national_schools","public":"public_schools",
+                     "private":"private_schools","all":"all_establishments"}[ownership]
+                check(expected is not None and int(row["nonattendance_original_headcount"])==int(expected[key]),
+                      f"{year}/{school}/{ownership}: prior source numerator disagreement", "elementary_junior_numerator")
+    if all(set(school_rows[s])==expected_owners for s in school_rows):
+        for ownership in expected_owners:
+            a=school_rows["elementary"][ownership]
+            b=school_rows["junior_high"][ownership]
+            c=school_rows["elementary_and_junior_high"][ownership]
+            for field in ("enrolled_original_headcount","nonattendance_original_headcount"):
+                check(int(a[field])+int(b[field])==int(c[field]),
+                      f"{year}/{ownership}: elementary+jr sum mismatch on {field}",
+                      "elementary_junior_source")
+        if year==2023:
+            check(int(school_rows["elementary"]["all"]["nonattendance_original_headcount"])==130370,
+                  "2023 elementary primary total mismatch", "elementary_junior_numerator")
+            check(int(school_rows["junior_high"]["all"]["nonattendance_original_headcount"])==216112,
+                  "2023 junior high primary total mismatch", "elementary_junior_numerator")
+            check(int(school_rows["elementary_and_junior_high"]["all"]["enrolled_original_headcount"])==9321243,
+                  "2023 combined enrollment primary total mismatch", "elementary_junior_source")
+
 for owner in expected_owners:
     group = {x["school_type"]: x for x in enrolled24 if x["school_ownership"] == owner}
     for col in ("students_enrolled_on_reference_date", "nonattendance_for_fiscal_year"):
@@ -128,17 +185,19 @@ result = {
     "definition_school_year_rows": len(reg),
     "high_school_enrollment_year_ownership_rows": len(hs),
     "fy2024_school_enrollment_rows": len(enrolled24),
+    "fy2017_2023_elementary_junior_enrollment_rows": len(elem_jr),
     "checks_by_class": dict(checks),
     "checks_total": sum(checks.values()),
     "errors": errors,
     "passed": not errors,
     "no_derived_rates_or_independent_statistics": True,
-    "denominator_adoption": "FY2024_CENSUS_DATE_VERIFIED__FY2017_2023_HS_REFERENCE_DATE_PENDING__FY2017_2023_ELEM_JR_PENDING",
+    "denominator_adoption": "FY2017_2024_HS_CENSUS_DATE_VERIFIED__FY2023_2024_ELEM_JR_REFERENCE_DATE_VERIFIED__FY2017_2022_ELEM_JR_REFERENCE_DATE_HOLD",
     "analysis_adoption": "HOLD",
     "source_paths": [
         "data/metadata/c01/c01_fy2017_2024_school_type_long_absence_definition_audit_20261201.csv",
         "data/metadata/c01/c01_fy2017_2024_high_school_enrollment_denominator_source_cells_20261201.csv",
         "data/metadata/c01/c01_fy2024_school_enrollment_and_nonattendance_original_table_cells_20261201.csv",
+        "data/metadata/c01/c01_fy2017_2023_elementary_junior_enrollment_original_cells_20261201.csv",
         "data/metadata/c01/c01_mext_fy2017_2024_eight_official_reports_source_integrity_20261201.json",
     ]
 }
@@ -153,13 +212,14 @@ report.write_text("\n".join([
     f"- 年度×学校種の定義原表：{len(reg)}行",
     f"- 高校年度×設置者の在籍原表：{len(hs)}行",
     f"- 2024年度学校種×設置者の在籍原表：{len(enrolled24)}行",
+    f"- 2017～2023年度小中学校種×設置者の在籍原表：{len(elem_jr)}行",
     f"- 独立整合性検証：{sum(checks.values())}件",
     f"- 不一致：{len(errors)}件",
     f"- 判定：{'PASS' if not errors else 'FAIL'}",
     "",
     "2020～2022年度の30日判定と感染回避理由の独立列、2023年度の定義復帰、",
-    "小中・高校原表の学校種の分離、原本SHA256・URL、2024-05-01の在籍者基準日、",
-    "2017～2023年度の基準日未検証フラグ、人数セル加算・出典相互整合を検査した。",
+    "小中・高校原表の学校種の分離、原本SHA256・URL、2017～2024年度高校の各年5月1日在籍基準日、",
+    "2023～2024年度小中の5月1日基準日と2017～2022年度小中の未検証フラグ、人数セル加算・出典相互整合を検査した。",
     "",
     "未完了の母集団定義検査と研究分析採用ゲートはHOLDのまま維持。行政照会・推定統計なし。",
     "",
@@ -169,6 +229,6 @@ report.write_text("\n".join([
     f"JSON結果：`{out.relative_to(ROOT)}`"
 ]) + "\n", encoding="utf-8")
 print(json.dumps({"recorded_at_jst": NOW, "checks_total": sum(checks.values()),
-                  "errors": errors, "rows": [len(reg), len(hs), len(enrolled24)]}, ensure_ascii=False))
+                  "errors": errors, "rows": [len(reg), len(hs), len(enrolled24), len(elem_jr)]}, ensure_ascii=False))
 if errors:
     raise SystemExit("C01 definition/enrollment integrity gate failed")
