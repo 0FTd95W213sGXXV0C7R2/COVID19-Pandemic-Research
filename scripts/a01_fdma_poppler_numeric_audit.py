@@ -75,7 +75,7 @@ def cells_via_poppler(path):
         if not DIGITS.fullmatch(txt): continue
         x=(float(tag.attrib["xMin"])+float(tag.attrib["xMax"]))/2
         y=float(tag.attrib["yMin"])
-        if 65 < y < 490: words.append((x,y,txt))
+        if 72 < y < 475: words.append((x,y,txt))
     data=[]
     for side,centers in enumerate(CENTERS):
         cols=[]
