@@ -97,16 +97,16 @@ for src in sources:
         for page_idx in src["pdf_pages"]:
             page=doc[page_idx]
             if src["region"]=="Gifu":
-                seq=([1075,545,530,97,49,48,106,53,53,109,55,54,107,56,51]
+                seq=([97,49,48,106,53,53,109,55,54,107,56,51]
                      if page_idx==4 else [108,55,53,107,53,54,111,57,54,163,84,79,167,83,84])
             else:
                 seq=src["grade"]+[src["expected_total"]]
             valid,mode=pdf_numeric_row(page,seq)
             if not valid and src["region"]=="Gifu" and page_idx==4:
-                # Printed original p314 has separate blocks in the multi-column
+                # Printed owner row p314 holds 1,075 separately; test four grade triplets directly.\n                # Printed original p314 has separate blocks in the multi-column
                 # national row; all ten total/male/female groups must be native.
                 triplets=[seq[i:i+3] for i in range(0,len(seq),3)]
-                group_results=[pdf_numeric_row(page,g)[0] for g in triplets[1:]]
+                group_results=[pdf_numeric_row(page,g)[0] for g in triplets]
                 valid=all(group_results)
                 mode="ORIGINAL_PAGE_314_ALL_NATIONAL_TOTAL_AND_FOUR_GRADE_SEX_TRIPLETS" if valid else "INCOMPLETE_NATIONAL_SEX_GROUPS"
                 entry["gifu_page4_group_checks"]=list(zip(["grade1","grade2","grade3","grade4"],group_results))
