@@ -1,0 +1,132 @@
+{
+  "schema": "c01_school_basic_vs_absenteeism_school_course_scope_crosswalk_v1",
+  "recorded_at_jst": "2026-12-01T14 (sekund: 24)+09:00",
+  "survey_types": {
+    "school_basic": {
+      "statistic_id": "00400001",
+      "reference_date": "May 1 school census",
+      "source_2022": "https://www.shigaku.go.jp/files/gakkousuutou_r04.pdf",
+      "scope": "standalone school classifications and distinct compulsory, secondary school types"
+    },
+    "school_absenteeism": {
+      "statistic_id": "00400304",
+      "scope": "annual long-term absence and nonattendance subpopulations",
+      "source_overview": "https://www.mext.go.jp/b_menu/toukei/chousa01/shidou/gaiyou/chousa/1267368.htm",
+      "source_2022": "https://www.mext.go.jp/content/20231004-mxt_jidou01-100002753_1.pdf"
+    }
+  },
+  "school_type_scope": [
+    {
+      "scope": "elementary",
+      "basic_categories": [
+        "小学校",
+        "義務教育学校・前期課程"
+      ],
+      "basis": "school_basic_school_type_PLUS_compulsory_school_early_stage",
+      "absenteeism_year2022_count": 6196688,
+      "basic_standalone_school_2022_count": 6151305,
+      "alignment": "NOT_SAME_POPULATION_BY_STANDALONE_CATEGORY",
+      "comment": "School basic '小学校' alone omits the separately tabulated compulsory-education school early course"
+    },
+    {
+      "scope": "junior_high",
+      "basic_categories": [
+        "中学校",
+        "義務教育学校・後期課程",
+        "中等教育学校・前期課程"
+      ],
+      "basis": "basic_junior_high_PLUS_compulsory_school_late_stage_PLUS_secondary_first_stage",
+      "absenteeism_year2022_count": 3245395,
+      "basic_standalone_school_2022_count": 3205220,
+      "alignment": "NOT_SAME_POPULATION_BY_STANDALONE_CATEGORY",
+      "comment": "First-stage secondary school and late-stage compulsory education must be identified by course rather than raw school total"
+    },
+    {
+      "scope": "high_school",
+      "basic_categories": [
+        "高等学校（全日制・定時制対象相当）",
+        "中等教育学校・後期課程"
+      ],
+      "basis": "published_absenteeism_fulltime_plus_parttime_high_school_courses__secondary_later_stage_included",
+      "absenteeism_year2022_count": 2963517,
+      "basic_standalone_school_2022_count": 2956900,
+      "alignment": "NOT_SAME_POPULATION_BY_STANDALONE_CATEGORY",
+      "comment": "High-school absenteeism numerator is full-time+part-time. Do not add correspondence course solely because some other investigation items include it"
+    },
+    {
+      "scope": "special_support",
+      "basic_categories": [
+        "特別支援学校・小学部",
+        "特別支援学校・中学部",
+        "特別支援学校・高等部"
+      ],
+      "basis": "pre_FY2025_legacy_C01_long_absence_group_excluded",
+      "absenteeism_year2022_count": null,
+      "basic_standalone_school_2022_count": null,
+      "alignment": "NOT_IN_2017_2024_LEGACY_ABSENTEEISM_STAGE_SCOPE",
+      "comment": "Government survey history records explicit additional special-support long-term-absence study from FY2025; do not add these students to historical elementary or high school C01 totals"
+    }
+  ],
+  "annual_high_school_nonattendance_course_source_pages": [
+    {
+      "year": 2017,
+      "course_table": "6-3",
+      "page": 108
+    },
+    {
+      "year": 2018,
+      "course_table": "6-3",
+      "page": 106
+    },
+    {
+      "year": 2019,
+      "course_table": "6-3",
+      "page": 103
+    },
+    {
+      "year": 2020,
+      "course_table": "5-4",
+      "page": 104
+    },
+    {
+      "year": 2021,
+      "course_table": "5-4",
+      "page": 105
+    },
+    {
+      "year": 2022,
+      "course_table": "5-4",
+      "page": 105
+    },
+    {
+      "year": 2023,
+      "course_table": "5-4",
+      "page": 106
+    },
+    {
+      "year": 2024,
+      "course_table": "5-4",
+      "page": 109
+    }
+  ],
+  "year2022_basic_school_types_census_counts": {
+    "standalone_elementary": 6151305,
+    "standalone_junior_high": 3205220,
+    "compulsory_education_school_all_9grades": 67799,
+    "secondary_school_all_6grades": 33367,
+    "standalone_high_school": 2956900
+  },
+  "year2022_basic_census_source": "https://www.shigaku.go.jp/files/gakkousuutou_r04.pdf",
+  "year2022_source_snapshot_is_not_stage_specific": true,
+  "forbidden_inferences": [
+    "Do not use full compulsory education school 9-grade total as the early-stage 6-grade count",
+    "Do not use full secondary school 6-grade total as either its early or later stage",
+    "Do not use basic high school standalone total as long-term-absence school denominator without course/school source alignment",
+    "Do not infer that absence table correspondence course is included from dropout survey policy",
+    "Do not overwrite 2017–2022 elementary/junior absenteeism reference_date currently unverified with the independent School Basic Survey May 1 date"
+  ],
+  "course_source_rows": "data/metadata/c01/c01_fy2017_2024_high_school_full_part_time_course_original_cells_20261201.csv",
+  "data_analysis_status": "HOLD_CROSS_SURVEY_STAGE_COUNT_VERIFICATION",
+  "raw_pdf_shas_of_new_school_basic_sources_verified": false,
+  "no_derived_rate": true
+}
