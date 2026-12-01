@@ -124,6 +124,8 @@ for item in TARGETS:
         blob=response.content
         sheets=inspect(blob)
         if not valid_title(sheets,table):
+            row["sheet_count"]=len(sheets)
+            row["sheet_names"]=[s["sheet"] for s in sheets]
             row["title_diagnostic_first_cells"]=list(sheets[0]["first10"].items())[:26]
             raise ValueError("Original XLSX numbered title not confirmed")
         row["first10_sheets"]=sheets
