@@ -62,7 +62,7 @@ def valid_title(sheets,table):
     head=sheets[0]["first10"]
     title="".join(norm(v) for k,v in head.items() if k.endswith("1") or k.endswith("2"))
     needed={181:("前","期","課","程","学","年","別","生","徒","数"),48:("学","年","別","児","童","数"),75:("学","年","別","生","徒","数"),102:("学","年","別","児","童","生","徒","数")}[table]
-    return re.search(r"(?<!\\d)"+str(table)+r"(?!\\d)",title) is not None and all(x in title for x in needed)
+    return str(table) in title and all(x in title for x in needed)
 def extract_id(a):
     possibles=[]
     for key in ("data-value","data-stat-infid","data-statinfid","href","data-href"):
@@ -123,7 +123,9 @@ for item in TARGETS:
         response.raise_for_status()
         blob=response.content
         sheets=inspect(blob)
-        if not valid_title(sheets,table):raise ValueError("Original XLSX numbered title not confirmed")
+        if not valid_title(sheets,table):
+            row["title_diagnostic_first_cells"]=list(sheets[0]["first10"].items())[:26]
+            raise ValueError("Original XLSX numbered title not confirmed")
         row["first10_sheets"]=sheets
         if y==2018:
             label=" ".join(s["first10"].get("B9","") for s in sheets)
