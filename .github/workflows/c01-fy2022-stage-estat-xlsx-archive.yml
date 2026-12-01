@@ -1,0 +1,41 @@
+name: C01 FY2022 School Basic stage e-Stat original XLSX archive
+on:
+  push:
+    paths:
+      - scripts/c01_fy2022_school_basic_stage_original_xlsx_archive.py
+      - data/metadata/c01/c01_fy2022_school_basic_stage_exact_worksheet_candidate_register_20261201.json
+      - .github/workflows/c01-fy2022-stage-estat-xlsx-archive.yml
+  workflow_dispatch:
+concurrency:
+  group: c01-fy2022-stage-estat-archive
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  archive-originals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests==2.32.3
+      - name: Archive exact original e-Stat XLSX bytes without modifying workbook
+        run: python scripts/c01_fy2022_school_basic_stage_original_xlsx_archive.py
+      - name: Save source bytes and checksum inventory
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2022_school_basic_stage_original_xlsx_sha_registry_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2022_school_basic_stage_original_xlsx_sha_registry_20261201.json
+            if test -d data/raw/education/c01/school_basic_2022_stage_tables; then git add -f data/raw/education/c01/school_basic_2022_stage_tables/; fi
+            if ! git diff --cached --quiet; then
+              git commit -m 'data(C01): preserve FY2022 e-Stat stage-table originals and SHA256'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
