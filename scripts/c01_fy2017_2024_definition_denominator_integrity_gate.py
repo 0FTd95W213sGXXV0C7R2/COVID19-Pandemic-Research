@@ -25,6 +25,8 @@ hs = read_csv("c01_fy2017_2024_high_school_enrollment_denominator_source_cells_2
 enrolled24 = read_csv("c01_fy2024_school_enrollment_and_nonattendance_original_table_cells_20261201.csv")
 elem_jr = read_csv("c01_fy2017_2023_elementary_junior_enrollment_original_cells_20261201.csv")
 prev_numerators = read_csv("c01_fy2017_2022_school_establishment_original_pdf_cell_audit_20261201.csv")
+schoolbasic_evidence = json.loads((META / "c01_fy2017_2022_school_basic_may1_official_reference_evidence_20261201.json").read_text(encoding="utf-8"))
+schoolbasic_by_year = {int(x["fiscal_year"]): x for x in schoolbasic_evidence["records"]}
 duration = json.loads((META / "c01_fy2017_2024_high_school_native_duration_definition_crosswalk_20261201.json").read_text(encoding="utf-8"))
 official = json.loads((META / "c01_mext_fy2017_2024_eight_official_reports_source_integrity_20261201.json").read_text(encoding="utf-8"))
 sources = {int(x["fiscal_year"]): x for x in official["documents"]}
@@ -96,6 +98,31 @@ for year in range(2017, 2025):
               f"{year}: published high-school nonattendance mismatch", "duration_integrity")
         check(sum(v for v in d["unmodified_publication_cells"].values() if isinstance(v, int)) == d["nonattendance_published_count"],
               f"{year}: duration cells do not add up", "duration_integrity")
+
+
+# School Basic Survey dates are independent of the absenteeism denominator.
+for year in range(2017,2023):
+    source=schoolbasic_by_year.get(year)
+    check(source is not None, f"{year}: missing School Basic Survey date evidence", "school_basic_independent_evidence")
+    if source is None:
+        continue
+    check(source["school_basic_reference_date"] == f"{year}-05-01",
+          f"{year}: wrong annual school basic census date", "school_basic_independent_evidence")
+    check(source["year_specific_official_evidence"] is True,
+          f"{year}: primary year-specific survey evidence missing", "school_basic_independent_evidence")
+    check(source["absenteeism_table_denominator_direct_same_source_cell_match"] is False,
+          f"{year}: unjustified inter-survey equivalence", "school_basic_independent_evidence")
+    for school in ("elementary", "junior_high"):
+        matches=[q for q in reg if q["fiscal_year"]==str(year) and q["school_type"]==school]
+        check(len(matches)==1 and matches[0]["denominator_scope_and_ref_date_verified"].startswith(
+              f"SCHOOL_BASIC_{year}-05-01_PRIMARY_VERIFIED__"),
+              f"{year}/{school}: definition crosswalk not updated", "school_basic_independent_evidence")
+    for row in (r for r in elem_jr if r["fiscal_year"]==str(year)):
+        check(row["reference_date"] == "" and
+              f"SCHOOL_BASIC_OWN_DATE_{year}-05-01_PRIMARY_VERIFIED" in row["reference_date_status"] and
+              "LINK_UNVERIFIED" in row["reference_date_status"],
+              f"{year}/{row['school_type']}/{row['school_ownership']}: falsely verified denominator date",
+              "school_basic_independent_evidence")
 
 check({x["school_type"] for x in enrolled24} ==
       {"elementary", "junior_high", "elementary_and_junior_high", "high_school"},
@@ -186,6 +213,7 @@ result = {
     "high_school_enrollment_year_ownership_rows": len(hs),
     "fy2024_school_enrollment_rows": len(enrolled24),
     "fy2017_2023_elementary_junior_enrollment_rows": len(elem_jr),
+    "school_basic_independent_years_verified": len(schoolbasic_by_year),
     "checks_by_class": dict(checks),
     "checks_total": sum(checks.values()),
     "errors": errors,
@@ -199,6 +227,7 @@ result = {
         "data/metadata/c01/c01_fy2024_school_enrollment_and_nonattendance_original_table_cells_20261201.csv",
         "data/metadata/c01/c01_fy2017_2023_elementary_junior_enrollment_original_cells_20261201.csv",
         "data/metadata/c01/c01_mext_fy2017_2024_eight_official_reports_source_integrity_20261201.json",
+        "data/metadata/c01/c01_fy2017_2022_school_basic_may1_official_reference_evidence_20261201.json",
     ]
 }
 out = META / "c01_fy2017_2024_definition_denominator_integrity_gate_20261201.json"
@@ -213,6 +242,7 @@ report.write_text("\n".join([
     f"- 高校年度×設置者の在籍原表：{len(hs)}行",
     f"- 2024年度学校種×設置者の在籍原表：{len(enrolled24)}行",
     f"- 2017～2023年度小中学校種×設置者の在籍原表：{len(elem_jr)}行",
+    f"- 2017～2022年度の学校基本調査5月1日基準日：{len(schoolbasic_by_year)}年度（不登校調査の分母と未直結）",
     f"- 独立整合性検証：{sum(checks.values())}件",
     f"- 不一致：{len(errors)}件",
     f"- 判定：{'PASS' if not errors else 'FAIL'}",
