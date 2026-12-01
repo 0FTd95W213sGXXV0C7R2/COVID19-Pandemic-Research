@@ -16,9 +16,11 @@ M=ROOT/"data/metadata/c01"
 STAMP=datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
 SOURCE=M/"c01_fy2022_compulsory_education_unpublished_owner_7_9_original_sha_20261201.json"
 PREVIOUS=M/"c01_fy2022_school_basic_six_workbooks_owner_denominator_reconciliation_20261201.json"
+PREFECTURE=M/"c01_fy2022_compulsory_national_private_7_9_direct_prefecture_source_reconciliation_20261201.json"
 OUT=M/"c01_fy2022_compulsory_owner_7_9_direct_grade_source_validation_20261201.json"
 raw=json.loads(SOURCE.read_text(encoding="utf-8"))
 previous=json.loads(PREVIOUS.read_text(encoding="utf-8"))
+prefecture=json.loads(PREFECTURE.read_text(encoding="utf-8"))
 NS="{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 checks=0;issues=[]
 def check(ok,message):
@@ -38,6 +40,7 @@ def resolve(cell,shared):
 result={"schema":"c01_2022_compulsory_owner_unpublished_7_9_direct_original_grade_audit_v1",
  "recorded_at_jst":STAMP,"original_files":[],"checks":0,"errors":[],
  "national_private_grade_source_validation":"UNRESOLVED",
+ "national_prefecture_aggregation_ref":str(PREFECTURE.relative_to(ROOT)),
  "statistical_analysis":"NOT_PERFORMED"}
 target={(r["school_type"],r["school_ownership"]):r
         for r in previous["owner_reconciliations"]}
@@ -56,6 +59,7 @@ try:
             sheet_names=[x.get("name") for x in book.findall(NS+"sheets/"+NS+"sheet")]
             check("全国" in sheet_names,f"{owner}: national worksheet missing")
             if "全国" not in sheet_names:continue
+            # This "全国" sheet contains ALL owners, not the requested individual owner.
             i=sheet_names.index("全国")+1
             shared=[]
             if "xl/sharedStrings.xml" in z.namelist():
@@ -87,19 +91,29 @@ try:
                 check(early+late==total,f"{owner}: 9 grade sum does not match source total")
             expected_early=target[("elementary",owner)]["compulsory_stage_students"]
             expected_late=target[("junior_high",owner)]["compulsory_stage_students"]
-            matched=(early==expected_early and late==expected_late)
+            stage=prefecture["owner_gradewise"].get(owner,{})
+            direct_early=stage.get("early_grades_1_6")
+            direct_late=stage.get("late_grades_7_9")
+            check(prefecture["passed"] is True and prefecture["checks_total"]>=404,
+                  f"{owner}: official 47-prefecture source audit is not PASS")
+            check(stage.get("original_e_stat_xlsx_sha256")==digest,
+                  f"{owner}: 47-prefecture source SHA does not equal original")
+            matched=(direct_early==expected_early and direct_late==expected_late)
             result["original_files"].append({
               "owner":owner,"file_id":item["official_file_id"],"original_url":item.get("download_url"),
               "archive_path":item["original_path"],"sha256":digest,
               "original_title":title,"total":total,
-              "early_grades_1_6_original":early,
-              "late_grades_7_9_original":late,
-              "grade_cell_addresses":["全国!"+c+"5" for c in grade_cells],
+              "nationwide_first_sheet_all_owners_early":early,
+              "nationwide_first_sheet_all_owners_late":late,
+              "early_grades_1_6_original":direct_early,
+              "late_grades_7_9_original":direct_late,
+              "source_aggregation":"47_prefecture_original_row5_grade_totals",
+              "first_sheet_only_for_all_owner_total_cells":["全国!"+c+"5" for c in grade_cells],
               "expected_early_from_old_arithmetic_residual":expected_early,
               "expected_late_from_old_arithmetic_residual":expected_late,
               "matches_independently":matched,
               "source_status":"DIRECT_ORIGINAL_CELL_VERIFIED" if matched else "HOLD_UNMATCHED_PRIMARY_SOURCE"})
-            check(matched,f"{owner}: source direct grades contradict earlier implied C01 denominator")
+            check(matched,f"{owner}: 47-prefecture original grade sum contradicts earlier implied C01 denominator")
 except Exception as exc:
     issues.append(type(exc).__name__+": "+str(exc))
 result["checks"]=checks;result["errors"]=issues
