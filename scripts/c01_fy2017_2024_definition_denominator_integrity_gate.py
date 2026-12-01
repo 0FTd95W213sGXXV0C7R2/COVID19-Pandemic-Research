@@ -164,7 +164,7 @@ report.write_text("\n".join([
     "未完了の母集団定義検査と研究分析採用ゲートはHOLDのまま維持。行政照会・推定統計なし。",
     "",
     "不一致一覧：",
-    *[f"- {e}" for e in errors] if errors else "- なし",
+    *([f"- {e}" for e in errors] if errors else ["- なし"]),
     "",
     f"JSON結果：`{out.relative_to(ROOT)}`"
 ]) + "\n", encoding="utf-8")
