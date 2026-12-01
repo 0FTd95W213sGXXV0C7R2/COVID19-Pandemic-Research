@@ -38,3 +38,22 @@ e-Stat表48（小学校）、75（中学校）の国立・公立・私立・全�
 - 原表94行：`data/metadata/c01/c01_fy2022_compulsory_national_private_47pref_grade_original_cells_20261201.csv`
 - 原本一覧：`data/metadata/c01/c01_fy2022_school_basic_stage_exact_worksheet_candidate_register_20261201.json`
 - 限界：2017～2021・2023～2024の同様の原表監査は未実施。2020～2022の欠席集計基準の非連続性を保留したままとし、時系列分析はHOLD。
+
+## 2026-12-01T18:47:48+09:00 JST追補：国立・私立の直接原表照合（8/8完成）
+
+当初の2022年度在籍分母8組のうち、間接検算に留まっていた小中×国立・私立の4組について、**義務教育学校の国立・私立原表7・9**をe-Statから原Excelで追加保全した。各原Excelの「全国」シートには国公私立全体計が含まれるため**設置者別として使用禁止**とし、47都道府県シートの5行目（各学年計）を直接読み出して集計した。
+
+| 学校段階 | 設置者 | 義務教育学校該当課程の47都道府県原セル合算 | 不登校調査在籍分母との対応 |
+|---|---|---:|---|
+| 小学校段階・1～6年 | 国立 | 2,261人 | 一致 |
+| 小学校段階・1～6年 | 私立 | 159人 | 一致 |
+| 中学校段階・7～9年 | 国立 | 1,521人 | 一致 |
+| 中学校段階・7～9年 | 私立 | 69人 | 一致 |
+
+追加の47都道府県×国立・私立＝94行、**404項目PASS**：`data/metadata/c01/c01_fy2022_compulsory_national_private_7_9_direct_prefecture_source_reconciliation_20261201.json`、一次セルCSV `data/metadata/c01/c01_fy2022_compulsory_national_private_47pref_grade_original_cells_20261201.csv`。
+
+最終再確認**43項目PASS・不一致0**：`data/metadata/c01/c01_fy2022_compulsory_owner_7_9_direct_grade_source_validation_20261201.json`、[GitHub Actions #46619984274](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46619984274)。
+
+従って、2022年度小中学校の全国計・国公私立別**8/8組の全構成成分を一次原Excelセルにより直接照合**でき、これまで「間接・未確定」だった4組を検証済みに変更した。
+
+ただし**2022年度単年に限る**。2017～2021、2023～2024年度の校種範囲対応、2017～2022年度不登校調査の在籍基準日の独立確認、2020～2022年度長期欠席30日判定定義の差は未解決。横断統計分析はHOLD。
