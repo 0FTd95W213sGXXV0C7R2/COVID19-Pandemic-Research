@@ -21,7 +21,7 @@ obj={"schema":"c01_fy2021_junior75_four_owner_original_v1","recorded_at_jst":NOW
      "official_category":"https://www.e-stat.go.jp/stat-search/files?cycle=0&layout=datalist&page=1&tclass1=000001161251&tclass2=000001161406&tclass3=000001161407&tclass4=000001161412&toukei=00400001&tstat=000001011528",
      "official_download":"https://www.e-stat.go.jp/stat-search/file-download?statInfId="+ID+"&fileKind=0",
      "identity":"EXACT_2021_ESTAT_TABLE75_SAME_ROW_LINK_AND_EXCEL",
-     "original_sha256":None,"archive_path":None,"sheets":[],"owner_total_c6":{},"status":"HOLD"}
+     "original_sha256":None,"archive_path":None,"sheets":[],"owner_total_c7":{},"status":"HOLD"}
 try:
  r=requests.get(obj["official_download"],timeout=(6,18),headers={"User-Agent":"Mozilla/5.0 (primary source verification)"})
  obj["http"]=r.status_code;r.raise_for_status();blob=r.content
@@ -45,10 +45,10 @@ try:
     if v is not None:cells[a]=str(v)
    obj["sheets"].append({"sheet":name,"first9":cells})
    owner=("all","national","public","private")[i-1]
-   ck(cells.get("A2","").startswith(str(i)+"．"),owner+": original owner heading unverified")
-   ck(cells.get("A6","").startswith("令和3") and cells.get("B6")=="計",owner+": FY2021 total row6 invalid")
-   total=cells.get("C6")
-   ck(total is not None and total.isdecimal(),owner+": original source C6 missing")
+   ck(cells.get("A3","").startswith(str(i)+"．"),owner+": original owner heading unverified")
+   ck(cells.get("A7","").startswith("令和3") and cells.get("B7")=="計",owner+": FY2021 total row6 invalid")
+   total=cells.get("C7")
+   ck(total is not None and total.isdecimal(),owner+": original source C7 missing")
    if total is not None and total.isdecimal():obj["owner_total_c6"][owner]=int(total)
   if len(obj["owner_total_c6"])==4:
    t=obj["owner_total_c6"]
