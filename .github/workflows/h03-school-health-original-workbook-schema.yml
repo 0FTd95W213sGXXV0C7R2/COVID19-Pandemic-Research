@@ -1,0 +1,35 @@
+name: H03 source-verify MEXT school health original year labels and eyesight headers
+on:
+  push:
+    paths:
+      - scripts/h03_school_health_original_workbook_schema.py
+      - .github/workflows/h03-school-health-original-workbook-schema.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - run: python scripts/h03_school_health_original_workbook_schema.py
+      - name: Store workbooks structural metadata and research constraints
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/h03/h03_school_health_historical_workbook_schema_20261201.json; then
+            git add -f data/metadata/h03/h03_school_health_historical_workbook_schema_20261201.json docs/H03_SCHOOL_HEALTH_HISTORICAL_SHEET_AND_YEAR_AUDIT_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(H03): verify original MEXT workbook year and naked-eye vision categories'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
