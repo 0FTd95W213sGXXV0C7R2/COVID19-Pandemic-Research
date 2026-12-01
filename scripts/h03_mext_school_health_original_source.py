@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 RAW=ROOT/"data/raw/child_health/h03";META=ROOT/"data/metadata/h03";DOC=ROOT/"docs"
 RAW.mkdir(parents=True,exist_ok=True);META.mkdir(parents=True,exist_ok=True)
 fid="000040409506"
-link="https://www.e-stat.go.jp/stat-search/file-download?statInfId="+fid+"&fileKind=1"
+link="https://www.e-stat.go.jp/stat-search/file-download?statInfId="+fid+"&fileKind=2"
 detail="https://www.e-stat.go.jp/stat-search/files?stat_infid="+fid
 at=datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
 e={"schema":"h03_mext_school_health_original_history_2025_first_download_v1",
@@ -28,7 +28,7 @@ try:
     if b.lstrip().lower().startswith((b"<!doctype",b"<html",b"<?xml")):raise ValueError("Government endpoint returned HTML/XML")
     if b.startswith(b"PK") and zipfile.is_zipfile(io.BytesIO(b)):
         e["original_type"]="zip_xlsx_or_zip"
-        dest=RAW/f"mext_school_health_2025_history_statInfId_{fid}.zip"
+        dest=RAW/f"mext_school_health_2025_history_statInfId_{fid}.xlsx"
         with zipfile.ZipFile(io.BytesIO(b)) as z:
             e["zip_members"]=[{"filename":i.filename,"size":i.file_size} for i in z.infolist()[:20]]
     else:
