@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 ROOT=Path(__file__).resolve().parents[1]
 DIR=ROOT/"data/metadata/c01"
-REG=DIR/"c01_fy2017_2021_fukui_university_prefecture_45_grade_direct_dual_publication_20261201.json"
+REG=DIR/"c01_fy2017_2021_fukui_national_compulsory_crosspublisher_grade_reconciliation_20261201.json"
 UNIV=DIR/"c01_fy2017_2021_fukui_university_national_compulsory_grade_primary_pdf_20261201.json"
 COMP=DIR/"c01_fy2017_2021_compulsory95_owner_schoolcount_47pref_original_qa_20261201.json"
 MEXT=DIR/"c01_fy2017_2021_mext_compulsory_direct_owner_total_crosswalk_20261201.json"
