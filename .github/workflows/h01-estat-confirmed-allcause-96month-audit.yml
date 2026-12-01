@@ -1,0 +1,35 @@
+name: H01 e-Stat official confirmed 2017-2024 mortality 96 months
+on:
+  push:
+    paths:
+      - scripts/h01_estat_confirmed_allcause_96month_source_audit.py
+      - .github/workflows/h01-estat-confirmed-allcause-96month-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Source-cell audit of all 96 months and 8 annual totals
+        run: python scripts/h01_estat_confirmed_allcause_96month_source_audit.py
+      - name: Commit source provenance and cell ledger
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/h01/h01_estat_confirmed_allcause_2017_2024_monthly_20261201.json; then
+            git add -f data/metadata/h01/h01_estat_confirmed_allcause_2017_2024_monthly_20261201.csv data/metadata/h01/h01_estat_confirmed_allcause_2017_2024_monthly_20261201.json docs/H01_CONFIRMED_ALLCAUSE_2017_2024_96MONTH_SOURCE_AUDIT_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'data(H01): audit 96 original monthly death counts against 8 year totals'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
