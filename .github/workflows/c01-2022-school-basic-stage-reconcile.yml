@@ -1,0 +1,38 @@
+name: C01 reconcile FY2022 national school-stage source denominators
+on:
+  push:
+    paths:
+      - scripts/c01_fy2022_school_basic_national_stage_source_reconciliation.py
+      - .github/workflows/c01-2022-school-basic-stage-reconcile.yml
+  workflow_dispatch:
+concurrency:
+  group: c01-2022-school-basic-stage-reconcile
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  source-count-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconcile source original grade-stage cells and published survey totals
+        run: python scripts/c01_fy2022_school_basic_national_stage_source_reconciliation.py
+      - name: Preserve source arithmetic evidence
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2022_school_basic_vs_absenteeism_national_stage_source_reconciliation_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2022_school_basic_vs_absenteeism_national_stage_source_reconciliation_20261201.json
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): preserve 2022 school-stage primary-source census reconciliation'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
