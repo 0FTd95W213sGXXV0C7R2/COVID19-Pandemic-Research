@@ -38,3 +38,24 @@
 - `data/metadata/figshare_voluntary_lockdown_storage.md`
 - `data/metadata/p01_p02_archive_storage.md`
 - `data/metadata/p02_p03_primary_studies_screening_20261129.csv`
+
+---
+
+## 2026-12-01追補：Figshare原本はGitHubで保全済み（日本時間：2026-12-01T12:21:48+09:00）
+
+上記の元の棚卸し時点で未保存と記したWatanabe・YabuのFigshare v1の原本は、**その後再取得・ハッシュ検証してGitHub本体へ保全した**。上記歴史的な記述を現行状態として扱わない。
+
+- 原本：`data/behavior/raw/covid19_japan.xlsx`（731,879バイト、SHA256 `d89ba8080b798d26c3eb7a189d76453713c8cddea2e7612395e78a0320194f61`）。
+- 保存された原版： https://doi.org/10.6084/m9.figshare.14658618.v1 （論文が参照するv1）。
+- 原本ファイルのGitHub保存：GitHub Actions https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46567528808 （成功）。
+- 47都道府県×2020-01-06～2020-06-28の175暦日＝8,225行、20列。重複した都道府県日組合せ0、行列・日付・元IDの整合性の検証成功。
+- 全件の監査記録：`data/metadata/p02/p02_figshare_v1_schema_integrity_20261201.json`、`docs/P02_FIGSHARE_V1_SOURCE_SCHEMA_CHECK_20261201.md`。
+- 構造監査Actions：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46567869706 （成功）。
+- 外部Driveの以前のコピーの独立ハッシュは未確認のまま。GitHub保存原本の品質ゲートは別に記録済み。
+- 原著が使用する各政策ダミーの意味・符号、`stayhome`の定義と対象母集団についての意味論的監査が残っている。**原本に新しい列や補間・推定値は加えていない。正式採用は保留。**
+
+別の年齢別論文の著者公開元は https://doi.org/10.6084/m9.figshare.14658753.v1 と特定できた。先行研究のDoCoMoデータとの重複は未確定であり、相互に独立した追試と主張しない。
+
+Google Mobilityは引き続き出典リンク・定義のみ。利用条件上、元データを本GitHubへ再配布しない。
+
+出典： https://doi.org/10.1371/journal.pone.0252468 、https://link.springer.com/article/10.1007/s42973-021-00077-9 、https://www.google.com/covid19/mobility/
