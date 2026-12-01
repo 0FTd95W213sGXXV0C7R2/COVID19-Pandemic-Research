@@ -14,3 +14,15 @@
 うつ病新規診断、精神科受診、K6の尺度カットオフ、孤独尺度、労災認定件数は元データや母集団が異なる。自己報告尺度の臨床診断率への機械変換を禁止する。個々の一次研究の推定値とCIは観測データから分ける。
 
 機械可読台帳：`data/metadata/h02/h02_non_suicide_mental_health_source_candidates_20261201.csv`（4候補）。具体的な原表・SHA256・日時の取得前は正式採用しない。行政への照会なし、統計分析なし。
+
+
+---
+
+## 2026-12-01 K6・患者調査の原資料取得／出典セル監査（JST 2026-12-01T13:23:02+09:00）
+- **K6 2019**：国民生活基礎調査健康票表24、e-Stat `statInfId=000031964338`、CSV原本 `6637 bytes`、SHA256 `ea306fda0a1cbd6e1742b362fbd00e76f86a846f8f68851b2fd664f757f6c10b`。0～24点の原始階級を保存。
+- **K6 2022**：同表24の点数階級表 `statInfId=000040071796`、CSV原本 `1039 bytes`、SHA256 `9338b11ccb1aaec00071fe97311bcdd1e51398ae7a725f3359c52c370577b4e7`。2019の原公表25点区分を2022公表四階級（0-4,5-9,10-14,15点以上）へ機械的に再分類して元表総数・不詳と照合し両年一致。ただし調査年・公表軸・標本が異なるため数値比較や率計算はしていない。出典変換 `data/metadata/h02/h02_k6_2019_2022_score_band_source_crosswalk_20261201.csv`。
+- **患者調査2023年版**の公表原本2表取得：`statInfId=000040234247`（全国の傷病別・入院外来別の歴史的推計患者数）・`000040234413`（精神科病院のみに限定する表）。原本SHA256は`data/metadata/h02/h02_patient_survey_2023_official_z3_2_z146_source_audit_20261201.json`。
+- 全国長期表から**2017/2020/2023の3波×4傷病分類×総数・入院・外来3欄＝36セル**を照合。総数と入院外来の合計12組は千人単位の端数丸めを考慮し全件整合。台帳 `data/metadata/h02/h02_patient_survey_2017_2020_2023_mental_original_cells_20261201.csv`。
+- 本資料の推計患者数は患者調査の**調査日当日の推計**であり、継続受療中の総患者数ではない。ICD対応・調査法・非回答率の違いがあるため本研究独自の統計分析・正式な因果的解釈は禁止。
+- 取得・照合Actions：K6 https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46573849002 、K6階級 https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46574069769 、患者調査原表 https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46574180554 、患者調査36セル https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46574348323 （各成功）。
+- **未完了**：K6の調査法・非回答の共通性、精神疾患新規診断・精神科受診の別原表、2023患者調査の総患者数（継続受療推計）、各資料の研究正式採用。
