@@ -63,7 +63,10 @@ for item in reg["rows"]:
         # The printed table uses separate 1-6-grade and grade7-9 sex blocks.
         # Normalize inter-character whitespace in the printed school name.
         compact_name=re.sub(r"\\s+","",text)
-        school_visible="軽井沢" in compact_name and "風越学園" in compact_name
+        compulsory_section=text.split("エ 中等教育学校")[0]
+        # The school name is separated by enrollment columns in the PDF.
+        name_parts=re.sub(r"\s+","",compulsory_section)
+        school_visible=("軽井沢" in name_parts and "風越学園" in name_parts)
         early_sequence=ordered(native_nums,expected[:6])
         early_lines=[line for line in text.splitlines() if ordered(digits(line),expected[:6])]
         # Grade 7/8/9 are printed as male/female pairs; a dash is a
