@@ -1,0 +1,35 @@
+name: C01 inspect e-Stat original FY2024 historical absenteeism Excel source cells
+on:
+  push:
+    paths:
+      - scripts/c01_estat_2024_historical_structure.py
+      - .github/workflows/c01-estat-2024-historical-structure.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - run: python scripts/c01_estat_2024_historical_structure.py
+      - name: Save source-cell geometry without adopting figures
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_estat_2024_historical_year_cell_structure_20261201.json; then
+            git add -f data/metadata/c01/c01_estat_2024_historical_year_cell_structure_20261201.json docs/C01_ESTAT_2024_HISTORICAL_YEAR_CELL_STRUCTURE_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): pin exact Excel source-cell mapping for national truancy history'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
