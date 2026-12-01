@@ -1,0 +1,37 @@
+name: C01 FY2019 Shimane Prefecture original compulsory XLSX discovery
+on:
+  push:
+    paths:
+      - scripts/c01_fy2019_shimane_prefecture_compulsory_original_xlsx_discovery.py
+      - .github/workflows/c01-fy2019-shimane-prefecture-original-compulsory-xlsx.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-2019-shimane-compulsory-source-inspection
+  cancel-in-progress: false
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch official FY2019 Shimane compulsory survey XLSX and inspect all sheet source cells
+        run: python scripts/c01_fy2019_shimane_prefecture_compulsory_original_xlsx_discovery.py
+      - name: Save JST source register report and original Excel
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2019_shimane_prefecture_compulsory_original_xlsx_discovery_20261201.json docs/C01_FY2019_SHIMANE_PREFECTURE_COMPULSORY_SOURCE_DISCOVERY_20261201.md || true
+          if test -f data/raw/education/c01/shimane_prefecture/2019_compulsory_school_original.xlsx; then git add -f data/raw/education/c01/shimane_prefecture/2019_compulsory_school_original.xlsx; fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'source(C01): archive FY2019 Shimane original compulsory school workbook SHA256 and JST'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
