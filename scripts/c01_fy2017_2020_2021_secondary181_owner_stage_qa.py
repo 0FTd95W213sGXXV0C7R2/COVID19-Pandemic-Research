@@ -89,12 +89,23 @@ for srcbook in src["sources"]:
             grade_cols=("U","V","W","X","Y","Z") if year==2020 else ("R","S","T","U","V","W")
             row="9" if year==2020 else "6"
             late=sum(numeric(vals,col+row,scope+"/102/"+owner) for col in grade_cols)
-        old=byold[(year,"junior_high",owner)]
-        direct=old["source_school_only"]+late+owners[owner]
+        old=byold.get((year,"junior_high",owner))
+        if old is not None:
+            school_only=old["source_school_only"]
+        else:
+            # FY2021 junior-high legacy record omitted by prior 7-book audit;
+            # extract direct original new-layout table75 2021 if available.
+            jr=byarch.get((year,"junior_high"))
+            if jr is None:
+                test(False,scope+"/junior_high/"+owner+": missing FY2021 original table75, cannot adopt")
+                continue
+            sh=jr["sheets"][0 if owner=="all" else 2]
+            school_only=numeric(sh["first10"],"C6",scope+"/75/"+owner)
+        direct=school_only+late+owners[owner]
         census=p[(year,"junior_high",owner)]
         test(direct==census,scope+"/junior_high/"+owner+": original components mismatch "+str(direct)+" vs "+str(census))
         out.append({"year":year,"school_type":"junior_high","ownership":owner,
-                    "original_school75_headcount":old["source_school_only"],
+                    "original_school75_headcount":school_only,
                     "original_compulsory102_late_stage":late,"original_secondary181_early_stage":owners[owner],
                     "C01_original_enrollment":census,"independently_direct_source_matched":direct==census,
                     "source_type":"ORIGINAL_75_102_181","status":"PASS_DIRECT_STAGE" if direct==census else "HOLD"})
