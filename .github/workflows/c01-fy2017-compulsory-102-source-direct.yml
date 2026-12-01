@@ -1,0 +1,42 @@
+name: C01 FY2017 official compulsory 102 original all public grade source acquisition
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_compulsory_102_source_acquire_and_direct_qa.py
+      - .github/workflows/c01-fy2017-compulsory-102-source-direct.yml
+  workflow_dispatch:
+concurrency:
+  group: c01-2017-compulsory-102-original-source
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests==2.32.3
+      - name: Download official 2017 102 exact XLSX and audit 2017 original grade values
+        run: python scripts/c01_fy2017_compulsory_102_source_acquire_and_direct_qa.py
+      - name: Persist official original bytes and JST audit
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2017_compulsory102_original_direct_owner_source_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2017_compulsory102_original_direct_owner_source_20261201.json
+            if test -f data/raw/education/c01/school_basic_2017_2021/2017_compulsory_education_statInfId_000031656732_original.xlsx; then
+              git add -f data/raw/education/c01/school_basic_2017_2021/2017_compulsory_education_statInfId_000031656732_original.xlsx
+            fi
+            if ! git diff --cached --quiet; then
+              git commit -m 'data(C01): preserve original FY2017 102 XLSX and 2 directly reconciled ownership cases'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
