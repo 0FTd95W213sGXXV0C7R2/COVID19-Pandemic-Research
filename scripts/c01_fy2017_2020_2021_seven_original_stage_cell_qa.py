@@ -53,7 +53,8 @@ for (year,school),entry in lookup.items():
     check(entry["status"]=="ORIGINAL_XLSX_ARCHIVED__GOVERNMENT_ID_A1_AND_SHA_VERIFIED",
           f"{year}/{school}: original workbook source title not verified")
     first=entry["sheets"][0]["first10"]
-    check((year<2021 and str(year-1988) in first.get("B9","")) or
+    check((year==2017 and "29" in first.get("B9","")) or
+          (year==2020 and "令和2年度" in first.get("B9","")) or
           (year==2021 and "令和3年度" in first.get("A6","")),
           f"{year}/{school}: current fiscal-year original row label invalid (must not adopt previous-year row7)")
     row=9 if year<2021 else 6
