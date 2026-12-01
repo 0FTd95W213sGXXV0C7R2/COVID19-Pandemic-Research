@@ -1,0 +1,38 @@
+name: A01 FDMA 2024fy numerator denominator eligibility audit
+on:
+  push:
+    paths:
+      - scripts/a01_fdma_denominator_eligibility_2024fy.py
+      - .github/workflows/a01-fdma-denominator-eligibility.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: a01-fdma-denominator-eligibility
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check 2652 paired sampled-department weeks
+        run: python scripts/a01_fdma_denominator_eligibility_2024fy.py
+      - name: Commit audit findings even if issues exist
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/a01/fdma_2024fy_numerator_denominator_eligibility_20261201.json; then
+            git add -f data/metadata/a01/fdma_2024fy_numerator_denominator_eligibility_20261201.json data/metadata/a01/fdma_2024fy_numerator_denominator_eligibility_20261201_issues.csv docs/A01_FDMA_2024FY_NUMERATOR_DENOMINATOR_DEFINITION_AUDIT_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(A01): validate 2652 paired counts without calculating a rate'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
