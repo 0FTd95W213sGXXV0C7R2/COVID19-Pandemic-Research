@@ -24,6 +24,9 @@ original2018=obj("c01_fy2018_compulsory102_official_original_stage_qa_20261201.j
 school2018=obj("c01_fy2018_school_basic_48_75_source_owner_grade_arithmetic_qa_20261201.json")
 secondary2018=obj("c01_fy2017_2019_secondary_181_original_short_archive_20261201.json")
 original2019=obj("c01_fy2019_school_basic_48_75_102_direct_stage_source_qa_20261201.json")
+secondary_legacy=obj("c01_fy2017_2020_2021_secondary181_legacy_new_direct_stage_qa_20261201.json")
+secondary_legacy_archive=obj("c01_fy2017_2020_2021_secondary181_original_source_acquisition_20261201.json")
+fy2021_junior75=obj("c01_fy2021_junior75_original_four_owner_source_audit_20261201.json")
 checks=0;errors=[]
 def test(good,msg):
     global checks
@@ -110,6 +113,22 @@ for entry in original2019["originals"]+[original2019["table181"]]:
 src2019={(2019,r["school_type"],r["ownership"]):r for r in original2019["source_reconciliations"]}
 test(len(src2019)==4 and all(r["independently_direct_source_matched"] for r in src2019.values()),
      "FY2019 requires exactly 4 original direct owner-stage matches")
+test(secondary_legacy["passed"] is True and secondary_legacy["checks_total"]>=183 and not secondary_legacy["errors"] and secondary_legacy["direct_junior_school_owner_cases"]==6,
+     "2017/2020/2021 independently original junior-school secondary181 reconciliation failed")
+test(secondary_legacy_archive["passed"] is True and not secondary_legacy_archive["errors"] and len(secondary_legacy_archive["sources"])==3,
+     "Original secondary school three-year archive absent")
+for record in secondary_legacy_archive["sources"]:
+    pth=ROOT/record["archive_path"]
+    test(pth.is_file() and hashlib.sha256(pth.read_bytes()).hexdigest()==record["original_sha256"] if pth.is_file() else False,
+         "Original secondary181 source SHA mismatched "+str(record["year"]))
+test(fy2021_junior75["passed"] is True and not fy2021_junior75["errors"],
+     "FY2021 independently source verified table75 not PASS")
+source_2021_junior=ROOT/fy2021_junior75["archive_path"]
+test(source_2021_junior.is_file() and hashlib.sha256(source_2021_junior.read_bytes()).hexdigest()==fy2021_junior75["original_sha256"] if source_2021_junior.is_file() else False,
+     "FY2021 original four-owner table75 SHA mismatch")
+srcjunior_legacy={(r["year"],r["school_type"],r["ownership"]):r for r in secondary_legacy["direct_cases"]}
+test(len(srcjunior_legacy)==6 and all(r["independently_direct_source_matched"] for r in srcjunior_legacy.values()),
+     "Expected six new 2017/2020/2021 junior all/public source cases")
 srclegacy={(int(r["year"]),r["school_type"],r["ownership"]):r
            for r in legacy["original_school_only_and_direct_compulsory_scope"]
            if r["direct_source_stage_reconciled"]}
@@ -133,7 +152,7 @@ for y in range(2017,2025):
             key=(y,school,owner)
             from_source=(src22.get(key) if y==2022 else src23.get(key) if y>=2023
                          else src2017.get(key) if y==2017 else src2018.get(key) if y==2018
-                         else src2019.get(key) if y==2019 else srclegacy.get(key))
+                         else src2019.get(key) if y==2019 else srcjunior_legacy.get(key) if key in srcjunior_legacy else srclegacy.get(key))
             verified=False
             if from_source:
                 if y==2022:
@@ -143,7 +162,7 @@ for y in range(2017,2025):
                     verified=bool(from_source["source_all_components_independent"] and
                                   from_source["original_school_stage_and_C01_match"])
                     val=from_source["C01_absenteeism_table_enrollment_original"]
-                elif y in (2017,2018,2019):
+                elif y in (2017,2018,2019) or key in srcjunior_legacy:
                     verified=bool(from_source["independently_direct_source_matched"])
                     val=from_source["C01_original_enrollment"]
                 else:
@@ -158,15 +177,15 @@ for y in range(2017,2025):
               "source_status":"DIRECT_SOURCE_STAGE_COMPLETE" if verified else "HOLD_SOURCE_STAGE_UNVERIFIED",
               "statistical_adoption":"HOLD_DEFINITION_BREAK",
               "recorded_at_jst":NOW})
-test(len(rows)==64 and direct==38,"Expected 38/64 independent original stage matches")
+test(len(rows)==64 and direct==44,"Expected 44/64 independent original stage matches")
 year_counts={str(y):{"direct":sum(r["year"]==y and r["original_school_stage_component_verified"] for r in rows),
                      "held":sum(r["year"]==y and not r["original_school_stage_component_verified"] for r in rows)}
              for y in range(2017,2025)}
 for y in range(2017,2025):
-    expected_year=8 if y>=2022 else 4 if y in (2018,2019) else 2 if y in (2017,2020,2021) else 0
+    expected_year=8 if y>=2022 else 4 if y in (2017,2018,2019,2020,2021) else 0
     test(year_counts[str(y)]["direct"]==expected_year,
          f"{y}: invalid year-specific original source coverage")
-result={"schema":"c01_fy2017_2024_school_stage_scope_owner_original_coverage_v4",
+result={"schema":"c01_fy2017_2024_school_stage_scope_owner_original_coverage_v5",
 "recorded_at_jst":NOW,"owner_rows":rows,"year_summary":year_counts,
 "original_C01_pdf_enrollment_cells":len(rows),"direct_independent_school_stage_source_cases":direct,
 "independent_school_stage_source_holds":len(rows)-direct,
