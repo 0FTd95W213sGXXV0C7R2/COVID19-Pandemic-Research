@@ -30,14 +30,15 @@ for i,sheet in enumerate(book.worksheets):
     school=["kindergarten","elementary","junior_high","senior_high"][i//3]
     sex=["total","male","female"][i%3]
     if sheet.title not in by_sheet:raise ValueError("Unexpected published sheet")
-    heads=[sheet[f"{col}6"].value for col in columns]
+    sheet_rows=list(sheet.iter_rows(values_only=True))
+    heads=[sheet_rows[5][ord(col)-65] for col in columns]
     if heads[0]!="計" or heads[1]!="1.0以上" or heads[8]!="0.3未満" or heads[9]!="計":
         raise ValueError("Unexpected headers "+sheet.title)
     for year in range(2017,2025):
         row=by_sheet[sheet.title]["year_source_cells"][str(year)]["row"]
         values={}
         for col,code in zip(columns,codes):
-            value=sheet[f"{col}{row}"].value
+            value=sheet_rows[row-1][ord(col)-65]
             if isinstance(value,(int,float)) and not isinstance(value,bool):
                 if not 0<=value<=100:raise ValueError("Out of range published percentage")
                 stored=format(value,".15g")
@@ -48,9 +49,9 @@ for i,sheet in enumerate(book.worksheets):
                 markers[stored]=markers.get(stored,0)+1
                 kind="ORIGINAL_MISSING_OR_SUPPRESSED_MARKER"
             out.append({"fiscal_year":year,"school_type":school,"sex":sex,
-                "source_sheet":sheet.title,"original_era_label":str(sheet[f"A{row}"].value),
+                "source_sheet":sheet.title,"original_era_label":str(sheet_rows[row-1][0]),
                 "source_cell":f"{col}{row}","published_category":code,
-                "original_header":str(sheet[f"{col}5"].value)+" / "+str(sheet[f"{col}6"].value),
+                "original_header":str(sheet_rows[4][ord(col)-65])+" / "+str(sheet_rows[5][ord(col)-65]),
                 "original_value_or_marker":stored,"source_cell_kind":kind,
                 "unit":"percentage_points" if kind=="PUBLISHED_NUMERIC" else "source_marker",
                 "original_sha256":original["sha256"],
