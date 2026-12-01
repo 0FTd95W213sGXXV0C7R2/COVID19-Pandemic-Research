@@ -1,6 +1,6 @@
 # FY2018 national compulsory two official university PDF integrity QA
 
-Recorded: 2026-12-01T22:45:49+09:00 JST
+Recorded: 2026-12-01T22:47:05+09:00 JST
 Checks: 8; pass: False; errors: 3
 
 The original PDF files must have both a verified SHA256 and exact nine-grade native-text sequence.
@@ -16,8 +16,8 @@ The original PDF acquisition result is strictly distinct from the previously ver
 
 ## 福井大学教育学部附属義務教育学校
 - Official original: https://www.u-fukui.ac.jp/wp/wp-content/uploads/material2018_2.pdf
-- Result: HOLD
-- SHA256: HOLD
+- Result: PDF_DOWNLOADED_SHA256_RECORDED_GRADE_NOT_YET_VERIFIED
+- SHA256: 859a204155d85838169186099c88e8da77e8d68635400c3acb0dadd4a9ad064e
 - Native sequence pages: []
 - Archive path: data/raw/education/c01/national_compulsory_2018/2018_fukui_university_original.pdf
 
