@@ -1,0 +1,40 @@
+name: C01 cross-year definition-only absence comparability QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2024_absence_crossyear_comparability_gate.py
+      - .github/workflows/c01-fy2017-2024-absence-comparability-gate.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-fy2017-2024-absence-comparability-gate
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Produce definition-only period and pairwise comparison certificate
+        run: python scripts/c01_fy2017_2024_absence_crossyear_comparability_gate.py
+      - name: Archive verified results with JST
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_2024_absence_comparability_gate_v1_20261202.json data/metadata/c01/c01_fy2017_2024_absence_pairwise_comparability_v1_20261202.csv docs/C01_FY2017_2024_ABSENCE_CROSSYEAR_COMPARABILITY_MATRIX_20261202.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): save 364 cross-year definition comparisons with JST and analysis hold'
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 2
+            done
+            exit 1
+          fi
