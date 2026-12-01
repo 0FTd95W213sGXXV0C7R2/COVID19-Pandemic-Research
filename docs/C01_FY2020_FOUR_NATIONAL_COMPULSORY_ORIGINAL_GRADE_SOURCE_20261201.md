@@ -1,6 +1,6 @@
 # C01 2020 four national compulsory schools original-grades direct-source certificate
 
-Recorded JST: 2026-12-01T23:14:23+09:00
+Recorded JST: 2026-12-01T23:15:19+09:00
 Checks: 34; errors: 1; PASSED: False
 
 The FY2020 original MEXT owner total is 3,383. In this year, private compulsory school pupils total 146; all-minus-public is NOT equal to national.
