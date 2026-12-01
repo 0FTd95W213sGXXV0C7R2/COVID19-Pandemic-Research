@@ -1,0 +1,37 @@
+name: C01 archive official 2018 2019 2022 e-Stat 4-7 factor XLSX
+on:
+  push:
+    paths:
+      - scripts/c01_fy2018_2019_2022_factor47_estat_archive.py
+      - .github/workflows/c01-factor47-three-estat-xlsx.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests==2.32.3 openpyxl==3.1.5
+      - name: Download and verify original government workbooks
+        run: python scripts/c01_fy2018_2019_2022_factor47_estat_archive.py
+      - name: Commit originals and immutable SHA record
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2018_2019_2022_factor47_original_xlsx_integrity_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2018_2019_2022_factor47_original_xlsx_integrity_20261201.json docs/C01_FY2018_2019_2022_ESTAT_FACTOR47_XLSX_ORIGINAL_ACQUISITION_20261201.md
+            if test -d data/raw/education/c01/estat_factor_47; then git add -f data/raw/education/c01/estat_factor_47/; fi
+            if ! git diff --cached --quiet; then
+              git commit -m 'data(C01): archive 2018 2019 2022 official factor table 4-7 XLSX sources'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
