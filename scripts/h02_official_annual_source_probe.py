@@ -30,11 +30,12 @@ def audit(url,tag,expected):
         if expected=="pdf":
             if not b.startswith(b"%PDF"):raise ValueError("Expected government PDF")
             doc=fitz.open(stream=b,filetype="pdf")
-            rec["structure"]={"pages":len(doc),"table_page_index":9,"page_9_blocks":[
-                {"block_no":k,"text":block[4][:1500]} for k,block in enumerate(doc[9].get_text("blocks")) if len(block)>4 and isinstance(block[4],str)
+            page_index=9 if tag=="npa_2024" else 2
+            rec["structure"]={"pages":len(doc),"table_page_index":page_index,"table_blocks":[
+                {"block_no":k,"text":block[4][:1500]} for k,block in enumerate(doc[page_index].get_text("blocks")) if len(block)>4 and isinstance(block[4],str)
             ]}
             doc.close()
-            path=RAW/("npa_2024_annual_confirmed_report.pdf")
+            path=RAW/("npa_2024_annual_confirmed_report.pdf" if tag=="npa_2024" else "mhlw_"+tag+".pdf")
         else:
             if not zipfile.is_zipfile(io.BytesIO(b)):raise ValueError("Expected Office OpenXML workbook")
             book=load_workbook(io.BytesIO(b),read_only=True,data_only=True)
@@ -70,18 +71,18 @@ try:
             # Many government pages use bold rather than H2/H3; leave ambiguous rather than choosing a false source.
             result["sources"].append({"tag":"mhlw_"+str(yr)+"_chart","error":"ambiguous year link count "+str(len(candidates)),"candidates":candidates})
         else:
-            audit(candidates[0]["url"],str(yr)+"_chart","xlsx")
+            audit(candidates[0]["url"],str(yr)+"_chart","pdf")
 except Exception as e:
     result["listing_error"]=type(e).__name__+": "+str(e)[:300]
 result["recorded_at_jst"]=now()
 (META/"h02_official_2017_2018_chart_and_2024_pdf_probe_20261201.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-lines=["# H02：警察庁2024年報・2017/2018年の図表原Excel一次資料の実取得",
+lines=["# H02：警察庁2024年報・2017/2018年の図表原PDF一次資料の実取得",
        "","記録日時（日本時間）："+result["recorded_at_jst"],"","公式年報："+pdf,"過去年報一覧："+listing,
        "","## 実際に取得された一次ファイル"]
 for x in result["sources"]:
     lines.append("- "+x["tag"]+": HTTP "+str(x.get("http"))+", bytes "+str(x.get("bytes"))+", SHA256 "+str(x.get("sha256"))+
                  ", path "+str(x.get("raw_path"))+", error "+str(x.get("error")))
-lines.extend(["","テキスト層・ワークシートの構造を点検し、**この工程では月別人数の確定値をまだ抽出していない**。",
+lines.extend(["","PDFのテキスト層・表ページの構造を点検し、**この工程では月別人数の確定値をまだ抽出していない**。",
 "警察庁年報の月別数値と、人口動態統計の自殺死亡は対象・計上時点が異なるため代入不可。",
 "2016～2022年を対象に2024年12月の訂正告知がある。対象表・版の差を確認するまで2017/2018月次を無条件採用しない。",
 "行政機関への照会なし、研究統計分析なし。",
