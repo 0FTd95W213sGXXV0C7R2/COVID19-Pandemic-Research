@@ -65,7 +65,7 @@ for row in src["rows"]:
         check(len(doc)>row["source_pdf_page_zero"],f"{year}: page index missing")
         page=doc[row["source_pdf_page_zero"]]
         text=unicodedata.normalize("NFKC",page.get_text("text",sort=True))
-        flat=re.sub(r"\\s+","",text)
+        flat="".join(text.split())
         check("義務教育学校" in flat and "私立" in flat,
               f"{year}: original school type private identity not native-readable")
         check(str(row["total"]) in text and str(row["male"]) in text and str(row["female"]) in text,
