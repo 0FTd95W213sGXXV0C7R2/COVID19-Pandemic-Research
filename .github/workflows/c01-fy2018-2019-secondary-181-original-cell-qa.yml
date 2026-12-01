@@ -1,0 +1,39 @@
+name: C01 FY2018-2019 secondary 181 primary original arithmetic audit
+on:
+  push:
+    paths:
+      - scripts/c01_fy2018_2019_secondary_181_source_cell_arithmetic_qa.py
+      - .github/workflows/c01-fy2018-2019-secondary-181-original-cell-qa.yml
+  workflow_dispatch:
+concurrency:
+  group: c01-fy2018-2019-secondary181-primary-arithmetic
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate 2 archived Excel SHA256 and current-year row9 original grade-sex arithmetic
+        run: python scripts/c01_fy2018_2019_secondary_181_source_cell_arithmetic_qa.py
+      - name: Save JST result and original source details
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2018_2019_secondary_181_original_cell_arithmetic_qa_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2018_2019_secondary_181_original_cell_arithmetic_qa_20261201.json
+            git add -f docs/C01_FY2018_2019_SECONDARY_181_PRIMARY_SOURCE_QA_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): preserve 2018-2019 original table181 source arithmetic with holds'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
