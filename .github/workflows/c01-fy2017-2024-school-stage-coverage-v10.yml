@@ -1,0 +1,37 @@
+name: C01 FY2017-2024 independently verified source stage coverage v10
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2024_school_stage_coverage_v10_2017_national_originals.py
+      - data/metadata/c01/c01_fy2017_national_two_school_direct_original_grade_sha_audit_20261201.json
+      - .github/workflows/c01-fy2017-2024-school-stage-coverage-v10.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-fy2017-2024-source-coverage-v10
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify FY2017 two national schools archived originals; migrate 46 to 48 source cases
+        run: python scripts/c01_fy2017_2024_school_stage_coverage_v10_2017_national_originals.py
+      - name: Preserve v10 dated source QA and independent denominator report
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_2024_school_stage_source_ownership_coverage_gate_v10_20261201.json docs/C01_FY2017_2024_SCHOOL_STAGE_SOURCE_COVERAGE_V10_20261201.md || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): promote two FY2017 national stage direct original cases; 48 of 64 source complete'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
