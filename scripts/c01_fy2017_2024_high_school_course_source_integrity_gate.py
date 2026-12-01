@@ -23,6 +23,7 @@ def load_csv(name):
 course = load_csv("c01_fy2017_2024_high_school_full_part_time_course_original_cells_20261201.csv")
 source = load_csv("c01_fy2017_2024_high_school_enrollment_denominator_source_cells_20261201.csv")
 originals = json.loads((META / "c01_mext_fy2017_2024_eight_official_reports_source_integrity_20261201.json").read_text(encoding="utf-8"))
+scope = json.loads((META / "c01_fy2017_2024_school_stage_course_scope_crosswalk_20261201.json").read_text(encoding="utf-8"))
 official = {int(d["fiscal_year"]): d for d in originals["documents"]}
 index = {(int(r["fiscal_year"]),r["school_ownership"]):r for r in source}
 rows = {(int(r["fiscal_year"]),r["school_ownership"]):r for r in course}
@@ -39,6 +40,28 @@ def check(ok, category, message):
 check(len(course)==32, "structure", f"Expected 32 rows, received {len(course)}")
 check(len(rows)==32, "structure", "Duplicate school/course ownership rows")
 check(len(index)==32, "structure", "Master source count duplicated")
+check(len(scope["annual_high_school_nonattendance_course_source_pages"])==8,
+      "school_stage_scope", "Need all eight school/course records")
+check(scope["raw_pdf_shas_of_new_school_basic_sources_verified"] is False,
+      "school_stage_scope", "Must not claim new school-basic original PDF sha was verified")
+check(scope["data_analysis_status"].startswith("HOLD"),
+      "school_stage_scope", "School stage source correspondence cannot be automatically promoted")
+check(set(x["scope"] for x in scope["school_type_scope"])==
+      {"elementary","junior_high","high_school","special_support"},
+      "school_stage_scope", "Missing or altered stage types")
+official_year_2022 = {"standalone_elementary": 6151305, "standalone_junior_high": 3205220,
+                      "compulsory_education_school_all_9grades": 67799,
+                      "secondary_school_all_6grades": 33367, "standalone_high_school": 2956900}
+for stage, n in official_year_2022.items():
+    check(scope["year2022_basic_school_types_census_counts"].get(stage)==n,
+          "school_stage_scope", f"FY2022 School Basic Survey standalone count changed: {stage}")
+for x in scope["annual_high_school_nonattendance_course_source_pages"]:
+    check((x["year"],x["page"],x["course_table"]) in {
+          (2017,108,"6-3"),(2018,106,"6-3"),(2019,103,"6-3"),
+          (2020,104,"5-4"),(2021,105,"5-4"),(2022,105,"5-4"),
+          (2023,106,"5-4"),(2024,109,"5-4")},
+          "school_stage_scope", f"Unexpected annual PDF page mapping: {x}")
+
 for y in years:
     yr = [rows.get((y,o)) for o in owners]
     check(all(yr), "year_structure", f"{y}: four school ownership rows absent")
@@ -87,6 +110,8 @@ result = {
     "schema": "c01_2017_2024_high_school_course_original_count_gate_v1",
     "recorded_at_jst": STAMP,
     "course_rows": len(course),
+    "school_stage_groups": len(scope["school_type_scope"]),
+    "scope_alignment": scope["data_analysis_status"],
     "school_years": list(years),
     "official_pdf_sources": len(official),
     "checks_by_class": dict(checks),
@@ -110,7 +135,8 @@ report.write_text("\n".join([
     "各年の6-3または5-4を出典とし、全日制・定時制・計の原公表人数を既存の高校不登校総数と照合。",
     "国立の定時制欄の***は原表の非数値表示を保ち、0と断定しない。",
     "国公私立別合計と、全日制/定時制の元表検証をするが、独自の欠席率や因果効果は計算しない。",
-    "2020–2022年度の30日集計閾値の違いと通信制の調査項目間差異は継続HOLD。", "",
+    "2020–2022年度の30日集計閾値の違いと通信制の調査項目間差異は継続HOLD。",
+    "学校基本調査の別校種（義務教育学校・中等教育学校）の前後期課程の混同禁止を照合。", "",
     "エラー：", *([f"- {e}" for e in errors] if errors else ["- なし"]), "",
     f"JSON: `{destination.relative_to(ROOT)}`"
 ])+"\n",encoding="utf-8")
