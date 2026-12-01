@@ -1,0 +1,39 @@
+name: C01 audit FY2024 high-school e-Stat original table 5-1
+on:
+  push:
+    paths:
+      - scripts/c01_estat_fy2024_high_school_table51_audit.py
+      - .github/workflows/c01-estat-fy2024-high-school-51.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests==2.32.3 openpyxl==3.1.5
+      - name: Download official high-school 2024 5-1 Excel and record candidate cells
+        run: python scripts/c01_estat_fy2024_high_school_table51_audit.py
+      - name: Commit official source SHA and conservative cell candidates
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2024_high_school_estat51_original_xlsx_candidate_audit_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2024_high_school_estat51_original_xlsx_candidate_audit_20261201.json docs/C01_ESTAT_FY2024_HIGH_SCHOOL_XLSX_CANDIDATE_AUDIT_20261201.md
+            if test -f data/raw/education/c01/estat_fy2024/mext_c01_fy2024_high_school_5_1_statInfId_000040366367.xlsx; then
+              git add -f data/raw/education/c01/estat_fy2024/mext_c01_fy2024_high_school_5_1_statInfId_000040366367.xlsx
+            fi
+            if ! git diff --cached --quiet; then
+              git commit -m 'data(C01): preserve 2024 high-school e-Stat 5-1 original and audit candidates'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
