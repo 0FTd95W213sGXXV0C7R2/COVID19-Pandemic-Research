@@ -1,0 +1,36 @@
+name: H02 preserve four official suicide errata and check scope
+on:
+  push:
+    paths:
+      - scripts/h02_official_errata_scope_audit.py
+      - .github/workflows/h02-official-errata-scope-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests==2.32.3 pymupdf==1.24.14
+      - name: Verify erratum PDFs source and correction table scope
+        run: python scripts/h02_official_errata_scope_audit.py
+      - name: Commit immutable original notices and provenance
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/h02/h02_four_official_errata_scope_20261201.json; then
+            git add -f data/metadata/h02/h02_four_official_errata_scope_20261201.json docs/H02_CORRECTION_NOTICE_SCOPE_AND_MONTHLY_SERIES_GATE_20261201.md data/raw/mental_health/h02/errata/
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(H02): pin four official correction notices; distinguish monthly count scope'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
