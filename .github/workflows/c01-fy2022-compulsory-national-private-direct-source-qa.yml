@@ -1,0 +1,42 @@
+name: C01 FY2022 compulsory school national/private 47 prefecture direct original stage audit
+on:
+  push:
+    paths:
+      - scripts/c01_fy2022_compulsory_owner_7_9_prefecture_source_reconcile.py
+      - .github/workflows/c01-fy2022-compulsory-national-private-direct-source-qa.yml
+  workflow_dispatch:
+concurrency:
+  group: c01-fy2022-2022-compulsory-owner-direct
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  direct-stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate source-original national/private 47-prefecture grade cells and 8 FY2022 school denominators
+        run: python scripts/c01_fy2022_compulsory_owner_7_9_prefecture_source_reconcile.py
+      - name: Commit source QA and original-cell prefecture ledger
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2022_compulsory_national_private_7_9_direct_prefecture_source_reconciliation_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2022_compulsory_national_private_7_9_direct_prefecture_source_reconciliation_20261201.json
+            git add -f docs/C01_FY2022_COMPULSORY_NATIONAL_PRIVATE_DIRECT_STAGE_SOURCE_RECONCILIATION_20261201.md
+            if test -f data/metadata/c01/c01_fy2022_compulsory_national_private_47pref_grade_original_cells_20261201.csv; then
+              git add -f data/metadata/c01/c01_fy2022_compulsory_national_private_47pref_grade_original_cells_20261201.csv
+            fi
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): direct proof of national/private FY2022 compulsory stages and 8 owner totals'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
