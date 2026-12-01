@@ -25,7 +25,7 @@ CSV：`data/metadata/c01/c01_fy2017_2024_high_school_full_part_time_course_origi
 
 - 8年度×国立・公立・私立・計の32行は、GitHub保存済みの高校学校設置者別原表の不登校人数と直接一致した。
 - 全日制・定時制・合計の人数和、国立＋公立＋私立の人数和、原PDFページ・SHA256を検証。国立の定時制欄で「***」となっている2020～2024年度分は**「非数値の秘匿表示」**と記録し、ゼロに置き換えない。2017～2019年度は原表にゼロが明示されている。
-- 品質ゲート：`data/metadata/c01/c01_fy2017_2024_high_school_course_source_integrity_gate_20261201.json`、独立検証**262件PASS・不一致0**、GitHub Actions https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46585659808。
+- 品質ゲート：`data/metadata/c01/c01_fy2017_2024_high_school_course_source_integrity_gate_20261201.json`、拡張後の独立検証**279件PASS・不一致0**、GitHub Actions https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46585659808。
 - 既存の8年度×4設置者の高校在籍候補台帳 `data/metadata/c01/c01_fy2017_2024_high_school_enrollment_denominator_source_cells_20261201.csv` は、誤って残存していた「在籍基準日未監査」の一律表現を訂正し、**不登校の分子は全日制・定時制の原表に対応／在籍分母が学校基本調査のどの課程・年度細目と完全一致するかはまだ保留**と区別した。既存人数は変更なし。
 
 ## 学校基本調査と不登校調査の学校段階の違い
@@ -60,3 +60,11 @@ CSV：`data/metadata/c01/c01_fy2017_2024_high_school_full_part_time_course_origi
 3. **2017～2022年度小中学校の在籍基準日**は、学校基本調査単独の5月1日と不登校調査の原表分母との直接同一性が未確定であり、基準日空欄の72行を維持する。
 4. **2020～2022年度の長期欠席30日判定は、出席停止・忌引き等の日数を含む点で2017～2019・2023～2024年度と異なる。** 分母合わせでこの分子定義差が解消するわけではない。
 5. 本研究独自の統計分析、年次増減率、政策効果、因果推定、行政機関への問い合わせは実施しない。時系列の分析用採用は引き続きHOLD。
+
+## 2026-12-01T14:52:43+09:00 JST 追加で特定した2022年度学校基本調査・段階別原表
+
+- 学校基本調査・令和4年度「義務教育学校」[報告書掲載集計の公表表一覧](https://www.e-stat.go.jp/stat-search/files?layout=dataset&tclass1=000001172319&tclass2=000001172320&tclass3=000001172321&tclass4=000001172407&toukei=00400001&tstat=000001011528)：**表102「学年別児童生徒数」**。前期（1～6年）・後期（7～9年）の対応を監査する原Excel取得候補。
+- 同年度「中等教育学校」[公表表一覧](https://www.e-stat.go.jp/stat-search/files?tclass1=000001172319&tclass2=000001172320&tclass3=000001172321&tclass4=000001172411&toukei=00400001&tstat=000001011528)：**表181「前期課程の学年別生徒数」**と**表185「後期課程の学年別生徒数」**がそれぞれ存在。
+- 同年度「高等学校（通信教育を含む）全日制・定時制」[公表表一覧](https://www.e-stat.go.jp/stat-search/files?tclass1=000001172319&tclass2=000001172320&tclass3=000001172321&tclass4=000001172408&tclass5=000001172409&toukei=00400001&tstat=000001011528)を確認。
+
+これらは2022年度の**公表表の所在と表番号の確認**であり、今ターンでは4原ExcelのSHA256保全と厳密な段階別人数抽出を完了していない。実表取得後、国公私立別の対応セルを調べて分母採用ゲートを更新する。データ実数の推定補完は禁止。
