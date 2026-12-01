@@ -8,6 +8,7 @@ the nine published grade enrolments and school totals. No C01 64-case promotion.
 import hashlib
 import json
 import re
+import unicodedata
 import ssl
 import urllib.request
 from datetime import datetime
@@ -67,7 +68,7 @@ for index,source in enumerate(sources):
         # only text matching the exact grade series is accepted, without OCR.
         expected=source["grade_cells"]
         def has_sequence(text):
-            numbers=[int(x.replace(",","")) for x in re.findall(r"(?<![0-9])[0-9][0-9,]*(?![0-9])",text)]
+            numbers=[int(x.replace(",","")) for x in re.findall(r"(?<![0-9])[0-9][0-9,]*(?![0-9])",unicodedata.normalize("NFKC",text))]
             return any(numbers[i:i+9]==expected for i in range(max(0,len(numbers)-8)))
         def has_coordinate_row(pdf_bytes, page_ix, expected):
             import pymupdf
@@ -75,7 +76,7 @@ for index,source in enumerate(sources):
             words=document[page_ix].get_text("words",sort=False)
             numeric=[]
             for w in words:
-                t=w[4].replace(",","").strip()
+                t=unicodedata.normalize("NFKC",w[4]).replace(",","").strip()
                 if re.fullmatch(r"[0-9]{1,3}",t):
                     numeric.append((float(w[0]),float(w[1]),int(t)))
             for anchor in numeric:
