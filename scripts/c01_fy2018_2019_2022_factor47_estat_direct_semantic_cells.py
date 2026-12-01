@@ -106,7 +106,7 @@ for i,p in enumerate(corrections,2):
         else:
             r=base+(0 if unit=="人" else 1)
         # Resolve nearest preceding original heading row in the same section.
-        for header_ri in range(base-1,max(base-9,0),-1):
+        for header_ri in range(base-1,max(base-40,0),-1):
             heading=val(matrix,header_ri,col)
             if isinstance(heading,str) and (norm(category) in norm(heading) or norm(heading) in norm(category)):
                 col_label=heading
