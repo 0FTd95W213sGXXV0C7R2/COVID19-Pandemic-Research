@@ -1,0 +1,36 @@
+name: C04 official XLSX primary source integrity and layout
+on:
+  push:
+    paths:
+      - scripts/c04_official_original_xlsx_audit.py
+      - .github/workflows/c04-official-original-xlsx-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests==2.32.3 openpyxl==3.1.5
+      - name: Fetch 4 explicitly linked primary source XLSX files
+        run: python scripts/c04_official_original_xlsx_audit.py
+      - name: Commit only rights-safe provenance metadata
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c04/c04_original_official_workbook_structural_audit_20261201.json; then
+            git add -f data/metadata/c04/c04_original_official_workbook_structural_audit_20261201.json docs/C04_OFFICIAL_ORIGINAL_WORKBOOK_STRUCTURAL_AUDIT_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C04): pin four official Excel source checksums and sheet schemas'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
