@@ -28,3 +28,13 @@ e-Stat表48（小学校）、75（中学校）の国立・公立・私立・全�
 時系列の独自分析・不登校率算出・行政機関への照会なし。
 
 機械可読の結果：`data/metadata/c01/c01_fy2022_school_basic_six_workbooks_owner_denominator_reconciliation_20261201.json`
+
+---
+
+## 2026-12-01T18:45:08+09:00 JST追補：前回4/8直接確認から8/8直接確認へ更新
+前半記述の4件のみ原表直接一致は**過去時点**の状態である。e-Stat義務教育学校の国立「表7」および私立「表9」の原Excelを取得し、47都道府県の学年別原セルから国立・私立の前期／後期課程人数を独立に確定した。従前の逆算候補値（国立前期2,261・後期1,521、私立前期159・後期69）は**公式原Excelから直接検証した結果と一致**。最新は小・中×全国計／国立／公立／私立の**8/8全組で独立した原表セルの一致を確認**した。
+- 最新検証：404件PASS、不一致0。
+- 根拠：`data/metadata/c01/c01_fy2022_compulsory_national_private_7_9_direct_prefecture_source_reconciliation_20261201.json`
+- 原表94行：`data/metadata/c01/c01_fy2022_compulsory_national_private_47pref_grade_original_cells_20261201.csv`
+- 原本一覧：`data/metadata/c01/c01_fy2022_school_basic_stage_exact_worksheet_candidate_register_20261201.json`
+- 限界：2017～2021・2023～2024の同様の原表監査は未実施。2020～2022の欠席集計基準の非連続性を保留したままとし、時系列分析はHOLD。
