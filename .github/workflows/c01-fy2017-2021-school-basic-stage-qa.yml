@@ -1,0 +1,40 @@
+name: C01 FY2017-2021 original School Basic owner-stage source QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2021_school_basic_20_workbook_owner_stage_qa.py
+      - .github/workflows/c01-fy2017-2021-school-basic-stage-qa.yml
+      - data/metadata/c01/c01_fy2017_2021_school_basic_20_original_excel_sha_archive_20261201.json
+  workflow_dispatch:
+concurrency:
+  group: c01-fy2017-2021-school-owner-stage-qa
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify official source workbook owner and school stage census
+        run: python scripts/c01_fy2017_2021_school_basic_20_workbook_owner_stage_qa.py
+      - name: Preserve JST QA and source-only hold statuses
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2017_2021_school_basic_20_xlsx_stage_owner_partial_direct_audit_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2017_2021_school_basic_20_xlsx_stage_owner_partial_direct_audit_20261201.json
+            git add -f docs/C01_FY2017_2021_SCHOOL_STAGE_OWNER_XLSX_SOURCE_PARTIAL_RECONCILIATION_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): preserve source owner-stage direct FY2017-21 source cells and holds'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
