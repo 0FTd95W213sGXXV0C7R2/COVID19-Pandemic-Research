@@ -43,7 +43,7 @@ def parse_book(blob):
             for c in xml.iter(NS+"c"):
                 k=c.get("r","")
                 m=re.search(r"\d+$",k)
-                if not m or int(m.group())>65:continue
+                if not m or int(m.group())>70:continue
                 v=c.find(NS+"v")
                 raw=v.text if v is not None else None
                 if c.get("t")=="inlineStr":raw="".join(t.text or "" for t in c.iter(NS+"t"))
@@ -79,7 +79,7 @@ for item in SOURCES:
             cells=s["source_cells_first_65_rows"]
             expect="30" if year==2018 else "令和元年度"
             test(expect in cells.get("B10",""),f"{year}: current-year row10 label invalid")
-            test("学校" in cells.get("S1",""),f"{year}: header school name missing")
+            test("義" in cells.get("R1","") and "学" in cells.get("S1",""),f"{year}: original split ruby header school name missing")
             totals={k:int(cells[k+"10"]) for k in ("F","I","K","AB")}
             test(totals["F"]==totals["I"]+totals["K"]+totals["AB"],
                  f"{year}: original source ownership total unequal")
@@ -89,8 +89,9 @@ for item in SOURCES:
             test(totals["F"]==expected_total and totals["I"]==expected_national,
                  f"{year}: cross-year source owner-school numbers changed unexpectedly")
             prefectures=[]
-            for idx in range(12,59):
+            for idx in range(12,71):
                 loc=cells.get("C"+str(idx))
+                if not loc:continue
                 vals={col:int(cells[col+str(idx)]) if cells.get(col+str(idx),"").isdecimal() else None
                       for col in ("F","I","K","AB")}
                 test(bool(loc) and all(v is not None for v in vals.values()),
