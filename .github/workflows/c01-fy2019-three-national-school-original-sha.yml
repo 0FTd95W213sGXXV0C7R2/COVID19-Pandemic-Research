@@ -1,0 +1,41 @@
+name: C01 FY2019 three national school direct original SHA256 grade audit
+on:
+  push:
+    paths:
+      - scripts/c01_fy2019_three_national_school_original_archive_qa.py
+      - .github/workflows/c01-fy2019-three-national-school-original-sha.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-2019-three-national-original-sha
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install native university PDF text reader
+        run: python -m pip install --quiet pymupdf
+      - name: Verify three school nine-grade original sources and archive official PDFs with SHA256
+        run: python scripts/c01_fy2019_three_national_school_original_archive_qa.py
+      - name: Store JST original source register, report, and original PDFs
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2019_three_national_school_direct_original_grade_sha_audit_20261201.json docs/C01_FY2019_THREE_NATIONAL_SCHOOL_DIRECT_GRADE_20261201.md || true
+          for f in data/raw/education/c01/national_compulsory_2019/*original.pdf; do
+            if test -f "$f"; then git add -f "$f"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): save FY2019 national three-school original-grade SHA256 and JST QA'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
