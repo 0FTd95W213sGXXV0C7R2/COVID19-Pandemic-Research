@@ -1,6 +1,6 @@
 # C01 FY2021 four national school original grade sources — incomplete fifth source
 
-Recorded JST: 2026-12-01T23:26:45+09:00
+Recorded JST: 2026-12-01T23:27:23+09:00
 Checks: 26, errors: 0, partial QA PASS: True
 
 | National school | Grades 1–6 | Grades 7–9 | Total | Direct source status |
