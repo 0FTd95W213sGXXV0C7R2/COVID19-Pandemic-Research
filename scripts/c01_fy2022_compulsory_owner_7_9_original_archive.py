@@ -15,6 +15,7 @@ RAW=ROOT/"data/raw/education/c01/school_basic_2022_stage_tables"
 STAMP=datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
 URL="https://www.e-stat.go.jp/stat-search/files?cycle=0&layout=datalist&month=0&tclass1=000001172319&tclass2=000001203560&tclass3=000001203585&tclass4=000001203586&tclass5=000001203591&toukei=00400001&tstat=000001011528&year=20220"
 TGT={"national":("7","学年別児童生徒数国立"),"private":("9","学年別児童生徒数私立")}
+PRIMARY_CANDIDATES={"national":"000040042302","private":"000040042304"}  # lookup hypotheses, never auto-certified
 ns="{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 session=requests.Session();session.headers.update({"User-Agent":"Mozilla/5.0","Accept":"text/html,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,*/*"})
 out={"schema":"c01_2022_school_basic_unpublished_compulsory_owner_7_9_source_archive_v1",
@@ -32,6 +33,7 @@ try:
             if re.match(rf"^{re.escape(n)}(?!\d)",title) and caption in title:
                 found.setdefault(owner,[]).append({"id":ident,"official_text":title,"href":urljoin(URL,a.get("href",""))})
     out["listing_matching_rows"]=found
+    out["listing_anchor_sample"]=[{"text":"".join(a.get_text(" ",strip=True).split())[:100],"data_value":a.get("data-value"),"href":a.get("href")} for a in soup.find_all("a") if "学年別児童生徒数" in "".join(a.get_text(" ",strip=True).split())][:20]
     for owner,(num,title) in TGT.items():
         hits=found.get(owner,[])
         row={"ownership":owner,"expected_table":num,"expected_title":title,
@@ -39,8 +41,26 @@ try:
              "original_path":None,"sheets":[],"error":None}
         try:
             unique={x["id"] for x in hits}
-            if len(unique)!=1:raise ValueError(f"Missing or ambiguous exact government listing row for {num}: {sorted(unique)}")
-            ident=next(iter(unique));row["official_file_id"]=ident
+            if len(unique)!=1:
+                guess=PRIMARY_CANDIDATES[owner]
+                detail=f"https://www.e-stat.go.jp/stat-search/files?stat_infid={guess}"
+                detail_response=session.get(detail,timeout=25)
+                row["official_id_candidate_details_http"]=detail_response.status_code
+                detail_response.raise_for_status()
+                details=BeautifulSoup(detail_response.text,"html.parser").get_text(" ",strip=True)
+                flat="".join(details.split())
+                # Require official table name, School Basic Survey, 2022, table number
+                # and institution stage all together; mere numeric adjacency insufficient.
+                row["official_detail_title_confirmed"]=(title in flat and "2022年" in flat and
+                    "義務教育学校" in flat and re.search(r"表番号[^0-9]{0,4}"+num+r"(?![0-9])",flat) is not None)
+                if not row["official_detail_title_confirmed"]:
+                    raise ValueError(f"ID candidate {guess} does not independently identify official 2022 compulsory school {num} {title}")
+                ident=guess
+                row["identity_evidence_route"]="official_e_stat_exact_dataset_metadata_title_not_listing_sequence"
+            else:
+                ident=next(iter(unique))
+                row["identity_evidence_route"]="exact_official_listing_row"
+            row["official_file_id"]=ident
             fileurl=f"https://www.e-stat.go.jp/stat-search/file-download?statInfId={ident}&fileKind=0"
             resp=session.get(fileurl,timeout=40);row["download_http"]=resp.status_code;resp.raise_for_status()
             b=resp.content
