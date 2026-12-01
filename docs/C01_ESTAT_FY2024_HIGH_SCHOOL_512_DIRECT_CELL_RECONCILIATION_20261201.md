@@ -1,6 +1,6 @@
 # C01 2024年度 高校欠席期間別5区分：e-Stat 5-1-2と文科省PDFの直接照合
 
-記録日時（日本時間）：2026-12-01T13:56:55+09:00
+記録日時（日本時間）：2026-12-01T13:58:12+09:00
 
 e-Stat公式表：https://www.e-stat.go.jp/stat-search/files?stat_infid=000040366368
 元Excel SHA256：0e9bba2d1df0bc612bcf4929b33951bf702096d92f25170c298a70cc5cf8ba85
