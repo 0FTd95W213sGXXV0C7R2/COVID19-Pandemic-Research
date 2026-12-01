@@ -1,0 +1,35 @@
+name: H03 MEXT 2017-2024 vision source-cell audit
+on:
+  push:
+    paths:
+      - scripts/h03_mext_2017_2024_vision_cells.py
+      - .github/workflows/h03-mext-vision-cells.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - run: python scripts/h03_mext_2017_2024_vision_cells.py
+      - name: Commit original value ledger and source provenance
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/h03/h03_mext_2017_2024_vision_original_cells_20261201.json; then
+            git add -f data/metadata/h03/h03_mext_2017_2024_vision_original_cells_20261201.csv data/metadata/h03/h03_mext_2017_2024_vision_original_cells_20261201.json docs/H03_MEXT_VISION_2017_2024_1248_CELL_AUDIT_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(H03): 1248 source-referenced school visual acuity cells'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
