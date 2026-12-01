@@ -1,0 +1,35 @@
+name: H03 school health 2017-2024 original source year-axis validation
+on:
+  push:
+    paths:
+      - scripts/h03_school_health_year_axis_audit.py
+      - .github/workflows/h03-school-health-year-axis-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - run: python scripts/h03_school_health_year_axis_audit.py
+      - name: Save year axis and source cell audit
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/h03/h03_school_health_year_rows_2017_2024_20261201.json; then
+            git add -f data/metadata/h03/h03_school_health_year_rows_2017_2024_20261201.json docs/H03_2017_2024_YEAR_AXIS_ORIGINAL_CELL_AUDIT_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(H03): verify abbreviated era year rows for all school-health categories'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
