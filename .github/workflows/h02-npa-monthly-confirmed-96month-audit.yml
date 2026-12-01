@@ -1,0 +1,36 @@
+name: H02 audit 96 months annual-confirmed police suicide counts from official PDF originals
+on:
+  push:
+    paths:
+      - scripts/h02_npa_monthly_confirmed_96month_audit.py
+      - .github/workflows/h02-npa-monthly-confirmed-96month-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check pymupdf==1.24.14
+      - name: Validate all 96 official monthly cells, annual and cross-edition checks
+        run: python scripts/h02_npa_monthly_confirmed_96month_audit.py
+      - name: Commit evidence and extracted original cell ledger
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/h02/h02_npa_confirmed_monthly_suicides_2017_2024_20261201.json; then
+            git add -f data/metadata/h02/h02_npa_confirmed_monthly_suicides_2017_2024_20261201.json data/metadata/h02/h02_npa_confirmed_monthly_suicides_2017_2024_20261201.csv docs/H02_CONFIRMED_SUICIDE_2017_2024_MONTHLY_96_SOURCE_AUDIT_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'data(H02): verify NPA annual-confirmed monthly suicide totals 2017-2024'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
