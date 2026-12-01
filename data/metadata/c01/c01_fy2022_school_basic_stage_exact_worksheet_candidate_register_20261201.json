@@ -1,10 +1,10 @@
 {
   "schema": "c01_fy2022_separate_school_basic_stage_workbook_candidates_v1",
-  "recorded_at_jst": "2026-12-01T15:10:51+09:00",
+  "recorded_at_jst": "2026-12-01T18:36:49+09:00",
   "statistic_id": "00400001",
   "school_basic_reference_date": "2022-05-01",
   "study": "C01 source acquisition only",
-  "source_status": "FOUR_ORIGINAL_ESTAT_XLSX_ARCHIVED__FY2022_NATIONAL_THREE_SCHOOL_STAGES_AND_HS_FOUR_OWNERS_MATCH",
+  "source_status": "SIX_ORIGINAL_FY2022_SCHOOL_BASIC_ESTAT_XLSX_ARCHIVED_SHA256_VERIFIED",
   "tables": [
     {
       "school": "compulsory_education",
@@ -69,7 +69,10 @@
   ],
   "expected_numerator": "2022 absenteeism survey statistic 00400304, elementary/junior/high school are school-stage-including groups",
   "not_identical_to_school_type_labels": true,
-  "needs": "Download exact e-Stat original xlsx for each and compare sex/grade/owner summary cells to 2022 absenteeism report. Do not silently replace denominator or derive rates.",
-  "analysis_status": "HOLD_CROSS_YEAR_DEFINITIONS",
-  "reconciliation_path": "data/metadata/c01/c01_fy2022_school_basic_vs_absenteeism_national_stage_source_reconciliation_20261201.json"
+  "needs": "FY2022 school-only 48/75 and grade/stage 102/181/185 and high-school 135 source originals acquired. 8 elementary/junior owner sums match, but four national/private compulsory grade components are reverse arithmetic residuals not direct table102 ownership cells. Complete original national/private stage source needed. Cross-year 2020-22 definition break remains HOLD.",
+  "analysis_status": "HOLD_CROSS_YEAR_DEFINITIONS_AND_OWNERSHIP_COMPONENTS",
+  "reconciliation_path": "data/metadata/c01/c01_fy2022_school_basic_vs_absenteeism_national_stage_source_reconciliation_20261201.json",
+  "standalone_originals_registry_path": "data/metadata/c01/c01_fy2022_school_basic_standalone_48_75_original_sha_and_cells_20261201.json",
+  "owner_stage_source_reconciliation_path": "data/metadata/c01/c01_fy2022_school_basic_six_workbooks_owner_denominator_reconciliation_20261201.json",
+  "owner_stage_source_status": "FY2022_8_OWNERS_ARITHMETIC_PASS__4_DIRECT__4_INFERRED_STAGE_COMPONENTS"
 }
