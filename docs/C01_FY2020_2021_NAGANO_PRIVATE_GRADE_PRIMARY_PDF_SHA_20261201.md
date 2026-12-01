@@ -1,7 +1,7 @@
 # C01 FY2020 and FY2021 Nagano private compulsory school original PDF SHA audit
 
-Recorded JST: 2026-12-01T23:23:43+09:00
-Checks: 18; errors: 5; passed: False
+Recorded JST: 2026-12-01T23:24:40+09:00
+Checks: 22; errors: 3; passed: False
 
 One private compulsory school, Karuizawa Kazekoshi Gakuen, directly lists grade counts in Nagano Education Yearbook official PDFs.
 
@@ -18,8 +18,6 @@ This report only verifies two-year private grade original source integrity; no s
 No nonattendance rates or year-to-year causal comparisons.
 
 ## Errors
-- 2020 private school identity not on native source page
-- 2020 nine original grades not found as intact native owner row
-- 2021 private school identity not on native source page
-- 2021 nine original grades not found as intact native owner row
+- 2020 private school name not on page after whitespace normalization
+- 2021 private school name not on page after whitespace normalization
 - Both directly printed private grade source sequences must be verified
