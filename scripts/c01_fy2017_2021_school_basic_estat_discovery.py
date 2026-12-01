@@ -61,32 +61,26 @@ for year,root in ROOTS.items():
         rec["stages"].append({"step":"root","sha256_html":v["sha256_html"],
                               "link_count":len(v["links"]),"root_anchor_examples":v["links"][:75],"candidate_labels":[
                               x["label"] for x in v["links"] if "初等中等" in x["label"]][:8]})
-        t2=unique_by_class([a for a in v["links"] if "初等中等教育機関" in a["label"] and
-                            "報告書掲載集計" in a["label"] and "未掲載" not in a["label"]],"tclass2")
-        for a in t2[:2]:
-            q={**base,"tclass2":a["classes"]["tclass2"]}
-            try:
-                x=extract(url(q))
-                rec["stages"].append({"step":"published","class2":q["tclass2"],"sha256_html":x["sha256_html"],
-                                     "link_count":len(x["links"]),"candidate_labels":[c["label"] for c in x["links"] if "学校調査" in c["label"]][:8]})
-                t3=unique_by_class([a for a in x["links"] if "学校調査" in a["label"]],"tclass3")
-                for b in t3[:2]:
-                    q3={**q,"tclass3":b["classes"]["tclass3"]}
-                    try:
-                        z=extract(url(q3))
-                        children=[a for a in z["links"] if a["classes"].get("tclass4") and
-                                  any(a["label"]==t for t in TARGETS)]
-                        rec["stages"].append({"step":"school_type","class3":q3["tclass3"],
-                                             "sha256_html":z["sha256_html"],"link_count":len(z["links"]),
-                                             "target_links_found":len(children),
-                                             "sample_tclass4_labels":[c["label"] for c in z["links"] if c["classes"].get("tclass4")][:20]})
-                        for c in children:
-                            rec["school_categories"].append({"school":c["label"],
-                               "tclass1":root,"tclass2":q["tclass2"],"tclass3":q3["tclass3"],
-                               "tclass4":c["classes"]["tclass4"],
-                               "official_url":url({**q3,"tclass4":c["classes"]["tclass4"],"page":1})})
-                    except Exception as e:rec["errors"].append("school-level "+str(e)[:220])
-            except Exception as e:rec["errors"].append("published-level "+str(e)[:220])
+        # The year root already lists all exact published-school tclass4 leaves.
+        # Restrict to the published branch identified by the root's 総括 table.
+        summary=next((a for a in v["links"] if a["label"].startswith("総括") and a["classes"].get("tclass4")),None)
+        if summary is None:raise ValueError("Published survey branch cannot be located from official 総括 link")
+        pub2=summary["classes"]["tclass2"]
+        pub3=summary["classes"]["tclass3"]
+        rec["published_class2"]=pub2
+        rec["published_class3"]=pub3
+        for t in TARGETS:
+            matches=[a for a in v["links"] if re.match(r"^"+re.escape(t)+r"(?:\s|\[|　)",a["label"])
+                     and a["classes"].get("tclass2")==pub2 and a["classes"].get("tclass3")==pub3
+                     and a["classes"].get("tclass4")]
+            for a in matches:
+                values=a["classes"]
+                rec["school_categories"].append({"school":t,"tclass1":root,
+                    "tclass2":pub2,"tclass3":pub3,"tclass4":values["tclass4"],
+                    "official_url":url({**base,"tclass2":pub2,"tclass3":pub3,
+                                        "tclass4":values["tclass4"],"page":1}),
+                    "government_source_link_text":a["label"]})
+            if len(matches)!=1:rec["errors"].append("Official "+t+" leaf not unique: "+str(len(matches)))
     except Exception as e:rec["errors"].append("root "+str(e)[:220])
     seen={}
     for c in rec["school_categories"]:
