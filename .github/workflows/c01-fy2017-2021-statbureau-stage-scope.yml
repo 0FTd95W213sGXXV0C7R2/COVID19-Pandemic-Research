@@ -1,0 +1,37 @@
+name: C01 FY2017-2021 Statistics Bureau grade owner stage-scope QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2021_statistics_bureau_owner_grade_stage_qa.py
+      - data/metadata/c01/c01_fy2017_2021_statistics_bureau_grade_owner_source_audit_20261201.json
+      - .github/workflows/c01-fy2017-2021-statbureau-stage-scope.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-statbureau-owner-grade-stage-scope
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify independently printed school-only grades without full-stage promotion
+        run: python scripts/c01_fy2017_2021_statistics_bureau_owner_grade_stage_qa.py
+      - name: Save QA results and source-to-denominator scope differences with JST
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_2021_statistics_bureau_grade_owner_qa_20261201.json docs/C01_FY2017_2021_STATBUREAU_OWNER_GRADE_STAGE_SCOPE_QA_20261201.md || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): save 90 school-only grade source QA and retain 20 complete-stage holds'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
