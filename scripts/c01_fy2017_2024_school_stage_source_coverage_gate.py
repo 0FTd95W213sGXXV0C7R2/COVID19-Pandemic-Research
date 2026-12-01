@@ -58,9 +58,12 @@ test(school2018["passed"] is True and not school2018["errors"],
 source2018=next((r for r in secondary2018["entries"] if r["fiscal_year"]==2018),None)
 test(source2018 is not None and source2018["official_file_id"]=="000031776496",
      "2018 source table181 ID missing")
-for source in ([{"archive_path":original2018["original_archive_path"],"original_sha256":original2018["original_sha256"]}]+([source2018] if source2018 else [])):
+sources=[{"archive_path":original2018["original_archive_path"],"sha256":original2018["original_sha256"]}]
+if source2018:
+    sources.append({"archive_path":source2018["archive_path"],"sha256":source2018["original_source_sha256"]})
+for source in sources:
     p=ROOT/source["archive_path"]
-    test(p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest()==source["original_sha256"] if p.is_file() else False,
+    test(p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest()==source["sha256"] if p.is_file() else False,
          "2018 original table102/181 absent or SHA256 changed: "+str(p))
 for school in schools:
     item=next((r for r in school2018["owner_source_records"] if r["school"]==school and r["owner"]=="all"),None)
