@@ -1,0 +1,37 @@
+name: C01 FY2017-2024 independently verified owner stage coverage v11
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2024_school_stage_coverage_v11_2019_national_originals.py
+      - data/metadata/c01/c01_fy2019_three_national_school_direct_original_grade_sha_audit_20261201.json
+      - .github/workflows/c01-fy2017-2024-school-stage-coverage-v11.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-2017-2024-school-stage-coverage-v11
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify three 2019 national original school sources and 50 of 64 source coverage
+        run: python scripts/c01_fy2017_2024_school_stage_coverage_v11_2019_national_originals.py
+      - name: Save JST audited coverage v11 and 2019 original school stage report
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_2024_school_stage_source_ownership_coverage_gate_v11_20261201.json docs/C01_FY2017_2024_SCHOOL_STAGE_SOURCE_COVERAGE_V11_20261201.md || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): verify 2019 national school originals and save 50/64 stage coverage v11'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
