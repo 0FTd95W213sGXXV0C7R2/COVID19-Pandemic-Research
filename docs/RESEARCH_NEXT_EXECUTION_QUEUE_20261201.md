@@ -62,3 +62,30 @@
 - **P02**：GitHub全パス棚卸しで人流原データ本体は確認できず。Watanabe–Yabu Figshare v1の取得記録・ハッシュ・Drive保管は既存、遠隔コピーのバイナリ独立検証は未了。Google MobilityはGoogle ToSのため生データ再配布保留。
 - P02資料一覧：`data/metadata/p02/p02_source_and_rights_inventory_20261201.csv`（6候補）、`docs/P02_MOBILITY_SOURCES_AND_REUSE_GATE_20261201.md`。
 - **次工程**：P02原本の実物・利用条件を公開資料の範囲で確認し、P03の一次研究の推定値/観測値・対象期間/比較群を分離して記録。行政照会なし・統計分析停止。
+
+
+---
+
+## P02原本取得とP03一次論文照合（日本時間：2026-12-01T12:22:22+09:00）
+
+### P02：Figshare v1原本の保全とスキーマ検査
+- 著者論文が引用する **Figshare v1** を、既存取得スクリプトにより元のバージョン指定のまま再取得。GitHub内 `data/behavior/raw/covid19_japan.xlsx` に保存済み。
+- 原本：731879 bytes、SHA256 `d89ba8080b798d26c3eb7a189d76453713c8cddea2e7612395e78a0320194f61`。照合一致。
+- `covid19_japan` シート：20列、47都道府県×175日（2020-01-06〜2020-06-28）、**8225データ行**。都道府県・日付ペアの重複0、欠けた日・都道府県0、ID対応異常0。
+- 取得Actions：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46567528808（成功）、構造監査Actions：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46567869706（成功）。
+- 記録：`docs/P02_FIGSHARE_V1_ORIGINAL_RETRIEVAL_20261201.md`、`docs/P02_FIGSHARE_V1_SOURCE_SCHEMA_CHECK_20261201.md`、`data/metadata/p02/p02_figshare_v1_schema_integrity_20261201.json`。
+- 過去のGitHub未保存状態を記したP02台帳・説明は、原本保全済み状態に更新。保管済み外部Driveの独立ハッシュ検証とは区別。
+- Google Mobility原データのGitHub再配布は利用条件の最終判断まで行わない。政策ダミーの意味論的対応と `stayhome` の単位定義は追加確認が必要。
+
+### P03：公表された4研究の方法・対象・効果量を根拠別に登録
+- 4論文の一次資料：Watanabe・Yabu（2021、基地局・外出抑制）、Okamoto（2022、Google Mobility・中断時系列）、2022年の県別DID、Watanabe・Yabu（2021、年齢別DoCoMoデータ）。
+- 2件の公開推定値を単位とともに記録：Watanabe・Yabuの緊急事態宣言による外出割合変化 **-8.5%（相対値、CI未照合）**、Okamotoの小売・娯楽移動 **-7.94百分率ポイント（95%CI -8.77〜-7.12）**。
+- その他の研究について公表研究本文の定義・比較群・原データと推定結果を区別。効果量不明のセルを推測で埋めない。
+- 取得記録：`data/metadata/p03/p03_japan_policy_effect_primary_papers_20261201.csv`（4件）、`docs/P03_PRIMARY_STUDY_EVIDENCE_REGISTER_20261201.md`。
+- すべて論文掲載の推定値を転記・整理したものであり、本研究による効果推定・相関計算・統計解析ではない。
+
+### 次のタスク
+1. **P02**：Figshare原本の `stayhome`、20列の定義・処理・政策ダミーの意味を論文の方法節・READMEと照合する。
+2. **P03**：DID論文の各比較値・統計量・CI・検証条件の原表照合と、文献間の重複データ利用の評価を続ける。
+3. **C02/C04/C05**：公的な雇用・企業・家計データの保存原本を先に棚卸しし、上位計画の不足部分へ進む。
+4. 行政機関への照会・統計分析は実施しない。取得した著者原本と既存の分析採用ゲートを改変しない。
