@@ -1,13 +1,15 @@
 {
   "schema": "c01_fy2022_school_stage_national_source_arithmetic_reconciliation_v1",
-  "recorded_at_jst": "2026-12-01T15:05:48+09:00",
+  "recorded_at_jst": "2026-12-01T15:09:02+09:00",
   "source_original_excel_tables": [
     102,
+    135,
     181,
     185
   ],
   "unmodified_original_xlsx_sha256": {
     "102": "4dec1b3742f8d1b0a1898a4c1cbfe2afd332a09f3054ffd36691f7c34782d30b",
+    "135": "f17add01ffb947e45dbcf46066d1b3f875903967fe4750121fb199fb4fa4b795",
     "181": "cf327cb713c92290b97f114654e2d10442ea464e6243ca2839386ca2e8c48142",
     "185": "d92f571c9fed16ef0f33f1be5c34a28b2e9efff83aefce08f7c03b505ba010d4"
   },
@@ -16,6 +18,9 @@
   "compulsory_education_original_total": 67799,
   "secondary_school_early_original_total": 17759,
   "secondary_school_later_original_total": 15608,
+  "high_school_135_all_students_original_total": 2956900,
+  "high_school_135_main_course_original_total": 2947909,
+  "high_school_135_non_main_course_difference": 8991,
   "reconciliations": [
     {
       "school": "elementary",
@@ -86,10 +91,10 @@
       "school": "high_school",
       "components": [
         {
-          "label": "standalone_high_school_all_students",
-          "source": "government school-basic 2022 published school-type compilation (scope not reconciled to long-absence eligible programs)",
-          "value": 2956900,
-          "direct_e_stat_cell_rechecked": false
+          "label": "standalone_high_school_main_course_only",
+          "source": "original e-Stat table135 135(8-1)!F7 本科（全日制＋定時制）",
+          "value": 2947909,
+          "direct_e_stat_cell_rechecked": true
         },
         {
           "label": "secondary_school_later_course",
@@ -99,14 +104,14 @@
         }
       ],
       "published_absenteeism_denominator": 2963517,
-      "sum_of_source_components": 2972508,
-      "difference_source_sum_minus_absenteeism_denominator": 8991,
-      "source_cell_arithmetic_match": false,
-      "adoption": "HOLD_SOURCE_SCHOOL_PROGRAMME_SCOPE_MISMATCH"
+      "sum_of_source_components": 2963517,
+      "difference_source_sum_minus_absenteeism_denominator": 0,
+      "source_cell_arithmetic_match": true,
+      "adoption": "CONDITIONAL_NATIONAL_SOURCE_CELL_RECONCILIATION__STANDALONE_ESTAT_SOURCE_UNVERIFIED"
     }
   ],
   "claims": "2022 national school-stage original-source arithmetic reconciliation only; no independent data modelling",
   "cross_year_analytic_status": "HOLD",
   "subsector_owner_match": "NOT_YET_AUDITED",
-  "high_school_programme_scope_match": "HOLD_PUBLISHED_STANDALONE_TOTAL_NOT_EQUIVALENT_TO_ABSENCE_DENOMINATOR"
+  "high_school_programme_scope_match": "SOURCE_MAIN_COURSE_PLUS_SECONDARY_LATER_MATCH__OWNER_CELLS_PENDING"
 }
