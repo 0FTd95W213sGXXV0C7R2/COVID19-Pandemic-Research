@@ -1,0 +1,36 @@
+name: P02 Figshare v1 source panel schema check
+on:
+  push:
+    paths:
+      - scripts/p02_figshare_v1_schema_audit.py
+      - .github/workflows/p02-figshare-v1-schema-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - name: Check 47 prefectures and 175 days
+        run: python scripts/p02_figshare_v1_schema_audit.py
+      - name: Commit verification evidence
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/p02/p02_figshare_v1_schema_integrity_20261201.json; then
+            git add -f data/metadata/p02/p02_figshare_v1_schema_integrity_20261201.json docs/P02_FIGSHARE_V1_SOURCE_SCHEMA_CHECK_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(P02): verify source workbook daily prefecture keys'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
