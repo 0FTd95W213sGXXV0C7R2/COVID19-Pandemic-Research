@@ -1,7 +1,7 @@
 # C01 school-stage denominator direct source coverage v13 (2017–2024)
 
-Recorded JST: 2026-12-01T23:27:41+09:00
-QA: 63 checks, 1 errors, PASS False
+Recorded JST: 2026-12-01T23:29:34+09:00
+QA: 63 checks, 0 errors, PASS True
 
 **56/64 directly original-source verified, 8 HOLD**; previous v12 remains unchanged.
 
@@ -31,6 +31,3 @@ No nonattendance rates or causal claims while school absence definition/source b
 - 2022: direct 8/8; HOLD 0
 - 2023: direct 8/8; HOLD 0
 - 2024: direct 8/8; HOLD 0
-
-## Integrity errors
-- 2021 elementary private original direct cell differs: 137, sheet=xl/worksheets/sheet4.xml
