@@ -1,0 +1,34 @@
+name: C04 reconcile 96 BMAA monthly debt >=10M counts
+on:
+  push:
+    paths:
+      - scripts/c04_bmaa_threshold_monthly_reconcile.py
+      - .github/workflows/c04-bmaa-threshold-monthly-reconcile.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/c04_bmaa_threshold_monthly_reconcile.py
+      - name: Persist source-cell reconciliation report
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c04/c04_bmaa_2017_2024_96month_debt_threshold_audit_20261201.json; then
+            git add -f data/metadata/c04/c04_bmaa_2017_2024_96month_debt_threshold_audit_20261201.json data/metadata/c04/c04_bmaa_2017_2024_96month_debt_threshold_source_cells_20261201.csv docs/C04_BMAA_96MONTH_THRESHOLD_RECONCILIATION_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C04): reconcile 96 monthly source cells; retain 2019 one-count mismatch'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
