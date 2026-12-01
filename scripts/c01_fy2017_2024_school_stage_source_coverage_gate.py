@@ -19,6 +19,7 @@ details=obj("c01_fy2023_2024_compulsory_national_private_direct_47pref_original_
 old=obj("c01_fy2022_compulsory_owner_7_9_direct_grade_source_validation_20261201.json")
 arch=obj("c01_fy2023_2024_school_basic_48_75_102_original_archive_20261201.json")
 legacy=obj("c01_fy2017_2020_2021_seven_original_school_stage_reconciliation_20261201.json")
+original2017=obj("c01_fy2017_compulsory102_original_direct_owner_source_20261201.json")
 checks=0;errors=[]
 def test(good,msg):
     global checks
@@ -41,6 +42,7 @@ expected={(y,s,o) for y in range(2017,2025) for s in schools for o in owners}
 test(set(published)==expected,"Need 64 original C01 school-owner enrollment cells")
 src22={(2022,r["school_type"],r["school_ownership"]):r for r in fy22["owner_reconciliations"]}
 src23={(int(r["fiscal_year"]),r["school_type"],r["school_ownership"]):r for r in fy23["owner_rows"]}
+src2017={(2017,r["school_type"],r["school_ownership"]):r for r in original2017["owner_direct_cases"]}
 srclegacy={(int(r["year"]),r["school_type"],r["ownership"]):r
            for r in legacy["original_school_only_and_direct_compulsory_scope"]
            if r["direct_source_stage_reconciled"]}
@@ -52,6 +54,9 @@ test(details["passed"] is True and details["source_original_prefecture_rows"]==1
      "2023/2024 prefecture national/private source QA failed")
 test(legacy["passed"] is True and legacy["verified_direct_elementary_owner_cases"]==4 and len(srclegacy)==4,
      "2017/2020/2021 seven-source legacy exact original stage audit not confirmed")
+test(original2017["status"]=="PASS_DIRECT_SOURCE_2017_ELEMENTARY_ALL_PUBLIC" and
+     len(src2017)==2 and original2017["checks_total"]>=12 and not original2017["errors"],
+     "2017 national/public elementary original compulsory school 102 QA not verified")
 test(arch["complete"] is True and arch["archived_count"]==8,
      "2023/2024 original 8-table archive not verified")
 rows=[];direct=0
@@ -59,7 +64,8 @@ for y in range(2017,2025):
     for school in schools:
         for owner in owners:
             key=(y,school,owner)
-            from_source=src22.get(key) if y==2022 else src23.get(key) if y>=2023 else srclegacy.get(key)
+            from_source=(src22.get(key) if y==2022 else src23.get(key) if y>=2023
+                         else src2017.get(key) if y==2017 else srclegacy.get(key))
             verified=False
             if from_source:
                 if y==2022:
@@ -69,6 +75,9 @@ for y in range(2017,2025):
                     verified=bool(from_source["source_all_components_independent"] and
                                   from_source["original_school_stage_and_C01_match"])
                     val=from_source["C01_absenteeism_table_enrollment_original"]
+                elif y==2017:
+                    verified=bool(from_source["independently_direct_source_matched"])
+                    val=from_source["C01_original_enrollment"]
                 else:
                     verified=bool(from_source["direct_source_stage_reconciled"])
                     val=from_source["C01_enrolled_original"]
@@ -81,12 +90,12 @@ for y in range(2017,2025):
               "source_status":"DIRECT_SOURCE_STAGE_COMPLETE" if verified else "HOLD_SOURCE_STAGE_UNVERIFIED",
               "statistical_adoption":"HOLD_DEFINITION_BREAK",
               "recorded_at_jst":NOW})
-test(len(rows)==64 and direct==28,"Expected 28/64 independent original stage matches")
+test(len(rows)==64 and direct==30,"Expected 30/64 independent original stage matches")
 year_counts={str(y):{"direct":sum(r["year"]==y and r["original_school_stage_component_verified"] for r in rows),
                      "held":sum(r["year"]==y and not r["original_school_stage_component_verified"] for r in rows)}
              for y in range(2017,2025)}
 for y in range(2017,2025):
-    expected_year=8 if y>=2022 else 2 if y in (2020,2021) else 0
+    expected_year=8 if y>=2022 else 2 if y in (2017,2020,2021) else 0
     test(year_counts[str(y)]["direct"]==expected_year,
          f"{y}: invalid year-specific original source coverage")
 result={"schema":"c01_fy2017_2024_school_stage_scope_owner_original_coverage_v2",
