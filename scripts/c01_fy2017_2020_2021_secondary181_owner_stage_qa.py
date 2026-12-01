@@ -4,7 +4,7 @@
 Acquisition metadata holds the source-verified row and SHA; the old and new
 table181 layouts have different current-year data cells:
 FY2017 and FY2020 2 sheets, F9 all/public and W9 national/private.
-FY2021 4 sheets, C6 national/all/public/private. Compulsory102 late
+FY2021 4 sheets, C6 all/national/public/private (table181 only). Compulsory102 late
 grades 7-9: FY2017/2020 columns U:Z row9; FY2021 columns R:W row6.
 No national/private compulsory direct-grade adoption or rate calculation.
 """
@@ -21,6 +21,7 @@ src=j("c01_fy2017_2020_2021_secondary181_original_source_acquisition_20261201.js
 legacy=j("c01_fy2017_2020_2021_seven_original_school_stage_reconciliation_20261201.json")
 arch=j("c01_fy2017_2021_school_basic_seven_exact_id_original_sha_archive_20261201.json")
 comp2017=j("c01_fy2017_compulsory102_original_direct_owner_source_20261201.json")
+source75_2021=j("c01_fy2021_junior75_original_four_owner_source_audit_20261201.json")
 checks=0;errors=[];out=[]
 def test(ok,why):
     global checks
@@ -42,6 +43,8 @@ with (M/"c01_fy2017_2023_elementary_junior_enrollment_original_cells_20261201.cs
 test(src["passed"] and len(src["sources"])==3 and not src["errors"],"Secondary three original source archive QA not PASS")
 test(legacy["passed"] and arch["all_complete"],"Legacy primary original sources not PASS")
 test(comp2017["status"]=="PASS_DIRECT_SOURCE_2017_ELEMENTARY_ALL_PUBLIC","2017 compulsory source not PASS")
+test(source75_2021["passed"] and source75_2021["status"]=="PASS_FY2021_TABLE75_ORIGINAL_FOUR_OWNER_SOURCES", "2021 original 75 source not PASS")
+sha(source75_2021["archive_path"],source75_2021["original_sha256"],"2021/75")
 for srcbook in src["sources"]:
     year=srcbook["year"];scope=str(year)
     sha(srcbook["archive_path"],srcbook["original_sha256"],scope+"/181")
@@ -93,14 +96,16 @@ for srcbook in src["sources"]:
         if old is not None:
             school_only=old["source_school_only"]
         else:
-            # FY2021 junior-high legacy record omitted by prior 7-book audit;
-            # extract direct original new-layout table75 2021 if available.
-            jr=byarch.get((year,"junior_high"))
-            if jr is None:
-                test(False,scope+"/junior_high/"+owner+": missing FY2021 original table75, cannot adopt")
-                continue
-            sh=jr["sheets"][0 if owner=="all" else 2]
-            school_only=numeric(sh["first10"],"C6",scope+"/75/"+owner)
+            # 2021 original table75: four owner worksheets. The current
+            # FY2021 total is C7; C6 is the prior-year FY2020 value.
+            test(year==2021,scope+": unexpected missing legacy junior75 record")
+            sh=source75_2021["sheets"][0 if owner=="all" else 2]
+            cell=sh["first9"]
+            test(cell.get("A7","").startswith("令和3") and cell.get("B7")=="計",
+                 scope+"/75/"+owner+": current-year original row7 not verified")
+            school_only=numeric(cell,"C7",scope+"/75/"+owner)
+            test(school_only==source75_2021["owner_total_c7"][owner],
+                 scope+"/75/"+owner+": original archived source cell mismatch")
         direct=school_only+late+owners[owner]
         census=p[(year,"junior_high",owner)]
         test(direct==census,scope+"/junior_high/"+owner+": original components mismatch "+str(direct)+" vs "+str(census))
