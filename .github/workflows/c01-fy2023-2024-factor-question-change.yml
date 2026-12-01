@@ -1,0 +1,50 @@
+name: C01 FY2023-24 nonattendance factor question change original QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2023_2024_nonattendance_factor_question_change.py
+      - .github/workflows/c01-fy2023-2024-factor-question-change.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-2023-2024-factor-question-change
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet pymupdf requests
+      - name: Acquire official Tokyo original PDF and test question changes
+        run: python scripts/c01_fy2023_2024_nonattendance_factor_question_change.py
+      - name: Save original PDF and QA with JST
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/education/c01/tokyo_fy2023_2024_item_changes data/metadata/c01/c01_fy2023_2024_nonattendance_factor_question_change_qa_20261202.json docs/C01_FY2023_2024_NONATTENDANCE_FACTOR_QUESTION_CHANGE_20261202.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): archive FY2023-24 official nonattendance factor item changes with JST'
+            for i in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 2
+            done
+            exit 1
+          fi
+      - name: Keep diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c01-factor-question-qa-diagnostics
+          if-no-files-found: ignore
+          path: |
+            docs/C01_FY2023_2024_NONATTENDANCE_FACTOR_QUESTION_CHANGE_20261202.md
+            data/metadata/c01/c01_fy2023_2024_nonattendance_factor_question_change_qa_20261202.json
