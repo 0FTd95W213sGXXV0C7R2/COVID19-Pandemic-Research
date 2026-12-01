@@ -1,0 +1,49 @@
+name: C01 FY2017-24 source-version and factor-question comparability gate v2
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2024_source_version_factor_gate_v2.py
+      - .github/workflows/c01-fy2017-2024-source-version-factor-gate-v2.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-source-version-factor-gate-v2
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate archived original SHA and year-specific nonattendance factor schema
+        run: python scripts/c01_fy2017_2024_source_version_factor_gate_v2.py
+      - name: Save JST and fail-closed year-specific comparison decisions
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_2024_source_version_and_factor_comparability_gate_v2_20261202.json data/metadata/c01/c01_fy2022_2024_nonattendance_factors_pairwise_instrument_gate_v2_20261202.csv docs/C01_FY2017_2024_SOURCE_VERSION_AND_NONATTENDANCE_FACTOR_GATE_V2_20261202.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): gate 2022–24 nonattendance factor instrument breaks and historical source versions'
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 2
+            done
+            exit 1
+          fi
+      - name: Keep QA diagnostics if any source check fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c01-source-version-factor-gate-failed
+          if-no-files-found: ignore
+          path: |
+            data/metadata/c01/c01_fy2017_2024_source_version_and_factor_comparability_gate_v2_20261202.json
+            docs/C01_FY2017_2024_SOURCE_VERSION_AND_NONATTENDANCE_FACTOR_GATE_V2_20261202.md
