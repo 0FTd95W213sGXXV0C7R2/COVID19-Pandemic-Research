@@ -13,6 +13,22 @@ M=ROOT/"data/metadata/c01";NOW=datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(ti
 p=M/"c01_fy2022_school_basic_stage_source_cells_preview_20261201.json"
 src=json.loads(p.read_text(encoding="utf-8"))
 w={x["table_number"]:x for x in src["workbooks"]}
+hs135=json.loads((M/"c01_fy2022_high_school_135_exact_original_national_cells_20261201.json").read_text(encoding="utf-8"))
+hs135_id=json.loads((M/"c01_fy2022_school_basic_table135_exact_source_identity_20261201.json").read_text(encoding="utf-8"))
+if not hs135_id["archived"] or hs135["sha256"]!=hs135_id["original_workbook_SHA256"]:
+    raise RuntimeError("Original 2022 high-school 135 source SHA is not verified")
+def cell135(sheet,coord):
+    z=next((t for t in hs135["sheets"] if t["sheet"]==sheet),None)
+    if z is None:raise RuntimeError("Missing official 135 source sheet: "+sheet)
+    matches=[v["value"] for row in z["source_cells"].values() for v in row if v["cell"]==coord]
+    if len(matches)!=1 or not re.fullmatch(r"\\d+",matches[0]):
+        raise RuntimeError("Bad original high-school source cell: "+sheet+"!"+coord)
+    return int(matches[0])
+hs135_total=cell135("135(8-1)","C7")
+hs135_main=cell135("135(8-1)","F7")
+if hs135_total!=2956900 or hs135_main!=2947909:
+    raise RuntimeError("High-school source 135 total or 本科 population changed")
+
 expected={"102","181","185"}
 if not expected.issubset(w):raise RuntimeError("Original 102,181,185 workbooks must all have verified cell-address previews")
 def cell(table,sheet,coord):
@@ -50,7 +66,7 @@ cases=[
 {"label":"compulsory_school_grades_7_to_9","source":"original e-Stat table102 102(2-1) R6:W6","value":late,"direct_e_stat_cell_rechecked":True},
 {"label":"secondary_school_early_course","source":"original e-Stat table181 181(4-1)!C6","value":secondary_early,"direct_e_stat_cell_rechecked":True}],
 "published_absenteeism_denominator":school_total("junior_high")},
-{"school":"high_school","components":[{"label":"standalone_high_school_all_students","source":"government school-basic 2022 published school-type compilation (scope not reconciled to long-absence eligible programs)","value":b["standalone_high_school"],"direct_e_stat_cell_rechecked":False},
+{"school":"high_school","components":[{"label":"standalone_high_school_main_course_only","source":"original e-Stat table135 135(8-1)!F7 本科（全日制＋定時制）","value":hs135_main,"direct_e_stat_cell_rechecked":True},
 {"label":"secondary_school_later_course","source":"original e-Stat table185 185(4-1)!C7","value":secondary_later,"direct_e_stat_cell_rechecked":True}],
 "published_absenteeism_denominator":int(high["enrolled_published_headcount"])}
 ]
@@ -60,22 +76,25 @@ for case in cases:
     case["source_cell_arithmetic_match"]=(case["difference_source_sum_minus_absenteeism_denominator"]==0)
     case["adoption"]="CONDITIONAL_NATIONAL_SOURCE_CELL_RECONCILIATION__STANDALONE_ESTAT_SOURCE_UNVERIFIED" if case["source_cell_arithmetic_match"] else "HOLD_SOURCE_SCHOOL_PROGRAMME_SCOPE_MISMATCH"
 out={"schema":"c01_fy2022_school_stage_national_source_arithmetic_reconciliation_v1",
-     "recorded_at_jst":NOW,"source_original_excel_tables":[102,181,185],
-     "unmodified_original_xlsx_sha256":{x["table_number"]:x["sha256"] for x in src["workbooks"]},
+     "recorded_at_jst":NOW,"source_original_excel_tables":[102,135,181,185],
+     "unmodified_original_xlsx_sha256":{**{x["table_number"]:x["sha256"] for x in src["workbooks"]},"135":hs135["sha256"]},
      "compulsory_education_grades_1_to_6":early,
      "compulsory_education_grades_7_to_9":late,
      "compulsory_education_original_total":total_comp,
      "secondary_school_early_original_total":secondary_early,
      "secondary_school_later_original_total":secondary_later,
+     "high_school_135_all_students_original_total":hs135_total,
+     "high_school_135_main_course_original_total":hs135_main,
+     "high_school_135_non_main_course_difference":hs135_total-hs135_main,
      "reconciliations":cases,
      "claims":"2022 national school-stage original-source arithmetic reconciliation only; no independent data modelling",
      "cross_year_analytic_status":"HOLD","subsector_owner_match":"NOT_YET_AUDITED",
-     "high_school_programme_scope_match":"HOLD_PUBLISHED_STANDALONE_TOTAL_NOT_EQUIVALENT_TO_ABSENCE_DENOMINATOR"}
+     "high_school_programme_scope_match":"SOURCE_MAIN_COURSE_PLUS_SECONDARY_LATER_MATCH__OWNER_CELLS_PENDING"}
 outpath=M/"c01_fy2022_school_basic_vs_absenteeism_national_stage_source_reconciliation_20261201.json"
 outpath.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print(json.dumps({"recorded_at_jst":NOW,"compulsory_1_to_6":early,"compulsory_7_to_9":late,
 "secondary_early":secondary_early,"secondary_later":secondary_later,
 "cases":[{"school":c["school"],"sum":c["sum_of_source_components"],"published":c["published_absenteeism_denominator"],
 "match":c["source_cell_arithmetic_match"],"difference":c["difference_source_sum_minus_absenteeism_denominator"]} for c in cases]},ensure_ascii=False))
-if not all(c["source_cell_arithmetic_match"] for c in cases[:2]):
-    raise SystemExit("Elementary/junior high source stage reconciliation failed")
+if not all(c["source_cell_arithmetic_match"] for c in cases):
+    raise SystemExit("2022 all three national school-stage original source reconciliations failed")
