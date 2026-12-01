@@ -1,0 +1,47 @@
+name: C01 FY2017-2021 national private compulsory school 47 prefecture originals
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2021_compulsory_national_private_original_47pref_archive.py
+      - .github/workflows/c01-fy2017-2021-compulsory-national-private-47pref.yml
+  workflow_dispatch:
+concurrency:
+  group: c01-fy2017-2021-compulsory-national-private-originals
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  official-original-grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original source requirements
+        run: python -m pip install --disable-pip-version-check requests==2.32.3 beautifulsoup4==4.12.3
+      - name: Verify 10 official grade workbooks and 470 prefecture source rows
+        run: python scripts/c01_fy2017_2021_compulsory_national_private_original_47pref_archive.py
+      - name: Commit every verified source original with SHA and JST diagnostic
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2017_2021_compulsory_national_private_47pref_original_sha_archive_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2017_2021_compulsory_national_private_47pref_original_sha_archive_20261201.json
+            git add -f data/metadata/c01/c01_fy2017_2021_compulsory_national_private_unpublished_source_targets_20261201.json
+            if test -f data/metadata/c01/c01_fy2017_2021_compulsory_national_private_47pref_grade_original_cells_20261201.csv; then
+              git add -f data/metadata/c01/c01_fy2017_2021_compulsory_national_private_47pref_grade_original_cells_20261201.csv
+            fi
+            if test -d data/raw/education/c01/school_basic_2017_2021_unpublished; then
+              git add -f data/raw/education/c01/school_basic_2017_2021_unpublished/
+            fi
+            if ! git diff --cached --quiet; then
+              git commit -m 'data(C01): preserve 2017-21 compulsory national/private official XLSX and 47 prefectural grade cells'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
