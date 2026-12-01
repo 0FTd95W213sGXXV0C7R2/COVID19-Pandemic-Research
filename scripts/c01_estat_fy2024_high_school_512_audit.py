@@ -22,8 +22,8 @@ ID="000040366368"
 URL=f"https://www.e-stat.go.jp/stat-search/file-download?statInfId={ID}&fileKind=0"
 SOURCE_PAGE=f"https://www.e-stat.go.jp/stat-search/files?stat_infid={ID}"
 NOW=datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
-BANDS=["nonattendance_30_49","nonattendance_50_89","nonattendance_90_179",
-       "nonattendance_180_299","nonattendance_300plus"]
+BANDS=["nonattendance_30_49","nonattendance_50_89","nonattendance_90plus_attendance_11plus",
+       "nonattendance_90plus_attendance_1_10","nonattendance_90plus_attendance_0"]
 with (META/"c01_fy2024_high_school_absence_original_pdf_cell_audit_20261201.csv").open(encoding="utf-8",newline="") as f:
     rows={r["establishment"]:r for r in csv.DictReader(f)}
 assert set(rows)=={"national","public","private","all"}
