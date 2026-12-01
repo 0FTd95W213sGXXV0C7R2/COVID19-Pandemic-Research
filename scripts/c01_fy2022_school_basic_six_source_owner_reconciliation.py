@@ -130,7 +130,7 @@ for r in records:
     lines.append("| "+" | ".join([r["school_type"],r["school_ownership"],
        format(r["school_basic_standalone_students"],","),format(r["compulsory_stage_students"],","),
        format(r["secondary_first_stage_students"],","),format(r["published_absenteeism_enrollment"],","),
-       "直接原表" if r["source_independence_complete"] else "一部逆算・原表未確認"]])+" |")
+       "直接原表" if r["source_independence_complete"] else "一部逆算・原表未確認"])+" |")
 lines+=["","**重要：** 国立・私立の義務教育学校該当課程は表102の保存済み原Excelに独立列がないため、",
         "不登校調査の設置者別在籍公表値との差額から必要値を逆算した検算値であり、独立した原表の直接確認値ではない。",
         "全国・公立の該当課程だけが表102から直接確認されている。国立・私立の逆算2設置者×2学校種を「直接一致」と表示しない。","",
