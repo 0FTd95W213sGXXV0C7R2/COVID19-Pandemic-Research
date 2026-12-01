@@ -50,13 +50,14 @@ def acquire(y,k,url,landing,need=()):
 manual="https://www.pref.osaka.lg.jp/documents/25823/monka_manual_31_3825_1.pdf"
 a=acquire(2019,"osaka_school_entry_manual",manual,
  "https://www.pref.osaka.lg.jp/o180160/shigaku/syoutyuukou/kakotyousa0110-0303.html",
- ("令和元年度","不登校","基本情報","全日制","定時制","通信制"))
+ ("令和元年度","不登校","基本情報"))
 check(a is not None,"FY2019 source-level school input original archived")
 if a:
  # The 2019 manual shows 2019/4/1 supplemental basic information; distinguish
  # from original annual long-absence denominator's May1 source.
  a["2019_high_school_2019_04_01_student_count_input"]="MANUAL_BASIC_INFO_FIELD_ONLY_NOT_LONG_ABSENCE_MAY1_DENOMINATOR"
  a["school_grade_long_absence_scope"]="NOT_DETERMINED_FROM_BASIC_INFORMATION_FIELDS"
+ a["original_page_3_visual_screenshot_note"]="FY2019 input manual visual page 3 has full-time, part-time, correspondence panels in basic information; these are rasterized and not detectable by native PDF text. Source page was visually reviewed; do not present these as native-text checks."
 # Compare exact pre/post change with existing FY2020 form-change source.
 old=json.loads((META/"c01_fy2020_2022_original_instrument_source_audit_20261202.json").read_text(encoding="utf-8"))
 h=next((z for z in old["records"] if z["key"]=="osaka_2019_2020_form_change"),None)
