@@ -60,9 +60,12 @@ for year in (2017,2020,2021):
         row["http_status"]=r.status_code;r.raise_for_status()
         b=r.content;ss=parse(b)
         row["sheets"]=ss
-        check(len(ss)==2 and all(s["sheet"].startswith("181(") for s in ss),
+        expected_names=["181(4-1)","181(4-2)","181(4-3)","181(4-4)"] if year==2021 else ["181(2-1)","181(2-2)"]
+        check([x["sheet"] for x in ss]==expected_names,
               f"{year}: unexpected table181 original sheet names")
-        check(all("181" in "".join(v for k,v in s["first12"].items() if k.endswith("2")) for s in ss),
+        check(all(("181" in "".join(v for k,v in s["first12"].items() if k.endswith("2")))
+                  if year!=2021 else (s["first12"].get("A2","").startswith(str(i)+"．"))
+                  for i,s in enumerate(ss,1)),
               f"{year}: original table181 header not verified")
         check(len(b)>15000,f"{year}: unreasonably small source file")
         if len(errors)==before:
