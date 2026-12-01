@@ -1,0 +1,38 @@
+name: C01 inspect 2022 compulsory national private original grade source cells
+on:
+  push:
+    paths:
+      - scripts/c01_fy2022_compulsory_owner_7_9_original_cell_layout_audit.py
+      - .github/workflows/c01-2022-compulsory-owner-7-9-source-layout.yml
+  workflow_dispatch:
+concurrency:
+  group: c01-2022-compulsory-original-layout
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  source-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Extract original national/private grade workbook layout and total source cells
+        run: python scripts/c01_fy2022_compulsory_owner_7_9_original_cell_layout_audit.py
+      - name: Save source-cell layout record
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2022_compulsory_owner_7_9_source_layout_evidence_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2022_compulsory_owner_7_9_source_layout_evidence_20261201.json
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): preserve original 2022 compulsory national/private grade workbook source row layout'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
