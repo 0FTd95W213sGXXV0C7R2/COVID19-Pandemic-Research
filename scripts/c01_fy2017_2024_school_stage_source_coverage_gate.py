@@ -23,6 +23,7 @@ original2017=obj("c01_fy2017_compulsory102_original_direct_owner_source_20261201
 original2018=obj("c01_fy2018_compulsory102_official_original_stage_qa_20261201.json")
 school2018=obj("c01_fy2018_school_basic_48_75_source_owner_grade_arithmetic_qa_20261201.json")
 secondary2018=obj("c01_fy2017_2019_secondary_181_original_short_archive_20261201.json")
+original2019=obj("c01_fy2019_school_basic_48_75_102_direct_stage_source_qa_20261201.json")
 checks=0;errors=[]
 def test(good,msg):
     global checks
@@ -96,6 +97,19 @@ for owner in ("all","public"):
           "source_originals":["2018_school_table48_or_75","2018_compulsory102"]+(
              ["2018_secondary181"] if school=="junior_high" else [])}
 test(len(src2018)==4,"2018 must have exactly 4 verified owner-stage school cases")
+# FY2019 separately verified all/public stages from original government XLSX
+# for tables48/75/102/181; national/private 102 stages remain held.
+test(original2019["passed"] is True and original2019["integrity_checks"]>=228
+     and original2019["verified_direct_owner_school_cases"]==4
+     and not original2019["errors"],"2019 original 48/75/102/181 source gate failed")
+for entry in original2019["originals"]+[original2019["table181"]]:
+    original_path=ROOT/entry["archive_path"]
+    digest=entry["original_sha256"] if "original_sha256" in entry else entry["sha256"]
+    test(original_path.is_file() and hashlib.sha256(original_path.read_bytes()).hexdigest()==digest if original_path.is_file() else False,
+         "2019 archived original Excel SHA256 invalid: "+str(original_path))
+src2019={(2019,r["school_type"],r["ownership"]):r for r in original2019["source_reconciliations"]}
+test(len(src2019)==4 and all(r["independently_direct_source_matched"] for r in src2019.values()),
+     "FY2019 requires exactly 4 original direct owner-stage matches")
 srclegacy={(int(r["year"]),r["school_type"],r["ownership"]):r
            for r in legacy["original_school_only_and_direct_compulsory_scope"]
            if r["direct_source_stage_reconciled"]}
@@ -119,7 +133,7 @@ for y in range(2017,2025):
             key=(y,school,owner)
             from_source=(src22.get(key) if y==2022 else src23.get(key) if y>=2023
                          else src2017.get(key) if y==2017 else src2018.get(key) if y==2018
-                         else srclegacy.get(key))
+                         else src2019.get(key) if y==2019 else srclegacy.get(key))
             verified=False
             if from_source:
                 if y==2022:
@@ -129,7 +143,7 @@ for y in range(2017,2025):
                     verified=bool(from_source["source_all_components_independent"] and
                                   from_source["original_school_stage_and_C01_match"])
                     val=from_source["C01_absenteeism_table_enrollment_original"]
-                elif y in (2017,2018):
+                elif y in (2017,2018,2019):
                     verified=bool(from_source["independently_direct_source_matched"])
                     val=from_source["C01_original_enrollment"]
                 else:
@@ -144,15 +158,15 @@ for y in range(2017,2025):
               "source_status":"DIRECT_SOURCE_STAGE_COMPLETE" if verified else "HOLD_SOURCE_STAGE_UNVERIFIED",
               "statistical_adoption":"HOLD_DEFINITION_BREAK",
               "recorded_at_jst":NOW})
-test(len(rows)==64 and direct==34,"Expected 34/64 independent original stage matches")
+test(len(rows)==64 and direct==38,"Expected 38/64 independent original stage matches")
 year_counts={str(y):{"direct":sum(r["year"]==y and r["original_school_stage_component_verified"] for r in rows),
                      "held":sum(r["year"]==y and not r["original_school_stage_component_verified"] for r in rows)}
              for y in range(2017,2025)}
 for y in range(2017,2025):
-    expected_year=8 if y>=2022 else 4 if y==2018 else 2 if y in (2017,2020,2021) else 0
+    expected_year=8 if y>=2022 else 4 if y in (2018,2019) else 2 if y in (2017,2020,2021) else 0
     test(year_counts[str(y)]["direct"]==expected_year,
          f"{y}: invalid year-specific original source coverage")
-result={"schema":"c01_fy2017_2024_school_stage_scope_owner_original_coverage_v3",
+result={"schema":"c01_fy2017_2024_school_stage_scope_owner_original_coverage_v4",
 "recorded_at_jst":NOW,"owner_rows":rows,"year_summary":year_counts,
 "original_C01_pdf_enrollment_cells":len(rows),"direct_independent_school_stage_source_cases":direct,
 "independent_school_stage_source_holds":len(rows)-direct,
@@ -172,7 +186,10 @@ lines+=["","2022～2024年度は国公私立・全国計×小中の構成成分�
 "2020・2021年度の小学校相当・全国計／公立の計4区分は、旧様式原Excelを含む7原本の直接照合で追加完了。",
 "2017年度小学校相当の全国計・公立2区分は、旧様式の表48と新規保全の表102の原セル照合で完了。",
 "2018年度の小・中学校相当の全国計・公立4区分を2018年表48・75・102・181の独立原Excelで照合完了。",
-"2017年度の残り6区分、2018年度の残り4区分、2019年度全8区分、2020～2021年度の各残り6区分は未照合。",
+"2019年度の小・中学校相当の全国計・公立4区分を2019年表48・75・102・181の独立原Excelで照合完了。",
+"2017年度の残り6区分、2018～2019年度の各残り4区分、2020～2021年度の各残り6区分は未照合。",
+"2019年表102一次資料：https://www.e-stat.go.jp/stat-search/files?stat_infid=000031893777",
+"2019年表48・75・102・181直接検証：data/metadata/c01/c01_fy2019_school_basic_48_75_102_direct_stage_source_qa_20261201.json",
 "2018年表102一次資料：https://www.e-stat.go.jp/stat-search/files?stat_infid=000031776417",
 "2018年表102原セル照合：data/metadata/c01/c01_fy2018_compulsory102_official_original_stage_qa_20261201.json",
 "2017年表102の出典：https://www.e-stat.go.jp/stat-search/files?stat_infid=000031656732",
