@@ -1,0 +1,40 @@
+name: C01 FY2019 baseline original school survey manual and 2023-24 source gate
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2019_2023_2024_questionnaire_source_gate.py
+      - .github/workflows/c01-fy2017-2019-2023-2024-questionnaire-source.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-prepost-questionnaire-source-20261202
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet requests beautifulsoup4 pymupdf
+      - run: python scripts/c01_fy2017_2019_2023_2024_questionnaire_source_gate.py
+      - name: Save public 2019 original and explicitly scoped source report with JST
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/education/c01/original_survey_instruments_prepost_2017_2024 data/metadata/c01/c01_fy2017_2019_2023_2024_survey_form_original_source_gate_20261202.json docs/C01_FY2017_2019_2023_2024_SURVEY_FORM_ORIGINAL_SOURCE_GATE_20261202.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): save 2019 school-form manual and remaining-year provenance gates'
+            for i in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 2
+            done
+            exit 1
+          fi
