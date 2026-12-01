@@ -6,7 +6,6 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import requests
-from bs4 import BeautifulSoup
 
 ROOT=Path(__file__).resolve().parents[1]
 RAW=ROOT/"data/raw/mental_health/h02/k6"
