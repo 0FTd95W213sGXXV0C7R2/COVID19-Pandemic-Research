@@ -1,0 +1,39 @@
+name: C01 FY2017 and 2020 legacy row9 original source + FY2021 stage audit
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2020_2021_seven_original_stage_cell_qa.py
+      - .github/workflows/c01-fy2017-2020-2021-seven-source-legacy-qa.yml
+  workflow_dispatch:
+concurrency:
+  group: c01-seven-exact-original-stage-legacy-qa
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  check-original-legacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare pre2021 row9 and new row6 government original school grade data
+        run: python scripts/c01_fy2017_2020_2021_seven_original_stage_cell_qa.py
+      - name: Commit original source audit and retain all errors
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2017_2020_2021_seven_original_school_stage_reconciliation_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2017_2020_2021_seven_original_school_stage_reconciliation_20261201.json
+            git add -f docs/C01_FY2017_2020_2021_LEGACY_SEVEN_XLSX_SOURCE_STAGE_AUDIT_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): document legacy 2017/2020 government Excel row9 and four school owner matches'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
