@@ -1,0 +1,38 @@
+name: P01 OxCGRT archived national daily series recheck
+on:
+  push:
+    paths:
+      - scripts/p01_oxcgrt_existing_archive_recheck.py
+      - .github/workflows/p01-oxcgrt-existing-archive-recheck.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: p01-oxcgrt-existing-archive-recheck
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recheck 1096 overlapping national policy index dates
+        run: python scripts/p01_oxcgrt_existing_archive_recheck.py
+      - name: Record audit evidence
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/p01/p01_oxcgrt_existing_archive_recheck_20261201.json; then
+            git add -f data/metadata/p01/p01_oxcgrt_existing_archive_recheck_20261201.json docs/P01_OXCGRT_EXISTING_ARCHIVE_RECHECK_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(P01): verify existing four OxCGRT daily indices against compact national source'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
