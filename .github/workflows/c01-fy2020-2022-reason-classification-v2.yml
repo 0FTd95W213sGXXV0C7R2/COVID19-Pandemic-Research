@@ -1,0 +1,51 @@
+name: C01 2020-2022 reason classification original source v2
+on:
+  push:
+    paths:
+      - scripts/c01_fy2020_2022_nonattendance_reason_classification_v2.py
+      - .github/workflows/c01-fy2020-2022-reason-classification-v2.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-2020-2022-reason-classification-v2
+  cancel-in-progress: false
+jobs:
+  original-reason-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install native PDF extractor
+        run: python -m pip install --quiet pymupdf
+      - name: Audit official original PDF footnotes for FY2020-2022
+        run: python scripts/c01_fy2020_2022_nonattendance_reason_classification_v2.py
+      - name: Save verified evidence and JST timestamps
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2020_2022_nonattendance_reason_classification_provenance_v2_20261202.json docs/C01_FY2020_2022_NONATTENDANCE_REASON_CLASSIFICATION_PROVENANCE_V2_20261202.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): verify 2020-22 main-reason footnotes and online other-year examples'
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 2
+            done
+            exit 1
+          fi
+      - name: Preserve failed diagnostic artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c01-reason-selection-v2-failure
+          if-no-files-found: ignore
+          path: |
+            data/metadata/c01/c01_fy2020_2022_nonattendance_reason_classification_provenance_v2_20261202.json
+            docs/C01_FY2020_2022_NONATTENDANCE_REASON_CLASSIFICATION_PROVENANCE_V2_20261202.md
