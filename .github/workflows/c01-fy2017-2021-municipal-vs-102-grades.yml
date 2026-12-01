@@ -1,0 +1,35 @@
+name: C01 FY2017-21 municipal all-public vs published table102 9-grade original QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2021_municipal_vs_102_original_grades_qa.py
+      - .github/workflows/c01-fy2017-2021-municipal-vs-102-grades.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-municipal-102-grades-source
+  cancel-in-progress: false
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/c01_fy2017_2021_municipal_vs_102_original_grades_qa.py
+      - name: Save original source nine-grade verification or HOLD
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_2021_municipality_vs_published102_original_9grade_source_qa_20261201.json docs/C01_FY2017_2021_MUNICIPAL_VS_TABLE102_ORIGINAL_9GRADE_RECONCILIATION_20261201.md || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): cross-check 2017-21 municipal all-public 9-grade originals vs published102'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
