@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 RAW=ROOT/"data/raw/child_health/h03";META=ROOT/"data/metadata/h03";DOC=ROOT/"docs"
 RAW.mkdir(parents=True,exist_ok=True);META.mkdir(parents=True,exist_ok=True)
 fid="000040409506"
-link="https://www.e-stat.go.jp/stat-search/file-download?statInfId="+fid+"&fileKind=2"
+link="https://www.e-stat.go.jp/stat-search/file-download?statInfId="+fid+"&fileKind=0"
 detail="https://www.e-stat.go.jp/stat-search/files?stat_infid="+fid
 at=datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
 e={"schema":"h03_mext_school_health_original_history_2025_first_download_v1",
