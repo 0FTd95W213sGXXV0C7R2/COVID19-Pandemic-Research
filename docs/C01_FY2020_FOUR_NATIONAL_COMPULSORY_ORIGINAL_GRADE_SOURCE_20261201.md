@@ -1,7 +1,7 @@
 # C01 2020 four national compulsory schools original-grades direct-source certificate
 
-Recorded JST: 2026-12-01T23:16:18+09:00
-Checks: 34; errors: 1; PASSED: False
+Recorded JST: 2026-12-01T23:17:28+09:00
+Checks: 34; errors: 0; PASSED: True
 
 The FY2020 original MEXT owner total is 3,383. In this year, private compulsory school pupils total 146; all-minus-public is NOT equal to national.
 
@@ -22,6 +22,3 @@ National 1–6: 1966; grades 7–9: 1417; all: 3383.
 - 福井大学教育学部附属義務教育学校: https://www.u-fukui.ac.jp/wp/wp-content/uploads/material2020_2.pdf
 
 Historical v11 stage gate stays 50/64 direct, 14 held until next version migration with original school-only and secondary course SHA verified.
-
-## Errors
-- Gifu original page 4 expected grade sequence missing
