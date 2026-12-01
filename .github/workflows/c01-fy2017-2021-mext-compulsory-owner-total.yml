@@ -1,0 +1,37 @@
+name: C01 FY2017-2021 MEXT compulsory owner all-grade source QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2021_mext_compulsory_owner_total_gate_qa.py
+      - data/metadata/c01/c01_fy2017_2021_mext_compulsory_direct_owner_total_crosswalk_20261201.json
+      - .github/workflows/c01-fy2017-2021-mext-compulsory-owner-total.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-mext-compulsory-original-owner-total
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate MEXT 2017-2021 direct all-grade owner totals and hold rule
+        run: python scripts/c01_fy2017_2021_mext_compulsory_owner_total_gate_qa.py
+      - name: Store QA and dated evidence report
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_2021_mext_compulsory_direct_owner_total_gate_qa_20261201.json docs/C01_FY2017_2021_MEXT_COMPULSORY_DIRECT_OWNER_TOTALS_GATE_20261201.md || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): save MEXT five-year original owner all-grade source QA with JST'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
