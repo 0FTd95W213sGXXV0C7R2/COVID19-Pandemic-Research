@@ -1,6 +1,6 @@
 # C01 2024年度高校 5-1 e-Stat原Excel取得・候補セル監査
 
-記録日時（日本時間）：2026-12-01T13:53:18+09:00
+記録日時（日本時間）：2026-12-01T13:59:34+09:00
 
 出典：[e-Stat公式表5-1](https://www.e-stat.go.jp/stat-search/files?stat_infid=000040366367)、統計ID 000040366367。
 元PDF：https://www.mext.go.jp/content/20260116-mxt_jidou02-100002753_1_3.pdf
