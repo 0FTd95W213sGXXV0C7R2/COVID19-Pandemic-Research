@@ -1,0 +1,42 @@
+name: C01 verify FY2022 high-school 135 source table identity
+on:
+  push:
+    paths:
+      - scripts/c01_fy2022_school_basic_highschool135_exact_identity.py
+      - .github/workflows/c01-2022-school-basic-highschool135-identity.yml
+  workflow_dispatch:
+concurrency:
+  group: c01-2022-school-basic-highschool135-identity
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  identity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare original official Excel A1 header against table 135
+        run: python scripts/c01_fy2022_school_basic_highschool135_exact_identity.py
+      - name: Commit verifiable source identity and original bytes
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2022_school_basic_table135_exact_source_identity_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2022_school_basic_table135_exact_source_identity_20261201.json
+            git add -f data/metadata/c01/c01_fy2022_school_basic_stage_exact_worksheet_candidate_register_20261201.json
+            if test -f data/raw/education/c01/school_basic_2022_stage_tables/2022_school_basic_table_135_statInfId_000032264820.xlsx; then
+              git add -f data/raw/education/c01/school_basic_2022_stage_tables/2022_school_basic_table_135_statInfId_000032264820.xlsx
+            fi
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): register verified 2022 School Basic high-school 135 original XLSX'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
