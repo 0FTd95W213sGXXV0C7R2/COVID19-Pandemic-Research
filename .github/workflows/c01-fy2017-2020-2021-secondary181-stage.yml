@@ -1,0 +1,35 @@
+name: C01 FY2017-2020-2021 secondary181 direct school stage reconciliation
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2020_2021_secondary181_owner_stage_qa.py
+      - .github/workflows/c01-fy2017-2020-2021-secondary181-stage.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-secondary181-old-new-stage
+  cancel-in-progress: false
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/c01_fy2017_2020_2021_secondary181_owner_stage_qa.py
+      - name: Preserve original source QA, JST and failures
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_2020_2021_secondary181_legacy_new_direct_stage_qa_20261201.json docs/C01_FY2017_2020_2021_SECONDARY181_LEGACY_NEW_STAGE_RECONCILIATION_20261201.md || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): verify six junior school all/public cases from old-new 181 originals'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
