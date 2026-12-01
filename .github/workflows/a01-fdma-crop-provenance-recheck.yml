@@ -1,0 +1,48 @@
+name: A01 FDMA 125 original-PDF crop reproducibility recheck
+on:
+  push:
+    paths:
+      - scripts/a01_fdma_recheck_crop_provenance.py
+      - .github/workflows/a01-fdma-crop-provenance-recheck.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: a01-fdma-crop-provenance-recheck
+  cancel-in-progress: false
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install same pinned renderer for reproducibility
+        run: python -m pip install --disable-pip-version-check pymupdf==1.26.5
+      - name: Verify PDF to 125 image crops and AI metadata
+        run: python scripts/a01_fdma_recheck_crop_provenance.py
+      - name: Commit independent findings without modifying sources
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/a01/fdma_2024fy_crop_provenance_recheck_20261201.csv data/metadata/a01/fdma_2024fy_crop_provenance_recheck_20261201.json docs/A01_FDMA_2024FY_CROP_PROVENANCE_RECHECK_20261201.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(A01): verify PNG crop reproducibility and names/numeric row anchors'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Require all 125 row checks pass
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('data/metadata/a01/fdma_2024fy_crop_provenance_recheck_20261201.json')
+          r=json.loads(p.read_text(encoding='utf-8'))
+          assert r['rows_checked']==125 and r['review_needed_count']==0, r['counts']
+          print('125/125 archived PNG crops reproducible with names and numbers')
+          PY
