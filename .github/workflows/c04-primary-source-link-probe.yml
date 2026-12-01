@@ -1,0 +1,35 @@
+name: C04 inspect primary government bankruptcy table download links
+on:
+  push:
+    paths:
+      - scripts/c04_primary_source_link_probe.py
+      - .github/workflows/c04-primary-source-link-probe.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests==2.32.3 beautifulsoup4==4.12.3
+      - run: python scripts/c04_primary_source_link_probe.py
+      - name: Save audit results
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c04/c04_primary_source_links_probe_20261201.json; then
+            git add -f data/metadata/c04/c04_primary_source_links_probe_20261201.json docs/C04_OFFICIAL_DOWNLOAD_LINK_PROBE_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C04): verify published workbook links from agency and white-paper listings'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
