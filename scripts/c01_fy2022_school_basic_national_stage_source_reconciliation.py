@@ -4,12 +4,27 @@
 Only source-original population count additions: NOT a time-series study,
 rate calculation or imputation. Preserve unresolved high-school course scope.
 """
-import csv,json,re
+import csv,json,re,hashlib
 from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
 ROOT=Path(__file__).resolve().parents[1]
 M=ROOT/"data/metadata/c01";NOW=datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
+ledger=json.loads((M/"c01_fy2022_school_basic_stage_exact_worksheet_candidate_register_20261201.json").read_text(encoding="utf-8"))
+source_shas={}
+for table in ledger["tables"]:
+    name=table["table_number"]
+    if name not in ("102","135","181","185") or not table["id_verified"]:
+        raise RuntimeError("Missing verified official source identity for one of four stages")
+    archive=ROOT/table["original_archive_path"]
+    if not archive.is_file():
+        raise RuntimeError("Official archived source is missing: "+str(archive))
+    sha=hashlib.sha256(archive.read_bytes()).hexdigest()
+    if sha!=table["original_sha256"]:
+        raise RuntimeError("FY2022 source workbook changed: "+name)
+    source_shas[name]=sha
+if set(source_shas)!={"102","135","181","185"}:
+    raise RuntimeError("Source stage workbook set incomplete")
 p=M/"c01_fy2022_school_basic_stage_source_cells_preview_20261201.json"
 src=json.loads(p.read_text(encoding="utf-8"))
 w={x["table_number"]:x for x in src["workbooks"]}
@@ -26,6 +41,8 @@ def cell135(sheet,coord):
     return int(matches[0])
 hs135_total=cell135("135(8-1)","C7")
 hs135_main=cell135("135(8-1)","F7")
+if hs135_total-hs135_main!=8991:
+    raise RuntimeError("2022 high school non-main course count changed")
 if hs135_total!=2956900 or hs135_main!=2947909:
     raise RuntimeError("High-school source 135 total or 本科 population changed")
 
@@ -102,7 +119,8 @@ for case in cases:
     case["adoption"]="CONDITIONAL_NATIONAL_SOURCE_CELL_RECONCILIATION__STANDALONE_ESTAT_SOURCE_UNVERIFIED" if case["source_cell_arithmetic_match"] else "HOLD_SOURCE_SCHOOL_PROGRAMME_SCOPE_MISMATCH"
 out={"schema":"c01_fy2022_school_stage_national_source_arithmetic_reconciliation_v1",
      "recorded_at_jst":NOW,"source_original_excel_tables":[102,135,181,185],
-     "unmodified_original_xlsx_sha256":{**{x["table_number"]:x["sha256"] for x in src["workbooks"]},"135":hs135["sha256"]},
+     "unmodified_original_xlsx_sha256":source_shas,
+     "source_workbook_sha256_verified_from_archived_bytes":4,
      "compulsory_education_grades_1_to_6":early,
      "compulsory_education_grades_7_to_9":late,
      "compulsory_education_original_total":total_comp,
