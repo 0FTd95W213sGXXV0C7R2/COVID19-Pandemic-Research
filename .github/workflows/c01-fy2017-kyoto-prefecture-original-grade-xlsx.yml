@@ -1,0 +1,39 @@
+name: C01 FY2017 Kyoto Prefecture original grade XLSX source discovery
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_kyoto_prefecture_yearbook_19_21_xlsx_discovery.py
+      - .github/workflows/c01-fy2017-kyoto-prefecture-original-grade-xlsx.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-kyoto-prefecture-2017-yearbook-original
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download original Kyoto prefectural XLSX; record SHA256 and source cells
+        run: python scripts/c01_fy2017_kyoto_prefecture_yearbook_19_21_xlsx_discovery.py
+      - name: Save JST source register, report and original XLSX
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_kyoto_prefecture_yearbook_19_21_original_xlsx_discovery_20261201.json docs/C01_FY2017_KYOTO_PREFECTURE_YEARBOOK_19_21_XLSX_DISCOVERY_20261201.md || true
+          if test -f data/raw/education/c01/kyoto_prefecture/2017_yearbook_19_21_compulsory_grade_original.xlsx; then
+            git add -f data/raw/education/c01/kyoto_prefecture/2017_yearbook_19_21_compulsory_grade_original.xlsx
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'source(C01): preserve Kyoto prefecture 2017 compulsory grade XLSX SHA256 with JST'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
