@@ -1,67 +1,66 @@
 #!/usr/bin/env python3
-"""Find exact 2022 e-Stat school-stage workbook identifiers, with strict provenance.
-Discovery only: candidate identifiers are not treated as verified Excel contents.
+"""Discover official FY2022 School Basic Survey XLSX file IDs by exact e-Stat listing row.
+
+Visits the original government table listings (up to 5 pages). Discovered IDs
+are candidates until original Excel byte integrity is independently checked.
 """
-import json,re,html
+import hashlib,json,re
 from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
-from urllib.parse import urljoin
+from urllib.parse import urlparse,parse_qsl,urlencode,urlunparse
 import requests
 from bs4 import BeautifulSoup
-
 ROOT=Path(__file__).resolve().parents[1]
-P=ROOT/"data/metadata/c01/c01_fy2022_school_basic_stage_exact_worksheet_candidate_register_20261201.json"
-O=ROOT/"data/metadata/c01/c01_fy2022_school_basic_stage_estat_discovery_20261201.json"
-registry=json.loads(P.read_text(encoding="utf-8"))
-session=requests.Session()
-session.headers.update({"User-Agent":"Mozilla/5.0 (compatible; COVID19ResearchOriginalSourceAudit/1.0)","Accept":"text/html,application/xhtml+xml,*/*"})
+M=ROOT/"data/metadata/c01"
+index=json.loads((M/"c01_fy2022_school_basic_stage_exact_worksheet_candidate_register_20261201.json").read_text(encoding="utf-8"))
 now=datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
-out={"schema":"c01_fy2022_estat_stage_table_id_discovery_v1","recorded_at_jst":now,"results":[],"candidate_only":True}
-for item in registry["tables"]:
-  name=item["table_name"]; number=item["table_number"]; url=item["e_stat_list"]
-  r={"school":item["school"],"table_number":number,"expected_name":name,"listing_url":url,
-     "http":None,"html_sha256":None,"title_present":False,"nearby_html_excerpt":None,"candidate_ids":[],
-     "candidate_links":[],"confirmed_stat_infid":None,"error":None}
-  try:
-    import hashlib
-    response=session.get(url,timeout=35);r["http"]=response.status_code
-    response.raise_for_status()
-    source=response.text;r["html_sha256"]=hashlib.sha256(response.content).hexdigest()
-    soup=BeautifulSoup(source,"html.parser")
-    phrase=name.replace("（","(").replace("）",")")
-    candidates=[]
-    for tag in soup.find_all(string=True):
-      s=str(tag).strip()
-      if not s or (number!="TO_IDENTIFY_FROM_SECTION" and not (name in s or (number in s and len(s)<50))):
-        continue
-      parent=tag.parent
-      for depth in range(1,8):
-        if parent is None:break
-        block=str(parent)
-        text=parent.get_text(" ",strip=True)
-        if name in text and len(text)<2500:
-          ids=re.findall(r"(?:stat[_-]?inf[_-]?id|statInfId)[^0-9]{0,35}(\d{10,14})",block,re.I)
-          links=[urljoin(url,a.get("href")) for a in parent.find_all("a",href=True)
-                 if ("stat" in a.get("href","") or "download" in a.get("href",""))]
-          if ids or links:
-            candidates.append({"depth":depth,"ids":list(dict.fromkeys(ids))[:10],
-                               "links":links[:10],"text":text[:400],"html_excerpt":block[:1600]})
-        parent=parent.parent
-    if not candidates:
-      position=source.find(name)
-      if position>=0:
-        r["title_present"]=True
-        r["nearby_html_excerpt"]=source[max(0,position-1800):position+3000]
-    else:
-      r["title_present"]=True
-      r["candidate_links"]=list(dict.fromkeys(x for q in candidates for x in q["links"]))[:15]
-      r["candidate_ids"]=list(dict.fromkeys(x for q in candidates for x in q["ids"]))[:15]
-      r["nearby_html_excerpt"]=candidates[:3]
-    # A listing-level identifier cannot be trusted if more than one item uses the same ID.
-    # Preserve unverified status until file is downloaded and workbook title independently checked.
-  except Exception as e:
-    r["error"]=type(e).__name__+": "+str(e)[:300]
-  out["results"].append(r)
-  print(json.dumps({k:r[k] for k in ("school","table_number","http","title_present","candidate_ids","error")},ensure_ascii=False))
-O.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+out={"schema":"c01_fy2022_school_stage_estat_paged_id_discovery_v2","recorded_at_jst":now,
+     "source":"e-Stat official file listing, exact table row number and text","results":[]}
+s=requests.Session();s.headers.update({"User-Agent":"Mozilla/5.0","Accept":"text/html,application/xhtml+xml,*/*"})
+def pageurl(url,page):
+    u=urlparse(url);q=dict(parse_qsl(u.query,keep_blank_values=True))
+    # exact-statInfId filtering would exclude nearby rows; remove for discovery.
+    q.pop("stat_infid",None);q["page"]=str(page);q["layout"]="datalist"
+    return urlunparse(u._replace(query=urlencode(q)))
+for item in index["tables"]:
+    target=str(item["table_number"])
+    record={"school":item["school"],"expected_table":target,"expected_title":item["table_name"],
+            "page_results":[],"exact_row_hits":[],"related_high_school_course_tables":[],
+            "resolved_exact_stat_infid":None,"errors":[]}
+    for page in range(1,6):
+        url=pageurl(item["e_stat_list"],page)
+        try:
+            resp=s.get(url,timeout=18)
+            info={"page":page,"http":resp.status_code,"url":url,
+                  "sha256":hashlib.sha256(resp.content).hexdigest(),
+                  "html_bytes":len(resp.content),"table_links":0}
+            resp.raise_for_status()
+            soup=BeautifulSoup(resp.text,"html.parser")
+            links=soup.select("a[data-value]")
+            info["table_links"]=len(links)
+            for a in links:
+                content=" ".join(a.get_text(" ",strip=True).split())
+                ident=a.get("data-value","")
+                if not re.fullmatch(r"\d{10,14}",ident):continue
+                if target!="TO_IDENTIFY_FROM_SECTION":
+                    if re.match(rf"^{re.escape(target)}(?:\s|　)",content) and item["table_name"] in content:
+                        record["exact_row_hits"].append({"page":page,"title":content,"stat_infid":ident,
+                          "source_url":url,"detail_url":"https://www.e-stat.go.jp"+a.get("href","")})
+                elif ("生徒数" in content and
+                    ("課程" in content or "全日制" in content or "学年別" in content)):
+                    record["related_high_school_course_tables"].append(
+                        {"page":page,"title":content,"stat_infid":ident,"source_url":url})
+            record["page_results"].append(info)
+            # Avoid requesting repeated identical pages when e-Stat caps listing.
+            if page>1 and info["sha256"]==record["page_results"][-2]["sha256"]:break
+        except Exception as ex:
+            record["errors"].append({"page":page,"type":type(ex).__name__,"message":str(ex)[:220]})
+    unique=sorted(set(x["stat_infid"] for x in record["exact_row_hits"]))
+    if len(unique)==1:record["resolved_exact_stat_infid"]=unique[0]
+    if len(unique)>1:record["errors"].append({"type":"ambiguous_id","message":str(unique)})
+    out["results"].append(record)
+    print(json.dumps({"table":target,"exact":record["resolved_exact_stat_infid"],
+        "hits":len(record["exact_row_hits"]),"course_candidates":len(record["related_high_school_course_tables"]),
+        "pages":len(record["page_results"]),"errors":record["errors"]},ensure_ascii=False))
+(M/"c01_fy2022_school_basic_stage_estat_discovery_20261201.json").write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
