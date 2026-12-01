@@ -1,0 +1,41 @@
+name: C01 bounded FY2017 table181 FY2018 48-75-102 official source identity
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2018_four_official_source_identity.py
+      - .github/workflows/c01-fy2017-2018-four-source-identity.yml
+  workflow_dispatch:
+concurrency:
+  group: c01-fy2017-2018-four-identity
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install bounded source verification dependencies
+        run: python -m pip install --disable-pip-version-check requests==2.32.3 beautifulsoup4==4.12.3
+      - name: Verify 4 official source identities and original Excel
+        run: python scripts/c01_fy2017_2018_four_official_source_identity.py
+      - name: Preserve source diagnostics and verified originals
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_2018_school_basic_four_official_source_identity_audit_20261201.json || true
+          if test -d data/raw/education/c01/school_basic_2017_2021; then
+            git add -f data/raw/education/c01/school_basic_2017_2021/ || true
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): preserve four bounded official source identities and holds'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
