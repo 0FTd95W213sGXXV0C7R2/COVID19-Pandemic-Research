@@ -136,3 +136,15 @@
 - 出典： https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040502537&fileKind=1 。検証：`docs/H01_CONFIRMED_ALLCAUSE_2017_2024_96MONTH_SOURCE_AUDIT_20261201.md`、`data/metadata/h01/h01_estat_confirmed_allcause_2017_2024_monthly_20261201.csv`、`data/metadata/h01/h01_estat_confirmed_allcause_2017_2024_monthly_20261201.json`。Actions取得：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46571146685 、96セル監査：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46571401407 （双方成功）。
 - **H02**：厚労省自殺統計・人口動態統計の計上日時、対象国籍・居住地の違いと、**2022年1月原票改定・2023年4月暫定値化**を一次出典で確認。6指標候補の台帳を作成：`data/metadata/h02/h02_primary_sources_and_definition_gates_20261201.csv`、`docs/H02_MENTAL_HEALTH_SUICIDE_SOURCE_REGISTRY_20261201.md`。
 - **次工程**：H02の警察庁・厚生労働省の年別確定自殺月次数（2017～2024）の原ファイルの取得。H01のCOVID原因死亡やJIHS超過死亡の公表推定値は別系列として後続取得。本研究独自の超過死亡推定・政策相関・回帰は実施しない。行政機関への照会なし。
+
+
+---
+
+## H02警察庁自殺統計96か月の公式原表監査・訂正告知4件監査（日本時間：2026-12-01T13:03:53+09:00）
+
+- 公式一次PDF3件をSHA256検証・保存。2017/18年のMHLW図表元データと、2019～2024年を含むNPA2024年年報の月別総数から**全国2017-01～2024-12の96か月**を原表位置付き転記。
+- 年次確定数の照合は **8/8年一致**。2017年の公表版相互比較 **12/12月一致**、2024年男性・女性の総数一致 **12/12月**。欠測・重複0。ファイル：`data/metadata/h02/h02_npa_confirmed_monthly_suicides_2017_2024_20261201.csv`。
+- 政府公開の過年度訂正通知4件（2023/03/14、2024/02/22、2024/12/13、2024/12/27）の公式PDFとSHAをGitHub保存し、各通知の対象が全国月次総数ではないことを確認。他の訂正や系列上の制約が完全に解消されたとは主張しない。
+- 取得・監査GitHub Actions：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46572393181 、https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46572574034 、https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46572887171 （すべて成功）。
+- H02の次工程：**K6心理的苦痛（国民生活基礎調査の大規模調査）と精神疾患患者調査の2017/2020/2023を原典から表ID指定して取得**。自殺確定数と精神症状尺度・医療機関の患者推計を独立の指標として保全。
+- 上位計画に従いH03（視力・学校保健）とC01（教育・不登校）の原表取得も並行。行政照会・新しい統計分析なし。

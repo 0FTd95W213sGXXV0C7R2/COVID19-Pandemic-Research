@@ -20,3 +20,17 @@ H02の単独原表の保存は前回のGitHubファイル名検索では確認�
 5. H01の全死因死亡とH02の自殺死亡を医療政策の影響と直結させない。
 
 原資料未取得の指標を完了済みと記録しない。行政機関への照会・統計分析を実施しない。
+
+
+---
+
+## 2026-12-01追加記録：確定月別96か月・訂正告知4件の取得検証（日本時間 2026-12-01T13:03:53+09:00）
+
+前半の「原本未保存」は過去の状態。警察庁2024年報と厚労省2017年・2018年図表元データの政府PDF3件をGitHubに原バイト保存し、SHA256一致・原表ページを特定した。
+- 2017年1月～2024年12月の全国自殺者数、**96か月**。各年12か月の公表値合計が各年確定数と **8/8年一致**。2017年は2017/2018年公表の2原表間でも **12/12月一致**、2024年は男女別内訳合計が **12/12月一致**。
+- 原本・セル対応：`data/metadata/h02/h02_npa_confirmed_monthly_suicides_2017_2024_20261201.csv` と `data/metadata/h02/h02_npa_confirmed_monthly_suicides_2017_2024_20261201.json`。報告書：`docs/H02_CONFIRMED_SUICIDE_2017_2024_MONTHLY_96_SOURCE_AUDIT_20261201.md`。
+- 2023-03-14、2024-02-22、2024-12-13、2024-12-27の政府訂正告知PDF4件を取得し、各PDFのSHA256と対象表を監査した。各告知の列挙は年齢階級・職業/原因動機・自殺死亡率・表題等であり、**今回の全国月次総数は訂正対象に挙げられていない**。他に訂正がない証明とはしない。
+- 監査：`docs/H02_CORRECTION_NOTICE_SCOPE_AND_MONTHLY_SERIES_GATE_20261201.md`、`data/metadata/h02/h02_four_official_errata_scope_20261201.json`。
+- 成功したGitHub Actions：原PDF取得 https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46572393181 、月次96件検証 https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46572574034 、訂正告知4件 https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46572887171 。
+- 警察庁の発見日ベース自殺統計を人口動態統計（日本人のみの原死因・死亡日）と混ぜない。精神的苦痛尺度K6、患者調査の受療者数は自殺数とは別の指標として探索する。
+- 新規統計分析なし、行政への照会なし。分析への正式採用は上位ゲートに従う。
