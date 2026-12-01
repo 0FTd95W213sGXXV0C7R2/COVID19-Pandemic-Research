@@ -1,0 +1,41 @@
+name: C01 FY2017 two national compulsory school original SHA and grade QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_complete_national_two_school_original_archive_qa.py
+      - .github/workflows/c01-fy2017-two-national-original-grade-sha.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-fy2017-two-national-original-grade-sha
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install native PDF table reader
+        run: python -m pip install --quiet pymupdf
+      - name: Validate Kyoto prefecture direct national grade original and Fukui university original PDF SHA256
+        run: python scripts/c01_fy2017_complete_national_two_school_original_archive_qa.py
+      - name: Persist dated original source QA, source PDF and research report
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_national_two_school_direct_original_grade_sha_audit_20261201.json docs/C01_FY2017_NATIONAL_TWO_SCHOOL_DIRECT_ORIGINAL_GRADES_20261201.md || true
+          if test -f data/raw/education/c01/national_compulsory_2017/2017_fukui_university_original.pdf; then
+            git add -f data/raw/education/c01/national_compulsory_2017/2017_fukui_university_original.pdf
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): save FY2017 two-national-school source SHA and JST integrity QA'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
