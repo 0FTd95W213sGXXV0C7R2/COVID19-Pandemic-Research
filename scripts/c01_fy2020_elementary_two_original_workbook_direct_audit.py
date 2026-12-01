@@ -72,7 +72,7 @@ for owner,s48,s102 in (("all","48(4-1)","102(2-1)"),
           owner+" original compulsory title incorrect")
     standalone=src_integer(a,"F9",owner+" standalone")
     grade_cols="IJKLMNOPQRSTUVWXYZ"
-    grades=[src_integer(b,col+"6",owner+" grade") for col in grade_cols]
+    grades=[src_integer(b,col+"9",owner+" grade") for col in grade_cols]
     total=src_integer(b,"F9",owner+" 9-grade total")
     check(all(x is not None for x in grades),owner+" missing grade cells")
     early=sum(grades[:12]); late=sum(grades[12:])
@@ -85,8 +85,8 @@ for owner,s48,s102 in (("all","48(4-1)","102(2-1)"),
     check(standalone+early==target,owner+" independent original sum differs from MEXT census")
     results.append({"fiscal_year":2020,"school_type":"elementary",
         "school_ownership":owner,"standalone_original":standalone,
-        "original_48_cell":s48+"!C6","compulsory_grades_1_6_original":early,
-        "original_102_cells":[s102+"!"+col+"6" for col in grade_cols[:12]],
+        "original_48_cell":s48+"!F9","compulsory_grades_1_6_original":early,
+        "original_102_cells":[s102+"!"+col+"9" for col in grade_cols[:12]],
         "compulsory_late_7_9_original":late,
         "MEXT_C01_original_enrollment":target,"independent_original_match":standalone+early==target,
         "original_48_sha256":x48["original_sha256"],
