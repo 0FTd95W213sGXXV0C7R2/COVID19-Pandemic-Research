@@ -1,0 +1,38 @@
+name: C01 FY2018 two national compulsory university original grade QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2018_two_national_university_school_grade_qa.py
+      - data/metadata/c01/c01_fy2018_national_two_university_grade_direct_source_reconciliation_20261201.json
+      - data/metadata/c01/c01_fy2018_2020_2021_kyoto_national_compulsory_original_grade_sources_20261201.json
+      - .github/workflows/c01-fy2018-two-national-original-grade.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-2018-two-national-university-grade
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate 18 primary school grade cells and nine independent published comparisons
+        run: python scripts/c01_fy2018_two_national_university_school_grade_qa.py
+      - name: Save JST 2018 national school grade QA with provenance
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2018_two_national_university_school_grade_qa_20261201.json docs/C01_FY2018_TWO_NATIONAL_UNIVERSITY_ORIGINAL_SCHOOL_GRADE_20261201.md || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): save FY2018 two-national-school grade source QA and JST'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
