@@ -81,7 +81,7 @@ for r in index["entries"]:
           "status":"HOLD","errors":[]}
     hits=[]
     try:
-        for page in (1,2,3):
+        for page in (1,):
             url=pageurl(r["official_listing_url"],page)
             res=s.get(url,timeout=25)
             note={"page":page,"http":res.status_code,"listing_sha256":hashlib.sha256(res.content).hexdigest()}
