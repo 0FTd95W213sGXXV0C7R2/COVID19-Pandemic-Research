@@ -133,6 +133,9 @@ for item in TARGETS:
         if y==2018:
             label=" ".join(s["first10"].get("B9","") for s in sheets)
             if not label or not ("30" in label or "平成" in label):
+                row["row9_diagnostic"]={"B9":[s["first10"].get("B9") for s in sheets],
+                    "first_sheet_row9":{k:v for k,v in sheets[0]["first10"].items() if k.endswith("9")}}
+                row["current_year_label_status"]="HOLD_UNVERIFIED_ORIGINAL_ROW9"
                 raise ValueError("FY2018 current-year row9 label unverified")
         RAW.mkdir(parents=True,exist_ok=True)
         filepath=RAW/f"{y}_{school}_statInfId_{ident}_original.xlsx"
