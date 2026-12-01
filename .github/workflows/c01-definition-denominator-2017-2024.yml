@@ -10,6 +10,9 @@ on:
       - data/metadata/c01/c01_fy2017_2023_elementary_junior_enrollment_original_cells_20261201.csv
       - data/metadata/c01/c01_fy2017_2022_school_establishment_original_pdf_cell_audit_20261201.csv
   workflow_dispatch:
+concurrency:
+  group: c01-definition-denominator-2017-2024
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
