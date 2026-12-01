@@ -1,0 +1,86 @@
+name: P02 preserve Figshare voluntary-lockdown v1 original
+on:
+  push:
+    paths:
+      - .github/workflows/p02-figshare-v1-source-acquisition.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: p02-figshare-v1-source-acquisition
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install read-only workbook inspector
+        run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - name: Download and SHA256 verify original author-published Figshare v1
+        run: python scripts/acquire_figshare_voluntary_lockdown.py
+      - name: Archive source provenance and inspect workbook structure only
+        run: |
+          python - <<'PY'
+          import csv, hashlib, json
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          from openpyxl import load_workbook
+          p=Path("data/behavior/raw/covid19_japan.xlsx")
+          expected="d89ba8080b798d26c3eb7a189d76453713c8cddea2e7612395e78a0320194f61"
+          raw=p.read_bytes()
+          assert len(raw)==731879 and hashlib.sha256(raw).hexdigest()==expected
+          wb=load_workbook(p,read_only=True,data_only=False)
+          sheets=[]
+          for ws in wb.worksheets:
+              it=ws.iter_rows(min_row=1,max_row=3,values_only=True)
+              header=[list(row)[:18] for row in it]
+              sheets.append({"title":ws.title,"rows":ws.max_row,"columns":ws.max_column,"first_three_rows_first_18_columns":header})
+          wb.close()
+          at=datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
+          data={
+           "schema":"p02_figshare_watanabe_yabu_v1_original_archive_v1",
+           "recorded_at_jst":at,
+           "source":"https://doi.org/10.6084/m9.figshare.14658618.v1",
+           "source_download":"https://ndownloader.figshare.com/files/28166295",
+           "citation":"Watanabe T, Yabu T (2021) Japan's voluntary lockdown. PLOS ONE 16(6): e0252468, DOI:10.1371/journal.pone.0252468",
+           "license":"CC BY 4.0 per existing Figshare provenance; maintain attribution",
+           "source_file":str(p),"size_bytes":len(raw),"sha256":expected,
+           "sheets":sheets,"raw_unchanged":True,
+           "new_statistical_analysis":False,"adoption":"HOLD_DEFINITION_REVIEW",
+           "notes":"Only workbook structure inspected; no data analysis, dates or categories inferred. The archive of the author dataset is not Google Mobility data."
+          }
+          out=Path("data/metadata/p02/p02_figshare_v1_original_archive_20261201.json")
+          out.parent.mkdir(parents=True,exist_ok=True)
+          out.write_text(json.dumps(data,ensure_ascii=False,indent=2,default=str)+"\n",encoding="utf-8")
+          report=Path("docs/P02_FIGSHARE_V1_ORIGINAL_RETRIEVAL_20261201.md")
+          report.write_text(
+           "# P02: Watanabe・Yabu Figshare v1原本の保全\n\n"
+           +f"記録日時（日本時間）：{at}\n\n"
+           +"原本出典：https://doi.org/10.6084/m9.figshare.14658618.v1\n"
+           +"論文：https://doi.org/10.1371/journal.pone.0252468\n"
+           +f"ファイル：{p}、{len(raw)} bytes、SHA256={expected}\n\n"
+           +"元データの改変なし。ライセンスはCC BY 4.0（著作者への帰属表示を保持）。\n"
+           +"全シート名・行列寸法・先頭3行の先頭18列だけを記録。統計分析なし、正式採用保留。\n"
+           +"Google Mobility原本とは異なる。関連する別研究を独立複製とみなさない。\n\n"
+           +"構造結果：data/metadata/p02/p02_figshare_v1_original_archive_20261201.json\n",
+           encoding="utf-8")
+          print(json.dumps({"recorded_at_jst":at,"sheets":[{"title":s["title"],"rows":s["rows"],"columns":s["columns"]} for s in sheets],"sha256":expected},ensure_ascii=False))
+          PY
+      - name: Commit verified author data with attribution
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/behavior/raw/covid19_japan.xlsx data/metadata/p02/p02_figshare_v1_original_archive_20261201.json docs/P02_FIGSHARE_V1_ORIGINAL_RETRIEVAL_20261201.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'data(P02): archive checksum-verified Figshare v1 research original'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
