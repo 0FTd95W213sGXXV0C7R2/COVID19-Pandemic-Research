@@ -1,0 +1,34 @@
+name: H02 official Patient Survey 2023 original long-term and psychiatric source tables
+on:
+  push:
+    paths:
+      - scripts/h02_patient_survey_2023_original_sources.py
+      - .github/workflows/h02-patient-survey-2023-original-sources.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests==2.32.3
+      - run: python scripts/h02_patient_survey_2023_original_sources.py
+      - name: Commit checked raw source bytes and integrity records
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/h02/h02_patient_survey_2023_official_z3_2_z146_source_audit_20261201.json docs/H02_PATIENT_2023_ORIGINAL_CSV_SOURCE_AUDIT_20261201.md
+          if test -d data/raw/mental_health/h02/patient_survey; then git add -f data/raw/mental_health/h02/patient_survey/; fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(H02): preserve official longitudinal patient and psychiatric hospital source tables'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
