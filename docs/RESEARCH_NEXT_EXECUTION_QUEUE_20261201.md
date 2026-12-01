@@ -50,3 +50,15 @@
 - 成功したGitHub Actions：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46566505643 。
 
 **次に実行する作業は、P01の未完了な政策項目の意味論的監査・国内政策の法的適用範囲の原典調査、次いでP02の既存人流・遵守データの棚卸し。** P01の既存指数を再取得しない。行政照会なし・統計分析停止を維持。
+
+
+---
+
+## 2026-12-01 P01項目の意味論・P02既存データ棚卸し（日本時間：2026-12-01T12:16:25+09:00）
+- **P01**：OxCGRT公式コードブック（2023-06技術付録）に照らし、既存NAT_TOTAL 1096日×56列の値域・欠測を検証。16序数項目と10ワクチンV項目の**計26項目すべて整合**、12フラグに0/1以外の値なし。
+- C1–C7/H1/H6/H8の地域フラグとE1（対象雇用部門）、H7（費用負担）の各フラグを区別。政策コードは法的強制力・実施状況・因果効果ではない。
+- P01ワークフロー： https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46567060465 （成功）。初期の検証コード構文不備による失敗は修正して実行済み。原CSVと採用台帳は変更なし。
+- P01監査報告：`docs/P01_OXCGRT_CODEBOOK_SEMANTIC_BOUNDARY_20261201.md`、JSON：`data/metadata/p01/p01_oxcgrt_codebook_semantic_boundary_20261201.json`。
+- **P02**：GitHub全パス棚卸しで人流原データ本体は確認できず。Watanabe–Yabu Figshare v1の取得記録・ハッシュ・Drive保管は既存、遠隔コピーのバイナリ独立検証は未了。Google MobilityはGoogle ToSのため生データ再配布保留。
+- P02資料一覧：`data/metadata/p02/p02_source_and_rights_inventory_20261201.csv`（6候補）、`docs/P02_MOBILITY_SOURCES_AND_REUSE_GATE_20261201.md`。
+- **次工程**：P02原本の実物・利用条件を公開資料の範囲で確認し、P03の一次研究の推定値/観測値・対象期間/比較群を分離して記録。行政照会なし・統計分析停止。
