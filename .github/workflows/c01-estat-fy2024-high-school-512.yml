@@ -1,0 +1,38 @@
+name: C01 archive FY2024 high-school 5-1-2 absence-period Excel
+on:
+  push:
+    paths:
+      - scripts/c01_estat_fy2024_high_school_512_audit.py
+      - .github/workflows/c01-estat-fy2024-high-school-512.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests==2.32.3 openpyxl==3.1.5
+      - run: python scripts/c01_estat_fy2024_high_school_512_audit.py
+      - name: Persist e-Stat 5-1-2 workbook and candidate audit
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2024_high_school_estat512_original_xlsx_candidate_audit_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2024_high_school_estat512_original_xlsx_candidate_audit_20261201.json docs/C01_ESTAT_FY2024_HIGH_SCHOOL_512_XLSX_SOURCE_AUDIT_20261201.md
+            if test -f data/raw/education/c01/estat_fy2024/mext_c01_fy2024_high_school_5_1_2_statInfId_000040366368.xlsx; then
+              git add -f data/raw/education/c01/estat_fy2024/mext_c01_fy2024_high_school_5_1_2_statInfId_000040366368.xlsx
+            fi
+            if ! git diff --cached --quiet; then
+              git commit -m 'data(C01): preserve official e-Stat 2024 high-school absence-period Excel'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
