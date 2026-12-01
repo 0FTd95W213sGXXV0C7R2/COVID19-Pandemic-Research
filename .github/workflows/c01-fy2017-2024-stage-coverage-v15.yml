@@ -1,0 +1,49 @@
+name: C01 FY2017-2024 national five-school source coverage v15
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2024_school_stage_source_coverage_v15_2021_national.py
+      - .github/workflows/c01-fy2017-2024-stage-coverage-v15.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-fy2017-2024-stage-coverage-v15
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet openpyxl
+      - run: python scripts/c01_fy2017_2024_school_stage_source_coverage_v15_2021_national.py
+      - name: Commit v15 only when audited
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2021_five_national_school_original_stage_coverage_v15_20261202.json data/metadata/c01/c01_fy2017_2024_school_stage_source_ownership_coverage_gate_v15_20261202.json docs/C01_FY2017_2024_SCHOOL_STAGE_SOURCE_COVERAGE_V15_20261202.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): verify 2021 five national school grade originals and v15 64/64 coverage'
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 2
+            done
+            exit 1
+          fi
+      - name: Upload failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c01-v15-failed-audit-diagnostics
+          path: |
+            data/metadata/c01/c01_fy2021_five_national_school_original_stage_coverage_v15_20261202.json
+            docs/C01_FY2017_2024_SCHOOL_STAGE_SOURCE_COVERAGE_V15_20261202.md
+          if-no-files-found: ignore
