@@ -26,11 +26,11 @@ for row in range(7,sh.max_row+1):
             if k in owners:raise RuntimeError("duplicate 5-1-2 owner within '全・定合計'")
             owners[k]=row
 if set(owners)!=set(labels):raise RuntimeError(f"Missing source owner rows: {owners}")
-cols={"nonattendance_30_49":4,"nonattendance_50_89":6,"nonattendance_90_179":8,
-      "nonattendance_180_299":10,"nonattendance_300plus":12,"nonattendance":14}
+cols={"nonattendance_30_49":4,"nonattendance_50_89":6,"nonattendance_90plus_attendance_11plus":8,
+      "nonattendance_90plus_attendance_1_10":10,"nonattendance_90plus_attendance_0":12,"nonattendance":14}
 label_parts={"nonattendance_30_49":"30～49","nonattendance_50_89":"50～89",
-             "nonattendance_90_179":"90日以上","nonattendance_180_299":"１～10",
-             "nonattendance_300plus":"0日の者","nonattendance":"不登校生徒数"}
+             "nonattendance_90plus_attendance_11plus":"90日以上","nonattendance_90plus_attendance_1_10":"１～10",
+             "nonattendance_90plus_attendance_0":"0日の者","nonattendance":"不登校生徒数"}
 for field,col in cols.items():
     h=sh.cell(5,col).value
     u=sh.cell(6,col).value
