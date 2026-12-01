@@ -52,7 +52,7 @@ def inspect(blob):
             if path not in z.namelist(): raise ValueError("Missing worksheet "+path)
             root=ET.fromstring(z.read(path));cells={}
             for c in root.iter(NS+"c"):
-                ref=c.get("r","");m=re.search(r"\\d+$",ref)
+                ref=c.get("r","");m=re.search(r"\d+$",ref)
                 if not m or int(m.group())>10:continue
                 value=get_text(c,shared)
                 if value is not None:cells[ref]=str(value)[:200]
@@ -69,10 +69,10 @@ def extract_id(a):
     for key in ("data-value","data-stat-infid","data-statinfid","href","data-href"):
         value=a.get(key,"")
         if not value:continue
-        if re.fullmatch(r"\\d{10,14}",value):possibles.append(value)
+        if re.fullmatch(r"\d{10,14}",value):possibles.append(value)
         for qkey in ("stat_infid","statInfId"):
             possibles+=parse_qs(urlsplit(value).query).get(qkey,[])
-    return sorted({x for x in possibles if re.fullmatch(r"\\d{10,14}",x)})
+    return sorted({x for x in possibles if re.fullmatch(r"\d{10,14}",x)})
 def candidate_anchors(soup,table,expected):
     """Require the label, table number and ID to appear in one row/card; never guess."""
     findings=[]
