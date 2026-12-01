@@ -1,0 +1,36 @@
+name: C04 BMAA historical monthly source and TSR comparison gate
+on:
+  push:
+    paths:
+      - scripts/c04_bmaa_monthly_original_source_audit.py
+      - .github/workflows/c04-bmaa-monthly-original-source-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests==2.32.3 openpyxl==3.1.5
+      - run: python scripts/c04_bmaa_monthly_original_source_audit.py
+      - name: Persist provenance and source comparison only
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f docs/C04_BMAA_2017_2024_SOURCE_AND_COMPARABILITY_20261201.md data/metadata/c04/c04_bmaa_2017_2024_source_audit_20261201.json
+          if test -f data/metadata/c04/c04_bmaa_2017_2024_monthly_source_comparison_20261201.csv; then
+            git add -f data/metadata/c04/c04_bmaa_2017_2024_monthly_source_comparison_20261201.csv
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C04): pin BMAA historic monthly evidence and separate TSR comparability'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
