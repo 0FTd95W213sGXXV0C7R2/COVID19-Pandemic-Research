@@ -75,6 +75,7 @@ for rec in idx["entries"]:
             if re.fullmatch(r"\d{10,14}",sid) and norm(title)==norm(expected):
                 candidates.append({"id":sid,"title":title})
         o["exact_listing_candidates"]=candidates
+        o["official_link_candidates_for_title"]=[{"text":" ".join(a.get_text(" ",strip=True).split())[:140],"data_value":a.get("data-value")} for a in parsed.select("a[data-value]") if norm(expected) in norm(a.get_text(" ",strip=True))][:16]
         unique=set(x["id"] for x in candidates)
         if len(unique)!=1:raise ValueError("Official category has "+str(len(unique))+" exact "+expected+" file IDs")
         ident=next(iter(unique));o["file_id"]=ident
