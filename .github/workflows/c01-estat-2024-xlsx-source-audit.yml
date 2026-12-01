@@ -1,0 +1,36 @@
+name: C01 e-Stat FY2024 original absenteeism XLSX tables audit
+on:
+  push:
+    paths:
+      - scripts/c01_estat_2024_xlsx_source_audit.py
+      - .github/workflows/c01-estat-2024-xlsx-source-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests==2.32.3 openpyxl==3.1.5
+      - run: python scripts/c01_estat_2024_xlsx_source_audit.py
+      - name: Persist official e-Stat binary files and source hashes
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_estat_2024_3_source_xlsx_integrity_20261201.json; then
+            git add -f data/metadata/c01/c01_estat_2024_3_source_xlsx_integrity_20261201.json docs/C01_ESTAT_2024_OFFICIAL_XLSX_TABLE_PROVENANCE_20261201.md
+            if test -d data/raw/education/c01/estat_fy2024; then git add -f data/raw/education/c01/estat_fy2024/; fi
+            if ! git diff --cached --quiet; then
+              git commit -m 'data(C01): pin official FY2024 e-Stat absence XLSX source tables'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
