@@ -27,11 +27,42 @@ original2019=obj("c01_fy2019_school_basic_48_75_102_direct_stage_source_qa_20261
 secondary_legacy=obj("c01_fy2017_2020_2021_secondary181_legacy_new_direct_stage_qa_20261201.json")
 secondary_legacy_archive=obj("c01_fy2017_2020_2021_secondary181_original_source_acquisition_20261201.json")
 fy2021_junior75=obj("c01_fy2021_junior75_original_four_owner_source_audit_20261201.json")
+source95five=obj("c01_fy2017_2021_compulsory95_owner_schoolcount_47pref_original_qa_20261201.json")
+source95new=obj("c01_fy2017_2021_unpublished_owner_grade_listing_and_95_source_audit_20261201.json")
+source95old=obj("c01_fy2018_2019_compulsory95_prefecture_schoolcount_source_audit_20261201.json")
+targets_history=obj("c01_fy2017_2021_compulsory_national_private_unpublished_source_targets_20261201.json")
 checks=0;errors=[]
 def test(good,msg):
     global checks
     checks+=1
     if not good:errors.append(msg)
+# Supporting school-count evidence is not itself direct nine-grade enrollment.
+# All 2017-2021 official table95 source originals remain independently anchored.
+test(source95five["passed"] is True and source95five["source_checks"]>=1102
+     and source95five["source_prefecture_rows"]==235 and not source95five["errors"],
+     "Five-year original table95 47-prefecture owner school-count QA failed")
+test(source95five["count_direct_original_owner_cells"]==939 and
+     source95five["count_original_blank_derived_cells"]==1 and
+     source95five["original_blank_owner_cells"][0]["original_value"] is None,
+     "2021 Fukushima original private Y15 missing-cell provenance changed")
+test([r["owner_school_count"]["private"] for r in source95five["years"]]==[0,0,0,1,1],
+     "Original 2017-2021 private compulsory school-count series changed")
+test(source95new["passed"] is True and len(source95new["historical_unpublished_categories"])==5
+     and not source95new["errors"],
+     "Historical unpublished category negative table7/9 listing audit failed")
+test(len(targets_history["entries"])==10 and
+     all(x["stat_inf_id"] is None and x["exact_e_stat_title"] is None and
+         x["status"]=="HOLD_NO_7_OR_9_IN_HISTORICAL_CATEGORY__ALTERNATE_ORIGINAL_SOURCE_NEEDED"
+         for x in targets_history["entries"]),
+     "Old unpublished category incorrect table7/9 identity assumptions restored")
+for source in source95new["table95_originals"]+source95old["source_workbooks"]:
+    if "original_sha256" in source:
+        sha=source["original_sha256"]
+    else:sha=source["sha256"]
+    path=ROOT/source["archive_path"]
+    test(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==sha if path.is_file() else False,
+         "Independent 2017-2021 school-count source95 workbook missing or SHA changed")
+
 owners=("national","public","private","all")
 schools=("elementary","junior_high")
 published={}
@@ -185,12 +216,17 @@ for y in range(2017,2025):
     expected_year=8 if y>=2022 else 4 if y in (2017,2018,2019,2020,2021) else 0
     test(year_counts[str(y)]["direct"]==expected_year,
          f"{y}: invalid year-specific original source coverage")
-result={"schema":"c01_fy2017_2024_school_stage_scope_owner_original_coverage_v5",
+result={"schema":"c01_fy2017_2024_school_stage_scope_owner_original_coverage_v6",
 "recorded_at_jst":NOW,"owner_rows":rows,"year_summary":year_counts,
 "original_C01_pdf_enrollment_cells":len(rows),"direct_independent_school_stage_source_cases":direct,
 "independent_school_stage_source_holds":len(rows)-direct,
 "checks_total":checks,"errors":errors,"passed":not errors,
 "analysis_status":"HOLD__FY2020_22_ABSENCE_THRESHOLD_BREAK",
+"school_count_2017_2021_original_prefecture_rows":source95five["source_prefecture_rows"],
+"school_count_2017_2021_original_cells_verified":source95five["count_direct_original_owner_cells"],
+"school_count_2021_fukushima_private_Y15_status":"MISSING_SOURCE_CELL_ARITHMETIC_DERIVED_NOT_DIRECT",
+"old_unpublished_table_7_9_owner_grade_status":"NOT_LISTED_IN_2017_2021_HISTORICAL_CATEGORY__OTHER_SOURCES_UNRESOLVED",
+"source_grade_owner_direct_census_holds_2017_2021":20,
 "no_rates_or_statistical_analysis":True}
 p=META/"c01_fy2017_2024_school_stage_source_ownership_coverage_gate_20261201.json"
 p.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -208,6 +244,10 @@ lines+=["","2022～2024年度は国公私立・全国計×小中の構成成分�
 "2019年度の小・中学校相当の全国計・公立4区分を2019年表48・75・102・181の独立原Excelで照合完了。",
 "2017・2020・2021年度の中学校相当全国計／公立計6区分は表75・102・181の旧／新様式原Excelにより直接照合完了。",
 "2017～2021年度の各残り4区分（国立・私立）は学校段階の設置者別独立原表が未確定のため保留。",
+"2017～2021年の表95学校数：全国47都道府県×5年度＝235行を照合。学校数は学年別在籍者分母ではないため直接照合件数には加えない。",
+"2017～2019年の私立義務教育学校0校、2020～2021年1校を原表95で検証。2021年福島県Y15は原セル空欄のため設置者加法から0を算術補完（原セル直接値ではない）。",
+"2017～2021年の旧未掲載集計には2022年式の表7・9が掲載されず、該当10件の探索対象を明示的に修正。他分類の有無は引き続き調査対象。",
+"表95設置者別学校数監査：data/metadata/c01/c01_fy2017_2021_compulsory95_owner_schoolcount_47pref_original_qa_20261201.json",
 "2017・2020・2021年表181原本監査：data/metadata/c01/c01_fy2017_2020_2021_secondary181_legacy_new_direct_stage_qa_20261201.json",
 "2019年表102一次資料：https://www.e-stat.go.jp/stat-search/files?stat_infid=000031893777",
 "2019年表48・75・102・181直接検証：data/metadata/c01/c01_fy2019_school_basic_48_75_102_direct_stage_source_qa_20261201.json",
