@@ -25,6 +25,7 @@ hs = read_csv("c01_fy2017_2024_high_school_enrollment_denominator_source_cells_2
 enrolled24 = read_csv("c01_fy2024_school_enrollment_and_nonattendance_original_table_cells_20261201.csv")
 elem_jr = read_csv("c01_fy2017_2023_elementary_junior_enrollment_original_cells_20261201.csv")
 prev_numerators = read_csv("c01_fy2017_2022_school_establishment_original_pdf_cell_audit_20261201.csv")
+nonidentical_examples = read_csv("c01_schoolbasic_vs_absenteeism_nonidentical_elementary_denominator_examples_20261201.csv")
 schoolbasic_evidence = json.loads((META / "c01_fy2017_2022_school_basic_may1_official_reference_evidence_20261201.json").read_text(encoding="utf-8"))
 schoolbasic_by_year = {int(x["fiscal_year"]): x for x in schoolbasic_evidence["records"]}
 duration = json.loads((META / "c01_fy2017_2024_high_school_native_duration_definition_crosswalk_20261201.json").read_text(encoding="utf-8"))
@@ -99,6 +100,29 @@ for year in range(2017, 2025):
         check(sum(v for v in d["unmodified_publication_cells"].values() if isinstance(v, int)) == d["nonattendance_published_count"],
               f"{year}: duration cells do not add up", "duration_integrity")
 
+
+
+# Government-published school-category totals are not interchangeable with
+# absenteeism denominators that include other school stages.
+official_basic_school_only = {2018: 6427867, 2022: 6151305}
+check(len(nonidentical_examples)==2, "expected two separate survey coverage examples",
+      "denominator_scope_counterexamples")
+for ex in nonidentical_examples:
+    y=int(ex["fiscal_year"])
+    matches=[r for r in elem_jr if r["fiscal_year"]==str(y) and
+             r["school_type"]=="elementary" and r["school_ownership"]=="all"]
+    check(y in official_basic_school_only and
+          int(ex["school_basic_enrolled_students"])==official_basic_school_only.get(y),
+          f"{y}: published basic survey school-only total does not match primary snapshot",
+          "denominator_scope_counterexamples")
+    check(len(matches)==1 and
+          int(ex["absenteeism_survey_enrolled_students"])==int(matches[0]["enrolled_original_headcount"]),
+          f"{y}: absenteeism record mismatch with saved government source",
+          "denominator_scope_counterexamples")
+    check(ex["values_equal"]=="FALSE" and ex["rate_estimation"]=="NOT_COMPUTED" and
+          ex["analysis_status"].startswith("HOLD"),
+          f"{y}: invalid survey substitution or derived rate",
+          "denominator_scope_counterexamples")
 
 # School Basic Survey dates are independent of the absenteeism denominator.
 for year in range(2017,2023):
@@ -214,6 +238,7 @@ result = {
     "fy2024_school_enrollment_rows": len(enrolled24),
     "fy2017_2023_elementary_junior_enrollment_rows": len(elem_jr),
     "school_basic_independent_years_verified": len(schoolbasic_by_year),
+    "denominator_scope_counterexample_rows": len(nonidentical_examples),
     "checks_by_class": dict(checks),
     "checks_total": sum(checks.values()),
     "errors": errors,
@@ -228,6 +253,7 @@ result = {
         "data/metadata/c01/c01_fy2017_2023_elementary_junior_enrollment_original_cells_20261201.csv",
         "data/metadata/c01/c01_mext_fy2017_2024_eight_official_reports_source_integrity_20261201.json",
         "data/metadata/c01/c01_fy2017_2022_school_basic_may1_official_reference_evidence_20261201.json",
+        "data/metadata/c01/c01_schoolbasic_vs_absenteeism_nonidentical_elementary_denominator_examples_20261201.csv",
     ]
 }
 out = META / "c01_fy2017_2024_definition_denominator_integrity_gate_20261201.json"
