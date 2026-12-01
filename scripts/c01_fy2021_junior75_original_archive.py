@@ -49,9 +49,9 @@ try:
    ck(cells.get("A7","").startswith("令和3") and cells.get("B7")=="計",owner+": FY2021 total row6 invalid")
    total=cells.get("C7")
    ck(total is not None and total.isdecimal(),owner+": original source C7 missing")
-   if total is not None and total.isdecimal():obj["owner_total_c6"][owner]=int(total)
-  if len(obj["owner_total_c6"])==4:
-   t=obj["owner_total_c6"]
+   if total is not None and total.isdecimal():obj["owner_total_c7"][owner]=int(total)
+  if len(obj["owner_total_c7"])==4:
+   t=obj["owner_total_c7"]
    ck(t["all"]==t["national"]+t["public"]+t["private"],"2021 original table75 owner totals mismatch")
  if not errors:
   RAW.mkdir(parents=True,exist_ok=True)
@@ -71,5 +71,5 @@ text=["# C01・2021年度中学校表75原Excel直接取得","",
       "年度新形式の4設置者シートを直接確認。国立・私立の義務教育学校の課程別セルは別途HOLD。"]
 if errors:text+=["","エラー："]+["- "+e for e in errors]
 DOC.write_text("\n".join(text)+"\n",encoding="utf-8")
-print(json.dumps({"JST":NOW,"checks":checks,"errors":errors,"owners":obj["owner_total_c6"]},ensure_ascii=False))
+print(json.dumps({"JST":NOW,"checks":checks,"errors":errors,"owners":obj["owner_total_c7"]},ensure_ascii=False))
 if errors:raise SystemExit("2021 junior75 original source not verified")
