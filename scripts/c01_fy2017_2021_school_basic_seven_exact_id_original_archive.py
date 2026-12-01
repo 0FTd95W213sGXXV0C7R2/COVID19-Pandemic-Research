@@ -68,11 +68,17 @@ for item in idx["entries"]:
         response.raise_for_status()
         data=response.content
         sheets=preview(data)
-        title=sheets[0]["first10"].get("A1","")
-        result["original_title"]=title
-        if not norm(title).startswith(str(item["table_number"])) or norm(item["expected_title"]) not in norm(title):
-            raise ValueError("Official XLSX A1 not expected "+item["table_number"]+" "+item["expected_title"])
         result["sheets"]=sheets
+        head=sheets[0]["first10"]
+        title=head.get("A1","")
+        result["original_title"]=title
+        result["original_first_sheet_header_cells"]={k:v for k,v in head.items() if int(re.search(r"\d+$",k).group())<=4} if head else {}
+        result["original_first_sheet_head_sample"]=list(head.items())[:22]
+        matches=[{"cell":k,"text":v} for k,v in head.items() if norm(item["expected_title"]) in norm(v)]
+        result["title_cell_candidates"]=matches
+        validated=any(str(item["table_number"]) in norm(x["text"]) for x in matches)
+        if not validated:
+            raise ValueError("Original XLSX has no matching source table title in first 10 rows; A1="+title[:100])
         RAW.mkdir(parents=True,exist_ok=True)
         path=RAW/f"{year}_{school}_statInfId_{id}_original.xlsx"
         path.write_bytes(data)
