@@ -1,0 +1,43 @@
+name: C01 FY2022 elementary and junior School Basic 48 75 original xlsx archive
+on:
+  push:
+    paths:
+      - scripts/c01_fy2022_standalone_school_48_75_original_xlsx_archive.py
+      - .github/workflows/c01-fy2022-school-48-75-archive.yml
+  workflow_dispatch:
+concurrency:
+  group: c01-fy2022-standalone48-75
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  source-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests==2.32.3
+      - name: Archive exact original school-only 48 and 75 workbook bytes
+        run: python scripts/c01_fy2022_standalone_school_48_75_original_xlsx_archive.py
+      - name: Commit official originals and audit evidence
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2022_school_basic_standalone_48_75_original_sha_and_cells_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2022_school_basic_standalone_48_75_original_sha_and_cells_20261201.json
+            git add -f data/metadata/c01/c01_fy2022_school_basic_standalone_elementary_junior_estat_original_targets_20261201.json
+            for f in data/raw/education/c01/school_basic_2022_stage_tables/2022_school_basic_table_48_statInfId_000032264733.xlsx data/raw/education/c01/school_basic_2022_stage_tables/2022_school_basic_table_75_statInfId_000032264760.xlsx; do
+              if test -f "$f"; then git add -f "$f"; fi
+            done
+            if ! git diff --cached --quiet; then
+              git commit -m 'data(C01): archive FY2022 48/75 original school type Excel files and SHA256'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
