@@ -1,0 +1,38 @@
+name: C01 extract FY2022 high-school table135 original course cells
+on:
+  push:
+    paths:
+      - scripts/c01_fy2022_highschool135_compact_source_cells.py
+      - .github/workflows/c01-2022-highschool135-compact-source-cells.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-2022-highschool135-compact
+  cancel-in-progress: false
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read original table 135 cell labels and 2022 national values
+        run: python scripts/c01_fy2022_highschool135_compact_source_cells.py
+      - name: Commit source cell-address evidence
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2022_high_school_135_exact_original_national_cells_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2022_high_school_135_exact_original_national_cells_20261201.json
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): preserve exact 2022 school-basic high-school 135 source cells'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
