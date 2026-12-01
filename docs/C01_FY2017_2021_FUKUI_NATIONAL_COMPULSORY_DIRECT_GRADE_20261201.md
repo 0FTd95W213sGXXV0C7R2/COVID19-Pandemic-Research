@@ -1,6 +1,6 @@
 # C01 national compulsory school Fukui original-grade census evidence (2017–2021)
 
-Recorded (JST): 2026-12-01T22:38:25+09:00
+Recorded (JST): 2026-12-01T22:38:39+09:00
 QA: 130 checks, 0 errors, PASS
 
 The University of Fukui original annual PDFs and Fukui Prefecture published grade cells for the sole national compulsory school in Fukui Prefecture.
