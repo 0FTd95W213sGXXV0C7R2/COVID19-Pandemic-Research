@@ -1,0 +1,41 @@
+name: C01 2021 four of five national compulsory original grade sources partial QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2021_four_national_school_original_grade_partial_qa.py
+      - .github/workflows/c01-fy2021-four-national-original-grade-partial.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-fy2021-four-national-original-grade-partial
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install native PDF text-grade reader
+        run: python -m pip install --quiet pymupdf
+      - name: Audit four national university/prefecture grade originals and preserve Hokkaido hold
+        run: python scripts/c01_fy2021_four_national_school_original_grade_partial_qa.py
+      - name: Archive primary source PDFs with SHA and JST audit even on partial failure
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2021_four_of_five_national_original_owner_grade_partial_sha_qa_20261201.json docs/C01_FY2021_FOUR_OF_FIVE_NATIONAL_ORIGINAL_GRADE_PARTIAL_20261201.md || true
+          for f in data/raw/education/c01/national_compulsory_2021/*national_original.pdf; do
+            if test -f "$f"; then git add -f "$f"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): preserve FY2021 four national originals, SHA, JST and Hokkaido grade hold'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
