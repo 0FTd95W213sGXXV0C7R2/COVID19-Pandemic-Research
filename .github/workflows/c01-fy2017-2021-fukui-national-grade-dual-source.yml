@@ -1,0 +1,38 @@
+name: C01 FY2017-2021 Fukui sole national compulsory school grade source QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2021_fukui_national_grade_dual_source_qa.py
+      - data/metadata/c01/c01_fy2017_2021_fukui_university_national_compulsory_grade_primary_pdf_20261201.json
+      - data/metadata/c01/c01_fy2017_2021_fukui_university_prefecture_45_grade_direct_dual_publication_20261201.json
+      - .github/workflows/c01-fy2017-2021-fukui-national-grade-dual-source.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-fukui-dual-primary-grade-pdf
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify 45 grade cells against two independently published primary sources
+        run: python scripts/c01_fy2017_2021_fukui_national_grade_dual_source_qa.py
+      - name: Commit QA evidence and JST-scoped report
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_2021_fukui_national_compulsory_grade_dual_source_qa_20261201.json docs/C01_FY2017_2021_FUKUI_NATIONAL_COMPULSORY_DIRECT_GRADE_20261201.md || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): preserve dual-publication Fukui original grade QA and JST report'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
