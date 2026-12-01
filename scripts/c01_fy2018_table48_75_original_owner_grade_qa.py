@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 ROOT=Path(__file__).resolve().parents[1]
 M=ROOT/"data/metadata/c01"
 NOW=datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
-REG=json.loads((M/"c01_fy2017_2018_school_basic_four_official_source_identity_audit_20261201.json").read_text(encoding="utf-8"))
+REG=json.loads((M/"c01_fy2017_2018_school_basic_four_official_source_identity_audit_20261201.json").read_text(encoding="utf-8").removesuffix("\\n"))
 OUT=M/"c01_fy2018_school_basic_48_75_source_owner_grade_arithmetic_qa_20261201.json"
 DOC=ROOT/"docs/C01_FY2018_TABLE48_75_SOURCE_OWNER_GRADE_QA_20261201.md"
 NS="{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
