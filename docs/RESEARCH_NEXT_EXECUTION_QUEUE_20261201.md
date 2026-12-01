@@ -191,3 +191,15 @@
 - 義務教育学校の国立2,261／1,521（前期／後期）、公立42,963／20,826、私立159／69を、表7・9の47都道府県原表と表102原表で確認。47都道府県×国立・私立＝94原表行を保存。
 - 404検証・不一致0。結果：`data/metadata/c01/c01_fy2022_compulsory_national_private_7_9_direct_prefecture_source_reconciliation_20261201.json`、原セル：`data/metadata/c01/c01_fy2022_compulsory_national_private_47pref_grade_original_cells_20261201.csv`。Actions：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46619269790
 - 次工程：同じ範囲照合を2017～2021・2023～2024年度へ拡張。2020～2022年度の「長期欠席30日」の集計定義が前後と異なる点を明記し、**独自統計・時系列比較・政策因果分析を継続HOLD**。行政照会は実施しない。
+
+---
+
+## 2026-12-01T19:01:27+09:00 JST：C01 2023・2024年度の学校段階別・設置者別の原本照合が完了
+
+- **2023・2024年度**について、学校基本調査の小学校表48・中学校表75・義務教育学校表102・中等教育学校前期表181（8原Excel）をe-Stat公式一覧とExcel内部表題で照合して原本保全。国立・私立の義務教育学校・学年別原表7・9（4原Excel）も追加した。**原本計12ファイルの出典URLとSHA256**をGitHubに登録。
+- 小中学校×国立・公立・私立・全国計×2年度の**16/16区分**の在籍分母を、学校種単独、義務教育学校前期・後期、中等教育学校前期の原セルから直接再構成。義務教育学校の国立・私立について原Excel「全国」シートを設置者別と誤用せず、47都道府県別シートの5行目の学年計を使用。188原表行、追加QA **423件・不一致0**。
+- 2023・2024年度の設置者別照合成果：`data/metadata/c01/c01_fy2023_2024_elementary_junior_ownership_school_stage_source_reconciliation_20261201.json`、188行原セル：`data/metadata/c01/c01_fy2023_2024_compulsory_national_private_47pref_grade_original_cells_20261201.csv`。
+- 2017～2024年度全体の在籍候補は**8年度×小中×4設置者=64区分**。2022～2024年度の24区分は学校段階・設置者の一次原セル照合済み、**2017～2021年度の40区分は直接段階原表未照合**と明示。独立の品質ゲート **127検証PASS・不一致0**。`data/metadata/c01/c01_fy2017_2024_school_stage_source_ownership_coverage_gate_20261201.json`。
+- GitHub Actions 成功：[8原本の保全](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46621502259)、[16区分の基礎原セル](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46621646137)、[国立私立の追加原本](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46621896666)、[全8年度の採用ゲート](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46622261413)。
+- **次のC01実作業**：2017～2021年度の学校基本調査における小学校・中学校・義務教育学校（1～6年／7～9年）・中等教育学校前期の国公私立別一次原Excelを年度ごとに取得し、40区分の原セル照合を進める。各原Excelの正式な表IDとA1表題の検証を行い、都道府県分割の国立・私立値と全設置者合計を混同しない。
+- 2020～2022年度の長期欠席30日判定基準の変更は継続**HOLD**。取得済みデータを年度横断の率・因果・政策効果分析には用いない。行政機関への直接照会は実施しない。
