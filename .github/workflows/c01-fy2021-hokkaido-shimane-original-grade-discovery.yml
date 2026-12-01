@@ -1,0 +1,39 @@
+name: C01 FY2021 national compulsory Hokkaido/Shimane original XLSX discovery
+on:
+  push:
+    paths:
+      - scripts/c01_fy2021_hokkaido_shimane_original_xlsx_source_scope.py
+      - .github/workflows/c01-fy2021-hokkaido-shimane-original-grade-discovery.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-fy2021-hokkaido-shimane-original-grade
+  cancel-in-progress: false
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download original Hokkaido/Shimane XLSX and inspect owner-grade source scope
+        run: python scripts/c01_fy2021_hokkaido_shimane_original_xlsx_source_scope.py
+      - name: Preserve original workbooks SHA256 and JST audit
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2021_hokkaido_shimane_compulsory_original_xlsx_source_scope_20261201.json docs/C01_FY2021_HOKKAIDO_SHIMANE_NATIONAL_GRADE_ORIGINAL_XLSX_SOURCE_20261201.md || true
+          for f in data/raw/education/c01/national_compulsory_2021/*.xlsx; do
+            if test -f "$f"; then git add -f "$f"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m 'source(C01): retain FY2021 Hokkaido/Shimane original XLSX SHA and JST scope audit'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
