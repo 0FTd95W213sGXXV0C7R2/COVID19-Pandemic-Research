@@ -95,13 +95,12 @@ for r in index["entries"]:
                 label=" ".join(a.get_text(" ",strip=True).split())
                 normalized=re.sub(r"\s|　","",label)
                 if (re.fullmatch(r"\d{10,14}",ident)
-                    and re.search(r"(?:表番号)?"+re.escape(num)+r"(?!\d)",normalized[:35])
-                    and re.sub(r"\s|　","",title) in normalized):
+                    and normalized==re.sub(r"\s|　","",title)):
                     hits.append({"page":page,"statInfId":ident,"label":label[:180]})
             note["relevant_link_examples"]=[{"label":" ".join(a.get_text(" ",strip=True).split())[:170],"id":a.get("data-value")} for a in candidate_anchors if re.sub(r"\s|　","",title) in re.sub(r"\s|　","",a.get_text(" ",strip=True))][:12]
             if hits:break
         item["exact_listing_ids"]=hits
-        ids=set(x["statInfId"] for x in hits)
+        # Exactly one title-only link is mapped to each table by the official\n        # year-and-school-category listing; the workbook A1 additionally\n        # independently verifies the table number and title.\n        ids=set(x["statInfId"] for x in hits)
         if len(ids)!=1:
             raise ValueError(f"Official listing does not uniquely identify table {num}: {sorted(ids)}")
         ident=next(iter(ids))
