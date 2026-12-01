@@ -146,7 +146,7 @@ doc.write_text("\n".join([
     "", "訂正前後値の計算、二重転記、正/誤PDFページ順、2018年度の交差表構造、14セル標本との対応、原PDFのSHAを検査。",
     "ただし**原画像の黄色セルを自動抽出する機能はない**。全セルの網羅性は原PDF画像との人的照合記録に基づく。",
     "e-Stat正式原Excelとの一対一突合は未完了。年度横断統計分析・行政照会は実施しない。",
-    "", "エラー：", *(f"- {e}" for e in errors) if errors else ["- なし"],
+    "", "エラー：", *([f"- {e}" for e in errors] if errors else ["- なし"]),
     "", f"JSON：`{out.relative_to(ROOT)}`"
 ]) + "\n", encoding="utf-8")
 print(json.dumps({"recorded_at_jst": NOW, "rows": len(rows), "pdfs_verified": len(source_bytes_validated),
