@@ -1,0 +1,37 @@
+name: C01 FY2017-2024 stage owner original coverage v13 (private FY2020-21)
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2024_school_stage_coverage_v13_2020_2021_private_originals.py
+      - data/metadata/c01/c01_fy2020_2021_nagano_private_compulsory_direct_grade_pdf_sha_qa_20261201.json
+      - .github/workflows/c01-fy2017-2024-school-stage-coverage-v13.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-2017-2024-owner-source-gate-v13
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate private FY2020-21 original nine-grade PDF and school-only plus secondary source archive
+        run: python scripts/c01_fy2017_2024_school_stage_coverage_v13_2020_2021_private_originals.py
+      - name: Save v13 JST integrity JSON and summary report
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_2024_school_stage_source_ownership_coverage_gate_v13_20261201.json docs/C01_FY2017_2024_SCHOOL_STAGE_SOURCE_COVERAGE_V13_20261201.md || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): 2020 and 2021 private school original stage source gate v13 56/64'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
