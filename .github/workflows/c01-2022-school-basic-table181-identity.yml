@@ -1,0 +1,43 @@
+name: C01 verify 2022 School Basic Survey table181 exact e-Stat identity
+on:
+  push:
+    paths:
+      - scripts/c01_fy2022_school_basic_table181_exact_identity.py
+      - .github/workflows/c01-2022-school-basic-table181-identity.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-2022-school-basic-table181-identity
+  cancel-in-progress: false
+jobs:
+  identity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests==2.32.3 beautifulsoup4==4.12.3
+      - name: Verify exact official ID and internal workbook heading
+        run: python scripts/c01_fy2022_school_basic_table181_exact_identity.py
+      - name: Save verification diagnostics and source bytes
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2022_school_basic_table181_exact_source_identity_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2022_school_basic_table181_exact_source_identity_20261201.json
+            git add -f data/metadata/c01/c01_fy2022_school_basic_stage_exact_worksheet_candidate_register_20261201.json
+            if test -f data/raw/education/c01/school_basic_2022_stage_tables/2022_school_basic_table_181_statInfId_000032264866.xlsx; then
+              git add -f data/raw/education/c01/school_basic_2022_stage_tables/2022_school_basic_table_181_statInfId_000032264866.xlsx
+            fi
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): verify primary e-Stat table 181 identity and original SHA'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
