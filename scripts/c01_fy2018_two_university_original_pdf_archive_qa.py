@@ -58,24 +58,46 @@ for index,source in enumerate(sources):
             raise ValueError("Original PDF header or byte-size guard failed")
         pages,pagecount=native_text(data)
         entry["pages"]=pagecount
+        RAW.mkdir(parents=True,exist_ok=True)
+        (RAW/name).write_bytes(data)
+        entry["sha256"]=hashlib.sha256(data).hexdigest()
+        entry["bytes"]=len(data)
+        entry["status"]="PDF_DOWNLOADED_SHA256_RECORDED_GRADE_NOT_YET_VERIFIED"
         # Find native page containing grade values with a deterministic local scan;
         # only text matching the exact grade series is accepted, without OCR.
         expected=source["grade_cells"]
         def has_sequence(text):
             numbers=[int(x.replace(",","")) for x in re.findall(r"(?<![0-9])[0-9][0-9,]*(?![0-9])",text)]
             return any(numbers[i:i+9]==expected for i in range(max(0,len(numbers)-8)))
+        def has_coordinate_row(pdf_bytes, page_ix, expected):
+            import pymupdf
+            document=pymupdf.open(stream=pdf_bytes,filetype="pdf")
+            words=document[page_ix].get_text("words",sort=False)
+            numeric=[]
+            for w in words:
+                t=w[4].replace(",","").strip()
+                if re.fullmatch(r"[0-9]{1,3}",t):
+                    numeric.append((float(w[0]),float(w[1]),int(t)))
+            for anchor in numeric:
+                row=sorted((x for x in numeric if abs(x[1]-anchor[1])<=8.5),key=lambda x:x[0])
+                vals=[x[2] for x in row]
+                for pos in range(max(0,len(vals)-8)):
+                    if vals[pos:pos+9]==expected:
+                        return True,vals
+            return False,[x[2] for x in sorted(numeric,key=lambda x:(x[1],x[0]))][:120]
         candidates=[i for i,txt in enumerate(pages) if has_sequence(txt)]
+        target_page=18 if "kyokyo" in url else 17
+        coordinate_ok,coordinate_tokens=has_coordinate_row(data,target_page,expected)
+        if coordinate_ok and target_page not in candidates: candidates.append(target_page)
+        entry["coordinate_row_grade_match"]=coordinate_ok
+        entry["coordinate_inspected_page_zero_index"]=target_page
+        entry["coordinate_numeric_tokens_diagnostic"]=coordinate_tokens[:120]
         entry["candidate_pages_zero_index"]=candidates
-        entry["native_page18_numeric_excerpt"] = re.findall(r"[0-9][0-9,]*", pages[18] if len(pages)>18 else pages[-1])[:180]
-        entry["native_page17_numeric_excerpt"] = re.findall(r"[0-9][0-9,]*", pages[17] if len(pages)>17 else pages[-1])[:180]
+        entry["source_page_text_excerpt"]=pages[target_page][:1800]
         verify=(len(candidates)>0)
         test(verify,"Exact nine-grade ordered native PDF cells not located: "+name)
         if not verify:raise ValueError("Unable to certify exact grade sequence in native PDF text; needs manual visual source audit")
-        RAW.mkdir(parents=True,exist_ok=True)
-        (RAW/name).write_bytes(data)
-        entry["sha256"]=hashlib.sha256(data).hexdigest()
-        entry["bytes"]=len(data)
-        entry["source_text_grade_verification"]="EXACT_NINE_GRADE_SEQUENCE_IN_NATIVE_TEXT"
+        entry["source_text_grade_verification"]="EXACT_NINE_GRADE_SEQUENCE_IN_NATIVE_TEXT_OR_NATIVE_LAYOUT_COORDINATES"
         entry["status"]="PASS_SOURCE_PDF_SHA256_AND_NATIVE_TEXT_9GRADE"
     except Exception as exc:
         entry["errors"].append(str(exc))
