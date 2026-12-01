@@ -1,0 +1,38 @@
+name: C01 verify FY2017-2024 definition and census source cells
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2024_definition_denominator_integrity_gate.py
+      - .github/workflows/c01-definition-denominator-2017-2024.yml
+      - data/metadata/c01/c01_fy2017_2024_school_type_long_absence_definition_audit_20261201.csv
+      - data/metadata/c01/c01_fy2017_2024_high_school_enrollment_denominator_source_cells_20261201.csv
+      - data/metadata/c01/c01_fy2024_school_enrollment_and_nonattendance_original_table_cells_20261201.csv
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  source-definition-integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independently validate original year-school definitions, reference dates and ownership cells
+        run: python scripts/c01_fy2017_2024_definition_denominator_integrity_gate.py
+      - name: Commit audit results even on validation failure
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2017_2024_definition_denominator_integrity_gate_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2017_2024_definition_denominator_integrity_gate_20261201.json docs/C01_FY2017_2024_DEFINITION_DENOMINATOR_INTEGRITY_GATE_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): persist annual threshold and census denominator source QA'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
