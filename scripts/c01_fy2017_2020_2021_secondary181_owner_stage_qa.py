@@ -84,7 +84,7 @@ for srcbook in src["sources"]:
         if year==2017:
             late=int(by2017[owner]["compulsory_late_source"])
         else:
-            sheet=byarch[(year,"compulsory_education")]["sheets"][0 if owner=="all" else 1]["first10"]
+            sheet=byarch[(year,"compulsory_education")]["sheets"][0 if owner=="all" else 1]
             vals=sheet["first10"]
             grade_cols=("U","V","W","X","Y","Z") if year==2020 else ("R","S","T","U","V","W")
             row="9" if year==2020 else "6"
