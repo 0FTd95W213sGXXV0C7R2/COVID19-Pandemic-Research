@@ -59,7 +59,11 @@ for year,label in label_by_year.items():
   texts=[re.sub(r"\s+","",unicodedata.normalize("NFKC",p.get_text("text",sort=True))) for p in doc]
   blob="".join(texts)
   found={k:k in blob for k in ("長期欠席","高等学校","小学校","中学校")}
-  for k,v in found.items():chk(v,str(year)+" original annual survey scope "+k)
+  for k,v in found.items():
+   if k=="小学校" and year==2017:
+    chk("小・中学校" in blob,str(year)+" original scope uses combined 小・中学校 designation")
+   else:
+    chk(v,str(year)+" original annual survey scope "+k)
   yearterm=(str(year-2018) if year>=2019 else str(year-1988))
   # Source YEAR is established by the dated government index link, not this numeral.
   rec={
