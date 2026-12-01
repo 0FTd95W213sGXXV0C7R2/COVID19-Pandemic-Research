@@ -1,0 +1,36 @@
+name: C01 verify FY2018-2022 factor 4-7 Excel source 60 corrected cells
+on:
+  push:
+    paths:
+      - scripts/c01_fy2018_2019_2022_factor47_estat_direct_semantic_cells.py
+      - .github/workflows/c01-factor47-three-estat-direct-all60.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - name: Directly compare all corrected e-Stat cells by original row and column
+        run: python scripts/c01_fy2018_2019_2022_factor47_estat_direct_semantic_cells.py
+      - name: Record source cell audit regardless of status
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2018_2019_2022_factor47_all60_estat_direct_semantic_reconciliation_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2018_2019_2022_factor47_all60_estat_direct_semantic_reconciliation_20261201.json docs/C01_FY2018_2019_2022_FACTOR47_ESTAT_ALL60_DIRECT_CELL_RECONCILIATION_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): preserve three-year factor 4-7 source row-column reconciliation'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
