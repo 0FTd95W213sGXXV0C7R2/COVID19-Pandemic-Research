@@ -1,0 +1,37 @@
+name: C01 2021 Kushiro partial and private FY2017-19 source hold QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2021_kushiro_partial_and_2017_19_private_holds_qa.py
+      - data/metadata/c01/c01_fy2021_hokkaido_national_compulsory_school_residual_vs_kushiro_direct_grade_partial_20261201.json
+      - .github/workflows/c01-fy2021-kushiro-2017-19-private-source-holds.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-kushiro-2021-private-structural-holds-qa
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify Kushiro original two grades and original school count zero source limits
+        run: python scripts/c01_fy2021_kushiro_partial_and_2017_19_private_holds_qa.py
+      - name: Commit JST gap source QA and report
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2021_kushiro_partial_2017_19_private_source_structural_qa_20261201.json docs/C01_FY2021_KUSHIRO_2017_2019_PRIVATE_HOLD_SOURCE_AUDIT_20261201.md || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): document Kushiro two direct grade source matches and six private source holds at JST'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
