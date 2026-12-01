@@ -1,0 +1,38 @@
+name: C01 FY2022 national private compulsory school direct grade original QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2022_compulsory_owner_7_9_direct_reconciliation.py
+      - .github/workflows/c01-fy2022-compulsory-owner-direct-grade-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-fy2022-compulsory-owner-direct-qa
+  cancel-in-progress: false
+jobs:
+  original-grade-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Directly compare original grade 1-6 and grade 7-9 source cells
+        run: python scripts/c01_fy2022_compulsory_owner_7_9_direct_reconciliation.py
+      - name: Preserve exact audit status and failure diagnostics
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2022_compulsory_owner_7_9_direct_grade_source_validation_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2022_compulsory_owner_7_9_direct_grade_source_validation_20261201.json
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): record FY2022 compulsory school national/private original source direct-grade crosscheck'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
