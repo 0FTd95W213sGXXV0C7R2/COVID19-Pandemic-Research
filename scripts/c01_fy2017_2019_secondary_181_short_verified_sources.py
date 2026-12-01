@@ -48,6 +48,8 @@ def parse_book(binary):
                 if text is not None:cells[addr]=str(text)[:140]
             preview.append({"sheet":name,"first_10_rows":cells})
         return preview
+previous=json.loads(OUT.read_text(encoding="utf-8")) if OUT.is_file() else {"entries":[]}
+verified_cache={r["fiscal_year"]:r for r in previous["entries"] if r.get("archive_path") and r.get("original_source_sha256")}
 rows=[]
 for y in (2017,2018,2019):
     item={"fiscal_year":y,"table_number":"181","expected_title":"前期課程の学年別生徒数",
@@ -55,6 +57,13 @@ for y in (2017,2018,2019):
           "official_file_id":{2018:"000031776496",2019:"000031893856"}.get(y),
           "original_source_sha256":None,"archive_path":None,"original_bytes":None,"sheets":[],
           "status":"HOLD","error":None,"recorded_at_jst":now}
+    cached=verified_cache.get(y)
+    if cached:
+        path=ROOT/cached["archive_path"]
+        if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==cached["original_source_sha256"]:
+            rows.append(cached)
+            print(json.dumps({"year":y,"reused_original":True,"sha256":cached["original_source_sha256"]},ensure_ascii=False),flush=True)
+            continue
     try:
         if y==2017:
             page=session.get(cat[y],timeout=(6,9))
@@ -63,7 +72,7 @@ for y in (2017,2018,2019):
             soup=BeautifulSoup(page.text,"html.parser")
             matches=[(a.get("data-value"),a.get_text(" ",strip=True))
                      for a in soup.select("a[data-value]")
-                     if "前期課程の学年別生徒数" in re.sub(r"\s|　","",a.get_text(" ",strip=True))
+                     if re.sub(r"\s|　","",a.get_text(" ",strip=True))=="前期課程の学年別生徒数"
                      and re.fullmatch(r"\d{10,14}",a.get("data-value",""))]
             item["official_exact_text_candidates"]=matches
             unique=set(x[0] for x in matches)
