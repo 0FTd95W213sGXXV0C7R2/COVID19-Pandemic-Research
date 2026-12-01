@@ -21,7 +21,7 @@ def cell135(sheet,coord):
     z=next((t for t in hs135["sheets"] if t["sheet"]==sheet),None)
     if z is None:raise RuntimeError("Missing official 135 source sheet: "+sheet)
     matches=[v["value"] for row in z["source_cells"].values() for v in row if v["cell"]==coord]
-    if len(matches)!=1 or not re.fullmatch(r"\\d+",matches[0]):
+    if len(matches)!=1 or not re.fullmatch(r"\d+",matches[0]):
         raise RuntimeError("Bad original high-school source cell: "+sheet+"!"+coord)
     return int(matches[0])
 hs135_total=cell135("135(8-1)","C7")
