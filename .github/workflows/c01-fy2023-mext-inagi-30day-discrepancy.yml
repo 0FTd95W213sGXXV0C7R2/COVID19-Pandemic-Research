@@ -1,0 +1,51 @@
+name: C01 FY2023 MEXT vs Inagi original 30-day definition evidence QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2023_mext_inagi_30day_original_discrepancy_v1.py
+      - .github/workflows/c01-fy2023-mext-inagi-30day-discrepancy.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-fy2023-mext-inagi-30day-evidence
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PDF parser and original government PDF retriever
+        run: python -m pip install --quiet pymupdf requests
+      - name: Audit 2022-24 original national rules and municipal FY2023 original
+        run: python scripts/c01_fy2023_mext_inagi_30day_original_discrepancy_v1.py
+      - name: Save audited originals, SHA256 and recorded JST
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/education/c01/municipal_vs_national_definition_2023 data/metadata/c01/c01_fy2023_mext_inagi_30day_original_pdf_discrepancy_v1_20261202.json docs/C01_FY2023_MEXT_INAGI_30DAY_PRIMARY_PDF_DISCREPANCY_V1_20261202.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): verify FY2023 local/national 30-day source wording with SHA and JST'
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 2
+            done
+            exit 1
+          fi
+      - name: Preserve failed audit evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c01-fy2023-municipal-national-evidence-failure
+          if-no-files-found: ignore
+          path: |
+            data/metadata/c01/c01_fy2023_mext_inagi_30day_original_pdf_discrepancy_v1_20261202.json
+            docs/C01_FY2023_MEXT_INAGI_30DAY_PRIMARY_PDF_DISCREPANCY_V1_20261202.md
