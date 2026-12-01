@@ -59,7 +59,7 @@ for year,root in ROOTS.items():
     try:
         v=extract(url(base))
         rec["stages"].append({"step":"root","sha256_html":v["sha256_html"],
-                              "link_count":len(v["links"]),"candidate_labels":[
+                              "link_count":len(v["links"]),"root_anchor_examples":v["links"][:75],"candidate_labels":[
                               x["label"] for x in v["links"] if "初等中等" in x["label"]][:8]})
         t2=unique_by_class([a for a in v["links"] if "初等中等教育機関" in a["label"] and
                             "報告書掲載集計" in a["label"] and "未掲載" not in a["label"]],"tclass2")
