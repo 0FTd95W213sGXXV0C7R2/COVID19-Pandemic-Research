@@ -1,0 +1,38 @@
+name: P01 codebook semantics and national scope checks
+on:
+  push:
+    paths:
+      - scripts/p01_oxcgrt_codebook_semantic_audit.py
+      - .github/workflows/p01-oxcgrt-codebook-semantic-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: p01-oxcgrt-codebook-semantic-audit
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare official-domain registered codes and regional/sectoral flags
+        run: python scripts/p01_oxcgrt_codebook_semantic_audit.py
+      - name: Preserve audits regardless of alerts
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/p01/p01_oxcgrt_codebook_semantic_boundary_20261201.json; then
+            git add -f data/metadata/p01/p01_oxcgrt_codebook_semantic_boundary_20261201.json data/metadata/p01/p01_oxcgrt_codebook_semantic_boundary_20261201_fields.csv docs/P01_OXCGRT_CODEBOOK_SEMANTIC_BOUNDARY_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(P01): record OxCGRT policy ordinal and geographic flag constraints'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
