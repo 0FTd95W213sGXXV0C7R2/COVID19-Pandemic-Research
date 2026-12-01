@@ -1,0 +1,38 @@
+name: C01 FY2021 elementary all public two original XLSX direct source reconciliation
+on:
+  push:
+    paths:
+      - scripts/c01_fy2021_elementary_two_original_workbook_direct_audit.py
+      - .github/workflows/c01-fy2021-elementary-source-direct-original-qa.yml
+  workflow_dispatch:
+concurrency:
+  group: c01-2021-elementary-two-source-direct
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  direct-source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate official exact original 48 and 102 SHA256 and grade-level source cells
+        run: python scripts/c01_fy2021_elementary_two_original_workbook_direct_audit.py
+      - name: Save independently verified owner source comparison and JST evidence
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2021_elementary_all_public_original_48_102_direct_cells_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2021_elementary_all_public_original_48_102_direct_cells_20261201.json docs/C01_FY2021_ELEMENTARY_ALL_PUBLIC_ORIGINAL_48_102_DIRECT_CELLS_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): 2021 original elementary all/public school-stage 2 source cases'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
