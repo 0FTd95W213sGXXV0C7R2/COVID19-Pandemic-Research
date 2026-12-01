@@ -1,0 +1,35 @@
+name: C01 FY2017-2021 national-private constrained ownership school-stage QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2021_national_private_source_constrained_qa.py
+      - .github/workflows/c01-fy2017-2021-national-private-constrained.yml
+  workflow_dispatch:
+concurrency:
+  group: c01-fy2017-2021-national-private-constrained
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/c01_fy2017_2021_national_private_source_constrained_qa.py
+      - name: Preserve JST cross-source audit and HOLD
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_2021_national_private_owner_stage_source_constrained_qa_20261201.json docs/C01_FY2017_2021_NATIONAL_PRIVATE_SOURCE_CONSTRAINED_AUDIT_20261201.md || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): bound national/private school stages with original 95 and C01 without direct grade promotion'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
