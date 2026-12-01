@@ -21,6 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests==2.32.3
       - name: Compare original official Excel A1 header against table 135
         run: python scripts/c01_fy2022_school_basic_highschool135_exact_identity.py
       - name: Commit verifiable source identity and original bytes
