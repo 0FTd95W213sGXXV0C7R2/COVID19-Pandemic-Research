@@ -1,0 +1,39 @@
+name: C01 discover FY2022 school stage original e-Stat tables
+on:
+  push:
+    paths:
+      - scripts/c01_fy2022_school_stage_estat_table_id_discovery.py
+      - .github/workflows/c01-fy2022-stage-estat-discovery.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-fy2022-stage-estat-discovery
+  cancel-in-progress: false
+jobs:
+  source-id-discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests==2.32.3 beautifulsoup4==4.12.3
+      - name: Discover government source identifiers with full listing HTML evidence
+        run: python scripts/c01_fy2022_school_stage_estat_table_id_discovery.py
+      - name: Archive discovery evidence
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2022_school_basic_stage_estat_discovery_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2022_school_basic_stage_estat_discovery_20261201.json
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): preserve FY2022 stage table e-Stat listing HTML provenance'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
