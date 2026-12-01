@@ -1,0 +1,38 @@
+name: C01 FY2022 six original e-Stat school owner denominator source reconciliation
+on:
+  push:
+    paths:
+      - scripts/c01_fy2022_school_basic_six_source_owner_reconciliation.py
+      - .github/workflows/c01-2022-school-basic-six-owner-audit.yml
+  workflow_dispatch:
+concurrency:
+  group: c01-2022-six-school-owners
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconcile source original 48 75 102 135 181 185 xlsx and owner counts
+        run: python scripts/c01_fy2022_school_basic_six_source_owner_reconciliation.py
+      - name: Commit JST audit and source-stage interpretation
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2022_school_basic_six_workbooks_owner_denominator_reconciliation_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2022_school_basic_six_workbooks_owner_denominator_reconciliation_20261201.json docs/C01_FY2022_SCHOOL_BASIC_SIX_XLSX_OWNER_DENOMINATOR_AUDIT_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): preserve six original 2022 e-Stat workbooks owner-stage proof and hold'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
