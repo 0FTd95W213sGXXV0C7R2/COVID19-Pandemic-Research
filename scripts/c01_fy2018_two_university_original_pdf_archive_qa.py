@@ -66,6 +66,8 @@ for index,source in enumerate(sources):
             return any(numbers[i:i+9]==expected for i in range(max(0,len(numbers)-8)))
         candidates=[i for i,txt in enumerate(pages) if has_sequence(txt)]
         entry["candidate_pages_zero_index"]=candidates
+        entry["native_page18_numeric_excerpt"] = re.findall(r"[0-9][0-9,]*", pages[18] if len(pages)>18 else pages[-1])[:180]
+        entry["native_page17_numeric_excerpt"] = re.findall(r"[0-9][0-9,]*", pages[17] if len(pages)>17 else pages[-1])[:180]
         verify=(len(candidates)>0)
         test(verify,"Exact nine-grade ordered native PDF cells not located: "+name)
         if not verify:raise ValueError("Unable to certify exact grade sequence in native PDF text; needs manual visual source audit")
@@ -83,7 +85,7 @@ for index,source in enumerate(sources):
 test(len(RESULT["original_school_sources"])==2,"Expected two university original source registrations")
 test(all(e["status"]=="PASS_SOURCE_PDF_SHA256_AND_NATIVE_TEXT_9GRADE" for e in RESULT["original_school_sources"]),
      "Both university PDFs must have SHA256 and exact native grade sequence")
-test(sum(x["school_total"] for x in sources)==1602,"Official 2018 national school totals mismatch")
+test(sum(x["total"] for x in sources)==1602,"Official 2018 national school totals mismatch")
 test(reg["passed"] is True and reg["grades_1_to_6_direct"]==983 and reg["grades_7_to_9_direct"]==619,
      "Earlier nine-grade source comparison no longer PASS")
 RESULT["passed"]=not RESULT["errors"]
