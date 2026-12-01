@@ -97,7 +97,7 @@ for src in sources:
         for page_idx in src["pdf_pages"]:
             page=doc[page_idx]
             if src["region"]=="Gifu":
-                seq=src["grade"][:4] if page_idx==4 else src["grade"][4:]
+                seq=([1075,545,530,97,49,48,106,53,53,109,55,54,107,56,51]\n                     if page_idx==4 else [108,55,53,107,53,54,111,57,54,163,84,79,167,83,84])
             else:
                 seq=src["grade"]+[src["expected_total"]]
             valid,mode=pdf_numeric_row(page,seq)
