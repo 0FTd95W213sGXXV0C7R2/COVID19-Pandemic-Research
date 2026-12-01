@@ -1,12 +1,12 @@
 # H03 学校保健統計：学校種別疾病・異常被患率の長期原表取得監査
 
-記録日時（日本時間）：2026-12-01T13:17:43+09:00
+記録日時（日本時間）：2026-12-01T13:18:37+09:00
 
 一次資料：https://www.e-stat.go.jp/stat-search/files?stat_infid=000040409506
-直接配布：https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409506&fileKind=2
+直接配布：https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409506&fileKind=0
 
-取得結果：HTTP 404、bytes None、SHA256 None、エラー HTTPError: 404 Client Error: Not Found for url: https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409506&fileKind=2
-原本： None
+取得結果：HTTP 200、bytes 267574、SHA256 d9c4f95134f7db4e290653956feedefb085c561a2b32909aa256adc58e961684、エラー None
+原本： data/raw/child_health/h03/mext_school_health_2025_history_statInfId_000040409506.xlsx
 
 『学校種別 疾病・異常被患率等の推移（1948年度～2025年度）』の公表表IDを固定した。**この調査における『裸眼視力1.0未満』は眼鏡の処方/近視診断と同義ではない**。
 裸眼・矯正者・非矯正者、学校種、年度・検査期間の定義が異なる系列を無条件に結合しない。
