@@ -18,6 +18,12 @@ if id181.exists():
     if result.get("source_promoted") is True:
         originals["181"]={"table_number":"181","archive_path":result["original_archive_path"],
                          "sha256":result["official_excel_sha256"],"statInfId":result["candidate_only_before_checks"]}
+id135=META/"c01_fy2022_school_basic_table135_exact_source_identity_20261201.json"
+if id135.exists():
+    ident=json.loads(id135.read_text(encoding="utf-8"))
+    if ident.get("archived") is True:
+        originals["135"]={"table_number":"135","archive_path":ident["archive_path"],
+                          "sha256":ident["original_workbook_SHA256"],"statInfId":ident["candidate_probed"]}
 now=datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
 ns="{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 out={"schema":"c01_fy2022_school_stage_exact_source_workbook_cells_preview_v1",
