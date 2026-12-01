@@ -77,10 +77,25 @@ for year in range(2017,2022):
         for ix in range(firstrow,lastrow+1):
             name=c.get(namecol+str(ix))
             if not name:continue
-            vals={owner:value(c,col+str(ix),str(year)+"/"+name+"/"+owner) for owner,col in cols.items()}
+            vals={owner:value(c,col+str(ix),str(year)+"/"+name+"/"+owner)
+                  for owner,col in cols.items() if owner!="private"}
+            private_cell=cols["private"]+str(ix)
+            private_raw=c.get(private_cell)
+            derived=False
+            if year==2021 and ix==15 and name=="福島県" and private_raw is None:
+                # Primary XLSX has no private Y15 source value. Preserve absence;
+                # arithmetic can uniquely infer zero from C15=6,F15=0,G15=6.
+                inferred=vals["all"]-vals["national"]-vals["public"]
+                test(inferred==0 and vals["all"]==6 and vals["national"]==0 and vals["public"]==6,
+                     "2021/Fukushima: owner residual not the documented zero")
+                vals["private"]=inferred
+                derived=True
+            else:
+                vals["private"]=value(c,private_cell,str(year)+"/"+name+"/private")
             if all(v is not None for v in vals.values()):
                 original_rows.append({"year":year,"prefecture":name,"source_row":ix,**vals,
-                 "source_workbook_sha256":src["sha256"]})
+                 "source_workbook_sha256":src["sha256"],
+                 "private_original_cell_status":"ARITHMETIC_INFERRED_BLANK_CELL" if derived else "DIRECT_ORIGINAL_NUMERIC"})
         statid=src["statInfId"];digest=src["sha256"]
         original_cells={owner:"95!"+col+str(headrow) for owner,col in cols.items()}
     test(national==EXPECTED[year],str(year)+": national official school-owner totals differ from historical expectation "+str(national))
@@ -109,23 +124,27 @@ result={"schema":"c01_fy2017_2021_compulsory95_47pref_ownership_source_v1",
         "ownership_scope":"SCHOOL_COUNTS_NOT_STUDENT_OR_GRADE_CELLS",
         "private_school_counts_by_year":{"2017":0,"2018":0,"2019":0,"2020":1,"2021":1},
         "source_grade_adoption":"HOLD_NO_NATIONAL_PRIVATE_GRADE_PRIMARY_SOURCE",
+        "original_blank_owner_cells":[{"year":2021,"prefecture":"福島県","cell":"95!Y15",
+          "original_value":None,"inferred_count":0,"reason":"ORIGINAL_BLANK__OWNER_TOTAL_MINUS_NATIONAL_MINUS_PUBLIC"}],
+        "count_direct_original_owner_cells":len(regions)*4-1,
+        "count_original_blank_derived_cells":1,
         "coverage_44_of_64":"UNCHANGED","statistical_analysis":"NOT_PERFORMED"}
 META.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 with CSV.open("w",encoding="utf-8",newline="") as f:
-    header=["year","prefecture","source_row","all","national","public","private","source_workbook_sha256"]
+    header=["year","prefecture","source_row","all","national","public","private","source_workbook_sha256","private_original_cell_status"]
     writer=csv.DictWriter(f,fieldnames=header)
     writer.writeheader()
-    writer.writerows(regions)
+    writer.writerows([{**r,"private_original_cell_status":r.get("private_original_cell_status","DIRECT_ORIGINAL_NUMERIC")} for r in regions])
 lines=["# C01：2017～2021年度義務教育学校表95の47都道府県・設置者別学校数",
        "",f"記録日時（日本時間）：{NOW}","",
-       "e-Statの5年度5原Excelを保存SHA256で検証し、原表95の47都道府県×5年度の全所有区分を原セル照合。",
+       "e-Statの5年度5原Excelを保存SHA256で検証し、原表95の47都道府県×5年度の学校数を原セルと照合。2021年度福島県の私立Y15のみ原セル空欄で、全国計－国立－公立から0校を算術補完。独立原セルとの同一視は禁止。",
        "FY2017～2020は10行目F/I/K/AB、FY2021は8行目C/F/G/Yの原セルを照合。",
        "", "| 年度 | 計 | 国立 | 公立 | 私立 | 元Excel ID |",
        "|---|---:|---:|---:|---:|---|"]
 for y in years:
     a=y["owner_school_count"]
     lines.append(f"| {y['year']} | {a['all']} | {a['national']} | {a['public']} | {a['private']} | {y['official_stat_inf_id']} |")
-lines+=["",f"原本検査：{checks}件、不一致：{len(errors)}件。地方47行×5年度＝235原データ行。",
+lines+=["",f"原本検査：{checks}件、不一致：{len(errors)}件。地方47行×5年度＝235原データ行（うち私立1セルのみ原本空欄・算術補完）。",
         "**私立義務教育学校が2017～19年度0校、2020～21年度1校という変化を原本で確認した。**",
         "ただし表95は学校数であり、私立・国立の学年別在籍者の直接原セルではない。",
         "在籍分母の独立原本照合は44/64を維持し、不登校率・統計分析・因果推定は保留。",
