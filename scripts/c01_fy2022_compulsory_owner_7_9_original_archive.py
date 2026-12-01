@@ -60,6 +60,8 @@ try:
                     if file not in z.namelist():continue
                     xml=ET.fromstring(z.read(file))
                     top=[];final=[]
+                    dim=xml.find(ns+"dimension")
+                    last_row=int(re.search(r"\d+$",dim.get("ref","A1")).group()) if dim is not None and re.search(r"\d+$",dim.get("ref","A1")) else 1
                     for c in xml.iter(ns+"c"):
                         coord=c.get("r","");match=re.search(r"\d+",coord)
                         if not match:continue
@@ -71,7 +73,7 @@ try:
                         if c.get("t")=="s" and v.isdigit() and int(v)<len(shared):v=shared[int(v)]
                         item={"cell":coord,"value":str(v)[:120]}
                         if r<=13:top.append(item)
-                        if r>=max(1,int(xml.find(ns+"dimension").get("ref","A1:A1").split(":")[-1].strip("ABCDEFGHIJKLMNOPQRSTUVWXYZ") or 0)-9):final.append(item)
+                        if r>=max(1,last_row-9):final.append(item)
                     row["sheets"].append({"name":name,"top_13_rows":top[:170],"bottom_rows":final[:160]})
             row["source_title"]=row["sheets"][0]["top_13_rows"][0]["value"] if row["sheets"][0]["top_13_rows"] else ""
             # Strong listing verification is independent of workbook title. Preserve both for later semantic checks.
