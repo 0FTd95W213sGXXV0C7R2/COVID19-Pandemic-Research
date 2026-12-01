@@ -1,0 +1,41 @@
+name: C01 FY2023-24 original MEXT national footnotes and Inagi official link recovery v2
+on:
+  push:
+    paths:
+      - scripts/c01_fy2023_2024_mext_inagi_provenance_v2.py
+      - .github/workflows/c01-fy2023-2024-mext-inagi-provenance-v2.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-mext-inagi-2023-v2
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet requests beautifulsoup4 pymupdf
+      - name: Reverify FY2022-24 native original footnotes and exact Inagi source link
+        run: python scripts/c01_fy2023_2024_mext_inagi_provenance_v2.py
+      - name: Persist PDF source, SHA and timestamp in JST
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/education/c01/municipal_vs_national_definition_2023 data/metadata/c01/c01_fy2023_2024_30day_primary_source_recovery_v2_20261202.json docs/C01_FY2023_2024_30DAY_LOCAL_NATIONAL_PROVENANCE_V2_20261202.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): verify 2024 national rule and recover 2023 municipal provenance'
+            for i in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 2
+            done
+            exit 1
+          fi
