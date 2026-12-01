@@ -1,0 +1,42 @@
+name: C01 2020-2021 private compulsory school Nagano original PDF SHA QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2020_2021_nagano_private_grade_original_pdf_qa.py
+      - data/metadata/c01/c01_fy2020_2021_nagano_private_compulsory_grade_direct_original_register_20261201.json
+      - .github/workflows/c01-fy2020-2021-nagano-private-original-grade.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-nagano-2020-2021-private-original-grades
+  cancel-in-progress: false
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original PDF text reader
+        run: python -m pip install --quiet pymupdf
+      - name: Audit official 2020 and 2021 private school grade original PDFs and SHA
+        run: python scripts/c01_fy2020_2021_nagano_private_grade_original_pdf_qa.py
+      - name: Archive government primary PDFs and JST QA with pass or hold
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2020_2021_private_compulsory_nagano_original_pdf_sha_qa_20261201.json docs/C01_FY2020_2021_NAGANO_PRIVATE_COMPULSORY_DIRECT_GRADE_ORIGINAL_20261201.md || true
+          for f in data/raw/education/c01/nagano_private_compulsory_2020_2021/*original.pdf; do
+            if test -f "$f"; then git add -f "$f"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): archive FY2020-2021 Nagano private original school grade PDF sources with JST'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
