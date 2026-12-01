@@ -1,10 +1,10 @@
 {
   "schema": "c01_fy2022_separate_school_basic_stage_workbook_candidates_v1",
-  "recorded_at_jst": "2026-12-01T18:36:49+09:00",
+  "recorded_at_jst": "2026-12-01T18:43:43+09:00",
   "statistic_id": "00400001",
   "school_basic_reference_date": "2022-05-01",
   "study": "C01 source acquisition only",
-  "source_status": "SIX_ORIGINAL_FY2022_SCHOOL_BASIC_ESTAT_XLSX_ARCHIVED_SHA256_VERIFIED",
+  "source_status": "EIGHT_FY2022_2022_SCHOOL_BASIC_ORIGINAL_SOURCE_TABLES_VERIFIED__C01_2022_ALL_SCHOOL_OWNER_CENSUS_MATCH",
   "tables": [
     {
       "school": "compulsory_education",
@@ -69,10 +69,27 @@
   ],
   "expected_numerator": "2022 absenteeism survey statistic 00400304, elementary/junior/high school are school-stage-including groups",
   "not_identical_to_school_type_labels": true,
-  "needs": "FY2022 school-only 48/75 and grade/stage 102/181/185 and high-school 135 source originals acquired. 8 elementary/junior owner sums match, but four national/private compulsory grade components are reverse arithmetic residuals not direct table102 ownership cells. Complete original national/private stage source needed. Cross-year 2020-22 definition break remains HOLD.",
-  "analysis_status": "HOLD_CROSS_YEAR_DEFINITIONS_AND_OWNERSHIP_COMPONENTS",
+  "needs": "FY2022 all elementary/junior 8 school ownership source components are verified. Continue source-stage reconciliation for other fiscal years and separate 2020-22 long absence threshold break; no pooled rate or causal analysis.",
+  "analysis_status": "HOLD_CROSS_YEAR_SOURCE_DEFINITION_DISCONTINUITIES",
   "reconciliation_path": "data/metadata/c01/c01_fy2022_school_basic_vs_absenteeism_national_stage_source_reconciliation_20261201.json",
   "standalone_originals_registry_path": "data/metadata/c01/c01_fy2022_school_basic_standalone_48_75_original_sha_and_cells_20261201.json",
   "owner_stage_source_reconciliation_path": "data/metadata/c01/c01_fy2022_school_basic_six_workbooks_owner_denominator_reconciliation_20261201.json",
-  "owner_stage_source_status": "FY2022_8_OWNERS_ARITHMETIC_PASS__4_DIRECT__4_INFERRED_STAGE_COMPONENTS"
+  "owner_stage_source_status": "FY2022_ELEMENTARY_JUNIOR_8_OF_8_DIRECT_SOURCE_CELLS_VERIFIED__YEARLY_DEFINITION_HOLD",
+  "additional_original_source_table_ids": [
+    {
+      "school": "compulsory_education",
+      "owner": "national",
+      "table_number": "7",
+      "stat_inf_id": "000040042302",
+      "source_archive_sha256": "f6428d7604aa56ed6794444678d8e647941797335f309fd837144ee28cc61e83"
+    },
+    {
+      "school": "compulsory_education",
+      "owner": "private",
+      "table_number": "9",
+      "stat_inf_id": "000040042304",
+      "source_archive_sha256": "720e6dd4f501fa4c07051626fbf39b98c1e6834fafb69e22d778b292c6e9c48a"
+    }
+  ],
+  "full_source_validation_result_path": "data/metadata/c01/c01_fy2022_compulsory_national_private_7_9_direct_prefecture_source_reconciliation_20261201.json"
 }
