@@ -1,6 +1,6 @@
 {
   "schema": "c01_school_basic_vs_absenteeism_school_course_scope_crosswalk_v1",
-  "recorded_at_jst": "2026-12-01T14:49:37+09:00",
+  "recorded_at_jst": "2026-12-01T15:12:30+09:00",
   "survey_types": {
     "school_basic": {
       "statistic_id": "00400001",
@@ -114,10 +114,12 @@
     "standalone_junior_high": 3205220,
     "compulsory_education_school_all_9grades": 67799,
     "secondary_school_all_6grades": 33367,
-    "standalone_high_school": 2956900
+    "standalone_high_school": 2956900,
+    "standalone_high_school_main_course": 2947909,
+    "standalone_high_school_non_main_course": 8991
   },
   "year2022_basic_census_source": "https://www.shigaku.go.jp/files/gakkousuutou_r04.pdf",
-  "year2022_source_snapshot_is_not_stage_specific": true,
+  "year2022_source_snapshot_is_not_stage_specific": false,
   "forbidden_inferences": [
     "Do not use full compulsory education school 9-grade total as the early-stage 6-grade count",
     "Do not use full secondary school 6-grade total as either its early or later stage",
@@ -126,7 +128,12 @@
     "Do not overwrite 2017–2022 elementary/junior absenteeism reference_date currently unverified with the independent School Basic Survey May 1 date"
   ],
   "course_source_rows": "data/metadata/c01/c01_fy2017_2024_high_school_full_part_time_course_original_cells_20261201.csv",
-  "data_analysis_status": "HOLD_CROSS_SURVEY_STAGE_COUNT_VERIFICATION",
+  "data_analysis_status": "HOLD_CROSS_YEAR_STAGE_SOURCE_AND_COVID_THRESHOLD_DEFINITION",
   "raw_pdf_shas_of_new_school_basic_sources_verified": false,
-  "no_derived_rate": true
+  "no_derived_rate": true,
+  "year2022_source_snapshot_detail": "2022 original e-Stat 102 grade 1–9, 135 main course, 181 secondary early, 185 secondary later now archived; standalone elementary/junior values remain government compilation source not exact standalone e-Stat workbook cells",
+  "year2022_national_school_type_denominator_match": "ELEMENTARY_JUNIOR_HIGH_3_OF_3_SOURCE_COUNT_MATCH",
+  "year2022_high_school_ownership_match": "NATIONAL_PUBLIC_PRIVATE_ALL_4_OF_4_MATCH",
+  "year2022_reconciliation_report_path": "docs/C01_FY2022_SCHOOL_BASIC_FOUR_ORIGINAL_EXCEL_STAGE_DENOMINATOR_RECONCILIATION_20261201.md",
+  "year2022_raw_excel_sha_verified": 4
 }
