@@ -100,7 +100,8 @@ for r in index["entries"]:
             note["relevant_link_examples"]=[{"label":" ".join(a.get_text(" ",strip=True).split())[:170],"id":a.get("data-value")} for a in candidate_anchors if re.sub(r"\s|　","",title) in re.sub(r"\s|　","",a.get_text(" ",strip=True))][:12]
             if hits:break
         item["exact_listing_ids"]=hits
-        # Exactly one title-only link is mapped to each table by the official\n        # year-and-school-category listing; the workbook A1 additionally\n        # independently verifies the table number and title.\n        ids=set(x["statInfId"] for x in hits)
+        # One exact title link per category, confirmed by workbook A1.
+        ids=set(x["statInfId"] for x in hits)
         if len(ids)!=1:
             raise ValueError(f"Official listing does not uniquely identify table {num}: {sorted(ids)}")
         ident=next(iter(ids))
