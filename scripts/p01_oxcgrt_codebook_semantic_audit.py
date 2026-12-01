@@ -59,7 +59,7 @@ def main():
                           "blank":values[""],"n0":values["0"],"n1":values["1"],
                           "status":"PASS" if not valid else "RECHECK"})
     if len(checks)!=26:errors.append(f"expected 26 ordinal/vaccine fields, got {len(checks)}")
-    if len(flags)!=10:errors.append(f"expected 10 scope/sector/cost flags, got {len(flags)}")
+    if len(flags)!=12:errors.append(f"expected 12 scope/sector/cost flags, got {len(flags)}")
     result={"schema":"p01_oxcgrt_codebook_semantic_boundary_v1",
             "recorded_at_jst":jst(),
             "source_codebook":"https://github.com/OxCGRT/covid-policy-dataset/blob/main/documentation_and_codebook.md",
@@ -110,8 +110,8 @@ def main():
       "- 元CSVと既存採用台帳は変更しない。行政機関への照会は行わない。",
       "",
       "## machine checks",
-      ...checks.filter(x=>x.status!="PASS").map(x=>"- "+x.field+" : "+x.status),
-      ...(errors.length?errors.map(x=>"- "+x):["不一致なし"]),
+      *[f"- {x['field']} : {x['status']}" for x in checks if x["status"]!="PASS"],
+      *([f"- {x}" for x in errors] if errors else ["不一致なし"]),
       "結果JSON：data/metadata/p01/"+NAME+".json",
       "結果項目別CSV：data/metadata/p01/"+NAME+"_fields.csv",
       ""];
