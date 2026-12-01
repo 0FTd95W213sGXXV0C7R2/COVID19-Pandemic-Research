@@ -32,3 +32,19 @@
 - 原表セルCSV：`data/metadata/h03/h03_mext_2017_2024_vision_original_cells_20261201.csv`。照合JSON：`data/metadata/h03/h03_mext_2017_2024_vision_original_cells_20261201.json`。監査書：`docs/H03_MEXT_VISION_2017_2024_1248_CELL_AUDIT_20261201.md`。
 - Actions： https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46575665382 とコード最適化後の https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46575762136 （両方成功）。
 - C01の不登校原表は依然未取得。次優先として公式年次報告2017～2024年度の原本URL・訂正版を固定。行政照会・独自統計分析は引き続きしない。
+
+
+---
+
+## C01：不登校2017～2024年度の公的原本取得と2024年度原セル照合（日本時間：2026-12-01T13:39:56+09:00）
+
+- **調査年度8年分の公式PDF原本すべて保存・SHA256確認済み**。元文科省ページ https://www.mext.go.jp/a_menu/shotou/seitoshidou/1302902.htm 。原PDFは`data/raw/education/c01/mext_school_guidance_absenteeism_fyYYYY_published_report.pdf`、原本照合台帳 `data/metadata/c01/c01_mext_fy2017_2024_eight_official_reports_source_integrity_20261201.json`。
+- **過年度正誤表の9件すべて取得**。対象年度は2017・2018・2019・2020・2021（2件）・2022（2件）・2024。2023年度は当該一覧に正誤表なし。訂正通知の存在と各不登校数値の変更を同一視しない。`data/metadata/c01/c01_2017_2024_official_errata_pdf_register_20261201.json`。
+- e-Stat政府統計コード`00400304`の**2024年度原Excel3表**（`statInfId=000040366333`、`000040366338`、`000040366344`）を取得・原本SHA/構造確認済み。このうち`000040366338`はExcelシートのグラフのみで、**通常セルには数値がない**。グラフから推測して原数字を転記しない。
+- **2024年度の小学校不登校137,704人・中学校216,266人、合計353,970人**。欠席期間5区分の合計と学校種総数が3/3一致。e-Stat原数表`000040366333`。
+- **中学校47都道府県別の長期欠席理由別4項目（疾病、経済的理由、不登校、その他）**を原表`000040366344`から転記。全国行・都道府県47行を照合し、理由別の公表内訳、国公私立別の公表内訳と各合計が一致。中学校全国不登校216,266人は学校種別欠席期間表と一致。
+- データ：`data/metadata/c01/c01_2024_national_school_absence_period_original_cells_20261201.csv`、`data/metadata/c01/c01_2024_junior_high_prefecture_absence_reasons_original_cells_20261201.csv`、監査`data/metadata/c01/c01_2024_national_prefecture_source_cell_reconciliation_20261201.json`。報告`docs/C01_FY2024_SCHOOL_PREFECTURE_OFFICIAL_COUNT_RECONCILIATION_20261201.md`。
+- 原資料取得Actions：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46576255026 、e-Stat表：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46576512852 、正誤表：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46576629897 、セル監査：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46577206352 （すべて成功）。
+- **品質ゲート**：2017～2023年度の正誤表の具体的対象欄と現在公表される年次原表の改訂差分は未照合。2024年度は2026-01-16修正版PDFを参照、e-Stat 2024年度公表Excelとは版差の可能性があるため数値別照合が必要。高校不登校、各学年の分母は次工程。
+- 学校種別不登校は疾病・経済的理由・その他を含む長期欠席の全員数ではない。2020年度の欠席理由・新型コロナ感染回避の計上仕様を確認するまで同条件の8年時系列として採用しない。
+- 行政への照会なし、統計分析停止。
