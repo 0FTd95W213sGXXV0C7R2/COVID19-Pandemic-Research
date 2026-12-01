@@ -1,0 +1,38 @@
+name: C01 FY2022 elementary-junior ownership stage original source audit
+on:
+  push:
+    paths:
+      - scripts/c01_fy2022_school_stage_ownership_partial_source_gate.py
+      - .github/workflows/c01-fy2022-school-stage-ownership-audit.yml
+  workflow_dispatch:
+concurrency:
+  group: c01-fy2022-stage-ownership-source
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  stage-source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit existing original xlsx stage counts by school ownership
+        run: python scripts/c01_fy2022_school_stage_ownership_partial_source_gate.py
+      - name: Save JST audit and explicit source gaps
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_fy2022_school_stage_ownership_partial_reconciliation_20261201.json; then
+            git add -f data/metadata/c01/c01_fy2022_school_stage_ownership_partial_reconciliation_20261201.json docs/C01_FY2022_ELEMENTARY_JUNIOR_OWNERSHIP_STAGE_PARTIAL_SOURCE_AUDIT_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): preserve FY2022 school stage original public and ownership audit'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
