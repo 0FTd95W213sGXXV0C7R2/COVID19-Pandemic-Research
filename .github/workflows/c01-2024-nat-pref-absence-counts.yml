@@ -1,0 +1,35 @@
+name: C01 FY2024 official MEXT school absence and prefecture original cell reconciliation
+on:
+  push:
+    paths:
+      - scripts/c01_2024_national_prefecture_original_counts.py
+      - .github/workflows/c01-2024-nat-pref-absence-counts.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - run: python scripts/c01_2024_national_prefecture_original_counts.py
+      - name: Save original source cells and exact reconciliation
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c01/c01_2024_national_prefecture_source_cell_reconciliation_20261201.json; then
+            git add -f data/metadata/c01/c01_2024_national_prefecture_source_cell_reconciliation_20261201.json data/metadata/c01/c01_2024_national_school_absence_period_original_cells_20261201.csv data/metadata/c01/c01_2024_junior_high_prefecture_absence_reasons_original_cells_20261201.csv docs/C01_FY2024_SCHOOL_PREFECTURE_OFFICIAL_COUNT_RECONCILIATION_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'audit(C01): verify FY2024 school and 47-prefecture official absence source cells'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
