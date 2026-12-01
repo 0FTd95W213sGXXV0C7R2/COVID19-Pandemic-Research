@@ -1,0 +1,35 @@
+name: C04 verified 2022-24 monthly bankruptcy original-cell ledger
+on:
+  push:
+    paths:
+      - scripts/c04_monthly_bankruptcy_source_cells.py
+      - .github/workflows/c04-monthly-bankruptcy-source-cells.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check requests==2.32.3 openpyxl==3.1.5
+      - run: python scripts/c04_monthly_bankruptcy_source_cells.py
+      - name: Commit month and source-cell ledger
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f data/metadata/c04/c04_2022_2024_monthly_bankruptcy_original_cells_20261201.json; then
+            git add -f data/metadata/c04/c04_2022_2024_monthly_bankruptcy_original_cells_20261201.csv data/metadata/c04/c04_2022_2024_monthly_bankruptcy_original_cells_20261201.json docs/C04_2022_2024_MONTHLY_BANKRUPTCY_SOURCE_CELL_AUDIT_20261201.md
+            if ! git diff --cached --quiet; then
+              git commit -m 'data(C04): transcribe 2022-2024 national monthly bankruptcy facts with source coordinates'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
