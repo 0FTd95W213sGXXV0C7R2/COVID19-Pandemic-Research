@@ -151,7 +151,7 @@ for y in range(2017,2025):
         for owner in owners:
             key=(y,school,owner)
             from_source=(src22.get(key) if y==2022 else src23.get(key) if y>=2023
-                         else src2017.get(key) if y==2017 else src2018.get(key) if y==2018
+                         else (src2017.get(key) or srcjunior_legacy.get(key)) if y==2017 else src2018.get(key) if y==2018
                          else src2019.get(key) if y==2019 else srcjunior_legacy.get(key) if key in srcjunior_legacy else srclegacy.get(key))
             verified=False
             if from_source:
@@ -206,7 +206,9 @@ lines+=["","2022～2024年度は国公私立・全国計×小中の構成成分�
 "2017年度小学校相当の全国計・公立2区分は、旧様式の表48と新規保全の表102の原セル照合で完了。",
 "2018年度の小・中学校相当の全国計・公立4区分を2018年表48・75・102・181の独立原Excelで照合完了。",
 "2019年度の小・中学校相当の全国計・公立4区分を2019年表48・75・102・181の独立原Excelで照合完了。",
-"2017年度の残り6区分、2018～2019年度の各残り4区分、2020～2021年度の各残り6区分は未照合。",
+"2017・2020・2021年度の中学校相当全国計／公立計6区分は表75・102・181の旧／新様式原Excelにより直接照合完了。",
+"2017～2021年度の各残り4区分（国立・私立）は学校段階の設置者別独立原表が未確定のため保留。",
+"2017・2020・2021年表181原本監査：data/metadata/c01/c01_fy2017_2020_2021_secondary181_legacy_new_direct_stage_qa_20261201.json",
 "2019年表102一次資料：https://www.e-stat.go.jp/stat-search/files?stat_infid=000031893777",
 "2019年表48・75・102・181直接検証：data/metadata/c01/c01_fy2019_school_basic_48_75_102_direct_stage_source_qa_20261201.json",
 "2018年表102一次資料：https://www.e-stat.go.jp/stat-search/files?stat_infid=000031776417",
