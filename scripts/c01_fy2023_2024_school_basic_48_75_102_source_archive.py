@@ -134,7 +134,7 @@ out={"schema":"c01_fy2023_2024_school_basic_original_48_75_102_archives_v1",
      "recorded_at_jst":NOW,"source_statistic":"00400001",
      "entries":records,"source_rows":len(records),
      "archived_count":sum(bool(x["archive_path"]) for x in records),
-     "complete":len(records)==6 and all(x["archive_path"] for x in records),
+     "complete":len(records)==8 and all(x["archive_path"] for x in records),
      "analysis_gate":"HOLD_NO_CROSS_YEAR_ANALYSIS",
      "unverified_source_ids_not_promoted":True}
 ARCHIVE.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -149,4 +149,4 @@ if out["complete"]:
     index["no_original_excel_claim"]=False
     REGISTER.write_text(json.dumps(index,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 else:
-    raise SystemExit(f"FY2023/24 source acquisition partial: {out['archived_count']}/6; do not promote incomplete register")
+    raise SystemExit(f"FY2023/24 source acquisition partial: {out['archived_count']}/8; do not promote incomplete register")
