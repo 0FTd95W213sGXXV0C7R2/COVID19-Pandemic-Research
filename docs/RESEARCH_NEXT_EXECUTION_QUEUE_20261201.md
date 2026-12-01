@@ -113,3 +113,16 @@
 - 原本4ファイル照合GitHub Actions：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46569088880 、年次転記：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46569322129 、月次復元成功：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46569650238 。HTTP403の最初の月次試行失敗：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46569478582 は履歴に保持。
 - **未解決の取得**：2017～2021年の全国月次倒産・2017～2024年の休廃業解散の月次原表、民間集計の第三者再配布権限、業種別時系列の仕様。2017～2021の月次を0/欠測値に置き換えない。
 - 次工程はこれらの未取得資料の公開原本探索、または上位計画のH01/H02/C01/H03へ移行。行政機関への照会を行わず、本研究独自の統計分析は引き続き停止。
+
+
+---
+
+## C04 2017–2024全国月次倒産96か月を原表から補完（日本時間：2026-12-01T12:44:05+09:00）
+
+- **原出典**：一般財団法人企業共済協会『月次集計時系列・負債規模別倒産件数』（1979～2025を掲載） https://ri.bmaa.jp/home/tosan/datasheets 。原データ `QM_111_負債規模別倒産件数.xlsx` の配布ファイルから2017-01～2024-12の96か月、原Excel SHA256・行座標・7負債区分を取得・照合。
+- 同協会の月次小計には**負債1,000万円未満の倒産**も含まれ、TSRの全国倒産件数（1,000万円以上）と一致しない。そこで公表6区分（1,000万円以上）の値をそのまま合計した原表対応96行を別系列として保存。
+- **2022～2024の36/36か月**は、中小企業庁白書の従業員規模別6区分から復元した月次原資料と全件一致。**2017～2024の暦年8年のうち7年**は白書の年次値と一致。**2019年だけBMAA 8,384 vs 白書 8,383の1件差**。異なる発表版・定義の差の根拠が判明するまで修正しない。
+- GitHubの監査原本：`data/metadata/c04/c04_bmaa_2017_2024_96month_debt_threshold_source_cells_20261201.csv`、`data/metadata/c04/c04_bmaa_2017_2024_96month_debt_threshold_audit_20261201.json`、`docs/C04_BMAA_96MONTH_THRESHOLD_RECONCILIATION_20261201.md`。
+- 96か月の転記ワークフロー：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46570429288 （成功）。外部公表原本のハッシュ等の事前点検：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46570224783 （成功）。
+- **C04年次休廃業・解散**の2017～2024分は既存資料で確認済みだが、月次系列は未発見。月次倒産とは別系列として保留する。元Excel著作物の全面再配布も第三者の利用条件確定まで行わない。
+- **次優先領域はH01（全死因死亡・超過死亡）**とH02（精神保健）。H01について厚生労働省人口動態統計確定数の月別死亡表と国立健康危機管理研究機構の超過死亡ページを一次資料として登録。国が公表する推定値と実測の死亡者数を別指標として扱い、過剰死亡の本研究独自推定は行わない。
