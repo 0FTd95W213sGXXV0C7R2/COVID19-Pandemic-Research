@@ -126,3 +126,13 @@
 - 96か月の転記ワークフロー：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46570429288 （成功）。外部公表原本のハッシュ等の事前点検：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46570224783 （成功）。
 - **C04年次休廃業・解散**の2017～2024分は既存資料で確認済みだが、月次系列は未発見。月次倒産とは別系列として保留する。元Excel著作物の全面再配布も第三者の利用条件確定まで行わない。
 - **次優先領域はH01（全死因死亡・超過死亡）**とH02（精神保健）。H01について厚生労働省人口動態統計確定数の月別死亡表と国立健康危機管理研究機構の超過死亡ページを一次資料として登録。国が公表する推定値と実測の死亡者数を別指標として扱い、過剰死亡の本研究独自推定は行わない。
+
+
+---
+
+## H01全死因死亡原CSV取得・月次96件の原表照合、H02着手（日本時間：2026-12-01T12:52:06+09:00）
+- H01のe-Stat死亡上巻5-4表の**2025年報告版**公式CSV（6,090バイト、CP932、SHA256 `282c778f438725ade2170ff290584b5f53365ee3ad02d5bc0fbfabfc26c44d40`）をAPIキー不要の配布経路で取得、GitHubへ原バイトを保存。
+- 2017～2024暦年の**全国全死因死亡数・死亡月別96行**を同じ公式原表から転記。8年の各月12セル合計と当該年の年計が**8/8年一致**、重複・欠落0。人口千対死亡率は別の指標として除外。原資料の公表改訂履歴（2017再集計脚注、2026年11月の5-3表訂正）を区別。
+- 出典： https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040502537&fileKind=1 。検証：`docs/H01_CONFIRMED_ALLCAUSE_2017_2024_96MONTH_SOURCE_AUDIT_20261201.md`、`data/metadata/h01/h01_estat_confirmed_allcause_2017_2024_monthly_20261201.csv`、`data/metadata/h01/h01_estat_confirmed_allcause_2017_2024_monthly_20261201.json`。Actions取得：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46571146685 、96セル監査：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46571401407 （双方成功）。
+- **H02**：厚労省自殺統計・人口動態統計の計上日時、対象国籍・居住地の違いと、**2022年1月原票改定・2023年4月暫定値化**を一次出典で確認。6指標候補の台帳を作成：`data/metadata/h02/h02_primary_sources_and_definition_gates_20261201.csv`、`docs/H02_MENTAL_HEALTH_SUICIDE_SOURCE_REGISTRY_20261201.md`。
+- **次工程**：H02の警察庁・厚生労働省の年別確定自殺月次数（2017～2024）の原ファイルの取得。H01のCOVID原因死亡やJIHS超過死亡の公表推定値は別系列として後続取得。本研究独自の超過死亡推定・政策相関・回帰は実施しない。行政機関への照会なし。

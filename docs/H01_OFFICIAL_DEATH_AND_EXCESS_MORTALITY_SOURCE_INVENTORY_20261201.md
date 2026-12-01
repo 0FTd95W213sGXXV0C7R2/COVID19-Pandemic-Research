@@ -28,3 +28,23 @@
 4. H02の精神保健・自殺死亡は別指標として、先行COVID死亡と混同しない。
 
 行政機関への照会は行わず、**新しい統計分析は停止**。原データと既存の正式採用ゲートを改変しない。
+
+
+---
+
+## 2026年12月1日追加監査：原表および2017～2024年月次96件を取得完了
+記録日時（日本時間）：2026-12-01T12:52:06+09:00
+
+上の「CSV原表・数値セルは未取得」の記述は**過去時点の状態**。2025年版人口動態統計確定数の「死亡 上巻第5-4表」公式CSVを取得し、原バイトをGitHubに保存済み。
+
+- 原本URL：https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040502537&fileKind=1
+- 原本：`data/raw/mortality/h01/h01_estat_5_4_000040502537_csv_primary.csv`、**6090 bytes**、SHA256 `282c778f438725ade2170ff290584b5f53365ee3ad02d5bc0fbfabfc26c44d40`、CP932。
+- 対象：全国の全死因死亡、死亡月ベースの**2017年1月～2024年12月の96か月**、欠測0・重複0。
+- **8/8年**、死亡月12か月の原表セルを年計（同じ表の原セル）と突合して一致。2017年の都道府県報告漏れの再集計脚注は保全。
+- 2025年版が過去の2017～2024年を再掲するため、古い確定数版を混在させない。
+- 独立の別原表との数値再照合は未実施。自殺死亡・COVID報告死亡・超過死亡推定は別指標とする。
+- CSV：`data/metadata/h01/h01_estat_confirmed_allcause_2017_2024_monthly_20261201.csv`。JSON：`data/metadata/h01/h01_estat_confirmed_allcause_2017_2024_monthly_20261201.json`。
+- 詳細：`docs/H01_CONFIRMED_ALLCAUSE_2017_2024_96MONTH_SOURCE_AUDIT_20261201.md`。
+- 取得Actions：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46571146685 、96か月監査Actions：https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46571401407（両方成功）。
+
+行政への照会なし、本研究独自の統計分析停止。
