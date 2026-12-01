@@ -1,0 +1,37 @@
+name: C01 FY2017-2024 original school-stage ownership source gate v12 2020 national
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2024_school_stage_source_coverage_v12_2020_national.py
+      - data/metadata/c01/c01_fy2020_four_national_compulsory_direct_grade_original_pdf_sha_audit_20261201.json
+      - .github/workflows/c01-fy2017-2024-school-stage-coverage-v12.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-2017-2024-stage-source-coverage-v12
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit FY2020 four original national schools and migrate source gate 50 to 52
+        run: python scripts/c01_fy2017_2024_school_stage_source_coverage_v12_2020_national.py
+      - name: Preserve v12 JST source integrity report with source-gate history
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_2024_school_stage_source_ownership_coverage_gate_v12_20261201.json docs/C01_FY2017_2024_SCHOOL_STAGE_SOURCE_COVERAGE_V12_20261201.md || true
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): 2020 national school original source stages verified, v12 52/64 direct'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
