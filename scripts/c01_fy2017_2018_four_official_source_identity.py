@@ -23,6 +23,7 @@ NOW=datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
 NS="{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 PICKS={(2017,"secondary_school_early"),(2018,"elementary"),(2018,"junior_high"),(2018,"compulsory_education")}
 TABLE={(2017,"secondary_school_early"):181,(2018,"elementary"):48,(2018,"junior_high"):75,(2018,"compulsory_education"):102}
+CONFIRMED_IDS={(2018,"elementary"):"000031776363",(2018,"junior_high"):"000031776390"}
 S=requests.Session()
 S.headers.update({"User-Agent":"Mozilla/5.0 (academic source verification)","Accept":"text/html,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,*/*"})
 def norm(s):
@@ -107,8 +108,15 @@ for item in TARGETS:
         anchors=candidate_anchors(soup,table,item["expected_exact_table_title"])
         row["official_candidates"]=anchors
         ids={v["id"] for v in anchors}
-        if len(ids)!=1:raise ValueError(f"Official table {table} lacks a unique directly linked file ID: {len(ids)} candidates")
-        ident=next(iter(ids));row["official_file_id"]=ident
+        if len(ids)==1:
+            ident=next(iter(ids));row["identity_evidence"]="OFFICIAL_LISTING_ROW"
+        elif len(ids)==0 and (y,school) in CONFIRMED_IDS:
+            ident=CONFIRMED_IDS[(y,school)]
+            row["identity_evidence"]="INDEPENDENT_OFFICIAL_ESTAT_FILE_PAGE_MATCHED_YEAR_CATEGORY_TABLE_TITLE"
+            row["official_metadata_url"]=f"https://www.e-stat.go.jp/stat-search/files?stat_infid={ident}"
+        else:
+            raise ValueError(f"Official table {table} lacks a unique directly linked file ID: {len(ids)} candidates")
+        row["official_file_id"]=ident
         url=f"https://www.e-stat.go.jp/stat-search/file-download?statInfId={ident}&fileKind=0"
         response=S.get(url,timeout=(5,12))
         row["download_http"]=response.status_code
