@@ -1,0 +1,40 @@
+# P02：人流・行動・遵守指標の取得状況と利用条件（公開資料のみ）
+
+記録日時（日本時間）：2026-12-01T12:16:07+09:00
+
+## GitHubの既存成果物棚卸し
+`main` のリポジトリ全2048パスを確認したところ、P02関連として確認できたファイルは次の5つ。
+1. `docs/audits/P02_MOBILITY_SOURCE_DEFINITIONS.md`（既存の指標定義）
+2. `data/metadata/p02_p03_primary_studies_screening_20261129.csv`（一次研究の候補）
+3. `data/metadata/figshare_voluntary_lockdown_storage.md`（Figshare v1の元ファイル名、SHA256、外部保管記録）
+4. `data/metadata/p01_p02_archive_storage.md`（旧アーカイブ一時保管記録）
+5. `scripts/acquire_figshare_voluntary_lockdown.py`（取得用コード）
+**GitHubにP02の独立した人流原本CSV/XLSX本体は検出できなかった。** ファイル名/パスによる調査であり、各アーカイブZIP内や外部Driveの内容を再検証したことにはならない。
+
+## 出典・研究指標の定義
+- Watanabe & Yabu (2021) `Japan’s voluntary lockdown`: https://doi.org/10.1371/journal.pone.0252468 。著者は基地局人口情報から外出抑制に相当する指標を47都道府県について構築した。分析期間は2020-01-06～2020-06-28。公表研究に記載される効果推定値は**一次観測の人流データとは別**として保管する。
+- データ：https://figshare.com/articles/dataset/Japan_s_Voluntary_Lockdown/14658618 。掲載ページに **CC BY 4.0** の表示があり、v1とv2の両版が存在する。論文が引用するのは `10.6084/m9.figshare.14658618.v1`。**最新版v2に勝手に置換しない**。
+- 既存記録ではFigshare v1のファイル名 `covid19_japan.xlsx`、SHA256 `d89ba8080b798d26c3eb7a189d76453713c8cddea2e7612395e78a0320194f61`、731879 bytes、Driveへのアップロード受理済み。ただし外部Driveから独立した再ダウンロード・バイナリハッシュの検証は実施していない。
+- Google Mobility公式：https://www.google.com/covid19/mobility/ 。2022-10-15で更新終了、過去資料の公開は継続。ダウンロード/利用には **Google Terms of Service** が適用される。
+- Google Mobility定義：https://www.google.com/covid19/mobility/data_documentation.html 。参加者は位置情報履歴を有効にしていた人の一部であり、地域横断比較・欠測と0の混同に注意。
+- Googleの住宅地 `residential` は自宅滞在時間の変化であり、Watanabe・Yabuの基地局指標（外出抑制）と同一視しない。
+- 元研究の年齢別関連研究：https://doi.org/10.1007/s42973-021-00077-9 。同じ原データ供給元を共有しうるため、独立再現性の証拠に直ちに数えない。
+
+## 再配布・原資料取得の品質ゲート
+- **Google Mobilityの生データはGitHubへ追加しない**。利用規約・転載可否を精査するまで出典リンクのみ保全。
+- Figshare v1は著者が示す原版を優先。外部保管された原データの実際の内容は今回未検証。原本を勝手にv2へ更新しない。
+- 県別データとOxCGRTの全国政策コードを機械的に1対1でリンクしない。政策適用と遵守/行動との関係を断定しない。
+- 人流、移動、外出、在宅時間、在宅勤務、接触、政策遵守は別変数として定義し、データが欠落している項目を人流で代理しない。
+- 行政への照会を行わない。統計分析/効果推定はユーザーの明示許可まで停止。
+
+## 今回の成果と次工程
+- 6つの候補について原典・原版・公表粒度・再配布規則・実際の保存状況を区分した。
+- 結果CSV：`data/metadata/p02/p02_source_and_rights_inventory_20261201.csv`。**新規の人流原データ取得は行っていない**。
+- 次は公開データの具体的な日・月単位の入手可能性、既存外部アーカイブのバイナリ検証、Google利用規約の著作権判断、国交省の国内交通系列の定義確認を進める。
+- 最上位計画 `docs/RESEARCH_DATA_ACQUISITION_EXPANDED_PLAN_20261129.md` のP02、P03に従う。
+
+## 先行記録
+- `docs/audits/P02_MOBILITY_SOURCE_DEFINITIONS.md`
+- `data/metadata/figshare_voluntary_lockdown_storage.md`
+- `data/metadata/p01_p02_archive_storage.md`
+- `data/metadata/p02_p03_primary_studies_screening_20261129.csv`
