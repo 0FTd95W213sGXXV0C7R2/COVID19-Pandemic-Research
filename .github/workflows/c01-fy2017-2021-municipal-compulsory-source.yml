@@ -1,0 +1,39 @@
+name: C01 FY2017-2021 municipal compulsory school original grade archive
+on:
+  push:
+    paths:
+      - scripts/c01_fy2017_2021_municipal_compulsory_original_acquire.py
+      - .github/workflows/c01-fy2017-2021-municipal-compulsory-source.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-five-year-municipal-compulsory
+  cancel-in-progress: false
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --disable-pip-version-check requests==2.32.3 beautifulsoup4==4.12.3
+      - run: python scripts/c01_fy2017_2021_municipal_compulsory_original_acquire.py
+      - name: Preserve primary XLSX and source scope HOLD diagnostics
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_2021_municipality_compulsory_grade_original_sources_20261201.json docs/C01_FY2017_2021_MUNICIPALITY_COMPULSORY_GRADE_ORIGINAL_DISCOVERY_20261201.md || true
+          if test -d data/raw/education/c01/school_basic_2017_2021_municipality; then
+            git add -f data/raw/education/c01/school_basic_2017_2021_municipality/*.xlsx || true
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): archive FY2017-2021 e-Stat municipal compulsory grade original source books'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
