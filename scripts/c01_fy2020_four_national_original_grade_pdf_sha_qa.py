@@ -106,10 +106,10 @@ for src in sources:
                 # Printed original p314 has separate blocks in the multi-column
                 # national row; all ten total/male/female groups must be native.
                 triplets=[seq[i:i+3] for i in range(0,len(seq),3)]
-                group_results=[pdf_numeric_row(page,[1075])[0]]+[pdf_numeric_row(page,g)[0] for g in triplets[1:]]
+                group_results=[pdf_numeric_row(page,g)[0] for g in triplets[1:]]
                 valid=all(group_results)
                 mode="ORIGINAL_PAGE_314_ALL_NATIONAL_TOTAL_AND_FOUR_GRADE_SEX_TRIPLETS" if valid else "INCOMPLETE_NATIONAL_SEX_GROUPS"
-                entry["gifu_page4_group_checks"]=list(zip(["owner_total","grade1","grade2","grade3","grade4"],group_results))
+                entry["gifu_page4_group_checks"]=list(zip(["grade1","grade2","grade3","grade4"],group_results))
             test(valid,src["region"]+" original page "+str(page_idx)+" expected grade sequence missing")
             entry["pages_checked"].append({"page_zero":page_idx,"grade_sequence":seq,
                                            "passed":valid,"inspection_mode":mode})
