@@ -9,6 +9,7 @@ No original data edits, no statistical outcomes modeling, no causal inference.
 """
 import io
 import json
+import traceback
 import statistics
 from datetime import datetime,date,timedelta
 from hashlib import sha256
@@ -119,11 +120,16 @@ def main():
             images[key]={"source_url":url,"sha256":sha256(data).hexdigest(),
                   "byte_count":len(data),"image_qa":result}
         except Exception as e:
-            images[key]={"source_url":url,"error":type(e).__name__+": "+str(e)[:250]}
+            images[key]={"source_url":url,"error":type(e).__name__+": "+str(e)[:250],"diagnostic_traceback":traceback.format_exc()[-2100:]}
     good=[v for v in images.values() if "image_qa" in v]
     # Require PLOS official original; no substituting a third-party visualization.
     if "image_qa" not in images["plos_original"]:
-        raise RuntimeError("The original PLOS figure image is unavailable; do not claim pixel independent verification: "+str(images["plos_original"]))
+        OUT.parent.mkdir(parents=True,exist_ok=True)
+        OUT.write_text(json.dumps({"recorded_at_jst":now,"status":"BLOCKED_FIGURE_PIXEL_DECODING","published_images":images,"original_source_cells_modified":0,"statistical_analysis_performed":False},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        REPORT.parent.mkdir(parents=True,exist_ok=True)
+        REPORT.write_text("# P02 Fig.5 独立画素読取：監査停止（校正不足）\n\n**記録日時（日本時間）："+now+"**\n\n公式図像の自動読取りで例外が発生したため、47件の図像日付一致を宣言しない。詳細なソース別エラーは[機械可読JSON](../"+OUT.as_posix()+")を参照。原本無変更、統計分析なし。\n",encoding="utf-8")
+        print(json.dumps({"at_jst":now,"status":"BLOCKED_FIGURE_PIXEL_DECODING","errors":{k:v.get("error") for k,v in images.items()}},ensure_ascii=False))
+        return
     comparisons=[]
     for idx,pref in enumerate(PREFS):
         dates={name:im["image_qa"]["image_inferred"][idx]["pixel_inferred_date"]
