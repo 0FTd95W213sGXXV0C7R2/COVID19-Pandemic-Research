@@ -1,0 +1,24 @@
+name: A05 nursing 2024 corrected-version archive gate
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/research_management/audit_a05_nursing2024_revision_version_gate.py'
+      - 'data/metadata/a05/nursing2024_revision_cell_audit.json'
+      - 'data/metadata/a05/nursing2024_revision_candidate_audit.json'
+      - 'data/metadata/a05/nursing_integrated_candidate.csv'
+      - 'data/raw/a05/workforce/nursing_totals/000040298297.csv'
+      - '.github/workflows/a05-nursing2024-revision-version-gate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-corrected-2024-nursing-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare 384 source and candidate cells, verify 8 notice corrections and hold version gate
+        run: python3 scripts/research_management/audit_a05_nursing2024_revision_version_gate.py
