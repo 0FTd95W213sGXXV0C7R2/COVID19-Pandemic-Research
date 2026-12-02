@@ -1,0 +1,46 @@
+name: A04 MHLW 530 legacy source record carryover and abolition QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/research_management/audit_a04_service_530_archive_persistence.py'
+      - '.github/workflows/a04-service-530-legacy-source-row-persistence-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: a04-service-530-archive-source-persistence
+  cancel-in-progress: false
+
+jobs:
+  verify-source-record-carryover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check source QA syntax
+        run: python -m py_compile scripts/research_management/audit_a04_service_530_archive_persistence.py
+      - name: Verify four 530 original-source copy hashes and full-row persistence
+        run: python scripts/research_management/audit_a04_service_530_archive_persistence.py
+      - name: Commit only source-record quality results
+        if: success() && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name research-audit-bot
+          git config user.email research-audit-bot@users.noreply.github.com
+          git add -f data/metadata/a04/a04_530_legacy_publication_row_persistence_20261202.json
+          git diff --cached --quiet && exit 0
+          git commit -m "data(a04): record 530 post-abolition published-row carryover without conversion inference"
+          git push origin HEAD:main
+      - name: Preserve 530 source-row persistence QA
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a04-530-publication-source-record-carryover
+          path: data/metadata/a04/a04_530_legacy_publication_row_persistence_20261202.json
+          if-no-files-found: warn
+          retention-days: 30
