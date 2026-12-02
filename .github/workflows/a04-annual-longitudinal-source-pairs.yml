@@ -1,0 +1,37 @@
+name: A04 annual June-end longitudinal source-pair eligibility QA
+
+on:
+  push:
+    paths:
+      - .github/workflows/a04-annual-longitudinal-source-pairs.yml
+      - scripts/research_management/audit_a04_annual_longitudinal_source_pairs.py
+      - data/metadata/a04/annual_longitudinal_source_pair_gate_2017_2024_20261202.json
+      - data/raw/mhlw/hospital_report_prefecture/annual/**/T05_*.csv
+      - data/raw/mhlw/hospital_report_prefecture/annual/**/T13_*.csv
+      - data/processed/mhlw/hospital_report_prefecture/annual_v1/source_registry.csv
+      - data/processed/mhlw/hospital_report_prefecture/annual_v1/national_comparison.csv
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  annual-source-pairs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recompute source SHA-256, 64 year-variable gates and 56 adjacent-year source pairs
+        run: |
+          python scripts/research_management/audit_a04_annual_longitudinal_source_pairs.py --output /tmp/a04-longitudinal-source-pairs-qa.json
+      - name: Save independent QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a04-longitudinal-source-pairs-qa
+          path: /tmp/a04-longitudinal-source-pairs-qa.json
+          if-no-files-found: warn
+          retention-days: 30
