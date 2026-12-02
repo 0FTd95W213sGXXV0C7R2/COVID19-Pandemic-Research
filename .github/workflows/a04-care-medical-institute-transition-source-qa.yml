@@ -1,0 +1,21 @@
+name: A04 care-medical-institute origin and prefecture source QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/raw/mhlw/care_medical_institute/**'
+      - 'scripts/research_management/audit_a04_care_medical_institute_transition_sources.py'
+      - '.github/workflows/a04-care-medical-institute-transition-source-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-official-source-stock-and-transition-origin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify prefecture, conversion-origin and historical source tables
+        run: python3 scripts/research_management/audit_a04_care_medical_institute_transition_sources.py
