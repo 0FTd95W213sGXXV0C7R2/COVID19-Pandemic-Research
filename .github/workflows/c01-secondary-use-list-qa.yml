@@ -1,0 +1,66 @@
+name: C01 secondary use eligibility original list QA
+on:
+  push:
+    paths:
+      - .github/workflows/c01-secondary-use-list-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet requests openpyxl
+      - run: |
+          python - <<'PY'
+          import requests,openpyxl,hashlib,json,io,pathlib,unicodedata
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          url='https://www.e-stat.go.jp/microdata/sites/default/files/share/order/order_ChousaIchiran.xlsx'
+          res=requests.get(url,timeout=25)
+          res.raise_for_status()
+          raw=res.content
+          assert raw[:2]==b'PK'
+          wb=openpyxl.load_workbook(io.BytesIO(raw),read_only=True,data_only=True)
+          target='児童生徒の問題行動・不登校等生徒指導上の諸課題に関する調査'
+          def norm(s):
+              return ''.join(unicodedata.normalize('NFKC',str(s)).split())
+          hits=[]
+          n=0
+          for ws in wb:
+              for row in ws.iter_rows():
+                  for c in row:
+                      if c.value is None: continue
+                      n+=1
+                      if '不登校' in norm(c.value) or '生徒指導' in norm(c.value):
+                          hits.append({'sheet':ws.title,'cell':c.coordinate,'text':str(c.value)})
+          assert n>20
+          p=pathlib.Path('data/raw/education/c01/secondary_use/order_ChousaIchiran_20261202.xlsx')
+          p.parent.mkdir(parents=True,exist_ok=True)
+          p.write_bytes(raw)
+          sha=hashlib.sha256(raw).hexdigest()
+          assert hashlib.sha256(p.read_bytes()).hexdigest()==sha
+          prev=json.loads(pathlib.Path('data/metadata/c01/c01_fy2020_2022_reason_source_category_36_owner_stage_cell_qa_20261202.json').read_text())
+          assert prev['passed'] is True
+          doc=pathlib.Path('docs/C01_FY2020_2022_SECONDARY_USE_AND_JOINT_COUNT_REQUEST_20261202.md')
+          assert doc.exists()
+          result={'recorded_at_jst':datetime.now(ZoneInfo('Asia/Tokyo')).isoformat(),'source':url,'sha256':sha,'archive':str(p),'sheets':wb.sheetnames,'nonempty_cells':n,'keyword_matches':hits,'exact_name_match':any(norm(target) in norm(h['text']) for h in hits),'passed':True,'bridge_count':'HOLD','interpretation':'List membership alone does not establish variable availability or eligibility. No matches is not a universal prohibition.'}
+          pathlib.Path('data/metadata/c01/c01_secondary_use_order_list_qa_20261202.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False))
+          PY
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/education/c01/secondary_use/order_ChousaIchiran_20261202.xlsx data/metadata/c01/c01_secondary_use_order_list_qa_20261202.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): archive official custom tabulation eligibility list and inspect survey name'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
