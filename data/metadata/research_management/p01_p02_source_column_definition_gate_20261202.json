@@ -1,0 +1,391 @@
+{
+  "schema": "p01_p02_official_source_column_crosswalk_v1",
+  "recorded_at_jst": "2026-12-02T15:17:48+09:00",
+  "primary_sources": {
+    "oxcgrt": "https://github.com/OxCGRT/covid-policy-dataset/blob/main/documentation_and_codebook.md",
+    "oxcgrt_national_compact": "https://github.com/OxCGRT/covid-policy-dataset/blob/main/data/OxCGRT_compact_national_v1.csv",
+    "watanabe_yabu": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/",
+    "p02_original_dataset": "https://doi.org/10.6084/m9.figshare.14658618.v1"
+  },
+  "source_originals_unchanged": true,
+  "analysis_authorized": false,
+  "source_qa": {
+    "p01_four_index_csv": "data/policy/verified/oxcgrt_jpn_daily_indices_v1.csv",
+    "p01_ordinal_and_vax_register": "data/metadata/p01/p01_oxcgrt_codebook_semantic_boundary_20261201.json",
+    "p02_original_file": "data/behavior/raw/covid19_japan.xlsx",
+    "p02_original_sha256": "d89ba8080b798d26c3eb7a189d76453713c8cddea2e7612395e78a0320194f61",
+    "p02_original_20_column_schema": "data/metadata/p02/p02_figshare_v1_schema_integrity_20261201.json",
+    "p02_prior_field_register": "data/metadata/p02/p02_figshare_v1_field_definition_register_20261201.csv"
+  },
+  "p01": {
+    "jurisdiction": "JPN NAT_TOTAL",
+    "frequency": "daily",
+    "period": {
+      "start": "2020-01-01",
+      "last_nonmissing": "2022-12-31",
+      "last_row": "2023-02-28"
+    },
+    "row_count": 1155,
+    "fully_observed_days": 1096,
+    "all_four_indices_blank_days": 59,
+    "blank_day_first": "2023-01-01",
+    "blank_day_last": "2023-02-28",
+    "partial_blank_day_count": 0,
+    "measures": [
+      {
+        "field": "StringencyIndex",
+        "english": "Stringency Index",
+        "ja": "政策制限強度指数",
+        "components": [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "H1"
+        ],
+        "category": "C1-C8/H1",
+        "construct": "policy_restrictions_not_effect_or_enforcement",
+        "component_count": 9,
+        "unit": "0-to-100",
+        "status": "CODEBOOK_DEFINITION_PASS_ANALYTICAL_USE_HOLD"
+      },
+      {
+        "field": "GovernmentResponseIndex",
+        "english": "Government Response Index",
+        "ja": "政府対応指数",
+        "components": [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "E1",
+          "E2",
+          "H1",
+          "H2",
+          "H3",
+          "H6",
+          "H7",
+          "H8"
+        ],
+        "category": "C1-C8/E1-E2/H1-H3/H6-H8",
+        "construct": "broad_ordinal_policy_response",
+        "component_count": 16,
+        "unit": "0-to-100",
+        "status": "CODEBOOK_DEFINITION_PASS_ANALYTICAL_USE_HOLD"
+      },
+      {
+        "field": "ContainmentHealthIndex",
+        "english": "Containment and Health Index",
+        "ja": "封じ込め・保健指数",
+        "components": [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "H1",
+          "H2",
+          "H3",
+          "H6",
+          "H7",
+          "H8"
+        ],
+        "category": "C1-C8/H1-H3/H6-H8",
+        "construct": "containment_and_public_health_measures",
+        "component_count": 14,
+        "unit": "0-to-100",
+        "status": "CODEBOOK_DEFINITION_PASS_ANALYTICAL_USE_HOLD"
+      },
+      {
+        "field": "EconomicSupportIndex",
+        "english": "Economic Support Index",
+        "ja": "経済支援指数",
+        "components": [
+          "E1",
+          "E2"
+        ],
+        "category": "E1-E2",
+        "construct": "economic_support_policy_score_not_spending",
+        "component_count": 2,
+        "unit": "0-to-100",
+        "status": "CODEBOOK_DEFINITION_PASS_ANALYTICAL_USE_HOLD"
+      }
+    ],
+    "codebook_version_of_compact_index": "_Average uses _WeightedAverage normally, with _SimpleAverage substitution where weighted unavailable; do not infer exact regime for Japan without source evidence",
+    "compact_ordinal_vax_column_audit": {
+      "fields": 26,
+      "range_pass": 26,
+      "flags_reviewed": 12,
+      "notes": "Value-domain PASS ≠ legal enforcement, prefecture exposure, population compliance or analytic inclusion"
+    },
+    "geographic_note": "NAT_TOTAL is the coded totality of policies within country; geographically targeted policy may influence its value. Not direct national uniform exposure or compliance.",
+    "unresolved": [
+      "2023 indices 59 dates blank. Do not fill with zero or interpolate.",
+      "Daily local enforcement, policy effective hours, legal exception/penalties, notes and individual prefecture exposure not verified.",
+      "No prepandemic 2017-2019 nor postpandemic 2024 Oxford index time series in this archive."
+    ]
+  },
+  "p02": {
+    "source_workbook": "data/behavior/raw/covid19_japan.xlsx",
+    "original_sha256": "d89ba8080b798d26c3eb7a189d76453713c8cddea2e7612395e78a0320194f61",
+    "rows": 8225,
+    "prefectures": 47,
+    "days": 175,
+    "start": "2020-01-06",
+    "end": "2020-06-28",
+    "schema_fields": 20,
+    "prior_dictionary_fields": 20,
+    "exact_header_set_reconciled": true,
+    "fields": [
+      {
+        "raw_column": "date",
+        "construct": "DATE_CALENDAR",
+        "definition_status_previous": "VERIFIED_SOURCE_SCHEMA",
+        "source_locator": "原本列名と既存スキーマ検査",
+        "semantic_gate": "SCHEMA_VERIFIED_ONLY",
+        "key_caution": "原Excel日付。2020-01-06〜2020-06-28"
+      },
+      {
+        "raw_column": "prefectural name",
+        "construct": "PREFECTURE_NAME",
+        "definition_status_previous": "VERIFIED_SOURCE_SCHEMA",
+        "source_locator": "原本列名と既存スキーマ検査",
+        "semantic_gate": "SCHEMA_VERIFIED_ONLY",
+        "key_caution": "47都道府県の文字列（英語名）。行政コードへの変換は未実施"
+      },
+      {
+        "raw_column": "id",
+        "construct": "PREFECTURE_IDENTIFIER",
+        "definition_status_previous": "PARTIAL_NEEDS_SOURCE_NOTE",
+        "source_locator": "原本列名と既存スキーマ検査",
+        "semantic_gate": "HOLD_EXACT_MAPPING_OR_MEASUREMENT",
+        "key_caution": "県内一貫性確認済。外部ID体系との対応は未確認"
+      },
+      {
+        "raw_column": "time",
+        "construct": "SEQUENCE_INDEX_CANDIDATE",
+        "definition_status_previous": "UNRESOLVED_SEMANTICS",
+        "source_locator": "原本列名と型のみ",
+        "semantic_gate": "HOLD_EXACT_MAPPING_OR_MEASUREMENT",
+        "key_caution": "整数。起点/通番の正式仕様は未確認"
+      },
+      {
+        "raw_column": "stayhome",
+        "construct": "NEGATIVE_PERCENT_DEVIATION_OF_OUTINGS_FROM_JAN_BASELINE",
+        "definition_status_previous": "PAPER_DEFINED_RAW_COLUMN_MAPPING_CAUTION",
+        "source_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/ §4.1",
+        "semantic_gate": "DEFINED_CONSTRUCT_MAPPING_CAUTION",
+        "key_caution": "基地局による夜間人口−昼間人口を住宅地メッシュで集計し、1/6～1/31の通常時外出数との差を%に換算後に−1を乗じたもの。符号は外出減で正。Google住宅地滞在時間と異なる"
+      },
+      {
+        "raw_column": "infections",
+        "construct": "INFECTION_MEASURE_TRANSFORM_UNKNOWN",
+        "definition_status_previous": "UNRESOLVED_TRANSFORM",
+        "source_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/ §§4.2–3",
+        "semantic_gate": "HOLD_EXACT_MAPPING_OR_MEASUREMENT",
+        "key_caution": "原著はJAG Japanの日別新規感染者数と7日平均、さらにasinh変換を使う。Excel列がどの段階か未確定"
+      },
+      {
+        "raw_column": "infectons_total",
+        "construct": "POSSIBLE_NATIONAL_INFECTION_DATA",
+        "definition_status_previous": "UNRESOLVED_TRANSFORM",
+        "source_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/ §4.2",
+        "semantic_gate": "HOLD_EXACT_MAPPING_OR_MEASUREMENT",
+        "key_caution": "元ファイルの綴り誤りをそのまま保持。単位・平滑化・asinh処理は未確認"
+      },
+      {
+        "raw_column": "rain",
+        "construct": "RAINFALL_AMOUNT_OR_DUMMY_UNRESOLVED",
+        "definition_status_previous": "CAUTION_NOT_PAPER_DUMMY_DIRECTLY",
+        "source_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/ Table 1 note",
+        "semantic_gate": "HOLD_EXACT_MAPPING_OR_MEASUREMENT",
+        "key_caution": "論文の回帰Rain dummyは降水有無だが、原Excelのrainの値（例1.5）は連続値も存在するため同一視しない"
+      },
+      {
+        "raw_column": "weekend",
+        "construct": "WEEKEND_HOLIDAY_CANDIDATE",
+        "definition_status_previous": "PARTIALLY_DEFINED",
+        "source_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/ Table 1 note",
+        "semantic_gate": "HOLD_EXACT_MAPPING_OR_MEASUREMENT",
+        "key_caution": "論文では土日・祝日に1。原Excelにおける全祝日の割当ては未照合"
+      },
+      {
+        "raw_column": "emerg_start",
+        "construct": "EMERGENCY_DUMMY_UNMAPPED",
+        "definition_status_previous": "UNRESOLVED_MAPPING",
+        "source_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/ §4.3.2",
+        "semantic_gate": "HOLD_EXACT_MAPPING_OR_MEASUREMENT",
+        "key_caution": "原著は県別実施と全国一律情報効果を別列で持つ。この元列の厳密な対応を未検証"
+      },
+      {
+        "raw_column": "emerg_end",
+        "construct": "EMERGENCY_DUMMY_UNMAPPED",
+        "definition_status_previous": "UNRESOLVED_MAPPING",
+        "source_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/ §4.3.2",
+        "semantic_gate": "HOLD_EXACT_MAPPING_OR_MEASUREMENT",
+        "key_caution": "解除・公表日を意味する可能性を未確定として扱う"
+      },
+      {
+        "raw_column": "close_start",
+        "construct": "SCHOOL_DUMMY_UNMAPPED",
+        "definition_status_previous": "UNRESOLVED_MAPPING",
+        "source_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/ §4.3.1",
+        "semantic_gate": "HOLD_EXACT_MAPPING_OR_MEASUREMENT",
+        "key_caution": "県別休校実施と全国の政府要請発表を区別すべき。元列の一致は未確認"
+      },
+      {
+        "raw_column": "close_starta",
+        "construct": "SCHOOL_DUMMY_UNMAPPED",
+        "definition_status_previous": "UNRESOLVED_MAPPING",
+        "source_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/ §4.3.1",
+        "semantic_gate": "HOLD_EXACT_MAPPING_OR_MEASUREMENT",
+        "key_caution": "名称末尾aの詳細定義を原論文から確定できない"
+      },
+      {
+        "raw_column": "close_end",
+        "construct": "SCHOOL_DUMMY_UNMAPPED",
+        "definition_status_previous": "UNRESOLVED_MAPPING",
+        "source_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/ §4.3.1",
+        "semantic_gate": "HOLD_EXACT_MAPPING_OR_MEASUREMENT",
+        "key_caution": "休校解除の意味・起点・県別適用の厳密な対応未確認"
+      },
+      {
+        "raw_column": "emerg_start1",
+        "construct": "EMERGENCY_ANNOUNCEMENT_UNMAPPED",
+        "definition_status_previous": "UNRESOLVED_MAPPING",
+        "source_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/ §4.3.2",
+        "semantic_gate": "HOLD_EXACT_MAPPING_OR_MEASUREMENT",
+        "key_caution": "論文の4/7・4/16の全国情報効果ダミーと直接の番号対応はまだ未確認"
+      },
+      {
+        "raw_column": "emerg_start2",
+        "construct": "EMERGENCY_ANNOUNCEMENT_UNMAPPED",
+        "definition_status_previous": "UNRESOLVED_MAPPING",
+        "source_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/ §4.3.2",
+        "semantic_gate": "HOLD_EXACT_MAPPING_OR_MEASUREMENT",
+        "key_caution": "原著の発表日別ダミーとの厳密対応は未確認"
+      },
+      {
+        "raw_column": "emerg_end1",
+        "construct": "EMERGENCY_ANNOUNCEMENT_UNMAPPED",
+        "definition_status_previous": "UNRESOLVED_MAPPING",
+        "source_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/ §4.3.2",
+        "semantic_gate": "HOLD_EXACT_MAPPING_OR_MEASUREMENT",
+        "key_caution": "原著の5/14・5/21・5/25各解除発表との番号対応は未確認"
+      },
+      {
+        "raw_column": "emerg_end2",
+        "construct": "EMERGENCY_ANNOUNCEMENT_UNMAPPED",
+        "definition_status_previous": "UNRESOLVED_MAPPING",
+        "source_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/ §4.3.2",
+        "semantic_gate": "HOLD_EXACT_MAPPING_OR_MEASUREMENT",
+        "key_caution": "原著の解除発表日との番号対応は未確認"
+      },
+      {
+        "raw_column": "emerg_end3",
+        "construct": "EMERGENCY_ANNOUNCEMENT_UNMAPPED",
+        "definition_status_previous": "UNRESOLVED_MAPPING",
+        "source_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/ §4.3.2",
+        "semantic_gate": "HOLD_EXACT_MAPPING_OR_MEASUREMENT",
+        "key_caution": "原著の解除発表日との番号対応は未確認"
+      },
+      {
+        "raw_column": "mobilephones",
+        "construct": "SMARTPHONE_POPULATION_WEIGHT_CANDIDATE",
+        "definition_status_previous": "PARTIALLY_DEFINED",
+        "source_locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/ Table 1 note",
+        "semantic_gate": "HOLD_EXACT_MAPPING_OR_MEASUREMENT",
+        "key_caution": "論文は2020年1月の県内居住スマホ契約者数で重み付け。Excel列が同じ正規化/単位か未確認"
+      }
+    ],
+    "stayhome_definition": "-(outings(day,prefecture)-outings(Jan6-Jan31 2020 reference,prefecture))/outings(reference)*100 (if the workbook uses percentage units; do not rescale numerical cells before verifying raw unit)",
+    "stayhome_unit_caution": "Author's measure is a percentage deviation of outings based on mobile spatial statistics, not fraction of individuals legally complying with policy; original spreadsheet's exact numeric scaling remains a source-contract caution.",
+    "unresolved_17_field_names": [
+      "id",
+      "time",
+      "infections",
+      "infectons_total",
+      "rain",
+      "weekend",
+      "emerg_start",
+      "emerg_end",
+      "close_start",
+      "close_starta",
+      "close_end",
+      "emerg_start1",
+      "emerg_start2",
+      "emerg_end1",
+      "emerg_end2",
+      "emerg_end3",
+      "mobilephones"
+    ],
+    "unresolved": [
+      "`rain` workbook has nonbinary values, must not silently relabel as paper's Rain dummy.",
+      "`infections` and source typo `infectons_total` have unclear transformation (raw, lagged rolling average or asinh).",
+      "10 emergency/school policy dummy column mappings lack exact day-event codebook; do not infer dates from suffixes.",
+      "`mobilephones` weighting unit, `weekend` public holiday implementation, `time` index origin, and prefecture `id` coding remain unresolved.",
+      "The source covers only 2020 Jan-Jun, not a homogenous 2021-2024 mobility series."
+    ]
+  },
+  "cross_domain_contract": {
+    "not_equivalent": [
+      [
+        "P01 policy index",
+        "P02 stayhome behavioral outings deviation"
+      ],
+      [
+        "P01 C6 stay-at-home requirement policy code",
+        "P02 stayhome observed mobility score"
+      ],
+      [
+        "P01 NAT_TOTAL",
+        "P02 47-prefecture date rows"
+      ],
+      [
+        "P02 stayhome",
+        "Google residential time at home"
+      ],
+      [
+        "P02 emerg_*",
+        "P01 C-code policy"
+      ],
+      [
+        "P02 rain numeric",
+        "paper rain dummy"
+      ]
+    ],
+    "join_permission": false,
+    "causal_effect_permission": false,
+    "raw_data_mutation_permission": false
+  },
+  "qa": {
+    "p01_index_fields": 4,
+    "p01_component_counts": [
+      9,
+      16,
+      14,
+      2
+    ],
+    "p01_days": 1155,
+    "p01_missing_all_four": 59,
+    "p01_partial_missing": 0,
+    "p01_reviewed_ordinal_vax_fields": 26,
+    "p02_original_columns": 20,
+    "p02_registry_columns": 20,
+    "p02_header_set_diff_count": 0,
+    "p02_unresolved_semantic_fields": 17,
+    "original_cells_modified": 0,
+    "status": "PASS_SOURCE_STRUCTURES__HOLD_ANALYSIS"
+  }
+}
