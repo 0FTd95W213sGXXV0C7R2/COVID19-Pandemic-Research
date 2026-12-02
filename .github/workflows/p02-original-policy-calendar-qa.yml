@@ -1,0 +1,37 @@
+name: P02 original policy columns exact source calendar QA
+on:
+  push:
+    paths:
+      - scripts/p02_original_policy_event_exact_template_audit.py
+      - .github/workflows/p02-original-policy-calendar-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: p02-original-policy-calendar-qa
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install read-only workbook parser
+        run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - name: Verify author original and compare 10 columns to source templates
+        run: python scripts/p02_original_policy_event_exact_template_audit.py
+      - name: Publish QA evidence only after successful audit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/p02/p02_original_policy_event_exact_template_audit_20261202.json docs/P02_ORIGINAL_POLICY_EVENT_EXACT_TEMPLATE_QA_20261202.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(p02): verify actual policy values against official source event dates'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
