@@ -2,6 +2,19 @@
 
 記録日時（日本標準時）：2026-12-02T13:12:00+09:00
 
+## 行政提出ファイルの新しい一次資料照合：2026-12-02T13:18:20+09:00
+
+令和2年度・令和3年度の大阪府私立学校向け依頼原文を別途取得して原本SHA256監査。学校回答用のExcelとは別に学校名／学校提出用ファイルがあり、学校単位で指定された共有領域に提出する方式を確認した。令和3年度の依頼文は黄色入力セル、灰色計算式セル、学校別ファイル、学校コードを明示する。**ただし提出用ファイルの実際の変数コードブックと生徒別A/S/Pの保存有無は未確認**であり、提出ファイルの存在を個票保存の証拠としない。
+
+- 令和2年度の原通知：https://www.pref.osaka.lg.jp/documents/25823/00-1_fu_irai_02_3757_1.pdf
+- 令和3年度の原通知：https://www.pref.osaka.lg.jp/documents/25829/00_fu_irai_03_3089.pdf
+- QA一次資料台帳：data/metadata/c01/c01_fy2020_2021_school_excel_submission_notice_original_qa_20261202.json（GitHub Actions 24項目PASS）
+- 原PDFのアーカイブ：data/raw/education/c01/official_submission_process_2020_2021/
+- 調査報告：docs/C01_FY2020_2021_OFFICIAL_SCHOOL_SUBMISSION_EXCEL_STRUCTURE_LIMITS_20261202.md
+- 具体的な問い合わせ案（**未送信**）：docs/C01_MEXT_FY2020_2022_SCHOOL_SUBMISSION_FILE_CODEBOOK_PRECONSULTATION_DRAFT_20261202.md
+
+次に求めるのは個人の出欠情報そのものではなく、公開可能な空の提出ファイル仕様・年度別項目コードブック・保存単位の回答である。B/C/Dの人数、年度比較の率・因果推定は引き続きHOLD。
+
 ## 現行依頼仕様（旧A/S二変数式を置換）
 
 **現行の正本仕様は以下。下部の旧来記述にある `A>=30`、`A<30かつA+S>=30`、`A+S<30` は旧式であり、依頼・解析に使用しない。**
