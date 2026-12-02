@@ -210,7 +210,7 @@ def main():
        ""])
     REPORT.parent.mkdir(parents=True,exist_ok=True)
     REPORT.write_text("\n".join(lines),encoding="utf-8")
-    print(json.dumps({"at_jst":now,"image_sources":{key:{k:v for k,v in val.items() if k not in ("image_qa",)}|({"dimensions":val["image_qa"]["dimensions"],"gray_x0":val["image_qa"]["gray_chart_x_start"],"gray_x1":val["image_qa"]["gray_chart_x_end"],"y_earliest":val["image_qa"]["pixel_first_earliest_date_y"],"y_latest":val["image_qa"]["pixel_first_latest_date_y"]} if "image_qa" in val else {}) for key,val in images.items()},
+    print(json.dumps({"at_jst":now,"image_sources":{key:{k:v for k,v in val.items() if k not in ("image_qa",)}|({"dimensions":val["image_qa"]["dimensions"],"gray_x0":val["image_qa"]["gray_chart_x_start"],"gray_x1":val["image_qa"]["gray_chart_x_end"],"y_earliest":val["image_qa"].get("pixel_first_earliest_date_y",val["image_qa"].get("diagnostic_pixel_candidate_y_min")),"y_latest":val["image_qa"].get("pixel_first_latest_date_y",val["image_qa"].get("diagnostic_pixel_candidate_y_max"))} if "image_qa" in val else {}) for key,val in images.items()},
       "fig5_pixel_matches_source":agreeing,"figure_image_two_render_agreements":cross_render_agree,
       "status":out["qa"]["gate"],"source_changes":0},ensure_ascii=False))
 if __name__=="__main__":main()
