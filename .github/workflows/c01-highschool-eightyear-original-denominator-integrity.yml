@@ -1,0 +1,49 @@
+name: C01 FY2017-2024 highschool original eight-year denominator integrity
+on:
+  push:
+    paths:
+      - scripts/c01_highschool_2017_2024_integrated_original_denominator_qa.py
+      - .github/workflows/c01-highschool-eightyear-original-denominator-integrity.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-highschool-8years-integrated-denominator
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet openpyxl
+      - name: Verify SHA256 of sixteen original XLSX and thirty-two ownership census source sums
+        run: python scripts/c01_highschool_2017_2024_integrated_original_denominator_qa.py
+      - name: Save eight-year integrated QA with JST and original primary-source ledger
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_20261202.csv docs/C01_FY2017_2024_HIGH_SCHOOL_EIGHT_YEAR_DENOMINATOR_SOURCE_CROSSCHECK_20261202.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): integrate 8 years 16 original government tables and 32 source owner denominators'
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 2
+            done
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: c01-eightyear-highschool-original-integrity-errors
+          if-no-files-found: ignore
+          path: |
+            data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json
+            docs/C01_FY2017_2024_HIGH_SCHOOL_EIGHT_YEAR_DENOMINATOR_SOURCE_CROSSCHECK_20261202.md
