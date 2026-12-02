@@ -1,0 +1,61 @@
+{
+  "schema": "C01_school_respondent_aggregate_central_storage_ASP_bridge_gate_v1",
+  "recorded_at_jst": "2026-12-02T13:12:17+09:00",
+  "passed": true,
+  "status": "PASS_SCHOOL_REASON_AGGREGATES__CENTRAL_ASP_UNVERIFIED__CORRECTION_HOLD",
+  "checks": 8,
+  "errors": [],
+  "primary_sources": [
+    {
+      "key": "osaka_fy2021_form_comparison",
+      "url": "https://www.pref.osaka.lg.jp/documents/25829/06_bessi4_03_3089.pdf",
+      "specific_finding": "school reports each reason-specific long absence persons; not a per-pupil transmission proof",
+      "level": "PRIMARY_SCHOOL_INSTRUMENT"
+    },
+    {
+      "key": "osaka_fy2021_reason_guide",
+      "url": "https://www.pref.osaka.lg.jp/documents/25829/05_bettenn_03_3089.pdf",
+      "specific_finding": "old vs COVID combined threshold includes principal treated attendance P",
+      "sha256": "8a1e9aa4cf66d4a3a6d696374fde3a7112ffda22a364c75f9101ca2df66ed72b",
+      "level": "PRIMARY_GUIDANCE_ARCHIVED_AND_HASH_VERIFIED"
+    },
+    {
+      "key": "mie_fy2022_blank_school_questionnaire",
+      "url": "https://www.pref.mie.lg.jp/common/content/001088739.pdf",
+      "specific_finding": "reason counts by school type; P in notes; per pupil A/S/P data transmission not shown",
+      "sha256": "c7b85d1b539b319514942d22853d34bb12b26287560800d89bdc7fffe95e3543",
+      "level": "PRIMARY_SCHOOL_RESPONDENT_FORM_ARCHIVED_AND_HASH_VERIFIED"
+    },
+    {
+      "key": "estat_public_surveyplan",
+      "url": "https://www.e-stat.go.jp/surveyplan/p00400304001/download/sp001/mm001",
+      "specific_finding": "government survey unit schools; annual submissions cannot be inferred to contain per-student day columns",
+      "sha256": "a72a0be3448e130e2c44e51f3635a5df958627a2fe79f73d4f7f92b931812fe2",
+      "level": "PRIMARY_OFFICIAL_SURVEY_PLAN_ARCHIVED_AND_HASH_VERIFIED"
+    }
+  ],
+  "year_coverage": [
+    2020,
+    2021,
+    2022
+  ],
+  "math_rule": {
+    "A": "school register recorded absence days",
+    "S": "school register attendance suspension/bereavement days",
+    "P": "principal treated attended days not physically attending; add only if disjoint",
+    "baseline": "A+P>=30",
+    "covid": "A+S+P>=30",
+    "bridge": "A+P<30 and A+S+P>=30"
+  },
+  "identification": {
+    "school_reason_counts": "CONFIRMED_PRIMARY_SCHOOL_FORM",
+    "national_school_respondent_design": "CONFIRMED_ESTAT_PLAN",
+    "central_per_pupil_joined_ASP": "UNKNOWN",
+    "bridge_count_from_published_marginals": "NOT_IDENTIFIED",
+    "category_other_plus_covid_is_exact_bridge": false
+  },
+  "research_gate": "HOLD_RATES_AND_CAUSAL",
+  "consultation_sent": false,
+  "private_person_level_data_acquired": false,
+  "canonical_document": "docs/C01_SECONDARY_USE_AND_BRIDGE_TABULATION_REQUEST_20261202.md"
+}
