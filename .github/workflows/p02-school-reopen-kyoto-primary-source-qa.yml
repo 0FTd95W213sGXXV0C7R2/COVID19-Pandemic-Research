@@ -1,0 +1,37 @@
+name: P02 source school end 47 prefecture and Kyoto conflict QA
+on:
+  push:
+    paths:
+      - scripts/p02_school_reopen_kyoto_primary_source_qa.py
+      - .github/workflows/p02-school-reopen-kyoto-primary-source-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: p02-school-reopen-kyoto-primary-source
+  cancel-in-progress: false
+jobs:
+  source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install workbook parser
+        run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - name: Verify original source and inspect 47 prefectures
+        run: python scripts/p02_school_reopen_kyoto_primary_source_qa.py
+      - name: Commit source audit only after verification succeeds
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/p02/p02_close_end_47prefecture_kyoto_20261202.json docs/P02_CLOSE_END_47_PREFECTURE_KYOTO_SOURCE_AUDIT_20261202.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(p02): retain 47-prefecture school date transitions and Kyoto seven-cell conflict'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
