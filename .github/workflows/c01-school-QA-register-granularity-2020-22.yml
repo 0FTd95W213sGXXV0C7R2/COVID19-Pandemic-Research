@@ -1,0 +1,49 @@
+name: C01 FY2020-22 school Q&A register granularity and A/S original QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2020_2022_school_QA_register_granularity_gate.py
+      - .github/workflows/c01-school-QA-register-granularity-2020-22.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-school-QA-register-granularity
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet requests pymupdf
+      - name: Archive original Osaka FY2020 MEXT school Q&A and verify A/S distinction
+        run: python scripts/c01_fy2020_2022_school_QA_register_granularity_gate.py
+      - name: Save archived original PDF, JST QA record, and survey granularity report
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/education/c01/original_survey_instruments_2020_2022/FY2020_osaka_long_absence_original_school_QA.pdf data/metadata/c01/c01_fy2020_2022_original_QA_register_granularity_bridge_hypothesis_20261202.json docs/C01_FY2020_2022_ORIGINAL_SCHOOL_QA_ATTENDANCE_DAY_GRANULARITY_20261202.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): distinguish school-held attendance A/S records from MEXT reason aggregates using original QA'
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 2
+            done
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: c01-fy2020-school-QA-A-S-granularity-failed
+          if-no-files-found: ignore
+          path: |
+            data/metadata/c01/c01_fy2020_2022_original_QA_register_granularity_bridge_hypothesis_20261202.json
+            docs/C01_FY2020_2022_ORIGINAL_SCHOOL_QA_ATTENDANCE_DAY_GRANULARITY_20261202.md
