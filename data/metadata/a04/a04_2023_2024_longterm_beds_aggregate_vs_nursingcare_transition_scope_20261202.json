@@ -1,0 +1,180 @@
+{
+  "schema": "A04_LONGTERM_2023_2024_LEGAL_CLASSIFICATION_AND_STRUCTURAL_RELISTED_BREAK_GATE_V1",
+  "recorded_jst": "2026-12-02T17:29:08+09:00",
+  "study_title": "日本におけるCOVID-19パンデミックに伴う倫理的課題の実証的検討",
+  "scope": "Hospital report prefecture section T13, hospital licensed beds at June end, 2023 versus 2024",
+  "primary_sources": {
+    "mhlw_2023_definitions": {
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/23/dl/11gaikyo05.pdf",
+      "printed_page": 3,
+      "pdf_page_one_based": 4,
+      "verified_direct_pdf_screenshot": true,
+      "finding": "2023 legal longterm bed class includes nursingcare medical beds as a relisted subset; care beds are not additive to longterm"
+    },
+    "mhlw_2024_definitions": {
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/24/dl/01tyousa06.pdf",
+      "printed_page": 3,
+      "pdf_page_one_based": 3,
+      "verified_direct_pdf_screenshot": true,
+      "finding": "2024 longterm legal bed class remains defined for hospitals and relevant clinics"
+    },
+    "mhlw_2024_reporting_history": {
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/24/dl/01tyousa06.pdf",
+      "printed_page": 2,
+      "pdf_page_one_based": 2,
+      "verified_direct_pdf_screenshot": true,
+      "finding": "After abolition of nursingcare medical beds in March 2024, report of that subcategory deleted from April 2024"
+    },
+    "mhlw_2024_medical_facility_scope": {
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/24/dl/01tyousa06.pdf",
+      "printed_page": 1,
+      "pdf_page_one_based": 1,
+      "finding": "Medical facilities survey does not include 介護医療院"
+    },
+    "mhlw_2024_hospital_occupancy": {
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/24/dl/11gaikyou06.pdf",
+      "pdf_page_one_based": 16,
+      "finding": "2024 hospital-report occupancy still reports 療養病床 and a previous-year reference; no separate 2024 care-bed occupancy subseries"
+    },
+    "mhlw_2023_hospital_occupancy": {
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/23/dl/11gaikyo05.pdf",
+      "pdf_page_one_based": 27,
+      "finding": "2023 hospital report includes both 療養病床 and 介護療養病床 as relisted subcategory"
+    },
+    "mhlw_institute_conversion_rule": {
+      "url": "https://www.mhlw.go.jp/web/t_doc?dataId=82ab6230&dataType=0&pageNo=1",
+      "finding": "Converting an eligible medical institution bed into a care-medical institute involves reducing the hospital/clinic bed count"
+    }
+  },
+  "archived_sources": {
+    "2023": {
+      "observation_date": "2023-06-30",
+      "source_id": "000040224283",
+      "source_path": "data/raw/mhlw/hospital_report_prefecture/annual/2023/T13_2023.csv",
+      "sha256": "853ddd553f5ab43ed84a715cc88ccf0e04a3f831a08f9c8df017b8aff3a21881",
+      "national_total_beds_as_published": 1486748,
+      "national_longterm_beds_as_published": 275432,
+      "national_nursingcare_relisted_as_published": 4931,
+      "nursingcare_original_column": 8,
+      "nursingcare_source_status": "SOURCE_NONNUMERIC_HOLD"
+    },
+    "2024": {
+      "observation_date": "2024-06-30",
+      "source_id": "000040323490",
+      "source_path": "data/raw/mhlw/hospital_report_prefecture/annual/2024/T13_2024.csv",
+      "sha256": "564720684961182bda7879b3a5fb2b13c50e18c735a3dfa988e30628d0f24b10",
+      "national_total_beds_as_published": 1470708,
+      "national_longterm_beds_as_published": 268654,
+      "national_nursingcare_relisted_as_published": null,
+      "nursingcare_original_column": null,
+      "nursingcare_source_status": "STRUCTURALLY_NOT_APPLICABLE"
+    }
+  },
+  "existing_archive_verification": {
+    "year_indicators": 64,
+    "original_csv_files_2017_2024": 16,
+    "original_june_end_longterm_2023_2024_prefecture_source_pair_candidates": 47,
+    "care_nursing_relisted_2023_2024_prefecture_source_pairs_not_pairable": 47,
+    "year_pair_gate": "data/metadata/a04/annual_longitudinal_source_pair_gate_2017_2024_20261202.json",
+    "source_registry": "data/processed/mhlw/hospital_report_prefecture/annual_v1/source_registry.csv"
+  },
+  "independent_github_actions": {
+    "workflow": ".github/workflows/a04-longterm-2023-2024-definition-transition.yml",
+    "script": "scripts/research_management/audit_a04_longterm_2023_2024_definition_transition.py",
+    "run_id": 46841524618,
+    "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46841524618",
+    "conclusion": "success",
+    "qa_output_gate": "SOURCE_DEFINITION_AND_ACCOUNTING_PASS__TRANSITION_INTERPRETATION_HOLD",
+    "original_csv_sha256_checked": 2,
+    "national_five_category_sum_verified": 2,
+    "prefecture_five_category_sum_verified": 93,
+    "prefecture_five_category_sum_held_for_original_non_numeric": 1,
+    "held_region": {
+      "year": 2024,
+      "prefecture": "山形",
+      "component": "結核病床",
+      "original_symbol": "－",
+      "source_csv_token": "-"
+    },
+    "longterm_prefecture_numeric_verified": 94,
+    "care_relisted_2023_prefectures_numeric_verified": 40,
+    "care_relisted_2023_original_nonnumeric_not_imputed": 7,
+    "care_relisted_2023_nonnumeric_prefectures": [
+      "宮城",
+      "秋田",
+      "兵庫",
+      "奈良",
+      "島根",
+      "愛媛",
+      "沖縄"
+    ],
+    "national_care_relisted_subset_in_longterm_verified": 1,
+    "ledger_indicator_checks": 4,
+    "all_checks_passed": true
+  },
+  "scope_matrix": [
+    {
+      "variable_id": "hospital_beds_longterm_june",
+      "name": "療養病床",
+      "years": [
+        2023,
+        2024
+      ],
+      "state_2023": "NUMERIC_47_PREFECTURES_AND_NATIONAL",
+      "state_2024": "NUMERIC_47_PREFECTURES_AND_NATIONAL",
+      "definition": "CONTINUING_LEGAL_BED_CLASS",
+      "source_pair": "SAME_HOSPITAL_REPORT_JUNE_END_ELIGIBLE",
+      "compositional_invariance": "HOLD_NOT_PROVEN",
+      "interpretation": "DO_NOT_ATTRIBUTE_ALL_CHANGE_TO_CAPACITY"
+    },
+    {
+      "variable_id": "hospital_beds_nursingcare_relisted_june",
+      "name": "介護療養病床（再掲）",
+      "years": [
+        2023,
+        2024
+      ],
+      "state_2023": "NATIONAL_NUMERIC_AND_40_PREFECTURES_NUMERIC_PLUS_7_DASH",
+      "state_2024": "STRUCTURALLY_NOT_APPLICABLE_NO_COLUMN",
+      "definition": "RELISTED_WITHIN_LONGTERM_2023_ONLY",
+      "source_pair": "STOP_AFTER_2023_DO_NOT_ZERO_FILL",
+      "compositional_invariance": "NOT_APPLICABLE_TERMINATED",
+      "interpretation": "DO_NOT_ADD_TO_TOTAL"
+    },
+    {
+      "variable_id": "medical_facilities_hospital_longterm_beds_october",
+      "name": "医療施設調査：療養病床",
+      "years": [
+        2023,
+        2024
+      ],
+      "state_2023": "MEDICAL_FACILITIES_SURVEY_OCTOBER",
+      "state_2024": "MEDICAL_FACILITIES_SURVEY_OCTOBER",
+      "definition": "SEPARATE_SOURCE_FRAME_AND_REFERENCE_DATE",
+      "source_pair": "DO_NOT_MERGE_WITH_JUNE_HOSPITAL_REPORT",
+      "compositional_invariance": "HOLD",
+      "interpretation": "OCTOBER_FACILITIES_AND_JUNE_HOSPITAL_REPORT_ARE_NOT_SAME_STATISTIC"
+    }
+  ],
+  "gates": {
+    "source_legal_bed_class_2023_2024": "PRIMARY_DEFINITION_CONTINUITY_CONFIRMED",
+    "relisted_subcategory_inside_longterm_in_2023": "CONFIRMED",
+    "relisted_reporting_discontinued_in_2024": "STRUCTURAL_NOT_APPLICABLE",
+    "longterm_original_pair": "READY_DESCRIPTIVE_HOSPITAL_REPORT_JUNE_ONLY",
+    "capacity_or_causal_interpretation": "HOLD_CONVERSION_AND_COMPOSITION",
+    "medical_facilities_october_vs_hospital_report_june": "SEPARATE",
+    "national_five_bed_types_sum": "PASS_2_2",
+    "prefecture_five_bed_types_sum": "PASS_93_WITH_1_HOLD",
+    "original_dash_symbols": "PRESERVE_2023_CARE_7_AND_2024_TB_1",
+    "statistical_analysis_authorized": false
+  },
+  "provenance": {
+    "firecrawl_search_requested": true,
+    "firecrawl_search_outcome": "NOT_EXECUTED_INSUFFICIENT_CREDITS",
+    "alternative_retrieval": "web official MHLW PDFs plus page screenshots",
+    "original_csv_modified": false,
+    "missing_values_imputed": false,
+    "temporal_change_computed": false,
+    "regression_or_causal_inference": false
+  }
+}
