@@ -81,19 +81,21 @@ for year,table,ident,title in IDENTITIES:
   check(name is not None,f"{year}/{table} original worksheet found")
   if name is None:raise ValueError("unexpected original worksheet names "+str(wb.sheetnames[:8]))
   ws=wb[name]
-  header=str(ws["A1"].value or "")
-  if year==2020:
-   print("SOURCE_LAYOUT_DIAGNOSTIC",json.dumps({"year":year,"table":table,"id":ident,"header":header[:150],"sheet":name,"sheets":wb.sheetnames[:8],"top_rows":[[str(ws.cell(row=i,column=j).value)[:48] for j in range(1,17)] for i in range(1,20)]},ensure_ascii=False))
-  canon=lambda s:re.sub(r"\s|　","",s)
-  check(canon(header).startswith(str(table)) and canon(title) in canon(header),f"{year}/{table} official original table name and number match A1")
+  canon=lambda t:re.sub(r"\s|　","",t)
+  header=(str(ws["L2"].value or "")+str(ws["M2"].value or "") if table==135 else str(ws["N2"].value or "")+str(ws["O2"].value or "")) if year==2020 else str(ws["A1"].value or "")
+  check(canon(header).startswith(str(table)) and canon(title) in canon(header),f"{year}/{table} official source original header and number verified")
+  if not (canon(header).startswith(str(table)) and canon(title) in canon(header):
+   raise ValueError(f"{year}/{table} original title mismatch: {header[:100]}")
+  cols=({"main":"I","all":"F","later":"I"} if year==2020 else {"main":"F","all":"C","later":"C"})
+  places=({"all":10,"national":12,"public":13,"private":14} if year==2020 else OWN)
+  def v(col,row):return num(ws,col+str(row),year,table)
   cells={}
-  for owner,row in OWN.items():
+  for owner,row in places.items():
    if table==135:
-    cells[owner]={"main":num(ws,"F"+str(row),year,table),
-       "all_courses":num(ws,"C"+str(row),year,table),"source_main_cell":name+"!F"+str(row)}
+    cells[owner]={"main":v(cols["main"],row),"all_courses":v(cols["all"],row),"source_main_cell":name+"!"+cols["main"]+str(row)}
     check(cells[owner]["main"]<=cells[owner]["all_courses"],f"{year}/135/{owner} main subset of all courses")
    else:
-    cells[owner]={"later":num(ws,"C"+str(row),year,table),"source_later_cell":name+"!C"+str(row)}
+    cells[owner]={"later":v(cols["later"],row),"source_later_cell":name+"!"+cols["later"]+str(row)}
   for key in (("main","all_courses") if table==135 else ("later",)):
    check(cells["all"][key]==sum(cells[o][key] for o in ("national","public","private")),f"{year}/{table} {key} owner subtotals")
   source=RAW/f"{year}_school_basic_table_{table}_statInfId_{ident}_original.xlsx"
