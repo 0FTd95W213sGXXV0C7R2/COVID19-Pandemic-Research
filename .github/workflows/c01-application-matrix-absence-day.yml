@@ -1,0 +1,27 @@
+name: C01 application matrix absence-day inventory
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/c01-application-matrix-absence-day.yml'
+      - 'scripts/c01_mext_application_matrix_absence_day_inventory.py'
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl
+      - run: python scripts/c01_mext_application_matrix_absence_day_inventory.py
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -f data/metadata/c01/c01_mext_application_matrix_absence_day_full_inventory_20261202.json
+          git commit -m "C01: archive full application matrix inventory JST"
+          git pull --rebase origin main
+          git push origin HEAD:main
