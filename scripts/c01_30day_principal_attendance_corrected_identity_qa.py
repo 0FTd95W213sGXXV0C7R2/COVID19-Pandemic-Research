@@ -7,7 +7,7 @@ Never infer individual A/S/P joint distribution from school reason margins.
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from datetime import datetime
-import hashlib,json,csv,re
+import hashlib,json,csv,re,unicodedata
 import fitz
 ROOT=Path(__file__).resolve().parents[1]
 M=ROOT/"data/metadata/c01"
@@ -24,7 +24,7 @@ def check(ok,name):
  tests.append({"label":name,"passed":bool(ok)})
  if not ok:errors.append(name)
 def normalized(t):
- return re.sub(r"\s+","",t).replace("⽇","日").replace("⽋","欠").replace("⽣","生").replace("⻑","長")
+ return re.sub(r"\s+","",unicodedata.normalize("NFKC",t)).replace("⽇","日").replace("⽋","欠").replace("⽣","生").replace("⻑","長").replace("⽌","止")
 for p in (SOURCE_M,SOURCE_23,OLD,RULES):
  check(p.is_file(),"source provenance file exists: "+p.name)
 src=json.loads(SOURCE_M.read_text(encoding="utf-8"))
