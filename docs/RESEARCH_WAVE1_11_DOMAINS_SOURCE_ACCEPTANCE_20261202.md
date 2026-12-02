@@ -39,3 +39,9 @@
 ### P01・P02追加照合（日本時間 2026-12-02T15:18:20+09:00）
 
 [監査結果本文](docs/P01_P02_ORIGINAL_COLUMN_SOURCE_DEFINITION_GATE_20261202.md)・[機械可読QA台帳](../data/metadata/research_management/p01_p02_source_column_definition_gate_20261202.json)。**出典原列の定義と構造のみ照合、原データ補正0件、分析0件**。初期の11領域スコープと他領域HOLDは変更なし。
+
+### P01・P02：2020年政府公示と論文内ダミー変数族の追加監査（2026-12-02T15:24:01+09:00 JST）
+
+- [政府発出原文と47県対象区域の6時点監査](docs/P01_P02_2020_OFFICIAL_DECLARATION_SCOPE_AND_PAPER_DUMMY_GATE_20261202.md)を完了。対象数 **7→47→47→8→5→0**（5/4は対象区域を変えない期間延長）、原公示・内閣府白書と照合。2021年以降の全政策適用系列とは混同しない。
+- 原著[Watanabe・Yabu 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/)により、県別の適用期間、全国共通の発表翌日ステップダミー（開始2・解除3）、休校施行・休校発表が別概念であることを確認。**Excel原列10本への個別対応はHOLD**。
+- [追加機械可読台帳](../data/metadata/research_management/p01_p02_2020_official_declaration_dummy_gate_20261202.json)。既存17列の意味論HOLDは継続。原データ不変更、統計解析0件。
