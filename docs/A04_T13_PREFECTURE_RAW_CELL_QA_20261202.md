@@ -11,7 +11,7 @@ GitHubの病院報告都道府県編第13表について、2017～2024年の8原
 - GitHub Actions：[A04 T13 prefecture original-cell and source-hash QA](../.github/workflows/a04-t13-prefecture-cell-qa.yml)
 - 入力出典：[`source_registry.csv`](../data/processed/mhlw/hospital_report_prefecture/annual_v1/source_registry.csv)、[`national_comparison.csv`](../data/processed/mhlw/hospital_report_prefecture/annual_v1/national_comparison.csv)、[先行64系列年の定義台帳](../data/metadata/a04/annual_hospital_report_2017_2024_definition_gate_20261202.json)
 
-独立再計算スクリプトでは、ローカル原CSVの SHA-256 を出典台帳と照合した後、原表CSVの**3行目を見出し、4行目を全国、5～51行目を47都道府県**として読み取る。都道府県名称と順序を全年度で検証し、市区再掲は含めない。この監査本文・固定JSONはGitHubコネクタで取得した文字列を再走査して作成したものであり、**原CSVバイナリのSHA-256を今回のコネクタ処理では再計算していない**。それを検証するためにActionsを追加した。Actionsの成功は別途実行結果で確認する必要がある。
+独立再計算スクリプトでは、ローカル原CSVの SHA-256 を出典台帳と照合した後、原表CSVの**3行目を見出し、4行目を全国、5～51行目を47都道府県**として読み取る。都道府県名称と順序を全年度で検証し、市区再掲は含めない。この監査本文・固定JSONはGitHubコネクタで取得した文字列を再走査して作成したものであり、**原CSVバイナリのSHA-256を今回のコネクタ処理では再計算していない**。それを検証するためにActionsを追加した。**2026年12月2日14:02:58 JSTに独立QAが成功**（run [46814200046](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46814200046)、実行コミット `b6d92c6b2b4230930c2d1c0fdbdbe52fd774321d`）。この実行では実ファイルからの8原CSVのSHA-256再計算・既存出典台帳との一致、47都道府県原値、56系列年の期待件数、全国値の比較、病床内訳の検算を実施し、全ステップ成功。証拠アーティファクト `a04-t13-prefecture-qa`（artifact ID 15572975428）も生成済み。
 
 ## 結果
 
@@ -70,3 +70,7 @@ GitHubの病院報告都道府県編第13表について、2017～2024年の8原
 原データの差し替え、統計推定、人口分母結合、経時変化率の計算、統計解析は実施していない。
 
 **判定：原数値と原行位置QA PASS（52系列年）／非数値3系列年HOLD／制度廃止1系列年NA／時系列の統計解析未許可。**
+
+
+## 最終検証記録
+更新日時（日本時間）：2026-12-02T14:03:59+09:00。GitHub Actions 成功実行 46814200046 を照合し、監査台帳へ結果を追記。原資料・欠測原記号・分析許可状態は変更していない。
