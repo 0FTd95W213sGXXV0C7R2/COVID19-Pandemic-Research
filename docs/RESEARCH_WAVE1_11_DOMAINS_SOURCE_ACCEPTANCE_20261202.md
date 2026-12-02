@@ -67,3 +67,7 @@
 - 京都府の`emerg_end`が2020年5月15日に1になるのは**両版共通**。2020年5月15～21日の7セルが、京都府の5月21日解除発表および原著本文と矛盾する問題は、版変更に起因しない。
 - [新規監査報告](P02_FIGSHARE_V1_V2_AUTHOR_SOURCE_PROVENANCE_20261202.md)／[詳細JSON](../data/metadata/p02/p02_figshare_version1_vs_version2_cell_provenance_20261202.json)／[v1/v2照合実行成功](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46827900502)。既存`p02_figshare_v1_schema_integrity_20261201.json`というファイル名は過去に付与された名称であり、検査対象の保管原Excelの実体はv2。歴史的ファイルを削除・改名せず、**この新しい出典版台帳を優先する**。
 - 原著Fig.5の都道府県別47日付を全て図像検証したわけではない。既存17列意味論HOLD、P01/P02結合禁止、統計解析未許可、原本変更0を継続。
+
+### P02追補：2020年6月1日公立学校全面再開率と原著`close_end`の定義乖離（記録JST 2026-12-02T16:05:29+09:00）
+
+[文科省公式・6月1日12時学校再開状況（6月4日修正版）](https://www.mext.go.jp/content/20200603-mxt_kouhou01-000004520_4.pdf)の県別公立学校8学校種×47県=376セル（原文`－`83セルを欠測として保持）を独立検証。全国国公私立の再開98%は**通常全面再開・短縮授業・分散登校の合計**、公立学校の通常時間割全面再開は55%。著者Figshareの`close_end`初回1が6月1日である県は22県だが、同日の公立小学校通常全面再開率は北海道73%、東京都1%、京都府32%、大阪府0%と異なる。`close_end=1`を県内全学校通常再開とは解釈禁止。公的調査の0%表示は丸め値であり厳密0校を意味するとは限らない。47県×8学校種の[原表JSON](../data/metadata/p02/p02_47_prefecture_mext_20200601_full_reopening_source_definitions_20261202.json)と[監査報告](docs/P02_47_PREFECTURE_MEXT_20200601_SCHOOL_REOPEN_DEFINITION_20261202.md)を保存。原本変更0、統計解析0、17列意味論HOLD維持。
