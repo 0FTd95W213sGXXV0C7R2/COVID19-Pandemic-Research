@@ -42,6 +42,10 @@ TEMPLATES = [
     ("emergency_announcement_end_2020_05_21_next_day", "Watanabe-Yabu §4.3.2 / §5.1"),
     ("emergency_announcement_end_2020_05_25_next_day", "Watanabe-Yabu §4.3.2 / §5.1"),
     ("school_announcement_2020_02_27_next_day_except_hokkaido", "Watanabe-Yabu §4.3.1; sensitivity only, original raw mapping unresolved"),
+    ("emergency_prefecture_first_start_cumulative_next_day", "2020 official government initial coverage of 7 then 47; shifted one day (row-level candidate)"),
+    ("emergency_prefecture_first_release_cumulative_next_day", "2020 official government 39+3+5 releases; shifted one day (row-level candidate)"),
+    ("school_prefecture_start_hokkaido_feb27_other_mar2", "Watanabe-Yabu §4.3.1; Hokkaido starts Feb 27, other prefectures Mar 2"),
+    ("school_announcement_hokkaido_feb27_other_feb28", "Watanabe-Yabu §4.3.1; Hokkaido announced Feb 26, national announced Feb 27"),
 ]
 ENGLISH_TO_JAPANESE = dict(zip(ENGLISH_PREFECTURES, [
     "北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県",
@@ -129,6 +133,17 @@ def build_templates(records):
     if [len(z) for z in source_sets] != [7, 47, 47, 8, 5, 0]:
         raise ValueError("Source region sizes inconsistent")
     templates = {name: [] for name, _ in TEMPLATES}
+    first_started = {}
+    first_released = {}
+    before = set()
+    for announcement_day, current in zip(source_dates, source_sets):
+        for pref in current - before:
+            first_started.setdefault(pref, announcement_day + timedelta(days=1))
+        for pref in before - current:
+            first_released.setdefault(pref, announcement_day + timedelta(days=1))
+        before = current
+    if len(first_started) != 47 or len(first_released) != 47:
+        raise ValueError("Official starting/ending prefecture sets fail coverage")
     starts_ends = [
         ("emergency_announcement_start_2020_04_07_next_day", date(2020, 4, 8)),
         ("emergency_announcement_start_2020_04_16_next_day", date(2020, 4, 17)),
@@ -149,6 +164,18 @@ def build_templates(records):
             templates[name].append(int(dt >= first_day))
         templates["school_announcement_2020_02_27_next_day_except_hokkaido"].append(
             int(dt >= date(2020, 2, 28) and jp != "北海道")
+        )
+        templates["emergency_prefecture_first_start_cumulative_next_day"].append(
+            int(dt >= first_started[jp])
+        )
+        templates["emergency_prefecture_first_release_cumulative_next_day"].append(
+            int(dt >= first_released[jp])
+        )
+        templates["school_prefecture_start_hokkaido_feb27_other_mar2"].append(
+            int(dt >= (date(2020, 2, 27) if jp == "北海道" else date(2020, 3, 2)))
+        )
+        templates["school_announcement_hokkaido_feb27_other_feb28"].append(
+            int(dt >= (date(2020, 2, 27) if jp == "北海道" else date(2020, 2, 28)))
         )
     return templates
 
@@ -183,7 +210,31 @@ def main():
             day for j, (day, count) in enumerate(counts.items())
             if j > 0 and count != list(counts.values())[j - 1]
         ]
+        source_mismatch_by_pref = {}
+        source_event_comparison = []
+        focus_template = {
+            "emerg_start": "emergency_prefecture_first_start_cumulative_next_day",
+            "emerg_end": "emergency_prefecture_first_release_cumulative_next_day",
+            "close_start": "school_prefecture_start_hokkaido_feb27_other_mar2",
+            "close_starta": "school_announcement_hokkaido_feb27_other_feb28",
+        }.get(col)
+        if focus_template:
+            disagreements = defaultdict(list)
+            for index, (dt, _english, jp, _row) in enumerate(records):
+                if vals[index] != templates[focus_template][index]:
+                    disagreements[jp].append(dt.isoformat())
+            source_mismatch_by_pref = {
+                name: {"disagreeing_source_rows": len(ds), "first_date": ds[0], "last_date": ds[-1]}
+                for name, ds in sorted(disagreements.items())
+            }
+            source_event_comparison.append({
+                "source_template": focus_template,
+                "total_disagreements": sum(len(ds) for ds in disagreements.values()),
+                "prefectures_with_disagreements": len(disagreements),
+                "disagreeing_prefectures": source_mismatch_by_pref,
+            })
         qa = {
+            "source_event_comparison_by_prefecture": source_event_comparison,
             "raw_field": col,
             "original_values": dict(sorted(observed_unique.items())),
             "all_cells_binary_0_1": binary_valid,
@@ -214,6 +265,8 @@ def main():
         "official_notice_source": "https://www.caicm.go.jp/citizen/corona/emergency.html",
         "government_snapshot_register": str(PRIOR),
         "original_paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/",
+        "additional_official_hokkaido_school_announcement": "https://www.pref.hokkaido.lg.jp/ss/tkk/hodo/pressconference/r1/r20226gpc.html",
+        "additional_official_japanese_national_school_announcement": "https://japan.kantei.go.jp/98_abe/actions/202002/_00042.html",
         "schema_rows": len(records),
         "prefectures": 47,
         "dates": 175,
@@ -265,6 +318,23 @@ def main():
         "**注意：完全一致は必要なセル一致確認の一段階であり、著者がその列に与えた定義の直接証明にはならない。**",
         "",
         f"検査結果と日別1セル数の変化日は[機械可読JSON](../{OUT.as_posix()})に記録。",
+        "",
+        "## 原公示・原著の県別割当てと、原表で異なる行",
+        "",
+        "単なる全国共通ステップだけでなく、県別緊急事態適用開始、解除、および北海道が先行する学校休校の2種類の県別テンプレートを追加した。"
+        "原著の定義：[PLOS ONE §4.3](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/)、"
+        "北海道の学校休業：[北海道庁2020年2月26日知事会見](https://www.pref.hokkaido.lg.jp/ss/tkk/hodo/pressconference/r1/r20226gpc.html)、"
+        "全国休業要請：[首相官邸2020年2月27日](https://japan.kantei.go.jp/98_abe/actions/202002/_00042.html)。",
+        "",
+        "| 原列 | 原著・政府の対象県/日付との不一致セル | 不一致がある都道府県 |",
+        "|---|---:|---|",
+        *[
+            f"| {q['raw_field']} | {item['total_disagreements']} | {', '.join(item['disagreeing_prefectures']) or 'なし'} |"
+            for q in assessments
+            for item in q['source_event_comparison_by_prefecture']
+        ],
+        "",
+        "**一致が確認されても意味の原典が確定したと認定しない。** 特に原著では政策施行と発表による情報効果の基準日が異なり、県別の発出翌日という操作的定義と公示当日の法的効力を同一視しない。",
         "",
         "## 次工程の停止条件",
         "",
