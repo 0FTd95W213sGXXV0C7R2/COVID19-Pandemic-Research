@@ -156,8 +156,11 @@ def main():
             "equal_original_source_date_by_image":exact,
             "independent_figure_date_verified":bool(dates) and all(exact.values()) and len(dates)==len(good)})
     agreeing=sum(x["independent_figure_date_verified"] for x in comparisons)
-    cross_render_agree=sum(len(set(x["published_fig5_image_pixel_derived_dates"].values()))==1
-              for x in comparisons) if len(good)==2 else None
+    cross_render_agree=sum(
+        len(set(x["published_fig5_image_pixel_derived_dates"].values()))==1
+        and all(v is not None for v in x["published_fig5_image_pixel_derived_dates"].values())
+        for x in comparisons
+    ) if len(good)==2 else None
     success=agreeing==47 and len(good)==2 and cross_render_agree==47
     out={
       "schema":"p02_published_fig5_original_pixels_vs_original_figshare_school_closure_by_prefecture_v1",
@@ -178,6 +181,10 @@ def main():
         "image_pixel_47_date_matches_original_source_count":agreeing,
         "plos_and_nih_fig5_pixel_date_agreement_count":cross_render_agree,
         "all_47_date_matches_figure_pixels_and_source":success,
+        "published_fig5_two_images_valid_pixel_date_read_count":sum(
+            all(v is not None for v in x["published_fig5_image_pixel_derived_dates"].values())
+            for x in comparisons),
+        "calibration_holds_are_not_evidence_of_disagreement":True,
         "original_source_cells_modified":0,
         "original_published_image_redistributed":False,
         "independent_school_administrative_reopening_dates_verified":False,
@@ -196,8 +203,8 @@ def main():
            "",
            "- 原著[Fig.5](https://doi.org/10.1371/journal.pone.0252468.g005)のPLOS公式画像とNIH PMC掲載同一原図の画素をそれぞれ検査。公表図や画像ファイルをGitHubに再配布しない。",
            "- 検査方法：図の都道府県47列の灰色休校帯→白への境界を画素で取得。日付変換用の2アンカーには原論文本文に記載された最速4月6日・最遅6月1日を用い、元Excelの日付は校正に使わない。",
-           "- 掲載原図2版の独立画像処理による一致："+str(cross_render_agree)+"/47県（Noneは片方の取得に失敗した場合）。",
-           "- 出版社原図画素推定とFigshare原Excel原値が両画像で一致："+str(agreeing)+"/47県。",
+           "- 掲載原図2版で**有効に読み取れた日付の一致**："+str(cross_render_agree)+"/47県。画像の座標校正がHOLDの場合、0は不一致ではなく**未検証**を意味する。",
+           "- 出版社原図画素推定とFigshare原Excel原値を**確定照合できた県**："+str(agreeing)+"/47県。未読の県を不一致として集計しない。",
            "- 図像日付全47件の厳密照合："+("PASS。ただし図の列等間隔・公表本文2日付を図上校正に用いたことを明記。" if success else "HOLD。画像処理のズレ・図画像上の読み取り条件の可能性があり、未一致を恣意的修正しない。"),
            "- 出典図とデータ原値が合った場合でも**行政的な実際の学校再開日と同一**とは認定しない。著者コードブック未確認・17列意味論HOLD、統計解析未許可は変えない。",
            "",
@@ -207,7 +214,7 @@ def main():
            "|---|---|---|---|---|"]
     for row in comparisons:
         r=row["published_fig5_image_pixel_derived_dates"]
-        lines.append("| "+row["prefecture_jp"]+" | "+row["original_figshare_v2_close_end_first_1"]+" | "+str(r.get("plos_original") or "未読")+" | "+str(r.get("pmc_original_mirror") or "未読")+" | "+("yes" if row["independent_figure_date_verified"] else "NO/HOLD")+" |")
+        lines.append("| "+row["prefecture_jp"]+" | "+row["original_figshare_v2_close_end_first_1"]+" | "+str(r.get("plos_original") or "未読")+" | "+str(r.get("pmc_original_mirror") or "未読")+" | "+("確認一致" if row["independent_figure_date_verified"] else "未検証HOLD")+" |")
     lines.extend(["","## 注意事項・原資料",
        "- 原著Fig5画像／本文：https://journals.plos.org/plosone/article/figure?id=10.1371/journal.pone.0252468.g005",
        "- NIH PMC原著図：https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/figure/pone.0252468.g005/",
