@@ -1,0 +1,223 @@
+{
+  "schema": "C01_corrected_principal_attended_days_2017_2024_v2",
+  "recorded_at_jst": "2026-12-02T13:08:42+09:00",
+  "passed": true,
+  "status": "PASS_CORRECTED_A_PLUS_P_VS_A_PLUS_S_PLUS_P__BRIDGE_HOLD",
+  "checks": 39,
+  "errors": [],
+  "official_originals": [
+    {
+      "key": "osaka_2019_2020_form_change",
+      "year": 2020,
+      "url": "https://www.pref.osaka.lg.jp/documents/25823/03_bessi3_02_3757_1.pdf",
+      "sha256": "4529de2d9ad98870d51972c9807cb76780f58a75bbb75dcedfc04f3ce9fdc1b6",
+      "archive": "data/raw/education/c01/original_survey_instruments_2020_2022/FY2020_osaka_2019_2020_form_change.pdf",
+      "pages": 22,
+      "principal_attendance_pdf_pages_1based": [
+        10,
+        11,
+        14,
+        15
+      ],
+      "S_term_present": true
+    },
+    {
+      "key": "osaka_instruction_04",
+      "year": 2021,
+      "url": "https://www.pref.osaka.lg.jp/documents/25829/05_bettenn_03_3089.pdf",
+      "sha256": "8a1e9aa4cf66d4a3a6d696374fde3a7112ffda22a364c75f9101ca2df66ed72b",
+      "archive": "data/raw/education/c01/original_survey_instruments_2020_2022/FY2021_osaka_instruction_04.pdf",
+      "pages": 4,
+      "principal_attendance_pdf_pages_1based": [
+        1,
+        3
+      ],
+      "S_term_present": true
+    },
+    {
+      "key": "mie_school_form_2022",
+      "year": 2022,
+      "url": "https://www.pref.mie.lg.jp/common/content/001088739.pdf",
+      "sha256": "c7b85d1b539b319514942d22853d34bb12b26287560800d89bdc7fffe95e3543",
+      "archive": "data/raw/education/c01/original_survey_instruments_2020_2022/FY2022_mie_school_form_2022.pdf",
+      "pages": 24,
+      "principal_attendance_pdf_pages_1based": [
+        14,
+        18
+      ],
+      "S_term_present": true
+    }
+  ],
+  "national_originals": [
+    {
+      "year": 2022,
+      "url": "https://www.mext.go.jp/content/20231004-mxt_jidou01-100002753_1.pdf",
+      "sha256": "ad51185e4447591c80be5d04212a59ab06a8732f9a1a93714a3638a6fda1291e",
+      "relevant_footnote_pages": [
+        69,
+        100
+      ]
+    },
+    {
+      "year": 2023,
+      "url": "https://www.mext.go.jp/content/20241031-mxt_jidou02-100002753_1_2.pdf",
+      "sha256": "f424146dff30a15352d4dce405546be421e0b42fe4e5abab20c2643ca7ed5de4",
+      "relevant_footnote_pages": [
+        71,
+        101
+      ]
+    }
+  ],
+  "corrected_formula": {
+    "A": "official absence days",
+    "S": "suspension/bereavement etc days",
+    "P": "principal treated as attended days in school register remarks, never double count",
+    "B": "indicator[A+P>=30]",
+    "C": "indicator[A+S+P>=30]",
+    "bridge": "indicator[A+P<30 and A+S+P>=30]",
+    "identity": "C=B+bridge when individual source universe and mutually disjoint nonnegative days align"
+  },
+  "year_decisions": [
+    {
+      "fiscal_year": 2017,
+      "regime": "ABSENCE_PLUS_P",
+      "selection": "A+P>=30",
+      "legacy_counterfactual": "A+P>=30",
+      "bridge": "NOT_APPLICABLE",
+      "person_day_joint_distribution": "UNVERIFIED",
+      "adjusted_absence_numerator": "HOLD",
+      "year_comparison": "HOLD",
+      "causality": "HOLD"
+    },
+    {
+      "fiscal_year": 2018,
+      "regime": "ABSENCE_PLUS_P",
+      "selection": "A+P>=30",
+      "legacy_counterfactual": "A+P>=30",
+      "bridge": "NOT_APPLICABLE",
+      "person_day_joint_distribution": "UNVERIFIED",
+      "adjusted_absence_numerator": "HOLD",
+      "year_comparison": "HOLD",
+      "causality": "HOLD"
+    },
+    {
+      "fiscal_year": 2019,
+      "regime": "ABSENCE_PLUS_P",
+      "selection": "A+P>=30",
+      "legacy_counterfactual": "A+P>=30",
+      "bridge": "NOT_APPLICABLE",
+      "person_day_joint_distribution": "UNVERIFIED",
+      "adjusted_absence_numerator": "HOLD",
+      "year_comparison": "HOLD",
+      "causality": "HOLD"
+    },
+    {
+      "fiscal_year": 2020,
+      "regime": "COVID_COMBINED_PLUS_P",
+      "selection": "A+S+P>=30",
+      "legacy_counterfactual": "A+P>=30",
+      "bridge": "A+P<30 and A+S+P>=30",
+      "person_day_joint_distribution": "UNVERIFIED",
+      "adjusted_absence_numerator": "HOLD",
+      "year_comparison": "HOLD",
+      "causality": "HOLD"
+    },
+    {
+      "fiscal_year": 2021,
+      "regime": "COVID_COMBINED_PLUS_P",
+      "selection": "A+S+P>=30",
+      "legacy_counterfactual": "A+P>=30",
+      "bridge": "A+P<30 and A+S+P>=30",
+      "person_day_joint_distribution": "UNVERIFIED",
+      "adjusted_absence_numerator": "HOLD",
+      "year_comparison": "HOLD",
+      "causality": "HOLD"
+    },
+    {
+      "fiscal_year": 2022,
+      "regime": "COVID_COMBINED_PLUS_P",
+      "selection": "A+S+P>=30",
+      "legacy_counterfactual": "A+P>=30",
+      "bridge": "A+P<30 and A+S+P>=30",
+      "person_day_joint_distribution": "UNVERIFIED",
+      "adjusted_absence_numerator": "HOLD",
+      "year_comparison": "HOLD",
+      "causality": "HOLD"
+    },
+    {
+      "fiscal_year": 2023,
+      "regime": "ABSENCE_PLUS_P",
+      "selection": "A+P>=30",
+      "legacy_counterfactual": "A+P>=30",
+      "bridge": "NOT_APPLICABLE",
+      "person_day_joint_distribution": "UNVERIFIED",
+      "adjusted_absence_numerator": "HOLD",
+      "year_comparison": "HOLD",
+      "causality": "HOLD"
+    },
+    {
+      "fiscal_year": 2024,
+      "regime": "ABSENCE_PLUS_P",
+      "selection": "A+P>=30",
+      "legacy_counterfactual": "A+P>=30",
+      "bridge": "NOT_APPLICABLE",
+      "person_day_joint_distribution": "UNVERIFIED",
+      "adjusted_absence_numerator": "HOLD",
+      "year_comparison": "HOLD",
+      "causality": "HOLD"
+    }
+  ],
+  "non_empirical_algebra_tests": [
+    {
+      "A": 20,
+      "S": 5,
+      "P": 10,
+      "B": true,
+      "C": true,
+      "bridge": false
+    },
+    {
+      "A": 20,
+      "S": 10,
+      "P": 0,
+      "B": false,
+      "C": true,
+      "bridge": true
+    },
+    {
+      "A": 20,
+      "S": 2,
+      "P": 10,
+      "B": true,
+      "C": true,
+      "bridge": false
+    },
+    {
+      "A": 15,
+      "S": 5,
+      "P": 0,
+      "B": false,
+      "C": false,
+      "bridge": false
+    },
+    {
+      "A": 40,
+      "S": 0,
+      "P": 0,
+      "B": true,
+      "C": true,
+      "bridge": false
+    }
+  ],
+  "supersedes_model_only": [
+    "data/metadata/c01/c01_fy2017_2024_30day_threshold_adjustability_identifiability_gate_20261202.json",
+    "docs/C01_FY2017_2024_COVID_30DAY_THRESHOLD_REASON_IDENTIFIABILITY_20261202.md"
+  ],
+  "original_hash_integrity_still_valid": true,
+  "earlier_A_ge30_comparison": "REJECTED_OMITS_P",
+  "earlier_A_lt30_A_plus_S_ge30_bridge": "REJECTED_OMITS_P",
+  "person_level_A_S_P_joint_data": "NOT_VERIFIED",
+  "school_reason_marginals_not_joint_day_data": true,
+  "rates_trends_causal": "HOLD",
+  "restricted_microdata_downloaded": false
+}
