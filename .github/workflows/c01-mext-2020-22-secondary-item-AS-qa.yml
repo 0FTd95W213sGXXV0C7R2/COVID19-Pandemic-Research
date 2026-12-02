@@ -1,0 +1,50 @@
+name: C01 MEXT FY2020-2022 secondary-use item source cell and A/S audit
+on:
+  push:
+    paths:
+      - scripts/c01_mext_2020_2022_secondary_request_AS_source_qa.py
+      - .github/workflows/c01-mext-2020-22-secondary-item-AS-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-2020-22-mext-application-grid-cells
+  cancel-in-progress: false
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install XLSX original cell analysis dependency
+        run: python -m pip install --quiet openpyxl
+      - name: Recheck archived government XLSX SHA256 and every C01 annual request item
+        run: python scripts/c01_mext_2020_2022_secondary_request_AS_source_qa.py
+      - name: Save machine-auditable original source cell inventory and JST record
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_mext_fy2020_2022_original_application_AS_field_gate_20261202.json data/metadata/c01/c01_mext_fy2020_2022_original_application_AS_year_cells_20261202.csv docs/C01_MEXT_FY2020_2022_ORIGINAL_REQUEST_APPLICATION_A_S_DAY_FIELDS_20261202.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): cross-check 2020-22 MEXT application grid A/S day-field identifiability'
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 2
+            done
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: c01-mext-2020-22-source-application-QA-errors
+          if-no-files-found: ignore
+          path: |
+            data/metadata/c01/c01_mext_fy2020_2022_original_application_AS_field_gate_20261202.json
+            docs/C01_MEXT_FY2020_2022_ORIGINAL_REQUEST_APPLICATION_A_S_DAY_FIELDS_20261202.md
