@@ -42,6 +42,12 @@ VERSIONS = {
     }
 }
 EXISTING_SHA256 = "d89ba8080b798d26c3eb7a189d76453713c8cddea2e7612395e78a0320194f61"
+# Publisher v1 names corrected in v2; a mapping is candidate until every cell is checked.
+V1_TO_V2_RENAMED_FIELDS = {
+    "volantary": "stayhome",
+    "infec": "infections",
+    "infec_total": "infectons_total"
+}
 FIELDS = [
     "emerg_start", "emerg_end", "close_start", "close_starta", "close_end",
     "emerg_start1", "emerg_start2", "emerg_end1", "emerg_end2", "emerg_end3"
@@ -152,6 +158,25 @@ def main():
                         for f in differences
                     ]
                 })
+    renamed_field_comparison=[]
+    renamed_all_equal=True
+    for f1,f2 in V1_TO_V2_RENAMED_FIELDS.items():
+        if f1 not in p1["header"] or f2 not in p2["header"]:
+            raise RuntimeError("Expected original author v1/v2 renamed field absent: "+f1+"->"+f2)
+        n_unequal=sum(p1["rows"][key][f1] != p2["rows"][key][f2] for key in common)
+        renamed_field_comparison.append({
+            "version1_header":f1, "version2_header":f2,
+            "common_prefecture_dates_compared":len(common),
+            "unequal_values":n_unequal,
+            "all_original_cell_values_equal":n_unequal==0
+        })
+        renamed_all_equal &= (n_unequal==0)
+    logical_all_20_equal = (
+        len(shared_fields)==17 and len(renamed_field_comparison)==3
+        and changed_cells==0 and renamed_all_equal
+        and len(common)==8225 and not first_only and not second_only
+        and len(p1["header"])==len(p2["header"])==20
+    )
     kyoto={}
     for name,rows in (("v1",p1.get("rows",{})),("v2",p2.get("rows",{}))):
         kyoto[name]={f:timeline(rows,"Kyoto",f) for f in ("emerg_end","close_end")}
@@ -186,7 +211,10 @@ def main():
             "different_cells_by_column":dict(sorted(changed_fields.items())),
             "different_policy_cells_by_column":dict(sorted(policy_diff.items())),
             "different_rows_by_prefecture":dict(sorted(change_pref.items())),
-            "first_30_changed_row_examples":changed_examples
+            "first_30_changed_row_examples":changed_examples,
+            "renamed_fields_v1_to_v2":renamed_field_comparison,
+            "all_20_logically_corresponding_source_fields_identical_on_all_8225_rows":logical_all_20_equal,
+            "values_all_20_columns_equal_under_exact_3_field_rename":logical_all_20_equal
         },
         "kyoto_source_fields":kyoto,
         "policy_and_analysis_gates":{
@@ -227,15 +255,16 @@ def main():
         "|---|---|---|",
         "| ファイルID | 28140714 | 28166295 |",
         "| バイト数 | "+str(props["v1"]["bytes"])+" | "+str(props["v2"]["bytes"])+" |",
-        "| MD5 | \`"+props["v1"]["md5"]+"\` | \`"+props["v2"]["md5"]+"\` |",
-        "| SHA-256 | \`"+props["v1"]["sha256"]+"\` | \`"+props["v2"]["sha256"]+"\` |",
+        "| MD5 | `"+props["v1"]["md5"]+"` | `"+props["v2"]["md5"]+"` |",
+        "| SHA-256 | `"+props["v1"]["sha256"]+"` | `"+props["v2"]["sha256"]+"` |",
         "| GitHub原Excelとの全バイト一致 | "+("はい" if embedded_identical_to_official_v1 else "いいえ")+" | "+("はい" if embedded_identical_to_official_v2 else "いいえ")+" |",
         "",
         "## 20列・全行差分監査（政策アウトカム解析ではない）",
         "",
         "- 共通日付×都道府県キー："+str(len(common))+"組。v1のみ："+str(len(first_only))+"組、v2のみ："+str(len(second_only))+"組。",
         "- 共通する列："+str(len(shared_fields))+"。片方のみの列：v1="+str(sorted(fields1-fields2))+"、v2="+str(sorted(fields2-fields1))+"。",
-        "- v1/v2で異なる原表セル："+str(changed_cells)+"セル、何らかの差異がある原表行："+str(changed_rows)+"行。",
+        "- v1/v2で同名17列における異なる原表セル："+str(changed_cells)+"セル、何らかの差異がある原表行："+str(changed_rows)+"行。",
+        "- **改名された3列の対応値も全8,225行で検証済み**。20の論理対応列で全セル一致＝"+("はい" if logical_all_20_equal else "いいえ")+"。",
         "",
         "### 原著政策・学校の原列10項目のv1/v2差異セル数",
         "",
@@ -243,6 +272,16 @@ def main():
         "|---|---:|",
     ]
     lines.extend(f"| {field} | {policy_diff[field]} |" for field in FIELDS)
+    lines.extend([
+        "",
+        "### v1からv2で改名された3列（列名が異なるため同名共通17列とは別に照合）",
+        "",
+        "| v1原列 | v2原列 | 共通キーでの値の差異セル数 |",
+        "|---|---|---:|"
+    ])
+    for z in renamed_field_comparison:
+        lines.append("| "+z["version1_header"]+" | "+z["version2_header"]+
+                     " | "+str(z["unequal_values"])+" |")
     lines.extend([
         "",
         "### その他の差異がある原列",
@@ -281,6 +320,8 @@ def main():
                  "repo_is_official_v1":embedded_identical_to_official_v1,
                  "v1_v2_differing_rows":changed_rows,"v1_v2_differing_cells":changed_cells,
                  "policy_fields_diff":dict(sorted(policy_diff.items())),
+                 "renamed_3_fields_all_equal":renamed_all_equal,
+                 "all_20_corresponding_values_identical":logical_all_20_equal,
                  "kyoto_emerg_end_v1":kyoto["v1"]["emerg_end"]["first_one"],
                  "kyoto_emerg_end_v2":kyoto["v2"]["emerg_end"]["first_one"],
                  "no_outcomes_analysis":True},ensure_ascii=False))
