@@ -18,7 +18,7 @@ J=datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
 JSON=M/"c01_fy2017_2019_highschool_135_185_original_denominator_20261202.json"
 CSV=M/"c01_fy2017_2019_highschool_135_185_original_denominator_20261202.csv"
 DOC=R/"docs/C01_FY2017_2019_HIGH_SCHOOL_DENOMINATOR_ORIGINAL_135_185_20261202.md"
-IDENTITIES=[(2017,135,"000031656765","学年別生徒数"),(2017,185,"000031656814","後期課程の学年別生徒数"),(2018,135,"000031776450","学年別生徒数"),(2018,185,"000031776500","後期課程の学年別生徒数"),(2019,135,"000031893809","学年別生徒数"),(2019,185,"000031893860","後期課程の学年別生徒数")]
+IDENTITIES=[(2017,135,"000031656766","学年別生徒数"),(2017,185,"000031656815","後期課程の学年別生徒数"),(2018,135,"000031776451","学年別生徒数"),(2018,185,"000031776500","後期課程の学年別生徒数"),(2019,135,"000031893810","学年別生徒数"),(2019,185,"000031893860","後期課程の学年別生徒数")]
 # These are six individually linked official file IDs, verified against e-Stat
 # FY2017-19 dated listings. Never infer IDs from numeric adjacency.
 
@@ -69,8 +69,8 @@ for year,table,ident,title in IDENTITIES:
   check(canon(header).startswith(str(table)) and canon(title) in canon(header),f"{year}/{table} official source original header and number verified")
   if not (canon(header).startswith(str(table)) and canon(title) in canon(header)):
    raise ValueError(f"{year}/{table} original title mismatch: {header[:100]}")
-  cols=({"main":"I","all":"F","later":"I"} if year==2020 else {"main":"F","all":"C","later":"C"})
-  places=({"all":10,"national":12,"public":13,"private":14} if year==2020 else OWN)
+  cols=({"main":"I","all":"F","later":"I"} if year<=2019 else {"main":"F","all":"C","later":"C"})
+  places=({"all":10,"national":12,"public":13,"private":14} if year<=2019 else OWN)
   def v(col,row):return num(ws,col+str(row),year,table)
   cells={}
   for owner,row in places.items():
