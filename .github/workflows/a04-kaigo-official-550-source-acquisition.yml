@@ -1,0 +1,56 @@
+name: A04 MHLW official 550 care medical institute 2024 June source acquisition
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/research_management/audit_a04_kaigo_open_data_550_sources.py'
+      - '.github/workflows/a04-kaigo-official-550-source-acquisition.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: a04-kaigo-official-550-source-acquisition
+  cancel-in-progress: false
+
+jobs:
+  acquire-and-source-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check source-audit Python compiles
+        run: python -m py_compile scripts/research_management/audit_a04_kaigo_open_data_550_sources.py
+      - name: Download official public MHLW 550 archives and verify source CSV
+        id: acquire
+        continue-on-error: true
+        run: python scripts/research_management/audit_a04_kaigo_open_data_550_sources.py
+      - name: Preserve original official ZIP and source manifest as CI artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a04-mhlw-care-medical-institute-550-source-audit
+          path: |
+            artifacts/a04_kaigo_open_data_550_20261202/
+            data/metadata/a04/a04_kaigo_open_data_550_source_acquisition_20261202.json
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Persist only independently checked source rows and documented provenance
+        if: steps.acquire.outcome == 'success' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name research-audit-bot
+          git config user.email research-audit-bot@users.noreply.github.com
+          git add -f data/metadata/a04/a04_kaigo_open_data_550_source_acquisition_20261202.json
+          git add -f data/raw/mhlw/care_information_publication_550/
+          git diff --cached --quiet && exit 0
+          git commit -m "data(a04): persist checked official MHLW care medical institution 550 June-2024 source and provenance"
+          git push origin HEAD:main
+      - name: Fail when required 2024 June official source was not acquired
+        if: steps.acquire.outcome != 'success'
+        run: |
+          echo "HOLD: official June-2024 MHLW 550 source could not be verified and will not be committed"
+          exit 1
