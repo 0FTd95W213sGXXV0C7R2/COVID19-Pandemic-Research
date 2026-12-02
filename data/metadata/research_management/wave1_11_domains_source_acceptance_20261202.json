@@ -9,9 +9,9 @@
       "id": "P01",
       "name": "政策強度",
       "previous_source_state": "DATA_QA",
-      "pre_analysis_gate": "INDEX_SEMANTICS_HOLD",
-      "unresolved_scope": "全国4指数の2023年59日欠測、地域適用・拘束力・遵守の別概念",
-      "minimum_public_data_reuse": "全国政策スコアと地域政策日付を別管理し未確認時間は保留",
+      "pre_analysis_gate": "INDEX_COMPOSITION_VERIFIED_APPLICATION_HOLD",
+      "unresolved_scope": "OxCGRT4指数を公式コードブックで構成9/16/14/2項目に照合。2020～22は1096日観測、2023年1/1～2/28は4指数とも59日欠測。NAT_TOTALの都道府県適用・法律/罰則・遵守との同一視は禁止。_AverageのJPN日別加重/単純代替方式は別途未確認。",
+      "minimum_public_data_reuse": "公式コードブックが定義する全国4指数の出典付き記述のみ。2023年59日を補間しない。自治体の強制力や行動遵守・因果には変換しない。",
       "public_primary_url": "https://github.com/OxCGRT/covid-policy-dataset/blob/main/documentation_and_codebook.md",
       "existing_source_paths": [
         {
@@ -29,15 +29,25 @@
       ],
       "original_data_altered": false,
       "formal_analytic_adoption": false,
-      "statistical_analysis_authorized": false
+      "statistical_analysis_authorized": false,
+      "source_column_gate_url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/docs/P01_P02_ORIGINAL_COLUMN_SOURCE_DEFINITION_GATE_20261202.md",
+      "source_column_gate_json": "data/metadata/research_management/p01_p02_source_column_definition_gate_20261202.json",
+      "verified_index_field_count": 4,
+      "verified_index_component_counts": [
+        9,
+        16,
+        14,
+        2
+      ],
+      "unadjusted_index_missing_2023_days": 59
     },
     {
       "id": "P02",
       "name": "行動変容・政策遵守",
       "previous_source_state": "DATA_QA",
-      "pre_analysis_gate": "STRUCTURE_PASS_SEMANTICS_HOLD",
-      "unresolved_scope": "Figshare v1 47県×175日8225行の原本は監査済。stayhome・ダミー定義、2021年以降の同質系列は不明",
-      "minimum_public_data_reuse": "v1の2020年175日だけを意味論検証し、遵守率とは扱わない",
+      "pre_analysis_gate": "ORIGINAL_20_COLUMNS_MATCH_MAPPING_HOLD",
+      "unresolved_scope": "Figshare v1の20原列と20列の既存定義台帳の文字列完全一致確認（差0）。stayhomeの外出減変化率は原著確認、他17列は厳密な意味/変換/イベント対応が不完全。遵守率やGoogle住宅地の時間と同一視しない。2021～24同質系列は不明。",
+      "minimum_public_data_reuse": "2020-01-06～2020-06-28の47県×175日の原資料を出典付きで構造・定義のみ説明する。未解決17列や政策ダミーを観測値・効果推定に使わない。",
       "public_primary_url": "https://doi.org/10.6084/m9.figshare.14658618.v1",
       "existing_source_paths": [
         {
@@ -51,7 +61,11 @@
       ],
       "original_data_altered": false,
       "formal_analytic_adoption": false,
-      "statistical_analysis_authorized": false
+      "statistical_analysis_authorized": false,
+      "source_column_gate_url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/docs/P01_P02_ORIGINAL_COLUMN_SOURCE_DEFINITION_GATE_20261202.md",
+      "source_column_gate_json": "data/metadata/research_management/p01_p02_source_column_definition_gate_20261202.json",
+      "exact_20_field_names_verified": true,
+      "pending_semantic_column_count": 17
     },
     {
       "id": "P03",
@@ -304,7 +318,7 @@
     "no_cross_dataset_join": true,
     "full_27_domain_scope_retained": true
   },
-  "last_updated_at_jst": "2026-12-02T15:04:36+09:00",
+  "last_updated_at_jst": "2026-12-02T15:18:20+09:00",
   "update_log": [
     {
       "at_jst": "2026-12-02T15:01:40+09:00",
@@ -317,6 +331,16 @@
       "area": "H03",
       "result": "All eight FY2017-2024 official MEXT fiscal-year press releases checked; 3 early Apr-Jun periods now date-specific verified. No analysis permission.",
       "original_cells_edited": 0
+    },
+    {
+      "at_jst": "2026-12-02T15:18:20+09:00",
+      "areas": [
+        "P01",
+        "P02"
+      ],
+      "result": "OxCGRT 4 index compositions 9/16/14/2; 59 all-blank rows confirmed. P02 20/20 raw column names reconciled, 17 field semantic mapping holds. No raw data edits or statistical analysis.",
+      "document_path": "docs/P01_P02_ORIGINAL_COLUMN_SOURCE_DEFINITION_GATE_20261202.md",
+      "record_path": "data/metadata/research_management/p01_p02_source_column_definition_gate_20261202.json"
     }
   ]
 }
