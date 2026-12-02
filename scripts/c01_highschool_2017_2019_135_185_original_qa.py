@@ -18,7 +18,7 @@ J=datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
 JSON=M/"c01_fy2017_2019_highschool_135_185_original_denominator_20261202.json"
 CSV=M/"c01_fy2017_2019_highschool_135_185_original_denominator_20261202.csv"
 DOC=R/"docs/C01_FY2017_2019_HIGH_SCHOOL_DENOMINATOR_ORIGINAL_135_185_20261202.md"
-IDENTITIES=[(2017,135,"000031656766","学年別生徒数"),(2017,185,"000031656815","後期課程の学年別生徒数"),(2018,135,"000031776451","学年別生徒数"),(2018,185,"000031776500","後期課程の学年別生徒数"),(2019,135,"000031893810","学年別生徒数"),(2019,185,"000031893860","後期課程の学年別生徒数")]
+IDENTITIES=[(2017,135,"000031656765","学年別生徒数"),(2017,185,"000031656815","後期課程の学年別生徒数"),(2018,135,"000031776450","学年別生徒数"),(2018,185,"000031776500","後期課程の学年別生徒数"),(2019,135,"000031893810","学年別生徒数"),(2019,185,"000031893860","後期課程の学年別生徒数")]
 # These are six individually linked official file IDs, verified against e-Stat
 # FY2017-19 dated listings. Never infer IDs from numeric adjacency.
 
