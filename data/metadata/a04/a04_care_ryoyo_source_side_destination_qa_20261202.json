@@ -1,0 +1,137 @@
+{
+  "schema": "A04_CARE_RYOYO_SOURCE_SIDE_DESTINATION_QA_V1",
+  "recorded_at_jst": "2026-12-02T17:13:09+09:00",
+  "source_side_historical": {
+    "url": "https://www.mhlw.go.jp/content/12300000/001131789.pdf#page=13",
+    "title": "介護療養病床の移行先等",
+    "reported_interval_start": "2018-04",
+    "reported_interval_end": "2023-03",
+    "source_activity_as_of": "2023-03-31",
+    "kind": "reported_actual_aggregate_transition_destinations",
+    "categories": [
+      {
+        "label": "介護医療院",
+        "beds": 30442,
+        "published_percent": 74.5
+      },
+      {
+        "label": "医療療養病床",
+        "beds": 6404,
+        "published_percent": 15.7
+      },
+      {
+        "label": "医療療養病床以外の病床",
+        "beds": 1019,
+        "published_percent": 2.5
+      },
+      {
+        "label": "介護老人保健施設",
+        "beds": 189,
+        "published_percent": 0.5
+      },
+      {
+        "label": "特別養護老人ホーム",
+        "beds": 40,
+        "published_percent": 0.1
+      },
+      {
+        "label": "その他",
+        "beds": 163,
+        "published_percent": 0.4
+      },
+      {
+        "label": "廃止",
+        "beds": 2616,
+        "published_percent": 6.4
+      }
+    ],
+    "published_total_beds": 40862,
+    "independent_qa": {
+      "sum_reported_categories_beds": 40873,
+      "published_total_beds": 40862,
+      "sum_minus_published_total_beds": 11,
+      "reported_category_percent_sum": 100.1,
+      "classification": "HOLD_TOTAL_CONFLICT_11",
+      "note": "11 beds integer discrepancy cannot be attributed to percentage rounding; no independent erratum yet identified",
+      "original_counts_modified": false
+    }
+  },
+  "migration_intent_survey": {
+    "overview_url": "https://www.mhlw.go.jp/content/12300000/000913784.pdf#page=14",
+    "full_report_url": "https://www.mhlw.go.jp/content/12300000/001479931.pdf#page=177",
+    "survey_observation_date": "2021-10-01",
+    "planned_destination_date": "2024-04-01",
+    "kind": "anticipated_destinations_NOT_REALIZED",
+    "responding_facilities": 132,
+    "responding_beds": 4049,
+    "categories": [
+      {
+        "label": "I型介護医療院",
+        "beds": 1077,
+        "published_percent": 26.6
+      },
+      {
+        "label": "II型介護医療院",
+        "beds": 749,
+        "published_percent": 18.5
+      },
+      {
+        "label": "その他",
+        "beds": 1018,
+        "published_percent": 25.1
+      },
+      {
+        "label": "移行せず病床廃止",
+        "beds": 108,
+        "published_percent": 2.7
+      },
+      {
+        "label": "未定",
+        "beds": 1097,
+        "published_percent": 27.1
+      }
+    ],
+    "independent_qa": {
+      "sum_category_beds": 4049,
+      "published_sample_beds": 4049,
+      "count_discrepancy": 0
+    },
+    "warnings": [
+      "not nationwide census",
+      "undetermined 1097 beds retained",
+      "other 1018 beds must not all be coded as medical hospital beds"
+    ]
+  },
+  "receiving_facility_stock": {
+    "url": "https://www.mhlw.go.jp/content/12300000/001297390.pdf",
+    "observation_date": "2024-04-01",
+    "facility_count": 926,
+    "resident_beds": 53183,
+    "kind": "receiving_side_care_insurance_institution_stock_NOT_SOURCE_FLOW"
+  },
+  "classification_gates": {
+    "historical_transition_categories": "PASS_TRANSCRIPTION_WITH_QA_FLAG",
+    "historical_category_total_reconciled": "HOLD_TOTAL_CONFLICT_11",
+    "survey_planned_2024": "PASS_PLAN_ONLY",
+    "survey_as_2024_observed": "BLOCK",
+    "source_side_final_year_2023_04_to_2024_03": "HOLD_NOT_IDENTIFIED",
+    "hospital_bed_and_care_resident_bed_join": "BLOCK",
+    "2024_zero_imputation": "BLOCK_STRUCTURAL_NA",
+    "statistical_modelling": "HOLD_NOT_AUTHORIZED"
+  },
+  "search_provenance": {
+    "firecrawl_official_search_query_count": 6,
+    "firecrawl_official_search_hits": 0,
+    "firecrawl_primary_pdf_scrapes_succeeded": [
+      "https://www.mhlw.go.jp/content/12300000/001131789.pdf",
+      "https://www.mhlw.go.jp/content/12300000/001479931.pdf"
+    ],
+    "additional_firecrawl_search_or_scrape_limited_by": "connected app credits exhausted",
+    "secondary_official_source_discovery": "public web search found 2018-2023 original transition destination table, 2021 forecast survey and 2024 receiving stock",
+    "limitation": "not exhaustive proof that 2023-2024 final flow document does not exist"
+  },
+  "audit_report": "docs/A04_CARE_RYOYO_SOURCE_SIDE_DESTINATION_2018_2024_AUDIT_20261202.md",
+  "raw_data_modified": false,
+  "missing_values_imputed": false,
+  "statistical_analysis_performed": false
+}
