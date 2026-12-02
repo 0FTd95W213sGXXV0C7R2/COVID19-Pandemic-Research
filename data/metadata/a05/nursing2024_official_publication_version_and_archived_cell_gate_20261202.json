@@ -1,0 +1,129 @@
+{
+  "recorded_jst": "2026-12-02T17:24:07+09:00",
+  "study_title": "日本におけるCOVID-19パンデミックに伴う倫理的課題の実証的検討",
+  "scope": "A05 2024 nursing profession four categories, e-Stat biennial table 1 / MHLW published overview and 2024 employment classification circular",
+  "original_e_stat": {
+    "source_id": "000040298297",
+    "source_path": "data/raw/a05/workforce/nursing_totals/000040298297.csv",
+    "source_encoding": "CP932",
+    "observation_date": "2024-12-31",
+    "status": "ARCHIVED_CSV_CANDIDATE_ALIGNED",
+    "source_sha256_from_prior_audit": "a25b089b6db01aaa63646bec867e92f2578fdcdcf70cc625b3131c15e5dcd9ec"
+  },
+  "correction_notice": {
+    "source_id": "000040510343",
+    "publication_jst": "2026-09-28T14:00:00+09:00",
+    "url": "https://www.e-stat.go.jp/stat-search/files?layout=dataset&stat_infid=000040510343",
+    "archived_workbook_path": "data/raw/a05/workforce/revision/000040510343.xlsx",
+    "archived_workbook_sha256_from_prior_audit": "4884f5f6f764c7125264173195c678147babca52f717ad81c44ae03d5ca13527",
+    "workbook_comparison_as_of": "2026-11-30",
+    "prior_compared_cells": 384,
+    "prior_changed_cells": 8,
+    "latest_revision_after_2026_09_28_independently_verified_now": false
+  },
+  "archived_candidate": {
+    "path": "data/metadata/a05/nursing_integrated_candidate.csv",
+    "year": 2024,
+    "region_count_including_national": 48,
+    "professions": 4,
+    "metrics": [
+      "count",
+      "rate"
+    ],
+    "reverified_2024_cells": 384,
+    "source_candidate_mismatches": 0,
+    "notice_corrections_matching_archived_source_csv": 8,
+    "notice_corrections_matching_candidate": 8,
+    "original_notice_workbook_reparsed_now": false,
+    "verification_method": "GitHub Actions independent Python standard-library QA with CP932 source decode, Decimal exact comparison and 48*4*2 keys",
+    "gate": "PASS_384_CELLS_WITH_VERSION_HOLD"
+  },
+  "original_mhlw_publications": [
+    {
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/eisei/24/dl/houdou.pdf",
+      "publication_date": "2025-07-29",
+      "document": "press release",
+      "national_health_nurses": 63536,
+      "national_nurses": 1363142,
+      "classification": "PRE_CORRECTION_PUBLICATION",
+      "verified_against_primary_pdf": true
+    },
+    {
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/eisei/24/dl/gaikyo.pdf",
+      "document": "national overview PDF",
+      "national_health_nurses": 63536,
+      "national_nurses": 1363142,
+      "shimane_health_nurses": 633,
+      "shimane_nurses": 9079,
+      "fukuoka_health_nurses": 2672,
+      "fukuoka_nurses": 66522,
+      "classification": "PRE_CORRECTION_NUMBERS_STILL_PRESENT",
+      "verified_against_primary_pdf": true
+    }
+  ],
+  "corrected_2024_table_1": {
+    "national_health_nurses": 63514,
+    "national_nurses": 1363164,
+    "shimane_health_nurses": 612,
+    "shimane_nurses": 9100,
+    "shimane_health_nurses_per_100k": 95.3,
+    "shimane_nurses_per_100k": 1417.4,
+    "fukuoka_health_nurses": 2671,
+    "fukuoka_nurses": 66523,
+    "classification": "CORRECTED_CSV_MATCHED_TO_ARCHIVED_NOTICE"
+  },
+  "methodology_circular": {
+    "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc8742&dataType=1&pageNo=1",
+    "date": "2024-09-24",
+    "change_effective_from": "2024-09-03",
+    "affected_annual_form_tables": [
+      "43",
+      "44",
+      "45",
+      "46",
+      "47-2"
+    ],
+    "change": "employment location category 事業所 disaggregated into 事業所内診療所 and その他; applies to actual workforce and FTE in age-group tables and specific trained nurses",
+    "aggregate_profession_totals_individually_redefined_by_circular": false,
+    "aggregate_totals_cross_year_invariance_independently_proven": false,
+    "workplace_cross_year_harmonization": "HOLD"
+  },
+  "qa_ci": {
+    "workflow": ".github/workflows/a05-nursing2024-revision-version-gate.yml",
+    "script": "scripts/research_management/audit_a05_nursing2024_revision_version_gate.py",
+    "failed_first_run": {
+      "run_id": 46840729755,
+      "reason": "archived MHLW CSV is CP932 not UTF-8; no source data modified"
+    },
+    "succeeded_run": {
+      "run_id": 46840835412,
+      "conclusion": "success",
+      "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46840835412",
+      "tests_passed": [
+        "384 source vs candidate cells agree",
+        "8 prior notice correction new values match source and candidate",
+        "2025 press original national two counts recognized",
+        "all 2024 candidate acceptance flags remain hold"
+      ]
+    }
+  },
+  "current_retrieval_limits": {
+    "firecrawl": "insufficient connected app credits; request not executed",
+    "web_e_stat_dataset_urls": "web open inaccessible; official latest dataset status not confirmed from live e-Stat in this turn",
+    "mhlw_pdf_scraped_and_spot_checked": true,
+    "other_2024_related_tables_and_later_revision": "NOT_VERIFIED"
+  },
+  "gates": {
+    "archived_table1_source_candidate_exact": "PASS_384_384",
+    "archived_notice_eight_corrected_cells": "PASS_8_8_REUSE_PRIOR_WORKBOOK_QA",
+    "mhlw_press_and_overview_old_version": "CONFIRMED_PRE_CORRECTION_VALUES",
+    "all_2024_tables_latest_and_final": "HOLD_UNVERIFIED",
+    "employment_location_subcategories_2018_2024": "HOLD_HARMONIZATION",
+    "use_original_2025_press_totals_as_2026_corrected_values": "BLOCK",
+    "overwrite_original_raw": "BLOCK",
+    "statistical_analysis": "HOLD_NOT_AUTHORIZED"
+  },
+  "raw_data_modified": false,
+  "missing_values_imputed": false,
+  "statistical_analysis_performed": false
+}
