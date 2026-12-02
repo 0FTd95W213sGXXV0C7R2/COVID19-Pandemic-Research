@@ -1,0 +1,47 @@
+name: A04 weekly nine-schema original Excel header and note QA
+on:
+  push:
+    paths:
+      - "scripts/a04_weekly_nine_schema_header_note_qa.py"
+      - ".github/workflows/a04-weekly-schema-cell-note-qa.yml"
+      - "data/requests/run_a04_weekly_schema_cell_note_qa.txt"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: a04-weekly-schema-cell-note-qa
+  cancel-in-progress: false
+jobs:
+  original-schema-qa:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Check out full main history
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned XLSX reader
+        run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - name: Reverify 171 SHA-256 originals and nine original header-footnote schemas
+        run: python scripts/a04_weekly_nine_schema_header_note_qa.py
+      - name: Commit only source-audit evidence (no analytical output)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/metadata/a04/weekly_nine_schema_excel_header_note_qa_20261202.json
+          git add -f data/metadata/a04/weekly_nine_schema_excel_column_qa_20261202.csv
+          git add -f data/metadata/a04/weekly_all_rate_original_token_qa_20261202.csv
+          git add -f docs/A04_WEEKLY_EXCEL_HEADER_NOTE_CELL_QA_20261202.md
+          if git diff --cached --quiet; then
+            echo "No source audit changes."
+          else
+            git commit -m "audit(A04): save exact original Excel header-note and rate-token QA, analysis HOLD"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
