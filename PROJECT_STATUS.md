@@ -1,3 +1,5 @@
+> **27領域の再構築進捗（2026-12-02T14:47:29+09:00 JST）**：[根拠付き進捗一覧](docs/RESEARCH_27_AREAS_RECONSTRUCTED_STATUS_20261202.md)・[未解決課題CSV](data/metadata/research_management/area_gaps_27_20261202.csv)・[工程表](docs/RESEARCH_27_AREAS_RECONSTRUCTED_ROADMAP_20261202.md)。過去の記述は履歴として保持。統計解析は未許可。
+
 # Project Status
 
 ## 最上位研究計画（ユーザー承認済み・2026-11-29 JST）
