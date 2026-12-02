@@ -233,10 +233,10 @@
       "id": "H03",
       "name": "児童・生徒の身体的健康",
       "previous_source_state": "DATA_QA",
-      "pre_analysis_gate": "HARD_COMPARABILITY_HOLD_FY2020",
-      "unresolved_scope": "文科省2021-07-28資料は2020年度の学校健診期日を2020-04-01～2021-03-31に延長し従来年度と単純比較不可と明記。2017～24原セル1248点は保持",
-      "minimum_public_data_reuse": "2020年度と従来年度の単純比較を禁止。2021～23年度の期間変更も別途年度別確認",
-      "public_primary_url": "https://www.mext.go.jp/content/20210728-mxt_chousa01-000013187_1.pdf",
+      "pre_analysis_gate": "HARD_COMPARABILITY_HOLD_FY2020_2023",
+      "unresolved_scope": "MEXT年度別確定値で2020～2023年度の4月～翌年3月健診期間を確証。2024年度は4～6月通常期間へ復帰。2020～23と2019以前/2024の年度間比較は原則禁止。2020～23同士も観測日分布不明で許可しない。2017～19の個別原表期間は未確認。原セル1248件不変更。",
+      "minimum_public_data_reuse": "年度内の文科省確定値を出典・期日付で保存する記述的引用に限る。COVID期を含む単純時系列比較・近視因果主張は禁止。",
+      "public_primary_url": "https://www.mext.go.jp/content/20250213-mxt_chousa01-000040132_1.pdf",
       "existing_source_paths": [
         {
           "path": "data/metadata/h03/h03_mext_2017_2024_vision_original_cells_20261201.csv",
@@ -249,7 +249,16 @@
       ],
       "original_data_altered": false,
       "formal_analytic_adoption": false,
-      "statistical_analysis_authorized": false
+      "statistical_analysis_authorized": false,
+      "survey_period_gate_path": "data/metadata/h03/h03_mext_2017_2024_survey_period_comparability_20261202.json",
+      "survey_period_gate_url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/docs/H03_MEXT_SURVEY_PERIOD_COMPARABILITY_2017_2024_20261202.md",
+      "source_years_verified": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ]
     }
   ],
   "independently_checked_new_methods": [
@@ -276,6 +285,12 @@
       "url": "https://github.com/OxCGRT/covid-policy-dataset/blob/main/documentation_and_codebook.md",
       "finding": "official OxCGRT four policy-index families and codebook; not a measure of prefecture compliance",
       "material": "OxCGRT project official codebook"
+    },
+    {
+      "domain": "H03",
+      "url": "https://www.mext.go.jp/content/20250213-mxt_chousa01-000040132_1.pdf",
+      "finding": "FY2024 April-June 30 reinstated; explicitly states FY2020-FY2023 figures cannot compare with FY2024",
+      "material": "MEXT FY2024 official final press release"
     }
   ],
   "restrictions": {
@@ -285,5 +300,14 @@
     "no_institutional_contact": true,
     "no_cross_dataset_join": true,
     "full_27_domain_scope_retained": true
-  }
+  },
+  "last_updated_at_jst": "2026-12-02T15:01:40+09:00",
+  "update_log": [
+    {
+      "at_jst": "2026-12-02T15:01:40+09:00",
+      "area": "H03",
+      "result": "FY2021-23 date ranges confirmed; FY2024 returned to Apr-Jun; source-level comparison HOLD FY2020-23 and all 7 adjacent year pairs",
+      "original_cells_edited": 0
+    }
+  ]
 }
