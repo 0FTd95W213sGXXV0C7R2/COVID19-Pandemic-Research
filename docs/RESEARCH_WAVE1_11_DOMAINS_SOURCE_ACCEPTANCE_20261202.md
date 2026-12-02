@@ -14,8 +14,8 @@
 
 |領域|分野|受入ステータス|保留・限定条件|
 |---|---|---|---|
-|P01|政策強度|`INDEX_SEMANTICS_HOLD`|全国4指数の2023年59日欠測、地域適用・拘束力・遵守の別概念|
-|P02|行動変容・政策遵守|`STRUCTURE_PASS_SEMANTICS_HOLD`|Figshare v1 47県×175日8225行の原本は監査済。stayhome・ダミー定義、2021年以降の同質系列は不明|
+|P01|政策強度|`INDEX_COMPOSITION_VERIFIED_APPLICATION_HOLD`|OxCGRT4指数の構成9/16/14/2項目を公式コードブックで確認。2023年59日全指数欠測、NAT_TOTALの自治体適用・遵守は未確証|
+|P02|行動変容・政策遵守|`ORIGINAL_20_COLUMNS_MATCH_MAPPING_HOLD`|Figshare v1原列20/20の名前一致、原著でstayhome概念確認。政策イベント／変換など17列の意味はHOLD|
 |P03|政策効果|`PUBLISHED_EFFECTS_ONLY`|原著4研究の推定値は掲載証拠。Nakamoto 12組・東京都除外、推定尺度の留保|
 |E00|感染状況・疫学|`SOURCE_SERIES_PRESENT_GATE_HOLD`|報告日/発生日、重症・病床使用率、旧Rt/EpiForecasts再構成Rt、波W09の終了が非同値|
 |C02|雇用・労働|`SOURCE_CELL_PASS_METHOD_HOLD`|885+657行の原表照合記録、丸括弧・山括弧の表示形式や過去標本設計の留保|
@@ -29,9 +29,13 @@
 ## 次の非解析工程
 
 - H03：[年度別健診調査期間と7つの比較ゲート](H03_MEXT_SURVEY_PERIOD_COMPARABILITY_2017_2024_20261202.md)を確定。2017～19も年度別の出典を確認済み。次は標本構成の測定不変性と2020～23の実測日分布不明を区別して保存する（最終確認2026-12-02T15:04:36+09:00 JST）。
-- P01/P02：OxCGRT4指数、基地局からの外出指標、政策遵守を別変数として保持し、各原列の定義を対照する。
+- P01/P02：[OxCGRT4指数の構成とFigshare20原列の一次資料対照](docs/P01_P02_ORIGINAL_COLUMN_SOURCE_DEFINITION_GATE_20261202.md)を完了（2026-12-02T15:18:20+09:00 JST）。政策コードと外出減指標、実際の遵守は別概念として保持。指数59日欠測・P02意味17列HOLD。次は個別政策の地域法令とP02回帰ダミー変数生成定義を特定。
 - C02/C05：時系列の原数値/季節調整値、家計単位と世帯属性/支出額の定義を先に監査する。
 - C04：2019年の1件差を公開版の違いとして調査するが、どちらかへ合わせる改変はしない。
 - E00、P03、H01/H02、C01：公開一次資料のみで成立する記述部分と確認不能な因果・個人識別部分を分離する。
 
 [機械可読JSON](../data/metadata/research_management/wave1_11_domains_source_acceptance_20261202.json)に既存GitHub原資料の参照URLと受入条件を領域別に登録。行政照会・欠測補完・異種データJOIN・統計解析を行わない。
+
+### P01・P02追加照合（日本時間 2026-12-02T15:18:20+09:00）
+
+[監査結果本文](docs/P01_P02_ORIGINAL_COLUMN_SOURCE_DEFINITION_GATE_20261202.md)・[機械可読QA台帳](../data/metadata/research_management/p01_p02_source_column_definition_gate_20261202.json)。**出典原列の定義と構造のみ照合、原データ補正0件、分析0件**。初期の11領域スコープと他領域HOLDは変更なし。
