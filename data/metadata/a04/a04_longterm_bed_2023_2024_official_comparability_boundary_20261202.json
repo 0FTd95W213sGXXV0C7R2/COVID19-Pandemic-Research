@@ -1,0 +1,57 @@
+{
+  "recorded_at_jst": "2026-12-02T16:55:24+09:00",
+  "scope": "A04 Hospital Report prefecture Table13, June 30 2023/2024; 2024 Medical Facilities Survey October 1 as independent contextual source",
+  "analysis_authorized": false,
+  "original_data_modified": false,
+  "missing_imputation": false,
+  "statistical_analysis_performed": false,
+  "source_values": {
+    "hospital_report_june_2023": {
+      "date": "2023-06-30",
+      "source_id": "000040224283",
+      "national_longterm_beds": 275432,
+      "national_care_longterm_subset": 4931,
+      "care_subset_present": true,
+      "source_path": "data/raw/mhlw/hospital_report_prefecture/annual/2023/T13_2023.csv"
+    },
+    "hospital_report_june_2024": {
+      "date": "2024-06-30",
+      "source_id": "000040323490",
+      "national_longterm_beds": 268654,
+      "national_care_longterm_subset": null,
+      "care_subset_present": false,
+      "care_subset_status": "STRUCTURAL_NOT_APPLICABLE",
+      "source_path": "data/raw/mhlw/hospital_report_prefecture/annual/2024/T13_2024.csv"
+    },
+    "medical_facilities_survey_oct_2023": {
+      "date": "2023-10-01",
+      "hospital_longterm_beds": 273745
+    },
+    "medical_facilities_survey_oct_2024": {
+      "date": "2024-10-01",
+      "hospital_longterm_beds": 268521,
+      "official_published_year_difference": -5224
+    }
+  },
+  "primary_definition": {
+    "year_2023": "療養病床 includes 介護療養病床 as a subset explicitly in source footnote",
+    "year_2024": "介護療養病床 abolished end March 2024 and specific reporting removed from April; general 療養病床 definition and column persist"
+  },
+  "gates": {
+    "june_total_source_both_years": "PASS; original CSV columns and national lines independently reread",
+    "care_subset_2023": "PASS; inside total, no double counting",
+    "care_subset_2024": "STRUCTURAL_NOT_APPLICABLE; do not substitute 0",
+    "aggregate_published_yearly_description": "CONDITIONALLY_READY with 2024 administrative break caveat",
+    "complete_measurement_invariance": "HOLD",
+    "causal_or_fixed_composition_year_change": "HOLD",
+    "october_survey_equals_june_hospital_report": "BLOCK",
+    "full_reaudit_of_47_prefectures_or_hashes": "NOT_PERFORMED"
+  },
+  "next": "Follow records of conversions from former 介護療養病床 to 医療療養病床 and 介護医療院 without inferring conversion quantities",
+  "source_urls": [
+    "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/23/dl/01tyousa05.pdf",
+    "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/24/dl/01tyousa06.pdf",
+    "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/24/dl/02sisetu06.pdf",
+    "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/24/dl/04toukei06.pdf"
+  ]
+}
