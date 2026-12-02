@@ -1,0 +1,49 @@
+name: C01 FY2020-22 eStat published reason original XLSX source QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2020_2022_reason_original_4_1_1_audit.py
+      - .github/workflows/c01-fy2020-2022-estat-reason-originals-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-fy2020-22-estat-reason-4-1-1
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet requests openpyxl
+      - name: Verify exact original FY2020-22 published reasons by official eStat XLSX
+        run: python scripts/c01_fy2020_2022_reason_original_4_1_1_audit.py
+      - name: Commit 3 original XLSX reason tables, original cell ledger and JST
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/education/c01/estat_2020_2022_reason_4_1_1 data/metadata/c01/c01_fy2020_2022_reason_original_4_1_1_source_cells_20261202.json data/metadata/c01/c01_fy2020_2022_reason_original_4_1_1_source_cells_20261202.csv docs/C01_FY2020_2022_ESTAT_REASON_TABLE_4_1_1_ORIGINAL_SOURCE_CELLS_20261202.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): archive 2020–22 original eStat reason tables; keep bridge correction HOLD'
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 2
+            done
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: c01-2020-22-reason-source-qa-diagnostics
+          if-no-files-found: ignore
+          path: |
+            data/metadata/c01/c01_fy2020_2022_reason_original_4_1_1_source_cells_20261202.json
+            docs/C01_FY2020_2022_ESTAT_REASON_TABLE_4_1_1_ORIGINAL_SOURCE_CELLS_20261202.md
