@@ -1,12 +1,14 @@
 {
   "schema": "p02_original_event_dummy_exact_value_sourced_template_qa_v1",
-  "recorded_at_jst": "2026-12-02T15:29:37+09:00",
+  "recorded_at_jst": "2026-12-02T15:31:06+09:00",
   "source": "https://doi.org/10.6084/m9.figshare.14658618.v1",
   "source_sha256": "d89ba8080b798d26c3eb7a189d76453713c8cddea2e7612395e78a0320194f61",
   "original_source_path": "data/behavior/raw/covid19_japan.xlsx",
   "official_notice_source": "https://www.caicm.go.jp/citizen/corona/emergency.html",
   "government_snapshot_register": "data/metadata/research_management/p01_p02_2020_official_declaration_dummy_gate_20261202.json",
   "original_paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/",
+  "additional_official_hokkaido_school_announcement": "https://www.pref.hokkaido.lg.jp/ss/tkk/hodo/pressconference/r1/r20226gpc.html",
+  "additional_official_japanese_national_school_announcement": "https://japan.kantei.go.jp/98_abe/actions/202002/_00042.html",
   "schema_rows": 8225,
   "prefectures": 47,
   "dates": 175,
@@ -54,11 +56,35 @@
     {
       "name": "school_announcement_2020_02_27_next_day_except_hokkaido",
       "source_basis": "Watanabe-Yabu §4.3.1; sensitivity only, original raw mapping unresolved"
+    },
+    {
+      "name": "emergency_prefecture_first_start_cumulative_next_day",
+      "source_basis": "2020 official government initial coverage of 7 then 47; shifted one day (row-level candidate)"
+    },
+    {
+      "name": "emergency_prefecture_first_release_cumulative_next_day",
+      "source_basis": "2020 official government 39+3+5 releases; shifted one day (row-level candidate)"
+    },
+    {
+      "name": "school_prefecture_start_hokkaido_feb27_other_mar2",
+      "source_basis": "Watanabe-Yabu §4.3.1; Hokkaido starts Feb 27, other prefectures Mar 2"
+    },
+    {
+      "name": "school_announcement_hokkaido_feb27_other_feb28",
+      "source_basis": "Watanabe-Yabu §4.3.1; Hokkaido announced Feb 26, national announced Feb 27"
     }
   ],
   "audit_semantics": "Exact row-wise equality checks against externally anchored calendar templates only; does not establish actual workbook-variable authorship or causal interpretation. No source changes, no research outcome statistical analysis.",
   "columns": [
     {
+      "source_event_comparison_by_prefecture": [
+        {
+          "source_template": "emergency_prefecture_first_start_cumulative_next_day",
+          "total_disagreements": 0,
+          "prefectures_with_disagreements": 0,
+          "disagreeing_prefectures": {}
+        }
+      ],
       "raw_field": "emerg_start",
       "original_values": {
         "0": 4731,
@@ -97,14 +123,34 @@
         "emergency_announcement_end_2020_05_14_next_day": 1379,
         "emergency_announcement_end_2020_05_21_next_day": 1708,
         "emergency_announcement_end_2020_05_25_next_day": 1896,
-        "school_announcement_2020_02_27_next_day_except_hokkaido": 2264
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 2264,
+        "emergency_prefecture_first_start_cumulative_next_day": 0,
+        "emergency_prefecture_first_release_cumulative_next_day": 1455,
+        "school_prefecture_start_hokkaido_feb27_other_mar2": 2103,
+        "school_announcement_hokkaido_feb27_other_feb28": 2241
       },
-      "templates_matching_all_8225_original_rows": [],
-      "result_gate": "HOLD_NO_EXACT_TEMPLATE_MATCH_OR_NOT_BINARY",
+      "templates_matching_all_8225_original_rows": [
+        "emergency_prefecture_first_start_cumulative_next_day"
+      ],
+      "result_gate": "EXACT_VALUE_EQUALITY_WITH_SOURCED_TEMPLATE_ONLY_NOT_AUTHOR_SEMANTIC_PROOF",
       "literal_author_codebook_or_replication_code_confirmation": false,
       "analysis_adoption_authorized": false
     },
     {
+      "source_event_comparison_by_prefecture": [
+        {
+          "source_template": "emergency_prefecture_first_release_cumulative_next_day",
+          "total_disagreements": 7,
+          "prefectures_with_disagreements": 1,
+          "disagreeing_prefectures": {
+            "京都府": {
+              "disagreeing_source_rows": 7,
+              "first_date": "2020-05-15",
+              "last_date": "2020-05-21"
+            }
+          }
+        }
+      ],
       "raw_field": "emerg_end",
       "original_values": {
         "0": 6179,
@@ -144,7 +190,11 @@
         "emergency_announcement_end_2020_05_14_next_day": 69,
         "emergency_announcement_end_2020_05_21_next_day": 300,
         "emergency_announcement_end_2020_05_25_next_day": 448,
-        "school_announcement_2020_02_27_next_day_except_hokkaido": 3634
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 3634,
+        "emergency_prefecture_first_start_cumulative_next_day": 1448,
+        "emergency_prefecture_first_release_cumulative_next_day": 7,
+        "school_prefecture_start_hokkaido_feb27_other_mar2": 3551,
+        "school_announcement_hokkaido_feb27_other_feb28": 3689
       },
       "templates_matching_all_8225_original_rows": [],
       "result_gate": "HOLD_NO_EXACT_TEMPLATE_MATCH_OR_NOT_BINARY",
@@ -152,6 +202,14 @@
       "analysis_adoption_authorized": false
     },
     {
+      "source_event_comparison_by_prefecture": [
+        {
+          "source_template": "school_prefecture_start_hokkaido_feb27_other_mar2",
+          "total_disagreements": 0,
+          "prefectures_with_disagreements": 0,
+          "disagreeing_prefectures": {}
+        }
+      ],
       "raw_field": "close_start",
       "original_values": {
         "0": 2628,
@@ -190,14 +248,28 @@
         "emergency_announcement_end_2020_05_14_next_day": 3482,
         "emergency_announcement_end_2020_05_21_next_day": 3811,
         "emergency_announcement_end_2020_05_25_next_day": 3999,
-        "school_announcement_2020_02_27_next_day_except_hokkaido": 261
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 261,
+        "emergency_prefecture_first_start_cumulative_next_day": 2103,
+        "emergency_prefecture_first_release_cumulative_next_day": 3558,
+        "school_prefecture_start_hokkaido_feb27_other_mar2": 0,
+        "school_announcement_hokkaido_feb27_other_feb28": 138
       },
-      "templates_matching_all_8225_original_rows": [],
-      "result_gate": "HOLD_NO_EXACT_TEMPLATE_MATCH_OR_NOT_BINARY",
+      "templates_matching_all_8225_original_rows": [
+        "school_prefecture_start_hokkaido_feb27_other_mar2"
+      ],
+      "result_gate": "EXACT_VALUE_EQUALITY_WITH_SOURCED_TEMPLATE_ONLY_NOT_AUTHOR_SEMANTIC_PROOF",
       "literal_author_codebook_or_replication_code_confirmation": false,
       "analysis_adoption_authorized": false
     },
     {
+      "source_event_comparison_by_prefecture": [
+        {
+          "source_template": "school_announcement_hokkaido_feb27_other_feb28",
+          "total_disagreements": 0,
+          "prefectures_with_disagreements": 0,
+          "disagreeing_prefectures": {}
+        }
+      ],
       "raw_field": "close_starta",
       "original_values": {
         "0": 2490,
@@ -236,14 +308,21 @@
         "emergency_announcement_end_2020_05_14_next_day": 3620,
         "emergency_announcement_end_2020_05_21_next_day": 3949,
         "emergency_announcement_end_2020_05_25_next_day": 4137,
-        "school_announcement_2020_02_27_next_day_except_hokkaido": 123
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 123,
+        "emergency_prefecture_first_start_cumulative_next_day": 2241,
+        "emergency_prefecture_first_release_cumulative_next_day": 3696,
+        "school_prefecture_start_hokkaido_feb27_other_mar2": 138,
+        "school_announcement_hokkaido_feb27_other_feb28": 0
       },
-      "templates_matching_all_8225_original_rows": [],
-      "result_gate": "HOLD_NO_EXACT_TEMPLATE_MATCH_OR_NOT_BINARY",
+      "templates_matching_all_8225_original_rows": [
+        "school_announcement_hokkaido_feb27_other_feb28"
+      ],
+      "result_gate": "EXACT_VALUE_EQUALITY_WITH_SOURCED_TEMPLATE_ONLY_NOT_AUTHOR_SEMANTIC_PROOF",
       "literal_author_codebook_or_replication_code_confirmation": false,
       "analysis_adoption_authorized": false
     },
     {
+      "source_event_comparison_by_prefecture": [],
       "raw_field": "close_end",
       "original_values": {
         "0": 6540,
@@ -289,7 +368,11 @@
         "emergency_announcement_end_2020_05_14_next_day": 574,
         "emergency_announcement_end_2020_05_21_next_day": 395,
         "emergency_announcement_end_2020_05_25_next_day": 351,
-        "school_announcement_2020_02_27_next_day_except_hokkaido": 3983
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 3983,
+        "emergency_prefecture_first_start_cumulative_next_day": 1831,
+        "emergency_prefecture_first_release_cumulative_next_day": 498,
+        "school_prefecture_start_hokkaido_feb27_other_mar2": 3912,
+        "school_announcement_hokkaido_feb27_other_feb28": 4050
       },
       "templates_matching_all_8225_original_rows": [],
       "result_gate": "HOLD_NO_EXACT_TEMPLATE_MATCH_OR_NOT_BINARY",
@@ -297,6 +380,7 @@
       "analysis_adoption_authorized": false
     },
     {
+      "source_event_comparison_by_prefecture": [],
       "raw_field": "emerg_start1",
       "original_values": {
         "0": 4371,
@@ -334,7 +418,11 @@
         "emergency_announcement_end_2020_05_14_next_day": 1739,
         "emergency_announcement_end_2020_05_21_next_day": 2068,
         "emergency_announcement_end_2020_05_25_next_day": 2256,
-        "school_announcement_2020_02_27_next_day_except_hokkaido": 1922
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 1922,
+        "emergency_prefecture_first_start_cumulative_next_day": 360,
+        "emergency_prefecture_first_release_cumulative_next_day": 1815,
+        "school_prefecture_start_hokkaido_feb27_other_mar2": 1743,
+        "school_announcement_hokkaido_feb27_other_feb28": 1881
       },
       "templates_matching_all_8225_original_rows": [
         "emergency_announcement_start_2020_04_07_next_day"
@@ -344,6 +432,7 @@
       "analysis_adoption_authorized": false
     },
     {
+      "source_event_comparison_by_prefecture": [],
       "raw_field": "emerg_start2",
       "original_values": {
         "0": 4794,
@@ -381,7 +470,11 @@
         "emergency_announcement_end_2020_05_14_next_day": 1316,
         "emergency_announcement_end_2020_05_21_next_day": 1645,
         "emergency_announcement_end_2020_05_25_next_day": 1833,
-        "school_announcement_2020_02_27_next_day_except_hokkaido": 2327
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 2327,
+        "emergency_prefecture_first_start_cumulative_next_day": 63,
+        "emergency_prefecture_first_release_cumulative_next_day": 1392,
+        "school_prefecture_start_hokkaido_feb27_other_mar2": 2166,
+        "school_announcement_hokkaido_feb27_other_feb28": 2304
       },
       "templates_matching_all_8225_original_rows": [
         "emergency_announcement_start_2020_04_16_next_day"
@@ -391,6 +484,7 @@
       "analysis_adoption_authorized": false
     },
     {
+      "source_event_comparison_by_prefecture": [],
       "raw_field": "emerg_end1",
       "original_values": {
         "0": 6110,
@@ -428,7 +522,11 @@
         "emergency_announcement_end_2020_05_14_next_day": 0,
         "emergency_announcement_end_2020_05_21_next_day": 329,
         "emergency_announcement_end_2020_05_25_next_day": 517,
-        "school_announcement_2020_02_27_next_day_except_hokkaido": 3587
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 3587,
+        "emergency_prefecture_first_start_cumulative_next_day": 1379,
+        "emergency_prefecture_first_release_cumulative_next_day": 76,
+        "school_prefecture_start_hokkaido_feb27_other_mar2": 3482,
+        "school_announcement_hokkaido_feb27_other_feb28": 3620
       },
       "templates_matching_all_8225_original_rows": [
         "emergency_announcement_end_2020_05_14_next_day"
@@ -438,6 +536,7 @@
       "analysis_adoption_authorized": false
     },
     {
+      "source_event_comparison_by_prefecture": [],
       "raw_field": "emerg_end2",
       "original_values": {
         "0": 6439,
@@ -475,7 +574,11 @@
         "emergency_announcement_end_2020_05_14_next_day": 329,
         "emergency_announcement_end_2020_05_21_next_day": 0,
         "emergency_announcement_end_2020_05_25_next_day": 188,
-        "school_announcement_2020_02_27_next_day_except_hokkaido": 3902
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 3902,
+        "emergency_prefecture_first_start_cumulative_next_day": 1708,
+        "emergency_prefecture_first_release_cumulative_next_day": 293,
+        "school_prefecture_start_hokkaido_feb27_other_mar2": 3811,
+        "school_announcement_hokkaido_feb27_other_feb28": 3949
       },
       "templates_matching_all_8225_original_rows": [
         "emergency_announcement_end_2020_05_21_next_day"
@@ -485,6 +588,7 @@
       "analysis_adoption_authorized": false
     },
     {
+      "source_event_comparison_by_prefecture": [],
       "raw_field": "emerg_end3",
       "original_values": {
         "0": 6627,
@@ -522,7 +626,11 @@
         "emergency_announcement_end_2020_05_14_next_day": 517,
         "emergency_announcement_end_2020_05_21_next_day": 188,
         "emergency_announcement_end_2020_05_25_next_day": 0,
-        "school_announcement_2020_02_27_next_day_except_hokkaido": 4082
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 4082,
+        "emergency_prefecture_first_start_cumulative_next_day": 1896,
+        "emergency_prefecture_first_release_cumulative_next_day": 441,
+        "school_prefecture_start_hokkaido_feb27_other_mar2": 3999,
+        "school_announcement_hokkaido_feb27_other_feb28": 4137
       },
       "templates_matching_all_8225_original_rows": [
         "emergency_announcement_end_2020_05_25_next_day"
@@ -536,12 +644,9 @@
     "original_sha_verified": true,
     "47_x_175_panel_verified": true,
     "columns_checked": 10,
-    "columns_with_one_or_more_exact_calendar_template_match": 5,
+    "columns_with_one_or_more_exact_calendar_template_match": 8,
     "no_exact_template": [
-      "emerg_start",
       "emerg_end",
-      "close_start",
-      "close_starta",
       "close_end"
     ],
     "source_original_edited": false,

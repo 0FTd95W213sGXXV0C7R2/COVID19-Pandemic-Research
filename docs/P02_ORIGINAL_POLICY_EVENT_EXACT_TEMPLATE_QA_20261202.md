@@ -1,6 +1,6 @@
 # P02：原Excel政策10列と原著・政府イベントのセル一致検証
 
-**実行・記録時刻（日本時間）：2026-12-02T15:29:37+09:00**
+**実行・記録時刻（日本時間）：2026-12-02T15:31:06+09:00**
 
 ## 目的と非実施事項
 
@@ -14,10 +14,10 @@
 
 | 原Excel列 | 値の種類 | 8,225セル完全一致テンプレート | 判定 |
 |---|---|---|---|
-| emerg_start | 0:4731, 1:3494 | なし | HOLD_NO_EXACT_TEMPLATE_MATCH_OR_NOT_BINARY |
+| emerg_start | 0:4731, 1:3494 | emergency_prefecture_first_start_cumulative_next_day | EXACT_VALUE_EQUALITY_WITH_SOURCED_TEMPLATE_ONLY_NOT_AUTHOR_SEMANTIC_PROOF |
 | emerg_end | 0:6179, 1:2046 | なし | HOLD_NO_EXACT_TEMPLATE_MATCH_OR_NOT_BINARY |
-| close_start | 0:2628, 1:5597 | なし | HOLD_NO_EXACT_TEMPLATE_MATCH_OR_NOT_BINARY |
-| close_starta | 0:2490, 1:5735 | なし | HOLD_NO_EXACT_TEMPLATE_MATCH_OR_NOT_BINARY |
+| close_start | 0:2628, 1:5597 | school_prefecture_start_hokkaido_feb27_other_mar2 | EXACT_VALUE_EQUALITY_WITH_SOURCED_TEMPLATE_ONLY_NOT_AUTHOR_SEMANTIC_PROOF |
+| close_starta | 0:2490, 1:5735 | school_announcement_hokkaido_feb27_other_feb28 | EXACT_VALUE_EQUALITY_WITH_SOURCED_TEMPLATE_ONLY_NOT_AUTHOR_SEMANTIC_PROOF |
 | close_end | 0:6540, 1:1685 | なし | HOLD_NO_EXACT_TEMPLATE_MATCH_OR_NOT_BINARY |
 | emerg_start1 | 0:4371, 1:3854 | emergency_announcement_start_2020_04_07_next_day | EXACT_VALUE_EQUALITY_WITH_SOURCED_TEMPLATE_ONLY_NOT_AUTHOR_SEMANTIC_PROOF |
 | emerg_start2 | 0:4794, 1:3431 | emergency_announcement_start_2020_04_16_next_day | EXACT_VALUE_EQUALITY_WITH_SOURCED_TEMPLATE_ONLY_NOT_AUTHOR_SEMANTIC_PROOF |
@@ -25,11 +25,24 @@
 | emerg_end2 | 0:6439, 1:1786 | emergency_announcement_end_2020_05_21_next_day | EXACT_VALUE_EQUALITY_WITH_SOURCED_TEMPLATE_ONLY_NOT_AUTHOR_SEMANTIC_PROOF |
 | emerg_end3 | 0:6627, 1:1598 | emergency_announcement_end_2020_05_25_next_day | EXACT_VALUE_EQUALITY_WITH_SOURCED_TEMPLATE_ONLY_NOT_AUTHOR_SEMANTIC_PROOF |
 
-**暦上のテンプレートに完全一致する列（1つ以上）：5/10。完全一致のない列：5/10。**
+**暦上のテンプレートに完全一致する列（1つ以上）：8/10。完全一致のない列：2/10。**
 
 **注意：完全一致は必要なセル一致確認の一段階であり、著者がその列に与えた定義の直接証明にはならない。**
 
 検査結果と日別1セル数の変化日は[機械可読JSON](../data/metadata/p02/p02_original_policy_event_exact_template_audit_20261202.json)に記録。
+
+## 原公示・原著の県別割当てと、原表で異なる行
+
+単なる全国共通ステップだけでなく、県別緊急事態適用開始、解除、および北海道が先行する学校休校の2種類の県別テンプレートを追加した。原著の定義：[PLOS ONE §4.3](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/)、北海道の学校休業：[北海道庁2020年2月26日知事会見](https://www.pref.hokkaido.lg.jp/ss/tkk/hodo/pressconference/r1/r20226gpc.html)、全国休業要請：[首相官邸2020年2月27日](https://japan.kantei.go.jp/98_abe/actions/202002/_00042.html)。
+
+| 原列 | 原著・政府の対象県/日付との不一致セル | 不一致がある都道府県 |
+|---|---:|---|
+| emerg_start | 0 | なし |
+| emerg_end | 7 | 京都府 |
+| close_start | 0 | なし |
+| close_starta | 0 | なし |
+
+**一致が確認されても意味の原典が確定したと認定しない。** 特に原著では政策施行と発表による情報効果の基準日が異なり、県別の発出翌日という操作的定義と公示当日の法的効力を同一視しない。
 
 ## 次工程の停止条件
 
