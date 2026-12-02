@@ -1,10 +1,10 @@
 # P02：原Excel政策10列と原著・政府イベントのセル一致検証
 
-**実行・記録時刻（日本時間）：2026-12-02T15:31:06+09:00**
+**実行・記録時刻（日本時間）：2026-12-02T15:52:00+09:00**
 
 ## 目的と非実施事項
 
-- Figshare v1著者原ExcelをSHA-256で照合し、全47県×175日×政策10列を読み取り専用で走査。
+- GitHub保管原ExcelはFigshare公式v2と全バイト一致（原論文のData Availabilityで明記された版はv1）。[両版の全セル照合](../docs/P02_FIGSHARE_V1_V2_AUTHOR_SOURCE_PROVENANCE_20261202.md)で同名17列の差異0、改名3列も別途検証。v2のSHA-256を照合し、全47県×175日×政策10列を読み取り専用で走査。
 - 政府の[2020年発出原文](https://www.caicm.go.jp/citizen/corona/emergency.html)と[Watanabe・Yabu (2021)原著](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/)の記述から独立して構成した**暦上の0/1テンプレート**と、原Excelセルとの完全一致だけを検査。
 - 政策の介入効果・情報効果・個人の政策遵守・行政施行の厳密な開始時刻を因果推定したものではない。
 - 10列の意味が原著のプログラムによって確定したとみなさない。複数テンプレート一致は曖昧とする。
@@ -48,4 +48,4 @@
 
 著者コード／明示的コードブックが出ない限り、列名だけから独自にラベルを確定せず、手元で再構築した政策イベント系列を元Excelと取り違えない。政府宣言の公表日と法的適用、県独自の要請、学校休校の実施期間は区別する。2021年以降の宣言は本検証範囲外。
 
-調査対象原著：[PLOS ONE](https://doi.org/10.1371/journal.pone.0252468)／公開元データ：[Figshare v1](https://doi.org/10.6084/m9.figshare.14658618.v1)。
+調査対象原著：[PLOS ONE](https://doi.org/10.1371/journal.pone.0252468)／論文が明記する公開元データ：[Figshare v1](https://doi.org/10.6084/m9.figshare.14658618.v1)／**本検証に用いたGitHub原Excelとバイト一致する公開版**：[Figshare v2](https://doi.org/10.6084/m9.figshare.14658618.v2)。詳細は[版管理差分監査](P02_FIGSHARE_V1_V2_AUTHOR_SOURCE_PROVENANCE_20261202.md)を参照。
