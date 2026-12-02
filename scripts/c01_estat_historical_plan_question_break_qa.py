@@ -55,7 +55,7 @@ for item in plans:
    blob="".join(pages)
    qa(clean(item["expected_question_phrase"]) in blob,item["id"]+" original survey item label")
    qa(clean(item["expected_count_year"]) in blob,item["id"]+" preceding year response census reported")
-   qa("調査Ⅲ" in blob and "調査Ⅳ" in blob,item["id"]+" both lower/upper school long absence survey sections")
+   qa("調査III" in blob and "調査IV" in blob,item["id"]+" both lower/upper school long absence survey sections")
    qa("報告者数" in blob,item["id"]+" survey population table")
    archived=RAW/(item["id"]+"_original_e_stat_survey_plan.pdf")
    archived.write_bytes(data)
