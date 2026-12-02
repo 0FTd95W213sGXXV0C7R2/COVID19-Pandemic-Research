@@ -1,0 +1,104 @@
+{
+  "schema": "COVID19_non_inquiry_observable_research_priority_A04_A05_C01_v1",
+  "recorded_at_jst": "2026-12-02T13:25:38+09:00",
+  "previous_decision": "data/metadata/c01/c01_no_inquiry_fallback_public_aggregate_study_gate_20261202.json",
+  "policy": "NO_AGENCY_CONTACT_NO_PERSON_LEVEL_DAY_HUNT",
+  "priorities": [
+    {
+      "rank": 1,
+      "domain": "A05",
+      "task": "Reconcile year-specific geographic/occupational definitions and public count series; prepare source-grade descriptive tables only",
+      "input": "data/metadata/a05/workforce_independent_regeneration_audit.json",
+      "inventory": {
+        "original_csv": 8,
+        "reconciled_cells": 2304,
+        "physician_annual_points": [
+          2018,
+          2020,
+          2022,
+          2024
+        ],
+        "nursing_annual_points": [
+          2018,
+          2020,
+          2022,
+          2024
+        ]
+      },
+      "readiness": "HIGH_FOR_SOURCE_CELL_INVENTORY_NOT_YET_APPROVED_FOR_RATES",
+      "ethics": "do not equate headcount with effective care capacity"
+    },
+    {
+      "rank": 2,
+      "domain": "A04",
+      "task": "Choose invariant weekly hospitalization columns by schema cohort and record changes/coverage without gap interpolation",
+      "input": "data/metadata/a04/source_cell_verification_audit.json",
+      "inventory": {
+        "original_snapshots": 171,
+        "start": "2020-12-23",
+        "end": "2024-03-27",
+        "prefecture_cells_hospitalized": 8037,
+        "non_numeric_severe_tokens": 5
+      },
+      "readiness": "MEDIUM_SCHEMA_BRANCHING_AND_COVERAGE_LIMITS",
+      "ethics": "confirmed beds, usable beds, filled beds and hospitalizations measure different constructs"
+    },
+    {
+      "rank": 3,
+      "domain": "C01",
+      "task": "Retain source-defined FY2020-22 reason totals by school stage and ownership; publish definition change/partial identification appendix",
+      "input": "data/metadata/c01/c01_fy2020_2022_reason_source_category_36_owner_stage_cell_qa_20261202.json",
+      "inventory": {
+        "original_years": 3,
+        "verified_cases": 36,
+        "qa": 455
+      },
+      "readiness": "HIGH_FOR_SOURCE_COUNT_REPORTING_NOT_COMPARABLE_TREND",
+      "ethics": "nonattendance not equivalent to all long absence; source-reported change is not pandemic causal effect"
+    }
+  ],
+  "sources": [
+    {
+      "key": "A05_medical_workforce",
+      "path": "data/metadata/a05/workforce_independent_regeneration_audit.json",
+      "source_status": "VERIFIED_ORIGINALS_2304_RECONCILED_CELLS",
+      "analysis_gate": "HOLD_DEFINITION_VINTAGE_DENOMINATOR",
+      "candidate": "YEAR_REGION_OCCUPATION_REPORTED_COUNT",
+      "source_url": "https://www.mhlw.go.jp/toukei/list/33-20a_old.html"
+    },
+    {
+      "key": "A04_prefecture_weekly_hospitalizations",
+      "path": "data/metadata/a04/source_cell_verification_audit.json",
+      "source_status": "VERIFIED_171_SNAPSHOTS_8037_HOSPITALIZATION_CELLS",
+      "analysis_gate": "HOLD_SCHEMA_PERIOD_COVERAGE",
+      "candidate": "PREFECTURE_WEEK_REPORTED_HOSPITALIZED_COUNT",
+      "source_url": "https://www.mhlw.go.jp/stf/seisakunitsuite/newpage_00023.html"
+    },
+    {
+      "key": "C01_school_long_absence_reason",
+      "path": "data/metadata/c01/c01_fy2020_2022_reason_source_category_36_owner_stage_cell_qa_20261202.json",
+      "source_status": "VERIFIED_36_REASON_CASES_455_SOURCE_QA",
+      "analysis_gate": "HOLD_RATE_ONLY_DESCRIPTIVE_DATA_READY",
+      "candidate": "FY2020_22_SCHOOL_STAGE_OWNER_REASON_MARGINAL_COUNT",
+      "source_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032126098&fileKind=0"
+    }
+  ],
+  "blocked_data": "individual_staged_A_S_P_joint_count",
+  "blocked_analyses": [
+    "A04_all_schemas_compressed_into_one_rate",
+    "A05_doctors_plus_nurses_arithmetic_headcount_composite",
+    "C01_unadjusted_FY2019_FY2020_FY2022_FY2023_absence_rate_curve",
+    "all_causal_effect_claims"
+  ],
+  "missing_imputation": false,
+  "regression_or_rate_computed": false,
+  "methods_only_and_quality_gate": true,
+  "source_acquisition_strategy": "REUSE_SAVED_OFFICIAL_RAW_SOURCES_FIRST",
+  "authorization": "NUMERIC_STATISTICAL_ANALYSIS_AWAIT_USER_PERMISSION",
+  "findings": [
+    "Year-based doctor/nurse snapshots lack annual frequency continuity",
+    "A04 weekly 171 sources are irregular samples and cannot be daily interpolated",
+    "C01 original national reason marginals suffice for within-source descriptive reporting without pupil-level day counts"
+  ],
+  "contacts_sent": false
+}
