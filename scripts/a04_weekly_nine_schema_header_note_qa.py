@@ -38,6 +38,7 @@ def kind(v):
     if not token(v): return "blank"
     if isinstance(v,(float,int)) and not isinstance(v,bool): return "numeric"
     if token(v) in DASHES: return "original_dash"
+    if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?%", token(v)): return "literal_percent_string"
     return "other"
 
 def pref(v):
@@ -88,7 +89,7 @@ def main():
     assert len(records)==len(old)==len(cached)==171 and len(groups)==9
     assert len({r["representative_snapshot"] for r in groups.values()})==9
     assert selected<=set(r["snapshot_date"] for r in records)
-    counts=Counter(); header_output=[]; rate_output=[]; representative=[]; dash_total=0
+    counts=Counter(); header_output=[]; rate_output=[]; representative=[]; dash_total=0; percent_literal_total=0
     for item in records:
         date=item["snapshot_date"]; oldr=old[date]; cr=cached[date]; sid=oldr["schema_id"]
         assert sid==cr["schema_id"] and item["sha256"]==cr["sha256"]
@@ -120,7 +121,7 @@ def main():
                     "sheet":ws.title,"column":get_column_letter(ci),
                     "header_ancestors":json.dumps(path,ensure_ascii=False),
                     "leaf_label":leaf,"numeric":kinds["numeric"],"original_dash":kinds["original_dash"],
-                    "blank":kinds["blank"],"other":kinds["other"],
+                    "blank":kinds["blank"],"literal_percent_string":kinds["literal_percent_string"],"other":kinds["other"],
                     "sample_original_cells":json.dumps(sample,ensure_ascii=False),
                     "comparison_gate":"HOLD"}
                 if special:
@@ -131,6 +132,7 @@ def main():
                     rate_cols.append(get_column_letter(ci))
                     rate_output.append(rr)
                     dash_total+=kinds["original_dash"]
+                    percent_literal_total+=kinds["literal_percent_string"]
             if special:
                 notes=[]
                 for row in ws.iter_rows(min_row=last+1):
@@ -147,6 +149,23 @@ def main():
             counts[sid]+=1
         finally:
             wb.close()
+    # Exact original-token format controls. These distinguish percent-text from true missingness.
+    rate_by={(r["date"],r["column"]):r for r in rate_output}
+    checks=[("2021-02-17","HMR","numeric",47),
+            ("2021-02-24","HMR","literal_percent_string",47),
+            ("2021-03-31","HMR","literal_percent_string",47),
+            ("2021-04-07","HMR","numeric",47),
+            ("2023-11-01","HNT","original_dash",45),
+            ("2023-12-06","HNT","original_dash",47)]
+    format_spotchecks=[]
+    for dt,columns,category,expected in checks:
+        for col in columns:
+            r=rate_by[(dt,col)]
+            assert r[category]==expected,(dt,col,category,r[category])
+            format_spotchecks.append({"date":dt,"column":col,"expected_kind":category,
+                "matching_prefectures":r[category],"first_prefecture_original":
+                json.loads(r["sample_original_cells"])[0]["literal"],
+                "source_sha256":r["source_sha256"],"source_url":r["source_url"]})
     assert counts==Counter({sid:g["snapshots"] for sid,g in groups.items()})
     assert len([r for r in representative if r["role"]=="representative"])==9
     csv_write(HEADERS,header_output);csv_write(RATES,rate_output)
@@ -155,6 +174,8 @@ def main():
          "prefecture_rows_rechecked":8037,"schema_counts":dict(counts),
          "selected_snapshot_count":len(representative),"header_column_entries":len(header_output),
          "all_snapshot_rate_column_entries":len(rate_output),"original_dash_on_rate_columns":dash_total,
+         "literal_percent_string_on_rate_columns":percent_literal_total,
+         "format_and_dash_spotchecks":format_spotchecks,
          "representative_and_boundary_evidence":representative,
          "outputs":[str(HEADERS.relative_to(ROOT)),str(RATES.relative_to(ROOT))],
          "method":"raw Excel SHA-256, exact worksheet cell position, merged-header ancestor expansion, literal tail note capture",
@@ -170,6 +191,9 @@ def main():
            f"- 代表＋境界の原列/多段見出し: {len(header_output)} 件",
            f"- 全171時点の使用率・入院率等の原列プロファイル: {len(rate_output)} 件",
            f"- 使用率候補列の原ダッシュ表記: {dash_total} セル（数値化・ゼロ変換禁止）",
+           f"- 使用率候補列の原パーセント文字列: {percent_literal_total} セル（数値換算なし）",
+           "- 2021-02-24および2021-03-31のH/M/R列は全47県で%付き文字列。2021-04-07は数値形式。",
+           "- 2023-11-01のH/N/T列は各45県で－、2023-12-06は各47県で－。すべて原表記保持。",
            "",
            "## 受入判定",
            "原表構造・出典・セル位置の保存: VERIFIED。定義の異なる期間の結合: HOLD。統計解析: 未実施。","",
@@ -191,6 +215,7 @@ def main():
     print(json.dumps({k:out[k] for k in
         ("recorded_jst","checked_sources","schema_count","selected_snapshot_count",
          "header_column_entries","all_snapshot_rate_column_entries",
-         "original_dash_on_rate_columns","semantic_gate","analysis_authorized")},ensure_ascii=False))
+         "original_dash_on_rate_columns","literal_percent_string_on_rate_columns",
+         "semantic_gate","analysis_authorized")},ensure_ascii=False))
 
 if __name__=="__main__":main()
