@@ -1,0 +1,49 @@
+name: C01 FY2020-22 reason categories 36 original owner stage cells QA
+on:
+  push:
+    paths:
+      - scripts/c01_fy2020_2022_reason_36_category_cell_integrity_qa.py
+      - .github/workflows/c01-fy2020-2022-reason-36-owner-stage-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-fy2020-22-reason-original-category-36
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet openpyxl
+      - name: Verify source-original reason cells 3 years x 3 groups x 4 ownership types
+        run: python scripts/c01_fy2020_2022_reason_36_category_cell_integrity_qa.py
+      - name: Commit school stage reasons crosswalk and JST original cell source QA
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/metadata/c01/c01_fy2020_2022_reason_source_category_36_owner_stage_cell_qa_20261202.json data/metadata/c01/c01_fy2020_2022_reason_source_category_36_owner_stage_cell_qa_20261202.csv docs/C01_FY2020_2022_REASON_CATEGORY_ORIGINAL_36_CASES_AND_BRIDGE_BOUND_LIMIT_20261202.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): verify 36 original reason category owner-stage cells without false bridge adjustment'
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 2
+            done
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: c01-fy2020-22-reason-36-case-source-errors
+          if-no-files-found: ignore
+          path: |
+            data/metadata/c01/c01_fy2020_2022_reason_source_category_36_owner_stage_cell_qa_20261202.json
+            docs/C01_FY2020_2022_REASON_CATEGORY_ORIGINAL_36_CASES_AND_BRIDGE_BOUND_LIMIT_20261202.md
