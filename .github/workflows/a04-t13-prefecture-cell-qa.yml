@@ -1,0 +1,36 @@
+name: A04 T13 prefecture original-cell and source-hash QA
+
+on:
+  push:
+    paths:
+      - .github/workflows/a04-t13-prefecture-cell-qa.yml
+      - scripts/research_management/audit_a04_t13_prefecture_beds.py
+      - data/metadata/a04/annual_hospital_report_2017_2024_definition_gate_20261202.json
+      - data/raw/mhlw/hospital_report_prefecture/annual/**/T13_*.csv
+      - data/processed/mhlw/hospital_report_prefecture/annual_v1/source_registry.csv
+      - data/processed/mhlw/hospital_report_prefecture/annual_v1/national_comparison.csv
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  t13-prefecture-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify original SHA-256, 47-prefecture cells and nonnumeric boundaries
+        run: |
+          python scripts/research_management/audit_a04_t13_prefecture_beds.py --output /tmp/a04-t13-prefecture-cell-qa.json
+      - name: Preserve source-cell QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a04-t13-prefecture-qa
+          path: /tmp/a04-t13-prefecture-cell-qa.json
+          if-no-files-found: warn
+          retention-days: 30
