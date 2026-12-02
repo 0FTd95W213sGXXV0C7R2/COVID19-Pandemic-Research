@@ -1,0 +1,74 @@
+{
+  "schema": "C01_No_Inquiry_Alternative_Study_Gate_v1",
+  "recorded_at_jst": "2026-12-02T13:21:56+09:00",
+  "decision": "STOP_OPEN_ENDED_PERSON_LEVEL_A_S_P_HUNT_AND_USE_PUBLIC_AGGREGATE_RESEARCH",
+  "rationale": "Existing audited MEXT reason-specific group counts and original statutory survey wording support an observational descriptive design without reconstructing non-observable A/S/P joint person counts; broader project prioritizes A04/A05 with C01 secondary.",
+  "primary_originals": {
+    "FY2020": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032126098&fileKind=0",
+    "FY2021": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032250568&fileKind=0",
+    "FY2022": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040108345&fileKind=0",
+    "FY2023 methodology change": "https://www.mext.go.jp/content/20241031-mxt_jidou02-100002753_2_2.pdf",
+    "FY2021 reason selection": "https://www.pref.osaka.lg.jp/documents/25829/05_bettenn_03_3089.pdf",
+    "MHLW hospital reporting": "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/20/",
+    "MEXT separate multi-respondent study": "https://www.mext.go.jp/content/20251120-mxt_jidou02-100002768_1.pdf"
+  },
+  "source_data": "data/metadata/c01/c01_fy2020_2022_reason_source_category_36_owner_stage_cell_qa_20261202.json",
+  "source_qa_checks": 455,
+  "secondary_source": "data/metadata/c01/c01_fy2017_2024_corrected_principal_attendance_P_bridge_gate_20261202.json",
+  "source_qa_passed": true,
+  "analysis_paths": [
+    {
+      "key": "P1",
+      "name": "Within-FY2020-2022 descriptive original-reason composition",
+      "feasible": "YES",
+      "estimates": "source-defined year/stage/owner marginals and arithmetic proportions within annual source universe",
+      "limitations": "no individual increase, no causal change, cannot say that 2020/21/22 definitions equal true underlying days; form-era scope checks"
+    },
+    {
+      "key": "P2",
+      "name": "Definition-aware harmonization/provenance analysis FY2017-2024",
+      "feasible": "YES",
+      "estimates": "reproducible audit, sharp identification warning, exact official wording",
+      "limitations": "not an adjusted time series; cannot estimate D from marginals"
+    },
+    {
+      "key": "P3",
+      "name": "Partial identification of COVID-era original-threshold subgroup",
+      "feasible": "CONDITIONAL_ONLY",
+      "estimates": "model-implied bounds if original reason selection set logic is exact and other category can contain bridge; no midpoint assumptions",
+      "limitations": "do not automatically assume L+M is numerical upper bound absent cell-level assignment proof; bound is universe/condition dependent"
+    },
+    {
+      "key": "P4",
+      "name": "Triangulation with independent commissioned student-parent-teacher studies",
+      "feasible": "YES_FOR_DESCRIPTIVE_LITERATURE",
+      "estimates": "divergence in stated factors under distinct sample selection",
+      "limitations": "not population measurement directly equivalent to national long-absence estimates"
+    },
+    {
+      "key": "P5",
+      "name": "A04/A05 healthcare capacity main analysis plus C01 contextual appendix",
+      "feasible": "RECOMMENDED_SUBJECT_TO_CROSS_SOURCE_QA",
+      "estimates": "documented geographic/time variation in hospital facilities/beds and workforce and policy accountability",
+      "limitations": "numerators denominators and health statistics collection definitions require period-specific validation; no causal claims"
+    },
+    {
+      "key": "P6",
+      "name": "Unmodified FY2017-2024 'true' long-absence rate curve",
+      "feasible": "NOT_APPROVED",
+      "estimates": null,
+      "limitations": "2020-22 denominator eligibility threshold changes; invalid unadjusted cross-break level trend"
+    }
+  ],
+  "research_question_revised": "How did Japanese public service capacity and reported school-absence categories evolve during COVID-19 under their published definitions, and what does the availability and comparability of public evidence imply for ethical preparedness and transparency?",
+  "C01_primary_outcome": "FY2020-2022 original long-absence reason-category marginal counts by stage and owner, descriptive only",
+  "main_stream": "A04_A05",
+  "cross_break_2019_2020_and_2022_2023_comparisons": "HOLD",
+  "person_days_A_S_P": "NOT_REQUIRED_FOR_NEW_DESCRIPTIVE_C01_AND_ETHICAL_GOVERNANCE_STUDY",
+  "reopen_trigger": "PASSIVE_ONLY_PUBLIC_OFFICIAL_VARIABLE_CODEBOOK_IS_DISCOVERED_OR_USER_CHANGES_SCOPE",
+  "inquiry": "NO_EXTERNAL_INQUIRY",
+  "no_missing_imputation": true,
+  "no_causal_claim": true,
+  "public_restricted_student_data": "NONE",
+  "findings_verified": "DOCUMENTED_PRIMARY_SOURCE_ONLY"
+}
