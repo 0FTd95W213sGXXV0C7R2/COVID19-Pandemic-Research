@@ -111,7 +111,7 @@ check(len(rows)==12 and all(d["matched"] for d in rows),"all twelve year-owner o
 if rows:
  with CSV.open("w",encoding="utf-8-sig",newline="") as f:
   w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
-status="PASS_ORIGINAL_HIGH_SCHOOL_DENOMINATORS_2017_2019_8_8__CROSS_YEAR_HOLD" if not errors else "FAIL_ORIGINAL_SOURCE_QA"
+status="PASS_ORIGINAL_HIGH_SCHOOL_DENOMINATORS_2017_2019_12_12__CROSS_YEAR_HOLD" if not errors else "FAIL_ORIGINAL_SOURCE_QA"
 obj={"schema":"C01_highschool_2017_2019_main_plus_secondary_upper_origins_v1",
  "recorded_at_jst":J,"status":status,"passed":not errors,"checks":len(tests),"errors":errors,
  "originals":originals,"reconciliations":rows,
