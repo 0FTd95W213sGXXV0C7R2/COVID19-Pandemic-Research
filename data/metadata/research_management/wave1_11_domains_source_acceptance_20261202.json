@@ -1,0 +1,289 @@
+{
+  "schema": "COVID19_WAVE1_ELEVEN_AREA_EVIDENCE_GATE_V1",
+  "recorded_at_jst": "2026-12-02T14:53:35+09:00",
+  "authority": "README.md and 27-area status 2026-12-02",
+  "source_verification": "GitHub reviewed original audit reports plus selected primary official pages via Firecrawl; full source-by-source independent byte audit not rerun",
+  "areas_count": 11,
+  "areas": [
+    {
+      "id": "P01",
+      "name": "政策強度",
+      "previous_source_state": "DATA_QA",
+      "pre_analysis_gate": "INDEX_SEMANTICS_HOLD",
+      "unresolved_scope": "全国4指数の2023年59日欠測、地域適用・拘束力・遵守の別概念",
+      "minimum_public_data_reuse": "全国政策スコアと地域政策日付を別管理し未確認時間は保留",
+      "public_primary_url": "https://github.com/OxCGRT/covid-policy-dataset/blob/main/documentation_and_codebook.md",
+      "existing_source_paths": [
+        {
+          "path": "data/policy/verified/oxcgrt_jpn_daily_indices_v1.csv",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/data/policy/verified/oxcgrt_jpn_daily_indices_v1.csv"
+        },
+        {
+          "path": "data/policy/verified/policy_daily_2020_2024.csv",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/data/policy/verified/policy_daily_2020_2024.csv"
+        },
+        {
+          "path": "docs/P01_EXISTING_SOURCE_INVENTORY_AND_NEXT_AUDIT_20261201.md",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/docs/P01_EXISTING_SOURCE_INVENTORY_AND_NEXT_AUDIT_20261201.md"
+        }
+      ],
+      "original_data_altered": false,
+      "formal_analytic_adoption": false,
+      "statistical_analysis_authorized": false
+    },
+    {
+      "id": "P02",
+      "name": "行動変容・政策遵守",
+      "previous_source_state": "DATA_QA",
+      "pre_analysis_gate": "STRUCTURE_PASS_SEMANTICS_HOLD",
+      "unresolved_scope": "Figshare v1 47県×175日8225行の原本は監査済。stayhome・ダミー定義、2021年以降の同質系列は不明",
+      "minimum_public_data_reuse": "v1の2020年175日だけを意味論検証し、遵守率とは扱わない",
+      "public_primary_url": "https://doi.org/10.6084/m9.figshare.14658618.v1",
+      "existing_source_paths": [
+        {
+          "path": "data/behavior/raw/covid19_japan.xlsx",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/data/behavior/raw/covid19_japan.xlsx"
+        },
+        {
+          "path": "data/metadata/p02/p02_figshare_v1_schema_integrity_20261201.json",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/data/metadata/p02/p02_figshare_v1_schema_integrity_20261201.json"
+        }
+      ],
+      "original_data_altered": false,
+      "formal_analytic_adoption": false,
+      "statistical_analysis_authorized": false
+    },
+    {
+      "id": "P03",
+      "name": "政策効果",
+      "previous_source_state": "EVIDENCE_ONLY",
+      "pre_analysis_gate": "PUBLISHED_EFFECTS_ONLY",
+      "unresolved_scope": "原著4研究の推定値は掲載証拠。Nakamoto 12組・東京都除外、推定尺度の留保",
+      "minimum_public_data_reuse": "研究デザインと研究別推定値を区別、独自因果推定をしない",
+      "public_primary_url": "https://doi.org/10.1016/j.cegh.2022.101149",
+      "existing_source_paths": [
+        {
+          "path": "docs/P03_PRIMARY_STUDY_EVIDENCE_REGISTER_20261201.md",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/docs/P03_PRIMARY_STUDY_EVIDENCE_REGISTER_20261201.md"
+        },
+        {
+          "path": "data/metadata/p03/p03_japan_policy_effect_primary_papers_20261201.csv",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/data/metadata/p03/p03_japan_policy_effect_primary_papers_20261201.csv"
+        }
+      ],
+      "original_data_altered": false,
+      "formal_analytic_adoption": false,
+      "statistical_analysis_authorized": false
+    },
+    {
+      "id": "E00",
+      "name": "感染状況・疫学",
+      "previous_source_state": "DATA_QA",
+      "pre_analysis_gate": "SOURCE_SERIES_PRESENT_GATE_HOLD",
+      "unresolved_scope": "報告日/発生日、重症・病床使用率、旧Rt/EpiForecasts再構成Rt、波W09の終了が非同値",
+      "minimum_public_data_reuse": "疫学各系列の出典・日付・版を分離",
+      "public_primary_url": "https://www.mhlw.go.jp/stf/seisakunitsuite/newpage_00023.html",
+      "existing_source_paths": [
+        {
+          "path": "MASTER_01_Epidemiology/README.md",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/MASTER_01_Epidemiology/README.md"
+        },
+        {
+          "path": "MASTER_01_Epidemiology/data/01_New_cases/national_new_cases_daily_20200116_20230508.csv",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/MASTER_01_Epidemiology/data/01_New_cases/national_new_cases_daily_20200116_20230508.csv"
+        }
+      ],
+      "original_data_altered": false,
+      "formal_analytic_adoption": false,
+      "statistical_analysis_authorized": false
+    },
+    {
+      "id": "C02",
+      "name": "雇用・労働",
+      "previous_source_state": "DATA_QA",
+      "pre_analysis_gate": "SOURCE_CELL_PASS_METHOD_HOLD",
+      "unresolved_scope": "885+657行の原表照合記録、丸括弧・山括弧の表示形式や過去標本設計の留保",
+      "minimum_public_data_reuse": "原数値と季節調整値を別にし休業者を失業者に換算しない",
+      "public_primary_url": "https://www.stat.go.jp/data/roudou/qa-1.html",
+      "existing_source_paths": [
+        {
+          "path": "docs/audits/C02_LFS_STRUCTURE_GATE.md",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/docs/audits/C02_LFS_STRUCTURE_GATE.md"
+        },
+        {
+          "path": "docs/audits/C02_LFS_VALUE_AND_FORMAT_CHECK.md",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/docs/audits/C02_LFS_VALUE_AND_FORMAT_CHECK.md"
+        }
+      ],
+      "original_data_altered": false,
+      "formal_analytic_adoption": false,
+      "statistical_analysis_authorized": false
+    },
+    {
+      "id": "C04",
+      "name": "企業活動・倒産・産業別影響",
+      "previous_source_state": "DATA_QA",
+      "pre_analysis_gate": "SOURCE_CELL_PASS_YEAR_2019_HOLD",
+      "unresolved_scope": "負債1,000万円以上に揃えた月次96か月、2019年BMAA8384と白書8383の差1件",
+      "minimum_public_data_reuse": "公開原本の差を保持、著作権未確認のExcelを再配布しない",
+      "public_primary_url": "https://www.chusho.meti.go.jp/pamflet/hakusyo/2025/chusho/b1_1_8.html",
+      "existing_source_paths": [
+        {
+          "path": "data/metadata/c04/c04_bmaa_2017_2024_96month_debt_threshold_source_cells_20261201.csv",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/data/metadata/c04/c04_bmaa_2017_2024_96month_debt_threshold_source_cells_20261201.csv"
+        },
+        {
+          "path": "docs/C04_BMAA_96MONTH_THRESHOLD_RECONCILIATION_20261201.md",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/docs/C04_BMAA_96MONTH_THRESHOLD_RECONCILIATION_20261201.md"
+        }
+      ],
+      "original_data_altered": false,
+      "formal_analytic_adoption": false,
+      "statistical_analysis_authorized": false
+    },
+    {
+      "id": "C05",
+      "name": "家計・貧困・マクロ経済",
+      "previous_source_state": "DATA_QA",
+      "pre_analysis_gate": "SOURCE_BYTES_PASS_UNITS_HOLD",
+      "unresolved_scope": "家計の原CSVハッシュ照合済みだが185+703+690行は金額以外の世帯属性も含む",
+      "minimum_public_data_reuse": "年次・世帯区分・項目ID・円/指数の接続条件を先に確定",
+      "public_primary_url": null,
+      "existing_source_paths": [
+        {
+          "path": "data/metadata/kakei_dictionary.csv",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/data/metadata/kakei_dictionary.csv"
+        },
+        {
+          "path": "docs/audits/C05_KAKEI_BINARY_CSV_VERIFICATION.md",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/docs/audits/C05_KAKEI_BINARY_CSV_VERIFICATION.md"
+        }
+      ],
+      "original_data_altered": false,
+      "formal_analytic_adoption": false,
+      "statistical_analysis_authorized": false
+    },
+    {
+      "id": "H01",
+      "name": "死亡・疾病負担",
+      "previous_source_state": "DATA_QA",
+      "pre_analysis_gate": "ORIGINAL_MONTHS_PASS_MODEL_HOLD",
+      "unresolved_scope": "2017～2024全国全死因死亡96か月、年計8/8確認済み。超過死亡ではない",
+      "minimum_public_data_reuse": "既存公表値のみ使用し期待死亡モデルを無許可で実施しない",
+      "public_primary_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040502537&fileKind=1",
+      "existing_source_paths": [
+        {
+          "path": "data/metadata/h01/h01_estat_confirmed_allcause_2017_2024_monthly_20261201.csv",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/data/metadata/h01/h01_estat_confirmed_allcause_2017_2024_monthly_20261201.csv"
+        },
+        {
+          "path": "docs/H01_CONFIRMED_ALLCAUSE_2017_2024_96MONTH_SOURCE_AUDIT_20261201.md",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/docs/H01_CONFIRMED_ALLCAUSE_2017_2024_96MONTH_SOURCE_AUDIT_20261201.md"
+        }
+      ],
+      "original_data_altered": false,
+      "formal_analytic_adoption": false,
+      "statistical_analysis_authorized": false
+    },
+    {
+      "id": "H02",
+      "name": "精神保健・心理的影響",
+      "previous_source_state": "DATA_QA",
+      "pre_analysis_gate": "INCOMPATIBLE_TEMPORAL_GRAINS",
+      "unresolved_scope": "月次自殺統計と患者調査2017/2020/2023三波・36原セルは測定対象が異なる",
+      "minimum_public_data_reuse": "患者調査の推計患者数を発症者数と呼ばず、空白年度は欠測",
+      "public_primary_url": "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040234247",
+      "existing_source_paths": [
+        {
+          "path": "data/metadata/h02/h02_npa_confirmed_monthly_suicides_2017_2024_20261201.csv",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/data/metadata/h02/h02_npa_confirmed_monthly_suicides_2017_2024_20261201.csv"
+        },
+        {
+          "path": "data/metadata/h02/h02_patient_survey_2017_2020_2023_mental_original_cells_20261201.csv",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/data/metadata/h02/h02_patient_survey_2017_2020_2023_mental_original_cells_20261201.csv"
+        }
+      ],
+      "original_data_altered": false,
+      "formal_analytic_adoption": false,
+      "statistical_analysis_authorized": false
+    },
+    {
+      "id": "C01",
+      "name": "教育・学力",
+      "previous_source_state": "DATA_QA",
+      "pre_analysis_gate": "PUBLISHED_AGGREGATES_ONLY",
+      "unresolved_scope": "A/S/Pの個人日数・30日境界の実人数は公表集計から特定不能。問い合わせ草案は未送信",
+      "minimum_public_data_reuse": "既存公開年度・学年・設置者別集計に限定、30日条件の実人数はUNKNOWN",
+      "public_primary_url": "https://www.mext.go.jp/b_menu/toukei/mext_00005.html",
+      "existing_source_paths": [
+        {
+          "path": "data/metadata/c01/c01_2024_national_prefecture_source_cell_reconciliation_20261201.json",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/data/metadata/c01/c01_2024_national_prefecture_source_cell_reconciliation_20261201.json"
+        },
+        {
+          "path": "docs/C01_MEXT_FY2020_2022_SCHOOL_SUBMISSION_FILE_CODEBOOK_PRECONSULTATION_DRAFT_20261202.md",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/docs/C01_MEXT_FY2020_2022_SCHOOL_SUBMISSION_FILE_CODEBOOK_PRECONSULTATION_DRAFT_20261202.md"
+        }
+      ],
+      "original_data_altered": false,
+      "formal_analytic_adoption": false,
+      "statistical_analysis_authorized": false
+    },
+    {
+      "id": "H03",
+      "name": "児童・生徒の身体的健康",
+      "previous_source_state": "DATA_QA",
+      "pre_analysis_gate": "HARD_COMPARABILITY_HOLD_FY2020",
+      "unresolved_scope": "文科省2021-07-28資料は2020年度の学校健診期日を2020-04-01～2021-03-31に延長し従来年度と単純比較不可と明記。2017～24原セル1248点は保持",
+      "minimum_public_data_reuse": "2020年度と従来年度の単純比較を禁止。2021～23年度の期間変更も別途年度別確認",
+      "public_primary_url": "https://www.mext.go.jp/content/20210728-mxt_chousa01-000013187_1.pdf",
+      "existing_source_paths": [
+        {
+          "path": "data/metadata/h03/h03_mext_2017_2024_vision_original_cells_20261201.csv",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/data/metadata/h03/h03_mext_2017_2024_vision_original_cells_20261201.csv"
+        },
+        {
+          "path": "docs/H03_MEXT_VISION_2017_2024_1248_CELL_AUDIT_20261201.md",
+          "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/docs/H03_MEXT_VISION_2017_2024_1248_CELL_AUDIT_20261201.md"
+        }
+      ],
+      "original_data_altered": false,
+      "formal_analytic_adoption": false,
+      "statistical_analysis_authorized": false
+    }
+  ],
+  "independently_checked_new_methods": [
+    {
+      "domain": "H03",
+      "url": "https://www.mext.go.jp/content/20210728-mxt_chousa01-000013187_1.pdf",
+      "finding": "COVID FY2020 school health check was extended from normal April-June to April 2020-March 2021; simple interannual comparisons prohibited by MEXT",
+      "material": "original MEXT notice 2021-07-28"
+    },
+    {
+      "domain": "H03",
+      "url": "https://www.mext.go.jp/content/20260312-mxt_chousa01-000048046_1.pdf",
+      "finding": "2026 handbook lists exceptional survey periods FY2020-FY2023; exact each-year boundaries not audited",
+      "material": "first 10 PDF pages via Firecrawl"
+    },
+    {
+      "domain": "C02",
+      "url": "https://www.stat.go.jp/data/roudou/qa-1.html",
+      "finding": "official unadjusted versus seasonally adjusted definitions; historical survey rule mapping remains open",
+      "material": "Statistics Bureau official Q&A"
+    },
+    {
+      "domain": "P01",
+      "url": "https://github.com/OxCGRT/covid-policy-dataset/blob/main/documentation_and_codebook.md",
+      "finding": "official OxCGRT four policy-index families and codebook; not a measure of prefecture compliance",
+      "material": "OxCGRT project official codebook"
+    }
+  ],
+  "restrictions": {
+    "no_statistical_analysis": true,
+    "no_imputation": true,
+    "no_source_modification": true,
+    "no_institutional_contact": true,
+    "no_cross_dataset_join": true,
+    "full_27_domain_scope_retained": true
+  }
+}
