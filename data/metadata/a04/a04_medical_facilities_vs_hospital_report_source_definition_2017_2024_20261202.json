@@ -1,0 +1,1535 @@
+{
+  "schema": "A04_MEDICAL_FACILITY_SURVEY_2017_2024_VS_HOSPITAL_REPORT_DEFINITION_CROSSWALK_V1",
+  "recorded_at_jst": "2026-12-02T14:36:18+09:00",
+  "phase": "PRE_ANALYSIS_SURVEY_DEFINITION_CROSSWALK",
+  "authorized_statistical_analysis": false,
+  "originals_modified": false,
+  "missing_replacement_performed": false,
+  "raw_independent_binary_reaudit_in_this_connector_pass": false,
+  "original_binary_provenance": "Archived e-Stat API originals previously verified; this pass derives labels and source IDs from audited metadata and does not reproduce all original archive bytes.",
+  "official_sources": [
+    {
+      "name": "厚生労働省2024医療施設調査調査概要",
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/24/dl/01tyousa06.pdf"
+    },
+    {
+      "name": "厚生労働省2023静態・動態調査結果の概要",
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/23/dl/11gaikyo05.pdf"
+    },
+    {
+      "name": "厚生労働省医療施設調査統計",
+      "url": "https://www.e-stat.go.jp/statistics/00450021"
+    }
+  ],
+  "source_trace_paths": [
+    "data/metadata/a05/audit.json",
+    "data/metadata/a05/category_crosswalk.csv",
+    "data/metadata/a05_annual_candidate_crosswalk.csv",
+    "docs/A05_SURVEY_METHOD_AUDIT_20261130.md",
+    "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+    "data/raw/a05/2020/estat-a05-raw-46352148875.zip",
+    "data/raw/a05/2020/t14/estat-a05-t14-46354563028.zip",
+    "data/raw/a05/2017/e39/estat-a05-2017-e39-46355717877.zip",
+    "data/metadata/a04/annual_longitudinal_source_pair_gate_2017_2024_20261202.json"
+  ],
+  "summary": {
+    "source_tables": 24,
+    "by_series": {
+      "T7": 8,
+      "T14": 8,
+      "T24": 8
+    },
+    "structural_pass_tables": 24,
+    "unique_year_series": 24,
+    "prefecture_mappings_checked": 1128,
+    "original_tab_labels_checked": 24,
+    "stat_data_ids_consistent_with_catalog": 24,
+    "published_rates_not_absolute_beds": 8,
+    "hospital_bed_size_breakdowns_not_bed_type_breakdowns": 8,
+    "hospital_counts_different_as_of_date_from_june_report": 8,
+    "special_function_hospital_category_years": [
+      2017,
+      2020,
+      2023
+    ],
+    "missing_or_extra_checked": 0,
+    "unverified_numeric_join_pairs": 24
+  },
+  "year_source_series_definition_ledger": [
+    {
+      "year": 2017,
+      "series": "T7",
+      "archived_source_label": "2017_E39",
+      "source_title": "病院数，病院－病床の種類・開設者・都道府県－指定都市・特別区・中核市（再掲）別",
+      "measure_label": "病院数",
+      "unit": "施設",
+      "population": "病院",
+      "measurement_type": "PUBLISHED_COUNT",
+      "reference_date_candidate": "2017-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0003300547",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0003300547",
+      "survey_date_metadata": "201701-201712",
+      "statistical_series": "医療施設調査 平成２９年医療施設（静態・動態）調査 閲覧",
+      "official_updated_date": "2025-03-13",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat03",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 19,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "HOSPITAL_KIND",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 31,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "OWNER",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 117,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": true,
+      "classification_count_hospital_kind": 19,
+      "known_table_crosswalk_role": {
+        "title": "病院数",
+        "unit": "施設",
+        "source_measurement": "病院数",
+        "risk": "HOSPITAL_STOCK_NOT_BEDS",
+        "comparator": "HOSPITAL_REPORT_T05_JUNE_END",
+        "status": "CANDIDATE_DIFFERENT_DATE_AND_SURVEY"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2020,
+      "series": "T24",
+      "archived_source_label": "T24",
+      "source_title": "第２４表（報告書第５８表）　人口10万対一般診療所の病床数，開設者・都道府県－指定都市・特別区・中核市（再掲）・療養病床（再掲）別",
+      "measure_label": "人口１０万対一般診療所の病床数",
+      "unit": "床／人口10万人",
+      "population": "一般診療所",
+      "measurement_type": "PUBLISHED_PRECOMPUTED_PER_100000_RATE",
+      "reference_date_candidate": "2020-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0002013844",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0002013844",
+      "survey_date_metadata": "202001-202012",
+      "statistical_series": "医療施設調査 令和２年医療施設（静態・動態）調査 確定数 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat02",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 30,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "OWNER",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 129,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 2,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "BED_CATEGORY",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": null,
+      "known_table_crosswalk_role": {
+        "title": "人口10万人対一般診療所の病床数",
+        "unit": "床／人口10万人",
+        "source_measurement": "人口１０万対一般診療所の病床数",
+        "risk": "CLINIC_NOT_HOSPITAL_AND_PUBLISHED_RATE_NOT_RAW_COUNT",
+        "comparator": null,
+        "status": "NO_DIRECT_MATCH_WITH_HOSPITAL_REPORT_T05_OR_T13"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2020,
+      "series": "T7",
+      "archived_source_label": "T7",
+      "source_title": "第７表　病院数，病院－病床の種類・開設者・都道府県－指定都市・特別区・中核市（再掲）別",
+      "measure_label": "病院数",
+      "unit": "施設",
+      "population": "病院",
+      "measurement_type": "PUBLISHED_COUNT",
+      "reference_date_candidate": "2020-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0002013827",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0002013827",
+      "survey_date_metadata": "202001-202012",
+      "statistical_series": "医療施設調査 令和２年医療施設（静態・動態）調査 確定数 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat01",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 129,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 31,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "OWNER",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 19,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "HOSPITAL_KIND",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": true,
+      "classification_count_hospital_kind": 19,
+      "known_table_crosswalk_role": {
+        "title": "病院数",
+        "unit": "施設",
+        "source_measurement": "病院数",
+        "risk": "HOSPITAL_STOCK_NOT_BEDS",
+        "comparator": "HOSPITAL_REPORT_T05_JUNE_END",
+        "status": "CANDIDATE_DIFFERENT_DATE_AND_SURVEY"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2020,
+      "series": "T14",
+      "archived_source_label": "T14",
+      "source_title": "第１４表　病院の病床数，病床の規模・都道府県－指定都市・特別区・中核市（再掲）・精神科病院－一般病院別",
+      "measure_label": "病院の病床数",
+      "unit": "床",
+      "population": "病院",
+      "measurement_type": "PUBLISHED_COUNT",
+      "reference_date_candidate": "2020-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0002013834",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0002013834",
+      "survey_date_metadata": "202001-202012",
+      "statistical_series": "医療施設調査 令和２年医療施設（静態・動態）調査 確定数 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat02",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 15,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "BED_SIZE",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 129,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 3,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "HOSPITAL_KIND",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": null,
+      "known_table_crosswalk_role": {
+        "title": "病院の病床数（病床規模別）",
+        "unit": "床",
+        "source_measurement": "病院の病床数",
+        "risk": "HOSPITAL_SIZE_BREAKDOWN_NOT_LEGAL_BED_TYPE_BREAKDOWN",
+        "comparator": "HOSPITAL_REPORT_T13_JUNE_END",
+        "status": "TOTAL_SCOPE_CANDIDATE_CLASSIFICATION_NON_EQUIVALENT"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2017,
+      "series": "T14",
+      "archived_source_label": "2017_T14",
+      "source_title": "病院の病床数，病床の規模・都道府県－指定都市・特別区・中核市(再掲)・精神科病院－一般病院別",
+      "measure_label": "病院の病床数",
+      "unit": "床",
+      "population": "病院",
+      "measurement_type": "PUBLISHED_COUNT",
+      "reference_date_candidate": "2017-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0003295949",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0003295949",
+      "survey_date_metadata": "201701-201712",
+      "statistical_series": "医療施設調査 平成２９年医療施設（静態・動態）調査 下巻",
+      "official_updated_date": "2025-03-13",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat02",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 15,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "BED_SIZE",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 117,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 3,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "HOSPITAL_KIND",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": null,
+      "known_table_crosswalk_role": {
+        "title": "病院の病床数（病床規模別）",
+        "unit": "床",
+        "source_measurement": "病院の病床数",
+        "risk": "HOSPITAL_SIZE_BREAKDOWN_NOT_LEGAL_BED_TYPE_BREAKDOWN",
+        "comparator": "HOSPITAL_REPORT_T13_JUNE_END",
+        "status": "TOTAL_SCOPE_CANDIDATE_CLASSIFICATION_NON_EQUIVALENT"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2017,
+      "series": "T24",
+      "archived_source_label": "2017_T24",
+      "source_title": "人口１０万対一般診療所の病床数，開設者・都道府県－指定都市・特別区・中核市（再掲）・療養病床（再掲）別",
+      "measure_label": "人口１０万対一般診療所の病床数",
+      "unit": "床／人口10万人",
+      "population": "一般診療所",
+      "measurement_type": "PUBLISHED_PRECOMPUTED_PER_100000_RATE",
+      "reference_date_candidate": "2017-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0003295975",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0003295975",
+      "survey_date_metadata": "201701-201712",
+      "statistical_series": "医療施設調査 平成２９年医療施設（静態・動態）調査 下巻",
+      "official_updated_date": "2025-03-13",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat02",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 30,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "OWNER",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 117,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 2,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "BED_CATEGORY",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": null,
+      "known_table_crosswalk_role": {
+        "title": "人口10万人対一般診療所の病床数",
+        "unit": "床／人口10万人",
+        "source_measurement": "人口１０万対一般診療所の病床数",
+        "risk": "CLINIC_NOT_HOSPITAL_AND_PUBLISHED_RATE_NOT_RAW_COUNT",
+        "comparator": null,
+        "status": "NO_DIRECT_MATCH_WITH_HOSPITAL_REPORT_T05_OR_T13"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2018,
+      "series": "T14",
+      "archived_source_label": "2018_T14",
+      "source_title": "第１４表　病院の病床数，病床の規模・都道府県－指定都市・特別区・中核市（再掲）・精神科病院－一般病院別",
+      "measure_label": "病院の病床数",
+      "unit": "床",
+      "population": "病院",
+      "measurement_type": "PUBLISHED_COUNT",
+      "reference_date_candidate": "2018-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0003404435",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0003404435",
+      "survey_date_metadata": "201801-201812",
+      "statistical_series": "医療施設調査 平成３０年医療施設（動態）調査 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat02",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 15,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "BED_SIZE",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 123,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 3,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "HOSPITAL_KIND",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": null,
+      "known_table_crosswalk_role": {
+        "title": "病院の病床数（病床規模別）",
+        "unit": "床",
+        "source_measurement": "病院の病床数",
+        "risk": "HOSPITAL_SIZE_BREAKDOWN_NOT_LEGAL_BED_TYPE_BREAKDOWN",
+        "comparator": "HOSPITAL_REPORT_T13_JUNE_END",
+        "status": "TOTAL_SCOPE_CANDIDATE_CLASSIFICATION_NON_EQUIVALENT"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2018,
+      "series": "T24",
+      "archived_source_label": "2018_T24",
+      "source_title": "第２４表（報告書第３２表）　人口１０万対一般診療所の病床数，開設者・都道府県－指定都市・特別区・中核市（再掲）・療養病床（再掲）別",
+      "measure_label": "人口１０万対一般診療所の病床数",
+      "unit": "床／人口10万人",
+      "population": "一般診療所",
+      "measurement_type": "PUBLISHED_PRECOMPUTED_PER_100000_RATE",
+      "reference_date_candidate": "2018-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0003404632",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0003404632",
+      "survey_date_metadata": "201801-201812",
+      "statistical_series": "医療施設調査 平成３０年医療施設（動態）調査 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat02",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 30,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "OWNER",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 123,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 2,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "BED_CATEGORY",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": null,
+      "known_table_crosswalk_role": {
+        "title": "人口10万人対一般診療所の病床数",
+        "unit": "床／人口10万人",
+        "source_measurement": "人口１０万対一般診療所の病床数",
+        "risk": "CLINIC_NOT_HOSPITAL_AND_PUBLISHED_RATE_NOT_RAW_COUNT",
+        "comparator": null,
+        "status": "NO_DIRECT_MATCH_WITH_HOSPITAL_REPORT_T05_OR_T13"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2018,
+      "series": "T7",
+      "archived_source_label": "2018_T7",
+      "source_title": "第７表　病院数，病院－病床の種類・開設者・都道府県－指定都市・特別区・中核市（再掲）別",
+      "measure_label": "病院数",
+      "unit": "施設",
+      "population": "病院",
+      "measurement_type": "PUBLISHED_COUNT",
+      "reference_date_candidate": "2018-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0003404292",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0003404292",
+      "survey_date_metadata": "201801-201812",
+      "statistical_series": "医療施設調査 平成３０年医療施設（動態）調査 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat01",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 123,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 31,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "OWNER",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 18,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "HOSPITAL_KIND",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": 18,
+      "known_table_crosswalk_role": {
+        "title": "病院数",
+        "unit": "施設",
+        "source_measurement": "病院数",
+        "risk": "HOSPITAL_STOCK_NOT_BEDS",
+        "comparator": "HOSPITAL_REPORT_T05_JUNE_END",
+        "status": "CANDIDATE_DIFFERENT_DATE_AND_SURVEY"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2019,
+      "series": "T14",
+      "archived_source_label": "2019_T14",
+      "source_title": "第１４表　病院の病床数，病床の規模・都道府県－指定都市・特別区・中核市（再掲）・精神科病院－一般病院別",
+      "measure_label": "病院の病床数",
+      "unit": "床",
+      "population": "病院",
+      "measurement_type": "PUBLISHED_COUNT",
+      "reference_date_candidate": "2019-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0003421824",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0003421824",
+      "survey_date_metadata": "201901-201912",
+      "statistical_series": "医療施設調査 令和元年医療施設（動態）調査 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat02",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 15,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "BED_SIZE",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 127,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 3,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "HOSPITAL_KIND",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": null,
+      "known_table_crosswalk_role": {
+        "title": "病院の病床数（病床規模別）",
+        "unit": "床",
+        "source_measurement": "病院の病床数",
+        "risk": "HOSPITAL_SIZE_BREAKDOWN_NOT_LEGAL_BED_TYPE_BREAKDOWN",
+        "comparator": "HOSPITAL_REPORT_T13_JUNE_END",
+        "status": "TOTAL_SCOPE_CANDIDATE_CLASSIFICATION_NON_EQUIVALENT"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2019,
+      "series": "T24",
+      "archived_source_label": "2019_T24",
+      "source_title": "第２４表（報告書第３２表）　人口１０万対一般診療所の病床数，開設者・都道府県－指定都市・特別区・中核市（再掲）・療養病床（再掲）別",
+      "measure_label": "人口１０万対一般診療所の病床数",
+      "unit": "床／人口10万人",
+      "population": "一般診療所",
+      "measurement_type": "PUBLISHED_PRECOMPUTED_PER_100000_RATE",
+      "reference_date_candidate": "2019-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0003421833",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0003421833",
+      "survey_date_metadata": "201901-201912",
+      "statistical_series": "医療施設調査 令和元年医療施設（動態）調査 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat02",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 30,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "OWNER",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 127,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 2,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "BED_CATEGORY",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": null,
+      "known_table_crosswalk_role": {
+        "title": "人口10万人対一般診療所の病床数",
+        "unit": "床／人口10万人",
+        "source_measurement": "人口１０万対一般診療所の病床数",
+        "risk": "CLINIC_NOT_HOSPITAL_AND_PUBLISHED_RATE_NOT_RAW_COUNT",
+        "comparator": null,
+        "status": "NO_DIRECT_MATCH_WITH_HOSPITAL_REPORT_T05_OR_T13"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2019,
+      "series": "T7",
+      "archived_source_label": "2019_T7",
+      "source_title": "第７表　病院数，病院－病床の種類・開設者・都道府県－指定都市・特別区・中核市（再掲）別",
+      "measure_label": "病院数",
+      "unit": "施設",
+      "population": "病院",
+      "measurement_type": "PUBLISHED_COUNT",
+      "reference_date_candidate": "2019-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0003421818",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0003421818",
+      "survey_date_metadata": "201901-201912",
+      "statistical_series": "医療施設調査 令和元年医療施設（動態）調査 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat01",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 127,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 31,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "OWNER",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 18,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "HOSPITAL_KIND",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": 18,
+      "known_table_crosswalk_role": {
+        "title": "病院数",
+        "unit": "施設",
+        "source_measurement": "病院数",
+        "risk": "HOSPITAL_STOCK_NOT_BEDS",
+        "comparator": "HOSPITAL_REPORT_T05_JUNE_END",
+        "status": "CANDIDATE_DIFFERENT_DATE_AND_SURVEY"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2021,
+      "series": "T14",
+      "archived_source_label": "2021_T14",
+      "source_title": "第１４表　病院の病床数，病床の規模・都道府県－指定都市・特別区・中核市（再掲）・精神科病院－一般病院別",
+      "measure_label": "病院の病床数",
+      "unit": "床",
+      "population": "病院",
+      "measurement_type": "PUBLISHED_COUNT",
+      "reference_date_candidate": "2021-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0002013735",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0002013735",
+      "survey_date_metadata": "202101-202112",
+      "statistical_series": "医療施設調査 令和３年医療施設（動態）調査 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat02",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 15,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "BED_SIZE",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 131,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 3,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "HOSPITAL_KIND",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": null,
+      "known_table_crosswalk_role": {
+        "title": "病院の病床数（病床規模別）",
+        "unit": "床",
+        "source_measurement": "病院の病床数",
+        "risk": "HOSPITAL_SIZE_BREAKDOWN_NOT_LEGAL_BED_TYPE_BREAKDOWN",
+        "comparator": "HOSPITAL_REPORT_T13_JUNE_END",
+        "status": "TOTAL_SCOPE_CANDIDATE_CLASSIFICATION_NON_EQUIVALENT"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2021,
+      "series": "T24",
+      "archived_source_label": "2021_T24",
+      "source_title": "第２４表（報告書第３２表）　人口１０万対一般診療所の病床数，開設者・都道府県－指定都市・特別区・中核市（再掲）・療養病床（再掲）別",
+      "measure_label": "人口１０万対一般診療所の病床数",
+      "unit": "床／人口10万人",
+      "population": "一般診療所",
+      "measurement_type": "PUBLISHED_PRECOMPUTED_PER_100000_RATE",
+      "reference_date_candidate": "2021-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0002013765",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0002013765",
+      "survey_date_metadata": "202101-202112",
+      "statistical_series": "医療施設調査 令和３年医療施設（動態）調査 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat02",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 30,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "OWNER",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 131,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 2,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "BED_CATEGORY",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": null,
+      "known_table_crosswalk_role": {
+        "title": "人口10万人対一般診療所の病床数",
+        "unit": "床／人口10万人",
+        "source_measurement": "人口１０万対一般診療所の病床数",
+        "risk": "CLINIC_NOT_HOSPITAL_AND_PUBLISHED_RATE_NOT_RAW_COUNT",
+        "comparator": null,
+        "status": "NO_DIRECT_MATCH_WITH_HOSPITAL_REPORT_T05_OR_T13"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2021,
+      "series": "T7",
+      "archived_source_label": "2021_T7",
+      "source_title": "第７表　病院数，病院－病床の種類・開設者・都道府県－指定都市・特別区・中核市（再掲）別",
+      "measure_label": "病院数",
+      "unit": "施設",
+      "population": "病院",
+      "measurement_type": "PUBLISHED_COUNT",
+      "reference_date_candidate": "2021-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0002013728",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0002013728",
+      "survey_date_metadata": "202101-202112",
+      "statistical_series": "医療施設調査 令和３年医療施設（動態）調査 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat01",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 131,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 31,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "OWNER",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 18,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "HOSPITAL_KIND",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": 18,
+      "known_table_crosswalk_role": {
+        "title": "病院数",
+        "unit": "施設",
+        "source_measurement": "病院数",
+        "risk": "HOSPITAL_STOCK_NOT_BEDS",
+        "comparator": "HOSPITAL_REPORT_T05_JUNE_END",
+        "status": "CANDIDATE_DIFFERENT_DATE_AND_SURVEY"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2022,
+      "series": "T14",
+      "archived_source_label": "2022_T14",
+      "source_title": "第１４表　病院の病床数，病床の規模・都道府県－指定都市・特別区・中核市（再掲）・精神科病院－一般病院別",
+      "measure_label": "病院の病床数",
+      "unit": "床",
+      "population": "病院",
+      "measurement_type": "PUBLISHED_COUNT",
+      "reference_date_candidate": "2022-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0004011990",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0004011990",
+      "survey_date_metadata": "202201-202212",
+      "statistical_series": "医療施設調査 令和４年医療施設（動態）調査 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat02",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 15,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "BED_SIZE",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 131,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 3,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "HOSPITAL_KIND",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": null,
+      "known_table_crosswalk_role": {
+        "title": "病院の病床数（病床規模別）",
+        "unit": "床",
+        "source_measurement": "病院の病床数",
+        "risk": "HOSPITAL_SIZE_BREAKDOWN_NOT_LEGAL_BED_TYPE_BREAKDOWN",
+        "comparator": "HOSPITAL_REPORT_T13_JUNE_END",
+        "status": "TOTAL_SCOPE_CANDIDATE_CLASSIFICATION_NON_EQUIVALENT"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2022,
+      "series": "T24",
+      "archived_source_label": "2022_T24",
+      "source_title": "第２４表（報告書第３２表）　人口１０万対一般診療所の病床数，開設者・都道府県－指定都市・特別区・中核市（再掲）・療養病床（再掲）別",
+      "measure_label": "人口１０万対一般診療所の病床数",
+      "unit": "床／人口10万人",
+      "population": "一般診療所",
+      "measurement_type": "PUBLISHED_PRECOMPUTED_PER_100000_RATE",
+      "reference_date_candidate": "2022-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0004012000",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0004012000",
+      "survey_date_metadata": "202201-202212",
+      "statistical_series": "医療施設調査 令和４年医療施設（動態）調査 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat02",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 30,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "OWNER",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 131,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 2,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "BED_CATEGORY",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": null,
+      "known_table_crosswalk_role": {
+        "title": "人口10万人対一般診療所の病床数",
+        "unit": "床／人口10万人",
+        "source_measurement": "人口１０万対一般診療所の病床数",
+        "risk": "CLINIC_NOT_HOSPITAL_AND_PUBLISHED_RATE_NOT_RAW_COUNT",
+        "comparator": null,
+        "status": "NO_DIRECT_MATCH_WITH_HOSPITAL_REPORT_T05_OR_T13"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2022,
+      "series": "T7",
+      "archived_source_label": "2022_T7",
+      "source_title": "第７表　病院数，病院－病床の種類・開設者・都道府県－指定都市・特別区・中核市（再掲）別",
+      "measure_label": "病院数",
+      "unit": "施設",
+      "population": "病院",
+      "measurement_type": "PUBLISHED_COUNT",
+      "reference_date_candidate": "2022-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0004011983",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0004011983",
+      "survey_date_metadata": "202201-202212",
+      "statistical_series": "医療施設調査 令和４年医療施設（動態）調査 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat01",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 131,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 31,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "OWNER",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 18,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "HOSPITAL_KIND",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": 18,
+      "known_table_crosswalk_role": {
+        "title": "病院数",
+        "unit": "施設",
+        "source_measurement": "病院数",
+        "risk": "HOSPITAL_STOCK_NOT_BEDS",
+        "comparator": "HOSPITAL_REPORT_T05_JUNE_END",
+        "status": "CANDIDATE_DIFFERENT_DATE_AND_SURVEY"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2023,
+      "series": "T14",
+      "archived_source_label": "2023_T14",
+      "source_title": "第１４表　病院の病床数，病床の規模・都道府県－指定都市・特別区・中核市（再掲）・精神科病院－一般病院別",
+      "measure_label": "病院の病床数",
+      "unit": "床",
+      "population": "病院",
+      "measurement_type": "PUBLISHED_COUNT",
+      "reference_date_candidate": "2023-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0004024813",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0004024813",
+      "survey_date_metadata": "202301-202312",
+      "statistical_series": "医療施設調査 令和５年医療施設（静態・動態）調査 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat02",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 15,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "BED_SIZE",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 131,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 3,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "HOSPITAL_KIND",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": null,
+      "known_table_crosswalk_role": {
+        "title": "病院の病床数（病床規模別）",
+        "unit": "床",
+        "source_measurement": "病院の病床数",
+        "risk": "HOSPITAL_SIZE_BREAKDOWN_NOT_LEGAL_BED_TYPE_BREAKDOWN",
+        "comparator": "HOSPITAL_REPORT_T13_JUNE_END",
+        "status": "TOTAL_SCOPE_CANDIDATE_CLASSIFICATION_NON_EQUIVALENT"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2023,
+      "series": "T24",
+      "archived_source_label": "2023_T24",
+      "source_title": "第２４表　人口１０万対一般診療所の病床数，開設者・都道府県－指定都市・特別区・中核市（再掲）・療養病床（再掲）別",
+      "measure_label": "人口１０万対一般診療所の病床数",
+      "unit": "床／人口10万人",
+      "population": "一般診療所",
+      "measurement_type": "PUBLISHED_PRECOMPUTED_PER_100000_RATE",
+      "reference_date_candidate": "2023-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0004024823",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0004024823",
+      "survey_date_metadata": "202301-202312",
+      "statistical_series": "医療施設調査 令和５年医療施設（静態・動態）調査 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat02",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 30,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "OWNER",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 131,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 2,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "BED_CATEGORY",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": null,
+      "known_table_crosswalk_role": {
+        "title": "人口10万人対一般診療所の病床数",
+        "unit": "床／人口10万人",
+        "source_measurement": "人口１０万対一般診療所の病床数",
+        "risk": "CLINIC_NOT_HOSPITAL_AND_PUBLISHED_RATE_NOT_RAW_COUNT",
+        "comparator": null,
+        "status": "NO_DIRECT_MATCH_WITH_HOSPITAL_REPORT_T05_OR_T13"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2023,
+      "series": "T7",
+      "archived_source_label": "2023_T7",
+      "source_title": "第７表　病院数，病院－病床の種類・開設者・都道府県－指定都市・特別区・中核市（再掲）別",
+      "measure_label": "病院数",
+      "unit": "施設",
+      "population": "病院",
+      "measurement_type": "PUBLISHED_COUNT",
+      "reference_date_candidate": "2023-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0004024806",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0004024806",
+      "survey_date_metadata": "202301-202312",
+      "statistical_series": "医療施設調査 令和５年医療施設（静態・動態）調査 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat01",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 131,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 31,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "OWNER",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 19,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "HOSPITAL_KIND",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": true,
+      "classification_count_hospital_kind": 19,
+      "known_table_crosswalk_role": {
+        "title": "病院数",
+        "unit": "施設",
+        "source_measurement": "病院数",
+        "risk": "HOSPITAL_STOCK_NOT_BEDS",
+        "comparator": "HOSPITAL_REPORT_T05_JUNE_END",
+        "status": "CANDIDATE_DIFFERENT_DATE_AND_SURVEY"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2024,
+      "series": "T14",
+      "archived_source_label": "2024_T14",
+      "source_title": "第１４表　病院の病床数，病床の規模・都道府県－指定都市・特別区・中核市（再掲）・精神科病院－一般病院別",
+      "measure_label": "病院の病床数",
+      "unit": "床",
+      "population": "病院",
+      "measurement_type": "PUBLISHED_COUNT",
+      "reference_date_candidate": "2024-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0004048413",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0004048413",
+      "survey_date_metadata": "202401-202412",
+      "statistical_series": "医療施設調査 令和６年医療施設（動態）調査 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat02",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 15,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "BED_SIZE",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 131,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 3,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "HOSPITAL_KIND",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": null,
+      "known_table_crosswalk_role": {
+        "title": "病院の病床数（病床規模別）",
+        "unit": "床",
+        "source_measurement": "病院の病床数",
+        "risk": "HOSPITAL_SIZE_BREAKDOWN_NOT_LEGAL_BED_TYPE_BREAKDOWN",
+        "comparator": "HOSPITAL_REPORT_T13_JUNE_END",
+        "status": "TOTAL_SCOPE_CANDIDATE_CLASSIFICATION_NON_EQUIVALENT"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2024,
+      "series": "T24",
+      "archived_source_label": "2024_T24",
+      "source_title": "第２４表　人口１０万対一般診療所の病床数，開設者・都道府県－指定都市・特別区・中核市（再掲）・療養病床（再掲）別",
+      "measure_label": "人口１０万対一般診療所の病床数",
+      "unit": "床／人口10万人",
+      "population": "一般診療所",
+      "measurement_type": "PUBLISHED_PRECOMPUTED_PER_100000_RATE",
+      "reference_date_candidate": "2024-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0004048423",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0004048423",
+      "survey_date_metadata": "202401-202412",
+      "statistical_series": "医療施設調査 令和６年医療施設（動態）調査 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat02",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 30,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "OWNER",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 131,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 2,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "BED_CATEGORY",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": null,
+      "known_table_crosswalk_role": {
+        "title": "人口10万人対一般診療所の病床数",
+        "unit": "床／人口10万人",
+        "source_measurement": "人口１０万対一般診療所の病床数",
+        "risk": "CLINIC_NOT_HOSPITAL_AND_PUBLISHED_RATE_NOT_RAW_COUNT",
+        "comparator": null,
+        "status": "NO_DIRECT_MATCH_WITH_HOSPITAL_REPORT_T05_OR_T13"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    },
+    {
+      "year": 2024,
+      "series": "T7",
+      "archived_source_label": "2024_T7",
+      "source_title": "第７表　病院数，病院－病床の種類・開設者・都道府県－指定都市・特別区・中核市（再掲）別",
+      "measure_label": "病院数",
+      "unit": "施設",
+      "population": "病院",
+      "measurement_type": "PUBLISHED_COUNT",
+      "reference_date_candidate": "2024-10-01",
+      "reference_date_validation": "GENERAL_MEDICAL_FACILITIES_SURVEY_FRAME; INDIVIDUAL_YEAR_2017_TO_2022_OFFICIAL_DATE_NOT_REVERIFIED",
+      "archived_stats_data_id": "0004048406",
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0004048406",
+      "survey_date_metadata": "202401-202412",
+      "statistical_series": "医療施設調査 令和６年医療施設（動態）調査 都道府県編",
+      "official_updated_date": "2026-03-11",
+      "api_source_archive_family": "data/raw/a05",
+      "verified_archived_structural_audit_source": "data/metadata/a05/audit.json",
+      "archived_original_full_zip": "data/raw/a05/annual/estat-a05-annual-46355050132.zip",
+      "source_region_axis": "cat01",
+      "prefecture_count": 47,
+      "prefecture_code_system": "eStat regional 00110 etc; 47 prefectures level2 parent 00100",
+      "axes": [
+        {
+          "axis": "cat01",
+          "n_classifications": 131,
+          "has_all_category": false,
+          "all_category_code": null,
+          "role": "PREFECTURE_AND_NATIONAL",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat02",
+          "n_classifications": 31,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "OWNER",
+          "labels_xsha_not_saved": true
+        },
+        {
+          "axis": "cat03",
+          "n_classifications": 18,
+          "has_all_category": true,
+          "all_category_code": "1",
+          "role": "HOSPITAL_KIND",
+          "labels_xsha_not_saved": true
+        }
+      ],
+      "has_special_function_hospital_relisted_category": false,
+      "classification_count_hospital_kind": 18,
+      "known_table_crosswalk_role": {
+        "title": "病院数",
+        "unit": "施設",
+        "source_measurement": "病院数",
+        "risk": "HOSPITAL_STOCK_NOT_BEDS",
+        "comparator": "HOSPITAL_REPORT_T05_JUNE_END",
+        "status": "CANDIDATE_DIFFERENT_DATE_AND_SURVEY"
+      },
+      "comparison_gate": "DEFINITION_DICTIONARY_READY_NUMERIC_CROSS_SOURCE_MATCH_NOT_VERIFIED",
+      "formal_adoption": false
+    }
+  ],
+  "decision_rules": [
+    "Hospital report T05/T13 are 30 June source, medical facility survey T7/T14/T24 are October1 survey frame; do not subtract or row-join blindly.",
+    "Hospital count T7 can only be a separate survey/different date candidate vs hospital report T05, not identical annual variable.",
+    "Hospital beds T14 is by hospital size × psychiatric/general hospital type, not by general/infectious/longterm/psychiatric legal bed category like hospital-report T13.",
+    "T24 is already ratio to 100000 general clinic population, not hospital bed count; denominator and rounding original need audit before any rate comparison.",
+    "e-Stat 2017 hospital count table is marked E39, with different axis ordering compared with 2018-2024 T7. Map category axis roles by metadata, never assume fixed axis position.",
+    "T7 special function hospital relisted category appears only in 2017, 2020, 2023 among archived candidate tables; absence in dynamic survey years is not numerical zero.",
+    "Total category must be identified across axes by its original role, not category code alone. No dataset joined, no per-100k rate recomputed.",
+    "2023 static and 2024 dynamic survey frame and 2024 March nursing care bed abolition require year-specific definition validation.",
+    "A05 original archive structural PASS does not approve original numeric value analysis or A04 cross-survey matching."
+  ]
+}
