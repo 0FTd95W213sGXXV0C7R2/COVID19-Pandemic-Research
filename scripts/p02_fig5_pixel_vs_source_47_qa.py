@@ -88,7 +88,14 @@ def read_figure(buf):
     yvals=[x["first_stably_white_y"] for x in found if x["first_stably_white_y"] is not None]
     if len(yvals)<45: raise RuntimeError("Too many undecipherable columns: "+str(len(yvals)))
     lo=min(yvals);hi=max(yvals)
-    if hi-lo<.28*h: raise RuntimeError("Pixel date spread implausibly narrow")
+    if hi-lo<.28*h:
+        return {"dimensions":[w,h],"gray_chart_x_start":start,"gray_chart_x_end":end,
+           "reference_gray_y":ybase,"diagnostic_pixel_candidate_y_min":lo,
+           "diagnostic_pixel_candidate_y_max":hi,"diagnostic_spread_px":hi-lo,
+           "image_inferred":[dict(z,pixel_inferred_date=None,inference_residual_days=None) for z in found],
+           "inferred_count":0,
+           "all_image_inferred_dates_in_published_range":False,
+           "status":"HOLD_PIXEL_CALIBRATION_TOO_NARROW"}
     span_days=(LATEST-EARLIEST).days
     scale=span_days/(hi-lo)
     for row in found:
