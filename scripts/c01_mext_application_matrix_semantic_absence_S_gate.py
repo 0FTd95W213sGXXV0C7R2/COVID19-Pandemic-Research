@@ -5,6 +5,7 @@ of underlying data from a named survey-section list.
 """
 import hashlib
 import json
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -37,7 +38,7 @@ check("出席停止の措置が採られた" in rows[71]["A71"],"A71 schools/edu
 check("出席停止の期間別件数" in rows[73]["A73"],"A73 disciplinary suspension measure duration cases not pupil COVID attendance days")
 check(all("欠席日数" not in rows[k].get("A"+str(k),"") for k in [40,52,70,71,72,73,74]),
       "named available row headings do not supply absence A and suspension S days as joint individual measures")
-check("R6以前" in rows[39]["A39"] and "R6以前" in rows[51]["A51"],
+check("R6以前" in unicodedata.normalize("NFKC",rows[39]["A39"]) and "R6以前" in unicodedata.normalize("NFKC",rows[51]["A51"]),
       "FY2025 special-school inclusion wording changed; source label is not actual inclusion census")
 check(len([r for r in source["keyword_hits"] if "出席停止" in str(r["cells"])])>=4,
       "full-cell index confirms disciplinary suspension section independently")
