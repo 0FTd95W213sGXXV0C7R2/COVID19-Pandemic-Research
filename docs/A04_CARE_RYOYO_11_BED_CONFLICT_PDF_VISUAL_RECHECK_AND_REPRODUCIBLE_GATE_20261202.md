@@ -66,7 +66,7 @@ URL：https://www.mhlw.go.jp/content/12300000/001131789.pdf#page=13 （PDF**0起
 
 - スクリプトが正常終了するのは**『不一致を正しくHOLDとして記録している』ことを再現した場合のみ**。これは**元データの総計が正しい、または不一致が解消したという意味ではない**。数値やゲートが予告なく変わるとCIは失敗する設計。
 
-- GitHub Actions自体の実行成功は本報告作成時には**未検証**。書き込まれたファイルとワークフローの存在確認が必要。通過確認のない段階でCI成功と記さない。
+- **GitHub Actions初回の実行成功を確認済み**：run ID **46839773482**（2026-12-02 17:16:43 JST終了、conclusion=success）。[GitHub Actions実行記録](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46839773482)。実行ログは `PASS_LEDGER_REPRODUCTION`, `HOLD_TOTAL_CONFLICT_11`, `historical_category_minus_total_beds: 11`, `plan_undecided_beds: 1097`, `HOLD_NOT_IDENTIFIED` を出力。**CIがPASSしたのは監査記録の不一致が正しく再現されたためであり、11床の不整合は未解決**。更新監査日時：2026-12-02T17:17:41+09:00（JST）。
 
 ## 5. 最終ゲート
 
