@@ -76,8 +76,11 @@ def read_figure(buf):
         open_window=[y for y,score in marks if score<=1]
         candidate=None
         for y in open_window:
-            # Strong monotonically white through 40+ px, protects against date grid lines.
-            if y+45<right and sum(closed(x,yy) for yy in range(y+1,y+46))<=3:
+            # At June 1 there are only ~20-40 pixels before the chart ends;
+            # use 10-15 white-pixel continuation, not a hard 45-pixel tail.
+            remaining=right-y-1
+            horizon=min(15,remaining)
+            if horizon>=10 and sum(closed(x,yy) for yy in range(y+1,y+1+horizon))<=1:
                 candidate=y;break
         # Use last closed at edge, no guessing date if detection fails
         found.append({"prefecture_jp":PREFS[i],"index":i+1,"sample_x":x,"first_stably_white_y":candidate})
