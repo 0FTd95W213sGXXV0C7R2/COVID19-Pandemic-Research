@@ -92,6 +92,14 @@ def read_figure(buf):
         return {"dimensions":[w,h],"gray_chart_x_start":start,"gray_chart_x_end":end,
            "reference_gray_y":ybase,"diagnostic_pixel_candidate_y_min":lo,
            "diagnostic_pixel_candidate_y_max":hi,"diagnostic_spread_px":hi-lo,
+           "calibration_probe_rows":[
+               {"fraction_of_image_height":frac,"pixel_y":round(frac*h),
+                "prefecture_column_indices_where_non_gray":[
+                    i+1 for i,x in enumerate(centers)
+                    if not closed(x,round(frac*h))
+                ]}
+               for frac in (0.35,0.4,0.45,0.5,0.55,0.6,0.65,0.7,0.75,0.8,0.85,0.9,0.95)
+           ],
            "image_inferred":[dict(z,pixel_inferred_date=None,inference_residual_days=None) for z in found],
            "inferred_count":0,
            "all_image_inferred_dates_in_published_range":False,
