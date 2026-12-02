@@ -39,7 +39,7 @@ def require(condition: bool, message: str) -> None:
 
 
 def main() -> None:
-    with SOURCE.open(encoding="utf-8-sig", newline="") as handle:
+    with SOURCE.open(encoding="cp932", newline="") as handle:
         rows = list(csv.reader(handle))
     require(len(rows) == 54, f"2024 source expected 54 rows, got {len(rows)}")
     require(len(REGIONS) == 48 and len(set(REGIONS)) == 48, "region schema")
