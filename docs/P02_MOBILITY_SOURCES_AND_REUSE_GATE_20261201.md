@@ -59,3 +59,9 @@
 Google Mobilityは引き続き出典リンク・定義のみ。利用条件上、元データを本GitHubへ再配布しない。
 
 出典： https://doi.org/10.1371/journal.pone.0252468 、https://link.springer.com/article/10.1007/s42973-021-00077-9 、https://www.google.com/covid19/mobility/
+
+---
+
+## 2026-12-02訂正・追補（JST 2026-12-02T16:05:29+09:00）
+
+歴史的記載でGitHub保管`covid19_japan.xlsx`を「Figshare v1」と記したのは版の誤同定。再取得・公式MD5＋SHA256および20列×8,225行を照合した結果、GitHub原Excelと全バイト一致する公式版はv2。論文が明記する版はv1で、値は3列改名後全セル一致。正本：[版監査](P02_FIGSHARE_V1_V2_AUTHOR_SOURCE_PROVENANCE_20261202.md)。さらに[文科省47県×8学校種再開状況監査](docs/P02_47_PREFECTURE_MEXT_20200601_SCHOOL_REOPEN_DEFINITION_20261202.md)で著者`close_end`と通常全面学校再開率が同一定義でないことを確認。誤記した旧版記録は削除せず訂正履歴で上書き解釈する。原Excelの改変は禁止、P01/P02結合や統計解析は禁止。
