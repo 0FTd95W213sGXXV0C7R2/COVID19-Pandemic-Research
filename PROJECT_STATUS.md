@@ -1,3 +1,5 @@
+> **H03測定期日精査（日本時間 2026-12-02T15:01:40+09:00）** [2020～2023年度4月～翌年3月、2024年度通常4～6月の文科省原典確認と年度間比較HOLD](docs/H03_MEXT_SURVEY_PERIOD_COMPARABILITY_2017_2024_20261202.md)。2020～23年度データは文科省が年度比較を禁止。原表1,248セル不変更・統計解析なし。
+
 > **第1優先11領域（JST 2026-12-02T14:53:35+09:00）** [公的出典と分析前ゲート](docs/RESEARCH_WAVE1_11_DOMAINS_SOURCE_ACCEPTANCE_20261202.md)。H03の2020年度は学校健診期間変更により単純年度比較HOLD。正式採用・統計解析なし。
 
 > **27領域の再構築進捗（2026-12-02T14:47:29+09:00 JST）**：[根拠付き進捗一覧](docs/RESEARCH_27_AREAS_RECONSTRUCTED_STATUS_20261202.md)・[未解決課題CSV](data/metadata/research_management/area_gaps_27_20261202.csv)・[工程表](docs/RESEARCH_27_AREAS_RECONSTRUCTED_ROADMAP_20261202.md)。過去の記述は履歴として保持。統計解析は未許可。
