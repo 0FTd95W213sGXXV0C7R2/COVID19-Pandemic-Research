@@ -1,0 +1,553 @@
+{
+  "schema": "p02_original_event_dummy_exact_value_sourced_template_qa_v1",
+  "recorded_at_jst": "2026-12-02T15:29:37+09:00",
+  "source": "https://doi.org/10.6084/m9.figshare.14658618.v1",
+  "source_sha256": "d89ba8080b798d26c3eb7a189d76453713c8cddea2e7612395e78a0320194f61",
+  "original_source_path": "data/behavior/raw/covid19_japan.xlsx",
+  "official_notice_source": "https://www.caicm.go.jp/citizen/corona/emergency.html",
+  "government_snapshot_register": "data/metadata/research_management/p01_p02_2020_official_declaration_dummy_gate_20261202.json",
+  "original_paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/",
+  "schema_rows": 8225,
+  "prefectures": 47,
+  "dates": 175,
+  "tested_original_raw_columns": [
+    "emerg_start",
+    "emerg_end",
+    "close_start",
+    "close_starta",
+    "close_end",
+    "emerg_start1",
+    "emerg_start2",
+    "emerg_end1",
+    "emerg_end2",
+    "emerg_end3"
+  ],
+  "template_definitions": [
+    {
+      "name": "emergency_legal_active_notice_date",
+      "source_basis": "Official 2020 decree snapshots, change on notice date"
+    },
+    {
+      "name": "emergency_legal_active_next_day",
+      "source_basis": "Sensitivity template only: shift every notice change one day"
+    },
+    {
+      "name": "emergency_announcement_start_2020_04_07_next_day",
+      "source_basis": "Watanabe-Yabu §4.3.2 / §5.1"
+    },
+    {
+      "name": "emergency_announcement_start_2020_04_16_next_day",
+      "source_basis": "Watanabe-Yabu §4.3.2 / §5.1"
+    },
+    {
+      "name": "emergency_announcement_end_2020_05_14_next_day",
+      "source_basis": "Watanabe-Yabu §4.3.2 / §5.1"
+    },
+    {
+      "name": "emergency_announcement_end_2020_05_21_next_day",
+      "source_basis": "Watanabe-Yabu §4.3.2 / §5.1"
+    },
+    {
+      "name": "emergency_announcement_end_2020_05_25_next_day",
+      "source_basis": "Watanabe-Yabu §4.3.2 / §5.1"
+    },
+    {
+      "name": "school_announcement_2020_02_27_next_day_except_hokkaido",
+      "source_basis": "Watanabe-Yabu §4.3.1; sensitivity only, original raw mapping unresolved"
+    }
+  ],
+  "audit_semantics": "Exact row-wise equality checks against externally anchored calendar templates only; does not establish actual workbook-variable authorship or causal interpretation. No source changes, no research outcome statistical analysis.",
+  "columns": [
+    {
+      "raw_field": "emerg_start",
+      "original_values": {
+        "0": 4731,
+        "1": 3494
+      },
+      "all_cells_binary_0_1": true,
+      "first_16_policy_dates_one_counts": {
+        "2020-02-27": 0,
+        "2020-02-28": 0,
+        "2020-03-02": 0,
+        "2020-04-07": 0,
+        "2020-04-08": 7,
+        "2020-04-16": 7,
+        "2020-04-17": 47,
+        "2020-05-04": 47,
+        "2020-05-05": 47,
+        "2020-05-14": 47,
+        "2020-05-15": 47,
+        "2020-05-21": 47,
+        "2020-05-22": 47,
+        "2020-05-25": 47,
+        "2020-05-26": 47,
+        "2020-06-28": 47
+      },
+      "dates_of_change_in_daily_prefecture_count": [
+        "2020-04-08",
+        "2020-04-17"
+      ],
+      "daily_ones_count_min": 0,
+      "daily_ones_count_max": 47,
+      "template_cell_disagreements": {
+        "emergency_legal_active_notice_date": 2133,
+        "emergency_legal_active_next_day": 2039,
+        "emergency_announcement_start_2020_04_07_next_day": 360,
+        "emergency_announcement_start_2020_04_16_next_day": 63,
+        "emergency_announcement_end_2020_05_14_next_day": 1379,
+        "emergency_announcement_end_2020_05_21_next_day": 1708,
+        "emergency_announcement_end_2020_05_25_next_day": 1896,
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 2264
+      },
+      "templates_matching_all_8225_original_rows": [],
+      "result_gate": "HOLD_NO_EXACT_TEMPLATE_MATCH_OR_NOT_BINARY",
+      "literal_author_codebook_or_replication_code_confirmation": false,
+      "analysis_adoption_authorized": false
+    },
+    {
+      "raw_field": "emerg_end",
+      "original_values": {
+        "0": 6179,
+        "1": 2046
+      },
+      "all_cells_binary_0_1": true,
+      "first_16_policy_dates_one_counts": {
+        "2020-02-27": 0,
+        "2020-02-28": 0,
+        "2020-03-02": 0,
+        "2020-04-07": 0,
+        "2020-04-08": 0,
+        "2020-04-16": 0,
+        "2020-04-17": 0,
+        "2020-05-04": 0,
+        "2020-05-05": 0,
+        "2020-05-14": 0,
+        "2020-05-15": 40,
+        "2020-05-21": 40,
+        "2020-05-22": 42,
+        "2020-05-25": 42,
+        "2020-05-26": 47,
+        "2020-06-28": 47
+      },
+      "dates_of_change_in_daily_prefecture_count": [
+        "2020-05-15",
+        "2020-05-22",
+        "2020-05-26"
+      ],
+      "daily_ones_count_min": 0,
+      "daily_ones_count_max": 47,
+      "template_cell_disagreements": {
+        "emergency_legal_active_notice_date": 3489,
+        "emergency_legal_active_next_day": 3487,
+        "emergency_announcement_start_2020_04_07_next_day": 1808,
+        "emergency_announcement_start_2020_04_16_next_day": 1385,
+        "emergency_announcement_end_2020_05_14_next_day": 69,
+        "emergency_announcement_end_2020_05_21_next_day": 300,
+        "emergency_announcement_end_2020_05_25_next_day": 448,
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 3634
+      },
+      "templates_matching_all_8225_original_rows": [],
+      "result_gate": "HOLD_NO_EXACT_TEMPLATE_MATCH_OR_NOT_BINARY",
+      "literal_author_codebook_or_replication_code_confirmation": false,
+      "analysis_adoption_authorized": false
+    },
+    {
+      "raw_field": "close_start",
+      "original_values": {
+        "0": 2628,
+        "1": 5597
+      },
+      "all_cells_binary_0_1": true,
+      "first_16_policy_dates_one_counts": {
+        "2020-02-27": 1,
+        "2020-02-28": 1,
+        "2020-03-02": 47,
+        "2020-04-07": 47,
+        "2020-04-08": 47,
+        "2020-04-16": 47,
+        "2020-04-17": 47,
+        "2020-05-04": 47,
+        "2020-05-05": 47,
+        "2020-05-14": 47,
+        "2020-05-15": 47,
+        "2020-05-21": 47,
+        "2020-05-22": 47,
+        "2020-05-25": 47,
+        "2020-05-26": 47,
+        "2020-06-28": 47
+      },
+      "dates_of_change_in_daily_prefecture_count": [
+        "2020-02-27",
+        "2020-03-02"
+      ],
+      "daily_ones_count_min": 0,
+      "daily_ones_count_max": 47,
+      "template_cell_disagreements": {
+        "emergency_legal_active_notice_date": 4142,
+        "emergency_legal_active_next_day": 4142,
+        "emergency_announcement_start_2020_04_07_next_day": 1743,
+        "emergency_announcement_start_2020_04_16_next_day": 2166,
+        "emergency_announcement_end_2020_05_14_next_day": 3482,
+        "emergency_announcement_end_2020_05_21_next_day": 3811,
+        "emergency_announcement_end_2020_05_25_next_day": 3999,
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 261
+      },
+      "templates_matching_all_8225_original_rows": [],
+      "result_gate": "HOLD_NO_EXACT_TEMPLATE_MATCH_OR_NOT_BINARY",
+      "literal_author_codebook_or_replication_code_confirmation": false,
+      "analysis_adoption_authorized": false
+    },
+    {
+      "raw_field": "close_starta",
+      "original_values": {
+        "0": 2490,
+        "1": 5735
+      },
+      "all_cells_binary_0_1": true,
+      "first_16_policy_dates_one_counts": {
+        "2020-02-27": 1,
+        "2020-02-28": 47,
+        "2020-03-02": 47,
+        "2020-04-07": 47,
+        "2020-04-08": 47,
+        "2020-04-16": 47,
+        "2020-04-17": 47,
+        "2020-05-04": 47,
+        "2020-05-05": 47,
+        "2020-05-14": 47,
+        "2020-05-15": 47,
+        "2020-05-21": 47,
+        "2020-05-22": 47,
+        "2020-05-25": 47,
+        "2020-05-26": 47,
+        "2020-06-28": 47
+      },
+      "dates_of_change_in_daily_prefecture_count": [
+        "2020-02-27",
+        "2020-02-28"
+      ],
+      "daily_ones_count_min": 0,
+      "daily_ones_count_max": 47,
+      "template_cell_disagreements": {
+        "emergency_legal_active_notice_date": 4280,
+        "emergency_legal_active_next_day": 4280,
+        "emergency_announcement_start_2020_04_07_next_day": 1881,
+        "emergency_announcement_start_2020_04_16_next_day": 2304,
+        "emergency_announcement_end_2020_05_14_next_day": 3620,
+        "emergency_announcement_end_2020_05_21_next_day": 3949,
+        "emergency_announcement_end_2020_05_25_next_day": 4137,
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 123
+      },
+      "templates_matching_all_8225_original_rows": [],
+      "result_gate": "HOLD_NO_EXACT_TEMPLATE_MATCH_OR_NOT_BINARY",
+      "literal_author_codebook_or_replication_code_confirmation": false,
+      "analysis_adoption_authorized": false
+    },
+    {
+      "raw_field": "close_end",
+      "original_values": {
+        "0": 6540,
+        "1": 1685
+      },
+      "all_cells_binary_0_1": true,
+      "first_16_policy_dates_one_counts": {
+        "2020-02-27": 0,
+        "2020-02-28": 0,
+        "2020-03-02": 0,
+        "2020-04-07": 1,
+        "2020-04-08": 1,
+        "2020-04-16": 1,
+        "2020-04-17": 1,
+        "2020-05-04": 1,
+        "2020-05-05": 1,
+        "2020-05-14": 8,
+        "2020-05-15": 8,
+        "2020-05-21": 15,
+        "2020-05-22": 15,
+        "2020-05-25": 25,
+        "2020-05-26": 25,
+        "2020-06-28": 47
+      },
+      "dates_of_change_in_daily_prefecture_count": [
+        "2020-04-06",
+        "2020-05-07",
+        "2020-05-11",
+        "2020-05-14",
+        "2020-05-18",
+        "2020-05-21",
+        "2020-05-23",
+        "2020-05-25",
+        "2020-06-01"
+      ],
+      "daily_ones_count_min": 0,
+      "daily_ones_count_max": 47,
+      "template_cell_disagreements": {
+        "emergency_legal_active_notice_date": 3032,
+        "emergency_legal_active_next_day": 3018,
+        "emergency_announcement_start_2020_04_07_next_day": 2173,
+        "emergency_announcement_start_2020_04_16_next_day": 1768,
+        "emergency_announcement_end_2020_05_14_next_day": 574,
+        "emergency_announcement_end_2020_05_21_next_day": 395,
+        "emergency_announcement_end_2020_05_25_next_day": 351,
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 3983
+      },
+      "templates_matching_all_8225_original_rows": [],
+      "result_gate": "HOLD_NO_EXACT_TEMPLATE_MATCH_OR_NOT_BINARY",
+      "literal_author_codebook_or_replication_code_confirmation": false,
+      "analysis_adoption_authorized": false
+    },
+    {
+      "raw_field": "emerg_start1",
+      "original_values": {
+        "0": 4371,
+        "1": 3854
+      },
+      "all_cells_binary_0_1": true,
+      "first_16_policy_dates_one_counts": {
+        "2020-02-27": 0,
+        "2020-02-28": 0,
+        "2020-03-02": 0,
+        "2020-04-07": 0,
+        "2020-04-08": 47,
+        "2020-04-16": 47,
+        "2020-04-17": 47,
+        "2020-05-04": 47,
+        "2020-05-05": 47,
+        "2020-05-14": 47,
+        "2020-05-15": 47,
+        "2020-05-21": 47,
+        "2020-05-22": 47,
+        "2020-05-25": 47,
+        "2020-05-26": 47,
+        "2020-06-28": 47
+      },
+      "dates_of_change_in_daily_prefecture_count": [
+        "2020-04-08"
+      ],
+      "daily_ones_count_min": 0,
+      "daily_ones_count_max": 47,
+      "template_cell_disagreements": {
+        "emergency_legal_active_notice_date": 2413,
+        "emergency_legal_active_next_day": 2399,
+        "emergency_announcement_start_2020_04_07_next_day": 0,
+        "emergency_announcement_start_2020_04_16_next_day": 423,
+        "emergency_announcement_end_2020_05_14_next_day": 1739,
+        "emergency_announcement_end_2020_05_21_next_day": 2068,
+        "emergency_announcement_end_2020_05_25_next_day": 2256,
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 1922
+      },
+      "templates_matching_all_8225_original_rows": [
+        "emergency_announcement_start_2020_04_07_next_day"
+      ],
+      "result_gate": "EXACT_VALUE_EQUALITY_WITH_SOURCED_TEMPLATE_ONLY_NOT_AUTHOR_SEMANTIC_PROOF",
+      "literal_author_codebook_or_replication_code_confirmation": false,
+      "analysis_adoption_authorized": false
+    },
+    {
+      "raw_field": "emerg_start2",
+      "original_values": {
+        "0": 4794,
+        "1": 3431
+      },
+      "all_cells_binary_0_1": true,
+      "first_16_policy_dates_one_counts": {
+        "2020-02-27": 0,
+        "2020-02-28": 0,
+        "2020-03-02": 0,
+        "2020-04-07": 0,
+        "2020-04-08": 0,
+        "2020-04-16": 0,
+        "2020-04-17": 47,
+        "2020-05-04": 47,
+        "2020-05-05": 47,
+        "2020-05-14": 47,
+        "2020-05-15": 47,
+        "2020-05-21": 47,
+        "2020-05-22": 47,
+        "2020-05-25": 47,
+        "2020-05-26": 47,
+        "2020-06-28": 47
+      },
+      "dates_of_change_in_daily_prefecture_count": [
+        "2020-04-17"
+      ],
+      "daily_ones_count_min": 0,
+      "daily_ones_count_max": 47,
+      "template_cell_disagreements": {
+        "emergency_legal_active_notice_date": 2196,
+        "emergency_legal_active_next_day": 2102,
+        "emergency_announcement_start_2020_04_07_next_day": 423,
+        "emergency_announcement_start_2020_04_16_next_day": 0,
+        "emergency_announcement_end_2020_05_14_next_day": 1316,
+        "emergency_announcement_end_2020_05_21_next_day": 1645,
+        "emergency_announcement_end_2020_05_25_next_day": 1833,
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 2327
+      },
+      "templates_matching_all_8225_original_rows": [
+        "emergency_announcement_start_2020_04_16_next_day"
+      ],
+      "result_gate": "EXACT_VALUE_EQUALITY_WITH_SOURCED_TEMPLATE_ONLY_NOT_AUTHOR_SEMANTIC_PROOF",
+      "literal_author_codebook_or_replication_code_confirmation": false,
+      "analysis_adoption_authorized": false
+    },
+    {
+      "raw_field": "emerg_end1",
+      "original_values": {
+        "0": 6110,
+        "1": 2115
+      },
+      "all_cells_binary_0_1": true,
+      "first_16_policy_dates_one_counts": {
+        "2020-02-27": 0,
+        "2020-02-28": 0,
+        "2020-03-02": 0,
+        "2020-04-07": 0,
+        "2020-04-08": 0,
+        "2020-04-16": 0,
+        "2020-04-17": 0,
+        "2020-05-04": 0,
+        "2020-05-05": 0,
+        "2020-05-14": 0,
+        "2020-05-15": 47,
+        "2020-05-21": 47,
+        "2020-05-22": 47,
+        "2020-05-25": 47,
+        "2020-05-26": 47,
+        "2020-06-28": 47
+      },
+      "dates_of_change_in_daily_prefecture_count": [
+        "2020-05-15"
+      ],
+      "daily_ones_count_min": 0,
+      "daily_ones_count_max": 47,
+      "template_cell_disagreements": {
+        "emergency_legal_active_notice_date": 3434,
+        "emergency_legal_active_next_day": 3418,
+        "emergency_announcement_start_2020_04_07_next_day": 1739,
+        "emergency_announcement_start_2020_04_16_next_day": 1316,
+        "emergency_announcement_end_2020_05_14_next_day": 0,
+        "emergency_announcement_end_2020_05_21_next_day": 329,
+        "emergency_announcement_end_2020_05_25_next_day": 517,
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 3587
+      },
+      "templates_matching_all_8225_original_rows": [
+        "emergency_announcement_end_2020_05_14_next_day"
+      ],
+      "result_gate": "EXACT_VALUE_EQUALITY_WITH_SOURCED_TEMPLATE_ONLY_NOT_AUTHOR_SEMANTIC_PROOF",
+      "literal_author_codebook_or_replication_code_confirmation": false,
+      "analysis_adoption_authorized": false
+    },
+    {
+      "raw_field": "emerg_end2",
+      "original_values": {
+        "0": 6439,
+        "1": 1786
+      },
+      "all_cells_binary_0_1": true,
+      "first_16_policy_dates_one_counts": {
+        "2020-02-27": 0,
+        "2020-02-28": 0,
+        "2020-03-02": 0,
+        "2020-04-07": 0,
+        "2020-04-08": 0,
+        "2020-04-16": 0,
+        "2020-04-17": 0,
+        "2020-05-04": 0,
+        "2020-05-05": 0,
+        "2020-05-14": 0,
+        "2020-05-15": 0,
+        "2020-05-21": 0,
+        "2020-05-22": 47,
+        "2020-05-25": 47,
+        "2020-05-26": 47,
+        "2020-06-28": 47
+      },
+      "dates_of_change_in_daily_prefecture_count": [
+        "2020-05-22"
+      ],
+      "daily_ones_count_min": 0,
+      "daily_ones_count_max": 47,
+      "template_cell_disagreements": {
+        "emergency_legal_active_notice_date": 3211,
+        "emergency_legal_active_next_day": 3201,
+        "emergency_announcement_start_2020_04_07_next_day": 2068,
+        "emergency_announcement_start_2020_04_16_next_day": 1645,
+        "emergency_announcement_end_2020_05_14_next_day": 329,
+        "emergency_announcement_end_2020_05_21_next_day": 0,
+        "emergency_announcement_end_2020_05_25_next_day": 188,
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 3902
+      },
+      "templates_matching_all_8225_original_rows": [
+        "emergency_announcement_end_2020_05_21_next_day"
+      ],
+      "result_gate": "EXACT_VALUE_EQUALITY_WITH_SOURCED_TEMPLATE_ONLY_NOT_AUTHOR_SEMANTIC_PROOF",
+      "literal_author_codebook_or_replication_code_confirmation": false,
+      "analysis_adoption_authorized": false
+    },
+    {
+      "raw_field": "emerg_end3",
+      "original_values": {
+        "0": 6627,
+        "1": 1598
+      },
+      "all_cells_binary_0_1": true,
+      "first_16_policy_dates_one_counts": {
+        "2020-02-27": 0,
+        "2020-02-28": 0,
+        "2020-03-02": 0,
+        "2020-04-07": 0,
+        "2020-04-08": 0,
+        "2020-04-16": 0,
+        "2020-04-17": 0,
+        "2020-05-04": 0,
+        "2020-05-05": 0,
+        "2020-05-14": 0,
+        "2020-05-15": 0,
+        "2020-05-21": 0,
+        "2020-05-22": 0,
+        "2020-05-25": 0,
+        "2020-05-26": 47,
+        "2020-06-28": 47
+      },
+      "dates_of_change_in_daily_prefecture_count": [
+        "2020-05-26"
+      ],
+      "daily_ones_count_min": 0,
+      "daily_ones_count_max": 47,
+      "template_cell_disagreements": {
+        "emergency_legal_active_notice_date": 3053,
+        "emergency_legal_active_next_day": 3053,
+        "emergency_announcement_start_2020_04_07_next_day": 2256,
+        "emergency_announcement_start_2020_04_16_next_day": 1833,
+        "emergency_announcement_end_2020_05_14_next_day": 517,
+        "emergency_announcement_end_2020_05_21_next_day": 188,
+        "emergency_announcement_end_2020_05_25_next_day": 0,
+        "school_announcement_2020_02_27_next_day_except_hokkaido": 4082
+      },
+      "templates_matching_all_8225_original_rows": [
+        "emergency_announcement_end_2020_05_25_next_day"
+      ],
+      "result_gate": "EXACT_VALUE_EQUALITY_WITH_SOURCED_TEMPLATE_ONLY_NOT_AUTHOR_SEMANTIC_PROOF",
+      "literal_author_codebook_or_replication_code_confirmation": false,
+      "analysis_adoption_authorized": false
+    }
+  ],
+  "quality_control": {
+    "original_sha_verified": true,
+    "47_x_175_panel_verified": true,
+    "columns_checked": 10,
+    "columns_with_one_or_more_exact_calendar_template_match": 5,
+    "no_exact_template": [
+      "emerg_start",
+      "emerg_end",
+      "close_start",
+      "close_starta",
+      "close_end"
+    ],
+    "source_original_edited": false,
+    "policy_p01_p02_join_performed": false,
+    "statistical_analysis_performed": false,
+    "causal_inference_performed": false,
+    "author_literal_semantic_confirmation": "HOLD_FOR_ALL_10"
+  }
+}
