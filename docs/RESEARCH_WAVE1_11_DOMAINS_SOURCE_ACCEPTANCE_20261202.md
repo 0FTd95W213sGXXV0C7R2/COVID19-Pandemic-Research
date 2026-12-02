@@ -59,3 +59,11 @@
 - [47都道府県原列0→1切替日と京都府7セルの監査表](docs/P02_CLOSE_END_47_PREFECTURE_KYOTO_SOURCE_AUDIT_20261202.md)／[機械可読JSON](../data/metadata/p02/p02_close_end_47prefecture_kyoto_20261202.json)を原ExcelSHA-256チェック付きGitHub Actionsで生成。[検証成功](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46826632213)。元原表の全47県×175日＝8,225行の原列だけ読み、47/47県で単調0→1が1回、計1,685セルが1、切替日9種類。
 - 原列close_endで最初の1への切替日は2020-04-06～2020-06-01。原著[Watanabe・Yabu (2021)](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0252468)Fig.5に記載された最初・最後の日付と一致。ただし47県それぞれの図中変化日、MEXT各学校・設置者の実際の再開日との照合・作者コードブックによる定義確定は未了。短期間の再休校を著者は継続的閉鎖と扱う。
 - 京都府emerg_endの5/15～21の7セルは、[京都府の2020-05-21知事会見](https://www.pref.kyoto.jp/koho/kaiken/200521.html)と原著§4.3.2自身が示す同日解除公表に矛盾。他県比較：大阪・兵庫の原列は5/22、東京は5/26に変化。京都のみ原表の実日付が先行。誤記とは断定せず、原本改変0、既存17列意味論HOLD・P01/P02のJOIN禁止・統計解析未実施を維持。
+
+### P02：著者公開元Figshareのv1とv2を公式ファイル全バイトと全セルで検証（JST 2026-12-02T15:52:53+09:00）
+
+- [原著Watanabe・Yabu（2021）](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0252468)Data Availabilityが明記するのは**Figshare v1**、従来GitHubでSHA-256監査していた原Excelが全バイト一致するのは**公式Figshare v2**。ファイルID v1=28140714（730,634バイト）、v2=28166295（731,879バイト）。元ファイルを無断でv1に置換しない。
+- 提供元[公式API v1](https://api.figshare.com/v2/articles/14658618/versions/1)/[v2](https://api.figshare.com/v2/articles/14658618/versions/2)のMD5に、GitHub Actionsでダウンロードした各ファイルが完全一致。両版8,225行×20列、`volantary→stayhome`、`infec→infections`、`infec_total→infectons_total`の3列名のみ改名され、**対応する全20列×8,225行の値が完全一致**。
+- 京都府の`emerg_end`が2020年5月15日に1になるのは**両版共通**。2020年5月15～21日の7セルが、京都府の5月21日解除発表および原著本文と矛盾する問題は、版変更に起因しない。
+- [新規監査報告](P02_FIGSHARE_V1_V2_AUTHOR_SOURCE_PROVENANCE_20261202.md)／[詳細JSON](../data/metadata/p02/p02_figshare_version1_vs_version2_cell_provenance_20261202.json)／[v1/v2照合実行成功](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46827900502)。既存`p02_figshare_v1_schema_integrity_20261201.json`というファイル名は過去に付与された名称であり、検査対象の保管原Excelの実体はv2。歴史的ファイルを削除・改名せず、**この新しい出典版台帳を優先する**。
+- 原著Fig.5の都道府県別47日付を全て図像検証したわけではない。既存17列意味論HOLD、P01/P02結合禁止、統計解析未許可、原本変更0を継続。
