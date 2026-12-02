@@ -1,0 +1,50 @@
+name: C01 eStat 2021-2026 seven-version plans and scope comparison
+on:
+  push:
+    paths:
+      - scripts/c01_estat_seven_version_plan_scope_qa_v2.py
+      - .github/workflows/c01-estat-seven-version-plan-scope-v2.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-estat-seven-versions-20261202
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet requests pymupdf
+      - name: Audit seven original survey plan PDFs and all 21 version pairs
+        run: python scripts/c01_estat_seven_version_plan_scope_qa_v2.py
+      - name: Save original PDFs and JST metadata to main
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/education/c01/estat_historic_nonattendance_survey_plans data/metadata/c01/c01_estat_2021_2026_survey_plan_original_version_inventory_v2_20261202.json data/metadata/c01/c01_estat_2021_2026_question_scope_pairwise_v2_20261202.csv docs/C01_ESTAT_2021_2026_HISTORIC_SURVEY_PLANS_AND_SCHOOL_SCOPE_V2_20261202.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): SHA verify 7 eStat original plans and 21 item/school scope pairs'
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 2
+            done
+            exit 1
+          fi
+      - name: Preserve audit log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c01-estat-7-plan-audit-error
+          if-no-files-found: ignore
+          path: |
+            data/metadata/c01/c01_estat_2021_2026_survey_plan_original_version_inventory_v2_20261202.json
+            docs/C01_ESTAT_2021_2026_HISTORIC_SURVEY_PLANS_AND_SCHOOL_SCOPE_V2_20261202.md
