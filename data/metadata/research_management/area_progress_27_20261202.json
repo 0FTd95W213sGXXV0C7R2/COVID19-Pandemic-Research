@@ -1,0 +1,498 @@
+{
+  "schema": "COVID19_27_AREA_REBUILD_V1",
+  "recorded_at_jst": "2026-12-02T14:47:29+09:00",
+  "authority": "README.md top-level plan approved 2026-11-29 JST",
+  "repository": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+  "branch": "main",
+  "tree_sha": "c7850aea4e294fde7be08e2fbd5169505f264c15",
+  "tree_complete": true,
+  "files_scanned": 2780,
+  "source_status_count": {
+    "DATA_QA": 15,
+    "EVIDENCE_ONLY": 4,
+    "NO_DIRECT_VERIFIED": 6,
+    "CROSS_DOMAIN": 2
+  },
+  "area_count": 27,
+  "restrictions": [
+    "No inference of acquisition completion from path presence",
+    "No unverifiable data acquisition claims",
+    "No institutional inquiries as default",
+    "No data imputation",
+    "No statistical analysis without explicit authorization",
+    "Preserve all 27 areas and the source research plan",
+    "Cross-category files explicitly linked"
+  ],
+  "areas": [
+    {
+      "id": "P01",
+      "name": "政策強度",
+      "source_state": "DATA_QA",
+      "priority_wave": 1,
+      "minimum_data": "OxCGRT4指数と国内施策の日次・公示元データ",
+      "unresolved_gate": "地域の実施内容・法的拘束力/例外・欠測59日の確認",
+      "public_source_fallback": "全国スコアと県別実施を分離し政策日付だけを利用",
+      "source_evidence": [
+        "data/policy/verified/oxcgrt_jpn_daily_indices_v1.csv",
+        "data/policy/verified/policy_daily_2020_2024.csv",
+        "docs/P01_EXISTING_SOURCE_INVENTORY_AND_NEXT_AUDIT_20261201.md"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "P02",
+      "name": "行動変容・政策遵守",
+      "source_state": "DATA_QA",
+      "priority_wave": 1,
+      "minimum_data": "47県の日次Figshare v1人流原表と変数定義",
+      "unresolved_gate": "他人流系列・遵守率・利用規約・2020年上半期以外の期間",
+      "public_source_fallback": "原研究の行動指標のみ範囲限定で引用",
+      "source_evidence": [
+        "data/behavior/raw/covid19_japan.xlsx",
+        "data/metadata/p02/p02_figshare_v1_schema_integrity_20261201.json"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "P03",
+      "name": "政策効果",
+      "source_state": "EVIDENCE_ONLY",
+      "priority_wave": 1,
+      "minimum_data": "政策効果の一次研究・推定値・比較群・CI",
+      "unresolved_gate": "DID識別条件・正確な単位・効果の独立性",
+      "public_source_fallback": "原著の掲載効果量を研究の推定値と区別",
+      "source_evidence": [
+        "docs/P03_PRIMARY_STUDY_EVIDENCE_REGISTER_20261201.md",
+        "data/metadata/p03/p03_japan_policy_effect_primary_papers_20261201.csv"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "E00",
+      "name": "感染状況・疫学",
+      "source_state": "DATA_QA",
+      "priority_wave": 1,
+      "minimum_data": "症例数・重症者・死亡数・病床の疫学観測系列",
+      "unresolved_gate": "報告日と発生日・改訂履歴・ワクチンや変異株",
+      "public_source_fallback": "利用可能な日付と母集団のみ背景データに使用",
+      "source_evidence": [
+        "MASTER_01_Epidemiology/README.md",
+        "MASTER_01_Epidemiology/data/01_New_cases/national_new_cases_daily_20200116_20230508.csv"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "A01",
+      "name": "救急医療",
+      "source_state": "DATA_QA",
+      "priority_wave": 2,
+      "minimum_data": "消防庁の救急搬送困難原表と数値の定義",
+      "unresolved_gate": "出動件数分母・週次様式変更・名称の独立目視未承認",
+      "public_source_fallback": "率を作らず速報として件数のみ範囲限定で扱う",
+      "source_evidence": [
+        "data/processed/fdma/emergency_transport/weekly_long.csv",
+        "docs/A01_PUBLIC_SOURCES_ONLY_CLOSEOUT_20261201.md"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "A02",
+      "name": "一般診療",
+      "source_state": "DATA_QA",
+      "priority_wave": 2,
+      "minimum_data": "全国病院報告の月次患者数・外来数など",
+      "unresolved_gate": "患者未受診・治療延期の標本研究との定義差",
+      "public_source_fallback": "全国公表診療量と論文の自己申告を別系列管理",
+      "source_evidence": [
+        "data/processed/mhlw/hospital_report/integrated_v1/national_monthly_core_2017_2024.csv",
+        "data/processed/non_covid_access/article_reported_aggregate_evidence.csv"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "A03",
+      "name": "疾患別診療",
+      "source_state": "DATA_QA",
+      "priority_wave": 2,
+      "minimum_data": "疾患別のNDB/DPC公開表とがん登録集計",
+      "unresolved_gate": "診療コード・施設母集団・版・前年間の定義",
+      "public_source_fallback": "公表集計または原著値のみ使い未承認DPCのJOINを回避",
+      "source_evidence": [
+        "data/processed/cancer/national_registry_verified_summary.csv",
+        "data/metadata/non_covid_access/dpc_basic_registry.csv",
+        "docs/audits/non_covid_access/NDB_DPC_RELEASE_GATE_20261129.md"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "A04",
+      "name": "重症医療",
+      "source_state": "DATA_QA",
+      "priority_wave": 2,
+      "minimum_data": "COVID週次171時点・G-MIS43時点・病院報告年次",
+      "unresolved_gate": "9様式・G-MIS母集団・週次確保病床と法定病床の非同値",
+      "public_source_fallback": "原定義で期間分割しCOVID受入可能数を年次法定病床で代理しない",
+      "source_evidence": [
+        "data/metadata/a04/source_cell_verification_audit.json",
+        "data/metadata/a04/a04_medical_facilities_vs_hospital_report_source_definition_2017_2024_20261202.json"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "A05",
+      "name": "医療資源・地域格差",
+      "source_state": "DATA_QA",
+      "priority_wave": 2,
+      "minimum_data": "医師・看護職の原表人数と別建て人口分母",
+      "unresolved_gate": "2018看護職の分母不一致・2024訂正版",
+      "public_source_fallback": "原数値を保持し人口率は分母照合後までHOLD",
+      "source_evidence": [
+        "data/metadata/a05/workforce_independent_regeneration_audit.json",
+        "docs/A04_A05_ANALYSIS_INPUT_CONTRACT_AND_QUALITY_GATE_20261202.md"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "H01",
+      "name": "死亡・疾病負担",
+      "source_state": "DATA_QA",
+      "priority_wave": 1,
+      "minimum_data": "2017–2024全国月次の全死因死亡数原セル",
+      "unresolved_gate": "超過死亡期待値・年齢死因・受理と発生月",
+      "public_source_fallback": "全死因死亡と政策原因の死亡を混同しない",
+      "source_evidence": [
+        "data/metadata/h01/h01_estat_confirmed_allcause_2017_2024_monthly_20261201.csv",
+        "docs/H01_CONFIRMED_ALLCAUSE_2017_2024_96MONTH_SOURCE_AUDIT_20261201.md"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "H02",
+      "name": "精神保健・心理的影響",
+      "source_state": "DATA_QA",
+      "priority_wave": 1,
+      "minimum_data": "月次自殺の公表集計と患者調査3時点",
+      "unresolved_gate": "診断件数・発症率・有症率・調査改訂の区別",
+      "public_source_fallback": "公表集計ごと独立し、同一発症指標とみなさない",
+      "source_evidence": [
+        "data/metadata/h02/h02_npa_confirmed_monthly_suicides_2017_2024_20261201.csv",
+        "data/metadata/h02/h02_patient_survey_2017_2020_2023_mental_original_cells_20261201.csv"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "H03",
+      "name": "児童・生徒の身体的健康",
+      "source_state": "DATA_QA",
+      "priority_wave": 1,
+      "minimum_data": "2017–2024年度視力区分の公表セル",
+      "unresolved_gate": "2020健診時期・近視診断と裸眼視力の差",
+      "public_source_fallback": "視力区分を原定義のまま保持",
+      "source_evidence": [
+        "data/metadata/h03/h03_mext_2017_2024_vision_original_cells_20261201.csv",
+        "docs/H03_MEXT_VISION_2017_2024_1248_CELL_AUDIT_20261201.md"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "H04",
+      "name": "高齢者・障害者への影響",
+      "source_state": "NO_DIRECT_VERIFIED",
+      "priority_wave": 3,
+      "minimum_data": "フレイル・認定介護・障害福祉の公表集計",
+      "unresolved_gate": "領域固有の原本/監査資料は今回未特定",
+      "public_source_fallback": "公開行政集計・査読研究による限定比較",
+      "source_evidence": [],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "No domain-specific evidence identified from filename/tree scan; this does not prove absence outside GitHub."
+    },
+    {
+      "id": "H05",
+      "name": "母子保健・予防医療",
+      "source_state": "NO_DIRECT_VERIFIED",
+      "priority_wave": 3,
+      "minimum_data": "出生・母子健診・予防接種の公開集計",
+      "unresolved_gate": "領域固有の原本/監査資料は今回未特定",
+      "public_source_fallback": "人口動態公表系列・査読一次研究を別管理",
+      "source_evidence": [],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "No domain-specific evidence identified from filename/tree scan; this does not prove absence outside GitHub."
+    },
+    {
+      "id": "H06",
+      "name": "その他感染症への波及効果",
+      "source_state": "NO_DIRECT_VERIFIED",
+      "priority_wave": 3,
+      "minimum_data": "インフルエンザ・RS等の週次定点報告",
+      "unresolved_gate": "定点制度変更の分母と専用原本の所在未確認",
+      "public_source_fallback": "定点当たり報告と患者総数を区別",
+      "source_evidence": [],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "No domain-specific evidence identified from filename/tree scan; this does not prove absence outside GitHub."
+    },
+    {
+      "id": "B01",
+      "name": "医療従事者への影響",
+      "source_state": "EVIDENCE_ONLY",
+      "priority_wave": 3,
+      "minimum_data": "医療従事者の心理・職業負担の一次研究",
+      "unresolved_gate": "感染欠勤・離職・労働時間・PPE実績の母集団",
+      "public_source_fallback": "質的看護研究とA05の人数を別に管理",
+      "source_evidence": [
+        "data/processed/rebuild_2026/healthcare_workers/eolc_nursing_experience_evidence_extract_20261125.csv",
+        "docs/medical_frontline_impacts/source_register_20261119.md"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "B02",
+      "name": "患者の自己決定・人権",
+      "source_state": "EVIDENCE_ONLY",
+      "priority_wave": 3,
+      "minimum_data": "面会制限と意思決定・心理影響の一次研究",
+      "unresolved_gate": "電子付録・標本代表性・ACP/同意の実測",
+      "public_source_fallback": "単施設観測から全国割合を推測しない",
+      "source_evidence": [
+        "data/processed/rebuild_2026/patient_family/visitation_restrictions_evidence_extract_20261125.csv",
+        "docs/audits/rebuild_2026/PATIENT_FAMILY_VISITATION_EVIDENCE_AUDIT_20261125.md"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "B03",
+      "name": "医療資源配分",
+      "source_state": "EVIDENCE_ONLY",
+      "priority_wave": 3,
+      "minimum_data": "トリアージ規範文書と実態調査の原著",
+      "unresolved_gate": "実施率・手続の記録・施設別の判断",
+      "public_source_fallback": "学会提言を現場の実施証拠と同一視しない",
+      "source_evidence": [
+        "docs/ethics/RESOURCE_ALLOCATION_EVIDENCE_20261129.md",
+        "docs/audits/SCARCE_RESOURCE_ALLOCATION_PRIMARY_SOURCE_AUDIT_20261125.md"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "C01",
+      "name": "教育・学力",
+      "source_state": "DATA_QA",
+      "priority_wave": 1,
+      "minimum_data": "学年/設置者/年度ごとの不登校・欠席公表集計",
+      "unresolved_gate": "A/S/Pの識別不能・設置者別境界と比較定義",
+      "public_source_fallback": "公表集計で成立する代替指標を限定採用",
+      "source_evidence": [
+        "data/metadata/c01/c01_2024_national_prefecture_source_cell_reconciliation_20261201.json",
+        "docs/C01_MEXT_FY2020_2022_SCHOOL_SUBMISSION_FILE_CODEBOOK_PRECONSULTATION_DRAFT_20261202.md"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "C02",
+      "name": "雇用・労働",
+      "source_state": "DATA_QA",
+      "priority_wave": 1,
+      "minimum_data": "労働力調査の月次・季節調整値/原系列",
+      "unresolved_gate": "標本設計・表記符号・休業理由の分母",
+      "public_source_fallback": "原数値と調整値を分離し暦月を保持",
+      "source_evidence": [
+        "docs/audits/C02_LFS_STRUCTURE_GATE.md",
+        "docs/audits/C02_LFS_VALUE_AND_FORMAT_CHECK.md"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "C03",
+      "name": "経済・生活支援",
+      "source_state": "NO_DIRECT_VERIFIED",
+      "priority_wave": 4,
+      "minimum_data": "生活支援・雇調金・生活保護の制度別実績",
+      "unresolved_gate": "制度ごとの公表原本を今回未特定",
+      "public_source_fallback": "公開行政実績と未受給人数の推定を分ける",
+      "source_evidence": [],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "No domain-specific evidence identified from filename/tree scan; this does not prove absence outside GitHub."
+    },
+    {
+      "id": "C04",
+      "name": "企業活動・倒産・産業別影響",
+      "source_state": "DATA_QA",
+      "priority_wave": 1,
+      "minimum_data": "2017–2024倒産の月次・年次公表セル",
+      "unresolved_gate": "2019年BMAA/白書1件差・負債額しきい値",
+      "public_source_fallback": "原表値を改変せず注記つきで保持",
+      "source_evidence": [
+        "data/metadata/c04/c04_bmaa_2017_2024_96month_debt_threshold_source_cells_20261201.csv",
+        "docs/C04_BMAA_96MONTH_THRESHOLD_RECONCILIATION_20261201.md"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "C05",
+      "name": "家計・貧困・マクロ経済",
+      "source_state": "DATA_QA",
+      "priority_wave": 1,
+      "minimum_data": "家計調査の月次消費項目と原本の行列",
+      "unresolved_gate": "分類変更・分母・品目・統計改訂",
+      "public_source_fallback": "世帯条件と単位を明記し不可比較項目を保留",
+      "source_evidence": [
+        "data/metadata/kakei_dictionary.csv",
+        "docs/audits/C05_KAKEI_BINARY_CSV_VERIFICATION.md"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Existence and selected audit context confirmed; no full independent re-audit of every underlying source this pass."
+    },
+    {
+      "id": "C06",
+      "name": "家庭・社会関係",
+      "source_state": "NO_DIRECT_VERIFIED",
+      "priority_wave": 4,
+      "minimum_data": "DV・児童虐待・孤立・婚姻等の公表集計",
+      "unresolved_gate": "分野専用原本は今回未特定",
+      "public_source_fallback": "相談件数を発生件数と呼ばない",
+      "source_evidence": [],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "No domain-specific evidence identified from filename/tree scan; this does not prove absence outside GitHub."
+    },
+    {
+      "id": "C07",
+      "name": "文化・スポーツ・地域生活",
+      "source_state": "NO_DIRECT_VERIFIED",
+      "priority_wave": 4,
+      "minimum_data": "文化・スポーツ・地域活動の公表値",
+      "unresolved_gate": "分野専用原本は今回未特定",
+      "public_source_fallback": "利用者数/施設数の代理指標の意味を限定",
+      "source_evidence": [],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "No domain-specific evidence identified from filename/tree scan; this does not prove absence outside GitHub."
+    },
+    {
+      "id": "G01",
+      "name": "政策決定・行政の説明責任",
+      "source_state": "CROSS_DOMAIN",
+      "priority_wave": 4,
+      "minimum_data": "政策会議・決定過程・公示の記録",
+      "unresolved_gate": "議事・意思決定理由・財政評価を固有監査していない",
+      "public_source_fallback": "P01の日付を政策決定の根拠の代替にしない",
+      "source_evidence": [
+        "data/policy/verified/government_chronology.csv",
+        "data/policy/verified/decision_dates.csv"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Only shared cross-domain artifacts identified; no independent domain-level completion verified."
+    },
+    {
+      "id": "X01",
+      "name": "影響の分布・格差・交絡要因",
+      "source_state": "CROSS_DOMAIN",
+      "priority_wave": 4,
+      "minimum_data": "都道府県・年齢・人口の共通分母と地域区分",
+      "unresolved_gate": "27領域横断の母集団・交絡・時点JOINが未確定",
+      "public_source_fallback": "人口・地域区分は出典別に保持し不一致時は結合しない",
+      "source_evidence": [
+        "data/processed/demography/prefecture_population_2021_2024.csv",
+        "data/metadata/consolidation/analysis_variable_dictionary_v1.csv"
+      ],
+      "evidence_path_checked": true,
+      "complete_acquisition_verified": false,
+      "formal_adoption": false,
+      "analysis_authorized": false,
+      "verification_caveat": "Only shared cross-domain artifacts identified; no independent domain-level completion verified."
+    }
+  ]
+}
