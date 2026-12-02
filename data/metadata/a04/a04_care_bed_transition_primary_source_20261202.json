@@ -1,0 +1,158 @@
+{
+  "schema": "A04_CARE_BED_2023_2024_MHLW_RECEIVING_SIDE_V1",
+  "recorded_at_jst": "2026-12-02T16:59:11+09:00",
+  "source_title": "介護医療院の開設状況について",
+  "source_issuer": "厚生労働省老健局老人保健課",
+  "source_published": "2024-10-29",
+  "source_url": "https://www.mhlw.go.jp/content/12300000/001297390.pdf",
+  "other_sources": [
+    "https://www.mhlw.go.jp/kaigoiryouin/about/",
+    "https://www.mhlw.go.jp/content/12300000/000663474.pdf"
+  ],
+  "dates": [
+    "2023-06-30",
+    "2023-09-30",
+    "2023-12-31",
+    "2024-04-01"
+  ],
+  "series": [
+    {
+      "key": "care_medical_facility_count",
+      "unit": "facilities",
+      "values": [
+        794,
+        802,
+        816,
+        926
+      ]
+    },
+    {
+      "key": "care_medical_resident_bed_count",
+      "unit": "care facility resident beds",
+      "values": [
+        46848,
+        47326,
+        47934,
+        53183
+      ]
+    },
+    {
+      "key": "origin_care_hospital_facilities",
+      "unit": "source facilities",
+      "values": [
+        481,
+        481,
+        486,
+        543
+      ]
+    },
+    {
+      "key": "origin_care_clinic_facilities",
+      "unit": "source facilities",
+      "values": [
+        68,
+        70,
+        71,
+        86
+      ]
+    },
+    {
+      "key": "origin_care_hospital_resident_beds",
+      "unit": "origin categorized resident beds",
+      "values": [
+        30116,
+        30176,
+        30334,
+        32775
+      ]
+    },
+    {
+      "key": "origin_care_clinic_resident_beds",
+      "unit": "origin categorized resident beds",
+      "values": [
+        733,
+        754,
+        756,
+        949
+      ]
+    },
+    {
+      "key": "origin_medical_hospital_fee1_or_2_resident_beds",
+      "unit": "origin categorized resident beds",
+      "values": [
+        5362,
+        5461,
+        5703,
+        6739
+      ]
+    },
+    {
+      "key": "origin_medical_hospital_transition_resident_beds",
+      "unit": "origin categorized resident beds",
+      "values": [
+        1548,
+        1713,
+        1713,
+        1727
+      ]
+    },
+    {
+      "key": "origin_medical_clinic_resident_beds",
+      "unit": "origin categorized resident beds",
+      "values": [
+        297,
+        310,
+        310,
+        378
+      ]
+    },
+    {
+      "key": "origin_other_medical_beds",
+      "unit": "origin categorized resident beds",
+      "values": [
+        443,
+        443,
+        443,
+        599
+      ]
+    },
+    {
+      "key": "new_facility_resident_beds",
+      "unit": "new resident care beds",
+      "values": [
+        1667,
+        1787,
+        1835,
+        2257
+      ]
+    }
+  ],
+  "source_definition": "former 介護療養型医療施設 abolished 2024-03-31; 介護医療院 is care-insurance facility distinct from medical hospital beds",
+  "context_historic_flow": {
+    "period": "2018-04 through 2020-06",
+    "former_care_to_care_medical_facility": 23126,
+    "former_care_to_medical_longterm_hospital_beds": 3308,
+    "unit": "beds",
+    "warning": "This is a 2018-2020 historical flow only, not 2023-2024 conversion"
+  },
+  "gates": {
+    "2024_care_facility_total": "PASS_2024_04_01_RECEIVER_STOCK",
+    "2024_former_care_origin_mix": "PASS_ORIGIN_CATEGORY_WITH_UNIT_WARNING",
+    "2024_all_destinations_for_discontinued_source": "HOLD_INCOMPLETE_SOURCE_SIDE_FLOW",
+    "match_care_facility_resident_beds_to_hospital_beds": "BLOCK_DIFFERENT_UNIT_AND_COVERAGE",
+    "count_origin_facilities_as_unique": "BLOCK_MULTIPLE_SOURCE_FACILITIES_CAN_MERGE",
+    "convert_2024_care_relisting_to_observed_zero": "BLOCK_STRUCTURAL_NOT_APPLICABLE",
+    "assume_stable_medical_services_staffing": "NOT_ESTABLISHED",
+    "conditional_published_hospital_yearly_description": "RETAIN_WITH_2024_BREAK_NOTE"
+  },
+  "notes": [
+    "First two metrics are stock as of each date; origin categories classify receiving-side stock and cannot establish all outcomes of the abolished facilities",
+    "Do not infer conversion volume from 2023-12-31 and 2024-04-01 cross-sectional stock difference; closures and other destinations untracked",
+    "MHLW explicitly warns facility origin category counts need not sum to facility total because multiple sources can merge",
+    "No analysis beyond source transcription and QA gate; raw GitHub medical data unchanged"
+  ],
+  "analysis_authorized": false,
+  "source_data_mutated": false,
+  "missing_values_imputed": false,
+  "statistical_model_run": false
+}
