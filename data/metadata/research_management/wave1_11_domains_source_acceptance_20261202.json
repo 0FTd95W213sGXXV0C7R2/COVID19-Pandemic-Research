@@ -57,7 +57,7 @@
       "id": "P02",
       "name": "行動変容・政策遵守",
       "previous_source_state": "DATA_QA",
-      "pre_analysis_gate": "ORIGINAL_20_COLUMNS_MATCH_MAPPING_HOLD",
+      "pre_analysis_gate": "ORIGINAL_20_COLUMNS_MATCH_8_OF_10_POLICY_EVENT_CALENDAR_EQUALS_ONLY_AUTHOR_MAPPING_AND_KYOTO_HOLD",
       "unresolved_scope": "Figshare v1の20原列と20列の既存定義台帳の文字列完全一致確認（差0）。stayhomeの外出減変化率は原著確認、他17列は厳密な意味/変換/イベント対応が不完全。遵守率やGoogle住宅地の時間と同一視しない。2021～24同質系列は不明。",
       "minimum_public_data_reuse": "2020-01-06～2020-06-28の47県×175日の原資料を出典付きで構造・定義のみ説明する。未解決17列や政策ダミーを観測値・効果推定に使わない。",
       "public_primary_url": "https://doi.org/10.6084/m9.figshare.14658618.v1",
@@ -89,7 +89,27 @@
       "policy_raw_columns_still_unmapped": 10,
       "replication_code_not_confirmed": true,
       "official_2020_declaration_dummy_gate": "data/metadata/research_management/p01_p02_2020_official_declaration_dummy_gate_20261202.json",
-      "pre_analysis_gate_unchanged_as_of": "2026-12-02T15:24:01+09:00"
+      "pre_analysis_gate_unchanged_as_of": "2026-12-02T15:24:01+09:00",
+      "exact_source_event_rowwise_match_count": 8,
+      "exact_source_event_rowwise_match_columns": [
+        "emerg_start",
+        "close_start",
+        "close_starta",
+        "emerg_start1",
+        "emerg_start2",
+        "emerg_end1",
+        "emerg_end2",
+        "emerg_end3"
+      ],
+      "remaining_source_event_unmatched_fields": [
+        "emerg_end",
+        "close_end"
+      ],
+      "kyoto_emergency_end_discrepancy_2020_05_15_to_21_cells": 7,
+      "original_source_event_exact_template_record": "data/metadata/p02/p02_original_policy_event_exact_template_audit_20261202.json",
+      "original_source_event_exact_template_report": "docs/P02_ORIGINAL_POLICY_EVENT_EXACT_TEMPLATE_QA_20261202.md",
+      "author_codebook_not_directly_verified": true,
+      "last_calendar_event_qa_at_jst": "2026-12-02T15:31:47+09:00"
     },
     {
       "id": "P03",
@@ -342,7 +362,7 @@
     "no_cross_dataset_join": true,
     "full_27_domain_scope_retained": true
   },
-  "last_updated_at_jst": "2026-12-02T15:24:01+09:00",
+  "last_updated_at_jst": "2026-12-02T15:31:47+09:00",
   "update_log": [
     {
       "at_jst": "2026-12-02T15:01:40+09:00",
@@ -375,6 +395,17 @@
       "result": "Government 2020 6 events (5 geography changes + deadline extension), active prefectures 7/47/47/8/5/0; author paper confirms 2 start and 3 end nationwide announcement dummy constructs next day; exact workbook policy column mappings remain HOLD. No analysis or raw edits.",
       "document_path": "docs/P01_P02_2020_OFFICIAL_DECLARATION_SCOPE_AND_PAPER_DUMMY_GATE_20261202.md",
       "record_path": "data/metadata/research_management/p01_p02_2020_official_declaration_dummy_gate_20261202.json"
+    },
+    {
+      "at_jst": "2026-12-02T15:31:47+09:00",
+      "areas": [
+        "P02"
+      ],
+      "evidence": "data/metadata/p02/p02_original_policy_event_exact_template_audit_20261202.json",
+      "source_event_equality": 8,
+      "unmatched": 2,
+      "kyoto_conflicting_cells": 7,
+      "reminder": "Source calendar equality does not substitute for author variable definitions; 17 semantic holds and analysis prohibition retained."
     }
   ]
 }
