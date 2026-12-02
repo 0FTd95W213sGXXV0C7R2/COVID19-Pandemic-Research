@@ -1,0 +1,135 @@
+{
+  "schema": "c01_mext_official_article33_microdata_access_and_eligibility_qa_v1",
+  "recorded_at_jst": "2026-12-02T12:15:22+09:00",
+  "passed": true,
+  "status": "PASS_OFFICIAL_SECONDARY_USE_PROCEDURE__ACCESS_NOT_GRANTED",
+  "check_count": 16,
+  "checks": [
+    {
+      "test": "year-by-year MEXT original workbook provenance audit passed",
+      "passed": true
+    },
+    {
+      "test": "original workbook already retained in repository",
+      "passed": true
+    },
+    {
+      "test": "MEXT prior item application workbook original exists",
+      "passed": true
+    },
+    {
+      "test": "previous item application original SHA256 integrity",
+      "passed": true
+    },
+    {
+      "test": "MEXT procedure page HTTP response received",
+      "passed": true
+    },
+    {
+      "test": "original complete MEXT operational code PDF present",
+      "passed": true
+    },
+    {
+      "test": "official PDF contains Article33 prior consultation",
+      "passed": true
+    },
+    {
+      "test": "official PDF includes application section",
+      "passed": true
+    },
+    {
+      "test": "official PDF includes screening section",
+      "passed": true
+    },
+    {
+      "test": "official PDF includes post-approval request",
+      "passed": true
+    },
+    {
+      "test": "official PDF includes protected delivery section",
+      "passed": true
+    },
+    {
+      "test": "official PDF includes post-use requirements",
+      "passed": true
+    },
+    {
+      "test": "official PDF regulates privacy and secure management",
+      "passed": true
+    },
+    {
+      "test": "official PDF describes restricted survey microdata",
+      "passed": true
+    },
+    {
+      "test": "archived operational rules SHA roundtrip",
+      "passed": true
+    },
+    {
+      "test": "source year-by-year records 2017–2025 retained",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "sources": {
+    "MEXT_application_procedure": {
+      "url": "https://www.mext.go.jp/b_menu/toukei/mext_00005.html",
+      "source_role": "official current procedure web page",
+      "retrieved_html_sha256": "a882f73d33903465c77979267bd862e822bd754532097adc1a9ccfe1f6a43a8f",
+      "accessed_at_jst": "2026-12-02T12:15:22+09:00",
+      "HTML_source_grade": "HTTP_RESPONSE_TEXT_INCOMPLETE_PDF_FALLBACK"
+    },
+    "MEXT_operational_code": {
+      "url": "https://www.mext.go.jp/content/20260901-mxt_chousa01-000025822_1.pdf",
+      "source_role": "official procedural PDF original",
+      "sha256": "db137773b8507ddc8709c3b1decc81d88bce98809e37f36e0c66f4b16fc2ee18",
+      "pages": 26,
+      "archive_path": "data/raw/education/c01/mext_microdata_2026_application_procedure/MEXT_20260901_statistical_article33_operational_rules_original.pdf"
+    },
+    "MEXT_item_request_attachment": {
+      "url": "https://www.mext.go.jp/content/20260901-mxt_chousa01-000025822_8.xlsx",
+      "sha256": "3ee7d74f98c850d7dd589ddabfe5646ebebff4b2fc58f2017097ed0a70f58128",
+      "archive_path": "data/raw/education/c01/mext_historical_item_request_matrix/MEXT_20260901_annual_survey_item_application_original.xlsx",
+      "source_role": "FY-year-by-item application checklist not survey original"
+    }
+  },
+  "eligibility": {
+    "article33_paragraph1": "public bodies, their contractors, projects they subsidize and applicable joint academic projects may apply depending on legal basis",
+    "article33_2": "academic advancement route onsite subject to separate screening and prior consultation",
+    "individual_high_school_student_application": "NOT_VERIFIED_OFFICIAL_ACCEPTANCE_OR_ELIGIBILITY",
+    "any_application_filed": false,
+    "any_microdata_received": false,
+    "any_approval_obtained": false,
+    "MEXT_official_preconsultation": "chousa@mext.go.jp",
+    "requires_secure_environment": true,
+    "restricted_raw_microdata_on_public_GitHub": "PROHIBITED_PENDING_EXPLICIT_LEGAL_PERMISSION_AND_DEIDENTIFICATION_REVIEW"
+  },
+  "process": [
+    "official preconsultation with draft application",
+    "application form and Article 33 category supplement",
+    "management ledger",
+    "research output draft/table",
+    "security requirements",
+    "FY2017–2024 item-by-year attachment",
+    "formal application",
+    "review and decision",
+    "restricted provision under terms and custody",
+    "approved publication after disclosure checks",
+    "return/destruction/report"
+  ],
+  "C01_data_scope_target": [
+    "FY2017-2024 actual long absence reported by ordinary elementary and lower secondary schools",
+    "FY2017-2024 upper secondary full/part-time courses",
+    "reference-year school definitions and denominator provenance",
+    "no access to identifiable student-level records claimed"
+  ],
+  "unresolved": [
+    "FY2023 FY2024 blank respondent forms and submission instructions",
+    "exact data variables and aggregation level offered by MEXT",
+    "whether current student's application or school university joint research qualifies",
+    "whether school-level or municipal-level details are available for every FY and school type",
+    "any application approval",
+    "crossyear denominator harmonization and causal claims"
+  ],
+  "analysis_rates_causal": "HOLD"
+}
