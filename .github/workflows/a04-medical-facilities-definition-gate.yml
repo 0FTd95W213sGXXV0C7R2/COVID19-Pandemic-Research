@@ -1,0 +1,36 @@
+name: A04 medical facilities vs hospital report source definition QA
+
+on:
+  push:
+    paths:
+      - .github/workflows/a04-medical-facilities-definition-gate.yml
+      - scripts/research_management/audit_a04_medical_facilities_vs_hospital_report_definitions.py
+      - data/metadata/a04/a04_medical_facilities_vs_hospital_report_source_definition_2017_2024_20261202.json
+      - data/metadata/a05/audit.json
+      - data/metadata/a05_annual_candidate_crosswalk.csv
+      - data/raw/a05/**/*.zip
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  medical-facilities-source-definition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit all 24 e-Stat archived tables and verify original ZIP/manifest checksums
+        run: |
+          python scripts/research_management/audit_a04_medical_facilities_vs_hospital_report_definitions.py --output /tmp/a04-medical-facilities-source-definition-qa.json
+      - name: Preserve reproducible original-metadata comparison QA
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a04-medical-facilities-source-definition-qa
+          path: /tmp/a04-medical-facilities-source-definition-qa.json
+          if-no-files-found: warn
+          retention-days: 30
