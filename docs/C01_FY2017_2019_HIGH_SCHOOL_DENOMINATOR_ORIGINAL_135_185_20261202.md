@@ -1,7 +1,7 @@
 # C01：2017～2019年度高校在籍分母・学校基本調査原Excel直接照合
 
-監査日時（JST）：2026-12-02T12:36:47+09:00
-QA：PASS_ORIGINAL_HIGH_SCHOOL_DENOMINATORS_2017_2019_8_8__CROSS_YEAR_HOLD / 62件、不一致0件。
+監査日時（JST）：2026-12-02T12:38:15+09:00
+QA：PASS_ORIGINAL_HIGH_SCHOOL_DENOMINATORS_2017_2019_12_12__CROSS_YEAR_HOLD / 62件、不一致0件。
 
 ## 原表の対応
 表135の本科（I列）と中等教育学校後期課程の表185（I列）を原表同士で加算。不登校調査の原報告書在籍者欄と照合。高等学校全課程C列を本科と誤認しない。
