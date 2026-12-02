@@ -1,0 +1,313 @@
+{
+  "schema": "COVID19_A04_A05_analysis_input_contract_20261202_v1",
+  "recorded_at_jst": "2026-12-02T13:27:38+09:00",
+  "role": "candidate_variable_inventory_pre_analysis_not_numeric_dataset",
+  "analysis_authorized": false,
+  "source_provenance": {
+    "A04_raw_original": "data/metadata/a04/source_cell_verification_audit.json",
+    "A04_structural": "data/metadata/a04/existing_source_quality_crosscheck_20261130.json",
+    "A04_layout": "data/metadata/a04/weekly_schema_gmis_coverage_diagnostic_20261130.json",
+    "A05_eight_originals": "data/metadata/a05/workforce_independent_regeneration_audit.json",
+    "A05_revision_gate": "data/metadata/a05/workforce_gate_consolidated_20261130.json",
+    "A05_denominator": "data/metadata/a05/nursing_population_compatibility_audit.json",
+    "C01_stopped": "data/metadata/c01/c01_no_inquiry_fallback_public_aggregate_study_gate_20261202.json"
+  },
+  "latest_medical_source_evidence": [
+    {
+      "issuer": "厚生労働省",
+      "name": "2024医師・歯科医師・薬剤師統計",
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/ishi/24/index.html",
+      "source_grade": "OFFICIAL_SERIES_METADATA_FIRECRAWL_VERIFIED"
+    },
+    {
+      "issuer": "厚生労働省",
+      "name": "2024衛生行政報告例 就業医療関係者",
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/eisei/24/dl/gaikyo.pdf",
+      "source_grade": "OFFICIAL_REPORT_FIRECRAWL_VERIFIED"
+    },
+    {
+      "issuer": "厚生労働省",
+      "name": "2020医療施設調査・病院報告",
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/20/",
+      "source_grade": "OFFICIAL_SERIES_INDEX_FIRECRAWL_VERIFIED"
+    },
+    {
+      "issuer": "厚生労働省",
+      "name": "2020-2024入院患者受入病床等",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/newpage_00023.html",
+      "source_grade": "OFFICIAL_WEEKLY_SERIES_INDEX_FIRECRAWL_VERIFIED"
+    }
+  ],
+  "variables": [
+    {
+      "domain": "A05",
+      "id": "physician_total",
+      "years": [
+        2018,
+        2020,
+        2022,
+        2024
+      ],
+      "scope": "届出医師総数",
+      "level": "全国及び都道府県",
+      "unit": "人",
+      "time": "各年12月31日",
+      "source": "医師・歯科医師・薬剤師統計",
+      "status": "RAW_VALUES_MATCHED_DEFINITION_AND_REVISION_HOLD",
+      "not_join": [
+        "医療施設従事医師数",
+        "就業看護師",
+        "2021年又は2023年（未調査年の外挿）"
+      ]
+    },
+    {
+      "domain": "A05",
+      "id": "physician_in_medical_facilities",
+      "years": [
+        2018,
+        2020,
+        2022,
+        2024
+      ],
+      "scope": "医療施設の従事者（病院＋診療所）",
+      "level": "全国及び都道府県",
+      "unit": "人",
+      "time": "各年12月31日",
+      "source": "医師・歯科医師・薬剤師統計",
+      "status": "RAW_VALUES_MATCHED_VINTAGE_LABELS_NEED_FINAL_REVIEW",
+      "not_join": [
+        "届出医師総数",
+        "病院従事医師のみ"
+      ]
+    },
+    {
+      "domain": "A05",
+      "id": "nursing_employed_public_health_nurse",
+      "years": [
+        2018,
+        2020,
+        2022,
+        2024
+      ],
+      "scope": "就業保健師",
+      "level": "全国及び都道府県",
+      "unit": "人",
+      "time": "各年12月31日",
+      "source": "衛生行政報告例（就業医療関係者・隔年報）",
+      "status": "RAW_VALUES_MATCHED_FINAL_REVISION_AND_2018_DENOMINATOR_HOLD",
+      "not_join": [
+        "免許所有者総数",
+        "無資格補助者",
+        "人口10万人対値（分母未確定）"
+      ]
+    },
+    {
+      "domain": "A05",
+      "id": "nursing_employed_midwife",
+      "years": [
+        2018,
+        2020,
+        2022,
+        2024
+      ],
+      "scope": "就業助産師",
+      "level": "全国及び都道府県",
+      "unit": "人",
+      "time": "各年12月31日",
+      "source": "衛生行政報告例（就業医療関係者・隔年報）",
+      "status": "RAW_VALUES_MATCHED_FINAL_REVISION_AND_2018_DENOMINATOR_HOLD",
+      "not_join": [
+        "免許所有者総数",
+        "無資格補助者",
+        "人口10万人対値（分母未確定）"
+      ]
+    },
+    {
+      "domain": "A05",
+      "id": "nursing_employed_registered_nurse",
+      "years": [
+        2018,
+        2020,
+        2022,
+        2024
+      ],
+      "scope": "就業看護師",
+      "level": "全国及び都道府県",
+      "unit": "人",
+      "time": "各年12月31日",
+      "source": "衛生行政報告例（就業医療関係者・隔年報）",
+      "status": "RAW_VALUES_MATCHED_FINAL_REVISION_AND_2018_DENOMINATOR_HOLD",
+      "not_join": [
+        "免許所有者総数",
+        "無資格補助者",
+        "人口10万人対値（分母未確定）"
+      ]
+    },
+    {
+      "domain": "A05",
+      "id": "nursing_employed_assistant_nurse",
+      "years": [
+        2018,
+        2020,
+        2022,
+        2024
+      ],
+      "scope": "就業准看護師",
+      "level": "全国及び都道府県",
+      "unit": "人",
+      "time": "各年12月31日",
+      "source": "衛生行政報告例（就業医療関係者・隔年報）",
+      "status": "RAW_VALUES_MATCHED_FINAL_REVISION_AND_2018_DENOMINATOR_HOLD",
+      "not_join": [
+        "免許所有者総数",
+        "無資格補助者",
+        "人口10万人対値（分母未確定）"
+      ]
+    },
+    {
+      "domain": "A04",
+      "id": "weekly_prefecture_hospitalized",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "scope": "都道府県別、原表の『入院者数』の各時点・様式別定義",
+      "level": "都道府県×公表時点",
+      "unit": "人",
+      "time": "2020-12-23～2024-03-27の171原スナップショット",
+      "source": "厚労省 療養状況等及び入院患者受入病床数等に関する調査",
+      "status": "RAW_CELL_SOURCE_SHA256_OK_9_SCHEMAS_SEPARATE_HOLD",
+      "not_join": [
+        "各時点間の未公表日を補間",
+        "G-MIS施設別データ",
+        "様式違いの列を無審査で結合"
+      ]
+    },
+    {
+      "domain": "A04",
+      "id": "weekly_prefecture_secured_beds",
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "scope": "都道府県別、当該原表版で定義された確保病床数",
+      "level": "都道府県×公表時点",
+      "unit": "床",
+      "time": "171原スナップショット、変数が存在する様式のみ",
+      "source": "厚労省 療養状況等及び入院患者受入病床数等に関する調査",
+      "status": "SOURCE_HEADERS_AUDITED_SEMANTIC_CROSS_SCHEMA_HOLD",
+      "not_join": [
+        "一般病床/許可病床総数",
+        "G-MIS確保病床数",
+        "即応病床数"
+      ]
+    },
+    {
+      "domain": "A04",
+      "id": "gmis_facility_secured_beds",
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "scope": "公表G-MIS医療施設別確保病床数／報告済み施設のみ",
+      "level": "施設×実績日（離散時点）",
+      "unit": "床",
+      "time": "2021-12-01～2024-03-06の43原スナップショット",
+      "source": "厚労省 G-MIS",
+      "status": "RAW_CELLS_AUDITED_COVERAGE_BREAK_HOLD",
+      "not_join": [
+        "施設数の急変を閉院とみなす",
+        "未報告を0とみなす",
+        "都道府県週次系列へ単純集計"
+      ]
+    },
+    {
+      "domain": "A04",
+      "id": "medical_facilities_authorized_beds",
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "scope": "医療施設調査の法的な許可病床・施設種別等",
+      "level": "都道府県×年／静態・動態",
+      "unit": "施設または床（別系列）",
+      "time": "調査方式に応じ年内時点の定義が異なる",
+      "source": "厚労省 医療施設（静態・動態）調査",
+      "status": "SOURCE_CANDIDATE_A05_ANNUAL_WORKBOOK_INVENTORY_NOT_YET_FIELD_CERTIFIED_AS_A04",
+      "not_join": [
+        "COVID受入確保病床",
+        "週次患者数",
+        "静態・動態を一意の調査年末と断定"
+      ]
+    }
+  ],
+  "issue_register": [
+    {
+      "priority": 1,
+      "domain": "A05",
+      "issue": "2018 nurse population compatibility gate: 141/192 incompatible",
+      "next": "Audit the exact 2018 population reference and regional rounding/crosswalk before using any calculated rates",
+      "rule": "USE_PUBLISHED_UNMODIFIED_COUNTS; PUBLISHED_OFFICIAL_RATES_SOURCE_QUOTED_ONLY; NO_NEW_RATES"
+    },
+    {
+      "priority": 2,
+      "domain": "A05",
+      "issue": "2024 published nursing errata and corrected original vintage not fully audited",
+      "next": "Verify table-specific corrected workbook and matching original SHA before adopting 2024 data",
+      "rule": "HOLD_CROSS_YEAR_INFERENCES"
+    },
+    {
+      "priority": 3,
+      "domain": "A04",
+      "issue": "2023-09-06 to 2023-11-01 G-MIS facility coverage changed 3195->2215",
+      "next": "Keep publication date and reporting population coverage distinct; no claim of bed reduction due to facility disappearances",
+      "rule": "HOLD_GMIS_SEAMLESS_PANEL"
+    },
+    {
+      "priority": 4,
+      "domain": "A04",
+      "issue": "Weekly prefecture inpatient source 9 schema variants with 5 known boundary dates",
+      "next": "Crosswalk only direct original source-cell headers after every layout boundary; do not interpolate",
+      "rule": "HOLD_UNIFIED_2020_2024_WEEKLY_SERIES"
+    },
+    {
+      "priority": 5,
+      "domain": "A04",
+      "issue": "Medical facility survey source is not interchangeable with COVID response bed stock",
+      "next": "Find annual-per-prefecture explicit facility/bed categories in archived tables and separate from weekly secured beds",
+      "rule": "HOLD_GENERAL_BEDS_VS_COVID_BEDS_JOIN"
+    },
+    {
+      "priority": 6,
+      "domain": "A05",
+      "issue": "Physician series covers only 2018/2020/2022/2024 within target span",
+      "next": "Keep survey years only and 31 December reference; no invented 2019/21/23 physician observations",
+      "rule": "NO_INTERPOLATION"
+    },
+    {
+      "priority": 7,
+      "domain": "A05",
+      "issue": "Combined nurses+physicians healthcare workforce index needs occupational scope alignment",
+      "next": "Do not sum categories with incompatible reporting populations",
+      "rule": "HOLD_COMPOSITE"
+    }
+  ],
+  "descriptive_analysis_readiness": "INPUT_CANDIDATE_AND_ORIGINAL_SOURCE_PROVENANCE_ONLY",
+  "analysis": "HOLD_UNTIL_USER_AUTHORIZATION",
+  "missing": "NEVER_ZERO_OR_INTERPOLATED",
+  "results_and_causal_claims": "NONE"
+}
