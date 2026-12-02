@@ -1,0 +1,85 @@
+{
+  "schema": "A04_SERVICE_530_550_TWO_FACILITY_PRIMARY_ADMINISTRATIVE_AUDIT_V1",
+  "recorded_at_jst": "2026-12-02T17:56:04+09:00",
+  "research_stage": "PRIMARY_SOURCE_QUALITY_AUDIT_ONLY_NO_STATISTICAL_ANALYSIS",
+  "source_publication": "https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html",
+  "national_legacy_service_termination_notice": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc8486&dataType=1&pageNo=1",
+  "related_acquisition_qa": "data/metadata/a04/a04_530_550_cross_service_source_identifier_gate_20261202.json",
+  "cases": [
+    {
+      "case_id": "OITA_HAYAMI_YAMAGA",
+      "source_type": "Oita Prefecture official gazette no. 3043 December 11 2018",
+      "official_document": "https://www.pref.oita.jp/uploaded/attachment/2039543.pdf",
+      "old_record": {
+        "name": "やまが博愛病院",
+        "service_code": "530",
+        "business_number": "4411010640",
+        "operator": "医療法人博愛会",
+        "old_designation_surrender_date": "2018-10-31",
+        "source_gazette": "2018-12-11"
+      },
+      "new_record": {
+        "name": "はやみ介護医療院",
+        "service_code": "550",
+        "business_number_in_2024_06_ministry_csv": "4411010640",
+        "operator": "医療法人博愛会",
+        "new_opening_authorization_date": "2018-11-01",
+        "source_gazette": "2018-12-11"
+      },
+      "official_same_site": "杵築市山香町内河野3067番地",
+      "cross_source_findings": {
+        "old_530_seen_as_published_record_in": "2023-12-31",
+        "new_550_seen_as_published_record_in": "2024-06-30",
+        "old_530_2024_listing_does_not_show_active_designation": true,
+        "new_550_was_already_open_in_2018": true
+      },
+      "conclusion": "DOCUMENTED_2018_OLD_DESIGNATION_SURRENDER_AND_NEW_550_OPENING_NOT_2024_CONVERSION",
+      "bed_transfer_number": "UNKNOWN_NOT_REPORTED_BY_OFFICIAL_NOTICE",
+      "patient_transfer_number": "UNKNOWN_NOT_REPORTED",
+      "caution": "The same old service label still published in 2023-2024 is a historical/publication carryover, not proof of operation at that later date. Care-home opening in 2018 cannot be counted as 2024 conversion."
+    },
+    {
+      "case_id": "KAGAWA_NAOSHIMA",
+      "old_record": {
+        "name": "直島町立診療所",
+        "service_code": "530",
+        "business_number_in_old_2023_12_ministry_csv": "3717011344",
+        "old_designation_valid_until": "2024-03-31",
+        "old_designation_date": "2001-05-23",
+        "official_evidence": "https://www.pref.kagawa.lg.jp/documents/37624/r5shiteikoushinichiran.pdf",
+        "official_site": "香川県香川郡直島町2310番地1"
+      },
+      "new_record": {
+        "name": "直島町立診療所介護医療院",
+        "service_code": "550",
+        "official_new_business_number": "37B1400012",
+        "new_designation_date": "2024-04-01",
+        "prefecture_official_evidence": "https://opendata.pref.kagawa.lg.jp/dataset/871/resource/15238/content.html",
+        "official_2024_dec_ministry_public_csv_business_number": "3717011344",
+        "ministry_2024_dec_capacity_cell": "0",
+        "prefecture_care_facility_register_capacity_cell": "6",
+        "prefecture_capacity_source": "https://opendata.pref.kagawa.lg.jp/dataset/365/resource/4699/content.html",
+        "source_date_of_prefecture_capacity_register": "NOT_ESTABLISHED"
+      },
+      "municipality_supporting_legislation": "https://www.town.naoshima.lg.jp/reiki_int/reiki_honbun/o124RG00000276.html",
+      "administrative_site_level_successor": "SUPPORTED_BY_OLD_EXPIRY_2024_03_31_AND_NEW_DESIGNATION_2024_04_01_SAME_SITE_AND_OPERATOR",
+      "important_identifier_conflict": "Prefecture new service business number 37B1400012 differs from the 2024-12 Ministry published 550 service business number 3717011344 (old 530 number); cannot assume source key is stable or current.",
+      "bed_transfer_number": "UNKNOWN_NOT_VERIFIED",
+      "capacity_gate": "HOLD_NUMERIC_ZERO_CONFLICTS_WITH_SEPARATE_PREFECTURE_RECORD_AND_POSSIBLY_DIFFERENT_REFERENCE_DATE",
+      "caution": "Do not equate old 530 facility site succession with verified transfer of all old beds or patients; confirm the official notice's register date and actual bed authorization for any quantitative use."
+    }
+  ],
+  "qa_gates": {
+    "source_row_and_identifier_matching": "PASS",
+    "oita_historical_opening_year": "VERIFIED_2018_EXCLUDE_FROM_2024_EVENTS",
+    "naoshima_2024_administrative_designation_continuity": "SUPPORTED",
+    "old_facility_to_new_facility_one_to_one_bed_transfer": "HOLD",
+    "new_service_550_cross_source_identifier_stability": "FAIL_CASE_EXISTS",
+    "capacity_zeros_as_true_numeric_operational_capacity": "HOLD",
+    "historical_source_row_persistence_as_legal_operational_status": "BLOCK",
+    "transition_count_for_all_legacy_facilities": "NOT_ESTABLISHED",
+    "no_imputation": true,
+    "no_statistical_analysis": true
+  },
+  "method_note": "Official gazette and prefectural data itemizations are separately checked against exact original 530/550 Ministry source rows. Gazette PDF and original distribution source were web-text-accessible, but the web PDF screenshot endpoint failed; record that visual confirmation of gazette layout is incomplete."
+}
