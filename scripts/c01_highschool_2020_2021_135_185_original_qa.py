@@ -84,7 +84,7 @@ for year,table,ident,title in IDENTITIES:
   canon=lambda t:re.sub(r"\s|　","",t)
   header=(str(ws["L2"].value or "")+str(ws["M2"].value or "") if table==135 else str(ws["N2"].value or "")+str(ws["O2"].value or "")) if year==2020 else str(ws["A1"].value or "")
   check(canon(header).startswith(str(table)) and canon(title) in canon(header),f"{year}/{table} official source original header and number verified")
-  if not (canon(header).startswith(str(table)) and canon(title) in canon(header):
+  if not (canon(header).startswith(str(table)) and canon(title) in canon(header)):
    raise ValueError(f"{year}/{table} original title mismatch: {header[:100]}")
   cols=({"main":"I","all":"F","later":"I"} if year==2020 else {"main":"F","all":"C","later":"C"})
   places=({"all":10,"national":12,"public":13,"private":14} if year==2020 else OWN)
