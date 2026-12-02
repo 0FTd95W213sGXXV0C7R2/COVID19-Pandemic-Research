@@ -82,7 +82,7 @@ for year,table,ident,title in IDENTITIES:
   if name is None:raise ValueError("unexpected original worksheet names "+str(wb.sheetnames[:8]))
   ws=wb[name]
   canon=lambda t:re.sub(r"\s|　","",t)
-  header=(str(ws["L2"].value or "")+str(ws["M2"].value or "") if table==135 else str(ws["N2"].value or "")+str(ws["O2"].value or "")) if year==2020 else str(ws["A1"].value or "")
+  header=("".join(str(ws.cell(row=2,column=k).value or "") for k in range(1,26)) if year==2020 else str(ws["A1"].value or ""))
   check(canon(header).startswith(str(table)) and canon(title) in canon(header),f"{year}/{table} official source original header and number verified")
   if not (canon(header).startswith(str(table)) and canon(title) in canon(header)):
    raise ValueError(f"{year}/{table} original title mismatch: {header[:100]}")
