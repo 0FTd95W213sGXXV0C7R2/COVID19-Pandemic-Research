@@ -27,13 +27,13 @@ def discover(year,table,title):
  url="https://www.e-stat.go.jp/stat-search/files?layout=datalist&cycle=0&toukei=00400001&tstat=000001011528&"+("&".join("tclass"+str(i+1)+"="+v for i,v in enumerate(parts)))
  page=s.get(url,timeout=30);page.raise_for_status()
  soup=BeautifulSoup(page.text,"html.parser")
- normalize=lambda t:re.sub(r"[\\s　]+","",t)
+ normalize=lambda t:re.sub(r"[\s　]+","",t)
  hits=set()
  for link in soup.select("a[data-value],a[href*='stat_infid=']"):
   if normalize(link.get_text(" ",strip=True)) not in (normalize(title),str(table)+normalize(title)):continue
   v=link.get("data-value") or ""
-  if not re.fullmatch(r"\\d{10,14}",v):
-   m=re.search(r"stat_infid=(\\d{10,14})",link.get("href",""))
+  if not re.fullmatch(r"\d{10,14}",v):
+   m=re.search(r"stat_infid=(\d{10,14})",link.get("href",""))
    v=m.group(1) if m else ""
   if v:hits.add(v)
  if len(hits)!=1:raise ValueError("Official listing exact title did not uniquely resolve ID: "+str(sorted(hits)))
