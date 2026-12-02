@@ -1,0 +1,98 @@
+{
+  "schema": "COVID19_PUBLIC_SOURCE_TRANSCRIPTION_AUDIT_V1",
+  "recorded_at_jst": "2026-12-03T08:30:33+09:00",
+  "authority": "docs/RESEARCH_PLAN_AUTHORITY.md",
+  "original_source_bytes_acquired": false,
+  "original_source_sha256": null,
+  "action": "Manual literal transcription from government official PDF screenshot and government official public HTML table; this is not raw source preservation.",
+  "paths": {
+    "c06": "data/curated/public_source_transcriptions/c06_dv_support_centers_2017_2024_20261203.csv",
+    "h06": "data/curated/public_source_transcriptions/h06_annual_infectious_disease_sentinel_2017_2024_20261203.csv"
+  },
+  "c06": {
+    "recorded_fiscal_years": 8,
+    "verification": {
+      "annual_2024_pdf_p1_chart": "VISUALLY_CONFIRMED",
+      "fy2020_pdf_p1": "VISUALLY_CONFIRMED",
+      "fy2023_pdf_p1": "VISUALLY_CONFIRMED",
+      "fy2024_pdf_p1": "VISUALLY_CONFIRMED",
+      "fy2017_2019_2021_2022_individual_pdf": "NOT_INDEPENDENTLY_VERIFIED_CHART_ONLY"
+    },
+    "consultation_events_sum_components": "ALL_EIGHT_ROWS_PASS_SIMPLE_ARITHMETIC_QA",
+    "sources": [
+      "https://www.gender.go.jp/policy/no_violence/e-vaw/data/pdf/2024soudan.pdf",
+      "https://www.gender.go.jp/policy/no_violence/e-vaw/data/pdf/2020soudan.pdf",
+      "https://www.gender.go.jp/policy/no_violence/e-vaw/data/pdf/2023soudan.pdf"
+    ],
+    "limitations": [
+      "Annual fiscal year FY April-March differs H06 calendar-year data",
+      "Counts are contacts, not violence incidence",
+      "DV Plus additional service separately recorded and must not be added without accounting for overlap",
+      "Facility numbers 2020=296 2023=313 2024=317, earlier numbers unverified",
+      "2020 FY data published March 31 2022; 2023 FY published Dec 19 2024; 2024 FY published Dec 26 2025",
+      "Physical source PDFs not downloaded; SHA256 not known",
+      "Historical series chart and each year's original edition may be revised"
+    ]
+  },
+  "h06": {
+    "recorded_calendar_years": 8,
+    "recorded_indicators": [
+      "influenza_count",
+      "influenza_reported_per_sentinel",
+      "rsv_count",
+      "rsv_reported_per_sentinel_except_2017"
+    ],
+    "source": "https://id-info.jihs.go.jp/surveillance/idwr/idwr/2024/year-data/teiten/index.html",
+    "verification": "PUBLISHED_HTML_TABLE_TEXT_READ_AND_RETAINED;NO_BINARY_DOWNLOAD",
+    "limitations": [
+      "2017 RSV annual sentinel rate is absent, not zero; starts in 2018 per source note",
+      "Annual counts depend on provider surveillance and case definitions; not population prevalence",
+      "2020-24 observation changes may reflect COVID measures, behavior, immunity, detection, reporting and seasonality",
+      "2025 week 15 influenza and COVID sentinel definition changes do not directly apply to current 2017-2024 rows but matter for extending the series",
+      "2023 COVID sentinel reporting starts around May 8; COVID not included here and must not be implicitly joined",
+      "No independent re-analysis/aggregation of weekly data"
+    ]
+  },
+  "new_literature": [
+    {
+      "title": "Comparison of Help-Seeking Consultations for Domestic Violence Before vs During the COVID-19 Pandemic in Japan",
+      "authors": "Xerxes T Seposo",
+      "year": 2022,
+      "doi": "10.1001/jamanetworkopen.2022.29421",
+      "pmid": "36040745",
+      "consensus_id": "w:7ecd3e1c-5c9e-4c22-a739-1104f35784b5",
+      "status": "CONSENSUS_FETCHED_PUBMED_ABSTRACT_AND_BIBLIOGRAPHY"
+    },
+    {
+      "title": "Child Abuse Consultation Rates Before vs During the COVID-19 Pandemic in Japan",
+      "authors": "Xerxes Seposo et al.",
+      "year": 2023,
+      "doi": "10.1001/jamanetworkopen.2023.1878",
+      "pmid": "36892844",
+      "status": "PUBLISHER_FULL_TEXT_METHODS_RESULTS_LIMITATIONS_READ",
+      "original_paper_estimate": "-8.32 percent (95%CI -13.32 to -3.02) of child abuse consultation rates in model 2019 vs 2020-2021; model estimate, not a new analysis or true abuse rate."
+    },
+    {
+      "title": "Response to Domestic Violence During the COVID-19 Outbreak in Japan",
+      "authors": "Tomoko Suga",
+      "year": 2021,
+      "consensus_id": "w:0d9f5af4-5694-409e-9d1d-6bdf8175bd48",
+      "status": "CONSENSUS_FETCHED_ABSTRACT_ONLY;DOI_NOT_VERIFIED"
+    }
+  ],
+  "ethics": {
+    "questions": [
+      "Did constraints on outings or welfare access change ability to reach counselling channels?",
+      "Does a lower child-abuse consultation rate imply reduced abuse or restricted detection?",
+      "Did the creation of DV Plus change observable service use and the meaning of total counts?",
+      "Could altered sentinel reporting/testing availability account for infectious disease patterns?",
+      "Which groups lacked meaningful protection or support?",
+      "How should necessity, least-restrictive means, reciprocity and equitable distribution be evaluated when measurement itself changes?"
+    ],
+    "status": "HYPOTHESES_FOR_USER_JOINT_REVIEW_NOT_FINAL_CONCLUSIONS"
+  },
+  "statistics_performed": false,
+  "imputation_performed": false,
+  "original_project_27_domain_scope_maintained": true,
+  "study_adoption": "HOLD_PENDING_USER_REVIEW_AND_SOURCE_VERSION_GATE"
+}
