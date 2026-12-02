@@ -1,0 +1,49 @@
+name: C01 e-Stat historical FY2023-FY2024 survey-plan source version QA
+on:
+  push:
+    paths:
+      - scripts/c01_estat_historical_plan_question_break_qa.py
+      - .github/workflows/c01-estat-historical-plan-question-break.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c01-estat-plan-history-20261202
+  cancel-in-progress: false
+jobs:
+  source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet requests pymupdf
+      - run: python scripts/c01_estat_historical_plan_question_break_qa.py
+      - name: Persist original eStat PDFs, SHA, provenance and JST
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/education/c01/estat_historic_nonattendance_survey_plans data/metadata/c01/c01_estat_historic_survey_plan_item_name_break_fy2023_2024_20261202.json docs/C01_ESTAT_FY2023_2024_HISTORICAL_SURVEY_PLAN_ITEM_CHANGE_20261202.md
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C01): archive verified historic eStat survey plan PDFs and distinguish FY2023 form version'
+            for i in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 2
+            done
+            exit 1
+          fi
+      - name: Save source QA failure metadata
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c01-estat-historical-plan-error
+          if-no-files-found: ignore
+          path: |
+            data/metadata/c01/c01_estat_historic_survey_plan_item_name_break_fy2023_2024_20261202.json
+            docs/C01_ESTAT_FY2023_2024_HISTORICAL_SURVEY_PLAN_ITEM_CHANGE_20261202.md
