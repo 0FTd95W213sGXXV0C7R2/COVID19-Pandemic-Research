@@ -1,0 +1,113 @@
+{
+  "schema": "C01_FY2020_2022_native_survey_and_school_attendance_record_scope_v1",
+  "recorded_at_jst": "2026-12-02T13:03:48+09:00",
+  "passed": true,
+  "checks": 18,
+  "errors": [],
+  "primary_2020_QA": {
+    "url": "https://www.pref.osaka.lg.jp/documents/25823/01_tuuti_pa_02_62_1.pdf",
+    "archive": "data/raw/education/c01/original_survey_instruments_2020_2022/FY2020_osaka_long_absence_original_school_QA.pdf",
+    "sha256": "c8d8db57610c5b5ef662fc29ee0f23f8e722896bcd98a32886bd78d7f73d1fa4",
+    "original_pages": 5,
+    "observed_native_text_pages": {
+      "separate_school_register_A_S": [
+        1,
+        2
+      ],
+      "school_closure_not_A_or_S": [
+        1,
+        2
+      ],
+      "partial_grade_closure_S": [
+        1
+      ],
+      "S_based_30day_case_other": [
+        1,
+        2,
+        3
+      ],
+      "recorded_30day_total_all_cases": [
+        3
+      ],
+      "90day_subtype_is_conditional": [
+        4
+      ],
+      "attendance_reason_case_judgment": [
+        4
+      ]
+    }
+  },
+  "existing_original_registries": [
+    "c01_fy2020_2022_original_instrument_source_audit_20261202.json",
+    "c01_fy2020_2022_original_reason_selection_course_scope_v3_20261202.json",
+    "c01_mext_application_matrix_absence_S_interpretation_gate_20261202.json"
+  ],
+  "evidence": {
+    "2020": {
+      "public_original": "Osaka school-distributed Q&A + historical survey form comparison",
+      "separate_attendance_register_day_columns": "YES_QUESTIONNAIRE_REFERENCES_A_AND_S_IN_INDIVIDUAL_GUIDANCE",
+      "school_response": "SCHOOL_FORM_COUNTS_BY_REASON_NOT_PROVEN_INDIVIDUAL_A_S_RETURN",
+      "ministerial_individual_A_S_data": "NOT_VERIFIED",
+      "bridge_A_lt30_AplusS_ge30": "NOT_IDENTIFIED",
+      "official_evidence_url": "https://www.pref.osaka.lg.jp/documents/25823/01_tuuti_pa_02_62_1.pdf",
+      "source_page_1based": {
+        "separate_school_register_A_S": [
+          1,
+          2
+        ],
+        "school_closure_not_A_or_S": [
+          1,
+          2
+        ],
+        "partial_grade_closure_S": [
+          1
+        ],
+        "S_based_30day_case_other": [
+          1,
+          2,
+          3
+        ],
+        "recorded_30day_total_all_cases": [
+          3
+        ],
+        "90day_subtype_is_conditional": [
+          4
+        ],
+        "attendance_reason_case_judgment": [
+          4
+        ]
+      }
+    },
+    "2021": {
+      "public_original": "Osaka school-distributed instructions 5 PDFs archived and SHA256 verified",
+      "separate_attendance_register_day_columns": "YES_BY_YEAR_INSTRUCTIONS_AND_ORIGINAL_TWO_STAGE_REASON_GATING",
+      "school_response": "SCHOOL_AGGREGATES_WITH_REASON_SELECTED; CENTRAL_PERSON_LEVEL_RETURN_UNVERIFIED",
+      "ministerial_individual_A_S_data": "NOT_VERIFIED",
+      "bridge_A_lt30_AplusS_ge30": "NOT_IDENTIFIED",
+      "official_evidence_url": "https://www.pref.osaka.lg.jp/documents/25829/05_bettenn_03_3089.pdf"
+    },
+    "2022": {
+      "public_original": "Mie original FY2022 school survey blank form SHA256 verified",
+      "separate_attendance_register_day_columns": "SOURCE_FORM_REFERENCES_30DAY_COMBINED_SELECTION_NOT_PUPIL_LEVEL_FIELDS",
+      "school_response": "SCHOOL_AGGREGATED_REASON_COUNTS_BY_SCHOOL_TYPE_VERIFIED",
+      "ministerial_individual_A_S_data": "NOT_VERIFIED",
+      "bridge_A_lt30_AplusS_ge30": "NOT_IDENTIFIED",
+      "official_evidence_url": "https://www.pref.mie.lg.jp/common/content/001088739.pdf"
+    }
+  },
+  "strict_statistical_unit_distinction": {
+    "student_register_A_and_S_separate_at_school": "CONFIRMED_BY_FY2020_OFFICIAL_SCHOOL_QA",
+    "central_survey_school_level_responses": "PUBLISHED_REASON_COUNT_AGGREGATES",
+    "government_holding_joint_student_days": "NOT_VERIFIED_BY_SCHOOL_QA",
+    "statistical_table_4_1_2_absence_periods": "NONATTENDANCE_SUBGROUP_NOT_FULL_BRIDGE",
+    "MEXT_application_section_VII": "DISCIPLINARY_SUSPENSION_MEASURES_NOT_COVID_S_DAYS",
+    "classification_other_or_covid_avoidance": "NOT_EXACT_BRIDGE_POPULATION",
+    "small_cell_suppression_zero_missing": "NOT_COMPARABLE_WITHOUT_SOURCE_SCHEMA"
+  },
+  "next_step": "Ask MEXT whether original school submissions include separate A and S per pupil or only reason-category counts, and whether anonymous on-demand aggregate bridge can be derived without individual release.",
+  "contact_path": "https://www.mext.go.jp/b_menu/toukei/mext_00005.html",
+  "consultation_sent": false,
+  "private_pupil_records_saved": false,
+  "statistical_rates": "HOLD",
+  "causal_analysis": "HOLD"
+}
