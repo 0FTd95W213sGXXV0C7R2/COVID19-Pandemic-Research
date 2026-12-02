@@ -1,3 +1,5 @@
+> **P02原セルの追加検証（日本時間 2026-12-02T15:31:47+09:00）** 著者原Excelの政策10原列×8,225行のセル一致照合をGitHub Actionsで完了。**8/10列が公示・原著の暦テンプレートに完全一致**。`emerg_end`は京都府2020-05-15～21の7セルで政府公示と不一致。`close_end`は県別休校終了日の外部照合未了。[レポート](docs/P02_ORIGINAL_POLICY_EVENT_EXACT_TEMPLATE_QA_20261202.md)／[JSON](data/metadata/p02/p02_original_policy_event_exact_template_audit_20261202.json)。既存17列の意味論HOLDと統計解析禁止は不変。
+
 > **P01・P02追加一次資料照合（日本時間 2026-12-02T15:24:01+09:00）** 2020年の緊急事態宣言を政府原公示により6段階で照合（区域数7→47→47→8→5→0、5/4延長を別イベント扱い）。Watanabe・Yabu原著による県別宣言施行と全国共通の発表翌日ダミーを区別。**元Excelの政策10列への直接対応はHOLD**。[詳細](docs/P01_P02_2020_OFFICIAL_DECLARATION_SCOPE_AND_PAPER_DUMMY_GATE_20261202.md)／[証跡JSON](data/metadata/research_management/p01_p02_2020_official_declaration_dummy_gate_20261202.json)。研究データ編集・統計解析・因果推定は未実施。
 
 > **P01・P02原列監査（日本時間 2026-12-02T15:18:20+09:00）** [4指数の構成9/16/14/2項目、P01の全4指数59日欠測、P02の20/20原列名一致と17列の意味論HOLD](docs/P01_P02_ORIGINAL_COLUMN_SOURCE_DEFINITION_GATE_20261202.md)。一次資料照合のみ。原表不変更、統計解析・相互結合・因果推定禁止。
