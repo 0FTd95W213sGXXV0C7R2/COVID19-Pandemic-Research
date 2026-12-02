@@ -88,7 +88,7 @@ if data:
   check("小学校及び中学校における長期欠席" in t,"FY2024-and-before lower-school label preserved")
  if not upper:
   print("DEBUG upper source headings:",[v["text"][:240] for v in records if "特別支援学校高等部" in v["text"]][:8])
-if upper:
+ if upper:
   t=normalize(upper[0]["text"])
   check("特別支援学校高等部" in t,"FY2025 upper-stage label explicitly includes special school")
   check("高等学校における長期欠席" in t,"FY2024-and-before upper-school label preserved")
