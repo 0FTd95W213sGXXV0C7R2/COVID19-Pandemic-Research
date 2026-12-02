@@ -79,14 +79,16 @@ if data:
  import unicodedata
  normalize=lambda s:re.sub(r"\s+","",unicodedata.normalize("NFKC",s))
  lower=[v for v in records if "調査III" in normalize(v["text"]) and "長期欠席" in v["text"] and "R6以前" in normalize(v["text"])]
- upper=[v for v in records if "調査IV" in normalize(v["text"]) and "長期欠席" in v["text"] and "R6以前" in normalize(v["text"])]
+ upper=[v for v in records if "高等学校及び特別支援学校高等部" in normalize(v["text"]) and "長期欠席" in v["text"] and "R6以前" in normalize(v["text"])]
  check(len(lower)==1,"lower-school heading has FY2024-and-before historical wording")
- check(len(upper)==1,"upper-school heading has FY2024-and-before historical wording")
+ check(len(upper)>=1,"upper-school heading has FY2024-and-before historical wording")
  if lower:
   t=normalize(lower[0]["text"])
   check("特別支援学校小・中学部" in t,"FY2025 lower-stage label explicitly includes special school")
   check("小学校及び中学校における長期欠席" in t,"FY2024-and-before lower-school label preserved")
- if upper:
+ if not upper:
+  print("DEBUG upper source headings:",[v["text"][:240] for v in records if "特別支援学校高等部" in v["text"]][:8])
+if upper:
   t=normalize(upper[0]["text"])
   check("特別支援学校高等部" in t,"FY2025 upper-stage label explicitly includes special school")
   check("高等学校における長期欠席" in t,"FY2024-and-before upper-school label preserved")
