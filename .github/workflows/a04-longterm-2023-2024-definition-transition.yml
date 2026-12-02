@@ -1,0 +1,24 @@
+name: A04 longterm beds 2023–2024 definition transition QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/research_management/audit_a04_longterm_2023_2024_definition_transition.py'
+      - 'data/raw/mhlw/hospital_report_prefecture/annual/2023/T13_2023.csv'
+      - 'data/raw/mhlw/hospital_report_prefecture/annual/2024/T13_2024.csv'
+      - 'data/metadata/a04/annual_longitudinal_source_pair_gate_2017_2024_20261202.json'
+      - 'data/processed/mhlw/hospital_report_prefecture/annual_v1/source_registry.csv'
+      - '.github/workflows/a04-longterm-2023-2024-definition-transition.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-hospital-report-category-and-relisted-transition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate original CSV hashes, 47 prefectures and legal category transition
+        run: python3 scripts/research_management/audit_a04_longterm_2023_2024_definition_transition.py
