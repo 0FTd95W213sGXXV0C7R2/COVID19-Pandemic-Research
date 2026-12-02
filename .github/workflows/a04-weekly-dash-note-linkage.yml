@@ -1,0 +1,43 @@
+name: A04 2023-2024 original dash and same-date footnotes QA
+on:
+  push:
+    paths:
+      - "scripts/a04_weekly_dash_original_note_linkage_qa.py"
+      - ".github/workflows/a04-weekly-dash-note-linkage.yml"
+      - "data/requests/run_a04_weekly_dash_note_linkage.txt"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: a04-weekly-dash-note-linkage
+  cancel-in-progress: false
+jobs:
+  source-note-qa:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - name: Verify 26 original XLSX and candidate same-date note linkage
+        run: python scripts/a04_weekly_dash_original_note_linkage_qa.py
+      - name: Persist JST-stamped non-analytical quality audit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/metadata/a04/weekly_2023_2024_dash_footnote_linkage_20261202.json
+          git add -f data/metadata/a04/weekly_2023_2024_dash_footnote_linkage_20261202.csv
+          git add -f docs/A04_WEEKLY_2023_2024_DASH_FOOTNOTE_LINKAGE_20261202.md
+          if git diff --cached --quiet; then
+            echo "No source-audit changes"
+          else
+            git commit -m "audit(A04): save same-date original dash to notes candidate QA, analysis HOLD"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
