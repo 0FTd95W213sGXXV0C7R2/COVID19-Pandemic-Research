@@ -1,18 +1,1485 @@
 {
-  "recorded_at_jst": "2026-12-02T16:01:58+09:00",
-  "status": "BLOCKED_FIGURE_PIXEL_DECODING",
+  "schema": "p02_published_fig5_original_pixels_vs_original_figshare_school_closure_by_prefecture_v1",
+  "recorded_at_jst": "2026-12-02T16:04:06+09:00",
+  "sources": {
+    "paper": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0252468",
+    "fig5": "https://doi.org/10.1371/journal.pone.0252468.g005",
+    "source_csv_derived_47_dates": "data/metadata/p02/p02_close_end_47prefecture_kyoto_20261202.json",
+    "source_excel": "data/behavior/raw/covid19_japan.xlsx",
+    "original_source_version": "publisher v2, all 20 logically corresponding values equal v1"
+  },
+  "method": "First gray->sustained-white pixel date in image at 47 evenly spaced printed prefecture columns; calibrate only using paper's published earliest April6 and latest June1, then compare to independently extracted source XLSX dates. Original figure labels/column coordinates are a methodological assumption. No manual pixel correction or source Excel date input calibration.",
   "published_images": {
     "plos_original": {
       "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0252468.g005&type=large",
-      "error": "RuntimeError: Pixel date spread implausibly narrow",
-      "diagnostic_traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/COVID19-Pandemic-Research/COVID19-Pandemic-Research/scripts/p02_fig5_pixel_vs_source_47_qa.py\", line 119, in main\n    data=fetch(url);result=read_figure(data)\n                           ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/COVID19-Pandemic-Research/COVID19-Pandemic-Research/scripts/p02_fig5_pixel_vs_source_47_qa.py\", line 91, in read_figure\n    if hi-lo<.28*h: raise RuntimeError(\"Pixel date spread implausibly narrow\")\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Pixel date spread implausibly narrow\n"
+      "sha256": "7a7fef6199353e0c8aa5feda7ce3a60e1ff4c453a3aa47ce4c621c3a5974746c",
+      "byte_count": 270670,
+      "image_qa": {
+        "dimensions": [
+          1150,
+          2216
+        ],
+        "gray_chart_x_start": 76,
+        "gray_chart_x_end": 1143,
+        "reference_gray_y": 709,
+        "diagnostic_pixel_candidate_y_min": 1638,
+        "diagnostic_pixel_candidate_y_max": 2172,
+        "diagnostic_spread_px": 534,
+        "image_inferred": [
+          {
+            "prefecture_jp": "北海道",
+            "index": 1,
+            "sample_x": 87,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "青森県",
+            "index": 2,
+            "sample_x": 110,
+            "first_stably_white_y": 1638,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "岩手県",
+            "index": 3,
+            "sample_x": 133,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "宮城県",
+            "index": 4,
+            "sample_x": 156,
+            "first_stably_white_y": 1723,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "秋田県",
+            "index": 5,
+            "sample_x": 178,
+            "first_stably_white_y": 1873,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "山形県",
+            "index": 6,
+            "sample_x": 201,
+            "first_stably_white_y": 2023,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "福島県",
+            "index": 7,
+            "sample_x": 224,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "茨城県",
+            "index": 8,
+            "sample_x": 246,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "栃木県",
+            "index": 9,
+            "sample_x": 269,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "群馬県",
+            "index": 10,
+            "sample_x": 292,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "埼玉県",
+            "index": 11,
+            "sample_x": 315,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "千葉県",
+            "index": 12,
+            "sample_x": 337,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "東京都",
+            "index": 13,
+            "sample_x": 360,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "神奈川県",
+            "index": 14,
+            "sample_x": 383,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "新潟県",
+            "index": 15,
+            "sample_x": 405,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "富山県",
+            "index": 16,
+            "sample_x": 428,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "石川県",
+            "index": 17,
+            "sample_x": 451,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "福井県",
+            "index": 18,
+            "sample_x": 474,
+            "first_stably_white_y": 2023,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "山梨県",
+            "index": 19,
+            "sample_x": 496,
+            "first_stably_white_y": 1980,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "長野県",
+            "index": 20,
+            "sample_x": 519,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "岐阜県",
+            "index": 21,
+            "sample_x": 542,
+            "first_stably_white_y": 2023,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "静岡県",
+            "index": 22,
+            "sample_x": 565,
+            "first_stably_white_y": 2023,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "愛知県",
+            "index": 23,
+            "sample_x": 587,
+            "first_stably_white_y": 1873,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "三重県",
+            "index": 24,
+            "sample_x": 610,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "滋賀県",
+            "index": 25,
+            "sample_x": 633,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "京都府",
+            "index": 26,
+            "sample_x": 655,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "大阪府",
+            "index": 27,
+            "sample_x": 678,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "兵庫県",
+            "index": 28,
+            "sample_x": 701,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "奈良県",
+            "index": 29,
+            "sample_x": 724,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "和歌山県",
+            "index": 30,
+            "sample_x": 746,
+            "first_stably_white_y": 1638,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "鳥取県",
+            "index": 31,
+            "sample_x": 769,
+            "first_stably_white_y": 2023,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "島根県",
+            "index": 32,
+            "sample_x": 792,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "岡山県",
+            "index": 33,
+            "sample_x": 815,
+            "first_stably_white_y": 2172,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "広島県",
+            "index": 34,
+            "sample_x": 837,
+            "first_stably_white_y": 2023,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "山口県",
+            "index": 35,
+            "sample_x": 860,
+            "first_stably_white_y": 1937,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "徳島県",
+            "index": 36,
+            "sample_x": 883,
+            "first_stably_white_y": 1937,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "香川県",
+            "index": 37,
+            "sample_x": 905,
+            "first_stably_white_y": 1937,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "愛媛県",
+            "index": 38,
+            "sample_x": 928,
+            "first_stably_white_y": 2023,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "高知県",
+            "index": 39,
+            "sample_x": 951,
+            "first_stably_white_y": 1873,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "福岡県",
+            "index": 40,
+            "sample_x": 974,
+            "first_stably_white_y": 2023,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "佐賀県",
+            "index": 41,
+            "sample_x": 996,
+            "first_stably_white_y": 1787,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "長崎県",
+            "index": 42,
+            "sample_x": 1019,
+            "first_stably_white_y": 1723,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "熊本県",
+            "index": 43,
+            "sample_x": 1042,
+            "first_stably_white_y": 1873,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "大分県",
+            "index": 44,
+            "sample_x": 1064,
+            "first_stably_white_y": 1723,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "宮崎県",
+            "index": 45,
+            "sample_x": 1087,
+            "first_stably_white_y": 2023,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "鹿児島県",
+            "index": 46,
+            "sample_x": 1110,
+            "first_stably_white_y": 1723,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "沖縄県",
+            "index": 47,
+            "sample_x": 1133,
+            "first_stably_white_y": 1937,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          }
+        ],
+        "inferred_count": 0,
+        "all_image_inferred_dates_in_published_range": false,
+        "status": "HOLD_PIXEL_CALIBRATION_TOO_NARROW"
+      }
     },
     "pmc_original_mirror": {
       "source_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/2850/8191912/148f06e81725/pone.0252468.g005.jpg",
-      "error": "RuntimeError: Pixel date spread implausibly narrow",
-      "diagnostic_traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/COVID19-Pandemic-Research/COVID19-Pandemic-Research/scripts/p02_fig5_pixel_vs_source_47_qa.py\", line 119, in main\n    data=fetch(url);result=read_figure(data)\n                           ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/COVID19-Pandemic-Research/COVID19-Pandemic-Research/scripts/p02_fig5_pixel_vs_source_47_qa.py\", line 91, in read_figure\n    if hi-lo<.28*h: raise RuntimeError(\"Pixel date spread implausibly narrow\")\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Pixel date spread implausibly narrow\n"
+      "sha256": "180908ef919ac6e8945ef6f19e1ec7fbed89e09810cc2b05d6ff37e77a79ba03",
+      "byte_count": 154718,
+      "image_qa": {
+        "dimensions": [
+          766,
+          1476
+        ],
+        "gray_chart_x_start": 49,
+        "gray_chart_x_end": 761,
+        "reference_gray_y": 472,
+        "diagnostic_pixel_candidate_y_min": 1092,
+        "diagnostic_pixel_candidate_y_max": 1448,
+        "diagnostic_spread_px": 356,
+        "image_inferred": [
+          {
+            "prefecture_jp": "北海道",
+            "index": 1,
+            "sample_x": 57,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "青森県",
+            "index": 2,
+            "sample_x": 72,
+            "first_stably_white_y": 1092,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "岩手県",
+            "index": 3,
+            "sample_x": 87,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "宮城県",
+            "index": 4,
+            "sample_x": 102,
+            "first_stably_white_y": 1149,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "秋田県",
+            "index": 5,
+            "sample_x": 117,
+            "first_stably_white_y": 1249,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "山形県",
+            "index": 6,
+            "sample_x": 132,
+            "first_stably_white_y": 1348,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "福島県",
+            "index": 7,
+            "sample_x": 148,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "茨城県",
+            "index": 8,
+            "sample_x": 163,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "栃木県",
+            "index": 9,
+            "sample_x": 178,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "群馬県",
+            "index": 10,
+            "sample_x": 193,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "埼玉県",
+            "index": 11,
+            "sample_x": 208,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "千葉県",
+            "index": 12,
+            "sample_x": 223,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "東京都",
+            "index": 13,
+            "sample_x": 239,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "神奈川県",
+            "index": 14,
+            "sample_x": 254,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "新潟県",
+            "index": 15,
+            "sample_x": 269,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "富山県",
+            "index": 16,
+            "sample_x": 284,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "石川県",
+            "index": 17,
+            "sample_x": 299,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "福井県",
+            "index": 18,
+            "sample_x": 314,
+            "first_stably_white_y": 1348,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "山梨県",
+            "index": 19,
+            "sample_x": 330,
+            "first_stably_white_y": 1320,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "長野県",
+            "index": 20,
+            "sample_x": 345,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "岐阜県",
+            "index": 21,
+            "sample_x": 360,
+            "first_stably_white_y": 1348,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "静岡県",
+            "index": 22,
+            "sample_x": 375,
+            "first_stably_white_y": 1348,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "愛知県",
+            "index": 23,
+            "sample_x": 390,
+            "first_stably_white_y": 1249,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "三重県",
+            "index": 24,
+            "sample_x": 406,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "滋賀県",
+            "index": 25,
+            "sample_x": 421,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "京都府",
+            "index": 26,
+            "sample_x": 436,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "大阪府",
+            "index": 27,
+            "sample_x": 451,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "兵庫県",
+            "index": 28,
+            "sample_x": 466,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "奈良県",
+            "index": 29,
+            "sample_x": 481,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "和歌山県",
+            "index": 30,
+            "sample_x": 497,
+            "first_stably_white_y": 1092,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "鳥取県",
+            "index": 31,
+            "sample_x": 512,
+            "first_stably_white_y": 1348,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "島根県",
+            "index": 32,
+            "sample_x": 527,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "岡山県",
+            "index": 33,
+            "sample_x": 542,
+            "first_stably_white_y": 1448,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "広島県",
+            "index": 34,
+            "sample_x": 557,
+            "first_stably_white_y": 1349,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "山口県",
+            "index": 35,
+            "sample_x": 572,
+            "first_stably_white_y": 1348,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "徳島県",
+            "index": 36,
+            "sample_x": 588,
+            "first_stably_white_y": 1291,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "香川県",
+            "index": 37,
+            "sample_x": 603,
+            "first_stably_white_y": 1291,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "愛媛県",
+            "index": 38,
+            "sample_x": 618,
+            "first_stably_white_y": 1348,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "高知県",
+            "index": 39,
+            "sample_x": 633,
+            "first_stably_white_y": 1249,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "福岡県",
+            "index": 40,
+            "sample_x": 648,
+            "first_stably_white_y": 1348,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "佐賀県",
+            "index": 41,
+            "sample_x": 663,
+            "first_stably_white_y": 1192,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "長崎県",
+            "index": 42,
+            "sample_x": 679,
+            "first_stably_white_y": 1149,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "熊本県",
+            "index": 43,
+            "sample_x": 694,
+            "first_stably_white_y": 1249,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "大分県",
+            "index": 44,
+            "sample_x": 709,
+            "first_stably_white_y": 1149,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "宮崎県",
+            "index": 45,
+            "sample_x": 724,
+            "first_stably_white_y": 1348,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "鹿児島県",
+            "index": 46,
+            "sample_x": 739,
+            "first_stably_white_y": 1149,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          },
+          {
+            "prefecture_jp": "沖縄県",
+            "index": 47,
+            "sample_x": 754,
+            "first_stably_white_y": 1291,
+            "pixel_inferred_date": null,
+            "inference_residual_days": null
+          }
+        ],
+        "inferred_count": 0,
+        "all_image_inferred_dates_in_published_range": false,
+        "status": "HOLD_PIXEL_CALIBRATION_TOO_NARROW"
+      }
     }
   },
-  "original_source_cells_modified": 0,
-  "statistical_analysis_performed": false
+  "per_prefecture_cross_source_comparison": [
+    {
+      "prefecture_jp": "北海道",
+      "index_in_published_figure": 1,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "青森県",
+      "index_in_published_figure": 2,
+      "original_figshare_v2_close_end_first_1": "2020-05-07",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "岩手県",
+      "index_in_published_figure": 3,
+      "original_figshare_v2_close_end_first_1": "2020-04-06",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "宮城県",
+      "index_in_published_figure": 4,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "秋田県",
+      "index_in_published_figure": 5,
+      "original_figshare_v2_close_end_first_1": "2020-05-11",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "山形県",
+      "index_in_published_figure": 6,
+      "original_figshare_v2_close_end_first_1": "2020-05-18",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "福島県",
+      "index_in_published_figure": 7,
+      "original_figshare_v2_close_end_first_1": "2020-05-25",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "茨城県",
+      "index_in_published_figure": 8,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "栃木県",
+      "index_in_published_figure": 9,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "群馬県",
+      "index_in_published_figure": 10,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "埼玉県",
+      "index_in_published_figure": 11,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "千葉県",
+      "index_in_published_figure": 12,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "東京都",
+      "index_in_published_figure": 13,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "神奈川県",
+      "index_in_published_figure": 14,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "新潟県",
+      "index_in_published_figure": 15,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "富山県",
+      "index_in_published_figure": 16,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "石川県",
+      "index_in_published_figure": 17,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "福井県",
+      "index_in_published_figure": 18,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "山梨県",
+      "index_in_published_figure": 19,
+      "original_figshare_v2_close_end_first_1": "2020-05-25",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "長野県",
+      "index_in_published_figure": 20,
+      "original_figshare_v2_close_end_first_1": "2020-05-23",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "岐阜県",
+      "index_in_published_figure": 21,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "静岡県",
+      "index_in_published_figure": 22,
+      "original_figshare_v2_close_end_first_1": "2020-05-25",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "愛知県",
+      "index_in_published_figure": 23,
+      "original_figshare_v2_close_end_first_1": "2020-05-25",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "三重県",
+      "index_in_published_figure": 24,
+      "original_figshare_v2_close_end_first_1": "2020-05-18",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "滋賀県",
+      "index_in_published_figure": 25,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "京都府",
+      "index_in_published_figure": 26,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "大阪府",
+      "index_in_published_figure": 27,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "兵庫県",
+      "index_in_published_figure": 28,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "奈良県",
+      "index_in_published_figure": 29,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "和歌山県",
+      "index_in_published_figure": 30,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "鳥取県",
+      "index_in_published_figure": 31,
+      "original_figshare_v2_close_end_first_1": "2020-05-07",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "島根県",
+      "index_in_published_figure": 32,
+      "original_figshare_v2_close_end_first_1": "2020-05-25",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "岡山県",
+      "index_in_published_figure": 33,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "広島県",
+      "index_in_published_figure": 34,
+      "original_figshare_v2_close_end_first_1": "2020-06-01",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "山口県",
+      "index_in_published_figure": 35,
+      "original_figshare_v2_close_end_first_1": "2020-05-25",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "徳島県",
+      "index_in_published_figure": 36,
+      "original_figshare_v2_close_end_first_1": "2020-05-21",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "香川県",
+      "index_in_published_figure": 37,
+      "original_figshare_v2_close_end_first_1": "2020-05-21",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "愛媛県",
+      "index_in_published_figure": 38,
+      "original_figshare_v2_close_end_first_1": "2020-05-25",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "高知県",
+      "index_in_published_figure": 39,
+      "original_figshare_v2_close_end_first_1": "2020-05-18",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "福岡県",
+      "index_in_published_figure": 40,
+      "original_figshare_v2_close_end_first_1": "2020-05-25",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "佐賀県",
+      "index_in_published_figure": 41,
+      "original_figshare_v2_close_end_first_1": "2020-05-14",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "長崎県",
+      "index_in_published_figure": 42,
+      "original_figshare_v2_close_end_first_1": "2020-05-11",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "熊本県",
+      "index_in_published_figure": 43,
+      "original_figshare_v2_close_end_first_1": "2020-05-18",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "大分県",
+      "index_in_published_figure": 44,
+      "original_figshare_v2_close_end_first_1": "2020-05-11",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "宮崎県",
+      "index_in_published_figure": 45,
+      "original_figshare_v2_close_end_first_1": "2020-05-25",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "鹿児島県",
+      "index_in_published_figure": 46,
+      "original_figshare_v2_close_end_first_1": "2020-05-11",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    },
+    {
+      "prefecture_jp": "沖縄県",
+      "index_in_published_figure": 47,
+      "original_figshare_v2_close_end_first_1": "2020-05-21",
+      "published_fig5_image_pixel_derived_dates": {
+        "plos_original": null,
+        "pmc_original_mirror": null
+      },
+      "equal_original_source_date_by_image": {
+        "plos_original": false,
+        "pmc_original_mirror": false
+      },
+      "independent_figure_date_verified": false
+    }
+  ],
+  "qa": {
+    "figure_original_plos_image_readable": true,
+    "figure_original_nih_image_readable": true,
+    "image_pixel_47_date_matches_original_source_count": 0,
+    "plos_and_nih_fig5_pixel_date_agreement_count": 47,
+    "all_47_date_matches_figure_pixels_and_source": false,
+    "original_source_cells_modified": 0,
+    "original_published_image_redistributed": false,
+    "independent_school_administrative_reopening_dates_verified": false,
+    "author_school_variable_operational_definition_fully_verified": false,
+    "author_reproduction_code_verified": false,
+    "statistical_analysis_performed": false,
+    "no_missing_data_imputation": true,
+    "gate": "HOLD_IMAGE_PIXEL_GEOMETRY_OR_47_DISAGREEMENT"
+  }
 }
