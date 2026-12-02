@@ -82,6 +82,8 @@ for year,table,ident,title in IDENTITIES:
   if name is None:raise ValueError("unexpected original worksheet names "+str(wb.sheetnames[:8]))
   ws=wb[name]
   header=str(ws["A1"].value or "")
+  if year==2020:
+   print("SOURCE_LAYOUT_DIAGNOSTIC",json.dumps({"year":year,"table":table,"id":ident,"header":header[:150],"sheet":name,"sheets":wb.sheetnames[:8],"top_rows":[[str(ws.cell(row=i,column=j).value)[:48] for j in range(1,12)] for i in range(1,11)]},ensure_ascii=False))
   canon=lambda s:re.sub(r"\s|　","",s)
   check(canon(header).startswith(str(table)) and canon(title) in canon(header),f"{year}/{table} official original table name and number match A1")
   cells={}
