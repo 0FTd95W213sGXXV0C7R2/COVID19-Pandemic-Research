@@ -1,0 +1,268 @@
+{
+  "schema": "A04_CARE_MEDICAL_INSTITUTE_SNAPSHOT_CONVERSION_ORIGIN_SCOPE_GATE_V1",
+  "recorded_at_jst": "2026-12-02T17:35:28+09:00",
+  "title": "日本におけるCOVID-19パンデミックに伴う倫理的課題の実証的検討",
+  "region": "Japan, 47 prefectures",
+  "research_phase": "PRE_ANALYSIS_PRIMARY_SOURCE_QA",
+  "primary_documents": {
+    "opening_status_2024_revised": {
+      "issuer": "厚生労働省老健局老人保健課",
+      "title": "介護医療院の開設状況について",
+      "url": "https://www.mhlw.go.jp/content/12300000/001297390.pdf",
+      "publication_revision_date": "2024-10-29",
+      "revision_notice_url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000196478.html",
+      "revision_notice": "official ministry site flags 2024-10-29 corrected version; differences vs previous versions not yet reconstructed",
+      "pdf_pages_checked_screenshot": [
+        1,
+        2
+      ],
+      "page1": "national facility counts and facility origin categorization; 47 prefectures facility counts",
+      "page2": "national care-bed counts and care-bed origin categorization; 47 prefectures care-bed counts",
+      "original_data_delivery": "OFFICIAL_PDF_NOT_CSV",
+      "github_csv_status": "TRANSCRIBED_SOURCE_TABLE_NOT_ORIGINAL_GOVERNMENT_CSV_BYTES",
+      "observation_dates": [
+        "2023-06-30",
+        "2023-09-30",
+        "2023-12-31",
+        "2024-04-01"
+      ],
+      "official_note": "Multiple source facilities can be combined to convert, so sum of source facility counts need not equal unique destination facility count",
+      "origin_bed_classification": "Destination 介護医療院 care beds classified by their conversion source or new establishment as observed at each snapshot; not per-interval migration events"
+    },
+    "annual_march31_history": {
+      "issuer": "厚生労働省、社会保障審議会資料",
+      "url": "https://www.mhlw.go.jp/content/12300000/001131789.pdf",
+      "page_checked_screenshot": 9,
+      "reference_dates": [
+        "2019-03-31",
+        "2020-03-31",
+        "2021-03-31",
+        "2022-03-31",
+        "2023-03-31"
+      ],
+      "note": "Historical national March-31 snapshots from a separate chart; not a claim of complete 2018–2024 series."
+    },
+    "mhlw_care_services_annual_survey_2024": {
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service24/dl/gaikyo.pdf",
+      "page_checked_screenshot": 5,
+      "survey_basis": "介護サービス施設・事業所調査・基本票",
+      "observation_dates": [
+        "2023-10-01",
+        "2024-10-01"
+      ],
+      "published_national_care_medical_institute_facilities": [
+        791,
+        917
+      ],
+      "published_national_care_medical_institute_capacity_persons": [
+        46970,
+        52837
+      ],
+      "unit_capacity": "人（入所定員）",
+      "warning": "Survey annual 10/1 values must not overwrite administrative opening-status 6/30,9/30,12/31,4/1 values; distinct date and statistical instrument"
+    },
+    "mhlw_care_services_annual_survey_2023": {
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service23/dl/kekka-gaiyou_1.pdf",
+      "observation_date": "2023-10-01",
+      "published_national_former_care_longterm_medical_facility_count": 197,
+      "published_national_former_care_longterm_medical_facility_designated_bed_capacity": 6052,
+      "unit": "介護指定病床数、施設定員扱い（人）",
+      "warning": "2023 care-designated-bed-capacity is a different source and definition than hospital report June-end care-bed relisted count 4931 and historical conversion origins"
+    },
+    "earlier_hospital_report_june_end": {
+      "year_2023": "2023-06-30",
+      "national_hospital_longterm_beds": 275432,
+      "national_nursingcare_relisted_hospital_beds": 4931,
+      "year_2024": "2024-06-30",
+      "national_hospital_longterm_beds_2024": 268654,
+      "nursingcare_relisted_2024": "STRUCTURALLY_NOT_APPLICABLE",
+      "gate": "data/metadata/a04/a04_2023_2024_longterm_beds_aggregate_vs_nursingcare_transition_scope_20261202.json"
+    },
+    "mhlw_institution_definition": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000196478.html",
+      "created": "2018-04",
+      "function": "Medical and life-care functions for long-term medical and nursing needs"
+    }
+  },
+  "original_source_tables_in_repo": {
+    "prefecture_snapshot_long_csv": "data/raw/mhlw/care_medical_institute/opening_status_20241029_revised/prefecture_facilities_and_care_beds_202306_202404.csv",
+    "source_origin_long_csv": "data/raw/mhlw/care_medical_institute/opening_status_20241029_revised/origin_category_facilities_and_care_beds_202306_202404.csv",
+    "historical_march31_long_csv": "data/raw/mhlw/care_medical_institute/historical_march31_2019_2023_national_totals_from_2023_meeting_chart.csv",
+    "source_handling": "Human transcription of published official PDF tables, 47*4 prefecture observations, 10*4 origin observations, 5 historical national source rows; retain each date and unit, not official downloadable CSV original."
+  },
+  "opening_status_national_source_values": [
+    {
+      "observation_date": "2023-06-30",
+      "national_facilities_original": 794,
+      "national_care_beds_original": 46848,
+      "type_i_only_facilities_original": 529,
+      "type_ii_only_facilities_original": 259,
+      "mixed_type_facilities_original": 6,
+      "type_i_care_beds_original": 34030,
+      "type_ii_care_beds_original": 12818,
+      "care_nursing_hospital_origin_facilities_original": 481,
+      "care_nursing_clinic_origin_facilities_original": 68,
+      "care_nursing_hospital_origin_care_beds_original": 30116,
+      "care_nursing_clinic_origin_care_beds_original": 733,
+      "origin_facility_counts_sum_is_not_unique_facilities": 950,
+      "origin_bed_category_count_sums_to_national": 46848
+    },
+    {
+      "observation_date": "2023-09-30",
+      "national_facilities_original": 802,
+      "national_care_beds_original": 47326,
+      "type_i_only_facilities_original": 534,
+      "type_ii_only_facilities_original": 263,
+      "mixed_type_facilities_original": 5,
+      "type_i_care_beds_original": 34306,
+      "type_ii_care_beds_original": 13020,
+      "care_nursing_hospital_origin_facilities_original": 481,
+      "care_nursing_clinic_origin_facilities_original": 70,
+      "care_nursing_hospital_origin_care_beds_original": 30176,
+      "care_nursing_clinic_origin_care_beds_original": 754,
+      "origin_facility_counts_sum_is_not_unique_facilities": 960,
+      "origin_bed_category_count_sums_to_national": 47326
+    },
+    {
+      "observation_date": "2023-12-31",
+      "national_facilities_original": 816,
+      "national_care_beds_original": 47934,
+      "type_i_only_facilities_original": 541,
+      "type_ii_only_facilities_original": 269,
+      "mixed_type_facilities_original": 6,
+      "type_i_care_beds_original": 34665,
+      "type_ii_care_beds_original": 13269,
+      "care_nursing_hospital_origin_facilities_original": 486,
+      "care_nursing_clinic_origin_facilities_original": 71,
+      "care_nursing_hospital_origin_care_beds_original": 30334,
+      "care_nursing_clinic_origin_care_beds_original": 756,
+      "origin_facility_counts_sum_is_not_unique_facilities": 978,
+      "origin_bed_category_count_sums_to_national": 47934
+    },
+    {
+      "observation_date": "2024-04-01",
+      "national_facilities_original": 926,
+      "national_care_beds_original": 53183,
+      "type_i_only_facilities_original": 600,
+      "type_ii_only_facilities_original": 319,
+      "mixed_type_facilities_original": 7,
+      "type_i_care_beds_original": 37568,
+      "type_ii_care_beds_original": 15615,
+      "care_nursing_hospital_origin_facilities_original": 543,
+      "care_nursing_clinic_origin_facilities_original": 86,
+      "care_nursing_hospital_origin_care_beds_original": 32775,
+      "care_nursing_clinic_origin_care_beds_original": 949,
+      "origin_facility_counts_sum_is_not_unique_facilities": 1093,
+      "origin_bed_category_count_sums_to_national": 53183
+    }
+  ],
+  "historical_source_values": [
+    {
+      "date": "2019-03-31",
+      "facilities": 150,
+      "care_beds": 10028
+    },
+    {
+      "date": "2020-03-31",
+      "facilities": 343,
+      "care_beds": 21738
+    },
+    {
+      "date": "2021-03-31",
+      "facilities": 572,
+      "care_beds": 35442
+    },
+    {
+      "date": "2022-03-31",
+      "facilities": 677,
+      "care_beds": 41212
+    },
+    {
+      "date": "2023-03-31",
+      "facilities": 764,
+      "care_beds": 45220
+    }
+  ],
+  "source_qa": {
+    "script": "scripts/research_management/audit_a04_care_medical_institute_transition_sources.py",
+    "workflow": ".github/workflows/a04-care-medical-institute-transition-source-qa.yml",
+    "github_actions_run_id": 46842531816,
+    "github_actions_run_url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/46842531816",
+    "github_actions_conclusion": "success",
+    "raw_pdf_table_pages_visually_checked": [
+      1,
+      2
+    ],
+    "prefecture_rows_verified": 188,
+    "origin_rows_verified": 40,
+    "historical_rows_verified": 5,
+    "prefecture_facility_national_sum_verified": 4,
+    "prefecture_beds_national_sum_verified": 4,
+    "origin_beds_national_sum_verified": 4,
+    "origin_facilities_non_additivity_verified": 4,
+    "national_subtype_facilities_sum_verified": 4,
+    "national_subtype_beds_sum_verified": 4,
+    "historical_national_facility_subtype_sum_verified": 5,
+    "historical_national_beds_subtype_sum_verified": 5,
+    "all_sum_checks_successful": true,
+    "individual_prefecture_source_cell_image_to_csv_comparison_all_376_cells": "NOT_EACH_CELL_INDEPENDENTLY_MANUALLY_RECHECKED",
+    "cross_validation_method": "188 prefecture observations sum to published national totals; 40 origin observations bed totals sum to national totals; published facility origins intentionally do not",
+    "not_confirmed": "Historical annual cumulative conversion destination cohorts may have attrition; prefecture name-level changes, conversions in intervals, and facility histories are unavailable"
+  },
+  "gates": [
+    {
+      "id": "ADMINISTRATIVE_OPENING_SNAPSHOT_STOCK",
+      "status": "PASS",
+      "use": "National and prefecture facility and care-bed snapshots on four stated dates only"
+    },
+    {
+      "id": "HISTORICAL_MARCH31_SOURCE_STOCK",
+      "status": "PASS_SOURCE_ONLY",
+      "use": "2019-2023 March 31 national reported stock; source date retained"
+    },
+    {
+      "id": "DESTINATION_CARE_BEDS_BY_ORIGIN",
+      "status": "PASS_STOCK_CATEGORIES_ONLY",
+      "use": "Original 10 category origin classified stock at snapshot, no inference of date of conversion"
+    },
+    {
+      "id": "DESTINATION_FACILITY_ORIGIN_COUNTS",
+      "status": "PASS_NONADDITIVE",
+      "use": "Origin facility counts may represent multiple originating facilities combining to one destination, not additive"
+    },
+    {
+      "id": "2023_2024_CARE_SERVICE_SURVEY_CAPACITY",
+      "status": "SEPARATE_SOURCE",
+      "use": "2023/2024 Oct 1 capacities in persons cannot substitute for administrative source beds or hospital June beds"
+    },
+    {
+      "id": "YEAR_PAIR_JUNE2023_JUNE2024_A04_HOSPITAL",
+      "status": "HOLD_NOT_SAME_FRAME_OR_DATE",
+      "use": "Hospital licensed longterm beds and care-medical institution care beds are different administrative universes; 2024 opening status Apr 1 not June 30"
+    },
+    {
+      "id": "INFERRED_NEW_BED_CONVERSIONS_2023_TO_2024",
+      "status": "HOLD",
+      "use": "Snapshot origin totals do not identify individual hospital bed conversion and cannot be equated to new transfers"
+    },
+    {
+      "id": "NEW_COMPOSITE_CHRONIC_CARE_CAPACITY",
+      "status": "HOLD",
+      "use": "Do not sum hospital licensed beds and care institution care beds/capacity into an unpublished new series"
+    },
+    {
+      "id": "ANALYSIS_PERMISSION",
+      "status": "NO",
+      "use": "No rate estimates, causal inference, patient flow or regression"
+    }
+  ],
+  "provenance": {
+    "firecrawl_requested": true,
+    "firecrawl_status": "INSUFFICIENT_CREDITS__REQUEST_NOT_RUN",
+    "fallback": "web official MHLW links, PDF parsed tables, visual PDF screenshots",
+    "missing_values_filled": false,
+    "orig_hospital_report_modified": false,
+    "statistical_analysis_performed": false,
+    "original_official_pdf_edited": false
+  }
+}
