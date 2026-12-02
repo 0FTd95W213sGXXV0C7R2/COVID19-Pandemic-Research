@@ -96,7 +96,7 @@ def main() -> int:
             fail(year=year, issue="INSUFFICIENT_ROWS", actual=len(rows))
             continue
         header, national, pref = rows[2], rows[3], rows[4:51]
-        expected_header = [""] + [name for _, name, _ in VARIABLES if year < 2024 or "nursingcare" not in _]
+        expected_header = [""] + [name for variable_id, name, col in VARIABLES if year < 2024 or "nursingcare" not in variable_id]
         if len(pref) != 47 or any(norm(row[0]) != PREFECTURES[i] for i, row in enumerate(pref)):
             fail(year=year, issue="PREFECTURE_ORDER_OR_COUNT")
         if norm(national[0]) != "全国":
