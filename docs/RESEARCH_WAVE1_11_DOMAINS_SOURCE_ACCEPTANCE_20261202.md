@@ -45,3 +45,11 @@
 - [政府発出原文と47県対象区域の6時点監査](docs/P01_P02_2020_OFFICIAL_DECLARATION_SCOPE_AND_PAPER_DUMMY_GATE_20261202.md)を完了。対象数 **7→47→47→8→5→0**（5/4は対象区域を変えない期間延長）、原公示・内閣府白書と照合。2021年以降の全政策適用系列とは混同しない。
 - 原著[Watanabe・Yabu 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/)により、県別の適用期間、全国共通の発表翌日ステップダミー（開始2・解除3）、休校施行・休校発表が別概念であることを確認。**Excel原列10本への個別対応はHOLD**。
 - [追加機械可読台帳](../data/metadata/research_management/p01_p02_2020_official_declaration_dummy_gate_20261202.json)。既存17列の意味論HOLDは継続。原データ不変更、統計解析0件。
+
+### P02：10政策原列のセル一致監査・県別再照合（2026-12-02T15:31:47+09:00 JST）
+
+- [原Excelを全8,225行走査した原著・公示日テンプレート監査](docs/P02_ORIGINAL_POLICY_EVENT_EXACT_TEMPLATE_QA_20261202.md)／[詳細JSON](../data/metadata/p02/p02_original_policy_event_exact_template_audit_20261202.json)。**8/10列が政府資料／原著の県別・全国イベント暦テンプレートに8,225/8,225セル一致**。
+- 完全一致した8列：`emerg_start`、`close_start`、`close_starta`、`emerg_start1`、`emerg_start2`、`emerg_end1`、`emerg_end2`、`emerg_end3`。
+- `emerg_end`は**京都府の2020-05-15～21の7セル**で政府の宣言対象解除日と不一致（元Excelが早期解除として符号化）。原本改変なし。著者の操作的定義なのか誤差なのか未特定。
+- `close_end`の休校終了時点は原著の県別出典との直接照合が未了。2020年4/6、5/7、5/11、5/14、5/18、5/21、5/23、5/25、6/1等に県ごとの値が切り替わるが、休校解除の公式・個別日付とは未照合。
+- 著者が原列へ付与した直接のコードブック／再現プログラム未確認のため、**17列の既存意味論保留・P02の正式分析採用HOLDを維持**。観測データ書換0、解析0、因果推定0。
