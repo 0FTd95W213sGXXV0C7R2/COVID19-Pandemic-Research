@@ -21,16 +21,36 @@
     "url": "https://www.e-stat.go.jp/dbview?sid=0003411651",
     "source_csv_url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000040316497",
     "csv_download_succeeded": false,
-    "verified_monthly_numeric_cells": 0,
+    "verified_monthly_numeric_cells": 96,
     "required_monthly_numeric_cells": 96,
-    "status": "HOLD_NO_ORIGINAL_VALUES",
-    "reason": "e-Stat file listing was verified, but source CSV retrieval failed. Do not interpolate or treat absent cells as zero."
+    "status": "PROVISIONAL_96_MONTHLY_COUNTS_TRANSCRIBED_ESTAT_API_SECONDARY_DISPLAY_ALL_EIGHT_YEAR_SUMS_EXACT",
+    "reason": "Previous zero-monthly HOLD resolved by accessing e-Stat API tabular data through a third-party viewer, not by downloading the original government CSV",
+    "display_data_url": "https://ecitizen.jp/Statdb/StatsData/0003411651",
+    "display_data_type": "Third-party rendering of official e-Stat public API table 0003411651 (NOT original CSV bytes)",
+    "source_numeric_verification": "2017-2024 all 12 monthly counts per year transcribed from accessible e-Stat API browser; 8/8 annual sums match 2024 MHLW official final annual counts; original official Excel/CSV bytes not recovered, so full provenance SHA256 pending",
+    "transcribed_csv_path": "data/curated/public_source_transcriptions/h01_mhlw_eStat_table5_4_2017_2024_monthly_final_96_cells_transcribed_20261203.csv",
+    "monthly_numeric_cells_accumulated": 96,
+    "annual_sum_crosschecks": 8,
+    "annual_sum_differences_persons": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "original_raw_file_sha256": null,
+    "source_metadata_last_published_date": "2026-03-17"
   },
   "source_revision": {
     "pre2018_revision_first_announcement": "2019-03-29",
     "affected_prior_years": "2004, 2006, 2009-2017",
     "source": "https://www.e-stat.go.jp/dbview?sid=0003411651",
-    "hold": "Compare amended 2017 baseline with earlier vintage and record later corrections."
+    "hold": "Compare amended 2017 baseline with earlier vintage and record later corrections.",
+    "latest_known_2026_11_19_notice": "Correction only to 2024 death Table 5-3 comparing countries' death and age-standardized mortality rates (NOT national monthly death table 5-4), according to e-Stat official notice; no blanket halt on 5-4 values",
+    "notice_source": "https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003412081"
   },
   "paper_dois": [
     "10.1136/bmjph-2024-002357",
@@ -38,11 +58,16 @@
   ],
   "paper_type": "Observed daily MHLW deaths vs paper-model excess distinct",
   "method_holds": [
+    "Original official CSV/Excel file bytes and SHA256 still unavailable. Third-party API table transcription with 8/8 annual sum crosschecks is provisional source acceptance.",
     "Daily death dates versus report/receipt months; method and retroactive correction audit",
-    "Monthly 96 confirmed original observations plus SHA256 and file version",
     "Age population denominators and standardization, influenza and temperature covariates",
     "Different 2020 window and early-release death counts in Onozuka vs final 2024 series",
     "Neither ITS paper identifies causal effect of a single restriction or policy",
     "No independent model fitting or manuscript drafting undertaken"
-  ]
+  ],
+  "updated_at_jst": "2026-12-03T10:34:40+09:00",
+  "prior_record_status": {
+    "timestamp_jst": "2026-12-03T10:20:53+09:00",
+    "at_that_time": "0 verified monthly cells; superseded by updated_at_jst and current monthly_source"
+  }
 }
