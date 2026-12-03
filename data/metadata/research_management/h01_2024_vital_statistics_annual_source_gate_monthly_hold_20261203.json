@@ -93,6 +93,26 @@
       "source_mhlw_2018": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei18/dl/00_all.pdf#page=5",
       "fine_age_sex_2017_52_direct_cells_reacquired": false,
       "recorded_at_jst": "2026-12-03T11:37:56+09:00"
+    },
+    "mhlw2017_vital_7_metrics_reconciliation_20261203": {
+      "recorded_at_jst": "2026-12-03T11:46:59+09:00",
+      "old_source": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/houkoku17/dl/02.pdf#page=2",
+      "revised_source": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei18/dl/00_all.pdf#page=5",
+      "revision_deltas": {
+        "deaths_total": 170,
+        "deaths_male": 87,
+        "deaths_female": 83,
+        "infant_deaths": 1,
+        "neonatal_deaths": 1,
+        "perinatal_deaths": 1,
+        "early_neonatal_deaths": 1
+      },
+      "separately_overlapping_categories_not_additive": true,
+      "revised_source_pdf_page_image_checked": true,
+      "old_source_pdf_page_image_checked": false,
+      "sex_specific_infant_deaths_revised_acquired": false,
+      "csv": "data/curated/public_source_transcriptions/h01_2017_mhlw_vital_stats_pre_post_reporting_omission_revision_7_metrics_20261203.csv",
+      "note": "2017 infant death +1 by both sexes does not identify the sex or exact age within male/female 0-year target cells; death sex-age 2017 52 still HOLD"
     }
   },
   "paper_dois": [
@@ -111,9 +131,10 @@
     "No independent model fitting or manuscript drafting undertaken",
     "Age-sex official 2019/2024 yearbook original Excel/PDF binary, page-image verification and SHA-256 remain HOLD; 104 typed observations from official HTML/PDF text; 6/6 year-sex checks pass.",
     "H01 population vintage 2017–2019: official 2020-census-rebased Japanese-population total (thousands via eStat API mirror) is greater than older IPSS by nominal +96529 (2017), +130715 (2018), +154824 (2019), each with rounding uncertainty ±500. Age/sex 3x38 crosswalk and official Excel/binary SHA256 remain HOLD; do not use old denominators as the rebased series.",
-    "2017 revised mortality: sex totals male 690770 female 649797 all 1340567; revised 2017 age-sex 52 cells still not acquired; no model fitted."
+    "2017 revised mortality: sex totals male 690770 female 649797 all 1340567; revised 2017 age-sex 52 cells still not acquired; no model fitted.",
+    "H01 age-specific 2017-19 rebase: 30 published male ages 0-9 (2017/18/19) THOUSAND-ROUNDED single-age mirror display cells captured; 6 grouped computed comparisons. 2019 male 0-4 revised population minus old published is strictly NEGATIVE (between -19269 and -14274); 2018 male 0-4 sign is unknown. The total rebasing increase does not imply uniform positive age effects. Exact 114 rebased age-sex person-unit target values remain HOLD."
   ],
-  "updated_at_jst": "2026-12-03T11:37:56+09:00",
+  "updated_at_jst": "2026-12-03T11:46:59+09:00",
   "prior_record_status": {
     "timestamp_jst": "2026-12-03T10:20:53+09:00",
     "at_that_time": "0 verified monthly cells; superseded by updated_at_jst and current monthly_source"
@@ -425,7 +446,7 @@
     "age_group_compatibility": "REBIN_DEATHS_TO_COMMON_19_GROUPS_POSSIBLE_AFTER_REVISED_2017_DEATHS_ACQUIRED_AND_2017_2019_POPULATION_VINTAGE_VALIDATED",
     "denominator_original_binary_sha256_verified": false,
     "source_csv": "data/curated/public_source_transcriptions/h01_ipss_2017_2024_japanese_population_19_age_groups_304_exact_person_cells_canonical_20261203.csv",
-    "last_updated_jst": "2026-12-03T11:37:56+09:00",
+    "last_updated_jst": "2026-12-03T11:46:59+09:00",
     "annual_age_sex_sum_verified_count": 16,
     "annual_age_sex_sum_test_count": 16,
     "verified_sixteen_of_sixteen_age_sex_sum_gates": true,
@@ -478,6 +499,59 @@
       "official_excel_binary_acquired": false,
       "official_excel_sha256_verified": false,
       "source_vintage_gate": "HOLD_CROSSWALK_NOT_FULLY_VERIFIED"
+    },
+    "intercensal_rebased_male_ages0_9_partial_2017_19": {
+      "recorded_at_jst": "2026-12-03T11:46:59+09:00",
+      "source_official_table": "https://www.e-stat.go.jp/dbview?sid=0004021107",
+      "source_transcription_mirror": "https://ecitizen.jp/Statdb/StatsData/0004021107",
+      "original_official_excel_sha256_verified": false,
+      "source_single_age_display_cells_directly_transcribed": 30,
+      "years": [
+        2017,
+        2018,
+        2019
+      ],
+      "sex": "male",
+      "ages": "0-9 each single year",
+      "unit": "THOUSAND_PERSONS_EACH_AGE_INDEPENDENTLY_ROUNDED",
+      "source_observations_csv": "data/curated/public_source_transcriptions/h01_2017_2019_rebased_japanese_male_age0_9_30_individual_thousand_cells_20261203.csv",
+      "derived_five_year_groups": 6,
+      "derived_group_csv": "data/curated/public_source_transcriptions/h01_2017_2019_rebased_japanese_male_age0_9_six_5yr_vintage_comparisons_rounding_bounds_20261203.csv",
+      "group_difference_bounds_persons": {
+        "2017_0_4": {
+          "min": 6153,
+          "max": 11148,
+          "sign": "positive"
+        },
+        "2017_5_9": {
+          "min": 6353,
+          "max": 11348,
+          "sign": "positive"
+        },
+        "2018_0_4": {
+          "min": -827,
+          "max": 4168,
+          "sign": "indeterminate"
+        },
+        "2018_5_9": {
+          "min": 10221,
+          "max": 15216,
+          "sign": "positive"
+        },
+        "2019_0_4": {
+          "min": -19269,
+          "max": -14274,
+          "sign": "negative"
+        },
+        "2019_5_9": {
+          "min": 25279,
+          "max": 30274,
+          "sign": "positive"
+        }
+      },
+      "rounding_formula": "sum5 rounded_thousand_persons may differ from exact summed 5-year population by -2500 to +2495 persons",
+      "revised_exact_person_19x2x3_source_cells_acquired": 0,
+      "prevent_uniform_total_vintage_scaling": true
     }
   }
 }
