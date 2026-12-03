@@ -48,3 +48,7 @@ Tanaka T, Okamoto S. “Increase in suicide following an initial decline during 
 4. 月次・警察庁系列と人口動態統計確定数の差を明記し、因果推論への移行は交絡・人口定義・測定系列・時点整合の設計後に限る。
 
 監査状態：**ACCEPT** = APIレコード検査と内部整合、公開資料上の件数差分；**ACCEPT_WITH_QUALIFICATION** = 一般表章規約に基づく'-'の0人解析用解釈；**HOLD** = 人口補正率・原Excel SHA・因果主張。
+
+## 検証結果の研究記録への反映
+
+作業記録時刻（JST、記録処理開始時点）：**2026-12-03 19:09:24 JST**。GitHub原値/派生値読戻し、Notion/Google Docsへの同期検証を行った。時刻は各サービスの書込確定トランザクション時刻と同一ではない。
