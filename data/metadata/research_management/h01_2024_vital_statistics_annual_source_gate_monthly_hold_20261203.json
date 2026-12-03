@@ -67,14 +67,36 @@
     "Neither ITS paper identifies causal effect of a single restriction or policy",
     "No independent model fitting or manuscript drafting undertaken",
     "Age-sex official 2019/2024 yearbook original Excel/PDF binary, page-image verification and SHA-256 remain HOLD; 104 typed observations from official HTML/PDF text; 6/6 year-sex checks pass.",
-    "Age-sex mortality: 2018, 2019, 2020, 2021, 2022 and 2024 have 312/416 year-sex-age cells text-transcribed with exact sex annual sums. Remaining 2017 and 2023 (104 cells) and all Japanese population denominators HOLD; no age standardized rates or causal inferences."
+    "Updated H01: 402/416 age-sex target cells directly observed as official publication text; four age-unknown cells derived as annual-total residuals, not independent verification. Ten 2017 age 0-4 single-age male/female cells missing; total 14 cells without direct source observation. 2017 and 2023 age 0-4 alternative public tables differ by one person, unresolved. Source PDF/XLS binary, image, SHA-256 and all 2017-2024 Japanese age-sex population denominators HOLD. No standardization, causal inference or manuscript."
   ],
-  "updated_at_jst": "2026-12-03T11:02:43+09:00",
+  "updated_at_jst": "2026-12-03T11:10:20+09:00",
   "prior_record_status": {
     "timestamp_jst": "2026-12-03T10:20:53+09:00",
     "at_that_time": "0 verified monthly cells; superseded by updated_at_jst and current monthly_source"
   },
   "age_sex_annual_source": {
+    "2017": {
+      "source": "Statistics Bureau of Japan, Statistical Handbook of Japan 2019, table 2-21; age 0-4 aggregated; crosscheck IPSS",
+      "url": "https://www.stat.go.jp/data/nihon/pdf/19nihon.pdf#page=57",
+      "male_deaths": 690683,
+      "female_deaths": 649714,
+      "all_deaths": 1340397,
+      "yearbook_table": "https://www.stat.go.jp/data/nenkan/68nenkan/02.html",
+      "direct_target_numeric_cells": 40,
+      "derived_unknown_age_numeric_cells": 2,
+      "unfilled_single_age_numeric_cells": 10,
+      "supplementary_0_4_aggregate_rows": 2,
+      "age_0_4_male_government": 1296,
+      "age_0_4_male_ipss": 1297,
+      "age_0_4_female_government": 1158,
+      "age_0_4_discrepancy_persons": 1,
+      "discrepancy_status": "UNRESOLVED_SOURCE_VERSION_OR_DEFINITION",
+      "age_unknown_male_derived": 375,
+      "age_unknown_female_derived": 94,
+      "sex_annual_sum_status": "RESIDUAL_CALCULATION_NOT_INDEPENDENT_VALIDATION",
+      "publisher_page_image_visual_audit_verified": false,
+      "raw_original_file_acquired": false
+    },
     "2018": {
       "source": "Statistics Bureau Japan, 2018 year, yearbook chapter 2 table 2-20",
       "url": "https://www.stat.go.jp/data/nenkan/70nenkan/zenbun/jp70/book/book.pdf#page=108",
@@ -143,6 +165,28 @@
       "raw_original_file_acquired": false,
       "publisher_page_image_visual_audit_verified": false
     },
+    "2023": {
+      "source": "Statistics Bureau of Japan, 75th Statistical Yearbook, table 2-20; IPSS Population Statistics table 5-5 crosscheck",
+      "url": "https://www.stat.go.jp/data/nenkan/75nenkan/zenbun/jp75/book/pageindices/index113.html",
+      "crosscheck_url": "https://www.ipss.go.jp/syoushika/bunken/data/pdf/jinkokenshiryo350.pdf#page=89",
+      "male_deaths": 802536,
+      "female_deaths": 773480,
+      "all_deaths": 1576016,
+      "direct_target_numeric_cells": 50,
+      "derived_unknown_age_numeric_cells": 2,
+      "unfilled_single_age_numeric_cells": 0,
+      "age_0_4_male": 994,
+      "age_0_4_female": 888,
+      "age_0_4_total_male_plus_female": 1882,
+      "alternate_ipss_age_0_4_both_sexes": 1883,
+      "age_0_4_discrepancy_persons": 1,
+      "discrepancy_status": "UNRESOLVED_SOURCE_VERSION_OR_DEFINITION",
+      "age_unknown_male_derived": 335,
+      "age_unknown_female_derived": 116,
+      "sex_annual_sum_status": "RESIDUAL_CALCULATION_NOT_INDEPENDENT_VALIDATION",
+      "publisher_page_image_visual_audit_verified": false,
+      "raw_original_file_acquired": false
+    },
     "2024": {
       "source": "Statistics Bureau Japan 76th Statistical Yearbook chapter 2 table 2-20",
       "url": "https://www.stat.go.jp/data/nenkan/76nenkan/pdf/02.pdf",
@@ -163,7 +207,7 @@
     "methodology_file": "docs/H01_AGE_SEX_2019_BASELINE_2024_FINAL_104_CELL_PRIMARY_SOURCE_AUDIT_20261203.md",
     "acceptance": "ACCEPTED_AS_OFFICIAL_PUBLISHED_TEXT_TRANSCRIPTION_SOURCE_RAW_ORIGINAL_IMAGE_AND_XLSX_HOLD",
     "analysis_status": "OBSERVATION_ONLY_NO_INDEPENDENT_ESTIMATION",
-    "last_updated_at_jst": "2026-12-03T11:02:43+09:00",
+    "last_updated_at_jst": "2026-12-03T11:10:20+09:00",
     "cumulative_verified_years": [
       2018,
       2019,
@@ -172,16 +216,46 @@
       2022,
       2024
     ],
-    "cumulative_numeric_cells_transcribed": 312,
+    "cumulative_numeric_cells_transcribed": 402,
     "required_2017_2024_numeric_cells": 416,
-    "missing_numeric_cells": 104,
-    "missing_years": [
-      2017,
-      2023
-    ],
+    "missing_numeric_cells": 10,
+    "missing_years": [],
     "cumulative_sex_annual_sum_gates_passed": 12,
     "cumulative_both_sex_annual_sum_gates_passed": 6,
     "new_208_cell_source_csv": "data/curated/public_source_transcriptions/h01_statjp_2018_2020_2021_2022_age_sex_deaths_208_official_yearbook_pdf_text_cells_20261203.csv",
-    "new_208_cell_audit_report": "docs/H01_2018_2020_2021_2022_208_CELL_PRIMARY_TEXT_AUDIT_20261203.md"
+    "new_208_cell_audit_report": "docs/H01_2018_2020_2021_2022_208_CELL_PRIMARY_TEXT_AUDIT_20261203.md",
+    "additionally_partially_transcribed_years": [
+      2017,
+      2023
+    ],
+    "cumulative_direct_source_text_target_cells": 402,
+    "cumulative_target_cells_including_arithmetic_residuals": 406,
+    "incomplete_source_observation_years": [
+      2017,
+      2023
+    ],
+    "not_directly_source_verified_numeric_cells": 14,
+    "derived_unknown_age_numeric_cells": 4,
+    "unfilled_2017_single_age_numeric_cells": 10,
+    "derived_residual_reconciliation_excluded_from_independent_sum_gates": true,
+    "source_conflicts_0_4": [
+      {
+        "year": 2017,
+        "government_male": 1296,
+        "ipss_male": 1297,
+        "difference_persons": 1,
+        "status": "HOLD"
+      },
+      {
+        "year": 2023,
+        "government_male_plus_female": 1882,
+        "ipss_both_sexes": 1883,
+        "difference_persons": 1,
+        "status": "HOLD"
+      }
+    ],
+    "latest_source_audit_report": "docs/H01_2017_2023_AGE_SEX_GOVERNMENT_IPSS_RECONCILIATION_20261203.md",
+    "source_csv_2017": "data/curated/public_source_transcriptions/h01_statjp_2017_44_rows_0_4_aggregate_2_derived_unknown_20261203.csv",
+    "source_csv_2023": "data/curated/public_source_transcriptions/h01_statjp_2023_age_sex_52_government_text_ipss_verified_with_2_derived_unknown_rows_20261203.csv"
   }
 }
