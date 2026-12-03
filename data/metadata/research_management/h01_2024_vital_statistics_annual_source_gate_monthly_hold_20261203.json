@@ -91,11 +91,12 @@
       "sex_sums_match": true,
       "source_ipss_2025": "https://www.ipss.go.jp/syoushika/bunken/data/pdf/jinkokenshiryo350.pdf#page=86",
       "source_mhlw_2018": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei18/dl/00_all.pdf#page=5",
-      "fine_age_sex_2017_52_direct_cells_reacquired": false,
+      "fine_age_sex_2017_52_direct_cells_reacquired": true,
       "recorded_at_jst": "2026-12-03T11:37:56+09:00",
-      "fine_age_sex_2017_52_direct_cells_partial_reacquired": 36,
-      "fine_age_sex_2017_52_direct_cells_still_missing": 16,
-      "partial_revised_age15plus_36_cells_recorded_at_jst": "2026-12-03T11:56:32+09:00"
+      "fine_age_sex_2017_52_direct_cells_partial_reacquired": 52,
+      "fine_age_sex_2017_52_direct_cells_still_missing": 0,
+      "partial_revised_age15plus_36_cells_recorded_at_jst": "2026-12-03T11:56:32+09:00",
+      "full_2017_cells_acquisition_evidence_level": "36 full API mirror rows plus 16 indexed API mirror rows; not verified original government bytes"
     },
     "mhlw2017_vital_7_metrics_reconciliation_20261203": {
       "recorded_at_jst": "2026-12-03T11:46:59+09:00",
@@ -137,7 +138,29 @@
       "unassigned_under15_or_unknown_increase_female": 0,
       "unknown_infant_sex_2017_cannot_assign": true,
       "original_publisher_excel_sha256_verified": false,
-      "report": "docs/H01_2017_REVISED_AGE15PLUS_36_CELL_SOURCE_RECONCILIATION_169_OF_170_20261203.md"
+      "report": "docs/H01_2017_REVISED_AGE15PLUS_36_CELL_SOURCE_RECONCILIATION_169_OF_170_20261203.md",
+      "full52_current_vintage_published_mirror_index_values_recovered": true,
+      "additional_16_indexed_rows": true,
+      "full_source_2017_male_total_690770": true,
+      "full_source_2017_female_total_649797": true,
+      "official_original_excel_sha256_verified": false
+    },
+    "mortality_2017_2024_full_416_public_display_20261203": {
+      "recorded_at_jst": "2026-12-03T15:28:14+09:00",
+      "table_id": "0003411690",
+      "government_official_table": "https://www.e-stat.go.jp/dbview?sid=0003411690",
+      "api_mirror": "https://www.ecitizen.jp/Statdb/StatsData/0003411690",
+      "new_2017_cells": 16,
+      "new_2023_unknown_cells": 2,
+      "source_display_2017_52_complete": true,
+      "source_display_2018_2024_364_complete": true,
+      "source_display_8_year_416_complete": true,
+      "source_display_8_year_416_verified_original_binary_sha256": false,
+      "source_display_new_18_retrieval_surface": "WEB_SEARCH_INDEX_SNIPPET_OF_ESTAT_API_MIRROR",
+      "source_data_csv": "data/curated/public_source_transcriptions/h01_2017_revised_16_younger_unknown_and_2023_unknown_2_eStat_table8_indexed_source_cells_20261203.csv",
+      "source_audit_report": "docs/H01_2017_REVISED_16_FINAL_CELLS_2023_UNKNOWN_2_FULL_416_PUBLIC_DISPLAY_GATE_20261203.md",
+      "original_retrieval_plan": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/main/docs/H01_2017_2023_MORTALITY_AND_2017_2019_INTERCENSAL_SOURCE_REACQUISITION_PLAN_20261203.md",
+      "archive_workflow_dispatched": false
     }
   },
   "paper_dois": [
@@ -157,9 +180,9 @@
     "Age-sex official 2019/2024 yearbook original Excel/PDF binary, page-image verification and SHA-256 remain HOLD; 104 typed observations from official HTML/PDF text; 6/6 year-sex checks pass.",
     "H01 population vintage 2017–2019: official 2020-census-rebased Japanese-population total (thousands via eStat API mirror) is greater than older IPSS by nominal +96529 (2017), +130715 (2018), +154824 (2019), each with rounding uncertainty ±500. Age/sex 3x38 crosswalk and official Excel/binary SHA256 remain HOLD; do not use old denominators as the rebased series.",
     "H01 age-specific 2017-19 rebase: 30 published male ages 0-9 (2017/18/19) THOUSAND-ROUNDED single-age mirror display cells captured; 6 grouped computed comparisons. 2019 male 0-4 revised population minus old published is strictly NEGATIVE (between -19269 and -14274); 2018 male 0-4 sign is unknown. The total rebasing increase does not imply uniform positive age effects. Exact 114 rebased age-sex person-unit target values remain HOLD.",
-    "2017 revised age-sex direct-data gate updated 2026-12-03: 36/52 age15+ cells directly transcribed from current eStat API mirror and independently summed to male 688613 female 648242; +169 of the +170 historical revision is assigned to 15+ 25 changed cells. 16 cells for ages 0-4 single, 5-9, 10-14 and unknown, both sexes, remain unverified; do not attribute residual +1 under15+unknown male to infant sex. Overall current-vintage 398/416 direct cells (two 2023 unknown-age residuals not source-direct). Official source spreadsheet bytes / SHA-256 still HOLD."
+    "H01 mortality e-Stat published display gate complete 2026-12-03: all 2017-2024 416/416 age-sex integer cells can now be transcribed from MHLW source mirrors, with last 18 exposed only via web-search index of the mirror. 2017 under15 and unknown 16 cells sum to male 2157 female 1555; 2023 unknown male335 female116. This does NOT constitute government ORIGINAL workbook/complete API response bytes verification: PDF/XLS(X) original and SHA256 remain HOLD; do not label full-source verified. JPSRE workflow execution not available in connector and not dispatched. Earlier source-coverage hold 18 numeric cells is resolved at MIRROR-INDEX tier only."
   ],
-  "updated_at_jst": "2026-12-03T11:56:32+09:00",
+  "updated_at_jst": "2026-12-03T15:28:14+09:00",
   "prior_record_status": {
     "timestamp_jst": "2026-12-03T10:20:53+09:00",
     "at_that_time": "0 verified monthly cells; superseded by updated_at_jst and current monthly_source"
@@ -192,27 +215,18 @@
       "death_revision_delta_male": 87,
       "death_revision_delta_female": 83,
       "death_revision_delta_all": 170,
-      "vintage_status": "PARTIALLY_REACQUIRED_36_OF_52_2017_REVISED_SEX_AGE_CELLS_15PLUS__16_UNDER15_OR_AGE_UNKNOWN_MISSING",
-      "current_vintage_compatible_direct_target_cells": 36,
-      "current_vintage_target_cells_requiring_reacquisition": 16,
+      "vintage_status": "ALL_52_SEX_AGE_CURRENT_REVISED_VALUES_OBSERVED_36_FULL_API_MIRROR_16_SEARCH_INDEX_MIRROR__GOV_ORIGINAL_BYTES_HOLD",
+      "current_vintage_compatible_direct_target_cells": 52,
+      "current_vintage_target_cells_requiring_reacquisition": 0,
       "age_unknown_values_valid_for_current_vintage": false,
       "age_unknown_male_pre_revision_residual": 375,
       "age_unknown_female_pre_revision_residual": 94,
       "zero_to_four_pre_revision_male": 1296,
       "zero_to_four_revised_eStat_male": 1297,
-      "year_2017_current_vintage_age_sex_source_gate": "PARTIAL_PASS_36_SEX_AGE_CELLS_AGE15PLUS__HOLD_REMAINING_16",
+      "year_2017_current_vintage_age_sex_source_gate": "PUBLISHED_DISPLAY_52_OF_52_PASS__SOURCE_ORIGINAL_BINARY_HOLD",
       "old_series_file": "data/curated/public_source_transcriptions/h01_statjp_2017_44_rows_0_4_aggregate_2_derived_unknown_20261203.csv",
       "vintage_crosswalk_file": "data/curated/public_source_transcriptions/h01_2017_allcause_deaths_pre_post_2019_revision_sex_crosswalk_20261203.csv",
-      "current_vintage_target_age_groups_missing": [
-        "0",
-        "1",
-        "2",
-        "3",
-        "4",
-        "5-9",
-        "10-14",
-        "unknown"
-      ],
+      "current_vintage_target_age_groups_missing": [],
       "current_vintage_2017_revised_source": "https://www.e-stat.go.jp/dbview?sid=0003411689",
       "current_vintage_2017_direct_mirror": "https://ecitizen.jp/Statdb/StatsData/0003411689",
       "current_vintage_2017_revised_csv": "data/curated/public_source_transcriptions/h01_eStat_table7_2017_revised_age15plus_sex_36_direct_cells_20261203.csv",
@@ -230,8 +244,14 @@
       "historical_to_revised_age15plus_delta_both": 169,
       "age_under15_plus_unknown_male_current_derived_residual": 2157,
       "age_under15_plus_unknown_female_current_derived_residual": 1555,
-      "age_under15_plus_unknown_combined_cells_directly_observed": false,
-      "last_updated_at_jst": "2026-12-03T11:56:32+09:00"
+      "age_under15_plus_unknown_combined_cells_directly_observed": true,
+      "last_updated_at_jst": "2026-12-03T15:28:14+09:00",
+      "revised_2017_all_52_source_sum_verification": "PASS_REVISED_MALE_690770_FEMALE_649797_BOTH_1340567",
+      "under15_and_age_unknown_revised_16_source_index_rows_observed": 16,
+      "all16_final_source_display_url": "https://www.ecitizen.jp/Statdb/StatsData/0003411690",
+      "all16_final_csv": "data/curated/public_source_transcriptions/h01_2017_revised_16_younger_unknown_and_2023_unknown_2_eStat_table8_indexed_source_cells_20261203.csv",
+      "revised_2017_0to4_male_source_published_persons": 1297,
+      "revised_2017_0to4_female_source_published_persons": 1158
     },
     "2018": {
       "source": "Statistics Bureau Japan, 2018 year, yearbook chapter 2 table 2-20",
@@ -321,7 +341,13 @@
       "age_unknown_female_derived": 116,
       "sex_annual_sum_status": "RESIDUAL_CALCULATION_NOT_INDEPENDENT_VALIDATION",
       "publisher_page_image_visual_audit_verified": false,
-      "raw_original_file_acquired": false
+      "raw_original_file_acquired": false,
+      "source_display_unknown_male_persons": 335,
+      "source_display_unknown_female_persons": 116,
+      "source_display_unknown_both_persons": 451,
+      "source_display_unknown_2_cells_acquired": true,
+      "source_display_unknown_2_cells_acquisition_surface": "INDEXED_MIRROR_ESTAT_TABLE8__GOV_ORIGINAL_BYTES_HOLD",
+      "last_updated_at_jst": "2026-12-03T15:28:14+09:00"
     },
     "2024": {
       "source": "Statistics Bureau Japan 76th Statistical Yearbook chapter 2 table 2-20",
@@ -396,12 +422,12 @@
     "latest_source_audit_report": "docs/H01_2017_MORTALITY_REVISION_AND_2017_2023_POPULATION_DENOMINATOR_AUDIT_20261203.md",
     "source_csv_2017": "data/curated/public_source_transcriptions/h01_statjp_2017_44_rows_0_4_aggregate_2_derived_unknown_20261203.csv",
     "source_csv_2023": "data/curated/public_source_transcriptions/h01_statjp_2023_age_sex_52_government_text_ipss_verified_with_2_derived_unknown_rows_20261203.csv",
-    "current_vintage_compatible_direct_target_cells": 398,
+    "current_vintage_compatible_direct_target_cells": 416,
     "historical_age_sex_direct_cells_retained_for_provenance": 40,
-    "current_vintage_2017_target_cells_pending": 16,
-    "current_vintage_2023_age_unknown_derived_cells": 2,
-    "current_vintage_numeric_cells_including_2023_derived_unknown": 400,
-    "all_2017_2024_current_vintage_416_cell_gate": "PARTIAL_PASS_398_OF_416_DIRECT__HOLD_2017_16_AND_2023_UNKNOWN_2",
+    "current_vintage_2017_target_cells_pending": 0,
+    "current_vintage_2023_age_unknown_derived_cells": 0,
+    "current_vintage_numeric_cells_including_2023_derived_unknown": 416,
+    "all_2017_2024_current_vintage_416_cell_gate": "SOURCE_DISPLAY_416_OF_416_COMPLETE__GOV_ORIGINAL_BINARY_AND_API_RESPONSE_SHA256_HOLD",
     "historical_provenance_only_cells": 40,
     "population_denominator_files": [
       "data/curated/public_source_transcriptions/h01_ipss_2017_2023_japanese_population_19_age_groups_sex_120_rows_20261203.csv",
@@ -410,11 +436,16 @@
       "data/curated/public_source_transcriptions/h01_ipss_2017_2024_japanese_population_19_age_groups_304_exact_person_cells_canonical_20261203.csv"
     ],
     "latest_population_source_audit_report": "docs/H01_2017_2024_JAPANESE_POPULATION_304_EXACT_AGE_SEX_DENOMINATORS_SOURCE_VINTAGE_AUDIT_20261203.md",
-    "current_vintage_2017_target_cells_acquired": 36,
-    "current_vintage_missing_original_direct_numeric_cells": 18,
+    "current_vintage_2017_target_cells_acquired": 52,
+    "current_vintage_missing_original_direct_numeric_cells": 0,
     "cumulative_all_vintages_direct_source_transcriptions_with_duplicate_year_age_targets": 438,
     "current_vintage_revised_2017_age15plus_36_source_csv": "data/curated/public_source_transcriptions/h01_eStat_table7_2017_revised_age15plus_sex_36_direct_cells_20261203.csv",
-    "current_vintage_revised_2017_age15plus_36_audit_report": "docs/H01_2017_REVISED_AGE15PLUS_36_CELL_SOURCE_RECONCILIATION_169_OF_170_20261203.md"
+    "current_vintage_revised_2017_age15plus_36_audit_report": "docs/H01_2017_REVISED_AGE15PLUS_36_CELL_SOURCE_RECONCILIATION_169_OF_170_20261203.md",
+    "source_display_coverage_2017_2024": 416,
+    "source_display_coverage_2017_2024_target": 416,
+    "source_display_new_18_indexed_mirror_rows_not_government_binary_verified": true,
+    "current_vintage_revised_2017_age15plus_36_audit_report_superseded_for_status_by": "docs/H01_2017_REVISED_16_FINAL_CELLS_2023_UNKNOWN_2_FULL_416_PUBLIC_DISPLAY_GATE_20261203.md",
+    "source_display_completion_recorded_at_jst": "2026-12-03T15:28:14+09:00"
   },
   "population_denominator_source": {
     "population_reference": "Japanese nationals resident in Japan as of October 1 (official population estimates cited by IPSS, Table 8)",
