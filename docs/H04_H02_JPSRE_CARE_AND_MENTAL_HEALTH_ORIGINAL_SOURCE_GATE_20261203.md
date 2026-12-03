@@ -56,3 +56,11 @@ JPSRE v19`get_metadata`、統計表 **0004027959**：「精神保健福祉　保
 - **HOLD**：H04 XLS原本の全48ファイルの内容・原本SHA・脚注、H02原本XLSの脚注、その他年度との定義整合、受給者・相談者の年度別比較、因果推論。
 - **H01の既存HOLDは不変**：厳密な2017～2019年の114人口分母セル0/114、補間補正参考表1原本は未取得。人口分母の端数処理・瞬間人口と年間person-yearsの接続問題も継続。
 - この記録は原資料の所在確定とAPIの値保存に限り、ユーザーによる本文執筆・新規統計分析の停止規約を変更しない。
+
+## 原本監査の進捗追跡・外部レジストリ同期（2026-12-03 19:21:49 JST）
+
+- [GitHub Issue #16：H04 48件の公式XLS原本取得・脚注・件数整合の未解決事項](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/issues/16)。**CATALOG_VERIFIEDのみ**、原本バイトとSHA未取得。
+- [GitHub Issue #17：H02 精神保健福祉相談33件と原表・前後年度比較](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/issues/17)。**2020年度API値33/33は取得済**、原資料脚注と系列の比較可能性はHOLD。
+- Notion正本出典DB：2026-12-03 19:19:30 JST にH04年度別8レコード＋H02年度表1レコード＝9レコードを**PRIMARY / CANDIDATE**で追加、9/9をSQL読み戻し確認。代表リンク [H04 2020年度](https://app.notion.com/p/42bffd9b9735813f852ac545a6074fc2)。[研究データ取得状況](https://app.notion.com/p/3f9ffd9b973581f584f7fc0bea1dff79)。
+- Google Drive既存監査文書 [H04/C07/H05](https://docs.google.com/document/d/1rstRMd15dArzqb1liKN838BKfyr2LbhQiDARy9q3cTs/edit) と [H02](https://docs.google.com/document/d/1oWF8mGwfgJdEbNOorclo-Aw5OGWf5MS5AlCabHTjTzM/edit) に追補済み、両者の再読で反映を確認。原研究の統計分析停止とH01分母HOLDを変更していない。
+- Sider Scholar：Tanaka et al. 2026のPubMed書誌・抄録を照合し、本監査の研究メモを2026-12-03 19:21:49 JSTに**保存前プレビュー**として作成。Wisebaseへの保存完了は確認できていないため保存済みとは扱わない。
