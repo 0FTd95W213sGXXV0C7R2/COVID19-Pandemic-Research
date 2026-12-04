@@ -157,6 +157,41 @@ def main():
         (ROOT / "official_2023_table18_corrected.csv").write_bytes(csv_data)
     except Exception as exc:
         log["correctedTable18"] = {"error": str(exc), "status": "NOT_VERIFIED"}
+    # Additional official 2023 municipal tables updated on 2026-02-17.
+    # IDs originate in the e-Stat listing of 2023 regional-health
+    # municipality tables 46 and 47 (CSV resources).
+    municipal_specs = [
+        ("shi0460", "000040261866", {"全国": 41776, "京都府": 1414}),
+        ("shi0470", "000040261867", {"全国": 41776, "京都府": 1414, "八幡市": 935}),
+    ]
+    log["municipalTableChecks"] = []
+    for table_code, stat_id, expected in municipal_specs:
+        url = f"https://www.e-stat.go.jp/stat-search/file-download?statInfId={stat_id}&fileKind=1"
+        item = {"tableCode": table_code, "statInfId": stat_id, "url": url, "expected": expected}
+        try:
+            raw, meta = fetch_binary(url)
+            table = list(csv.reader(io.StringIO(raw.decode("cp932"))))
+            item["provenance"] = meta
+            item["rowCount"] = len(table)
+            found = {}
+            for region, value in expected.items():
+                candidates = []
+                for row_no, row in enumerate(table, 1):
+                    if region not in [str(v).replace("\u3000", " ").strip() for v in row]:
+                        continue
+                    cols = [col_no for col_no, cell in enumerate(row, 1)
+                            if cell.replace(",", "").strip() == str(value)]
+                    if cols:
+                        candidates.append({"row1": row_no, "columns1": cols, "rowPreview": row[:12]})
+                found[region] = candidates
+            item["found"] = found
+            item["expectedValuesSeenInMatchingRegionRows"] = all(len(found[k]) > 0 for k in expected)
+            (ROOT / f"official_2023_{table_code}.csv").write_bytes(raw)
+        except Exception as exc:
+            item["error"] = str(exc)
+            item["expectedValuesSeenInMatchingRegionRows"] = False
+        log["municipalTableChecks"].append(item)
+
     log["status"] = "ERRATA_BINARY_AND_ALL_SHEETS_ARCHIVED"
     log["qualityState"] = "HOLD"
     return 0
