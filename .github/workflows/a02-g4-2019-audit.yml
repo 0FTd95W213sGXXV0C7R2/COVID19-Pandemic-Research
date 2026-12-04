@@ -1,0 +1,32 @@
+name: A02 2019 G4 Official CSV Acquisition Audit
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/a02-g4-2019-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  fetch-official-csv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch 2019 G4 original CSV and record raw SHA-256
+        id: acquisition
+        continue-on-error: true
+        run: python3 scripts/a02_g4_2019_fetch.py
+      - name: Archive original CSV and inspection manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a02-2019-g4-source-evidence
+          path: a02_g4_2019_original/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Mark source-acquisition hold if unavailable
+        if: steps.acquisition.outcome != 'success'
+        run: exit 1
