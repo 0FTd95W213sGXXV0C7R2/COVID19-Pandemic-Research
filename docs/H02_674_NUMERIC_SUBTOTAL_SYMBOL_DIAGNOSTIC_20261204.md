@@ -63,3 +63,9 @@ JPSRE v20 `validate_dataset` 同じ対象：2026-12-04T22:58:40.115+09:00、33�
 - 研究における実データの分析再開なし。
 
 一次資料：[e-Stat APIの統計表及び注釈](https://www.e-stat.go.jp/dbview?sid=0004027959)、[地域保健・健康増進事業報告の概況](https://www.mhlw.go.jp/toukei/saikin/hw/c-hoken/22/dl/gaiyou.pdf)。
+
+## 追加：原本・入力監査・出力・完全スクリプトの一括再現パッケージ
+- Google Drive ZIP: https://drive.google.com/file/d/1rwdkWgnGG96RzgOiemWlNxOyaCHAT5ky/view?usp=drivesdk
+- ZIP全体：**233,383 bytes**、SHA256 `4226ba336bdbfe7ca85fe580f10994915a67070704f3129795aa3de2bda77b24`。Google Driveにアップロード後、メタデータでサイズ・SHA256がローカルZIPと一致したことを確認。
+- 収録7ファイル：公式CSV原本ZIP、全国値監査JSON、前回674セル都道府県合計監査JSON、今回674セル診断JSON、今回CSV、再実行Python完全版、全収録ファイルのSHA256と作成日時（JST）を記した`MANIFEST.json`。
+- **再現手順**：ZIPを展開し、スクリプトのROOTに指定する`/mnt/data`配下へ全入力を配置後、`python h02_674_numeric_subtotal_symbol_diagnostic_20261204.py`を実行する。生成されるJSON/CSVの`recordedAtJST`は再実行日時により変動するため、実行後ファイル全体のSHA256まで必ず同一とは限らない。集計値と個々の状態判定は再現できる。
