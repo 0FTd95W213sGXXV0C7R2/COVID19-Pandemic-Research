@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'scripts/h04_reconcile_594_exclusions.py'
+      - 'scripts/h04_transitional_care_column_audit.py'
       - '.github/workflows/h04-594-reconcile-ci-20261204.yml'
   workflow_dispatch:
 permissions:
@@ -50,9 +51,31 @@ jobs:
           assert len(a["recoveredDegreeRowChecks"]) == 288
           print("PASS: 303 structural blanks + 3 internal blanks, 288/288 checks, HOLD")
           PY
+      - name: Verify FY2017–FY2024 transitional-care column states
+        run: |
+          set -euo pipefail
+          python3 scripts/h04_transitional_care_column_audit.py h04-source.zip --output h04-transitional-care-evidence.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          d = json.loads(Path("h04-transitional-care-evidence.json").read_text())
+          for year in range(2017, 2025):
+              state = ("SOURCE_NULL" if year == 2022 else
+                       "ABSENT_COLUMN" if year == 2024 else
+                       "SOURCE_NUMERIC_ZERO")
+              assert d["sourceStateCountsByYear"][str(year)] == {state: 144}
+          assert len(d["rows"]) == 1152
+          assert d["totalValidatedCareDegreeSums"] == 1152
+          assert d["totalCareDegreeSumMismatches"] == 0
+          assert d["zeroImputationPerformed"] is False
+          assert d["statisticalAnalysisPerformed"] is False
+          print("PASS: 2017-21/2023 reported zeros; 2022 blanks; 2024 absent; 1152/1152 sums")
+          PY
       - name: Upload reproducibility receipt
         uses: actions/upload-artifact@v4
         with:
           name: h04-594-reconciliation-receipt
-          path: h04-594-reconciled.json
+          path: |
+            h04-594-reconciled.json
+            h04-transitional-care-evidence.json
           retention-days: 30
