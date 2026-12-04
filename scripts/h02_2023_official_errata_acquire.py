@@ -123,7 +123,10 @@ def main():
             break
         except Exception as exc:
             last_error = str(exc)
-            log["attempts"][-1]["failureReason"] = str(exc) if log["attempts"] else str(exc)
+            if log["attempts"]:
+                log["attempts"][-1]["failureReason"] = str(exc)
+            else:
+                log["attempts"].append({"requestUrl": url, "failureReason": str(exc)})
     if errata is None:
         raise RuntimeError("Could not retrieve official Excel original: " + str(last_error))
     name = "official_2023_errata.xls" if errata.startswith(bytes.fromhex("d0cf11e0a1b11ae1")) else "official_2023_errata.xlsx"
