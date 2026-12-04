@@ -1,0 +1,34 @@
+name: A02 2020 G4 Official CSV Acquisition Audit
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/a02-g4-2020-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  fetch-official-csv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch original G4 CSV and write SHA-256 manifest
+        id: acquisition
+        continue-on-error: true
+        run: python3 scripts/a02_g4_2020_fetch.py
+      - name: Upload source file and evidence even on acquisition failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: a02-2020-g4-source-evidence
+          path: a02_g4_2020_original/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Report acquisition failure
+        if: steps.acquisition.outcome != 'success'
+        run: |
+          echo 'Official original bytes unavailable: retain A02 2020 prefecture HOLD'
+          exit 1
