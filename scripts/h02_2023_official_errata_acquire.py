@@ -146,7 +146,7 @@ def main():
     # CSV reference cells only if it is itself available, not via assumptions.
     try:
         csv_data, csv_meta = fetch_binary(TABLE_URL)
-        text = csv_data.decode("cp932-sig")
+        text = csv_data.decode("cp932")
         matrix = list(csv.reader(io.StringIO(text)))
         national = matrix[7][6].strip()
         kyoto = matrix[33][6].strip()
