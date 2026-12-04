@@ -1,0 +1,82 @@
+{
+  "recordedAtJST": "2026-12-04T20:29:54.879+09:00",
+  "status": "SCHEMA_ARITHMETIC_AUDIT_HOLD",
+  "provenance": {
+    "source": "GitHub Actions audit artifact",
+    "runId": 47316973975,
+    "artifactId": 15830982869,
+    "artifactName": "h04-all-sheet-audit",
+    "artifactSha256": "c000caba91b217b1dbd59c70edff56621a098927809eada7c42e5cfe39a7eb02",
+    "archiveContents": "all_sheets.json",
+    "archiveExtractionRecordedAtJST": "2026-12-04T19:33:22.294730+09:00",
+    "localDetailedAuditSha256": "984555f4d1f83a89efaea934f983eb2eb01baeab111f0ad1327af081d61b4241",
+    "localDetailedAuditPath": "/mnt/data/H04_2017_2024_cross_sheet_arithmetic_20261204.json",
+    "sourceOriginalsCount": 48,
+    "sheetsCount": 349,
+    "sourceOriginalsYears": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ]
+  },
+  "checks": [
+    {
+      "id": "certification_sex_total",
+      "count": 27648,
+      "mismatches": 0,
+      "method": "For 8 years × 9 sheets × 48 regions × 8 columns, verify men + women = total. Includes 47 prefectures and national total."
+    },
+    {
+      "id": "certification_7_degree_sum",
+      "count": 10368,
+      "mismatches": 0,
+      "method": "For 8 years × 3 sex tables × 9 sheets × 48 regions, verify sum of seven certification degrees equals total column."
+    },
+    {
+      "id": "insured_age_partition",
+      "count": 384,
+      "mismatches": 0,
+      "method": "For each year and 47 prefectures plus national, verify first-category insured total equals applicable age bands (2017 two bands, 2018–24 three bands)."
+    },
+    {
+      "id": "national_prefecture_additivity",
+      "count": 373,
+      "mismatches": 0,
+      "method": "Within six first-sheet table types per year, verify each available numeric national total equals sum of 47 prefectures; nonnumeric/blank fields skipped, not treated as zero."
+    }
+  ],
+  "totalCheckCount": 38773,
+  "totalMismatchCount": 0,
+  "structuralFindings": [
+    {
+      "key": "2017_insured_age_partition",
+      "finding": "2017 02T has 65–74 and 75+; 2018 onward separates 75–84 and 85+; no direct 2017 75–84/85+ breakdown assumed."
+    },
+    {
+      "key": "facility_sheet_structure",
+      "finding": "2017 07-1T has ten sheets; 2018–24 07-1T has thirteen. Annual subtable dimensions not blindly equated."
+    },
+    {
+      "key": "service_measurement",
+      "finding": "2017–24 service 05-1T and 07-1T first sheets show fiscal-year cumulative service months (延人月), spanning March to following February, not annual unique persons."
+    },
+    {
+      "key": "facility_duplication",
+      "finding": "2017 facility note states the sum of facility-type recipient counts can differ from the unduplicated total when a recipient uses 2+ facilities in the same month."
+    }
+  ],
+  "scopeLimitations": [
+    "Source archive contains extracted sheet values, not substitute for original binary Excel. Original ZIP archived in GitHub Actions/Google Drive separately.",
+    "Missing or nonnumeric values excluded from arithmetic checks, never zero-imputed.",
+    "A zero arithmetic residual does not establish correct schema, causal interpretation, stable definitions, or readiness for comparative research.",
+    "The 373 national checks cover available numeric first-sheet columns only, not every column of all 349 sheets.",
+    "Original physical 48 workbooks were not independently redownloaded in this step; GitHub Actions extraction artifact was re-downloaded and its SHA256 verified."
+  ],
+  "hold": true,
+  "statisticalAnalysisPerformed": false
+}
