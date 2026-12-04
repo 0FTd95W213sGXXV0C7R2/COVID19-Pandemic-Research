@@ -1,0 +1,57 @@
+{
+  "recordedAtJST": "2026-12-04T20:51:58.643+09:00",
+  "status": "HOLD",
+  "focus": "H04 FY2022 temporary-care source null; immutable source meaning and test failure modes",
+  "confirmedGitHub": {
+    "originalSourceRunId": 47316973975,
+    "originalSourceArtifactId": 15830982869,
+    "originalSourceSha256": "c000caba91b217b1dbd59c70edff56621a098927809eada7c42e5cfe39a7eb02",
+    "negativeTestScript": "scripts/test_h04_transitional_care_column_audit.py",
+    "scriptCommit": "66c77c2673a472c717f4fed39cd0d73c0d393934",
+    "workflow": ".github/workflows/h04-594-reconcile-ci-20261204.yml",
+    "workflowCommit": "01ff906ab83842cf1b566aaad12ea8ad6479ea77",
+    "runId": 47328920620,
+    "runUrl": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/47328920620",
+    "status": "success",
+    "baselineSourceValidated": true,
+    "normalAggregateChecks": 1152,
+    "normalAggregateMismatches": 0,
+    "negativeMutations": 7,
+    "negativeMutationsRejected": 7,
+    "scenarios": [
+      "2022 null to numeric zero",
+      "2023 numeric zero to null",
+      "2017 zero to positive",
+      "2024 removed column restored",
+      "2022 expected header altered",
+      "2022 total count altered",
+      "original source ZIP SHA256 altered"
+    ]
+  },
+  "officialSources": [
+    {
+      "url": "https://www.cao.go.jp/bunken-suishin/teianbosyu/doc/r04/tb_r4fu_12mhlw_195_1.pdf#page=30",
+      "page": "Printed page -28-; PDF parsed lines 909–917",
+      "observed": "FY2022 government meeting text explicitly describes forthcoming amendments to FY2022 annual care-insurance reporting form, based on 2021 reforms, and promises later administrative instructions.",
+      "scope": "Does not establish temporary-care blank meaning, and reference 19 is not obtained."
+    },
+    {
+      "url": "https://www.e-stat.go.jp/index.php/stat-search/files?cycle=8&layout=datalist&tclass1=000001220740&toukei=00450351&tstat=000001031648",
+      "observed": "FY2022 official annual published table catalog, with 05-1T."
+    },
+    {
+      "url": "https://www.city.setagaya.lg.jp/documents/2275/R4_04.pdf#page=1",
+      "observed": "FY2022 monthly municipal form has struck-through temporary-care entries according to indexed PDF text",
+      "scope": "Monthly forms do not establish FY2022 annual reporting instructions."
+    }
+  ],
+  "unresolved": [
+    "Obtain FY2022 national meeting reference material 19, not just a mention.",
+    "Obtain issued contemporaneous FY2022 annual reporting instructions or source field description for the 05-1T category.",
+    "Differentiate why FY2022 144 null cells differ from earlier/later zeros, absent field in 2024; no zero imputation.",
+    "External PDF screenshot endpoint returned error, do not treat these texts as visually inspected."
+  ],
+  "statisticalAnalysisPerformed": false,
+  "sourceDataModified": false,
+  "zeroImputationPerformed": false
+}
