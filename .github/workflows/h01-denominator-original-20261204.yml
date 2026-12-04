@@ -1,0 +1,35 @@
+name: H01 denominator original
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/h01-denominator-original-20261204.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install xlrd==2.0.2 openpyxl==3.1.5
+      - name: Download and inspect
+        run: |
+          python - <<'PY'
+          import urllib.request,hashlib,pathlib,json,datetime,io,openpyxl,xlrd
+          u='https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000032166852&fileKind=4'
+          with urllib.request.urlopen(u,timeout=90) as r:
+              b=r.read(50000001); final=r.geturl()
+          assert 0<len(b)<=50000000
+          p=pathlib.Path('archive');p.mkdir()
+          if b.startswith(bytes.fromhex('d0cf11e0a1b11ae1')):
+              ext='xls'; w=xlrd.open_workbook(file_contents=b); sheets=[{'name':s.name,'rows':s.nrows,'columns':s.ncols,'firstRows':[s.row_values(i) for i in range(min(15,s.nrows))]} for s in w.sheets()]
+          else:
+              ext='xlsx'; w=openpyxl.load_workbook(io.BytesIO(b),read_only=True,data_only=True); sheets=[{'name':s.title,'rows':s.max_row,'columns':s.max_column,'firstRows':list(s.iter_rows(max_row=15,values_only=True))} for s in w.worksheets]
+          (p/('000032166852.'+ext)).write_bytes(b)
+          d={'recordedAtJST':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'url':u,'finalUrl':final,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'sheets':sheets,'status':'BINARY_OBSERVED_PRECISION_HOLD'}
+          (p/'manifest.json').write_text(json.dumps(d,ensure_ascii=False,default=str))
+          print(json.dumps(d,ensure_ascii=False,default=str))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h01-denominator-original
+          path: archive/
