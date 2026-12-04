@@ -1,0 +1,35 @@
+{
+  "recordedAtJST": "2026-12-04T21:22:02.136+09:00",
+  "status": "HOLD",
+  "sources": [
+    {
+      "url": "https://www.stat.go.jp/data/jinsui/2-6.html",
+      "finding": "2015 and 2020 census based interpolation revision of monthly national age-sex estimates and annual prefectural estimates."
+    },
+    {
+      "url": "https://www.stat.go.jp/data/jinsui/2.html?ss_ad_code=r",
+      "finding": "Published 2022-02-03."
+    },
+    {
+      "url": "https://www.e-stat.go.jp/dbview?sid=0004021107",
+      "finding": "Table 001 age single year sex total and Japanese population October 1, candidate rounded comparison; actual data not retrieved."
+    }
+  ],
+  "priorAudits": [
+    {
+      "path": "docs/H01_114_CROSS_SOURCE_CELL_AUDIT_20261204.json",
+      "checks": 114,
+      "exactMatches": 0,
+      "extractionMatches": 114
+    },
+    {
+      "path": "docs/H01_MONTHLY_126_ROUNDING_AUDIT_20261204.json",
+      "checks": 126,
+      "roundedMatches": 126,
+      "limitation": "aggregate receipt only, not row-level exact verification"
+    }
+  ],
+  "decision": "Do not attribute discrepancies to revision alone. Compare same nationality, date, age and release vintage. Existing unified register unchanged.",
+  "next": "Retrieve 0004021107 metadata and Japanese population observations through JPSRE; account for rounding before age aggregation.",
+  "statisticalAnalysisPerformed": false
+}
