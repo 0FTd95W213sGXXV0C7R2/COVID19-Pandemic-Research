@@ -1,0 +1,42 @@
+{
+  "recordedAtJST": "2026-12-04T20:30:51.996+09:00",
+  "status": "HOLD",
+  "source": {
+    "artifactId": 15830982869,
+    "runId": 47316973975,
+    "archiveSha256": "c000caba91b217b1dbd59c70edff56621a098927809eada7c42e5cfe39a7eb02",
+    "workbooks": 48,
+    "sheets": 349
+  },
+  "checks": {
+    "allSheetNationalVsPrefecture": {
+      "performed": 2793,
+      "mismatches": 0,
+      "excludedNonnumericOrEmptyColumns": 306,
+      "byTable": {
+        "02T": 47,
+        "04-1-1T": 576,
+        "04-1-2T": 576,
+        "04-1-3T": 576,
+        "05-1T": 210,
+        "07-1T": 808
+      }
+    },
+    "allSheetCareDegreePartition": {
+      "performed": 16080,
+      "mismatches": 0,
+      "excludedNonnumericOrEmptyRows": 288
+    }
+  },
+  "localDetailedAuditSha256": "e6e4df0d6e270f59700673eea106127c917ef242a5ff533e202aa61713a4b560",
+  "relationToPriorAudit": "Extended checks cover every extracted sheet and partially overlap the prior 38,773 checks; counts must not be naively added as disjoint validations.",
+  "method": [
+    "Search each of 349 extracted sheets for nationwide 全国計 row",
+    "For numeric columns, compare national row to sum of the 47 prefecture rows",
+    "For 04-1 certification and 05-1/07-1 service sheets, test each numeric row total against sum of the seven or eight degree columns",
+    "Exclude nonnumeric/blank values instead of coercing to zero",
+    "Interpret arithmetic integrity only; do not assert unchanged definitions or unique-person counts"
+  ],
+  "interpretation": "Both expanded checks have zero residuals among eligible numeric cells; 594 excluded checks need separate treatment and classification. No research values promoted.",
+  "statisticalAnalysisPerformed": false
+}
