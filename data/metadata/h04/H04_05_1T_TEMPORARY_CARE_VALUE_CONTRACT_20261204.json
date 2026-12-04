@@ -1,0 +1,201 @@
+{
+  "recordedAtJST": "2026-12-04T21:04:02.943+09:00",
+  "contractVersion": "1.0.0",
+  "status": "HOLD",
+  "domain": "H04",
+  "table": "05-1T",
+  "fyRange": [
+    2017,
+    2024
+  ],
+  "scope": "3 home-service recipient sub-sheets each year, 48 rows per sheet (47 prefectures plus nationwide); 1152 year-sheet-region observations",
+  "sourceOriginals": {
+    "githubActionsRunId": 47316973975,
+    "artifactId": 15830982869,
+    "sha256": "c000caba91b217b1dbd59c70edff56621a098927809eada7c42e5cfe39a7eb02"
+  },
+  "field": "経過的要介護",
+  "fieldValueContract": {
+    "allowedStates": [
+      "SOURCE_NUMERIC_ZERO",
+      "SOURCE_NULL",
+      "ABSENT_COLUMN"
+    ],
+    "allowedEvidence": [
+      {
+        "years": [
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2023
+        ],
+        "expectedState": "SOURCE_NUMERIC_ZERO",
+        "observations": 864,
+        "numericalValue": 0,
+        "notes": "Source zero is a recorded numeral only; preserve provenance and do not extend to other years."
+      },
+      {
+        "years": [
+          2022
+        ],
+        "expectedState": "SOURCE_NULL",
+        "observations": 144,
+        "numericalValue": null,
+        "notes": "Preserve source blank. A numerical zero or administrative not-applicable interpretation is not authorized."
+      },
+      {
+        "years": [
+          2024
+        ],
+        "expectedState": "ABSENT_COLUMN",
+        "observations": 144,
+        "numericalValue": null,
+        "notes": "Column not present in the original extracted header. Missing header is a schema event, not a measured blank."
+      }
+    ],
+    "noCoercions": [
+      [
+        "SOURCE_NULL",
+        "SOURCE_NUMERIC_ZERO"
+      ],
+      [
+        "ABSENT_COLUMN",
+        "SOURCE_NUMERIC_ZERO"
+      ],
+      [
+        "SOURCE_NULL",
+        "ABSENT_COLUMN"
+      ],
+      [
+        "ABSENT_COLUMN",
+        "SOURCE_NULL"
+      ]
+    ]
+  },
+  "yearlySchema": {
+    "2017": {
+      "temporaryCareColumn": "D",
+      "sevenDegreeColumns": [
+        "B",
+        "C",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "reportedTotal": "J"
+    },
+    "2018": {
+      "temporaryCareColumn": "D",
+      "sevenDegreeColumns": [
+        "B",
+        "C",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "reportedTotal": "J"
+    },
+    "2019": {
+      "temporaryCareColumn": "D",
+      "sevenDegreeColumns": [
+        "B",
+        "C",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "reportedTotal": "J"
+    },
+    "2020": {
+      "temporaryCareColumn": "D",
+      "sevenDegreeColumns": [
+        "B",
+        "C",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "reportedTotal": "J"
+    },
+    "2021": {
+      "temporaryCareColumn": "D",
+      "sevenDegreeColumns": [
+        "B",
+        "C",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "reportedTotal": "J"
+    },
+    "2022": {
+      "temporaryCareColumn": "D",
+      "sevenDegreeColumns": [
+        "B",
+        "C",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "reportedTotal": "J"
+    },
+    "2023": {
+      "temporaryCareColumn": "D",
+      "sevenDegreeColumns": [
+        "B",
+        "C",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "reportedTotal": "J"
+    },
+    "2024": {
+      "temporaryCareColumn": null,
+      "sevenDegreeColumns": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "reportedTotal": "I"
+    }
+  },
+  "validation": {
+    "requiredRowsPerYear": 144,
+    "expectedTotalRows": 1152,
+    "sevenDegreeAdditivityCheckPerRow": true,
+    "expectedAdditivityResiduals": 0,
+    "doNotCountAsIndependentPersons": true,
+    "statisticalAnalysisAllowed": false,
+    "promotionPolicy": "HOLD until source-specific definition, fiscal-year comparability and researcher approval."
+  },
+  "primarySourcePointers": [
+    "https://www.e-stat.go.jp/stat-search/files?layout=dataset&stat_infid=000040203158&tclass1=000001220740&toukei=00450351&tstat=000001031648",
+    "https://www.mhlw.go.jp/content/12300000/001067325.pdf",
+    "docs/H04_TEMPORARY_CARE_2017_2024_DEFINITION_GATE_20261204.json",
+    "docs/H04_FY2022_REFERENCE19_MHLW_COMPLETE_MEETING_SOURCE_AUDIT_20261204.json"
+  ],
+  "rawDataModified": false,
+  "zeroImputationPerformed": false,
+  "statisticalAnalysisPerformed": false
+}
