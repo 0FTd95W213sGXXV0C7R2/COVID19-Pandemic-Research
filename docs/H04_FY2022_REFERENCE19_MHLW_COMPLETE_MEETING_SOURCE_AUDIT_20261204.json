@@ -1,0 +1,68 @@
+{
+  "recordedAtJST": "2026-12-04T21:03:49.398+09:00",
+  "status": "HOLD_SOURCE_SCOPE_ONLY",
+  "objective": "Identify primary FY2022 official meeting document containing Reference Material 19 and distinguish actual amendment subject from unrelated blank 05-1T category",
+  "primaryEvidence": [
+    {
+      "title": "令和４年度 全国介護保険・高齢者保健福祉担当課長会議資料（厚生労働省 老健局介護保険計画課）",
+      "url": "https://www.mhlw.go.jp/content/12300000/001067325.pdf",
+      "type": "official full meeting PDF as presented by MHLW",
+      "webParsedRanges": [
+        {
+          "start": 561,
+          "end": 568,
+          "observation": "The FY2022 annual reporting forms were planned for review in association with 2021-08 supplemental benefits and high-cost care benefits reforms, specifying Reference Material 19 and a later administrative notice."
+        },
+        {
+          "start": 4375,
+          "end": 4384,
+          "observation": "In the same official PDF, an old/new annual form 2-7 high-cost care service payment comparison appears, followed immediately by Reference Material 20."
+        }
+      ],
+      "conclusion": "The missing reference can be located inside the MHLW meeting PDF (near booklet page 94); no supporting excerpt here specifically governs 2022 05-1T temporary-care null cells."
+    },
+    {
+      "title": "参考資料19 excerpt in Cabinet Office archive",
+      "url": "https://www.cao.go.jp/bunken-suishin/teianbosyu/doc/r04/tb_r4fu_12mhlw_195_20.pdf#page=1",
+      "observation": "Extracted appendix shows the annual form 2-7 high-cost care payment old/new comparison, consistent with MHLW meeting document."
+    },
+    {
+      "title": "e-Stat FY2022 annual 05-1T original",
+      "url": "https://www.e-stat.go.jp/stat-search/files?layout=dataset&stat_infid=000040203158&tclass1=000001220740&toukei=00450351&tstat=000001031648",
+      "observation": "Official 2022 05-1T table distinct from form 2-7 high-cost care benefit reporting."
+    },
+    {
+      "title": "e-Stat official welfare and social-security statistical definitions J",
+      "url": "https://www.e-stat.go.jp/koumoku/koumoku_teigi/J",
+      "observation": "Explanatory notes for historical care benefits: FY cycles follow March-to-next-February in stated series, historical 2006 transitional-care inclusion in care 1–5 totals. This is not a year-2022 05-1T completion instruction.",
+      "scopeLimit": "Definitions apply to described J-series and past reference; not automatically identical to all 05-1T service-recipient categories."
+    }
+  ],
+  "comparabilityGate": {
+    "fy2022TemporaryCareCells": 144,
+    "sourceState": "SOURCE_NULL",
+    "acceptedMeaning": "Unknown at time of this audit; preserve original null representation.",
+    "unacceptableInferences": [
+      "This null is a numerical zero.",
+      "This null means no eligible individuals nationwide.",
+      "The high-cost care form 2-7 revision caused the 05-1T null.",
+      "A historic temporary-care definition proves its 2022 table-specific status."
+    ]
+  },
+  "sourceInspectionLimitations": [
+    "MHLW primary PDF and Cabinet Office appendix text was parsed and checked, but web PDF screenshot requests failed and direct binary download in this environment failed (DNS). Visual page review and binary hash archive not accomplished.",
+    "MHLW full PDF contains the old/new high-cost-care form excerpt adjacent to Reference Material 20. Its coverage does not prove that other FY2022 specific instructions had no relevance.",
+    "The later actual administrative notice and 2022 year-specific 05-1T completion instructions were not located."
+  ],
+  "nextEvidencePriority": [
+    "Locate final FY2022 reporting instructions/circular issued after the meeting.",
+    "Search FY2022 annual Excel embedded notes and release files for explicit temporary-care symbols.",
+    "Keep schema null-vs-zero distinction immutable in staging and downstream contracts."
+  ],
+  "relatedGitHub": [
+    "docs/H04_FY2022_REFERENCE19_PARTIAL_SOURCE_SCOPE_AUDIT_20261204.json",
+    "docs/H04_TEMPORARY_CARE_2017_2024_DEFINITION_GATE_20261204.json"
+  ],
+  "sourceDataModified": false,
+  "statisticalAnalysisPerformed": false
+}
