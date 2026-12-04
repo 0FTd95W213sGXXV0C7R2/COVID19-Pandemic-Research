@@ -5,6 +5,7 @@ on:
       - 'scripts/h04_reconcile_594_exclusions.py'
       - 'scripts/h04_transitional_care_column_audit.py'
       - 'scripts/test_h04_transitional_care_column_audit.py'
+      - 'data/metadata/h04/H04_05_1T_TEMPORARY_CARE_VALUE_CONTRACT_20261204.json'
       - '.github/workflows/h04-594-reconcile-ci-20261204.yml'
   workflow_dispatch:
 permissions:
@@ -71,6 +72,30 @@ jobs:
           assert d["zeroImputationPerformed"] is False
           assert d["statisticalAnalysisPerformed"] is False
           print("PASS: 2017-21/2023 reported zeros; 2022 blanks; 2024 absent; 1152/1152 sums")
+          PY
+      - name: Validate published H04 source-state contract against extracted cells
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          contract = json.loads(Path("data/metadata/h04/H04_05_1T_TEMPORARY_CARE_VALUE_CONTRACT_20261204.json").read_text())
+          evidence = json.loads(Path("h04-transitional-care-evidence.json").read_text())
+          observed = evidence["sourceStateCountsByYear"]
+          assert contract["status"] == "HOLD"
+          assert contract["validation"]["expectedTotalRows"] == len(evidence["rows"]) == 1152
+          assert evidence["totalCareDegreeSumMismatches"] == 0
+          assert evidence["zeroImputationPerformed"] is False
+          assert evidence["statisticalAnalysisPerformed"] is False
+          for row in contract["fieldValueContract"]["allowedEvidence"]:
+              for year in row["years"]:
+                  assert observed[str(year)] == {row["expectedState"]: 144}, (year, observed[str(year)], row)
+          for year, fields in contract["yearlySchema"].items():
+              original = int(year)
+              assert (fields["temporaryCareColumn"] is None) == (original == 2024)
+              assert len(fields["sevenDegreeColumns"]) == 7
+          assert contract["validation"]["promotionPolicy"].startswith("HOLD")
+          print("PASS: contract validates all 1152 source states; FY2022 144 nulls preserved; FY2024 absent")
           PY
       - name: Test altered source ZIPs are rejected
         run: |
