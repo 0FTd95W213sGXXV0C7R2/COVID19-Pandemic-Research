@@ -1,0 +1,97 @@
+{
+  "recordedAtJST": "2026-12-05T00:22:34.812+09:00",
+  "indicator": "病院報告・1日平均外来患者数・病院の種類別",
+  "measureNote": "Rounded published daily averages, not annual exact total and not unique patients",
+  "source": {
+    "publisher": "厚生労働省",
+    "title": "令和２年病院報告 概況 第（2）節 表２",
+    "pdf": "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/20/dl/03byouin02.pdf#page=2",
+    "textRead": "Official PDF text extracted from web search/open; screenshot attempt failed, no visual PDF audit",
+    "originalApiYearSeries": "https://www.e-stat.go.jp/dbview?sid=0004045387",
+    "origin": "e-Stat annual trend Z5; getStatsData",
+    "apiRecheck": {
+      "v19": {
+        "retrievedAtJST": "2026-12-05T00:20:07.452+09:00",
+        "sha256": "bc7068f458212a0c0c6eaee8f064f3e6df9af8dcf3bbecd3112fe162bf9859e3"
+      },
+      "v20": {
+        "retrievedAtJST": "2026-12-05T00:20:05.461+09:00",
+        "sha256": "63aa737626a628a392c528438b9eb35fc6fa24ed57e35322f90c5288acb39aed"
+      },
+      "bothComplete15": true,
+      "identical15Values": true,
+      "attributedToSameEStatBackend": true,
+      "sourceRecords": "data/A02_OUTPATIENT_RAW_VALUES_20261205.json"
+    }
+  },
+  "data": [
+    {
+      "category": "total",
+      "label": "総数",
+      "v2019": 1324829,
+      "v2020": 1193205,
+      "officialPercent": -9.9,
+      "differenceDaily": -131624,
+      "calculatedPercent": -9.93517
+    },
+    {
+      "category": "general_hospitals",
+      "label": "一般病院",
+      "v2019": 1266423,
+      "v2020": 1137508,
+      "officialPercent": -10.2,
+      "differenceDaily": -128915,
+      "calculatedPercent": -10.17946
+    },
+    {
+      "category": "psychiatric_hospitals",
+      "label": "精神科病院",
+      "v2019": 58405,
+      "v2020": 55697,
+      "officialPercent": -4.6,
+      "differenceDaily": -2708,
+      "calculatedPercent": -4.63659
+    }
+  ],
+  "checks": {
+    "subtypeRoundedSum2019": 1324828,
+    "roundedTotal2019": 1324829,
+    "subtypeRoundoff2019": -1,
+    "subtypeRoundedSum2020": 1193205,
+    "roundedTotal2020": 1193205,
+    "subtypeRoundoff2020": 0,
+    "sourceAnnual2020": 436713058,
+    "roundedDaily2020Times366": 436713030,
+    "annualMinusRoundedEstimate2020": 28,
+    "annual2020Average": 1193205.0765027322,
+    "national15pointHistoryNonContinuous": true,
+    "annual2019Exact": null,
+    "annual2020PrefectureOriginalCsvFetched": false
+  },
+  "interpretation": {
+    "daily2019vs2020": "Recorded hospital outpatient utilization fell. Cannot infer the decline equals unprovided care, inequity or effect of a specific COVID policy.",
+    "literature": [
+      {
+        "doi": "10.3390/ijerph18063271",
+        "type": "monthly hospital reporting observational model",
+        "dataIndependence": "NOT_INDEPENDENT_SOURCE_SYSTEM",
+        "abstractChecked": "2026-12-05",
+        "claim": "Observed decrease in general hospital outpatient utilization during first COVID wave; quasi-Poisson model from 2010-2020 MHLW Hospital Report monthly records"
+      },
+      {
+        "doi": "10.1186/s13104-023-06336-9",
+        "type": "national health insurance claims",
+        "dataIndependence": "DIFFERENT_NUMERATOR_COVERAGE",
+        "claim": "NDB outpatient visits per million population −9.98% in 2020 vs 2019, not directly comparable with hospital report 1-day average −9.9%"
+      }
+    ]
+  },
+  "status": [
+    "OFFICIAL_2019_2020_DAILY_BASELINE_VERIFIED",
+    "Z5_2020_NATIONAL_EXACT_VERIFIED",
+    "2020_PREFECTURE_G4_ORIGINAL_BYTES_HOLD",
+    "2019_ANNUAL_EXACT_HOLD",
+    "YEAR_TO_YEAR_SEMANTIC_EQUIVALENCE_HOLD",
+    "NO_CAUSAL_ATTRIBUTION"
+  ]
+}
