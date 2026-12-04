@@ -1,0 +1,528 @@
+{
+  "recordedAtJST": "2026-12-04T20:25:35.331+09:00",
+  "status": "HOLD",
+  "sourceFiles": [
+    "docs/H01_AGE85PLUS_AGGREGATION_RESIDUAL_AUDIT_20261204.json",
+    "docs/H01_POPULATION_PRECISION_REGISTER_V2_20261204.json",
+    "docs/H01_POPULATION_PRECISION_REFERENCE_LAYER_20261204.json",
+    "data/metadata/H01_VITAL_POPULATION_TABLE1_METADATA_20261204.json",
+    "data/metadata/H01_2020_2024_INDEPENDENT_SOURCE_METADATA_20261204.json",
+    "docs/H01_VITAL_POPULATION_TOTAL_AUDIT_20261204.json"
+  ],
+  "officialNoteUrl": "https://www.stat.go.jp/data/jinsui/2024np/index.html",
+  "officialNoteQuote": "数値は表章単位未満の位で四捨五入しているため、合計の数値と内訳の計は必ずしも一致しません。",
+  "assumptions": [
+    "Only age components that are exact multiples of 1000 are treated as potentially rounded. Multiple-of-1000 alone does not prove rounding.",
+    "Each such component is modeled with up to 500 persons rounding error; assumption used for compatibility check, not a verified definition of the population vital-statistics source.",
+    "Independent reference in thousands denotes an interval of ±500 persons under rounding-to-nearest thousand.",
+    "Interval overlap is logical possibility only, not proof of identical underlying populations or rounding method.",
+    "2021 independent exact-person reference is separately checked against interval."
+  ],
+  "summary": {
+    "cases": 10,
+    "intervalCompatible": 8,
+    "naiveRoundedMismatches": [
+      {
+        "year": 2021,
+        "sex": "00110",
+        "aggregatedPersons": 2026337,
+        "referenceThousands": 2027,
+        "assumedRoundedComponents": 3,
+        "intervalOverlap": true
+      },
+      {
+        "year": 2024,
+        "sex": "00110",
+        "aggregatedPersons": 2177318,
+        "referenceThousands": 2178,
+        "assumedRoundedComponents": 3,
+        "intervalOverlap": true
+      }
+    ],
+    "independentPersonWithinBounds2021": [
+      {
+        "sex": "00110",
+        "within": true,
+        "delta": 399
+      },
+      {
+        "sex": "00120",
+        "within": true,
+        "delta": 377
+      }
+    ]
+  },
+  "rows": [
+    {
+      "year": 2020,
+      "sex": "00110",
+      "sourceReferenceThousands": 1922,
+      "aggregationPersons": 1921508,
+      "roundedToThousands": 1922,
+      "roundedMatch": true,
+      "reference2021Persons": null,
+      "referenceMinusAggregationPersons": null,
+      "table1MinusBandSumPersons": 0,
+      "componentCells": [
+        {
+          "code": "00410",
+          "value": 1320742,
+          "multipleOf1000": false
+        },
+        {
+          "code": "00420",
+          "value": 497812,
+          "multipleOf1000": false
+        },
+        {
+          "code": "00430",
+          "value": 93166,
+          "multipleOf1000": false
+        },
+        {
+          "code": "00440",
+          "value": 9788,
+          "multipleOf1000": false
+        }
+      ],
+      "diagnostic": "Older-age bands are potentially rounded; no causal attribution",
+      "assumedRoundedComponents": 0,
+      "roundingErrorMaxPersons": 0,
+      "plausibleIntervalPersons": {
+        "min": 1921508,
+        "maxExclusive": 1921508
+      },
+      "referenceIntervalPersons": {
+        "min": 1921500,
+        "maxExclusive": 1922500
+      },
+      "intervalOverlap": false,
+      "naiveRoundedMismatch": false,
+      "independent2021WithinBounds": null
+    },
+    {
+      "year": 2020,
+      "sex": "00120",
+      "sourceReferenceThousands": 4195,
+      "aggregationPersons": 4195253,
+      "roundedToThousands": 4195,
+      "roundedMatch": true,
+      "reference2021Persons": null,
+      "referenceMinusAggregationPersons": null,
+      "table1MinusBandSumPersons": 0,
+      "componentCells": [
+        {
+          "code": "00410",
+          "value": 2410289,
+          "multipleOf1000": false
+        },
+        {
+          "code": "00420",
+          "value": 1308619,
+          "multipleOf1000": false
+        },
+        {
+          "code": "00430",
+          "value": 405979,
+          "multipleOf1000": false
+        },
+        {
+          "code": "00440",
+          "value": 70366,
+          "multipleOf1000": false
+        }
+      ],
+      "diagnostic": "Older-age bands are potentially rounded; no causal attribution",
+      "assumedRoundedComponents": 0,
+      "roundingErrorMaxPersons": 0,
+      "plausibleIntervalPersons": {
+        "min": 4195253,
+        "maxExclusive": 4195253
+      },
+      "referenceIntervalPersons": {
+        "min": 4194500,
+        "maxExclusive": 4195500
+      },
+      "intervalOverlap": false,
+      "naiveRoundedMismatch": false,
+      "independent2021WithinBounds": null
+    },
+    {
+      "year": 2021,
+      "sex": "00110",
+      "sourceReferenceThousands": 2027,
+      "aggregationPersons": 2026337,
+      "roundedToThousands": 2026,
+      "roundedMatch": false,
+      "reference2021Persons": 2026736,
+      "referenceMinusAggregationPersons": 399,
+      "table1MinusBandSumPersons": 399,
+      "componentCells": [
+        {
+          "code": "00410",
+          "value": 1383337,
+          "multipleOf1000": false
+        },
+        {
+          "code": "00420",
+          "value": 529000,
+          "multipleOf1000": true
+        },
+        {
+          "code": "00430",
+          "value": 104000,
+          "multipleOf1000": true
+        },
+        {
+          "code": "00440",
+          "value": 10000,
+          "multipleOf1000": true
+        }
+      ],
+      "diagnostic": "Older-age bands are potentially rounded; no causal attribution",
+      "assumedRoundedComponents": 3,
+      "roundingErrorMaxPersons": 1500,
+      "plausibleIntervalPersons": {
+        "min": 2024837,
+        "maxExclusive": 2027837
+      },
+      "referenceIntervalPersons": {
+        "min": 2026500,
+        "maxExclusive": 2027500
+      },
+      "intervalOverlap": true,
+      "naiveRoundedMismatch": true,
+      "independent2021WithinBounds": true
+    },
+    {
+      "year": 2021,
+      "sex": "00120",
+      "sourceReferenceThousands": 4354,
+      "aggregationPersons": 4353515,
+      "roundedToThousands": 4354,
+      "roundedMatch": true,
+      "reference2021Persons": 4353892,
+      "referenceMinusAggregationPersons": 377,
+      "table1MinusBandSumPersons": 377,
+      "componentCells": [
+        {
+          "code": "00410",
+          "value": 2476515,
+          "multipleOf1000": false
+        },
+        {
+          "code": "00420",
+          "value": 1370000,
+          "multipleOf1000": true
+        },
+        {
+          "code": "00430",
+          "value": 432000,
+          "multipleOf1000": true
+        },
+        {
+          "code": "00440",
+          "value": 75000,
+          "multipleOf1000": true
+        }
+      ],
+      "diagnostic": "Older-age bands are potentially rounded; no causal attribution",
+      "assumedRoundedComponents": 3,
+      "roundingErrorMaxPersons": 1500,
+      "plausibleIntervalPersons": {
+        "min": 4352015,
+        "maxExclusive": 4355015
+      },
+      "referenceIntervalPersons": {
+        "min": 4353500,
+        "maxExclusive": 4354500
+      },
+      "intervalOverlap": true,
+      "naiveRoundedMismatch": false,
+      "independent2021WithinBounds": true
+    },
+    {
+      "year": 2022,
+      "sex": "00110",
+      "sourceReferenceThousands": 2105,
+      "aggregationPersons": 2105087,
+      "roundedToThousands": 2105,
+      "roundedMatch": true,
+      "reference2021Persons": null,
+      "referenceMinusAggregationPersons": null,
+      "table1MinusBandSumPersons": 384,
+      "componentCells": [
+        {
+          "code": "00410",
+          "value": 1425087,
+          "multipleOf1000": false
+        },
+        {
+          "code": "00420",
+          "value": 559000,
+          "multipleOf1000": true
+        },
+        {
+          "code": "00430",
+          "value": 111000,
+          "multipleOf1000": true
+        },
+        {
+          "code": "00440",
+          "value": 10000,
+          "multipleOf1000": true
+        }
+      ],
+      "diagnostic": "Older-age bands are potentially rounded; no causal attribution",
+      "assumedRoundedComponents": 3,
+      "roundingErrorMaxPersons": 1500,
+      "plausibleIntervalPersons": {
+        "min": 2103587,
+        "maxExclusive": 2106587
+      },
+      "referenceIntervalPersons": {
+        "min": 2104500,
+        "maxExclusive": 2105500
+      },
+      "intervalOverlap": true,
+      "naiveRoundedMismatch": false,
+      "independent2021WithinBounds": null
+    },
+    {
+      "year": 2022,
+      "sex": "00120",
+      "sourceReferenceThousands": 4468,
+      "aggregationPersons": 4468064,
+      "roundedToThousands": 4468,
+      "roundedMatch": true,
+      "reference2021Persons": null,
+      "referenceMinusAggregationPersons": null,
+      "table1MinusBandSumPersons": -135,
+      "componentCells": [
+        {
+          "code": "00410",
+          "value": 2517064,
+          "multipleOf1000": false
+        },
+        {
+          "code": "00420",
+          "value": 1425000,
+          "multipleOf1000": true
+        },
+        {
+          "code": "00430",
+          "value": 449000,
+          "multipleOf1000": true
+        },
+        {
+          "code": "00440",
+          "value": 77000,
+          "multipleOf1000": true
+        }
+      ],
+      "diagnostic": "Older-age bands are potentially rounded; no causal attribution",
+      "assumedRoundedComponents": 3,
+      "roundingErrorMaxPersons": 1500,
+      "plausibleIntervalPersons": {
+        "min": 4466564,
+        "maxExclusive": 4469564
+      },
+      "referenceIntervalPersons": {
+        "min": 4467500,
+        "maxExclusive": 4468500
+      },
+      "intervalOverlap": true,
+      "naiveRoundedMismatch": false,
+      "independent2021WithinBounds": null
+    },
+    {
+      "year": 2023,
+      "sex": "00110",
+      "sourceReferenceThousands": 2155,
+      "aggregationPersons": 2155139,
+      "roundedToThousands": 2155,
+      "roundedMatch": true,
+      "reference2021Persons": null,
+      "referenceMinusAggregationPersons": null,
+      "table1MinusBandSumPersons": -18,
+      "componentCells": [
+        {
+          "code": "00410",
+          "value": 1443139,
+          "multipleOf1000": false
+        },
+        {
+          "code": "00420",
+          "value": 581000,
+          "multipleOf1000": true
+        },
+        {
+          "code": "00430",
+          "value": 120000,
+          "multipleOf1000": true
+        },
+        {
+          "code": "00440",
+          "value": 11000,
+          "multipleOf1000": true
+        }
+      ],
+      "diagnostic": "Older-age bands are potentially rounded; no causal attribution",
+      "assumedRoundedComponents": 3,
+      "roundingErrorMaxPersons": 1500,
+      "plausibleIntervalPersons": {
+        "min": 2153639,
+        "maxExclusive": 2156639
+      },
+      "referenceIntervalPersons": {
+        "min": 2154500,
+        "maxExclusive": 2155500
+      },
+      "intervalOverlap": true,
+      "naiveRoundedMismatch": false,
+      "independent2021WithinBounds": null
+    },
+    {
+      "year": 2023,
+      "sex": "00120",
+      "sourceReferenceThousands": 4534,
+      "aggregationPersons": 4534060,
+      "roundedToThousands": 4534,
+      "roundedMatch": true,
+      "reference2021Persons": null,
+      "referenceMinusAggregationPersons": null,
+      "table1MinusBandSumPersons": -117,
+      "componentCells": [
+        {
+          "code": "00410",
+          "value": 2522060,
+          "multipleOf1000": false
+        },
+        {
+          "code": "00420",
+          "value": 1459000,
+          "multipleOf1000": true
+        },
+        {
+          "code": "00430",
+          "value": 476000,
+          "multipleOf1000": true
+        },
+        {
+          "code": "00440",
+          "value": 77000,
+          "multipleOf1000": true
+        }
+      ],
+      "diagnostic": "Older-age bands are potentially rounded; no causal attribution",
+      "assumedRoundedComponents": 3,
+      "roundingErrorMaxPersons": 1500,
+      "plausibleIntervalPersons": {
+        "min": 4532560,
+        "maxExclusive": 4535560
+      },
+      "referenceIntervalPersons": {
+        "min": 4533500,
+        "maxExclusive": 4534500
+      },
+      "intervalOverlap": true,
+      "naiveRoundedMismatch": false,
+      "independent2021WithinBounds": null
+    },
+    {
+      "year": 2024,
+      "sex": "00110",
+      "sourceReferenceThousands": 2178,
+      "aggregationPersons": 2177318,
+      "roundedToThousands": 2177,
+      "roundedMatch": false,
+      "reference2021Persons": null,
+      "referenceMinusAggregationPersons": null,
+      "table1MinusBandSumPersons": 416,
+      "componentCells": [
+        {
+          "code": "00410",
+          "value": 1437318,
+          "multipleOf1000": false
+        },
+        {
+          "code": "00420",
+          "value": 599000,
+          "multipleOf1000": true
+        },
+        {
+          "code": "00430",
+          "value": 130000,
+          "multipleOf1000": true
+        },
+        {
+          "code": "00440",
+          "value": 11000,
+          "multipleOf1000": true
+        }
+      ],
+      "diagnostic": "Older-age bands are potentially rounded; no causal attribution",
+      "assumedRoundedComponents": 3,
+      "roundingErrorMaxPersons": 1500,
+      "plausibleIntervalPersons": {
+        "min": 2175818,
+        "maxExclusive": 2178818
+      },
+      "referenceIntervalPersons": {
+        "min": 2177500,
+        "maxExclusive": 2178500
+      },
+      "intervalOverlap": true,
+      "naiveRoundedMismatch": true,
+      "independent2021WithinBounds": null
+    },
+    {
+      "year": 2024,
+      "sex": "00120",
+      "sourceReferenceThousands": 4556,
+      "aggregationPersons": 4555936,
+      "roundedToThousands": 4556,
+      "roundedMatch": true,
+      "reference2021Persons": null,
+      "referenceMinusAggregationPersons": null,
+      "table1MinusBandSumPersons": -44,
+      "componentCells": [
+        {
+          "code": "00410",
+          "value": 2492936,
+          "multipleOf1000": false
+        },
+        {
+          "code": "00420",
+          "value": 1483000,
+          "multipleOf1000": true
+        },
+        {
+          "code": "00430",
+          "value": 503000,
+          "multipleOf1000": true
+        },
+        {
+          "code": "00440",
+          "value": 77000,
+          "multipleOf1000": true
+        }
+      ],
+      "diagnostic": "Older-age bands are potentially rounded; no causal attribution",
+      "assumedRoundedComponents": 3,
+      "roundingErrorMaxPersons": 1500,
+      "plausibleIntervalPersons": {
+        "min": 4554436,
+        "maxExclusive": 4557436
+      },
+      "referenceIntervalPersons": {
+        "min": 4555500,
+        "maxExclusive": 4556500
+      },
+      "intervalOverlap": true,
+      "naiveRoundedMismatch": false,
+      "independent2021WithinBounds": null
+    }
+  ],
+  "statisticalAnalysisPerformed": false
+}
