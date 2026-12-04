@@ -1,0 +1,39 @@
+name: H01 pre revision sheet audit
+on:
+  push:
+    paths:
+      - '.github/workflows/h01-pre-revision-sheet-audit-20261204.yml'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 15832612587
+          run-id: 47320269701
+          github-token: ${{ github.token }}
+          path: originals
+      - run: pip install xlrd==2.0.2 openpyxl==3.1.5
+      - run: |
+          python - <<'PY'
+          import pathlib,json,hashlib,datetime,xlrd,openpyxl
+          root=pathlib.Path('originals')
+          manifest=next(root.rglob('manifest.json'))
+          rows=json.loads(manifest.read_text())
+          out=[]
+          for m in rows:
+              p=manifest.parent/m['file']
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==m['sha256']
+              if p.suffix=='.xls':
+                  w=xlrd.open_workbook(str(p))
+                  sheets=[dict(name=s.name,rows=[s.row_values(i) for i in range(s.nrows)]) for s in w.sheets()]
+              else:
+                  w=openpyxl.load_workbook(p,data_only=True)
+                  sheets=[dict(name=s.title,rows=list(s.values)) for s in w]
+              out.append(dict(source=m,sheets=sheets))
+          pathlib.Path('audit.json').write_text(json.dumps(dict(recordedAtJST=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),status='HOLD',workbooks=out,statisticalAnalysisPerformed=False),ensure_ascii=False,default=str))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h01-pre-revision-sheet-audit
+          path: audit.json
