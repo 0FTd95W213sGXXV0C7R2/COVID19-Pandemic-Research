@@ -22,6 +22,11 @@ def is_number(value):
     return type(value) in (int, float)
 
 
+def normalized_heading(value):
+    return (str(value or "").replace("_x000D_", "").replace("\r", "")
+            .replace("\n", "").replace(" ", "").replace("　", ""))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
@@ -38,9 +43,15 @@ def main():
     columns, recovered, mappings = [], [], []
     counts = collections.Counter()
     sheet_count = 0
+    years_seen = set()
+    year_tables = set()
     for workbook in data["workbooks"]:
         year = int(workbook["source"]["year"])
         table = workbook["source"]["table"]
+        if year not in range(2017, 2025):
+            raise ValueError(("unexpected-year", year))
+        years_seen.add(year)
+        year_tables.add((year, table))
         for sheet in workbook["sheets"]:
             sheet_count += 1
             raw = sheet["rawRows"]
@@ -76,6 +87,16 @@ def main():
                 degree_indices = [1, 2, 4, 5, 6, 7, 8] if year == 2022 else [1, 2, 3, 4, 5, 6, 7]
                 total_index = 9 if year == 2022 else 8
                 headers = raw[4]
+                expected_headers = ["要支援１", "要支援２", "要介護１", "要介護２",
+                                    "要介護３", "要介護４", "要介護５"]
+                actual_headers = [normalized_heading(headers[k]) for k in degree_indices]
+                if actual_headers != expected_headers or normalized_heading(headers[total_index]) != "合計":
+                    raise ValueError(("unexpected-care-degree-headers", year, sheet["name"], actual_headers))
+                if year == 2022:
+                    if normalized_heading(headers[3]) != "経過的要介護":
+                        raise ValueError(("unexpected-temporary-care-header", sheet["name"]))
+                    if any(row[3] is not None for row in regions + [nationwide]):
+                        raise ValueError(("temporary-care-not-entirely-blank", sheet["name"]))
                 for i, row in enumerate(regions + [nationwide]):
                     values = [row[k] for k in degree_indices]
                     total = row[total_index]
@@ -110,6 +131,20 @@ def main():
     }
     if assertions != expected:
         raise ValueError({"observed": assertions, "expected": expected})
+    tables = {"02T", "04-1-1T", "04-1-2T", "04-1-3T", "05-1T", "07-1T"}
+    expected_pairs = {(year, table) for year in range(2017, 2025) for table in tables}
+    if years_seen != set(range(2017, 2025)) or year_tables != expected_pairs:
+        raise ValueError(("incomplete-year-or-table-matrix", sorted(year_tables)))
+    if len(mappings) != 6:
+        raise ValueError(("wrong-number-of-home-care-sheets", len(mappings)))
+    special_blanks = [x for x in columns if x["class"] == "IN_TABLE_BLANK"]
+    if len(special_blanks) != 3 or any(
+        x["year"] != 2022 or x["table"] != "05-1T" or
+        x["excelColumnIndex1Based"] != 4 or
+        normalized_heading(x["header"]) != "経過的要介護"
+        for x in special_blanks
+    ):
+        raise ValueError(("unknown-in-table-blanks", special_blanks))
 
     output = {
         "recordedAtJST": datetime.datetime.now(
@@ -122,11 +157,12 @@ def main():
         "limitations": [
             "2022 temporary-care category blanks must not be treated as numeric zero",
             "Structural trailing blank columns are not genuine missing cells",
-            "Arithmetic consistency is not evidence of inter-year definition comparability"
+            "Arithmetic consistency is not evidence of inter-year definition comparability",
+            "This script checks actual year-specific care-degree headings and fails on unexpected schema changes"
         ]
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
+    args.output.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"recordedAtJST": output["recordedAtJST"], "counts": assertions,
                       "output": str(args.output)}, ensure_ascii=False))
 
