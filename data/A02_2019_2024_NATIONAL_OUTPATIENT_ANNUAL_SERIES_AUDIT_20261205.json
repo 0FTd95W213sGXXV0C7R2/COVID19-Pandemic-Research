@@ -11,11 +11,13 @@
       "url": "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/19/dl/04toukei01.pdf#page=15",
       "ancillaryCatalogFileId": "000031978417",
       "observationSource": "Annual 2019 published value (table 12, row 外来患者延数, column 令和元年)",
-      "regionalOriginalStatus": "NOT_CAPTURED",
-      "primaryReading": "PDF_TEXT_VISUAL_CHECK_NOT_COMPLETED",
+      "regionalOriginalStatus": "47_PREFECTURE_SUM_EXACT",
+      "primaryReading": "OFFICIAL_2019_PUBLISHED_PDF_ANNUAL_VALUE_PLUS_G4_ORIGINAL_CSV_BYTE_HASH_AND_47_PREFECTURE_SUM_VERIFIED",
       "annualDifferenceFromPriorYear": null,
       "annualYoYPercent": null,
-      "annualPercentVs2019": 0
+      "annualPercentVs2019": 0,
+      "regionalOriginalUrl": "https://drive.google.com/file/d/1sqzAK1B4c8ayAj9H2xX16fCAwJuiz0u_/view",
+      "regionalOriginalSha256": "68612096a0018a6e7d8e5c1a902af2d3ea805c005663061df7bd824fe3a3e3a2"
     },
     {
       "year": 2020,
@@ -114,7 +116,15 @@
     "year2020PrefectureSum": 436713058,
     "year2020PrefectureVsNationalDifference": 0,
     "year2020HospitalCategoryComponentsMatch": true,
-    "year2020G4OriginalPdfVisualCheckRequired": false
+    "year2020G4OriginalPdfVisualCheckRequired": false,
+    "year2019G4BytesCaptured": true,
+    "year2019PrefectureSumStatus": "47_OF_47_EXACT_ZERO_DIFFERENCE",
+    "year2019PrefectureSum": 483562467,
+    "year2019PrefectureVsNationalDifference": 0,
+    "year2019HospitalCategoryComponentsMatch": true,
+    "year2019To2024PrefectureSumsStatus": "6_OF_6_EXACT",
+    "prefectureYearCells": 282,
+    "all47PrefecturesDeclined2019To2020": true
   },
   "provenance": {
     "source2019Pdf": "https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/19/dl/04toukei01.pdf#page=15",
@@ -124,7 +134,12 @@
       "J13": "000031978322",
       "G4": "000031978364",
       "jpsreV19CatalogSha256": "8a73204c9eaa57c600f922cde1617b3bbfa4ddd6a2c70274c5d4092b937c2065",
-      "jpsreV20CatalogSha256": "4e1bb9776f7862e4cbdabf895ee192bcbb39be043c9c33b93aae537debee80fe"
+      "jpsreV20CatalogSha256": "4e1bb9776f7862e4cbdabf895ee192bcbb39be043c9c33b93aae537debee80fe",
+      "originalG4CsvSha256": "68612096a0018a6e7d8e5c1a902af2d3ea805c005663061df7bd824fe3a3e3a2",
+      "originalG4CsvDriveUrl": "https://drive.google.com/file/d/1sqzAK1B4c8ayAj9H2xX16fCAwJuiz0u_/view",
+      "originalG4CsvGitHubRunId": 47367174331,
+      "verificationJson": "data/A02_2019_G4_47_PREFECTURE_VERIFIED_20261205.json",
+      "verifiedAtJST": "2026-12-05T00:41:16+09:00"
     },
     "catalog2020": {
       "G4": "000032191427",
@@ -139,15 +154,21 @@
     "previousReport": "docs/A02_2019_2020_OUTPATIENT_BASELINE_TRIANGULATION_AND_RESTRICTIONS_20261205.md",
     "literature": "Sider Scholar search id 0dfd764d-5ed4-4d27-8145-4678bdc13844, title-only search results; not evidence used for numeric validation",
     "firecrawl": "Out of credits at time of request; no content fetched; do not pretend original CSV accessed",
-    "jpsreV21": "Fixed PDF not equivalent to hospital report 2019/2020 source; not used for numeric verification"
+    "jpsreV21": "Fixed PDF not equivalent to hospital report 2019/2020 source; not used for numeric verification",
+    "completeSixYearPanelPath": "data/A02_2019_2024_47_PREFECTURE_OUTPATIENT_PANEL_20261205.json"
   },
-  "interpretation": "Official national annual totals 2019–2024; 2020–2024 prefectural sums exactly equal corresponding nationwide totals. For 2020, G4 original bytes and hospital type components were independently checked; 2019 prefectural source remains NOT_CAPTURED. Longitudinal semantic comparability, reporting completeness and causal attribution remain unverified.",
-  "lastUpdatedAtJST": "2026-12-05T00:37:16+09:00",
+  "interpretation": "2019–2024 all six nationwide annual original totals have exact 47-prefecture arithmetic matches (2019/2020 official G4 CSV original bytes verified; 2021–2024 direct e-Stat G4/T4 original API values). The 47-prefecture 2019–2020 raw count declines are descriptive, not causal. Reporting completeness, structural changes in definitions, population adjustments, and intervention causal effects remain unverified.",
+  "lastUpdatedAtJST": "2026-12-05T00:41:16+09:00",
   "auditRevisionHistory": [
     {
       "atJST": "2026-12-05T00:37:16+09:00",
       "change": "2020 G4 original CSV recovered through GitHub Actions; 47-prefecture sum and category components exact; 2020 hold cleared only for original-byte availability and internal arithmetic.",
       "source": "data/A02_2020_G4_47_PREFECTURE_VERIFIED_20261205.json"
+    },
+    {
+      "atJST": "2026-12-05T00:41:16+09:00",
+      "change": "2019 G4 original CSV captured via GitHub Actions, SHA-256 verified and 47-prefecture arithmetic pass; six-year 47x6 prefecture panel complete, 6-of-6 annual sums exact",
+      "source": "data/A02_2019_2024_47_PREFECTURE_OUTPATIENT_PANEL_20261205.json"
     }
   ]
 }
