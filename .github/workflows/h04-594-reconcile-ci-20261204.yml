@@ -1,0 +1,58 @@
+name: H04 594 exclusion reproducibility check
+on:
+  push:
+    paths:
+      - 'scripts/h04_reconcile_594_exclusions.py'
+      - '.github/workflows/h04-594-reconcile-ci-20261204.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download preserved H04 audit artifact ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error \
+            --retry 3 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/15830982869/zip" \
+            --output h04-source.zip
+          echo "Original artifact sha256:"
+          sha256sum h04-source.zip
+      - name: Reproduce 48-workbook 349-sheet classification
+        run: |
+          set -euo pipefail
+          python3 scripts/h04_reconcile_594_exclusions.py h04-source.zip --output h04-594-reconciled.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          a = json.loads(Path("h04-594-reconciled.json").read_text())
+          expected = {
+              "workbooks": 48, "sheets": 349,
+              "structuralTrailingBlankColumns": 303,
+              "internalBlankColumns": 3,
+              "otherNonNumericColumns": 0,
+              "recoveredRowChecks": 288
+          }
+          assert a["counts"] == expected, (a["counts"], expected)
+          assert a["zeroImputationPerformed"] is False
+          assert a["statisticalAnalysisPerformed"] is False
+          assert len(a["nonNumericColumnChecks"]) == 306
+          assert len(a["recoveredDegreeRowChecks"]) == 288
+          print("PASS: 303 structural blanks + 3 internal blanks, 288/288 checks, HOLD")
+          PY
+      - name: Upload reproducibility receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: h04-594-reconciliation-receipt
+          path: h04-594-reconciled.json
+          retention-days: 30
