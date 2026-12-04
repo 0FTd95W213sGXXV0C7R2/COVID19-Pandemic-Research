@@ -20,7 +20,7 @@
   ],
   "summary": {
     "cases": 10,
-    "intervalCompatible": 8,
+    "intervalCompatible": 10,
     "naiveRoundedMismatches": [
       {
         "year": 2021,
@@ -50,7 +50,9 @@
         "within": true,
         "delta": 377
       }
-    ]
+    ],
+    "allCasesCompatible": true,
+    "pointCases": 2
   },
   "rows": [
     {
@@ -89,16 +91,16 @@
       "assumedRoundedComponents": 0,
       "roundingErrorMaxPersons": 0,
       "plausibleIntervalPersons": {
-        "min": 1921508,
-        "maxExclusive": 1921508
+        "point": 1921508
       },
       "referenceIntervalPersons": {
         "min": 1921500,
         "maxExclusive": 1922500
       },
-      "intervalOverlap": false,
+      "intervalOverlap": true,
       "naiveRoundedMismatch": false,
-      "independent2021WithinBounds": null
+      "independent2021WithinBounds": null,
+      "intervalMode": "exact-point"
     },
     {
       "year": 2020,
@@ -136,16 +138,16 @@
       "assumedRoundedComponents": 0,
       "roundingErrorMaxPersons": 0,
       "plausibleIntervalPersons": {
-        "min": 4195253,
-        "maxExclusive": 4195253
+        "point": 4195253
       },
       "referenceIntervalPersons": {
         "min": 4194500,
         "maxExclusive": 4195500
       },
-      "intervalOverlap": false,
+      "intervalOverlap": true,
       "naiveRoundedMismatch": false,
-      "independent2021WithinBounds": null
+      "independent2021WithinBounds": null,
+      "intervalMode": "exact-point"
     },
     {
       "year": 2021,
@@ -192,7 +194,8 @@
       },
       "intervalOverlap": true,
       "naiveRoundedMismatch": true,
-      "independent2021WithinBounds": true
+      "independent2021WithinBounds": true,
+      "intervalMode": "bounded-rounded-components"
     },
     {
       "year": 2021,
@@ -239,7 +242,8 @@
       },
       "intervalOverlap": true,
       "naiveRoundedMismatch": false,
-      "independent2021WithinBounds": true
+      "independent2021WithinBounds": true,
+      "intervalMode": "bounded-rounded-components"
     },
     {
       "year": 2022,
@@ -286,7 +290,8 @@
       },
       "intervalOverlap": true,
       "naiveRoundedMismatch": false,
-      "independent2021WithinBounds": null
+      "independent2021WithinBounds": null,
+      "intervalMode": "bounded-rounded-components"
     },
     {
       "year": 2022,
@@ -333,7 +338,8 @@
       },
       "intervalOverlap": true,
       "naiveRoundedMismatch": false,
-      "independent2021WithinBounds": null
+      "independent2021WithinBounds": null,
+      "intervalMode": "bounded-rounded-components"
     },
     {
       "year": 2023,
@@ -380,7 +386,8 @@
       },
       "intervalOverlap": true,
       "naiveRoundedMismatch": false,
-      "independent2021WithinBounds": null
+      "independent2021WithinBounds": null,
+      "intervalMode": "bounded-rounded-components"
     },
     {
       "year": 2023,
@@ -427,7 +434,8 @@
       },
       "intervalOverlap": true,
       "naiveRoundedMismatch": false,
-      "independent2021WithinBounds": null
+      "independent2021WithinBounds": null,
+      "intervalMode": "bounded-rounded-components"
     },
     {
       "year": 2024,
@@ -474,7 +482,8 @@
       },
       "intervalOverlap": true,
       "naiveRoundedMismatch": true,
-      "independent2021WithinBounds": null
+      "independent2021WithinBounds": null,
+      "intervalMode": "bounded-rounded-components"
     },
     {
       "year": 2024,
@@ -521,8 +530,11 @@
       },
       "intervalOverlap": true,
       "naiveRoundedMismatch": false,
-      "independent2021WithinBounds": null
+      "independent2021WithinBounds": null,
+      "intervalMode": "bounded-rounded-components"
     }
   ],
-  "statisticalAnalysisPerformed": false
+  "statisticalAnalysisPerformed": false,
+  "methodCorrection": "If zero possibly-rounded age components exist, compare the exact aggregate as a point within the independent thousand-person rounding interval; a zero-width half-open interval is not an empty evidence value.",
+  "revisedAtJST": "2026-12-04T20:25:51.012+09:00"
 }
