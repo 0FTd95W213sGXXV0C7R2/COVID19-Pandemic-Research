@@ -1,0 +1,56 @@
+{
+  "recordedAtJST": "2026-12-04T20:50:22.178+09:00",
+  "topic": "H04 FY2022 contemporaneous form provenance and limitation of source-null interpretation",
+  "status": "HOLD_DEFINITION_GATE",
+  "newOfficialSources": [
+    {
+      "url": "https://www.cao.go.jp/bunken-suishin/teianbosyu/doc/r04/tb_r4fu_12mhlw_195_1.pdf#page=30",
+      "publisher": "内閣府掲載の厚生労働省関係・令和4年度全国介護保険・高齢者保健福祉担当課長会議資料",
+      "type": "government PDF; FY2022 contemporaneous",
+      "observedAt": "document printed page -28-; parsed PDF lines 909–917",
+      "verifiedText": "令和４年度介護保険事業状況報告（年報）の様式について、令和３年８月からの補足給付及び高額介護サービス費に係る制度改正等に伴い追加していた項目を参考資料19のとおり見直すことを予定しているので、管内保険者への周知をお願いする。詳細は追って事務連絡によりお示しする予定である。",
+      "inferenceLimit": "Evidence that a form revision was planned, not proof that FY2022 05-1T temporary-care column was intentionally null. Reference material 19 and subsequent actual instruction not inspected."
+    },
+    {
+      "url": "https://www.e-stat.go.jp/index.php/stat-search/files?cycle=8&layout=datalist&tclass1=000001220740&toukei=00450351&tstat=000001031648",
+      "publisher": "e-Stat",
+      "type": "2022 annual official table catalogue",
+      "verifiedObservation": "FY2022 published dataset catalog with 05-1T home-care service recipient table."
+    },
+    {
+      "url": "https://www.city.setagaya.lg.jp/documents/2275/R4_04.pdf#page=1",
+      "publisher": "世田谷区",
+      "type": "FY2022 April monthly municipality report",
+      "verifiedObservation": "Search-result extracted view indicates the temporary-care field has diagonal marks in the monthly reporting form.",
+      "inferenceLimit": "Monthly municipality form is not the FY2022 annual national 05-1T table; do not transfer the rule."
+    }
+  ],
+  "existingRepositoryEvidence": [
+    {
+      "path": "docs/H04_TEMPORARY_CARE_2017_2024_DEFINITION_GATE_20261204.json",
+      "claim": "2017-21/2023 numeric zeros, 2022 null, 2024 absent, year-structured arithmetic 1152/1152."
+    },
+    {
+      "path": "scripts/h04_transitional_care_column_audit.py",
+      "claim": "Reproducible code and exact-hash archived 48-workbook 349-sheet extract."
+    }
+  ],
+  "verificationMethod": "Official sources discovered by targeted public web search. Search-result text of meeting PDF read with web open at lines 909-917; attempts to screenshot PDF page 30 and another older reporting instruction PDF returned tool errors. Thus no visual verification asserted.",
+  "unresolved": [
+    {
+      "id": "H04-FY2022-REF19",
+      "request": "Retrieve FY2022 meeting reference material 19 describing specific proposed annual form modifications."
+    },
+    {
+      "id": "H04-FY2022-ADMIN-NOTICE",
+      "request": "Retrieve the FY2022 fiscal-year original subsequent official clerical notice and specific 05-1T column instructions."
+    },
+    {
+      "id": "H04-FY2022-BLANK-MEANING",
+      "request": "Do not promote source-null as measured zero, not applicable or systematic missing until exact contemporaneous definition verified."
+    }
+  ],
+  "statisticalAnalysisPerformed": false,
+  "zeroImputationPerformed": false,
+  "rawDataModified": false
+}
