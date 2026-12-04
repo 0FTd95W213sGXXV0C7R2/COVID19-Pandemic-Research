@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/h04_reconcile_594_exclusions.py'
       - 'scripts/h04_transitional_care_column_audit.py'
+      - 'scripts/test_h04_transitional_care_column_audit.py'
       - '.github/workflows/h04-594-reconcile-ci-20261204.yml'
   workflow_dispatch:
 permissions:
@@ -71,6 +72,10 @@ jobs:
           assert d["statisticalAnalysisPerformed"] is False
           print("PASS: 2017-21/2023 reported zeros; 2022 blanks; 2024 absent; 1152/1152 sums")
           PY
+      - name: Test altered source ZIPs are rejected
+        run: |
+          set -euo pipefail
+          python3 scripts/test_h04_transitional_care_column_audit.py h04-source.zip
       - name: Upload reproducibility receipt
         uses: actions/upload-artifact@v4
         with:
