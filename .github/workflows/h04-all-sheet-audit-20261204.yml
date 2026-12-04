@@ -1,0 +1,56 @@
+name: H04 all sheet audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/h04-all-sheet-audit-20261204.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: h04-care-originals
+          run-id: 47313151446
+          github-token: ${{ github.token }}
+          path: originals
+      - run: pip install xlrd==2.0.2 openpyxl==3.1.5
+      - name: Audit all worksheets
+        run: |
+          python - <<'PY'
+          import pathlib,json,hashlib,datetime,openpyxl,xlrd,collections
+          p=pathlib.Path('originals')
+          m=json.loads((p/'manifest.json').read_text())
+          assert len(m)==48
+          result=[]
+          for r in m:
+              f=p/r['filename']; assert hashlib.sha256(f.read_bytes()).hexdigest()==r['sha256']
+              if f.suffix=='.xls':
+                  w=xlrd.open_workbook(str(f))
+                  sheets=[(s.name,[s.row_values(i) for i in range(s.nrows)]) for s in w.sheets()]
+              else:
+                  w=openpyxl.load_workbook(f,read_only=True,data_only=True)
+                  sheets=[(s.title,list(s.values)) for s in w.worksheets]
+              out=[]
+              for name,rows in sheets:
+                  regions=[]
+                  for i,row in enumerate(rows,1):
+                      labels=[str(x).replace(' ','').replace('　','') for x in row[:4] if x is not None]
+                      if any(x in ('全国','全国計','合計','北海道','沖縄県') for x in labels): regions.append({'row':i,'labels':labels})
+                  out.append({'name':name,'rows':len(rows),'columns':max(map(len,rows),default=0),'regionAnchors':regions,'rawRows':rows})
+              result.append({'source':r,'sheets':out})
+          pathlib.Path('audit').mkdir()
+          d={'recordedAtJST':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'status':'RAW_SHEET_EXTRACTION_SCHEMA_HOLD','workbooks':result,'statisticalAnalysisPerformed':False}
+          pathlib.Path('audit/all_sheets.json').write_text(json.dumps(d,ensure_ascii=False,default=str))
+          print('workbooks',len(result),'sheets',sum(len(x['sheets']) for x in result))
+          assert len(result)==48
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h04-all-sheet-audit
+          path: audit/
+          retention-days: 30
