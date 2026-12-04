@@ -1,0 +1,158 @@
+{
+  "recordedAtJST": "2026-12-04T20:33:38.572+09:00",
+  "status": "HOLD_SCHEMA_RECONCILED",
+  "scope": {
+    "years": "FY2017-2024",
+    "sourceWorkbooks": 48,
+    "sheets": 349
+  },
+  "provenance": {
+    "gitHubActionsRunId": 47316973975,
+    "artifactId": 15830982869,
+    "artifactName": "h04-all-sheet-audit",
+    "artifactZipSha256": "c000caba91b217b1dbd59c70edff56621a098927809eada7c42e5cfe39a7eb02",
+    "internalFile": "all_sheets.json",
+    "detailedAuditLocalPath": "/mnt/data/H04_594_exclusion_classification_20261204.json",
+    "detailedAuditSHA256": "7ea632eb7e47d26486f7f1e9a183c3e64311487bbf82acb5ee7df9e1a950fe94",
+    "detailedAuditBytes": 222184
+  },
+  "reconciledFormerExclusions": {
+    "total": 594,
+    "nationalColumns306": {
+      "structuralTrailingNullColumns": 303,
+      "internalBlankCategoryColumns": 3,
+      "otherNumericOrNonNumericFailures": 0,
+      "structuralNullByYear": {
+        "2018": 44,
+        "2019": 44,
+        "2020": 43,
+        "2021": 43,
+        "2022": 43,
+        "2023": 43,
+        "2024": 43
+      }
+    },
+    "degreeRowChecks288": {
+      "year2022": 144,
+      "year2024": 144,
+      "recomputed": 288,
+      "residualMismatches": 0
+    }
+  },
+  "sourceSchema": {
+    "year2022": {
+      "table": "05-1T",
+      "sheets": [
+        "05-1T①",
+        "05-1T②",
+        "05-1T③"
+      ],
+      "regionRecordsPerSheet": 48,
+      "headerOfBlankColumn": "経過的要介護",
+      "blankColumn": "D",
+      "blankCellsPerSheet": 48,
+      "categoryColumns": [
+        "B",
+        "C",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "reportedTotalColumn": "J",
+      "nullPolicy": "Keep blank, do not convert to 0 and do not assert N/A"
+    },
+    "year2024": {
+      "table": "05-1T",
+      "sheets": [
+        "05-1T①",
+        "05-1T②",
+        "05-1T③"
+      ],
+      "regionRecordsPerSheet": 48,
+      "formerTemporaryCareColumnRemoved": true,
+      "categoryColumns": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "reportedTotalColumn": "I",
+      "trailingNullColumn": "J"
+    }
+  },
+  "selectedGroundedExamples": [
+    {
+      "year": 2022,
+      "sheet": "05-1T①",
+      "region": "北海道",
+      "calculated": 2179384,
+      "reported": 2179384
+    },
+    {
+      "year": 2022,
+      "sheet": "05-1T①",
+      "region": "全国計",
+      "calculated": 49594705,
+      "reported": 49594705
+    },
+    {
+      "year": 2022,
+      "sheet": "05-1T②",
+      "region": "全国計",
+      "calculated": 48532632,
+      "reported": 48532632
+    },
+    {
+      "year": 2022,
+      "sheet": "05-1T③",
+      "region": "全国計",
+      "calculated": 1062073,
+      "reported": 1062073
+    },
+    {
+      "year": 2024,
+      "sheet": "05-1T①",
+      "region": "全国計",
+      "calculated": 51832078,
+      "reported": 51832078
+    },
+    {
+      "year": 2024,
+      "sheet": "05-1T②",
+      "region": "全国計",
+      "calculated": 50748252,
+      "reported": 50748252
+    },
+    {
+      "year": 2024,
+      "sheet": "05-1T③",
+      "region": "全国計",
+      "calculated": 1083826,
+      "reported": 1083826
+    }
+  ],
+  "interpretation": [
+    "The earlier 594 excluded checks are not 594 missing administrative population cells.",
+    "303 are entirely empty trailing Excel columns in the extractor's rectangular output.",
+    "3 are 2022 home-service temporary-care category columns entirely blank nationwide and prefecture-wide, retaining an explicit header.",
+    "288 are valid care-degree row-sum checks skipped by a fixed-column schema; all 288 now pass under year-specific category mapping.",
+    "The 2022 blank temporary-care category remains an unresolved missing/zero/not-applicable definition gate.",
+    "Recomputed checks overlap earlier arithmetic audits; do not naively sum totals across reports.",
+    "Neither reconciliation nor arithmetic matches authorize statistical analysis or data promotion."
+  ],
+  "priorReports": [
+    "docs/H04_ALL_349_SHEETS_EXTENDED_ARITHMETIC_AUDIT_20261204.json",
+    "docs/H04_2017_2024_FULL_SHEET_ARITHMETIC_AUDIT_20261204.json"
+  ],
+  "sourceUrls": [
+    "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000040203158&fileKind=0",
+    "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000040491606&fileKind=0"
+  ],
+  "statisticalAnalysisPerformed": false,
+  "rawDataModified": false
+}
