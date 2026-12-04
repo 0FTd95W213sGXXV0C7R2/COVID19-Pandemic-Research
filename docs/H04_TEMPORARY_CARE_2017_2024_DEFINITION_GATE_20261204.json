@@ -1,0 +1,150 @@
+{
+  "recordedAtJST": "2026-12-04T20:43:24.624+09:00",
+  "status": "HOLD_SOURCE_DEFINITION_NOT_FULLY_VERIFIED",
+  "topic": "FY2017–FY2024 annual care insurance year-end temporary-care category in 05-1T workbook",
+  "scope": {
+    "workbooks": 8,
+    "annualWorkbookSet": 48,
+    "annualExtractedSheets": 349,
+    "homeCareSheets": 24,
+    "regionsPerSheet": 48,
+    "sourceCellObservations": 1152
+  },
+  "source": {
+    "githubActionsAuditRunId": 47316973975,
+    "originalExtractArtifactId": 15830982869,
+    "sha256": "c000caba91b217b1dbd59c70edff56621a098927809eada7c42e5cfe39a7eb02"
+  },
+  "observations": [
+    {
+      "years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2023
+      ],
+      "sourceState": "SOURCE_NUMERIC_ZERO",
+      "observationCount": 864,
+      "interpretation": "Reported numeric zero preserved as 0; not converted to missing."
+    },
+    {
+      "years": [
+        2022
+      ],
+      "sourceState": "SOURCE_NULL",
+      "observationCount": 144,
+      "interpretation": "Header remains, 144 values are null in extracted source; not converted to 0 or confirmed N/A."
+    },
+    {
+      "years": [
+        2024
+      ],
+      "sourceState": "ABSENT_COLUMN",
+      "observationCount": 144,
+      "interpretation": "Heading and data column removed; absence is not a numeric observation."
+    }
+  ],
+  "yearByYearCounts": [
+    {
+      "year": 2017,
+      "sourceState": "SOURCE_NUMERIC_ZERO",
+      "count": 144
+    },
+    {
+      "year": 2018,
+      "sourceState": "SOURCE_NUMERIC_ZERO",
+      "count": 144
+    },
+    {
+      "year": 2019,
+      "sourceState": "SOURCE_NUMERIC_ZERO",
+      "count": 144
+    },
+    {
+      "year": 2020,
+      "sourceState": "SOURCE_NUMERIC_ZERO",
+      "count": 144
+    },
+    {
+      "year": 2021,
+      "sourceState": "SOURCE_NUMERIC_ZERO",
+      "count": 144
+    },
+    {
+      "year": 2022,
+      "sourceState": "SOURCE_NULL",
+      "count": 144
+    },
+    {
+      "year": 2023,
+      "sourceState": "SOURCE_NUMERIC_ZERO",
+      "count": 144
+    },
+    {
+      "year": 2024,
+      "sourceState": "ABSENT_COLUMN",
+      "count": 144
+    }
+  ],
+  "arithmeticAudit": {
+    "tests": 1152,
+    "success": 1152,
+    "mismatches": 0,
+    "careDegreeColumns": "Seven numeric classes (要支援1/2, 要介護1–5); 2022 blank column excluded only from arithmetic; 2024 removed column cannot be input.",
+    "sourceUnchanged": true
+  },
+  "primarySources": [
+    {
+      "url": "https://www.mhlw.go.jp/content/12300000/001669792.pdf#page=142",
+      "document": "MHLW 介護保険事業状況報告 様式1の6, current/revised format comparison",
+      "verifiedObservation": "The temporary-care column has diagonal non-entry markings in both displayed versions of the home-care annual form.",
+      "scopeLimit": "The PDF itself is not proven to be the exact contemporaneous FY2022 instructions; a slashed blank in a later template cannot automatically be applied retroactively."
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/12300000/001227394.pdf#page=15",
+      "document": "MHLW reference material, historical care insurance reporting forms",
+      "verifiedObservation": "The transitional-care field is displayed crossed out in an earlier form and the text warns that care grades can be retroactively changed.",
+      "scopeLimit": "The precise fiscal-year applicability and administrative meaning of 2022 source null are not established."
+    },
+    {
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/hukushi_kaigo/kaigo_koureisha/topics/dl/130705-2/1-01.pdf#page=104",
+      "document": "MHLW-linked research on historical long-term care reporting use",
+      "verifiedObservation": "Historical guidance notes that retrospective correction claims can sometimes put beneficiaries in the temporary-care category.",
+      "scopeLimit": "Older research, not a specific instruction for the FY2022 annual 05-1T report."
+    },
+    {
+      "url": "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000040203158&fileKind=0",
+      "document": "FY2022 H04 official home care annual Excel"
+    },
+    {
+      "url": "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000040309287&fileKind=0",
+      "document": "FY2023 H04 official home care annual Excel"
+    },
+    {
+      "url": "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000040491606&fileKind=0",
+      "document": "FY2024 H04 official home care annual Excel"
+    }
+  ],
+  "provenanceLimitations": [
+    "MHLW PDF inspection based on retrieved parsed text; the web screenshot endpoint returned an error and no independent page-image confirmation was possible in this turn.",
+    "The exact FY2022 reporting instruction document remains unlocated.",
+    "A column containing source null is not reclassified as zero or non-applicable based solely on a later form with a diagonal slash.",
+    "2017-2021 and 2023 zeros reflect published cell values, not a claim no exceptional retroactive correction could ever occur."
+  ],
+  "github": {
+    "script": "scripts/h04_transitional_care_column_audit.py",
+    "scriptCommit": "ef7b35ff2e4f3451ef8dfab1b7548f7d6c5c1ccb",
+    "workflow": ".github/workflows/h04-594-reconcile-ci-20261204.yml",
+    "workflowCommit": "cf49f3adaf759edcfddf4e76fe68ffdd63479877",
+    "runId": 47327596629,
+    "runConclusion": "success",
+    "runUrl": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/47327596629",
+    "artifactId": 15838525020,
+    "artifactName": "h04-594-reconciliation-receipt"
+  },
+  "statisticalAnalysisPerformed": false,
+  "rawDataModified": false,
+  "researchDataAdopted": false
+}
