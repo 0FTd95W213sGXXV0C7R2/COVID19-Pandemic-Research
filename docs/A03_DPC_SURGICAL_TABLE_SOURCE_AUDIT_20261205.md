@@ -1175,3 +1175,8 @@ scripts/a03_dpc_archive.py を80305abに更新、読み戻し一致。一時フ�
 ## オフライン再開対応
 記録日時（JST）：2026/12/5 12:57:01
 保存CLIを6c494b8へ更新、読み戻し一致。既存原本をネット再取得せずサイズ・SHA256・ZIP/CRC照合する分岐、20MB上限、最終URLのHTTPS確認を追加。統合試験は未実施。公式ページ https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000188411_00037.html の定義テーブル8件を再確認したが、Web表示にリンク識別子がなく直接URL未確定。追加Actions実行なし。原本保存0、研究採用HOLD、分析停止。
+
+
+## 完全な模擬XLSXによるローカル実行試験
+記録日時（JST）：2026/12/5 12:59:58
+6c494b8のCLIをローカルに同等処理として転記（バイト一致未確認）し、openpyxl生成のXLSXで実行。stdout: PASS offline archive; PASS repeat; PASS workbook read; PASS corrupt rejection; PASS preservation。ネット接続をmockで禁止。5項目成功、公式原本ではない。6accf90の試験コード自体の実行は未実施。公式改定ページ https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000188411_00037.html はWeb閲覧成功、コンテナcurlはDNS解決失敗(code 6)。追加Actionsなし、原本永続保存0、分析停止、研究採用HOLD。
