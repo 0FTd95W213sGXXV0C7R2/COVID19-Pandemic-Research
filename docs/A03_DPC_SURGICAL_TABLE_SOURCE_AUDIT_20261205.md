@@ -1180,3 +1180,8 @@ scripts/a03_dpc_archive.py を80305abに更新、読み戻し一致。一時フ�
 ## 完全な模擬XLSXによるローカル実行試験
 記録日時（JST）：2026/12/5 12:59:58
 6c494b8のCLIをローカルに同等処理として転記（バイト一致未確認）し、openpyxl生成のXLSXで実行。stdout: PASS offline archive; PASS repeat; PASS workbook read; PASS corrupt rejection; PASS preservation。ネット接続をmockで禁止。5項目成功、公式原本ではない。6accf90の試験コード自体の実行は未実施。公式改定ページ https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000188411_00037.html はWeb閲覧成功、コンテナcurlはDNS解決失敗(code 6)。追加Actionsなし、原本永続保存0、分析停止、研究採用HOLD。
+
+
+## 定義テーブル抽出条件の厳密化
+記録日時（JST）：2026/12/5 13:01:32
+公式 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000188411_00037.html 第3(12)掲載5,10,14,18,22,25,31,35を再照合。容量KB 1334,1330,1334,1077,1084,1363,1101,1397。基準版はツリー図と定義テーブルの順で掲載。抽出コード 4c3d6d6661f10ef8ede883efaa0fff42184f09cb は通知番号8種とリンク数を照合、基準版の末尾リンクを候補とする。実HTML実行未検証、URL未確定、原本未取得、追加Actionsなし。研究採用HOLD、分析停止。
