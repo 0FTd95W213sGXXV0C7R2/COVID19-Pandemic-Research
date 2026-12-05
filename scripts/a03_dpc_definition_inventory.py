@@ -2,7 +2,8 @@
 from html.parser import HTMLParser
 from urllib.parse import urljoin,urlparse
 from urllib.request import urlopen
-import json
+import json, re, unicodedata
+EXPECTED={"0318第2号":2,"0419第5号":1,"0524第1号":1,"0816第1号":1,"1115第7号":1,"0314第2号":1,"0829第4号":1,"1121第5号":1}
 from datetime import datetime,timezone,timedelta
 URL="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000188411_00037.html"
 class Parser(HTMLParser):
@@ -21,11 +22,17 @@ class Parser(HTMLParser):
         if tag=="tr" and self.row is not None:
             s=" ".join(filter(None,self.row["text"]))
             if "定義テーブル" in s and self.row["links"]:
-                self.rows.append({"row_text":s,"links":self.row["links"]})
+                n=unicodedata.normalize("NFKC",s)
+                matches=[k for k in EXPECTED if k in n]
+                if len(matches)==1:
+                    k=matches[0]
+                    links=self.row["links"]
+                    if len(links)!=EXPECTED[k]: raise ValueError("unexpected link count: "+k)
+                    self.rows.append({"notice":k,"row_text":s,"url":links[-1],"candidate":True})
             self.row=None
 def main():
     with urlopen(URL,timeout=30) as r:
         p=Parser(); p.feed(r.read().decode("utf-8"))
-    print(json.dumps({"source":URL,"recorded_jst":datetime.now(timezone(timedelta(hours=9))).isoformat(),"rows":p.rows,"expected_rows":8,"count_matches":len(p.rows)==8},ensure_ascii=False,indent=2))
-    if len(p.rows)!=8: raise SystemExit(1)
+    print(json.dumps({"source":URL,"recorded_jst":datetime.now(timezone(timedelta(hours=9))).isoformat(),"rows":p.rows,"expected_rows":8,"count_matches":{r["notice"] for r in p.rows}==set(EXPECTED) and len(p.rows)==8},ensure_ascii=False,indent=2))
+    if len(p.rows)!=8 or {r["notice"] for r in p.rows}!=set(EXPECTED): raise SystemExit(1)
 if __name__=="__main__": main()
