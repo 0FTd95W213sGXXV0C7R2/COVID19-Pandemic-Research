@@ -1230,3 +1230,8 @@ https://www.mhlw.go.jp/content/12404000/000554271.pdf p19、平成30年度（201
 ## NDB基準期間の時間粒度照合
 記録日時（JST）：2026/12/5 13:11:28
 公式分析サイト https://www.mhlw.go.jp/ndb/opendatasite/ の参照元一覧で第4・5回は医科性年齢別19、都道府県別19、二次医療圏別は各2・5ファイル（医科K個別未確認）、診療月別掲載確認できず。第6回は医科診療月別19ファイル。第4回 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177221_00003.html 、第5回 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177221_00008.html 、年度対応 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177182.html 。2017/18月別不存在とは断定せず年次優先、補間禁止。2019–24月別72か月候補、実数未取得。追加Actionsなし、研究採用HOLD、分析停止。
+
+
+## 第4・5回NDB K手術原表リンク直接照合
+記録日時（JST）：2026/12/5 13:12:07
+第4回 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177221_00003.html 行105–108,134：2017性年齢820KB https://www.mhlw.go.jp/content/12400000/000711858.xlsx 、都道府県951KB https://www.mhlw.go.jp/content/12400000/000711860.xlsx 、クロス32KB。第5回 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177221_00008.html 行105–108,135：2018性年齢835KB https://www.mhlw.go.jp/content/12400000/000539726.xlsx 、都道府県990KB https://www.mhlw.go.jp/content/12400000/000539727.xlsx 、クロス35KB。4直接URLは公式リンク遷移時のエラー表示から確定、Excelバイト未取得。両回K手術欄に月別・二次医療圏別なし。前回の二次医療圏ありはK手術に適用不可。主要K手術掲載累計28表（2019–24の既存24表＋4表）、クロス別管理。新規実数0、追加Actionsなし、HOLD、分析停止。
