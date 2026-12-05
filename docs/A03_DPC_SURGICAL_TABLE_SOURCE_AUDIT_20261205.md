@@ -1195,3 +1195,8 @@ scripts/a03_dpc_archive.py を80305abに更新、読み戻し一致。一時フ�
 ## 2024年度分類構造の補助資料追加
 記録日時（JST）：2026/12/5 13:03:58
 公式 https://www.mhlw.go.jp/content/12400000/001221678.pdf p7：2024改定時MDC18、DPCコード3248、支払分類2348。過年度の診断群分類総数との集計範囲同等性未確認、増減率算出禁止。https://www.mhlw.go.jp/content/12400000/001252076.pdf p158：MDC、傷病名、年齢等、手術、処置1、処置2、副傷病、重症度の8構成要素。2020通知 https://www.mhlw.go.jp/web/t_doc?dataId=00tc4918&dataType=1 は定義表とツリー図に基づく14桁コード選択を明記。対象3疾患の同等性未確認。新規補助数値3セル、患者数・手術件数0、原本永続保存0、追加Actionsなし、研究採用HOLD、分析停止。
+
+
+## 疾患別症例数の補助取得
+記録日時（JST）：2026/12/5 13:04:40
+https://www.mhlw.go.jp/content/12404000/000554271.pdf p19、平成30年度（2018年4月～2019年3月）DPCデータ：010060 件数87378、施設1302；050050 件数193793、施設1171。分析対象範囲未確認、全国総数扱い禁止。https://www.mhlw.go.jp/content/12404000/001171699.pdf p26：050050xx0200xx 症例119807。https://www.mhlw.go.jp/content/12404000/001326062.pdf p42：010060xxCCPM06 症例14595。後二者は対象期間未照合、疾患総数・術式総数ではない。全6セル候補、独立原表照合未実施、HOLD。公式年次表 https://www.mhlw.go.jp/stf/shingi2/newpage_39119.html の(6)(8)(9)(10)および2024 https://www.mhlw.go.jp/stf/shingi2/newpage_00203.html の(5)(7)を確認。原本永続保存なし、追加Actionsなし、分析停止。
