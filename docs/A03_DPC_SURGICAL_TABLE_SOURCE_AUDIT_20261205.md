@@ -241,3 +241,42 @@ DPC退院患者調査は、DPC対象病院等の入院患者データを用い�
 - 2023年度分析対象データ：https://www.mhlw.go.jp/content/12404000/001469141.pdf
 - 2019年度分析対象データ：https://www.mhlw.go.jp/content/12404000/001350399.pdf
 - 2024年度分析対象データ：https://www.mhlw.go.jp/content/12404000/001682706.pdf
+
+
+## 追加監査：MDC01・MDC05疾患別手術別集計の年度別URL確定
+
+追記日時（JST）：2026/12/5 12:01:30
+
+### 1. 2020～2024年度の直接URLを公式ページのリンクから解決
+各年度の厚生労働省公式結果ページ上で「疾患別手術別集計_MDC01」「同_MDC05」のリンクを確認し、リンク先URLと掲載容量を解決した。
+
+| 年度 | MDC01（神経系） | 容量 | MDC05（循環器系） | 容量 |
+|---|---|---:|---|---:|
+| 2020 | https://www.mhlw.go.jp/content/12404000/001349018.xlsx | 2.8MB | https://www.mhlw.go.jp/content/12404000/001349022.xlsx | 3.4MB |
+| 2021 | https://www.mhlw.go.jp/content/12404000/001348864.xlsx | 3.0MB | https://www.mhlw.go.jp/content/12404000/001348868.xlsx | 3.6MB |
+| 2022 | https://www.mhlw.go.jp/content/12404000/001234092.xlsx | 3.2MB | https://www.mhlw.go.jp/content/12404000/001237602.xlsx | 3.7MB |
+| 2023 | https://www.mhlw.go.jp/content/12404000/001468899.xlsx | 2.4MB | https://www.mhlw.go.jp/content/12404000/001468908.xlsx | 3.0MB |
+| 2024 | https://www.mhlw.go.jp/content/12404000/001718106.xlsx | 2.5MB | https://www.mhlw.go.jp/content/12404000/001718116.xlsx | 3.0MB |
+
+2019年度については、MDC05のURL（https://www.mhlw.go.jp/content/12404000/001350452.xlsx、3.3MB）は既存監査記録で確認済み。今回の検索・リンク解決ではMDC01のURLを確定できなかったため、推測せず未解決とする。
+
+### 2. 年度ごとの表番号変更を確認
+2020～2023年度は「参考資料2（8）疾患別手術別集計」、2024年度は「参考資料2（7）疾患別手術別集計」として掲載されている。表番号は年度間で変わるため、表番号ではなく正式表題・MDC・年度で識別する。2024年度公式ページには、2026年6月30日の一部病院告示番号誤りによる差替え注記がある。上記2024 URLはその現行掲載リンクである。
+
+### 3. 年度別ファイルの容量差
+MDC01は2.4～3.2MB、MDC05は3.0～3.7MB（2019～2024年度で現在確認できた掲載容量）。容量差は行数・列数・分類・書式の変化の可能性を示すが、容量だけから表構造や比較可能性を判断しない。原本のシート名、見出し、行列、秘匿処理、分類定義の確認が必要。
+
+### 4. 取得経路と原本状態
+- 公式ページ上のリンク・掲載容量：2020～2024年度のMDC01/MDC05計10件 PASS
+- 2019年度MDC05：既存記録でURL特定済み
+- 2019年度MDC01：URL未確定
+- XLSX本体のダウンロード：未成功（Web取得ツールはXLSXをアクセス不可として返却）
+- ZIP/XLSX形式検証、SHA-256、シート構造、セル抽出：未実施
+- PCI・脳梗塞の個別手術項目：HOLD
+
+### 5. 公式出典
+- 2020年度DPC公式ページ：https://www.mhlw.go.jp/stf/shingi2/0000196043_00005.html
+- 2021年度DPC公式ページ：https://www.mhlw.go.jp/stf/shingi2/0000196043_00006.html
+- 2022年度DPC公式ページ：https://www.mhlw.go.jp/stf/shingi2/newpage_39119.html
+- 2023年度DPC公式ページ：https://www.mhlw.go.jp/stf/shingi2/newpage_00137.html
+- 2024年度DPC公式ページ：https://www.mhlw.go.jp/stf/shingi2/newpage_00203.html
