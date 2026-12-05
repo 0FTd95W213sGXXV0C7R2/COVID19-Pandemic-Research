@@ -32,9 +32,15 @@ def main():
         if parsed.scheme!="https" or parsed.hostname!="www.mhlw.go.jp": raise ValueError(url)
         name=Path(parsed.path).name
         if not name.endswith(".xlsx"): raise ValueError(name)
-        with urllib.request.urlopen(url,timeout=30) as response:
-            if urllib.parse.urlparse(response.geturl()).hostname!="www.mhlw.go.jp": raise ValueError("redirect")
-            data=response.read(20_000_001)
+        target=out/name
+        if target.exists():
+            data=target.read_bytes()
+        else:
+            with urllib.request.urlopen(url,timeout=30) as response:
+                final=urllib.parse.urlparse(response.geturl())
+                if final.scheme!="https" or final.hostname!="www.mhlw.go.jp": raise ValueError("redirect")
+                data=response.read(20_000_001)
+        if len(data)>20_000_000: raise ValueError("size limit")
         digest=hashlib.sha256(data).hexdigest()
         if len(data)!=r["bytes"] or digest!=r["sha256"]: raise ValueError("source changed: "+name)
         with zipfile.ZipFile(io.BytesIO(data)) as z:
