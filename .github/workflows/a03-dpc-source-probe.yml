@@ -1,0 +1,16 @@
+name: A03 DPC source probe
+on:
+  push:
+    paths:
+      - '.github/workflows/a03-dpc-source-probe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile scripts/a03_dpc_source_probe.py
+      - run: python3 scripts/a03_dpc_source_probe.py
