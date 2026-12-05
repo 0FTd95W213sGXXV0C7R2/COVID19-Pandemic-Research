@@ -1225,3 +1225,8 @@ https://www.mhlw.go.jp/content/12404000/000554271.pdf p19、平成30年度（201
 ## 第6回NDB K手術個別掲載確認
 記録日時（JST）：2026/12/5 13:09:42
 公式 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177221_00010.html 第2部医科K手術（表示行131–136）に款別性年齢811KB、都道府県964KB、診療月427KB、二次医療圏4621KBの4表掲載確認。手術都道府県性年齢クロス表34KB（行169）も確認。輸血料は別。直接URLは表示されず原本・数値未取得。2019–2024の月別掲載6/8年度、4軸24表。追加Actionsなし、分析停止、HOLD。
+
+
+## NDB基準期間の時間粒度照合
+記録日時（JST）：2026/12/5 13:11:28
+公式分析サイト https://www.mhlw.go.jp/ndb/opendatasite/ の参照元一覧で第4・5回は医科性年齢別19、都道府県別19、二次医療圏別は各2・5ファイル（医科K個別未確認）、診療月別掲載確認できず。第6回は医科診療月別19ファイル。第4回 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177221_00003.html 、第5回 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177221_00008.html 、年度対応 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177182.html 。2017/18月別不存在とは断定せず年次優先、補間禁止。2019–24月別72か月候補、実数未取得。追加Actionsなし、研究採用HOLD、分析停止。
