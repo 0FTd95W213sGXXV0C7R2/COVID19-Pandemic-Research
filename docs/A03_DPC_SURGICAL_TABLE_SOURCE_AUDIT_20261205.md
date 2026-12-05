@@ -1165,3 +1165,8 @@ scripts/a03_dpc_archive.py（c494cf0）を追加、読み戻し一致。既存14
 ## 原本保存処理の模擬単体試験
 記録日時（JST）：2026/12/5 12:55:27
 ローカルPythonで保存処理を再現し、模擬ZIP（xl/workbook.xmlのみ、完全なExcelではない）を用いて正常保存、同一再保存、ハッシュ不一致拒否、不正ZIP拒否、異なる既存ファイル保護の5試験に成功。本番CLIそのものの統合試験ではない。既存archive_manifest.jsonの排他的生成により完了後再実行が失敗する問題が残る。公式ページ https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000188411_00037.html 再閲覧。追加Actions実行なし。原本永続保存0、統計分析停止、研究採用HOLD。
+
+
+## 原本保存の原子的公開改善
+記録日時（JST）：2026/12/5 12:56:15
+scripts/a03_dpc_archive.py を80305abに更新、読み戻し一致。一時ファイルfsync後ハードリンクで排他的公開、既存台帳は日時以外を照合して保持。ローカルで同等publish処理の新規保存、同一再実行、競合拒否、原本保持・一時ファイル清掃の4試験PASS。CLI統合試験、強制終了試験、実原本保存は未実施。ハードリンク対応FSが必要。再実行時もネット再取得する。公式出典 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000188411_00037.html 。追加Actions実行なし。研究採用HOLD、分析停止。
