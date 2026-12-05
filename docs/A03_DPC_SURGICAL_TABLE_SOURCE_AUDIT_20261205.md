@@ -280,3 +280,47 @@ MDC01は2.4～3.2MB、MDC05は3.0～3.7MB（2019～2024年度で現在確認で�
 - 2022年度DPC公式ページ：https://www.mhlw.go.jp/stf/shingi2/newpage_39119.html
 - 2023年度DPC公式ページ：https://www.mhlw.go.jp/stf/shingi2/newpage_00137.html
 - 2024年度DPC公式ページ：https://www.mhlw.go.jp/stf/shingi2/newpage_00203.html
+
+
+## 追加監査：2019年度MDC01掲載確認と年度別MDC表の網羅性
+
+追記日時（JST）：2026/12/5 12:05:12
+
+### 1. 2019年度MDC01の掲載を公式ページで確認
+令和元年度DPC退院患者調査の厚生労働省公式ページに「（８）疾患別手術別集計_MDC01［2.7MB］」が掲載されていることを確認した。したがって、2019年度MDC01表の公開所在そのものはPASSへ更新する。ただし、リンク先の直接URLは今回の取得結果から解決できなかったため、URL特定は未完了とする。ファイル名・掲載容量が確認できたことは、Excel本体を取得・解析したことを意味しない。
+
+公式ページ：https://www.mhlw.go.jp/stf/shingi2/0000196043_00004.html
+確認箇所：参考資料2（8）、MDC01［2.7MB］、MDC05［3.3MB］。
+
+### 2. 2019～2024年度のMDC01/MDC05掲載状況
+| 年度 | MDC01掲載 | MDC01直接URL | MDC05掲載 | MDC05直接URL |
+|---|---|---|---|---|
+| 2019 | PASS（2.7MB） | 未解決 | PASS（3.3MB） | PASS（既存記録） |
+| 2020 | PASS（2.8MB） | PASS | PASS（3.4MB） | PASS |
+| 2021 | PASS（3.0MB） | PASS | PASS（3.6MB） | PASS |
+| 2022 | PASS（3.2MB） | PASS | PASS（3.7MB） | PASS |
+| 2023 | PASS（2.4MB） | PASS | PASS（3.0MB） | PASS |
+| 2024 | PASS（2.5MB） | PASS | PASS（3.0MB） | PASS |
+
+2019年度以外の直接URLは既存記録に記載済み。掲載状況の確認は公式ページ上のリンク名・容量に限定し、Excel内の疾患分類・手術分類の実収載を認定しない。
+
+### 3. 2019年度ページの他の手術表も区別
+同じページには、（９）疾患別手術有無別処置1有無別集計、（１０）疾患別手術有無別処置2有無別集計、（１１）MDC別手術有無別処置2の有無別集計も別表として掲載されている。これらは（８）疾患別手術別集計とは別の統計表であり、今回のMDC01/MDC05直接URL台帳には混在させない。
+
+### 4. 判定更新
+- 2019年度MDC01表の公式掲載所在：PASS
+- 2019年度MDC01の直接URL：HOLD（未解決）
+- 2019～2024年度のMDC01/MDC05掲載存在：PASS
+- 2020～2024年度のMDC01/MDC05直接URL：PASS
+- 2019年度MDC05直接URL：既存確認PASS
+- 全年度Excel本体・SHA-256・シート構造・セル内容：未取得／未実施
+- PCI・脳梗塞の個別手術分類：HOLD
+- 統計分析：停止継続
+
+### 5. 公式出典
+- 厚生労働省・令和元年度DPC退院患者調査：https://www.mhlw.go.jp/stf/shingi2/0000196043_00004.html
+- 厚生労働省・令和2年度DPC退院患者調査：https://www.mhlw.go.jp/stf/shingi2/0000196043_00005.html
+- 厚生労働省・令和3年度DPC退院患者調査：https://www.mhlw.go.jp/stf/shingi2/0000196043_00006.html
+- 厚生労働省・令和4年度DPC退院患者調査：https://www.mhlw.go.jp/stf/shingi2/newpage_39119.html
+- 厚生労働省・令和5年度DPC退院患者調査：https://www.mhlw.go.jp/stf/shingi2/newpage_00137.html
+- 厚生労働省・令和6年度DPC退院患者調査：https://www.mhlw.go.jp/stf/shingi2/newpage_00203.html
