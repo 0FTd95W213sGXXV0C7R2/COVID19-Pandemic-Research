@@ -1215,3 +1215,8 @@ https://www.mhlw.go.jp/content/12404000/000554271.pdf p19、平成30年度（201
 ## NDB診療行為コード追加確認
 記録日時（JST）：2026/12/5 13:07:25
 公式 https://www.mhlw.go.jp/content/12400000/001707506.pdf#page=42 ：150481810/150481910 脳血栓回収術本体、150374910/150375010/150375110 冠動脈形成術3区分、150284310 高速回転式、150539310 レーザー、150443750 アブレーション、150260350 区分なし形成術。適用年度未照合、全9コード候補HOLD。加算150446570は手術件数から除外。https://shinryohoshu.mhlw.go.jp/shinryohoshu/file/info/smente240902.pdf#page=1 で2024年6月診療分から点数表区分番号空欄への訂正を確認。https://www.mhlw.go.jp/ndb/opendatasite/ で第6回診療月別医科19ファイル、第10回公費含有を確認。https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177182.html で第4～11回が2017～2024年度に対応。2017/18月別K手術未確認、第6回K手術個別リンク未確認。新規算定数0、原本未取得、追加Actionsなし、分析停止。
+
+
+## 第11回NDB回復期公開表確認
+記録日時（JST）：2026/12/5 13:08:24
+公式 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177221_00017.html にて2024年度K手術算定回数4軸（性年齢、都道府県、診療月、二次医療圏）掲載確認。手術の都道府県性年齢別患者数クロス表も掲載、患者数は公費レセプトを含まない系列。2026-09-02参考診療行為名称・点数更新。総覧 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177182.html にて第11回公開2026-06-16、第12回2025年4～6月分再掲載2026-10-16確認。2025年は別管理候補。第6回 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177221_00010.html の公開ページ確認、K手術個別リンク未確認。新規算定数0、原本未取得、追加Actionsなし、分析停止、HOLD。
