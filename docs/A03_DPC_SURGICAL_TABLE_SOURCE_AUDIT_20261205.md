@@ -1140,3 +1140,8 @@ Webリンク先はExcel本体のためWeb閲覧ツールではファイルを開
 ## 原本取得経路再試験
 記録日時（JST）：2026/12/5 12:49:27
 公式掲載ページ https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000188411_00037.html のDPC欄を再照合。定義テーブル8版の掲載容量は日付順に1334,1330,1334,1077,1084,1363,1101,1397 KBで既存台帳と一致。コンテナから公式掲載ページへのcurlは終了コード6（Could not resolve host）で失敗。Excel直接URLの新規確定なし、原本取得0、SHA-256計算0、セル比較0。掲載確認のみPASS、研究採用HOLD。統計分析停止継続。次回は別の許可済み取得経路を使用する。
+
+
+## GitHub Actions代替取得経路
+記録日時（JST）：2026/12/5 12:50:40
+最上位計画2文書を再確認。公式電子点数表ページを対象とする読み取り専用取得試験 scripts/a03_dpc_source_probe.py を追加（8643f16）。XLSX ZIP/CRC、SHA-256、サイズ、JSTを出力するが原本永続保存・セル抽出は未実装。ワークフロー .github/workflows/a03-dpc-source-probe.yml（1dcf4e8）、run 47475437701。確認時状態：[{"status":"in_progress","conclusion":null}]。実取得の成功・費用発生有無は未確認。研究採用HOLD、分析停止。
