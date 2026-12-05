@@ -1210,3 +1210,8 @@ https://www.mhlw.go.jp/content/12404000/000554271.pdf p19、平成30年度（201
 ## NDB K手術の公開表・診療行為コード補助照合
 記録日時（JST）：2026/12/5 13:06:06
 公式総覧 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177182.html 。2020/2021/2022/2023年度の第7/8/9/10回のK手術4集計軸（性年齢、都道府県、診療月、二次医療圏）計16掲載確認。各回URL末尾 0000177221_00011.html / _00012.html / _00014.html / _00016.html（同じstf/seisakunitsuite/bunya/）。月別容量431/443/458/388KB、都道府県別983/995KB/1.1MB/865KB。第10回は公費含有系列の区別が必要（分析サイト https://www.mhlw.go.jp/ndb/opendatasite/ ）。第4回解説 https://www.mhlw.go.jp/content/12400000/000711805.pdf#page=15 と第3回 https://www.mhlw.go.jp/content/12400000/000346722.pdf#page=15 でK549の150375210急性心筋梗塞、150375310不安定狭心症、150375410その他の3コード一致。2016/2017年度の確認に限定、後年継続性未確認。グラフから概数転記せず。直接Excel URL・原本・算定数未取得。DPC症例数とNDB算定回数は別指標。追加Actionsなし、研究採用HOLD、分析停止。
+
+
+## NDB診療行為コード追加確認
+記録日時（JST）：2026/12/5 13:07:25
+公式 https://www.mhlw.go.jp/content/12400000/001707506.pdf#page=42 ：150481810/150481910 脳血栓回収術本体、150374910/150375010/150375110 冠動脈形成術3区分、150284310 高速回転式、150539310 レーザー、150443750 アブレーション、150260350 区分なし形成術。適用年度未照合、全9コード候補HOLD。加算150446570は手術件数から除外。https://shinryohoshu.mhlw.go.jp/shinryohoshu/file/info/smente240902.pdf#page=1 で2024年6月診療分から点数表区分番号空欄への訂正を確認。https://www.mhlw.go.jp/ndb/opendatasite/ で第6回診療月別医科19ファイル、第10回公費含有を確認。https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177182.html で第4～11回が2017～2024年度に対応。2017/18月別K手術未確認、第6回K手術個別リンク未確認。新規算定数0、原本未取得、追加Actionsなし、分析停止。
