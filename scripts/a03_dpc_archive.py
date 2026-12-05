@@ -1,7 +1,21 @@
 """Manual-only archive of previously verified official XLSX bytes."""
-import argparse, hashlib, json, io, zipfile, urllib.request, urllib.parse
+import argparse, hashlib, json, io, zipfile, urllib.request, urllib.parse, os, tempfile
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
+
+def publish(target, data):
+    if target.exists():
+        if target.read_bytes()!=data: raise ValueError("existing file differs: "+str(target))
+        return
+    fd, tmp=tempfile.mkstemp(dir=target.parent)
+    try:
+        with os.fdopen(fd,"wb") as f:
+            f.write(data); f.flush(); os.fsync(f.fileno())
+        try: os.link(tmp,target)
+        except FileExistsError:
+            if target.read_bytes()!=data: raise ValueError("existing file differs")
+    finally:
+        os.unlink(tmp)
 
 def main():
     p=argparse.ArgumentParser()
@@ -26,11 +40,14 @@ def main():
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             if "xl/workbook.xml" not in z.namelist() or z.testzip(): raise ValueError("invalid XLSX")
         target=out/name
-        if target.exists() and target.read_bytes()!=data: raise ValueError("existing file differs")
-        if not target.exists():
-            with target.open("xb") as f: f.write(data)
+        publish(target,data)
         if hashlib.sha256(target.read_bytes()).hexdigest()!=digest: raise ValueError("readback mismatch")
         results.append(dict(url=url,file=name,bytes=len(data),sha256=digest,recorded_jst=datetime.now(timezone(timedelta(hours=9))).isoformat()))
-    with (out/"archive_manifest.json").open("x",encoding="utf-8") as f:
-        json.dump(results,f,ensure_ascii=False,indent=2)
+    manifest=out/"archive_manifest.json"
+    if manifest.exists():
+        old=json.loads(manifest.read_text(encoding="utf-8"))
+        stable=lambda rows:[{k:v for k,v in r.items() if k!="recorded_jst"} for r in rows]
+        if stable(old)!=stable(results): raise ValueError("existing manifest differs")
+    else:
+        publish(manifest,json.dumps(results,ensure_ascii=False,indent=2).encode("utf-8"))
 if __name__=="__main__": main()
