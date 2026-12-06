@@ -1,0 +1,145 @@
+{
+  "recorded_at_jst": "2026-12-06T22:45:20.700+09:00",
+  "dataset": "C05 household consumption archived API cross-table exact-observation audit",
+  "retained_primary_key": [
+    "statsDataId",
+    "tab",
+    "cat01",
+    "cat02",
+    "cat03",
+    "time"
+  ],
+  "match_status": "EXACT_VALUE_UNIT_MATCH_WITH_STATISTICAL_EQUIVALENCE_UNCONFIRMED",
+  "method": {
+    "phase1": "JPSRE v20 compare_statistical_tables completed for all 6 pairs (getMetaInfo); dimension codes must be interpreted within their table.",
+    "phase2": "21 archived GitHub JSON blob sources inspected by batch; comparison restricted to equivalent national/average population, item, employment subgroup, monthly period and unit.",
+    "phase3": "Exact raw literal value and unit comparisons for 2017-2024 monthly (96 periods) x 2 population subgroups; original table identity retained.",
+    "phase4": "JPSRE v20 independent live API spot-check (2024-12) using get_statistics across 4 IDs."
+  },
+  "table_totals": {
+    "0003168329": 7104,
+    "0003168348": 9600,
+    "0003168330": 13440,
+    "0003168511": 10752
+  },
+  "archived_file_counts": {
+    "internet": 9,
+    "specific_goods": 12,
+    "total": 21
+  },
+  "raw_archived_cells": 41376,
+  "within_table_file_duplicates": 480,
+  "within_table_unique_cells": 40896,
+  "comparisons": [
+    {
+      "left": "0003168329",
+      "right": "0003168330",
+      "population_alignment": "national=income group mean (cat01=0010)",
+      "aligned_item_codes": [
+        "0700",
+        "0730",
+        "0760",
+        "0940",
+        "1000"
+      ],
+      "observations_compared": 960,
+      "value_unit_equal": 960,
+      "value_unit_different": 0,
+      "not_found": 0,
+      "source_blobs": [
+        "0d1fbcaf5000b21127ab4f68bf207ce1e55ddd17",
+        "6fbe476c56cb1ad9050938d852e18cef782b63a2",
+        "3ecdcf987373cdde5b52f249c05be9ba096713c7"
+      ]
+    },
+    {
+      "left": "0003168329",
+      "right": "0003168511",
+      "population_alignment": "national=全国 (cat02=0010)",
+      "aligned_item_codes": [
+        "0010",
+        "0020",
+        "0030",
+        "0040",
+        "0050"
+      ],
+      "aligned_labels": [
+        "世帯数分布（抽出率調整）",
+        "集計世帯数",
+        "世帯人員",
+        "有業人員",
+        "世帯主の年齢"
+      ],
+      "observations_compared": 960,
+      "value_unit_equal": 960,
+      "value_unit_different": 0,
+      "not_found": 0,
+      "source_blobs": [
+        "0d1fbcaf5000b21127ab4f68bf207ce1e55ddd17",
+        "b1066a2e1aacaae889d02018d0009df39aed7bbf",
+        "dbb241ebaf96094f3e8f8583a68467ba2408ab06"
+      ]
+    },
+    {
+      "left": "0003168329",
+      "right": "0003168348",
+      "exact_comparison": "NO_MATCHING_ARCHIVED_AVERAGE_AGE_GROUP",
+      "notes": "Age-group saved records cover selected age categories rather than cat01=0010 mean; no zero-duplicate full semantic conclusion."
+    },
+    {
+      "left": "0003168348",
+      "right": "0003168330",
+      "exact_comparison": "NOT_APPLICABLE_WITH_CURRENT_ARCHIVED_CATEGORY_SELECTION",
+      "notes": "Age and income stratifications are not equivalent observations; unresolved semantic crosswalk."
+    },
+    {
+      "left": "0003168348",
+      "right": "0003168511",
+      "exact_comparison": "NO_SHARED_COMPARABLE_STRATA_IN_CURRENT_ARCHIVE",
+      "notes": "Age subgroup vs national region table; semantic equivalence not established."
+    },
+    {
+      "left": "0003168330",
+      "right": "0003168511",
+      "exact_comparison": "NO_SHARED_COMPARABLE_ITEMS_IN_CURRENT_ARCHIVE",
+      "notes": "Selected income Internet items differ from saved specific-goods items; do not infer absolute nonoverlap beyond scope."
+    }
+  ],
+  "confirmed_exact_value_unit_cross_table_pairs": 1920,
+  "potentially_distinct_observations_after_cross_table_linking": 38976,
+  "linkage_only": true,
+  "revised_count_adopted": false,
+  "live_api_spotcheck": {
+    "period": "2024001212",
+    "national_internet_total_yen": {
+      "0030": "31493",
+      "0040": "38091"
+    },
+    "income_average_internet_total_yen": {
+      "0030": "31493",
+      "0040": "38091"
+    },
+    "national_household_distribution_per_10000": {
+      "0030": "10000",
+      "0040": "10000"
+    },
+    "goods_household_distribution_per_10000": {
+      "0030": "10000",
+      "0040": "10000"
+    },
+    "provenance_sha256": {
+      "internet_total": "e170c5047dc6439c5eddbe0d000e4fc89ee4a0ef90a42ad8ddf3d22c9a6c0589",
+      "income_average": "c92ef9baf4ff53e70ad80c8c8250682b05ed1154b43a2051552d601604c23a9c",
+      "internet_distribution": "26a3787da8a8812b7eede3396488b6590e716f55f671da3346f06ab5265b8450",
+      "specific_goods_distribution": "1c9f341a76853cc378239cddd8e707ab34c7b2bc65d818fa8c569c3006512a20"
+    }
+  },
+  "caveats": [
+    "Live API spotcheck covers 2024-12 only; archived full-series checks are independent of live spotcheck.",
+    "Exact literal agreement is not independent authentication against official raw publication files.",
+    "Different statistical tables share codes with different meanings; never deduplicate on code alone.",
+    "All 6 table-pair metadata comparisons left statisticalEquivalence unconfirmed."
+  ],
+  "qualityState": "HOLD",
+  "analysis": "STOPPED"
+}
