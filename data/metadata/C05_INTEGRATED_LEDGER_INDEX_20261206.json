@@ -1,0 +1,147 @@
+{
+  "recorded_at_jst": "2026-12-06T22:34:25.738+09:00",
+  "scope": "C05 consolidated ledger index, not independent raw-cell recount",
+  "period": "2017-01/2024-12",
+  "rows": [
+    {
+      "id": "national",
+      "table": "0003168329",
+      "path": "data/metadata/C05_HOUSEHOLD_CONSUMPTION_NATIONAL_CONSOLIDATED_20261206.json",
+      "blobSha": "53a513fc40ba31320429bd01b07bb9cbad4c8414",
+      "recorded": "2026-12-06T21:26:38.405+09:00",
+      "summary": {
+        "unique": 7104,
+        "duplicates": 0,
+        "markers": 0,
+        "units": {
+          "1万分比": 384,
+          "世帯": 384,
+          "人": 384,
+          "歳": 192,
+          "円": 5760
+        },
+        "series": 74,
+        "completeSeries": 74
+      },
+      "qualityState": "HOLD"
+    },
+    {
+      "id": "age",
+      "table": "0003168348",
+      "path": "data/metadata/C05_HOUSEHOLD_CONSUMPTION_AGE_CONSOLIDATED_V2_20261206.json",
+      "blobSha": "5915e601676020e92758dd04b1230be05cb53882",
+      "recorded": "2026-12-06T22:33:02.325+09:00",
+      "summary": {
+        "expected": 9600,
+        "actual": 9600,
+        "unique": 9600,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": 0,
+        "markers": 0,
+        "units": {
+          "円": 8640,
+          "1万分比": 960
+        }
+      },
+      "qualityState": "HOLD"
+    },
+    {
+      "id": "income",
+      "table": "0003168330",
+      "path": "data/metadata/C05_HOUSEHOLD_CONSUMPTION_INCOME_CONSOLIDATED_20261206.json",
+      "blobSha": "23dc0ad0316bf6fccecf3ccf599595c683f430bf",
+      "recorded": "2026-12-06T21:35:20.284+09:00",
+      "summary": {
+        "expected": 13440,
+        "received": 13440,
+        "unique": 13440,
+        "duplicates": 0,
+        "missing": 0,
+        "unexpected": 0,
+        "series": 140,
+        "coverageGroups": 14,
+        "markers": 4,
+        "units": {
+          "円": 10752,
+          "1万分比": 2688
+        }
+      },
+      "qualityState": "HOLD"
+    },
+    {
+      "id": "goods",
+      "table": "0003168511",
+      "path": "data/metadata/C05_SPECIFIC_GOODS_NATIONAL_CONSOLIDATED_20261206.json",
+      "blobSha": "9d6ce2c5a143f4e195a44ee819f21a89e9013eb9",
+      "recorded": "2026-12-06T21:52:08.544+09:00",
+      "summary": {
+        "expected": 10752,
+        "unique": 10752,
+        "months": 96,
+        "codes": 57,
+        "duplicates": 0,
+        "unexpected": 0,
+        "missing": 0,
+        "unitErrors": 0,
+        "nonnumeric": 28,
+        "units": {
+          "円": 9792,
+          "1万分比": 192,
+          "世帯": 192,
+          "人": 384,
+          "歳": 192
+        }
+      },
+      "qualityState": "HOLD"
+    },
+    {
+      "id": "cpi_csv",
+      "table": null,
+      "path": "data/metadata/C05_CPI_CONSOLIDATED_20261206.json",
+      "blobSha": "2eeb39ae9fbe30a1a1dff2929913e5028f3a5926",
+      "recorded": "2026-12-06T22:01:44.217+09:00",
+      "summary": {
+        "series": 125,
+        "uniqueCodes": 124,
+        "total": 12000,
+        "nonNumeric": 0,
+        "duplicateCodes": 1,
+        "allGridsValid": true
+      },
+      "qualityState": "HOLD"
+    },
+    {
+      "id": "cpi_detail",
+      "table": "0003427113",
+      "path": "data/metadata/C05_CPI_DETAIL_CONSOLIDATED_20261206.json",
+      "blobSha": "fb0bffd5d2c60c99302de99f506de5f291603b39",
+      "recorded": "2026-12-06T22:09:54.218+09:00",
+      "summary": {
+        "expected": 5376,
+        "actual": 5268,
+        "unique": 5268,
+        "missingCount": 108
+      },
+      "qualityState": "HOLD"
+    }
+  ],
+  "household": {
+    "tableScopedCells": 40896,
+    "knownCrossTableMatches": 960,
+    "markers": 32,
+    "remainingSemanticDuplicates": "unverified"
+  },
+  "cpi": {
+    "csvCells": 12000,
+    "detailApiCells": 5268,
+    "otherAcquisitions": "not included in this index"
+  },
+  "limitations": [
+    "Existing national ledger reused; attempted duplicate creation rejected HTTP 422, no overwrite.",
+    "Counts are from verified subordinate ledgers, not a fresh raw-cell audit.",
+    "Cross-table equivalence and CPI auxiliary acquisitions require separate audit; no global unique total claimed."
+  ],
+  "qualityState": "HOLD",
+  "analysis": "STOPPED"
+}
