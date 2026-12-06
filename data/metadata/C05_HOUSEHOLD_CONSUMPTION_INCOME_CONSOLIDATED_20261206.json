@@ -23,17 +23,17 @@
   ],
   "summary": {
     "expected": 13440,
-    "received": 13920,
-    "unique": 13920,
+    "received": 13440,
+    "unique": 13440,
     "duplicates": 0,
     "missing": 0,
     "unexpected": 0,
     "series": 140,
-    "coverageGroups": 15,
+    "coverageGroups": 14,
     "markers": 4,
     "units": {
-      "円": 11232,
-      "1万分比": 2688
+      "円": 10848,
+      "1万分比": 2592
     }
   },
   "coverage": [
@@ -83,17 +83,6 @@
       "pageAudit": {
         "complete": true,
         "rows": 960
-      }
-    },
-    {
-      "income": "0190",
-      "requested": 480,
-      "received": 480,
-      "missing": 0,
-      "unexpected": 0,
-      "pageAudit": {
-        "complete": true,
-        "rows": 480
       }
     },
     {
@@ -246,5 +235,20 @@
   "errors": [],
   "markerPolicy": "Literal '-' is preserved and excluded from numerical interpretations; definition not independently confirmed",
   "qualityState": "HOLD",
-  "analysis": "STOPPED"
+  "analysis": "STOPPED",
+  "corrected_at_jst": "2026-12-06T21:35:41.915+09:00",
+  "correction": {
+    "reason": "One extra 480-cell age-stratified record was inadvertently included in the first consolidation; filtered by statsDataId=0003168330",
+    "previous_commit": "b31b6004ce43d03faba6a5e526546649f034e3ce",
+    "excluded": {
+      "source": "data/metadata/C05_HOUSEHOLD_CONSUMPTION_INCOME_CORE_A_20261206.json",
+      "reason": "contains age-stratified supplemental record, not income-stratified statistics table",
+      "statsDataId": "0003168348",
+      "ageGroup": "0190",
+      "cellCount": 480
+    }
+  },
+  "recordFilter": {
+    "statsDataId": "0003168330"
+  }
 }
