@@ -1,0 +1,824 @@
+{
+  "recordedAtJST": "2026-12-06T23:51:52.234+09:00",
+  "sources": [
+    {
+      "path": "data/metadata/p01/p01_oxcgrt_existing_archive_recheck_20261201.json",
+      "blob": "19559b7275c9f849a382aa60d351e98d5e80cb74",
+      "content": {
+        "schema": "p01_oxcgrt_existing_archive_integrity_v1",
+        "recorded_at_jst": "2026-12-01T12:10:16+09:00",
+        "dataset_scope": "JPN NAT_TOTAL only",
+        "inputs": [
+          {
+            "path": "data/policy/verified/oxcgrt_jpn_daily_indices_v1.csv",
+            "sha256": "12aae9f49f37a4a6a4be214692bf8599e0fe4dbe4765756eaccf538af91fccd2"
+          },
+          {
+            "path": "data/policy/verified/oxcgrt_jpn_compact_national_v1.csv",
+            "sha256": "ab51ad23d951dbbba4af03080973918abd4a89ec773f8835f38cd36ff2b5aab0"
+          }
+        ],
+        "expected_compact_rows": 1096,
+        "actual_compact_rows": 1096,
+        "compact_column_count": 56,
+        "index_daily_rows": 1155,
+        "indicator_names": [
+          "StringencyIndex",
+          "GovernmentResponseIndex",
+          "ContainmentHealthIndex",
+          "EconomicSupportIndex"
+        ],
+        "overlap_numeric_cells_checked": 4384,
+        "overlap_mismatches": 0,
+        "first_mismatches": [],
+        "missing_by_indicator": {
+          "StringencyIndex": 59,
+          "GovernmentResponseIndex": 59,
+          "ContainmentHealthIndex": 59,
+          "EconomicSupportIndex": 59
+        },
+        "source_attribution_license_recorded": true,
+        "limitations": "Compares two previously archived, related OxCGRT derived source extracts, not independent reconstruction from original Oxford commits. Policy code meanings, national vs subnational implementation, compliance, and causal effects are not verified here.",
+        "statistical_analysis_executed": false,
+        "new_data_downloaded": false,
+        "adoption_status": "existing conditional descriptive status unchanged"
+      }
+    },
+    {
+      "path": "data/metadata/p02/p02_figshare_v1_schema_integrity_20261201.json",
+      "blob": "dcc25dff652a699b9246cb1a91ec84b0841ae6bd",
+      "content": {
+        "schema": "p02_figshare_v1_original_schema_v1",
+        "recorded_at_jst": "2026-12-01T12:21:17+09:00",
+        "source": "https://doi.org/10.6084/m9.figshare.14658618.v1",
+        "source_path": "data/behavior/raw/covid19_japan.xlsx",
+        "source_sha256": "d89ba8080b798d26c3eb7a189d76453713c8cddea2e7612395e78a0320194f61",
+        "bytes": 731879,
+        "sheet": "covid19_japan",
+        "rows": 8225,
+        "columns": 20,
+        "unique_prefectures": 47,
+        "unique_dates": 175,
+        "start": "2020-01-06",
+        "end": "2020-06-28",
+        "duplicate_pairs": 0,
+        "complete_prefecture_date_coverage": true,
+        "fields": [
+          {
+            "name": "date",
+            "missing_cells": 0,
+            "type_counts": {
+              "datetime": 8225
+            }
+          },
+          {
+            "name": "prefectural name",
+            "missing_cells": 0,
+            "type_counts": {
+              "str": 8225
+            }
+          },
+          {
+            "name": "id",
+            "missing_cells": 0,
+            "type_counts": {
+              "int": 8225
+            }
+          },
+          {
+            "name": "time",
+            "missing_cells": 0,
+            "type_counts": {
+              "int": 8225
+            }
+          },
+          {
+            "name": "stayhome",
+            "missing_cells": 0,
+            "type_counts": {
+              "float": 8222,
+              "int": 3
+            }
+          },
+          {
+            "name": "infections",
+            "missing_cells": 0,
+            "type_counts": {
+              "int": 4998,
+              "float": 3227
+            }
+          },
+          {
+            "name": "infectons_total",
+            "missing_cells": 0,
+            "type_counts": {
+              "int": 1269,
+              "float": 6956
+            }
+          },
+          {
+            "name": "rain",
+            "missing_cells": 0,
+            "type_counts": {
+              "float": 1679,
+              "int": 6546
+            }
+          },
+          {
+            "name": "weekend",
+            "missing_cells": 0,
+            "type_counts": {
+              "int": 8225
+            }
+          },
+          {
+            "name": "emerg_start",
+            "missing_cells": 0,
+            "type_counts": {
+              "int": 8225
+            }
+          },
+          {
+            "name": "emerg_end",
+            "missing_cells": 0,
+            "type_counts": {
+              "int": 8225
+            }
+          },
+          {
+            "name": "close_start",
+            "missing_cells": 0,
+            "type_counts": {
+              "int": 8225
+            }
+          },
+          {
+            "name": "close_starta",
+            "missing_cells": 0,
+            "type_counts": {
+              "int": 8225
+            }
+          },
+          {
+            "name": "close_end",
+            "missing_cells": 0,
+            "type_counts": {
+              "int": 8225
+            }
+          },
+          {
+            "name": "emerg_start1",
+            "missing_cells": 0,
+            "type_counts": {
+              "int": 8225
+            }
+          },
+          {
+            "name": "emerg_start2",
+            "missing_cells": 0,
+            "type_counts": {
+              "int": 8225
+            }
+          },
+          {
+            "name": "emerg_end1",
+            "missing_cells": 0,
+            "type_counts": {
+              "int": 8225
+            }
+          },
+          {
+            "name": "emerg_end2",
+            "missing_cells": 0,
+            "type_counts": {
+              "int": 8225
+            }
+          },
+          {
+            "name": "emerg_end3",
+            "missing_cells": 0,
+            "type_counts": {
+              "int": 8225
+            }
+          },
+          {
+            "name": "mobilephones",
+            "missing_cells": 0,
+            "type_counts": {
+              "float": 8225
+            }
+          }
+        ],
+        "errors": [],
+        "statistical_analysis": false,
+        "source_unchanged": true,
+        "adoption": "HOLD_PENDING_MODEL_DUMMY_AND_STAYHOME_DEFINITION_REVIEW"
+      }
+    },
+    {
+      "path": "data/metadata/p02/p02_figshare_version1_vs_version2_cell_provenance_20261202.json",
+      "blob": "04ce2748c600266ef439df4aad55b4a39f98f543",
+      "content": {
+        "schema": "p02_figshare_author_dataset_versioned_byte_and_cell_provenance_v1",
+        "recorded_at_jst": "2026-12-02T15:51:28+09:00",
+        "scope": "Original source provenance only, no model/outcomes analysis",
+        "paper_published": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0252468",
+        "paper_fig5": "https://journals.plos.org/plosone/article/figure?id=10.1371/journal.pone.0252468.g005",
+        "paper_data_availability_explicitly_cites_v1": true,
+        "source_file_in_research_repository": "data/behavior/raw/covid19_japan.xlsx",
+        "repo_sha256": "d89ba8080b798d26c3eb7a189d76453713c8cddea2e7612395e78a0320194f61",
+        "repo_md5": "3d748da9f7ae0fa67402ac38aa96246d",
+        "repo_bytes": 731879,
+        "publisher_figshare_versions": {
+          "v1": {
+            "bytes": 730634,
+            "sha256": "c8b42f38e07f3943897207d01395c9548112300958da49f3821be306815d44b5",
+            "md5": "b174a38f68f17f329814a79a2bfbaab9",
+            "file_id": 28140714
+          },
+          "v2": {
+            "bytes": 731879,
+            "sha256": "d89ba8080b798d26c3eb7a189d76453713c8cddea2e7612395e78a0320194f61",
+            "md5": "3d748da9f7ae0fa67402ac38aa96246d",
+            "file_id": 28166295
+          }
+        },
+        "repo_byte_identical_to_official_figshare_v1": false,
+        "repo_byte_identical_to_official_figshare_v2": true,
+        "version1_vs_version2_raw_bytes_identical": false,
+        "version_1": {
+          "tabs": [
+            "covid19_japan"
+          ],
+          "header": [
+            "date",
+            "prefectural name",
+            "id",
+            "time",
+            "volantary",
+            "infec",
+            "infec_total",
+            "rain",
+            "weekend",
+            "emerg_start",
+            "emerg_end",
+            "close_start",
+            "close_starta",
+            "close_end",
+            "emerg_start1",
+            "emerg_start2",
+            "emerg_end1",
+            "emerg_end2",
+            "emerg_end3",
+            "mobilephones"
+          ],
+          "keyable": true,
+          "row_count": 8225,
+          "dupes": []
+        },
+        "version_2": {
+          "tabs": [
+            "covid19_japan"
+          ],
+          "header": [
+            "date",
+            "prefectural name",
+            "id",
+            "time",
+            "stayhome",
+            "infections",
+            "infectons_total",
+            "rain",
+            "weekend",
+            "emerg_start",
+            "emerg_end",
+            "close_start",
+            "close_starta",
+            "close_end",
+            "emerg_start1",
+            "emerg_start2",
+            "emerg_end1",
+            "emerg_end2",
+            "emerg_end3",
+            "mobilephones"
+          ],
+          "keyable": true,
+          "row_count": 8225,
+          "dupes": []
+        },
+        "cross_version_rows": {
+          "matching_date_prefecture_keys": 8225,
+          "v1_only_keys": 0,
+          "v2_only_keys": 0,
+          "v1_only_key_examples": [],
+          "v2_only_key_examples": [],
+          "shared_field_count": 17,
+          "v1_only_fields": [
+            "infec",
+            "infec_total",
+            "volantary"
+          ],
+          "v2_only_fields": [
+            "infections",
+            "infectons_total",
+            "stayhome"
+          ],
+          "different_shared_cells": 0,
+          "different_date_prefecture_rows": 0,
+          "different_cells_by_column": {},
+          "different_policy_cells_by_column": {},
+          "different_rows_by_prefecture": {},
+          "first_30_changed_row_examples": [],
+          "renamed_fields_v1_to_v2": [
+            {
+              "version1_header": "volantary",
+              "version2_header": "stayhome",
+              "common_prefecture_dates_compared": 8225,
+              "unequal_values": 0,
+              "all_original_cell_values_equal": true
+            },
+            {
+              "version1_header": "infec",
+              "version2_header": "infections",
+              "common_prefecture_dates_compared": 8225,
+              "unequal_values": 0,
+              "all_original_cell_values_equal": true
+            },
+            {
+              "version1_header": "infec_total",
+              "version2_header": "infectons_total",
+              "common_prefecture_dates_compared": 8225,
+              "unequal_values": 0,
+              "all_original_cell_values_equal": true
+            }
+          ],
+          "all_20_logically_corresponding_source_fields_identical_on_all_8225_rows": true,
+          "values_all_20_columns_equal_under_exact_3_field_rename": true
+        },
+        "kyoto_source_fields": {
+          "v1": {
+            "emerg_end": {
+              "row_count": 175,
+              "transition_dates": [
+                "2020-05-15"
+              ],
+              "first_one": "2020-05-15",
+              "values_2020_05_14_to_2020_05_22": {
+                "2020-05-14": 0,
+                "2020-05-15": 1,
+                "2020-05-16": 1,
+                "2020-05-17": 1,
+                "2020-05-18": 1,
+                "2020-05-19": 1,
+                "2020-05-20": 1,
+                "2020-05-21": 1,
+                "2020-05-22": 1
+              }
+            },
+            "close_end": {
+              "row_count": 175,
+              "transition_dates": [
+                "2020-06-01"
+              ],
+              "first_one": "2020-06-01",
+              "values_2020_05_14_to_2020_05_22": null
+            }
+          },
+          "v2": {
+            "emerg_end": {
+              "row_count": 175,
+              "transition_dates": [
+                "2020-05-15"
+              ],
+              "first_one": "2020-05-15",
+              "values_2020_05_14_to_2020_05_22": {
+                "2020-05-14": 0,
+                "2020-05-15": 1,
+                "2020-05-16": 1,
+                "2020-05-17": 1,
+                "2020-05-18": 1,
+                "2020-05-19": 1,
+                "2020-05-20": 1,
+                "2020-05-21": 1,
+                "2020-05-22": 1
+              }
+            },
+            "close_end": {
+              "row_count": 175,
+              "transition_dates": [
+                "2020-06-01"
+              ],
+              "first_one": "2020-06-01",
+              "values_2020_05_14_to_2020_05_22": null
+            }
+          }
+        },
+        "policy_and_analysis_gates": {
+          "source_v1_in_paper_and_v2_in_repo_must_be_distinguished": true,
+          "original_repo_workbook_modified": false,
+          "official_downloaded_source_files_committed": false,
+          "author_exact_figure5_all_47_matches": false,
+          "policy_effects_computed": false,
+          "cross_domain_join_performed": false,
+          "statistical_analysis_performed": false,
+          "no_missing_value_imputation": true
+        },
+        "source_citations": {
+          "original_paper": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0252468",
+          "original_paper_fig5": "https://journals.plos.org/plosone/article/figure?id=10.1371/journal.pone.0252468.g005",
+          "figshare_version1": "https://doi.org/10.6084/m9.figshare.14658618.v1",
+          "figshare_version2": "https://doi.org/10.6084/m9.figshare.14658618.v2",
+          "figshare_api_v1": "https://api.figshare.com/v2/articles/14658618/versions/1",
+          "figshare_api_v2": "https://api.figshare.com/v2/articles/14658618/versions/2"
+        },
+        "status": "EXACT_OFFICIAL_V2_BYTE_MATCH_AND_OFFICIAL_V1_V2_CELL_DIFF_QA"
+      }
+    },
+    {
+      "path": "data/metadata/p03/p03_nakamoto_2022_did_table2_20261201.csv",
+      "blob": "3e87c42e8a1d6f2ee231ff272ead07e2fb3fc501",
+      "content": {
+        "physicalLines": 13,
+        "header": "paper_id,treated_prefecture,comparator_prefecture,published_estimate_percent,ci95_lower_percent,ci95_upper_percent,reported_p_value,window,original_outcome,numeric_interpretation,source,source_locator,visual_pdf_review,research_adoption,recorded_at_jst",
+        "relevant": []
+      }
+    },
+    {
+      "path": "data/metadata/p03/p03_japan_policy_effect_primary_papers_20261201.csv",
+      "blob": "bd8042854a241ece9cd9f9eaa42f9126d2af633d",
+      "content": {
+        "physicalLines": 5,
+        "header": "paper_id,doi,publication,evidence_class,observed_measure,data_provider,geography,observation_period,design,treatment,comparison,estimate_description,effect_value,effect_unit,ci95_lower,ci95_upper,source_locator,confounders_and_adjustments,limitations,estimate_status,full_text_url,recorded_at_jst",
+        "relevant": []
+      }
+    },
+    {
+      "path": "data/metadata/research_management/B01_B03_MEDICAL_ETHICS_EVIDENCE_GATES_20261205.json",
+      "blob": "6442523ba52e9478ad2f9c13c63275f776b526dd",
+      "content": {
+        "schema": "B01_B03_EVIDENCE_AND_DENOMINATOR_GATE_V1",
+        "recorded_at_jst": "2026-12-05T01:10:43+09:00",
+        "main_plan": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/README.md",
+        "schedule_target": "2026-12-07 B01-B03; completed as next sequential project stage",
+        "observation_count": 21,
+        "domains": [
+          "B01",
+          "B02",
+          "B03"
+        ],
+        "quantitative_rule": "No new inferential statistical analysis; published values and arithmetic QA only; no causal claim, nationwide extrapolation, or treating guidance as actual implementation",
+        "special_gates": {
+          "B01": "JNA 2024 survey = 2023 fiscal-year turnover (11.3%); JNA 2025 survey = 2024 fiscal-year turnover (11.0%). Existing 32 quality checks: 26 pass and 6 fail; denominators unresolved. Total hospital respondents vs valid outcome respondents differ.",
+          "B02": "2025 paper DOI10.2512/jspm.20.171 reports March respondents 174 in body but n=173 in Table 1. Multi-select answers 'family visits all prohibited': 33/53 both displayed as 6% despite 33/169 and 53/257 differing substantially; cannot treat printed 6% as percentage of hospitals. Staffing perception is not patient-measured quality.",
+          "B03": "Norisue 3191 distribution versus 3192 subgroup sum, and 1520 total versus implied Table1 1541 discrepancy unresolved. Mori 27/50 facilities; ECMO restriction 10/26, MV restriction 5/27, ethics consultations 5/27. Normative proposals and observational practice separate."
+        },
+        "retrieval": {
+          "Sider_Scholar_OpenAlex": {
+            "B01": {
+              "result_id": "c53c6c39-c1f0-400e-9162-ea2a498da096",
+              "found": 12
+            },
+            "B02": {
+              "result_id": "836c4851-c158-4471-a226-fa81fbf51d59",
+              "found": 12
+            },
+            "B03": {
+              "result_id": "b08c7650-d71c-4131-9550-8c2fb77724ab",
+              "found": 12
+            },
+            "note": "36 metadata candidates include foreign studies, preprints, and off-topic literature; not 36 accepted full texts. Sider Scholar search creates source result IDs."
+          },
+          "JPSRE_v19": {
+            "scope": "e-Stat medical facility survey statsCode 00450021, surveyYears 2023",
+            "page": "1-6/14",
+            "status": "CATALOG_ONLY",
+            "sha256": "46b94151b9e592b19c3ec0a62d22d2ecc32603d9ff4f50e0f37fceff08d6b163"
+          },
+          "JPSRE_v20": {
+            "scope": "e-Stat physicians/dentists/pharmacists statsCode 00450026 surveyYears 2024",
+            "page": "1-6/6",
+            "status": "CATALOG_COMPLETE; NO CSV BYTES",
+            "sha256": "28983c9d9f0bd49276b9cfa6213bec2c0458b55135e8ba98a2fa917388d4e555"
+          },
+          "JPSRE_v21_PDF_Experiment": {
+            "fixed_source": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040156095&fileKind=2",
+            "bytes": 306986,
+            "sha256": "b43b9664442e6435c2244088b62b84a6c7f3036dd63aae94c2230ded992738bb",
+            "status": "FIXED_UNRELATED_JAN_2024_VITAL_STATISTICS_PRELIMINARY_PDF_NOT_NUMERIC_B01_B03_SOURCE"
+          }
+        },
+        "records": [
+          {
+            "id": "B01-01",
+            "domain": "B01",
+            "claim": "正規雇用看護職員離職率",
+            "period": "2023年度",
+            "source": "2024年病院看護実態調査（日本看護協会）",
+            "reported": "11.3",
+            "unit": "%",
+            "denominator_scope": "回答病院・2023年度離職率",
+            "url": "https://www.nurse.or.jp/nursing/assets/101.pdf",
+            "evidence_status": "PUBLIC_PRIMARY_REPORT_VERIFIED",
+            "interpretation_and_hold": "2024年は調査名称。離職率の対象年度は2023年度。全医療従事者の離職率ではない。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B01-02",
+            "domain": "B01",
+            "claim": "正規雇用看護職員離職率",
+            "period": "2024年度",
+            "source": "2025年病院看護実態調査（日本看護協会）",
+            "reported": "11.0",
+            "unit": "%",
+            "denominator_scope": "回答病院・2024年度離職率",
+            "url": "https://www.nurse.or.jp/nursing/assets/102.pdf",
+            "evidence_status": "PUBLIC_PRIMARY_REPORT_VERIFIED",
+            "interpretation_and_hold": "2025年は調査名称。離職率の対象年度は2024年度。2023年度と回答病院が必ずしも同一ではない。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B01-03",
+            "domain": "B01",
+            "claim": "看護職離職率の原票照合",
+            "period": "2017〜2025年調査ファイル",
+            "source": "旧GitHub source hash 19件・比率32件",
+            "reported": "6/32",
+            "unit": "一致しない項目数/照合件数",
+            "denominator_scope": "日本看護協会PDF、学術論文HTMLに基づく内部監査",
+            "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/data/audits/rebuild_2026/healthcare_worker_20261127/healthcare_worker_quality_audit.json",
+            "evidence_status": "INTERNAL_AUDIT_FAILS_SIX_UNRESOLVED",
+            "interpretation_and_hold": "32件中26件PASS/6件FAIL。5件が既卒採用者離職率、1件がCOVID差別経験割合。原表誤植と断定せず、分母除外・四捨五入方法を再確認。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B01-04",
+            "domain": "B01",
+            "claim": "病院調査の回答単位",
+            "period": "2024年調査（2023年度離職率）",
+            "source": "日本看護協会",
+            "reported": "3417",
+            "unit": "回答病院数",
+            "denominator_scope": "全回答数（個別設問の有効回答数とは別）",
+            "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/data/audits/rebuild_2026/healthcare_worker_20261127/healthcare_worker_quality_audit.json",
+            "evidence_status": "EXISTING_PRIMARY_AUDIT",
+            "interpretation_and_hold": "離職率の有効回答病院数は報告書の集計表で別途確認が必要。分母に一律3417を用いない。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B01-05",
+            "domain": "B01",
+            "claim": "病院調査の回答単位",
+            "period": "2025年調査（2024年度離職率）",
+            "source": "日本看護協会",
+            "reported": "3502",
+            "unit": "回答病院数",
+            "denominator_scope": "全回答数（離職率設問の有効回答数は別）",
+            "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/data/audits/rebuild_2026/healthcare_worker_20261127/healthcare_worker_quality_audit.json",
+            "evidence_status": "EXISTING_PRIMARY_AUDIT",
+            "interpretation_and_hold": "2024年度正規雇用離職率の有効回答は別表で3440病院。全回答3502病院と区別。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B01-06",
+            "domain": "B01",
+            "claim": "医師数の全国・都道府県公式出典を特定",
+            "period": "2024年暦年",
+            "source": "JPSRE v20 e-Stat 00450026 dataset 000001472562",
+            "reported": "000040383754",
+            "unit": "statInfId",
+            "denominator_scope": "医師数 主たる従業地都道府県 2024年公表表（元CSV未取得）",
+            "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040383754&fileKind=1",
+            "evidence_status": "OFFICIAL_CATALOG_ONLY",
+            "interpretation_and_hold": "医師の人数であり勤務時間・感染数・看護師数・欠勤率ではない。公式CSV未取得・47都道府県和未確認。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B01-07",
+            "domain": "B01",
+            "claim": "終末期看護の現場経験",
+            "period": "2023年1〜8月",
+            "source": "Nishiguchiほか質的研究の既存監査",
+            "reported": "10",
+            "unit": "面接看護師数",
+            "denominator_scope": "日本国内高度医療機関1施設",
+            "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/data/processed/rebuild_2026/healthcare_workers/eolc_nursing_experience_evidence_extract_20261125.csv",
+            "evidence_status": "PREVIOUS_FULLTEXT_EXTRACT_ONLY",
+            "interpretation_and_hold": "355コード・32サブカテゴリー・12カテゴリーは参加者数や全国頻度ではない。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B02-01",
+            "domain": "B02",
+            "claim": "緩和ケア病棟調査の対象と回答",
+            "period": "2021年3月",
+            "source": "日本ホスピス緩和ケア協会の会員病棟調査（2025年論文）",
+            "reported": "174/376",
+            "unit": "回答/調査対象病棟",
+            "denominator_scope": "Methods/Results本文の回答数",
+            "url": "https://doi.org/10.2512/jspm.20.171",
+            "evidence_status": "PUBLISHER_HTML_VERIFIED_DENOMINATOR_CONFLICT",
+            "interpretation_and_hold": "本文174回答・表1でn=173。1件差の理由不明、推定補正禁止。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B02-02",
+            "domain": "B02",
+            "claim": "緩和ケア病棟調査の対象と回答",
+            "period": "2021年11月",
+            "source": "同上",
+            "reported": "260/381",
+            "unit": "回答/調査対象病棟",
+            "denominator_scope": "Methods/Results",
+            "url": "https://doi.org/10.2512/jspm.20.171",
+            "evidence_status": "PUBLISHER_HTML_VERIFIED",
+            "interpretation_and_hold": "3月と11月の病棟同一性・脱落は未追跡、縦断パネルではない。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B02-03",
+            "domain": "B02",
+            "claim": "緩和ケア病棟の面会制限",
+            "period": "2021年3月",
+            "source": "同上",
+            "reported": "169/173 (98%)",
+            "unit": "施設回答数/表1回答数",
+            "denominator_scope": "表1面会制限を行った",
+            "url": "https://doi.org/10.2512/jspm.20.171",
+            "evidence_status": "PUBLISHER_HTML_VERIFIED",
+            "interpretation_and_hold": "会員緩和ケア病棟の回答施設。日本の全病院の実施率ではない。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B02-04",
+            "domain": "B02",
+            "claim": "緩和ケア病棟の面会制限",
+            "period": "2021年11月",
+            "source": "同上",
+            "reported": "257/260 (99%)",
+            "unit": "施設回答数/表1回答数",
+            "denominator_scope": "表1面会制限を行った",
+            "url": "https://doi.org/10.2512/jspm.20.171",
+            "evidence_status": "PUBLISHER_HTML_VERIFIED",
+            "interpretation_and_hold": "3月と11月の単純差に因果性や政策効果を付与しない。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B02-05",
+            "domain": "B02",
+            "claim": "家族面会の全面制限と多重回答百分率",
+            "period": "2021年3月/11月",
+            "source": "同上",
+            "reported": "33 (印刷6%) / 53 (印刷6%)",
+            "unit": "施設数と複数回答内の割合が混在",
+            "denominator_scope": "表1『家族等の面会をすべて制限した』",
+            "url": "https://doi.org/10.2512/jspm.20.171",
+            "evidence_status": "PUBLISHED_PERCENT_DENOMINATOR_HOLD",
+            "interpretation_and_hold": "33/169=19.5%、53/257=20.6%で原表6%と異なる。表の割合は選択肢の合計等が分母と思われるが確証なし。印刷6%を病棟割合として採択しない。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B02-06",
+            "domain": "B02",
+            "claim": "ケアの質が大きく低下したとの職員認識",
+            "period": "2021年3月/11月",
+            "source": "同上",
+            "reported": "58/173 (34%) / 60/260 (23%)",
+            "unit": "スタッフが回答した病棟数",
+            "denominator_scope": "表1ケアの質に関する意識",
+            "url": "https://doi.org/10.2512/jspm.20.171",
+            "evidence_status": "PUBLISHER_HTML_VERIFIED",
+            "interpretation_and_hold": "患者本人や遺族が実際に低下を測定した割合ではない。観察アウトカムと認識を区別。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B02-07",
+            "domain": "B02",
+            "claim": "終末期患者の面会を許した施設",
+            "period": "2021年6〜7月",
+            "source": "クリティカルケア看護師・感染管理者WEB調査",
+            "reported": "24 (29.3%)",
+            "unit": "面会実施施設数と研究報告割合",
+            "denominator_scope": "救急・集中治療領域、調査時点",
+            "url": "https://doi.org/10.11153/jaccn.18.0_81",
+            "evidence_status": "JSTAGE_ABSTRACT_VERIFIED",
+            "interpretation_and_hold": "看護師181人・感染管理者94人が回答。24施設と面会割合29.3%を全国全施設へ外挿禁止。死亡宣告立ち会い20施設(29.9%)は分母異なる。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B03-01",
+            "domain": "B03",
+            "claim": "2020年配分倫理提言の存在",
+            "period": "2020年",
+            "source": "日本集中治療医学会臨床倫理委員会",
+            "reported": "2020-11-01",
+            "unit": "公表日",
+            "denominator_scope": "学会提言・規範文書",
+            "url": "https://doi.org/10.3918/jsicm.27_509",
+            "evidence_status": "PREVIOUS_PRIMARY_FULLTEXT_AUDIT",
+            "interpretation_and_hold": "提言の存在は医療現場での実施率ではなく、法的義務/全国統一ルールを自動的に意味しない。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B03-02",
+            "domain": "B03",
+            "claim": "人工呼吸器配分に関する有志提言",
+            "period": "2020年",
+            "source": "生命・医療倫理研究会有志",
+            "reported": "2020-03-30",
+            "unit": "提言日",
+            "denominator_scope": "非拘束的提案・改訂あり",
+            "url": "https://square.umin.ac.jp/biomedicalethics/activities/ventilator_allocation.html",
+            "evidence_status": "PREVIOUS_PRIMARY_FULLTEXT_AUDIT",
+            "interpretation_and_hold": "調達努力・患者意向・多職種協議・記録・差別防止と再配分の争点。社会的合意済み制度とみなさない。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B03-03",
+            "domain": "B03",
+            "claim": "人工呼吸器優先原則への賛否調査",
+            "period": "2021年刊行",
+            "source": "Norisueほか CH​EST",
+            "reported": "1520",
+            "unit": "回答者数",
+            "denominator_scope": "2病院職員等を含む意識調査",
+            "url": "https://doi.org/10.1016/j.chest.2021.01.015",
+            "evidence_status": "PREVIOUS_FULLTEXT_EXTRACTION_DENOMINATOR_HOLD",
+            "interpretation_and_hold": "本文全配布3191・群別配布合計3192の1件差。Table1群別構成比と回答1520件にも21件の差があり未解決。実際のトリアージ率ではない。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B03-04",
+            "domain": "B03",
+            "claim": "ICU意思決定の質的研究",
+            "period": "2022年2〜4月面接、2023年刊行",
+            "source": "Ishizakiほか",
+            "reported": "3 physicians + 10 nurses",
+            "unit": "面接参加者数",
+            "denominator_scope": "国内三次医療機関1施設",
+            "url": "https://doi.org/10.1177/10497323231201026",
+            "evidence_status": "PREVIOUS_FULLTEXT_EXTRACTION_G4_HOLD",
+            "interpretation_and_hold": "ICU入室・人工呼吸器と意思決定の質的研究。調査先施設はCOVID ECMO未実施。全国の配分頻度と異なる。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B03-05",
+            "domain": "B03",
+            "claim": "ECMO人工呼吸器配分に関する施設調査",
+            "period": "2020〜2023年の実践を2025年回顧調査、2026年刊行",
+            "source": "Moriほか BMC Medical Ethics",
+            "reported": "27/50 (54%)",
+            "unit": "回答センター/調査対象センター",
+            "denominator_scope": "国内高度救命救急センターの指定医師",
+            "url": "https://doi.org/10.1186/s12910-026-01442-2",
+            "evidence_status": "PUBLISHER_FULLTEXT_AND_PREVIOUS_AUDIT",
+            "interpretation_and_hold": "回答施設のみの後ろ向き標本。2020〜2023年の施設全体の運用を悉皆で確認したものではない。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B03-06",
+            "domain": "B03",
+            "claim": "ECMO適応制限の報告",
+            "period": "2020〜2023年（回顧）",
+            "source": "Moriほか",
+            "reported": "10/26 (38.5%)",
+            "unit": "ECMO使用経験施設内の報告施設",
+            "denominator_scope": "同研究",
+            "url": "https://doi.org/10.1186/s12910-026-01442-2",
+            "evidence_status": "PUBLISHER_FULLTEXT_AND_PREVIOUS_AUDIT",
+            "interpretation_and_hold": "人工呼吸器適応制限5/27、倫理相談5/27、ECMO治療早期中止5/27は別設問・別分母。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          },
+          {
+            "id": "B03-07",
+            "domain": "B03",
+            "claim": "資源配分における倫理相談",
+            "period": "2020〜2023年（回顧）",
+            "source": "Moriほか",
+            "reported": "5/27 (18.5%)",
+            "unit": "倫理相談利用を回答した施設/27施設",
+            "denominator_scope": "同研究",
+            "url": "https://doi.org/10.1186/s12910-026-01442-2",
+            "evidence_status": "PUBLISHER_FULLTEXT_AND_PREVIOUS_AUDIT",
+            "interpretation_and_hold": "倫理支援の有効性・患者権利への影響を検証した数値ではない。",
+            "recorded_at_jst": "2026-12-05T01:10:43+09:00"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/metadata/research_management/G01_X01_27_DOMAIN_CROSSWALK_20261205.csv",
+      "blob": "a8847351452dde5392a9a4336d021304cb324fa4",
+      "content": {
+        "physicalLines": 13,
+        "header": "domains,area,benefit_question,burden_question,distribution_and_confounding,hold,recorded_at_jst",
+        "relevant": [
+          "\"E00/H01/H02\",\"感染・健康・自殺\",\"重症化予防・生命\",\"COVID死、全死因、メンタル負担\",\"年齢性別、人口改訂、検査率、所得、変異株\",\"共通の標準化分母が未統一\",\"2026-12-05T09:05:48+09:00\"",
+          "\"B01/B02/B03\",\"患者と医療従事者\",\"感染防御・救命\",\"面会・自律・労働保護\",\"職種、病棟、患者状態、回答率\",\"面会本文174表173不一致\",\"2026-12-05T09:05:48+09:00\""
+        ]
+      }
+    }
+  ],
+  "method": "Existing audit readback; CSV physical lines only, not observation counts; no new acquisition or adoption",
+  "adoption": "HOLD",
+  "analysis": "STOPPED"
+}
