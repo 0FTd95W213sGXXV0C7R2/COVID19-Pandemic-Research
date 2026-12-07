@@ -55,6 +55,7 @@ jobs:
         run: |
           git config user.name 'research-audit[bot]'
           git config user.email 'research-audit@users.noreply.github.com'
-          git add data/raw/e00/idwr/20261207 data/audits/E00_IDWR_READBACK_20261207.json
+          git add -f -- data/raw/e00/idwr/20261207/2023-52-teiten-tougai.csv data/raw/e00/idwr/20261207/2024-52-teiten-tougai.csv
+          git add -- data/audits/E00_IDWR_READBACK_20261207.json
           git diff --cached --quiet || git commit -m 'Archive hash-verified IDWR originals and coverage audit'
           git push origin HEAD:main
