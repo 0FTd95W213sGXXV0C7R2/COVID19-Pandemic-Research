@@ -1,0 +1,27 @@
+name: H01 healthy-life prefecture source PDF vector-layout audit
+on:
+  push:
+    paths:
+      - '.github/workflows/h01-healthy-life-prefecture-vector-probe-20261207.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prefecture-vector-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install bounded PDF vector text parser
+        run: python -m pip install --disable-pip-version-check 'pymupdf==1.26.4'
+      - name: Inspect original PDF glyph coordinates for prefecture values
+        run: python scripts/h01_healthy_life_prefecture_layout_probe_20261207.py
+      - name: Preserve read-only layout audit
+        run: |
+          git config user.name 'research-source-audit[bot]'
+          git config user.email 'research-source-audit@users.noreply.github.com'
+          git add data/audits/H01_HEALTHY_LIFE_PREFECTURE_VECTOR_LAYOUT_PROBE_20261207.json
+          git diff --cached --quiet || git commit -m 'Audit healthy-life prefecture graphic word coordinates without OCR'
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
