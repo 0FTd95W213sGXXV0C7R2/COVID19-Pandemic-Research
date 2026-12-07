@@ -1,0 +1,69 @@
+name: A05 December 2021 original date audit
+on:
+  push:
+    paths:
+      - '.github/workflows/a05-dec2021-date-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect existing archived workbook
+        run: |
+          python - <<'PY'
+          import zipfile,io,pathlib,hashlib,json,datetime,re,xml.etree.ElementTree as ET
+          archive=pathlib.Path('data/raw/a05/monthly/historical/mhlw-a05-historical-46361977220.zip')
+          with zipfile.ZipFile(archive) as z:
+              names=[n for n in z.namelist() if n.endswith('2021-12/01.xlsx')]
+              assert len(names)==1,names
+              raw=z.read(names[0])
+          ns={'m':'http://schemas.openxmlformats.org/spreadsheetml/2006/main','r':'http://schemas.openxmlformats.org/officeDocument/2006/relationships'}
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              wb=ET.fromstring(z.read('xl/workbook.xml'))
+              sheet=next(s for s in wb.findall('.//m:sheet',ns) if s.attrib['name']=='都道府県別にみた施設数及び病床数')
+              rid=sheet.attrib['{'+ns['r']+'}id']
+              rel=ET.fromstring(z.read('xl/_rels/workbook.xml.rels'))
+              target=next(x.attrib['Target'] for x in rel if x.attrib['Id']==rid)
+              target=target.lstrip('/') if target.startswith('/') else 'xl/'+target
+              root=ET.fromstring(z.read(target))
+              shared=[]
+              if 'xl/sharedStrings.xml' in z.namelist():
+                  shared=[''.join(x.itertext()) for x in ET.fromstring(z.read('xl/sharedStrings.xml'))]
+              cells=[]
+              for c in root.findall('.//m:c',ns):
+                  v=c.find('m:v',ns)
+                  val=shared[int(v.text)] if v is not None and c.attrib.get('t')=='s' else ''.join(c.itertext())
+                  if re.search(r'令和[３3]年|2021年|12月末',val): cells.append([c.attrib.get('r'),val])
+              import posixpath
+              related=[]
+              pending=[target]
+              seen=set()
+              while pending:
+                  part=pending.pop()
+                  if part in seen: continue
+                  seen.add(part)
+                  relpath=posixpath.join(posixpath.dirname(part),'_rels',posixpath.basename(part)+'.rels')
+                  if relpath not in z.namelist(): continue
+                  for x in ET.fromstring(z.read(relpath)):
+                      if x.attrib.get('TargetMode')=='External': continue
+                      t=x.attrib['Target']
+                      t=t.lstrip('/') if t.startswith('/') else posixpath.normpath(posixpath.join(posixpath.dirname(part),t))
+                      if t in z.namelist() and t.endswith(('.xml','.vml')):
+                          related.append({'part':t,'text':''.join(ET.fromstring(z.read(t)).itertext())[:20000]})
+                          pending.append(t)
+              report={'recordedAtJST':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'archive':str(archive),'member':names[0],'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'sheetPart':target,'dateCells':cells,'mergedRanges':[x.attrib for x in root.findall('.//m:mergeCell',ns)],'headerFooter':[''.join(x.itertext()) for x in root.findall('.//m:headerFooter',ns)],'relatedParts':related,'adoption':'HOLD','analysis':'STOPPED'}
+          p=pathlib.Path('data/audits/A05_202112_ORIGINAL_XML_DATE_20261207.json')
+          p.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+          print(json.dumps(report,ensure_ascii=False))
+          PY
+      - name: Save audit
+        run: |
+          git config user.name 'research-audit[bot]'
+          git config user.email 'research-audit@users.noreply.github.com'
+          git add data/audits/A05_202112_ORIGINAL_XML_DATE_20261207.json
+          git diff --cached --quiet || git commit -m 'Audit original December 2021 workbook XML date evidence'
+          git push origin HEAD:main
