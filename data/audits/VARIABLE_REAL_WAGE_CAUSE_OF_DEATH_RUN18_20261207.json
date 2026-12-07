@@ -1,0 +1,83 @@
+{
+  "id": "VARIABLE_REAL_WAGE_CAUSE_OF_DEATH_RUN18_20261207",
+  "recorded_at_jst": "2026-12-07T18:21:15.354+09:00",
+  "source_register_before": {
+    "path": "data/metadata/RESEARCH_VARIABLE_ACQUISITION_REGISTER_20261207.csv",
+    "blob_sha": "1709e8ebff2d9c57c1438460c9035d38ed03248f"
+  },
+  "branch_specific_evidence": {
+    "branch": "audit/employment-wage-c13",
+    "source_manifest": {
+      "path": "data/audits/rebuild_2026/employment_wage_c13/source_manifest.json",
+      "blob_sha": "ea3bc0997e9a3efa975680871296a4264b999f6a"
+    },
+    "quality_audit": {
+      "path": "data/audits/rebuild_2026/employment_wage_c13/quality_audit.json",
+      "blob_sha": "f898b519da7d8eac8a225adf80b9d183f89ae80b"
+    },
+    "wage_index_source": {
+      "official_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032189777&fileKind=1",
+      "original_sha256": "6b3c6cf3dc54df118b56e67766a3511dbad0cfdc9d3735559d4f6af84ae5e5cd",
+      "bytes": 16653823,
+      "original_file_in_repository_verified": false,
+      "source_archive_original_acquired_in_prior_audit": true
+    },
+    "coverage": [
+      {
+        "source": "wage_index.csv",
+        "frequency": "month",
+        "adjustment": "unconfirmed",
+        "rows": 384,
+        "periods": 96
+      },
+      {
+        "source": "wage_index.csv",
+        "frequency": "year",
+        "adjustment": "unconfirmed",
+        "rows": 32,
+        "periods": 8
+      }
+    ],
+    "limitations": [
+      "monthly and yearly coverage counts are old audit counts, not new row-by-row extraction",
+      "wage type and base year unresolved",
+      "no independently rechecked wage_index.csv numeric values",
+      "file not found by path inventory on 17 branches; source manifest is preserved"
+    ]
+  },
+  "cause_specific_mortality": {
+    "source": {
+      "path": "A3_MORTALITY_SOURCE_AUDIT.md",
+      "blob_sha": "ad0f8e3e02646ecb867ba6dcb0e866a33ce039f0"
+    },
+    "annual_covid_underlying_cause_deaths_documented": [
+      {
+        "year": 2020,
+        "count": 3466
+      },
+      {
+        "year": 2021,
+        "count": 16766
+      },
+      {
+        "year": 2022,
+        "count": 47638
+      },
+      {
+        "year": 2023,
+        "count": 38086
+      }
+    ],
+    "official_url": "https://www.e-stat.go.jp/dbview?sid=0003411700",
+    "note": "Four year totals preserved in prior A3 source-audit prose. Main H01-2 cause-specific all-cause taxonomy and cause-specific raw numeric series not verified; do not upgrade H01-2 or H01-5 through H01-8. Differences between historical preliminary and annual final COVID tallies noted in existing A3 audit."
+  },
+  "classification_change": {
+    "id": "C02-12",
+    "from": "証拠リンクなし・保存不明",
+    "to": "記録ファイル実在・データ保存未確認",
+    "assert_direct_values_available": false
+  },
+  "other_changes": 0,
+  "formal_adoption": "HOLD",
+  "statistical_analysis": "STOPPED"
+}
