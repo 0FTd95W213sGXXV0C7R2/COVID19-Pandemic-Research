@@ -1,0 +1,57 @@
+name: C02 committed originals independent audit
+on:
+  push:
+    paths:
+      - '.github/workflows/c02-independent-readback.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify committed bytes and profile CSV and PDF
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,csv,json,datetime,collections,re,subprocess
+          root=pathlib.Path('data/raw/c02/recovery/20261207')
+          expected={'000040533689.pdf':(22463239,'35d124fc8ee7b9894c5af7444381722ffdf6bd5462432207f34fb861fb238be1'),'000032189776.csv':(21026739,'f47ee7e36bc158354870350ba8d9543e47257c3bd2532d260d4469093da027d1')}
+          results={}
+          for name,(size,sha) in expected.items():
+              p=root/name
+              raw=p.read_bytes()
+              assert len(raw)==size and hashlib.sha256(raw).hexdigest()==sha
+              results[name]={'bytes':size,'sha256':sha,'gitBlob':subprocess.check_output(['git','hash-object',str(p)],text=True).strip(),'verified':True}
+          with (root/'000032189776.csv').open(encoding='cp932',newline='') as f:
+              reader=csv.reader(f,strict=True)
+              preview=[]
+              counts=[collections.Counter() for _ in range(20)]
+              n=0
+              for row in reader:
+                  assert len(row)==20
+                  n+=1
+                  if n<=12: preview.append(row)
+                  for i,v in enumerate(row):
+                      s=v.strip()
+                      counts[i]['blank' if not s else 'numeric_lexical' if re.fullmatch(r'[+-]?\d+(\.\d+)?',s) else 'other']+=1
+              assert n==207503
+          results['000032189776.csv'].update(records=n,preview=preview,columnProfiles=[dict(c) for c in counts],note='Includes headers and identifiers; no observation count inferred')
+          p=root/'000040533689.pdf'
+          for cmd,key in [(['pdfinfo',str(p)],'pdfinfo'),(['pdftotext','-f','1','-l','3',str(p),'-'],'firstThreePagesText')]:
+              try:
+                  proc=subprocess.run(cmd,capture_output=True,text=True,timeout=90)
+                  results[p.name][key]={'returncode':proc.returncode,'text':proc.stdout[:12000],'stderr':proc.stderr[:1000]}
+              except Exception as e: results[p.name][key]={'error':repr(e)}
+          report={'recordedAtJST':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'results':results,'adoption':'HOLD','analysis':'STOPPED'}
+          pathlib.Path('data/audits/C02_INDEPENDENT_READBACK_PROFILE_20261207.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+          print(json.dumps(report,ensure_ascii=False))
+          PY
+      - name: Save audit
+        run: |
+          git config user.name 'research-audit[bot]'
+          git config user.email 'research-audit@users.noreply.github.com'
+          git add data/audits/C02_INDEPENDENT_READBACK_PROFILE_20261207.json
+          git diff --cached --quiet || git commit -m 'Verify committed C02 originals and profile source structure'
+          git push origin HEAD:main
