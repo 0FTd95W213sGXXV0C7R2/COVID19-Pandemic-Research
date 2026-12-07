@@ -1,0 +1,65 @@
+{
+  "id": "C02_REAL_WAGE_INDEX_DUAL_PIPELINE_RECONCILIATION_RUN21_20261207",
+  "recorded_at_jst": "2026-12-07T19:41:13.212+09:00",
+  "variable": "C02-12",
+  "original": {
+    "path": "data/raw/c02/recovery/20261207/000032189777.csv",
+    "blob_sha": "8fe5d8b02093702a56dd374de7e8bec5959fb125",
+    "bytes": 16653823,
+    "sha256": "6b3c6cf3dc54df118b56e67766a3511dbad0cfdc9d3735559d4f6af84ae5e5cd",
+    "official_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032189777&fileKind=1",
+    "license_url": "https://www.e-stat.go.jp/terms-of-use",
+    "content_retrieved_at_jst": "2026-12-07T19:39:24.158438+09:00"
+  },
+  "independent_extraction_A": {
+    "path": "data/curated/c02/c02_real_wage_index_2017_2024_6b3c6cf3dc54_run21.csv",
+    "blob_sha": "e234e67e447cb2c9055ddc0f412c8c34f71be38c",
+    "method": "RUN21 GitHub Actions independent Python csv.DictReader source extraction",
+    "rows": 104
+  },
+  "independent_extraction_B": {
+    "path": "data/curated/public_source_transcriptions/c02_maikin_real_wage_index_2017_2024_tl_t_0_20261207.csv",
+    "blob_sha": "ad38e13d3808edc6d9fd1d7b40a20eddf16a21b5",
+    "method": "Earlier separate original-acquisition extraction",
+    "rows": 104
+  },
+  "source_records": [
+    {
+      "path": "data/audits/C02_REAL_WAGE_INDEX_ORIGINAL_RUN21_20261207.json",
+      "blob_sha": "3d2b1c593c28cf7ae5b3b9d6d3433332d5f4bfcf",
+      "status": "SAME_VINTAGE_104_PERIODS_SOURCE_CELLS_CONFIRMED"
+    },
+    {
+      "path": "data/audits/C02_REAL_WAGE_INDEX_ORIGINAL_ACQUISITION_20261207.json",
+      "blob_sha": "6663495b21c904c568c0e276a755d8452642a723",
+      "status": "SOURCE_ORIGINAL_AND_104_TARGET_INDEX_CELLS_VERIFIED__FORMAL_ADOPTION_HOLD"
+    }
+  ],
+  "validation": {
+    "keys_expected": 104,
+    "keys_A": 104,
+    "keys_B": 104,
+    "all_index_values_equal": true,
+    "all_source_csv_line_numbers_equal": true,
+    "all_source_sha256_equal": true,
+    "mismatches": 0,
+    "monthly_periods": 96,
+    "annual_periods": 8,
+    "year_2020_annual_index": "100.0",
+    "index_2017_annual": "101.9",
+    "index_2024_annual": "99.3",
+    "selected_metric": "実質賃金指数（現金給与総額）",
+    "selected_scope": "TL / T / 0",
+    "source_original_git_blob_readable": true,
+    "source_encoding": "CP932"
+  },
+  "gates": [
+    "Do not interpret annual average as arithmetic mean of 12 displayed month indexes without verifying averaging convention",
+    "Do not infer nominal wage changes or purchasing power causally",
+    "Published index vintage pinned, revisions separate; cross-year rebase comparability not independently reviewed",
+    "No paper analysis without author authorization"
+  ],
+  "acquisition_classification": "部分取得（指標範囲限定）",
+  "formal_adoption": "HOLD",
+  "analysis": "STOPPED"
+}
