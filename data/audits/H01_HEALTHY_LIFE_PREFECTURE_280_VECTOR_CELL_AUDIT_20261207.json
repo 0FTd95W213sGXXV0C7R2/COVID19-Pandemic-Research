@@ -1,0 +1,159 @@
+{
+  "audit_id": "H01_HEALTHY_LIFE_PREFECTURE_280_VECTOR_CELL_AUDIT_20261207",
+  "recorded_at_jst": "2026-12-07T20:02:10.553+09:00",
+  "indicator": "H01-10",
+  "source": {
+    "official_url": "https://www.mhlw.go.jp/content/10904750/001363069.pdf",
+    "source_pdf_sha256": "16447afe7041fc0ed1c0750c84623c334dd0d21d377f15178593cf3f9ebff5c6",
+    "source_pdf_git_path": "data/raw/h01/healthy_life_expectancy/mhlw_20241224_healthy_life_expectancy.pdf",
+    "source_pdf_bytes": 1324692,
+    "pdf_layout_probe_path": "data/audits/H01_HEALTHY_LIFE_PREFECTURE_VECTOR_LAYOUT_PROBE_20261207.json",
+    "pdf_layout_probe_git_blob": "ff72ab5cfe5812b6e88755b11f6989a08baa42fc",
+    "extraction": "native PDF vector word boxes, no OCR; nearest same chart row y; prefecture names NFKC + radical canonicalization; only regex-matched 2 decimal values"
+  },
+  "selection": {
+    "national_values_in_separate_file": "data/curated/public_source_transcriptions/h01_mhlw_healthy_life_expectancy_2016_2019_2022_national_sex_6_official_values_20261207.csv",
+    "prefecture_values_csv": "data/curated/public_source_transcriptions/h01_mhlw_healthy_life_prefectures_2016_2019_2022_280_source_vector_cells_20261207.csv",
+    "cell_total": 280,
+    "within_study_rows": 188,
+    "reference_year_rows": 92,
+    "years": [
+      2016,
+      2019,
+      2022
+    ],
+    "sexes": [
+      "male",
+      "female"
+    ],
+    "prefecture_count": 47,
+    "coverage": [
+      {
+        "year": 2016,
+        "sex": "male",
+        "records": 46,
+        "expected": 46,
+        "geography_unique": 46,
+        "missing": [
+          "熊本"
+        ]
+      },
+      {
+        "year": 2019,
+        "sex": "male",
+        "records": 47,
+        "expected": 47,
+        "geography_unique": 47,
+        "missing": []
+      },
+      {
+        "year": 2022,
+        "sex": "male",
+        "records": 47,
+        "expected": 47,
+        "geography_unique": 47,
+        "missing": []
+      },
+      {
+        "year": 2016,
+        "sex": "female",
+        "records": 46,
+        "expected": 46,
+        "geography_unique": 46,
+        "missing": [
+          "熊本"
+        ]
+      },
+      {
+        "year": 2019,
+        "sex": "female",
+        "records": 47,
+        "expected": 47,
+        "geography_unique": 47,
+        "missing": []
+      },
+      {
+        "year": 2022,
+        "sex": "female",
+        "records": 47,
+        "expected": 47,
+        "geography_unique": 47,
+        "missing": []
+      }
+    ],
+    "excluded": [
+      {
+        "year": 2016,
+        "sex": "male",
+        "prefecture": "熊本",
+        "reason": "2016 Kumamoto survey omitted due to earthquake",
+        "source_page_zero_index": 3,
+        "chart_row": 46
+      },
+      {
+        "year": 2016,
+        "sex": "female",
+        "prefecture": "熊本",
+        "reason": "2016 Kumamoto survey omitted due to earthquake",
+        "source_page_zero_index": 4,
+        "chart_row": 46
+      }
+    ]
+  },
+  "checks": {
+    "unique_year_sex_prefecture_keys": 280,
+    "layout_pairing_issues": [],
+    "three_years_six_sex_panels_present": true,
+    "missing_2016_kumamoto_two_sex_cells_preserved": true,
+    "source_image_spotchecks": [
+      {
+        "year": 2019,
+        "sex": "male",
+        "prefecture": "大分",
+        "value": "73.72"
+      },
+      {
+        "year": 2019,
+        "sex": "female",
+        "prefecture": "三重",
+        "value": "77.58"
+      },
+      {
+        "year": 2022,
+        "sex": "male",
+        "prefecture": "静岡",
+        "value": "73.75"
+      },
+      {
+        "year": 2022,
+        "sex": "female",
+        "prefecture": "静岡",
+        "value": "76.68"
+      },
+      {
+        "year": 2022,
+        "sex": "male",
+        "prefecture": "岩手",
+        "value": "70.93"
+      },
+      {
+        "year": 2022,
+        "sex": "female",
+        "prefecture": "岩手",
+        "value": "74.28"
+      }
+    ],
+    "first_and_last_rank_source_checked": true,
+    "no_annual_interpolation": true
+  },
+  "definition_gates": [
+    "95% confidence intervals shown on original graphs; point estimate alone cannot establish regional differences",
+    "year 2016 Kumamoto was not surveyed due to earthquake",
+    "only three-year survey waves, not annual time series",
+    "national healthy life measures cannot be arithmetic mean of prefecture values",
+    "no direct causal effect inference or significance testing",
+    "source 2016 outside target 2017-2024, keep as context only"
+  ],
+  "formal_adoption": "HOLD",
+  "analysis": "STOPPED"
+}
