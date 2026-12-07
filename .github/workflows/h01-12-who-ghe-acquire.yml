@@ -1,0 +1,78 @@
+name: H01-12 WHO GHE acquisition
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/h01-12-who-ghe-acquire.yml'
+permissions:
+  contents: write
+concurrency:
+  group: h01-12-who-ghe-acquisition
+  cancel-in-progress: false
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Acquire and verify originals
+        shell: bash
+        run: |
+          python - <<'PY'
+          import csv, hashlib, json, pathlib, urllib.request, zipfile, tempfile, time
+          from datetime import datetime, timezone, timedelta
+          from urllib.parse import urlparse
+          root=pathlib.Path('data/raw/H01-12/WHO_GHE_2023')
+          root.mkdir(parents=True,exist_ok=True)
+          rows=list(csv.DictReader(open('data/metadata/H01-12_WHO_GHE_DIRECT_URLS_20261207.csv')))
+          rows=[r for r in rows if 2019<=int(r['year'])<=2023]
+          assert len(rows)==15 and len({(r['measure'],r['year']) for r in rows})==15
+          results=[]
+          for r in rows:
+              rec=dict(r)
+              try:
+                  assert urlparse(r['url']).hostname=='cdn.who.int'
+                  with tempfile.TemporaryDirectory() as tmp:
+                      f=pathlib.Path(tmp)/'source.xlsx'
+                      for attempt in range(3):
+                          try:
+                              with urllib.request.urlopen(r['url'],timeout=90) as resp, f.open('wb') as out:
+                                  assert resp.status==200 and urlparse(resp.geturl()).hostname=='cdn.who.int'
+                                  while chunk:=resp.read(1024*1024): out.write(chunk)
+                              break
+                          except Exception:
+                              if attempt==2: raise
+                              time.sleep(2**attempt)
+                      with zipfile.ZipFile(f) as z:
+                          assert '[Content_Types].xml' in z.namelist() and 'xl/workbook.xml' in z.namelist()
+                          assert z.testzip() is None
+                      digest=hashlib.file_digest(f.open('rb'),'sha256').hexdigest()
+                      dest=root/r['measure']/r['year']/digest
+                      dest.mkdir(parents=True,exist_ok=True)
+                      parts=[]
+                      with f.open('rb') as src:
+                          while chunk:=src.read(16*1024*1024):
+                              part=dest/('part-%04d.bin'%len(parts))
+                              part.write_bytes(chunk)
+                              parts.append({'path':str(part),'bytes':len(chunk),'sha256':hashlib.sha256(chunk).hexdigest()})
+                      h=hashlib.sha256()
+                      for part in parts: h.update(pathlib.Path(part['path']).read_bytes())
+                      assert h.hexdigest()==digest
+                      rec.update(status='VERIFIED_XLSX',sha256=digest,bytes=f.stat().st_size,parts=parts)
+              except Exception as e:
+                  rec.update(status='FAILED',error=repr(e))
+              rec['recorded_jst']=datetime.now(timezone(timedelta(hours=9))).isoformat()
+              results.append(rec)
+          (root/'manifest.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+          PY
+      - name: Save evidence
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add data/raw/H01-12/WHO_GHE_2023
+          git diff --cached --quiet || git commit -m "Save WHO GHE originals and verification manifest"
+          git pull --rebase
+          git push
+      - name: Require complete acquisition
+        run: |
+          python -c "import json; a=json.load(open('data/raw/H01-12/WHO_GHE_2023/manifest.json')); assert len(a)==15 and all(r['status']=='VERIFIED_XLSX' for r in a)"
