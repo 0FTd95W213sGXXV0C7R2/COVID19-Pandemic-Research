@@ -1,0 +1,57 @@
+name: Archive Tokyo policy sources
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/archive-tokyo-policy-20261208.yml'
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests==2.32.5 beautifulsoup4==4.13.4
+      - run: |
+          python - <<'PY'
+          import requests, pathlib, hashlib, json, datetime
+          from bs4 import BeautifulSoup
+          from urllib.parse import urlparse
+          root=pathlib.Path('data/audits/tokyo_policy_originals_20261208')
+          root.mkdir(parents=True,exist_ok=True)
+          sources={'report':'https://www.spt.metro.tokyo.lg.jp/seisakukikaku/corona_torikumi_2306a/pageindices/index121.html','notice':'https://www.sangyo-rodo.metro.tokyo.lg.jp/information/topics/2022/01/2022011901','qa':'https://www.bousai.metro.tokyo.lg.jp/1009757/1020863.html'}
+          results=[]
+          for key,url in sources.items():
+            rec={'id':key,'url':url,'recorded_at_jst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'status':'FAILED'}
+            try:
+              with requests.get(url,timeout=(10,45),stream=True) as r:
+                rec.update(http_status=r.status_code,final_url=r.url)
+                r.raise_for_status()
+                u=urlparse(r.url)
+                if u.scheme!='https' or not u.hostname.endswith('.metro.tokyo.lg.jp'): raise ValueError('unexpected host')
+                if 'html' not in r.headers.get('Content-Type','').lower(): raise ValueError('not HTML')
+                b=bytearray()
+                for chunk in r.iter_content(65536):
+                  b.extend(chunk)
+                  if len(b)>16777216: raise ValueError('size limit')
+              b=bytes(b)
+              sha=hashlib.sha256(b).hexdigest()
+              f=root/(key+'_'+sha+'.html');f.write_bytes(b)
+              soup=BeautifulSoup(b,'html.parser')
+              title=soup.title.get_text(strip=True) if soup.title else ''
+              for tag in soup(['script','style']): tag.decompose()
+              lines=list(soup.stripped_strings)
+              (root/(key+'_'+sha+'.txt')).write_text('\n'.join(lines),encoding='utf-8')
+              rec.update(status='SAVED',title=title,bytes=len(b),sha256=sha,path=str(f),readback_verified=hashlib.sha256(f.read_bytes()).hexdigest()==sha)
+            except Exception as e: rec['error']=str(e)
+            results.append(rec)
+          (root/'manifest.json').write_text(json.dumps({'quality':'HOLD','results':results},ensure_ascii=False,indent=2),encoding='utf-8')
+          PY
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -f data/audits/tokyo_policy_originals_20261208/
+          git diff --cached --quiet || git commit -m "Archive Tokyo policy source evidence"
+          git pull --rebase
+          git push
