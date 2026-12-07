@@ -1,0 +1,35 @@
+name: H01-12 WHO GHE independent audit
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["H01-12 WHO GHE acquisition"]
+    types: [completed]
+permissions:
+  contents: write
+concurrency:
+  group: h01-12-who-ghe-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5
+      - name: Verify committed originals
+        run: python scripts/audit_h01_12_who_ghe.py
+      - name: Persist audit report
+        if: always()
+        run: |
+          p=data/metadata/H01-12_WHO_GHE_INDEPENDENT_AUDIT.json
+          test -f "$p" || exit 1
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add "$p"
+          git diff --cached --quiet || git commit -m "Record independent WHO GHE original audit"
+          git pull --rebase
+          git push
