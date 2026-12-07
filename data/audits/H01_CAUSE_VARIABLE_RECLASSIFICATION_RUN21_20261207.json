@@ -1,0 +1,138 @@
+{
+  "id": "H01_CAUSE_VARIABLE_RECLASSIFICATION_RUN21_20261207",
+  "recorded_at_jst": "2026-12-07T19:50:55.381+09:00",
+  "register_before": {
+    "path": "data/metadata/RESEARCH_VARIABLE_ACQUISITION_REGISTER_20261207.csv",
+    "sha": "0620a98570abcd56e1e76a09ad02c424cc0a46ba"
+  },
+  "official": {
+    "catalog_url": "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040316506",
+    "dataset_id": "000040316506",
+    "reference_year": 2024,
+    "published_jst": "2025-09-16T14:00:00+09:00",
+    "raw_path": "data/raw/mortality/h01/h01_estat_513_2024_statInfId_000040316506_original.csv",
+    "raw_git_blob_sha": "3221dae721e8d5082b2a02fde88c60bbc3a3e030",
+    "raw_sha256": "a0185a550d27e9e170d33b8acd1c81f6c27a10f5800217b9b03d72567739ebf2",
+    "raw_bytes": 79876,
+    "encoding": "CP932"
+  },
+  "verified": {
+    "original_excel": false,
+    "extracted_path": "data/curated/public_source_transcriptions/h01_estat_2024_table_5_13_cause_sex_2017_2024_source_cells_20261207.csv",
+    "extracted_blob_sha": "5eb89edb17a8f850fec80dac45a68437686610b3",
+    "original_row_count": 3336,
+    "death_numeric_cells": 3212,
+    "death_missing_symbol_cells": 124,
+    "published_rate_numeric_cells": 3212,
+    "published_rate_missing_symbol_cells": 124,
+    "cause_codes": 139,
+    "sex_categories": [
+      "total",
+      "male",
+      "female"
+    ],
+    "years": "2017-2024",
+    "cause_sex_additivity_checks": 1046,
+    "annual_total_checks": 8,
+    "covid_annual_checks": 5,
+    "independent_original_row_matches": 3336,
+    "independent_row_mismatches": 0,
+    "extract_audit_path": "data/audits/H01_CAUSE_513_2017_2024_FULL_CELL_AUDIT_20261207.json",
+    "extract_audit_blob_sha": "23f65a6506583e402fd8c962d2d08d20aab85ff1",
+    "independent_audit_path": "data/audits/H01_CAUSE_513_INDEPENDENT_3336_CELL_READBACK_20261207.json",
+    "independent_audit_blob_sha": "45da484701d736b6d1416ff974bded54033f6aa9"
+  },
+  "variable_change": [
+    {
+      "id": "H01-2",
+      "from": "記録ファイル実在・データ保存未確認",
+      "to": "部分取得（指標範囲限定）",
+      "scope_gate": "死因簡単分類全139コード、分類階層の重複に注意。確認済み3,336原表行、うち実数3,212・欠測記号124。"
+    },
+    {
+      "id": "H01-5",
+      "from": "記録ファイル実在・データ保存未確認",
+      "to": "部分取得（指標範囲限定）",
+      "scope_gate": "09000循環器系の疾患を対応指標とし、下位死因を重複加算しない。"
+    },
+    {
+      "id": "H01-6",
+      "from": "記録ファイル実在・データ保存未確認",
+      "to": "部分取得（指標範囲限定）",
+      "scope_gate": "02100悪性新生物を対応指標とし、02000新生物全体との違いを保持。"
+    },
+    {
+      "id": "H01-7",
+      "from": "記録ファイル実在・データ保存未確認",
+      "to": "部分取得（指標範囲限定）",
+      "scope_gate": "『肺炎等』の正式な合算対象は未確定。10200肺炎と10601誤嚥性肺炎を別系列として保存し、未定義の一括合算は禁止。"
+    }
+  ],
+  "remaining_variables_unchanged": 372,
+  "selected_annual_counts": {
+    "10200": {
+      "2017": "96859",
+      "2018": "94661",
+      "2019": "95518",
+      "2020": "78450",
+      "2021": "73194",
+      "2022": "74013",
+      "2023": "75753",
+      "2024": "80176"
+    },
+    "10601": {
+      "2017": "35791",
+      "2018": "38460",
+      "2019": "40385",
+      "2020": "42746",
+      "2021": "49488",
+      "2022": "56069",
+      "2023": "60190",
+      "2024": "63667"
+    },
+    "22201": {
+      "2017": "",
+      "2018": "",
+      "2019": "",
+      "2020": "3466",
+      "2021": "16766",
+      "2022": "47638",
+      "2023": "38086",
+      "2024": "35865"
+    },
+    "09000": {
+      "2017": "351019",
+      "2018": "352525",
+      "2019": "350505",
+      "2020": "345476",
+      "2021": "357561",
+      "2022": "381327",
+      "2023": "376720",
+      "2024": "370980"
+    },
+    "02100": {
+      "2017": "373365",
+      "2018": "373584",
+      "2019": "376425",
+      "2020": "378385",
+      "2021": "381505",
+      "2022": "385797",
+      "2023": "382504",
+      "2024": "384111"
+    }
+  },
+  "analysis_gates": [
+    "2017-2024 nationwide only",
+    "published crude rates not recomputed; not age-standardized",
+    "ICD revisions and latest publication-vintage policy require separate check",
+    "do not add parent and child cause categories or combine pneumonia and aspiration without author-specified definition",
+    "no statistical model performed"
+  ],
+  "formal_research_adoption": "HOLD",
+  "statistical_analysis": "STOPPED",
+  "source_workflows": [
+    "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/47803178940",
+    "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/47803779464",
+    "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/47804037841"
+  ]
+}
