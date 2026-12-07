@@ -1,0 +1,83 @@
+name: Resolve policy archive 20261208
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/resolve-policy-archive-20261208.yml'
+permissions:
+  contents: write
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests==2.32.5 beautifulsoup4==4.13.4 pypdf==5.9.0
+      - run: |
+          python - <<'PY'
+          import requests, pathlib, json, hashlib, datetime, re, unicodedata, io
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin,urlparse
+          from pypdf import PdfReader
+          root=pathlib.Path('data/audits/policy_relocated_20261208')
+          root.mkdir(parents=True,exist_ok=True)
+          def now(): return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat()
+          def norm(s): return re.sub(r'\s+','',unicodedata.normalize('NFKC',s))
+          def get(url):
+            with requests.get(url,timeout=(10,45),stream=True) as r:
+              r.raise_for_status()
+              if urlparse(r.url).scheme!='https' or urlparse(r.url).hostname not in {'www.caicm.go.jp','www.cas.go.jp','www.mhlw.go.jp'}: raise ValueError('unexpected host')
+              b=bytearray()
+              for chunk in r.iter_content(65536):
+                b.extend(chunk)
+                if len(b)>16777216: raise ValueError('size limit')
+              return bytes(b),r.url
+          links=[]; errors=[]; results=[]
+          for page in ['https://www.caicm.go.jp/citizen/corona/emergency.html','https://www.caicm.go.jp/citizen/corona/policy.html']:
+            try:
+              b,final=get(page)
+              soup=BeautifulSoup(b,'html.parser')
+              date=''
+              for el in soup.find_all(['h2','h3','h4','h5','dt','p','a','li']):
+                t=norm(el.get_text(' ',strip=True))
+                if el.name!='a' and len(t)<35 and re.fullmatch(r'令和[0-9]+年[0-9]+月[0-9]+日',t): date=t
+                if el.name=='a' and el.get('href'):
+                  url=urljoin(final,el['href'])
+                  if '.pdf' in url.lower():
+                    links.append(dict(date=date,label=t,url=url,page=page))
+            except Exception as e: errors.append(dict(page=page,error=str(e)))
+          (root/'links.json').write_text(json.dumps(links,ensure_ascii=False,indent=2))
+          seen=set()
+          for a in links:
+            t=a['label']; d=a['date']
+            if not (d in ['令和3年3月5日','令和4年1月25日'] or '令和3年3月5日変更' in t or '令和4年1月25日変更' in t): continue
+            if not any(k in t for k in ['基本的対処方針','新旧対照表','施設の使用制限','第三者認証制度']): continue
+            if a['url'] in seen: continue
+            seen.add(a['url'])
+            rec=dict(a,recorded_at_jst=now(),status='FAILED')
+            try:
+              b,final=get(a['url'])
+              if not b.startswith(b'%PDF-'): raise ValueError('not PDF')
+              sha=hashlib.sha256(b).hexdigest()
+              f=root/(sha+'.pdf');f.write_bytes(b)
+              reader=PdfReader(io.BytesIO(b))
+              pages=[p.extract_text() or '' for p in reader.pages]
+              (root/(sha+'.txt')).write_text('\n'.join('PAGE '+str(i+1)+'\n'+p for i,p in enumerate(pages)),encoding='utf-8')
+              rec.update(status='SAVED',final_url=final,sha256=sha,bytes=len(b),pages=len(pages),readback_verified=hashlib.sha256(f.read_bytes()).hexdigest()==sha)
+            except Exception as e: rec['error']=str(e)
+            results.append(rec)
+          (root/'manifest.json').write_text(json.dumps(dict(recorded_at_jst=now(),quality='HOLD',links=len(links),errors=errors,results=results),ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relocated-policy-originals
+          path: data/audits/policy_relocated_20261208/
+          retention-days: 90
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -f data/audits/policy_relocated_20261208/*.json
+          find data/audits/policy_relocated_20261208 -name '*.txt' -exec git add -f {} +
+          git diff --cached --quiet || git commit -m "Record relocated policy archive acquisition"
+          git pull --rebase
+          git push
