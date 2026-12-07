@@ -1,0 +1,44 @@
+name: C02 full correction PDF page index
+on:
+  push:
+    paths:
+      - '.github/workflows/c02-correction-page-index.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install pypdf
+      - name: Index correction pages without inferring table values
+        run: |
+          python - <<'PY'
+          import pathlib,json,datetime,re,collections,unicodedata
+          from pypdf import PdfReader
+          p=PdfReader('data/raw/c02/recovery/20261207/000040533689.pdf')
+          assert len(p.pages)==2015
+          rows=[]
+          for i,page in enumerate(p.pages):
+              try:
+                  t=unicodedata.normalize('NFKC',page.extract_text() or '')
+                  before='訂正前' in t
+                  after='訂正後' in t
+                  label='BOTH' if before and after else 'BEFORE' if before else 'AFTER' if after else 'UNLABELED' if t.strip() else 'NO_TEXT'
+                  rows.append({'page1':i+1,'label':label,'characters':len(t),'heading':next((x.strip()[:300] for x in t.splitlines() if x.strip()),''),'years':sorted(set(re.findall(r'20[0-2][0-9](?=年|年度)',t)))})
+              except Exception as e:
+                  rows.append({'page1':i+1,'label':'ERROR','error':repr(e)})
+          counts=dict(collections.Counter(x['label'] for x in rows))
+          report={'recordedAtJST':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'source':'data/raw/c02/recovery/20261207/000040533689.pdf','pages':len(rows),'counts':counts,'pagesIndex':rows,'method':'literal text labels only; unlabeled continuation pages not assigned; no numerical correction pairs inferred','adoption':'HOLD','analysis':'STOPPED'}
+          pathlib.Path('data/audits/C02_CORRECTION_PDF_PAGE_INDEX_20261207.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+          print(counts)
+          PY
+      - name: Save audit
+        run: |
+          git config user.name 'research-audit[bot]'
+          git config user.email 'research-audit@users.noreply.github.com'
+          git add data/audits/C02_CORRECTION_PDF_PAGE_INDEX_20261207.json
+          git diff --cached --quiet || git commit -m 'Index all correction PDF pages by explicit labels'
+          git push origin HEAD:main
