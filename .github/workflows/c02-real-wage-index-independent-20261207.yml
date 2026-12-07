@@ -1,0 +1,101 @@
+name: C02 independent real-wage-index 104-cell original readback
+on:
+  push:
+    paths:
+      - '.github/workflows/c02-real-wage-index-independent-20261207.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  independent-readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independently verify original coordinates and all 104 values
+        run: |
+          python - <<'PY'
+          import csv,hashlib,json,datetime,pathlib
+          jst=datetime.timezone(datetime.timedelta(hours=9))
+          root=pathlib.Path("data/raw/c02/recovery/20261207/000032189777.csv")
+          curated=pathlib.Path("data/curated/public_source_transcriptions/c02_maikin_real_wage_index_2017_2024_tl_t_0_20261207.csv")
+          expected="6b3c6cf3dc54df118b56e67766a3511dbad0cfdc9d3735559d4f6af84ae5e5cd"
+          size=root.stat().st_size
+          assert size==16653823, ("original-size",size)
+          digest=hashlib.sha256(root.read_bytes()).hexdigest()
+          assert digest==expected, ("source SHA",digest)
+          with curated.open(encoding="utf-8",newline="") as f:
+              observations=list(csv.DictReader(f,strict=True))
+          assert len(observations)==104
+          byline={}
+          bykey=set()
+          years=set()
+          for row in observations:
+              n=int(row["original_csv_line"])
+              key=(int(row["calendar_year"]),row["month_code"])
+              assert n not in byline and key not in bykey
+              assert row["original_sha256"]==expected and row["metric"]=="実質賃金指数（現金給与総額）"
+              assert row["industry"]=="TL" and row["establishment_size"]=="T" and row["employment_form"]=="0"
+              assert row["source_kind"]=="指数"
+              assert row["frequency"]==("annual" if row["month_code"]=="CY" else "monthly")
+              assert row["unit"]=="index_2020_100"
+              byline[n]=row
+              bykey.add(key)
+              years.add(int(row["calendar_year"]))
+          assert years==set(range(2017,2025))
+          expectedkeys={(y,m) for y in range(2017,2025) for m in ["CY"]+[f"{i:02d}" for i in range(1,13)]}
+          assert bykey==expectedkeys
+          matched=0
+          source_row_count=0
+          with root.open(encoding="cp932",newline="") as f:
+              reader=csv.reader(f,strict=True)
+              header=next(reader)
+              assert len(header)==len(set(header))
+              cols={key:header.index(key) for key in ("種別","年","月","産業分類","規模","就業形態","実質賃金指数（現金給与総額）")}
+              for logical_line,original in enumerate(reader,2):
+                  source_row_count+=1
+                  if logical_line not in byline:
+                      continue
+                  item=byline[logical_line]
+                  assert len(original)==len(header)
+                  for k,expected_field in (("種別","指数"),("年",str(item["calendar_year"])),("月",item["month_code"]),("産業分類","TL"),("規模","T"),("就業形態","0"),("実質賃金指数（現金給与総額）",item["value"])):
+                      assert original[cols[k]].strip()==expected_field,(logical_line,k,original[cols[k]],expected_field)
+                  matched+=1
+          assert matched==104,(matched,source_row_count)
+          annual={r["calendar_year"]:r["value"] for r in observations if r["month_code"]=="CY"}
+          assert len(annual)==8 and annual["2020"]=="100.0"
+          audit={
+              "recorded_at_jst":datetime.datetime.now(jst).isoformat(),
+              "source":"e-Stat official monthly labour survey 000032189777",
+              "original_path":str(root),
+              "original_bytes":size,
+              "original_sha256":digest,
+              "curated_path":str(curated),
+              "original_rows_reexamined":source_row_count,
+              "target_cells":104,
+              "independent_source_coordinate_matches":matched,
+              "independent_source_coordinate_mismatches":0,
+              "years":list(range(2017,2025)),
+              "annual_index_values":annual,
+              "monthly_observations":96,
+              "annual_observations":8,
+              "scope":"National / industry TL / size T / employment 0 / index only",
+              "known_gates":["Year and month define observation periods, not unique survey respondent counts","Cross-release baseline and methodology changes require independent confirmation","No conversion to nominal values, no inferred growth, no causal analysis"],
+              "classification_candidate":"PARTIAL_ACQUISITION",
+              "formal_adoption":"HOLD",
+              "statistical_analysis":"STOPPED"
+          }
+          target=pathlib.Path("data/audits/C02_REAL_WAGE_INDEX_INDEPENDENT_104_CELL_READBACK_20261207.json")
+          target.parent.mkdir(parents=True,exist_ok=True)
+          target.write_text(json.dumps(audit,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({"verified":matched,"source_rows":source_row_count,"sha256":digest},ensure_ascii=False))
+          PY
+      - name: Save independently verified audit record
+        run: |
+          git config user.name 'research-audit[bot]'
+          git config user.email 'research-audit@users.noreply.github.com'
+          git add data/audits/C02_REAL_WAGE_INDEX_INDEPENDENT_104_CELL_READBACK_20261207.json
+          git diff --cached --quiet || git commit -m 'Independently verify 104 real-wage index source values against original CSV'
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
