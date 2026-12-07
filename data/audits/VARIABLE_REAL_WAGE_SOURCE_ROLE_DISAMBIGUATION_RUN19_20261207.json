@@ -1,0 +1,96 @@
+{
+  "audit_id": "VARIABLE_REAL_WAGE_SOURCE_ROLE_DISAMBIGUATION_RUN19_20261207",
+  "recorded_at_jst": "2026-12-07T18:35:39.197+09:00",
+  "register_before": {
+    "path": "data/metadata/RESEARCH_VARIABLE_ACQUISITION_REGISTER_20261207.csv",
+    "sha": "76a945dd79c9e7db6fb39344945655dd824e1031"
+  },
+  "verified_source": {
+    "path": "data/raw/c02/recovery/20261207/000032189776.csv",
+    "git_blob_sha": "2e3dce003db228b18bcd72ab588c8898fcfed725",
+    "bytes": 21026739,
+    "encoding": "CP932",
+    "header_columns": 20,
+    "header": [
+      "種別",
+      "年",
+      "月",
+      "産業分類",
+      "規模",
+      "就業形態",
+      "現金給与総額",
+      "きまって支給する給与",
+      "所定内給与",
+      "所定外給与",
+      "特別給与",
+      "総実労働時間",
+      "所定内労働時間",
+      "所定外労働時間",
+      "出勤日数",
+      "前月末労働者数",
+      "増加労働者数",
+      "減少労働者数",
+      "本月末労働者数",
+      "パートタイム労働者数"
+    ],
+    "has_real_wage_index_column": false,
+    "original_2017_2024_records": 55279,
+    "source_type_counts": {
+      "実数": 55279
+    },
+    "prior_full_readback": {
+      "path": "data/audits/C02_INDEPENDENT_READBACK_PROFILE_20261207.json",
+      "sha": "ad7bb0856c0e967f9df68bf984692cfcadc3fd76",
+      "verified": true,
+      "source_sha256": "f47ee7e36bc158354870350ba8d9543e47257c3bd2532d260d4469093da027d1"
+    }
+  },
+  "required_separate_index": {
+    "source_id": "000032189777",
+    "official_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032189777&fileKind=1",
+    "source_title": "実数・指数累積データ 指数",
+    "known_prior_source_archive_sha256": "6b3c6cf3dc54df118b56e67766a3511dbad0cfdc9d3735559d4f6af84ae5e5cd",
+    "found_by_filename_in_existing_17_branch_inventory": false,
+    "source_status": "ACQUIRED_IN_PRIOR_EXTERNAL_ARCHIVE__NOT_VERIFIED_AS_GITHUB_RAW",
+    "prior_extraction": {
+      "monthly_records": 384,
+      "yearly_records": 32,
+      "metrics": [
+        "現金給与総額",
+        "実質賃金指数（現金給与総額）"
+      ],
+      "scope": "TL industry / T 5-person establishments / 0 employment total",
+      "caveat": "416 records include both nominal and real metric and both index and growth; cannot claim 416 real-wage index observations"
+    },
+    "code_audit": {
+      "path": "scripts/acquire_employment_wage_c13.py",
+      "branch": "audit/employment-wage-c13",
+      "note": "Filters both nominal and real metrics; contains no independently reverified values in this run"
+    }
+  },
+  "crosschecks": [
+    {
+      "path": "data/audits/C02_SEMANTIC_PROFILE_20261207.json",
+      "sha": "936c78b335a86933046e06c6de7245a2ff6a32e0",
+      "classification": "actual values only"
+    },
+    {
+      "path": "data/audits/rebuild_2026/employment_wage_c14/quality_audit.json",
+      "sha": "37cd4cd976bf230f48ba646a875bf85c73a66b97",
+      "classification": "WC02 source observations all excluded from analysis candidates for adjustment=unconfirmed"
+    }
+  ],
+  "h01": {
+    "record": "A3_MORTALITY_SOURCE_AUDIT.md",
+    "git_blob": "ad0f8e3e02646ecb867ba6dcb0e866a33ce039f0",
+    "official_cause_table": "https://www.e-stat.go.jp/dbview?sid=0003411700",
+    "covid_category": "22201_新型コロナウイルス感染症",
+    "status": "cause-category-specific raw series not found in repo inventory; annual totals in source memo are not a complete cause-specific dataset"
+  },
+  "register_changes": {
+    "C02_12": "note/provenance precision only; existing status unchanged",
+    "other_variables": 0
+  },
+  "adoption": "HOLD",
+  "analysis": "STOPPED"
+}
