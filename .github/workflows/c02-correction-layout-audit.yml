@@ -1,0 +1,66 @@
+name: C02 correction layout profile
+on:
+  push:
+    paths:
+      - '.github/workflows/c02-correction-layout-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python -m pip install pypdf==7.3.0
+      - name: Compare correction pair semantic features
+        run: |
+          python - <<'PY'
+          import pathlib,json,datetime,re,unicodedata,hashlib,collections
+          from pypdf import PdfReader
+          root=pathlib.Path('data')
+          raw=root/'raw/c02/recovery/20261207/000040533689.pdf'
+          assert hashlib.sha256(raw.read_bytes()).hexdigest()=='35d124fc8ee7b9894c5af7444381722ffdf6bd5462432207f34fb861fb238be1'
+          pairs=json.loads((root/'audits/C02_CORRECTION_PAGE_PAIR_CANDIDATES_20261207.json').read_text())['pairs']
+          pdf=PdfReader(raw)
+          assert len(pdf.pages)==2015 and len(pairs)==1007
+          def layout(n):
+              t=unicodedata.normalize('NFKC',pdf.pages[n-1].extract_text(extraction_mode='layout') or '')
+              lines=[]
+              for line in t.splitlines():
+                  if not line.strip(): continue
+                  tokens=[{'x':m.start(),'text':m.group()} for m in re.finditer(r'\S+(?:[ ]\S+)*',line)]
+                  lines.append(tokens)
+              return lines
+          rows=[]
+          for p in pairs:
+              b,a=layout(p['before']),layout(p['after'])
+              rows.append({'before':p['before'],'after':p['after'],'beforeLines':len(b),'afterLines':len(a),'equalLineCount':len(b)==len(a),'beforeSample':b[:5],'afterSample':a[:5],'semanticConfirmed':False})
+          report={'recordedAtJST':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'source':str(raw),'pairs':rows,'equalLineCount':sum(x['equalLineCount'] for x in rows),'semanticConfirmed':0,'limitations':'Layout text offsets are character positions, not PDF coordinates; samples only, no cell alignment.','adoption':'HOLD','analysis':'STOPPED'}
+          pathlib.Path('data/audits/C02_CORRECTION_LAYOUT_PROFILE_20261207.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+          print('Equal line count',report['equalLineCount'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c02-correction-layout-audit
+          path: data/audits/C02_CORRECTION_LAYOUT_PROFILE_20261207.json
+          if-no-files-found: error
+      - name: Save audit
+        run: |
+          git config user.name 'research-audit[bot]'
+          git config user.email 'research-audit@users.noreply.github.com'
+          git add data/audits/C02_CORRECTION_LAYOUT_PROFILE_20261207.json
+          git diff --cached --quiet || git commit -m 'Save correction pair semantic feature audit'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            if git push origin HEAD:main; then
+              git fetch origin main
+              git show origin/main:data/audits/C02_CORRECTION_LAYOUT_PROFILE_20261207.json | cmp - data/audits/C02_CORRECTION_LAYOUT_PROFILE_20261207.json
+              exit 0
+            fi
+            sleep $((attempt * 3))
+          done
+          exit 1
