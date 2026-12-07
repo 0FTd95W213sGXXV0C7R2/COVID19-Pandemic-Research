@@ -1,0 +1,50 @@
+name: C02 official real-wage index original archival RUN21
+on:
+  push:
+    paths:
+      - '.github/workflows/c02-real-wage-index-run21.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify-official-index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and validate e-Stat 000032189777 (CP932 and 104-period checks)
+        run: python scripts/audit_c02_real_wage_index_20261207.py
+      - name: Upload original and reproducibility audit even when validation fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c02-real-wage-original-run21
+          path: |
+            data/raw/c02/recovery/20261207/000032189777*.csv
+            data/curated/c02/c02_real_wage_index_2017_2024_*_run21.csv
+            data/audits/C02_REAL_WAGE_INDEX_ORIGINAL_RUN21_20261207.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Save verified source and audit report on main
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'research-audit[bot]'
+          git config user.email 'research-audit@users.noreply.github.com'
+          if test -d data/raw/c02/recovery/20261207; then
+            find data/raw/c02/recovery/20261207 -maxdepth 1 -type f -name '000032189777*.csv' -print0 | xargs -0 -r git add -f --
+          fi
+          if test -d data/curated/c02; then
+            find data/curated/c02 -maxdepth 1 -type f -name 'c02_real_wage_index_2017_2024_*_run21.csv' -print0 | xargs -0 -r git add --
+          fi
+          if test -f data/audits/C02_REAL_WAGE_INDEX_ORIGINAL_RUN21_20261207.json; then
+            git add data/audits/C02_REAL_WAGE_INDEX_ORIGINAL_RUN21_20261207.json
+          fi
+          if git diff --cached --quiet; then
+            echo "No changed evidence to commit"
+            exit 0
+          fi
+          git commit -m 'RUN21 save e-Stat real wage index original, 104-period audit and provenance'
+          git pull --rebase origin main
+          git push origin HEAD:main
