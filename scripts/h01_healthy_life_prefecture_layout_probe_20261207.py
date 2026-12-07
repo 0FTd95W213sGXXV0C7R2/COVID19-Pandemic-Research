@@ -19,7 +19,7 @@ for idx in (3,4):
     s={"page_zero_index":idx,"page_width":w,"page_height":page.rect.height,"word_count":len(words),"columns":[]}
     for col in range(3):
         c=[(round(x0,2),round(y0,2),round(x1,2),round(y1,2),str(word)) for x0,y0,x1,y1,word,*_ in words if col*w/3<=((x0+x1)/2)<(col+1)*w/3]
-        s["columns"].append({"index":col,"n":len(c),"values":[list(x) for x in c if re.fullmatch(r"7[0-9]\\.[0-9]{2}",x[4])][:55],"samples":[list(x) for x in sorted(c,key=lambda x:(x[1],x[0]))[:28]],"word_coordinates":[list(x) for x in c]})
+        s["columns"].append({"index":col,"n":len(c),"values":[list(x) for x in c if re.fullmatch(r"7[0-9][.][0-9]{2}",x[4])][:55],"samples":[list(x) for x in sorted(c,key=lambda x:(x[1],x[0]))[:28]],"word_coordinates":[list(x) for x in c]})
     a["pages"].append(s)
 OUT.parent.mkdir(parents=True,exist_ok=True)
 OUT.write_text(json.dumps(a,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
