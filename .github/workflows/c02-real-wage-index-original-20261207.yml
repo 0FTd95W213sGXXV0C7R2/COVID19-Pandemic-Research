@@ -1,0 +1,45 @@
+name: C02 real-wage-index official original, SHA-pinned acquisition
+on:
+  push:
+    paths:
+      - '.github/workflows/c02-real-wage-index-original-20261207.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c02-real-wage-index-original-main
+  cancel-in-progress: false
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download, hash-check, validate 104 published values
+        id: acquisition
+        continue-on-error: true
+        run: python scripts/acquire_c02_real_wage_index_original_20261207.py
+      - name: Preserve acquisition audit even when source changed
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c02-real-wage-original-acquisition-audit
+          path: data/audits/C02_REAL_WAGE_INDEX_ORIGINAL_ACQUISITION_20261207.json
+          if-no-files-found: warn
+      - name: Fail closed if original or observations do not validate
+        if: steps.acquisition.outcome != 'success'
+        run: exit 1
+      - name: Commit verified original, extracted 104 cells and audit
+        if: steps.acquisition.outcome == 'success'
+        run: |
+          git config user.name 'research-source-audit[bot]'
+          git config user.email 'research-source-audit@users.noreply.github.com'
+          git add data/raw/c02/recovery/20261207/000032189777.csv
+          git add data/curated/public_source_transcriptions/c02_maikin_real_wage_index_2017_2024_tl_t_0_20261207.csv
+          git add data/audits/C02_REAL_WAGE_INDEX_ORIGINAL_ACQUISITION_20261207.json
+          git diff --cached --quiet || git commit -m 'Archive verified official real wage index original and 104 published values'
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
