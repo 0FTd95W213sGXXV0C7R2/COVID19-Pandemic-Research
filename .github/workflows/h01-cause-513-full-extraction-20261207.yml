@@ -1,0 +1,29 @@
+name: H01 official 5-13 full 2017-2024 source-cell extraction
+on:
+  push:
+    paths:
+      - '.github/workflows/h01-cause-513-full-extraction-20261207.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: h01-cause-513-full-extract-main
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict source readback and exact death/cause/rate extraction
+        run: python scripts/h01_extract_cause_513_original_20261207.py
+      - name: Commit verified source-cell CSV and audit JSON
+        run: |
+          git config user.name 'research-audit[bot]'
+          git config user.email 'research-audit@users.noreply.github.com'
+          git add data/curated/public_source_transcriptions/h01_estat_2024_table_5_13_cause_sex_2017_2024_source_cells_20261207.csv
+          git add data/audits/H01_CAUSE_513_2017_2024_FULL_CELL_AUDIT_20261207.json
+          git diff --cached --quiet || git commit -m 'Verify full H01 official 2017-2024 cause-by-sex source cells and annual reconciliations'
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
