@@ -12,7 +12,9 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: python -m pip install pypdf
+        with:
+          fetch-depth: 0
+      - run: python -m pip install pypdf==7.3.0
       - name: Index correction pages without inferring table values
         run: |
           python - <<'PY'
@@ -35,10 +37,25 @@ jobs:
           pathlib.Path('data/audits/C02_CORRECTION_PDF_PAGE_INDEX_20261207.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
           print(counts)
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c02-correction-page-index
+          path: data/audits/C02_CORRECTION_PDF_PAGE_INDEX_20261207.json
+          if-no-files-found: error
       - name: Save audit
         run: |
           git config user.name 'research-audit[bot]'
           git config user.email 'research-audit@users.noreply.github.com'
           git add data/audits/C02_CORRECTION_PDF_PAGE_INDEX_20261207.json
           git diff --cached --quiet || git commit -m 'Index all correction PDF pages by explicit labels'
-          git push origin HEAD:main
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            if git push origin HEAD:main; then
+              git fetch origin main
+              git show origin/main:data/audits/C02_CORRECTION_PDF_PAGE_INDEX_20261207.json | cmp - data/audits/C02_CORRECTION_PDF_PAGE_INDEX_20261207.json
+              exit 0
+            fi
+            sleep $((attempt * 3))
+          done
+          exit 1
