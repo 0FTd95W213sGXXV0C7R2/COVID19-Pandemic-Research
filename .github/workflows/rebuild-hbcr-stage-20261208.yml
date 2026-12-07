@@ -1,0 +1,52 @@
+name: Rebuild HBCR stage counts
+on:
+  push:
+    paths:
+      - '.github/workflows/rebuild-hbcr-stage-20261208.yml'
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pdfplumber==0.11.8
+      - name: Verify originals and extract
+        run: |
+          python - <<'PY'
+          import csv, hashlib, urllib.request, pathlib, json, datetime
+          from tempfile import TemporaryDirectory
+          exec("\"\"\"Independently enumerate HBCR source tables using layout and header keys.\"\"\"\nimport re\nimport unicodedata\nfrom collections import Counter\n\nimport pdfplumber\n\n\ndef normalize(text):\n    return ''.join(unicodedata.normalize('NFKC',str(text or '')).split())\n\n\ndef count(text):\n    m=re.match(r'^([0-9][0-9,]*)(?:\\s|$)',str(text or '').strip())\n    return int(m[1].replace(',','')) if m else None\n\n\ndef extract(pdf_path,page):\n    with pdfplumber.open(pdf_path) as pdf:\n        tables=pdf.pages[page-1].extract_tables()\n    output={}\n    for index,t in enumerate(tables):\n        if page in (121,122):\n            site={121:('胃','大腸','肺','乳房'),122:('子宮頸部',)}[page][index]\n            for cells in t[3:]:\n                period=normalize(cells[0]).replace('年','')\n                period='2018-2019_mean' if '平均' in period else period\n                for col in (1,2):\n                    output[(site,period,'screen' if col==1 else 'other')]=count(cells[col])\n            continue\n        if page==137:\n            labels=[]\n            for i,cells in enumerate(t):\n                if any(re.fullmatch(r'20\\d\\d年',normalize(v)) for v in cells):\n                    site=''\n                    labels=[]\n                    for c in range(1,len(cells)):\n                        site=normalize(t[i-1][c]) or site\n                        v=normalize(cells[c])\n                        if site and re.fullmatch(r'20\\d\\d年',v):\n                            labels.append((c,site,v[:-1]))\n                    continue\n                field=normalize(cells[0])\n                for c,site,year in labels:\n                    if field and count(cells[c]) is not None:\n                        output[site,year,field]=count(cells[c])\n            continue\n        starts={124:(0,6),125:(0,6),126:(0,6),129:(0,6),132:(0,),133:(0,),225:(0,8)}[225 if page==125 and len(t[0])==15 else page]\n        # 2023 p125 uses seven data columns plus a separator.\n        for start in starts:\n            site=''\n            years=[]\n            for i,cells in enumerate(t):\n                tag=normalize(cells[start])\n                if i+1<len(t) and start+1<len(cells) and re.fullmatch(r'20\\d\\d年',normalize(t[i+1][start+1])):\n                    if tag:\n                        site=tag.split('(')[0]\n                    years=[]\n                if start+1<len(cells) and re.fullmatch(r'20\\d\\d年',normalize(cells[start+1])):\n                    years=[(c,normalize(cells[c])[:-1]) for c in range(start+1,min(len(cells),start+7))\n                           if re.fullmatch(r'20\\d\\d年',normalize(cells[c]))]\n                    continue\n                if not site or not years or not tag:\n                    continue\n                for c,year in years:\n                    n=count(cells[c])\n                    if n is None:\n                        continue\n                    if page in (124,126) or (page==125 and len(t[0])==12):\n                        if tag=='総数' and page!=124:\n                            continue\n                        key=(site,year,tag,'screen' if start==0 else 'other')\n                    elif page in (132,133):\n                        key=(site,year,tag)\n                    else:\n                        key=(site,year,tag)\n                    output[key]=n\n    return output\n\n\ndef reconcile(name,rows,source):\n    records=list(rows)\n    actual={}\n    expected={}\n    denominator_checks=Counter()\n    for r in records:\n        page=int(float(r['pdf_page']))\n        if page not in expected:\n            expected[page]=extract(source,page)\n        year=r.get('diagnosis_year') or r.get('year')\n        if 'discovery' in name or 'prostate' in name:\n            pathway='other' if normalize(r['discovery_pathway']).startswith('非') else 'screen'\n            site=normalize(r.get('cancer_group') or r['site']).split('(')[0]\n            if '2023' in name:\n                key=(site,r['period'],pathway)\n            else:\n                m=r.get('diagnosis_month')\n                key=(site,year,'総数' if not m else str(int(float(m)))+'月',pathway)\n            metric='registration_count'\n        elif 'stage_counts' in name:\n            key=(normalize(r.get('cancer_site') or r['site']),year,normalize(r['stage']))\n            metric='count'\n        elif 'site_treatment' in name:\n            key=(normalize(r['site']),year,normalize(r['treatment']))\n            metric='count'\n            total=expected[page].get((key[0],year,'総数'))\n            denominator_checks['denominator_checked']+=1\n            denominator_checks['denominator_mismatch']+=int(total!=count(r['総数']))\n            if total and count(r['count']) is not None:\n                denominator_checks['rate_checked']+=1\n                denominator_checks['rate_mismatch']+=int(abs(count(r['count'])/total*100-float(r['rate_percent']))>1e-7)\n        else:\n            month=int(float(r['month']))\n            key=(normalize(r['method']),year,'総数' if not month else str(month)+'月')\n            metric='count'\n        value=count(r[metric])\n        actual.setdefault((page,key),[]).append(value)\n    checks=denominator_checks\n    for (page,key),values in actual.items():\n        if len(values)>1:\n            checks['duplicate_rows']+=len(values)-1\n        for value in values:\n            checks['match' if key in expected[page] and value==expected[page][key] else\n                   'key_unresolved' if key not in expected[page] else 'difference']+=1\n    checks['source_keys_in_selected_pages']=sum(len(d) for d in expected.values())\n    checks['source_keys_absent_from_extract']=sum((page,k) not in actual for page,d in expected.items() for k in d)\n    return dict(checks)\n")
+          now=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat()
+          audit=[]
+          rows=[]
+          with TemporaryDirectory() as tmp:
+              for year,page,expected,sha,facilities in [(2022,129,255,'adb7bb894af9f077053d4335f3a5c3080e5b8cdc3220db5b8577f7b890faf349',749),(2023,125,210,'e5c14d371ae9ecc8a458b614178b860c691942ac8fd7fe9ffaf2e7a555380146',738)]:
+                  url=f'https://ganjoho.jp/public/qa_links/report/hosp_c/pdf/{year}_report.pdf'
+                  with urllib.request.urlopen(url,timeout=60) as response:
+                      b=response.read(16000001)
+                  assert len(b)<=16000000 and b.startswith(b'%PDF')
+                  assert hashlib.sha256(b).hexdigest()==sha, f'original changed {year}'
+                  p=pathlib.Path(tmp)/f'{year}.pdf'
+                  p.write_bytes(b)
+                  d=extract(p,page)
+                  assert len(d)==expected,(year,len(d),expected)
+                  assert all(len(k)==3 and isinstance(v,int) and v>=0 for k,v in d.items())
+                  rows.extend((year,page,*k,v,facilities,url,sha,now) for k,v in sorted(d.items()))
+                  audit.append(dict(report_year=year,page=page,rows=len(d),sha256=sha,bytes=len(b),source=url))
+          out=pathlib.Path('data/processed/A03_6_HBCR_STAGE_REBUILT_20261208.csv')
+          out.parent.mkdir(parents=True,exist_ok=True)
+          with out.open('w',encoding='utf-8',newline='') as f:
+              w=csv.writer(f)
+              w.writerow(['report_year','pdf_page','site','diagnosis_year','stage','count','facility_count','source','original_sha256','recorded_at_jst'])
+              w.writerows(rows)
+          pathlib.Path('data/audits/A03_6_HBCR_REBUILD_20261208.json').write_text(json.dumps(dict(recorded_at_jst=now,results=audit,quality='HOLD',historical_row_value_comparison=False,method='historical audit extractor; original hash and expected key counts checked'),ensure_ascii=False,indent=2),encoding='utf-8')
+          PY
+      - name: Preserve results
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -f data/processed/A03_6_HBCR_STAGE_REBUILT_20261208.csv data/audits/A03_6_HBCR_REBUILD_20261208.json
+          git commit -m "Rebuild HBCR stage counts from verified originals"
+          git pull --rebase origin main
+          git push origin HEAD:main
