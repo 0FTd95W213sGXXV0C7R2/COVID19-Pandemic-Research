@@ -42,8 +42,15 @@ def main():
         p_y=float(item["source_prefecture_y0_pdf"])
         v_y=float(item["source_value_y0_pdf"])
         assert abs(p_y-v_y)<2
-        pref_matched=[w for w in boxes[page_number] if norm(str(w[4]))==pref and abs(w[1]-p_y)<0.1]
-        val_matched=[w for w in boxes[page_number] if str(w[4])==item["healthy_life_expectancy_years"] and abs(w[1]-v_y)<0.1]
+        # Three year-panels share vertical positions. Limit matches to this original chart column.
+        column=int(item["chart_column"])-1
+        width=pdf[page_number].rect.width
+        assert column in (0,1,2)
+        def in_column(w):
+            center=(w[0]+w[2])/2
+            return column*width/3<=center<(column+1)*width/3
+        pref_matched=[w for w in boxes[page_number] if in_column(w) and norm(str(w[4]))==pref and abs(w[1]-p_y)<0.1]
+        val_matched=[w for w in boxes[page_number] if in_column(w) and str(w[4])==item["healthy_life_expectancy_years"] and abs(w[1]-v_y)<0.1]
         if len(pref_matched)!=1 or len(val_matched)!=1 or (val_matched[0][0]-pref_matched[0][0])<10:
             mismatches.append({"key":key,"source_prefecture_count":len(pref_matched),"source_value_count":len(val_matched)})
         totals[(year,sex)]+=1
