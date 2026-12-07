@@ -1,0 +1,78 @@
+name: H01 cause-specific official 5-13 CSV original acquisition
+on:
+  push:
+    paths:
+      - '.github/workflows/h01-cause-513-original-20261207.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: h01-official-cause-513
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and validate official cause-of-death 2024 table 5-13
+        id: probe
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import csv,datetime,hashlib,io,json,pathlib,urllib.request
+          t=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat()
+          url="https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040316506&fileKind=1"
+          report={"recorded_at_jst":t,"official_dataset_id":"000040316506","official_2024_catalog":"https://www.e-stat.go.jp/stat-search/files?stat_infid=000040316506","source_url":url,"status":"FAILED_UNVERIFIED","adoption":"HOLD","analysis":"STOPPED"}
+          audit=pathlib.Path("data/audits/H01_CAUSE_513_ORIGINAL_ACQUISITION_20261207.json")
+          audit.parent.mkdir(parents=True,exist_ok=True)
+          try:
+              req=urllib.request.Request(url,headers={"User-Agent":"COVID19-Research-H01-Official-Archive/1.0"})
+              with urllib.request.urlopen(req,timeout=50) as response:
+                  raw=response.read(35*1024*1024+1)
+                  report.update(http_status=response.status,final_url=response.url,content_type=response.headers.get("Content-Type"))
+              if len(raw)>35*1024*1024 or len(raw)<150 or raw[:512].lstrip().lower().startswith((b"<html",b"<!doctype",b"<?xml")):
+                  raise ValueError("Unexpected HTML/XML/size")
+              for encoding in ("utf-8-sig","cp932"):
+                  try:
+                      decoded=raw.decode(encoding,errors="strict")
+                      break
+                  except UnicodeDecodeError:
+                      pass
+              else: raise ValueError("unknown source encoding")
+              rows=list(csv.reader(io.StringIO(decoded,newline=""),strict=True))
+              width={len(row) for row in rows}
+              sample=" ".join(" ".join(row) for row in rows[:300])
+              if len(rows)<10 or max(width)<5 or not any(k in sample for k in ("死因","死亡","循環器","悪性新生物")):
+                  raise ValueError("Unexpected numeric/cause CSV structure")
+              rawfile=pathlib.Path("data/raw/mortality/h01/h01_estat_513_2024_statInfId_000040316506_original.csv")
+              rawfile.parent.mkdir(parents=True,exist_ok=True)
+              rawfile.write_bytes(raw)
+              report.update(status="ARCHIVED_SOURCE_CANDIDATE__SCHEMA_UNVALIDATED",bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),encoding=encoding,rows=len(rows),widths=sorted(width),first_rows=rows[:14],cause_keyword_lines=[{"line":i+1,"fields":row[:12]} for i,row in enumerate(rows) if any(k in " ".join(row) for k in ("悪性新生物","循環器系の疾患","肺炎"))][:30],original_path=str(rawfile))
+          except Exception as exc:
+              report.update(status="FAILED_CLOSED",error=repr(exc))
+          audit.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({"status":report["status"],"rows":report.get("rows"),"encoding":report.get("encoding"),"error":report.get("error")},ensure_ascii=False))
+          if report["status"]!="ARCHIVED_SOURCE_CANDIDATE__SCHEMA_UNVALIDATED":raise SystemExit(1)
+          PY
+      - name: Upload evidence even if source validation failed
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: h01-cause-513-2024-source-audit
+          path: data/audits/H01_CAUSE_513_ORIGINAL_ACQUISITION_20261207.json
+          if-no-files-found: warn
+      - name: Fail closed if acquisition failed
+        if: steps.probe.outcome != 'success'
+        run: exit 1
+      - name: Commit source original and provenance, never research-adopt
+        if: steps.probe.outcome == 'success'
+        run: |
+          git config user.name 'research-source-audit[bot]'
+          git config user.email 'research-source-audit@users.noreply.github.com'
+          git add -f data/raw/mortality/h01/h01_estat_513_2024_statInfId_000040316506_original.csv
+          git add data/audits/H01_CAUSE_513_ORIGINAL_ACQUISITION_20261207.json
+          git diff --cached --quiet || git commit -m 'Archive official H01 cause-specific 2024 table 5-13 original and provenance'
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
