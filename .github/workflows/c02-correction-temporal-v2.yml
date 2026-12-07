@@ -1,0 +1,76 @@
+name: C02 correction temporal V2 audit
+on:
+  push:
+    paths:
+      - '.github/workflows/c02-correction-temporal-v2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python -m pip install pypdf==7.3.0
+      - name: Compare correction pair semantic features
+        run: |
+          python - <<'PY'
+          import pathlib,json,datetime,re,unicodedata,hashlib,collections
+          from pypdf import PdfReader
+          root=pathlib.Path('data')
+          raw=root/'raw/c02/recovery/20261207/000040533689.pdf'
+          assert hashlib.sha256(raw.read_bytes()).hexdigest()=='35d124fc8ee7b9894c5af7444381722ffdf6bd5462432207f34fb861fb238be1'
+          pairs=json.loads((root/'audits/C02_CORRECTION_PAGE_PAIR_CANDIDATES_20261207.json').read_text())['pairs']
+          pdf=PdfReader(raw)
+          assert len(pdf.pages)==2015 and len(pairs)==1007
+          pattern=re.compile(r'(?P<year>(?:19|20)\d{2})年(?P<fiscal>度)?(?:[ \t]*(?:令和|平成)[ \t]*(?:元|\d{1,2})年)?(?:[ \t]*(?P<month>1[0-2]|[1-9])(?:[ \t]*[-–〜~][ \t]*(?P<end>1[0-2]|[1-9]))?月)?')
+          def temporal(t):
+              return [m.group(0) for m in pattern.finditer(t)]
+          assert temporal('2020年 令和2年 1-3月 2.12 1.18')==['2020年 令和2年 1-3月']
+          assert temporal('2020年 令和2年 1.95 1.18')==['2020年 令和2年']
+          assert temporal('2019年度 123')==['2019年度']
+          assert temporal('2023年 令和5年 12月 2.78')==['2023年 令和5年 12月']
+          assert temporal('2023年\n令和5年 令和5年')==['2023年']
+          assert temporal('2023年 13月 2.5')==['2023年']
+          print('Temporal unit tests: 6 passed')
+          def extract(n):
+              t=unicodedata.normalize('NFKC',pdf.pages[n-1].extract_text() or '')
+              lines=[re.sub(r'\s+',' ',s).strip() for s in t.splitlines() if s.strip()]
+              dates=temporal(t)
+              regions=re.findall(r'北海道|東京都|京都府|大阪府|[一-龥]{2,3}県',t)
+              indicators=re.findall(r'新規求人倍率|有効求人倍率|新規求人数|有効求人数|新規求職申込件数|有効求職者数|就職件数|充足率|就職率',t)
+              return {'heading':re.sub('訂正前|訂正後','',lines[0]) if lines else '', 'dates':dates,'regions':regions,'indicators':indicators,'printedPage':lines[-1] if lines and lines[-1].isdigit() else None,'textHash':hashlib.sha256(t.encode()).hexdigest()}
+          rows=[]
+          for p in pairs:
+              b,a=extract(p['before']),extract(p['after'])
+              checks={k:b[k]==a[k] and bool(b[k]) for k in ('heading','dates','regions','indicators','printedPage')}
+              rows.append({'before':p['before'],'after':p['after'],'beforeFeatures':b,'afterFeatures':a,'checks':checks,'semanticConfirmed':False})
+          report={'recordedAtJST':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'source':str(raw),'pairs':rows,'summary':{k:sum(x['checks'][k] for x in rows) for k in rows[0]['checks']},'semanticConfirmed':0,'limitations':'Temporal V2 bounded token extraction; six unit tests; regex feature comparison only; missing features never count as matches. Printed page is not table ID. No value alignment or semantic promotion.','adoption':'HOLD','analysis':'STOPPED'}
+          pathlib.Path('data/audits/C02_CORRECTION_TEMPORAL_V2_20261207.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+          print(report['summary'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c02-correction-temporal-v2
+          path: data/audits/C02_CORRECTION_TEMPORAL_V2_20261207.json
+          if-no-files-found: error
+      - name: Save audit
+        run: |
+          git config user.name 'research-audit[bot]'
+          git config user.email 'research-audit@users.noreply.github.com'
+          git add data/audits/C02_CORRECTION_TEMPORAL_V2_20261207.json
+          git diff --cached --quiet || git commit -m 'Save correction pair semantic feature audit'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            if git push origin HEAD:main; then
+              git fetch origin main
+              git show origin/main:data/audits/C02_CORRECTION_TEMPORAL_V2_20261207.json | cmp - data/audits/C02_CORRECTION_TEMPORAL_V2_20261207.json
+              exit 0
+            fi
+            sleep $((attempt * 3))
+          done
+          exit 1
