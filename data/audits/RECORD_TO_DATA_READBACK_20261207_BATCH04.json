@@ -1,0 +1,42 @@
+{
+  "stamp": "2026/12/7 17:29:22 JST",
+  "findings": {
+    "C02-8": [
+      "部分取得（指標範囲限定）",
+      "訂正前の新規求人数の数値転記あり。訂正後系列未確認",
+      "data/audits/C02_SEMANTIC_PROFILE_20261207.json"
+    ],
+    "C02-9": [
+      "部分取得（指標範囲限定）",
+      "訂正前の有効求人倍率の数値転記あり。訂正後系列未確認",
+      "data/audits/C02_SEMANTIC_PROFILE_20261207.json"
+    ],
+    "C05-3": [
+      "代替指標のみ取得",
+      "二人以上世帯のネット支出API応答をblob直接読込。GDP個人消費とは別",
+      "data/metadata/C05_HOUSEHOLD_CONSUMPTION_AGE_CONSOLIDATED_V2_20261206.json"
+    ],
+    "C04-15": [
+      "関連データあり・直接対応未確認",
+      "法人企業統計API数値224件実在。資金繰り指標へのコード対応未確認",
+      "data/metadata/C04_CORPORATE_FINANCE_CORE_API_20261206.json"
+    ],
+    "A05-1": [
+      "部分取得（指標範囲限定）",
+      "全国人口と都道府県合計の2017～2024年数値がJSON内に実在。個別県未確認",
+      "data/metadata/a05/population_audit.json"
+    ]
+  },
+  "changed": [
+    "A05-1",
+    "C02-8",
+    "C02-9",
+    "C04-15",
+    "C05-3"
+  ],
+  "householdBlobSHAs": [
+    "49ec7ec6479f3bde707d3820898e4e07e1c88316",
+    "0d1fbcaf5000b21127ab4f68bf207ce1e55ddd17"
+  ],
+  "limitations": "Job figures explicitly pre-correction; not for analysis. Code search four queries returned empty; no absence inference. Other ledgers only counts; branch coverage incomplete."
+}
