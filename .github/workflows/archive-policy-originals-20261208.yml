@@ -1,0 +1,74 @@
+name: Archive policy originals 20261208
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/archive-policy-originals-20261208.yml'
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pypdf==5.9.0 requests==2.32.5
+      - name: Acquire and validate
+        run: |
+          python - <<'PY'
+          import requests, hashlib, json, io, pathlib, datetime
+          from urllib.parse import urlparse
+          from pypdf import PdfReader
+          root=pathlib.Path('data/audits/policy_originals_20261208')
+          root.mkdir(parents=True,exist_ok=True)
+          sources={
+            'kihon_20210305':'https://www.cas.go.jp/jp/seisakukaigi/novel_coronavirus/th_siryou/kihon_r_030305.pdf',
+            'kihon_20220125':'https://www.cas.go.jp/jp/seisakukaigi/novel_coronavirus/th_siryou/kihon_r_040125.pdf',
+            'isolation_5rui':'https://www.mhlw.go.jp/stf/corona5rui.html',
+            'isolation_rights':'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/dengue_fever_qa_00036.html'}
+          results=[]
+          for key,url in sources.items():
+            rec={'id':key,'url':url,'recorded_at_jst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'status':'FAILED'}
+            try:
+              with requests.get(url,timeout=(10,45),stream=True) as r:
+                rec.update(http_status=r.status_code,final_url=r.url)
+                r.raise_for_status()
+                if urlparse(r.url).scheme!='https' or urlparse(r.url).hostname not in {'www.cas.go.jp','www.mhlw.go.jp'}: raise ValueError('unexpected redirect')
+                b=bytearray()
+                for chunk in r.iter_content(65536):
+                  b.extend(chunk)
+                  if len(b)>16*1024*1024: raise ValueError('size limit')
+                b=bytes(b)
+                rec.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),content_type=r.headers.get('Content-Type'))
+                if url.endswith('.pdf'):
+                  if not b.startswith(b'%PDF-'): raise ValueError('not PDF')
+                  reader=PdfReader(io.BytesIO(b))
+                  pages=[p.extract_text() or '' for p in reader.pages]
+                  rec.update(pages=len(pages),text_chars=sum(map(len,pages)))
+                  (root/(key+'.txt')).write_text('\n'.join('PAGE '+str(i+1)+'\n'+p for i,p in enumerate(pages)),encoding='utf-8')
+                  ext='.pdf'
+                else:
+                  if 'html' not in r.headers.get('Content-Type','').lower(): raise ValueError('not HTML')
+                  ext='.html'
+                f=root/(key+ext)
+                f.write_bytes(b)
+                rec.update(status='SAVED',path=str(f),readback_verified=hashlib.sha256(f.read_bytes()).hexdigest()==rec['sha256'])
+            except Exception as e:
+              rec['error']=str(e)
+            results.append(rec)
+          (root/'manifest.json').write_text(json.dumps({'quality':'HOLD','results':results},ensure_ascii=False,indent=2),encoding='utf-8')
+          PY
+      - name: Persist audit and extracted text
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -f data/audits/policy_originals_20261208/manifest.json
+          find data/audits/policy_originals_20261208 -name '*.txt' -exec git add -f {} +
+          git diff --cached --quiet || git commit -m "Archive policy source acquisition audit"
+          git pull --rebase
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: policy-originals
+          path: data/audits/policy_originals_20261208/
+          retention-days: 90
