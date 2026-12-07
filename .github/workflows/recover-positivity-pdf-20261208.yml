@@ -1,0 +1,49 @@
+name: Recover positivity PDF charts
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/recover-positivity-pdf-20261208.yml'
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests==2.32.5 pymupdf==1.26.5
+      - run: |
+          python - <<'PY'
+          import requests, pathlib, hashlib, json, datetime, fitz
+          root=pathlib.Path('data/audits/positivity_pdf_20261208')
+          root.mkdir(parents=True,exist_ok=True)
+          url='https://www.mhlw.go.jp/content/10900000/000983452.pdf'
+          expected='4a935c9648f23205828e58d466dd4c1552499fcfa48ecd88acbd7524a555d048'
+          with requests.get(url,timeout=(10,60),stream=True) as r:
+            r.raise_for_status()
+            b=bytearray()
+            for chunk in r.iter_content(65536):
+              b.extend(chunk)
+              if len(b)>16777216: raise ValueError('size limit')
+          sha=hashlib.sha256(b).hexdigest()
+          assert sha==expected, 'original hash mismatch'
+          (root/'original.pdf').write_bytes(b)
+          doc=fitz.open(stream=bytes(b),filetype='pdf')
+          assert len(doc)==34
+          pages=[]
+          for i in (32,33):
+            p=doc[i]
+            p.get_pixmap(matrix=fitz.Matrix(2,2)).save(str(root/f'page_{i+1}.png'))
+            words=p.get_text('words')
+            (root/f'page_{i+1}_words.json').write_text(json.dumps(words,ensure_ascii=False),encoding='utf-8')
+            pages.append({'page':i+1,'words':len(words),'images':len(p.get_images())})
+          (root/'manifest.json').write_text(json.dumps({'source':url,'sha256':sha,'bytes':len(b),'readback_verified':hashlib.sha256((root/'original.pdf').read_bytes()).hexdigest()==sha,'pages':pages,'quality':'HOLD','recorded_at_jst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat()},indent=2),encoding='utf-8')
+          PY
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -f data/audits/positivity_pdf_20261208/
+          git diff --cached --quiet || git commit -m "Recover original positivity charts"
+          git pull --rebase
+          git push
