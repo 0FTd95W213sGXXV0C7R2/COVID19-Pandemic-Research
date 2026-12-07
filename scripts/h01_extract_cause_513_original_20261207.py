@@ -129,7 +129,7 @@ def main():
     with CSV.open(encoding="utf-8",newline="") as f:
         readback=list(csv.DictReader(f,strict=True))
     assert len(readback)==len(index)
-    assert all(a==b for a,b in zip(index,readback)), "Output CSV readback mismatch"
+    assert all({k:str(v) for k,v in a.items()}==b for a,b in zip(index,readback)), "Output CSV readback mismatch"
     report={
         "recorded_at_jst":now_jst(),
         "original_path":str(RAW),"source_sha256":EXPECTED_SHA,"source_bytes":len(raw),
