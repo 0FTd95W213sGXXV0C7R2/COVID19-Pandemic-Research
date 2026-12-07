@@ -1,0 +1,60 @@
+name: E00 IDWR readback and permanent archive
+on:
+  push:
+    paths:
+      - '.github/workflows/e00-idwr-readback.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: e00-idwr-year-end-originals
+          run-id: 47664749013
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Verify and extract
+        run: |
+          python - <<'PY'
+          import pathlib,csv,hashlib,json,datetime,re,shutil
+          dest=pathlib.Path('data/raw/e00/idwr/20261207')
+          dest.mkdir(parents=True,exist_ok=True)
+          expected={2023:'7ce4ff6ba5fb3d4c4deb68de78b07207cfc0da8c65a2bb67c194532c9fa4898d',2024:'0fec66d27a3ad20418030674a645f453268cb34978621a4a03107eade575d798'}
+          report=[]
+          for year,sha in expected.items():
+              p=pathlib.Path(f'evidence/{year}-52-teiten-tougai.csv')
+              raw=p.read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==sha
+              rows=list(csv.reader(raw.decode('cp932').splitlines(),strict=True))
+              assert len(rows)==989 and all(len(r)==107 for r in rows)
+              blocks=[i for i,r in enumerate(rows) if re.search(r'COVID|新型コロナ',r[0],re.I)]
+              assert len(blocks)==1,blocks
+              i=blocks[0]
+              assert rows[i+1][3:]==[f'{w:02d}週' for w in range(1,53) for _ in range(2)]
+              assert rows[i+2][3:]==['報告','定当']*52
+              region=rows[i+3:i+51]
+              assert len(region)==48 and len({r[0] for r in region})==48 and region[0][0]=='総数'
+              start=19 if year==2023 else 1
+              cells=[r[3+2*(w-1)+m] for r in region for w in range(start,53) for m in range(2)]
+              pre=[v for r in region for v in r[3:3+2*(start-1)]]
+              report.append(dict(year=year,sha256=sha,bytes=len(raw),block=rows[i][0],regions=[r[0] for r in region],weeks=52-start+1,slots=len(cells),numeric=sum(bool(re.fullmatch(r'\d+(\.\d+)?',v)) for v in cells),blank=cells.count(''),markers=sorted(set(v for v in cells if v and not re.fullmatch(r'\d+(\.\d+)?',v))),pre_period_values=sorted(set(pre)),national_annual=region[0][1:3],national_weekly_sum=sum(int(region[0][3+2*(w-1)]) for w in range(start,53) if region[0][3+2*(w-1)].isdigit())))
+              target=dest/p.name
+              if target.exists(): assert target.read_bytes()==raw
+              else: target.write_bytes(raw)
+          audit=dict(recordedAtJST=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),sourceRun=47664749013,results=report,adoption='HOLD',analysis='STOPPED')
+          pathlib.Path('data/audits/E00_IDWR_READBACK_20261207.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding='utf-8')
+          print(json.dumps(audit,ensure_ascii=False))
+          PY
+      - name: Commit verified originals
+        run: |
+          git config user.name 'research-audit[bot]'
+          git config user.email 'research-audit@users.noreply.github.com'
+          git add data/raw/e00/idwr/20261207 data/audits/E00_IDWR_READBACK_20261207.json
+          git diff --cached --quiet || git commit -m 'Archive hash-verified IDWR originals and coverage audit'
+          git push origin HEAD:main
