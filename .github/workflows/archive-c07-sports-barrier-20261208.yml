@@ -1,0 +1,59 @@
+name: Archive cultural and sport access barrier originals
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/archive-c07-sports-barrier-20261208.yml'
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests==2.32.5 pymupdf==1.26.5
+      - run: |
+          python - <<'PY'
+          import requests, pathlib, hashlib, json, datetime, fitz
+          from urllib.parse import urlparse
+          root=pathlib.Path('data/audits/c07_originals_20261208')
+          root.mkdir(parents=True,exist_ok=True)
+          docs=[
+            ('sport_2020','https://www.mext.go.jp/sports/content/20210624-spt_kensport02-000016333_8.pdf',[24,25,27]),
+            ('sport_2021','https://www.mext.go.jp/sports/content/20220310-spt_kensport01-000020487_5.pdf',[34,35,92]),
+            ('culture_2021','https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/20/01/pdf/93754301_07.pdf',[5,13,14])
+          ]
+          manifest=[]
+          for name,url,pages in docs:
+            rec={'id':name,'source_url':url,'status':'FAILED'}
+            try:
+              with requests.get(url,timeout=40,stream=True,headers={'User-Agent':'C07-research-verification/1.0'}) as f:
+                rec['http_status']=f.status_code;f.raise_for_status()
+                assert urlparse(f.url).hostname in ('www.mext.go.jp','www.bunka.go.jp')
+                b=bytearray()
+                for chunk in f.iter_content(65536):
+                  b.extend(chunk)
+                  assert len(b)<=16000000
+              b=bytes(b);assert b.startswith(b'%PDF-')
+              pdf=fitz.open(stream=b,filetype='pdf')
+              filename=root/(name+'.pdf');filename.write_bytes(b)
+              sha=hashlib.sha256(b).hexdigest()
+              rec.update(status='SAVED',original_sha256=sha,original_bytes=len(b),page_count=len(pdf),readback_verified=hashlib.sha256(filename.read_bytes()).hexdigest()==sha)
+              for page in pages:
+                if page>=len(pdf):continue
+                text=pdf[page].get_text(sort=True)
+                (root/f'{name}_p{page+1}.txt').write_text(text,encoding='utf-8')
+                pdf[page].get_pixmap(matrix=fitz.Matrix(1.5,1.5)).save(root/f'{name}_p{page+1}.png')
+              (root/(name+'_all.txt')).write_text('\\n'.join(f'PAGE {i+1}\\n'+p.get_text(sort=True) for i,p in enumerate(pdf)),encoding='utf-8')
+            except Exception as e:rec['error']=str(e)
+            manifest.append(rec)
+          (root/'manifest.json').write_text(json.dumps({'recorded_at_jst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'quality':'HOLD','jpsre_status':'INTEGRITY_MISMATCH for MEXT PDFs; bunka OFFICIAL_HOST_NOT_APPROVED','results':manifest},ensure_ascii=False,indent=2),encoding='utf-8')
+          PY
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -f data/audits/c07_originals_20261208/
+          git diff --cached --quiet || git commit -m "Archive C07 official sports and culture barrier PDFs"
+          git pull --rebase
+          git push
