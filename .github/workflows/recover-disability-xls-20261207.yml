@@ -1,0 +1,48 @@
+name: Recover verified disability XLS
+on:
+  push:
+    paths:
+      - '.github/workflows/recover-disability-xls-20261207.yml'
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install xlrd==2.0.2
+      - name: Verify and extract
+        run: |
+          python - <<'PY'
+          import json,base64,hashlib,csv,datetime
+          from pathlib import Path
+          import xlrd
+          r=json.loads(Path('data/audits/H04_9_XLS_BYTE_RECOVERY_20261207.json').read_text())['response']
+          j=json.loads(r.get('content') or r['text'])
+          b=base64.b64decode(j['base64'],validate=True)
+          assert len(b)==45056
+          assert hashlib.sha256(b).hexdigest()=='9e8cff790f753175d6a7a53718309f3e2ef8cfa6aaf80a428a2c7c40741394d1'
+          w=xlrd.open_workbook(file_contents=b,on_demand=True)
+          n=0
+          with Path('data/processed/H04_9_XLS_CELLS_20261207.csv').open('w',encoding='utf-8',newline='') as f:
+              out=csv.writer(f)
+              out.writerow(['sheet','row','column','value','xlrd_type'])
+              for s in w.sheets():
+                  assert s.nrows*s.ncols<=1000000
+                  for ri in range(s.nrows):
+                      for ci in range(s.ncols):
+                          cell=s.cell(ri,ci)
+                          if cell.ctype not in (0,6):
+                              out.writerow([s.name,ri+1,ci+1,cell.value,cell.ctype])
+                              n+=1
+          Path('data/audits/H04_9_INDEPENDENT_XLS_VERIFICATION_20261207.json').write_text(json.dumps({'recorded_at_jst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b),'nonempty_cells':n,'sheets':w.sheet_names(),'quality':'HOLD','semantic_verification':False},ensure_ascii=False,indent=2))
+          PY
+      - name: Save evidence
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/processed/H04_9_XLS_CELLS_20261207.csv data/audits/H04_9_INDEPENDENT_XLS_VERIFICATION_20261207.json
+          git commit -m "Recover disability XLS cells with independent SHA verification"
+          git pull --rebase origin main
+          git push
