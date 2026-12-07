@@ -40,6 +40,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/processed/C03_6_WELFARE_XLSX_CELLS_20261207.csv data/audits/C03_6_INDEPENDENT_XLSX_VERIFICATION_20261207.json
+          git add -f data/processed/C03_6_WELFARE_XLSX_CELLS_20261207.csv data/audits/C03_6_INDEPENDENT_XLSX_VERIFICATION_20261207.json
           git commit -m "Recover welfare workbook cells with independent SHA verification"
+          git pull --rebase origin main
           git push
