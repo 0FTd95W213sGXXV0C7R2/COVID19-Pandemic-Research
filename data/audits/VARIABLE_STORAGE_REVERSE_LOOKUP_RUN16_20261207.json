@@ -1,0 +1,101 @@
+{
+  "audit_id": "VARIABLE_STORAGE_REVERSE_LOOKUP_RUN16_20261207",
+  "recorded_at_jst": "2026-12-07T18:16:14.255+09:00",
+  "source_register": {
+    "path": "data/metadata/RESEARCH_VARIABLE_ACQUISITION_REGISTER_20261207.csv",
+    "sha": "4009a139fe4b4c1bb4bd398590d40e4f56852bdd"
+  },
+  "source": {
+    "path": "data/curated/public_source_transcriptions/c03_jbaudit_fy2020_fy2021_approved_subsidies_20261203.csv",
+    "blob_sha": "f1b01cda134ea5701ad15df66cb6e6e01cf7bccb",
+    "source_primary_url": "https://report.jbaudit.go.jp/org/r03/2021-r03-0179-0.htm",
+    "kind": "EXISTING_OFFICIAL_HTML_TRANSCRIPTION__NO_NEW_SOURCE_DOWNLOAD"
+  },
+  "verified": {
+    "C03-2": {
+      "id": "C03-2",
+      "name": "緊急雇用安定助成金",
+      "total": {
+        "program": "emergency_employment_stabilization_subsidy",
+        "year": "2020_2021_total",
+        "count": 1413027,
+        "amount_thousand_yen": 414501963
+      },
+      "yearly": [
+        {
+          "program": "emergency_employment_stabilization_subsidy",
+          "year": "2020",
+          "count": 682419,
+          "amount_thousand_yen": 214438426
+        },
+        {
+          "program": "emergency_employment_stabilization_subsidy",
+          "year": "2021",
+          "count": 730608,
+          "amount_thousand_yen": 200063537
+        }
+      ]
+    },
+    "C03-3": {
+      "id": "C03-3",
+      "name": "休業支援金及び給付金",
+      "total": {
+        "program": "worker_leave_support_two_program_sum",
+        "year": "2020_2021_total",
+        "count": 3907521,
+        "amount_thousand_yen": 284449417
+      },
+      "yearly": [
+        {
+          "program": "worker_leave_support_two_program_sum",
+          "year": "2020",
+          "count": 1138640,
+          "amount_thousand_yen": 89756081
+        },
+        {
+          "program": "worker_leave_support_two_program_sum",
+          "year": "2021",
+          "count": 2768881,
+          "amount_thousand_yen": 194693336
+        }
+      ]
+    }
+  },
+  "checks": {
+    "rows": 18,
+    "totals_equal_2020_plus_2021": true,
+    "integer_count_and_amount": true
+  },
+  "definitional_gates": [
+    "decisions_are_not_unique_recipients",
+    "approved_amount_is_not_paid_cash",
+    "two_leave_support_subcategories_aggregated_for_C03_3",
+    "no_2017_2019_or_2022_2024_coverage",
+    "no_original_html_revalidation_in_this_run"
+  ],
+  "secondary_findings": [
+    {
+      "id": "H02-1_to_H02-5",
+      "finding": "2017/2020/2023 patient survey mental disorder prevalent day estimates are not incident diagnoses or disease onset; no promotion."
+    },
+    {
+      "id": "C02-12",
+      "finding": "Existing wage/hours source ledger includes downloaded originals with parseState NOT_REQUESTED; real wage index values and base definitions not verified; no promotion."
+    },
+    {
+      "id": "H01-2_H01-5_to_H01-8",
+      "finding": "Retrieved age-sex death count files and monthly all-cause files do not establish cause-specific counts or mortality rates; no promotion."
+    },
+    {
+      "id": "C03-6_C03-7",
+      "finding": "Welfare loan decisions and welfare-beneficiary headcount are not public assistance application counts or receipt cases; no promotion."
+    }
+  ],
+  "reclassified": [
+    "C03-2",
+    "C03-3"
+  ],
+  "unchanged_other_variables": 374,
+  "formal_adoption": "HOLD",
+  "statistical_analysis": "STOPPED"
+}
