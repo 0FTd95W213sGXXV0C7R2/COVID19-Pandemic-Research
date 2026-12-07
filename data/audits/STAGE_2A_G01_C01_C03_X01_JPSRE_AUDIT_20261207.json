@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "recorded_at_jst": "2026-12-07T23:17:27.455+09:00",
+  "stage": "2-A",
+  "exercise": 24,
+  "official_source_verification": "Official ministries/cabinet pages checked; exact scope and research-variable fitness graded separately",
+  "jpsre_v20": {
+    "checked_at_jst": "2026-12-07T23:12:12.505+09:00",
+    "version": "v20",
+    "deployment_id": "dpl_GCknCWXpZfb8fX2yxiasGhwVdQ4C",
+    "quality_state": "HOLD",
+    "search_findings": [
+      {
+        "query": "全国学力・学習状況調査",
+        "result": "no_match",
+        "interpretation": "e-Stat only; independent official NIER and MEXT sources identified"
+      },
+      {
+        "query": "生活困窮",
+        "result": "2 prosecution statistics with candidate score 0",
+        "interpretation": "false positives; rejected, not evidence of support access"
+      },
+      {
+        "query": "障害者",
+        "result": "partial catalog",
+        "retrieved_api_rows": 40,
+        "total_api_rows": 2292,
+        "original_files_downloaded": false
+      },
+      {
+        "query": "障害の有無",
+        "result": "16 historical catalogs referring to obstacles to marriage",
+        "interpretation": "homonym false positive; not disability status"
+      },
+      {
+        "query": "就学援助",
+        "result": "no_match"
+      }
+    ],
+    "persistent_job_id": "c04597e2bffaa27ddb3600bf52bb7aadebfd292607540bbafacac4aa7e42bf76",
+    "job_items": [
+      {
+        "url": "https://www.mext.go.jp/content/20230605-mxt_chousa02-000029720-1-0.pdf",
+        "state": "FAILED",
+        "code": "INTEGRITY_MISMATCH",
+        "received_bytes": 1006038,
+        "saved": false,
+        "checked_at_jst": "2026-12-07T23:16:12.683+09:00"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/001465097.pdf",
+        "state": "FAILED",
+        "code": "HTTP_ERROR",
+        "http_status": 404,
+        "saved": false,
+        "checked_at_jst": "2026-12-07T23:16:21.919+09:00"
+      }
+    ],
+    "original_storage_verified": false,
+    "comment": "Batch job persisted in JPSRE; no original PDF saved. PDF parsed visually through other official retrieval; not JPSRE PDF parser."
+  },
+  "results": [
+    {
+      "id": "G01-4",
+      "status": "関連資料あり・科学的根拠と個別政策の対応付け未検証",
+      "source_urls": [
+        "https://www.cas.go.jp/jp/seisakukaigi/novel_coronavirus/taisaku_honbu.html",
+        "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_senmonkakaigi.html"
+      ],
+      "limitation": "Expert advice is not proof of its adoption or causal impact."
+    },
+    {
+      "id": "G01-15",
+      "status": "関連資料あり・透明性の定量評価未実施",
+      "source_urls": [
+        "https://www.cas.go.jp/jp/seisaku/coronavirus_yushiki/index.html",
+        "https://www.cao.go.jp/minister/1909_s_kitamura/kaiken/20200529kaiken.html"
+      ],
+      "limitation": "2020 expert meeting summaries without names; cannot assume full verbatim minutes existed. Need policy-by-policy document-publication coding."
+    },
+    {
+      "id": "G01-16",
+      "status": "倫理的提言資料特定・政策決定への採用未検証",
+      "source_urls": [
+        "https://www.mhlw.go.jp/content/10900000/001036023.pdf"
+      ],
+      "document_date": "2023-01-11",
+      "scope": "113th advisory board, document 3-9, expert ELSI proposal, 7 recommendations",
+      "limitation": "Expert proposal is not governmental policy adoption evidence."
+    },
+    {
+      "id": "C01-16",
+      "status": "部分取得・公式図から中学校の偏差値24点を転記",
+      "source_urls": [
+        "https://www.mext.go.jp/content/20230605-mxt_chousa02-000029720-1-0.pdf",
+        "https://www.nier.go.jp/21chousakekkahoukoku/kannren_chousa/hogosya_chousa.html",
+        "https://www.nier.go.jp/24chousakekkahoukoku/kannren_chousa/keinen_hogosha_chousa.html"
+      ],
+      "years": [
+        2013,
+        2017,
+        2021
+      ],
+      "subjects": [
+        "国語",
+        "数学"
+      ],
+      "school": "中学校",
+      "ses_groups": 4,
+      "extracted_cells": 24,
+      "metric": "偏差値",
+      "high_minus_low": {
+        "国語": [
+          7.7,
+          7.8,
+          9.3
+        ],
+        "数学": [
+          10.1,
+          10,
+          9.7
+        ]
+      },
+      "data_path": "data/processed/C01_16_SES_ACHIEVEMENT_MIDDLE_SCHOOL_2013_2017_2021_20261207.csv",
+      "data_blob_sha": "bd0f411cd6cd60192f6f9914ba89e0b5b2808f93",
+      "limitation": "Rounded chart labels. No causal interpretation. Primary PDF bytes not archived in JPSRE. 2024 values not extracted."
+    },
+    {
+      "id": "C03-13",
+      "status": "制度支援実績の関連資料あり・未受給割合の分母未確認",
+      "source_urls": [
+        "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000092189.html",
+        "https://www.mhlw.go.jp/content/001465097.pdf"
+      ],
+      "new_consultations_by_fiscal_year": {
+        "2019": 248398,
+        "2020": 786163,
+        "2021": 555779,
+        "2022": 353095,
+        "2023": 293455
+      },
+      "limitation": "New consultations are service contacts, not all eligible persons. No unserved-person numerator and population denominator; unserved rate NOT calculable."
+    },
+    {
+      "id": "X01-12",
+      "status": "2019年障害有無別の公式クロス表・研究の共通属性変数未連結",
+      "source_urls": [
+        "https://www8.cao.go.jp/shougai/suishin/tyosa/r01toukei/h4_04_01_07.html"
+      ],
+      "sample_size": 23210,
+      "source_year": 2019,
+      "definitions": {
+        "Washington Group": {
+          "障害あり": 2683,
+          "障害なし": 20527
+        },
+        "Eurostat": {
+          "障害あり": 4008,
+          "障害なし": 19202
+        },
+        "public disability benefit use": {
+          "利用あり": 1815,
+          "利用なし": 21395
+        }
+      },
+      "limitation": "Three definitions cannot be conflated. Single 2019 internet-survey cross-tab not 2020-2024 population prevalence or joined outcome-level stratification."
+    }
+  ],
+  "proposal": "Review source URLs and update only source/state fields in 109-item master; keep adoption HOLD and analysis STOPPED. No unsupported missingness claims."
+}
