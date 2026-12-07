@@ -1,0 +1,54 @@
+{
+  "audit_id": "VARIABLE_SOURCE_CROSSWALK_RUN17_20261207",
+  "recorded_at_jst": "2026-12-07T18:19:20.171+09:00",
+  "source_register": {
+    "path": "data/metadata/RESEARCH_VARIABLE_ACQUISITION_REGISTER_20261207.csv",
+    "blob_sha": "a204577c784139b17f0a266c32cf1155c13d0aad"
+  },
+  "variable": "H02-7",
+  "decision": "RETAIN_PARTIAL_ACQUISITION__EXTEND_VERIFIED_PERIOD_TO_2022",
+  "originals": [
+    {
+      "path": "data/raw/mental_health/h02/k6/mhlw_k6_2019_table_24_statInfId_000031964338.csv",
+      "blob_sha": "376cc8da5cc89b5bb73896144a15460a745ced53",
+      "year": 2019,
+      "original_total_thousand": 107384,
+      "bins_thousand": [
+        73349,
+        18622,
+        7577,
+        2672
+      ]
+    },
+    {
+      "path": "data/raw/mental_health/h02/k6/mhlw_k6_2022_table_24_statInfId_000040071796.csv",
+      "blob_sha": "cda0e63ccb8ad16a302be0dcedc5e1a1e317381d",
+      "year": 2022,
+      "original_total_thousand": 101417,
+      "bins_thousand": [
+        71936,
+        15895,
+        6609,
+        2746
+      ]
+    }
+  ],
+  "crosswalk": {
+    "path": "data/metadata/h02/h02_k6_2019_2022_score_band_source_crosswalk_20261201.csv",
+    "blob_sha": "4f65a82d690f288b493ef8523667c65d3931d376",
+    "compared_cells": 8,
+    "mismatches": 0
+  },
+  "periods": "2019 and 2022 only",
+  "unit": "thousand_persons",
+  "gates": [
+    "2019 per-score group 15–24 vs 2022 published group 15+; definitions not assumed equal",
+    "hospitalized persons excluded",
+    "2019 age bands vs 2022 health consciousness; tabulations differ",
+    "sample weights / nonresponse / cross-wave methodology not independently verified",
+    "No prevalence of clinical depression or incidence inference"
+  ],
+  "other_variables_changed": 0,
+  "formal_adoption": "HOLD",
+  "statistical_analysis": "STOPPED"
+}
