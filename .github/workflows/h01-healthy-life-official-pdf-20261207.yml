@@ -1,0 +1,44 @@
+name: H01 healthy-life expectancy original MHLW PDF acquisition
+on:
+  push:
+    paths:
+      - '.github/workflows/h01-healthy-life-official-pdf-20261207.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: h01-healthy-life-original
+  cancel-in-progress: false
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PDF text reader
+        run: python -m pip install --disable-pip-version-check 'pypdf==5.9.0'
+      - name: Archive official PDF and validate reported source numbers
+        id: acquire
+        continue-on-error: true
+        run: python scripts/acquire_h01_healthy_life_expectancy_20261207.py
+      - name: Preserve original-audit report even if invalid
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: h01-healthy-life-pdf-source-audit
+          path: data/audits/H01_HEALTHY_LIFE_OFFICIAL_PDF_SOURCE_ACQUISITION_20261207.json
+          if-no-files-found: warn
+      - name: Block write if PDF source validation failed
+        if: steps.acquire.outcome != 'success'
+        run: exit 1
+      - name: Commit verified raw PDF and provenance
+        if: steps.acquire.outcome == 'success'
+        run: |
+          git config user.name 'research-source-audit[bot]'
+          git config user.email 'research-source-audit@users.noreply.github.com'
+          git add -f data/raw/h01/healthy_life_expectancy/mhlw_20241224_healthy_life_expectancy.pdf
+          git add data/audits/H01_HEALTHY_LIFE_OFFICIAL_PDF_SOURCE_ACQUISITION_20261207.json
+          git diff --cached --quiet || git commit -m 'Archive official healthy-life expectancy 2024 MHLW source PDF'
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
