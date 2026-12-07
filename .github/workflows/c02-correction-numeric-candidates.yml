@@ -1,0 +1,81 @@
+name: C02 correction numeric candidates
+on:
+  push:
+    paths:
+      - '.github/workflows/c02-correction-numeric-candidates.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python -m pip install pypdf==7.3.0
+      - name: Compare correction pair semantic features
+        run: |
+          python - <<'PY'
+          import pathlib,json,datetime,re,unicodedata,hashlib,collections
+          from pypdf import PdfReader
+          root=pathlib.Path('data')
+          raw=root/'raw/c02/recovery/20261207/000040533689.pdf'
+          assert hashlib.sha256(raw.read_bytes()).hexdigest()=='35d124fc8ee7b9894c5af7444381722ffdf6bd5462432207f34fb861fb238be1'
+          pairs=json.loads((root/'audits/C02_CORRECTION_PAGE_PAIR_CANDIDATES_20261207.json').read_text())['pairs']
+          pdf=PdfReader(raw)
+          assert len(pdf.pages)==2015 and len(pairs)==1007
+          def layout(n):
+              t=unicodedata.normalize('NFKC',pdf.pages[n-1].extract_text(extraction_mode='layout') or '')
+              lines=[]
+              for line in t.splitlines():
+                  if not line.strip(): continue
+                  tokens=[{'x':m.start(),'text':m.group()} for m in re.finditer(r'\S+(?:[ ]\S+)*',line)]
+                  lines.append(tokens)
+              return lines
+          def normalize(lines):
+              return [l for l in lines if not (len(l)==1 and l[0]['text']=='別紙')]
+          number=re.compile(r'[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?')
+          def split(line):
+              return [(i,t['text']) for i,t in enumerate(line) if number.fullmatch(t['text'])]
+          rows=[]
+          for p in pairs:
+              b,a=normalize(layout(p['before'])),normalize(layout(p['after']))
+              changed=[]; matched=0; skipped=0; numeric=0
+              if len(b)==len(a):
+                  for i,(u,v) in enumerate(zip(b,a)):
+                      x,y=split(u),split(v)
+                      if not x and not y: continue
+                      if [j for j,t in x]!=[j for j,t in y] or len(u)!=len(v) or [t['text'] for j,t in enumerate(u) if j not in dict(x)]!=[t['text'] for j,t in enumerate(v) if j not in dict(y)]:
+                          skipped+=1; continue
+                      matched+=1; numeric+=len(x)
+                      for (j,s),(_,t) in zip(x,y):
+                          if s!=t: changed.append({'line':i+1,'token':j,'before':s,'after':t,'context':[z['text'] for k,z in enumerate(u) if k not in dict(x)]})
+              rows.append({'before':p['before'],'after':p['after'],'equalLines':len(b)==len(a),'matchedNumericLines':matched,'skippedNumericLines':skipped,'numericTokenCandidates':numeric,'changes':changed})
+          report={'recordedAtJST':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'source':str(raw),'pairs':rows,'semanticConfirmed':0,'limitations':'Positional numeric tokens with identical nonnumeric context only; numeric labels may be included; no official column identity or image verification.','adoption':'HOLD','analysis':'STOPPED'}
+          pathlib.Path('data/audits/C02_NUMERIC_TOKEN_CANDIDATES_20261207.json').write_text(json.dumps(report,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+          print('Candidate changed tokens',sum(len(x['changes']) for x in rows))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c02-correction-numeric-candidates
+          path: data/audits/C02_NUMERIC_TOKEN_CANDIDATES_20261207.json
+          if-no-files-found: error
+      - name: Save audit
+        run: |
+          git config user.name 'research-audit[bot]'
+          git config user.email 'research-audit@users.noreply.github.com'
+          git add data/audits/C02_NUMERIC_TOKEN_CANDIDATES_20261207.json
+          git diff --cached --quiet || git commit -m 'Save correction pair semantic feature audit'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+            if git push origin HEAD:main; then
+              git fetch origin main
+              git show origin/main:data/audits/C02_NUMERIC_TOKEN_CANDIDATES_20261207.json | cmp - data/audits/C02_NUMERIC_TOKEN_CANDIDATES_20261207.json
+              exit 0
+            fi
+            sleep $((attempt * 3))
+          done
+          exit 1
