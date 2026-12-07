@@ -1,0 +1,50 @@
+name: H01 cause 5-13 original schema and coding audit
+on:
+  push:
+    paths:
+      - '.github/workflows/h01-cause-513-schema-20261207.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read original header, sex blocks, year axes and target cause cells
+        run: |
+          python - <<'PY'
+          import csv,datetime,hashlib,json,pathlib,re
+          root=pathlib.Path("data/raw/mortality/h01/h01_estat_513_2024_statInfId_000040316506_original.csv")
+          raw=root.read_bytes()
+          sha=hashlib.sha256(raw).hexdigest()
+          assert sha=="a0185a550d27e9e170d33b8acd1c81f6c27a10f5800217b9b03d72567739ebf2"
+          with root.open(encoding="cp932",newline="") as f: rows=list(csv.reader(f,strict=True))
+          assert len(rows)==438 and set(map(len,rows))=={1,4,31}
+          headings=[{"line":i+1,"width":len(row),"cells":[{"column":j,"value":v} for j,v in enumerate(row) if v.strip()][:35]} for i,row in enumerate(rows[:30])]
+          sex_breaks=[{"line":i+1,"cell":r[0],"width":len(r),"other":r[1:5]} for i,r in enumerate(rows) if len(r)>0 and (any(w in r[0] for w in ("総数","男","女")) and not re.match(r"\s*\d{5}",r[0]))]
+          causes={}
+          codes=("09000","02000","02100","10000","10200","10601","22201")
+          for code in codes:
+              matches=[]
+              for i,row in enumerate(rows):
+                  if len(row)==31 and re.match(r"^\s*"+code+r"\b",row[0]):
+                      matches.append({"line":i+1,"label":row[0],"death_values":row[1:16],"rates":row[16:31]})
+              causes[code]=matches
+          relevant_sections=[{"line":i+1,"width":len(row),"cells":row[:6]} for i,row in enumerate(rows) if len(row)==31 and not re.match(r"\s*\d{5}",row[0])][:25]
+          report={"recorded_at_jst":datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),"original_path":str(root),"source_sha256":sha,"rows":len(rows),"header_rows":headings,"sex_section_markers":sex_breaks,"noncause_rows_31wide":relevant_sections,"target_codes":causes,"status":"SCHEMA_AUDIT__ADOPTION_HOLD"}
+          p=pathlib.Path("data/audits/H01_CAUSE_513_SCHEMA_AND_CODE_PROBE_20261207.json")
+          p.parent.mkdir(parents=True,exist_ok=True)
+          p.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({"codes":{x:len(y) for x,y in causes.items()},"section_markers":len(sex_breaks),"rows":len(rows)},ensure_ascii=False))
+          PY
+      - name: Save cause table schema report
+        run: |
+          git config user.name 'research-audit[bot]'
+          git config user.email 'research-audit@users.noreply.github.com'
+          git add data/audits/H01_CAUSE_513_SCHEMA_AND_CODE_PROBE_20261207.json
+          git diff --cached --quiet || git commit -m 'Audit H01 official 5-13 cause code and sex-year source layout'
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
