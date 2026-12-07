@@ -1,0 +1,54 @@
+name: Extract isolation policy
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/extract-isolation-policy-20261208.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests==2.32.5 beautifulsoup4==4.13.4
+      - run: |
+          python - <<'PY'
+          import requests, hashlib, pathlib, json, datetime, re
+          from bs4 import BeautifulSoup
+          root=pathlib.Path('data/audits/isolation_policy_20261208')
+          root.mkdir(parents=True,exist_ok=True)
+          sources={'P01-18':'https://www.mhlw.go.jp/stf/corona5rui.html','B02-11':'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/dengue_fever_qa_00036.html'}
+          old=json.loads(pathlib.Path('data/audits/policy_originals_20261208/manifest.json').read_text())
+          previous={x['url']:x.get('sha256') for x in old['results']}
+          records=[]
+          for key,url in sources.items():
+            rec={'id':key,'url':url,'recorded_at_jst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'status':'FAILED'}
+            try:
+              r=requests.get(url,timeout=(10,45))
+              r.raise_for_status()
+              if not r.url.startswith('https://www.mhlw.go.jp/') or 'html' not in r.headers.get('Content-Type','').lower(): raise ValueError('unexpected response')
+              b=r.content
+              if len(b)>16777216: raise ValueError('size limit')
+              sha=hashlib.sha256(b).hexdigest()
+              f=root/(key+'.html')
+              f.write_bytes(b)
+              soup=BeautifulSoup(b,'html.parser')
+              for tag in soup(['script','style','nav','footer','header']): tag.decompose()
+              lines=[re.sub(r'\s+',' ',s).strip() for s in soup.stripped_strings]
+              hits=[{'line':i+1,'text':s,'context':lines[max(0,i-2):i+3]} for i,s in enumerate(lines) if re.search('外出|療養|入院勧告|就業制限|隔離|感染症法|発症日|濃厚接触|5類|５類',s)]
+              (root/(key+'.txt')).write_text('\n'.join(lines),encoding='utf-8')
+              (root/(key+'_candidates.json')).write_text(json.dumps(hits,ensure_ascii=False,indent=2),encoding='utf-8')
+              rec.update(status='SAVED',sha256=sha,previous_sha256=previous.get(url),matches_previous=sha==previous.get(url),bytes=len(b),readback_verified=hashlib.sha256(f.read_bytes()).hexdigest()==sha,candidate_count=len(hits),title=soup.title.get_text(strip=True) if soup.title else None)
+            except Exception as e: rec['error']=str(e)
+            records.append(rec)
+          (root/'manifest.json').write_text(json.dumps({'quality':'HOLD','records':records},ensure_ascii=False,indent=2),encoding='utf-8')
+          PY
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -f data/audits/isolation_policy_20261208/
+          git diff --cached --quiet || git commit -m "Preserve isolation policy originals and candidate passages"
+          git pull --rebase
+          git push
