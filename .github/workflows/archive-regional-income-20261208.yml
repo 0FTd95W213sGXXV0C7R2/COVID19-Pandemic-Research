@@ -1,0 +1,66 @@
+name: Archive regional income tables
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/archive-regional-income-20261208.yml'
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests==2.32.5 beautifulsoup4==4.13.4 openpyxl==3.1.5 xlrd==2.0.2
+      - run: |
+          python - <<'PY'
+          import requests, pathlib, hashlib, json, datetime, io
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin,urlparse
+          import openpyxl,xlrd
+          root=pathlib.Path('data/audits/regional_income_20261208')
+          root.mkdir(parents=True,exist_ok=True)
+          url='https://www.esri.cao.go.jp/jp/sna/data/data_list/kenmin/files/contents/main_2023.html'
+          r=requests.get(url,timeout=40);r.raise_for_status()
+          (root/'catalog.html').write_bytes(r.content)
+          soup=BeautifulSoup(r.content,'html.parser')
+          names=['県民所得','県民雇用者報酬','1人当たり県民所得','1人当たり県民雇用者報酬','総人口']
+          results=[]
+          for i,name in enumerate(names,5):
+            rec={'table':i,'name':name,'status':'FAILED'}
+            try:
+              links=[a for a in soup.find_all('a',href=True) if a.get_text(strip=True).split('（')[0].strip()==name]
+              assert links,'link missing'
+              u=urljoin(url,links[0]['href'])
+              assert urlparse(u).hostname=='www.esri.cao.go.jp'
+              with requests.get(u,timeout=40,stream=True) as f:
+                f.raise_for_status()
+                assert urlparse(f.url).hostname=='www.esri.cao.go.jp'
+                b=bytearray()
+                for chunk in f.iter_content(65536):
+                  b.extend(chunk)
+                  assert len(b)<=16777216
+              b=bytes(b)
+              sha=hashlib.sha256(b).hexdigest()
+              if b.startswith(b'PK'):
+                ext='xlsx'; w=openpyxl.load_workbook(io.BytesIO(b),read_only=True,data_only=True)
+                sheets={s.title:[list(row) for row in s.values] for s in w}
+              elif b.startswith(bytes.fromhex('d0cf11e0')):
+                ext='xls'; w=xlrd.open_workbook(file_contents=b)
+                sheets={s.name:[s.row_values(j) for j in range(s.nrows)] for s in w.sheets()}
+              else: raise ValueError('not Excel')
+              p=root/f'table_{i}.{ext}';p.write_bytes(b)
+              (root/f'table_{i}_cells.json').write_text(json.dumps(sheets,ensure_ascii=False,default=str),encoding='utf-8')
+              rec.update(status='SAVED',url=u,sha256=sha,bytes=len(b),readback_verified=hashlib.sha256(p.read_bytes()).hexdigest()==sha,sheets={k:len(v) for k,v in sheets.items()})
+            except Exception as e: rec['error']=str(e)
+            results.append(rec)
+          (root/'manifest.json').write_text(json.dumps({'recorded_at_jst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'catalog':url,'catalog_sha256':hashlib.sha256(r.content).hexdigest(),'scope':'42 prefectures and 3 designated cities; actual cells pending validation','quality':'HOLD','results':results},ensure_ascii=False,indent=2),encoding='utf-8')
+          PY
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -f data/audits/regional_income_20261208/
+          git diff --cached --quiet || git commit -m "Archive regional income originals and cells"
+          git pull --rebase
+          git push
