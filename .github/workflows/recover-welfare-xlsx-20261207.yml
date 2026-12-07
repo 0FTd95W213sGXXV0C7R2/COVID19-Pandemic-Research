@@ -1,0 +1,45 @@
+name: Recover verified welfare XLSX
+on:
+  push:
+    paths:
+      - '.github/workflows/recover-welfare-xlsx-20261207.yml'
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install openpyxl==3.1.5
+      - name: Verify and extract
+        run: |
+          python - <<'PY'
+          import json,base64,hashlib,csv,io,datetime
+          from pathlib import Path
+          import openpyxl
+          r=json.loads(Path('data/audits/C03_6_ORIGINAL_BYTE_RECOVERY_20261207.json').read_text())['response']
+          j=json.loads(r['content'])
+          b=base64.b64decode(j['base64'],validate=True)
+          assert len(b)==26135
+          assert hashlib.sha256(b).hexdigest()=='1360f378e391c31401dc591168d69b4cdd5d296d73b0a138cbf3936157b2f609'
+          w=openpyxl.load_workbook(io.BytesIO(b),read_only=True,data_only=True,keep_links=False)
+          p=Path('data/processed/C03_6_WELFARE_XLSX_CELLS_20261207.csv')
+          n=0
+          with p.open('w',encoding='utf-8',newline='') as f:
+              out=csv.writer(f)
+              out.writerow(['sheet','row','column','value','type'])
+              for s in w:
+                  for ri,row in enumerate(s.iter_rows(values_only=True),1):
+                      for ci,v in enumerate(row,1):
+                          if v is not None:
+                              out.writerow([s.title,ri,ci,v,type(v).__name__])
+                              n+=1
+          Path('data/audits/C03_6_INDEPENDENT_XLSX_VERIFICATION_20261207.json').write_text(json.dumps({'recorded_at_jst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b),'nonempty_cells':n,'sheets':w.sheetnames,'quality':'HOLD','semantic_verification':False},ensure_ascii=False,indent=2))
+          PY
+      - name: Save evidence
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/processed/C03_6_WELFARE_XLSX_CELLS_20261207.csv data/audits/C03_6_INDEPENDENT_XLSX_VERIFICATION_20261207.json
+          git commit -m "Recover welfare workbook cells with independent SHA verification"
+          git push
