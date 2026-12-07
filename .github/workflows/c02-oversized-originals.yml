@@ -1,0 +1,81 @@
+name: C02 oversized official originals acquisition
+on:
+  push:
+    paths:
+      - '.github/workflows/c02-oversized-originals.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stream and validate official originals
+        run: |
+          python - <<'PY'
+          import urllib.request,pathlib,hashlib,json,datetime,csv,io
+          root=pathlib.Path('data/raw/c02/recovery/20261207')
+          root.mkdir(parents=True,exist_ok=True)
+          results=[]
+          for sid,kind,ext in [('000040533689',2,'pdf'),('000032189776',1,'csv')]:
+              url=f'https://www.e-stat.go.jp/stat-search/file-download?statInfId={sid}&fileKind={kind}'
+              p=root/f'{sid}.{ext}'
+              tmp=p.with_suffix('.part')
+              a={'statInfId':sid,'url':url}
+              try:
+                  h=hashlib.sha256()
+                  n=0
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Research archive verification/1.0'}),timeout=60) as response, tmp.open('wb') as f:
+                      a.update(httpStatus=response.status,finalUrl=response.geturl(),contentType=response.headers.get('Content-Type'),contentLength=response.headers.get('Content-Length'))
+                      while True:
+                          chunk=response.read(1024*1024)
+                          if not chunk: break
+                          n+=len(chunk)
+                          if n>95*1024*1024: raise ValueError('95 MiB cap')
+                          h.update(chunk)
+                          f.write(chunk)
+                  a.update(bytes=n,sha256=h.hexdigest())
+                  if a['contentLength'] is not None: assert n==int(a['contentLength'])
+                  raw=tmp.read_bytes()
+                  assert raw and hashlib.sha256(raw).hexdigest()==h.hexdigest()
+                  assert not raw[:1024].lstrip().lower().startswith((b'<html',b'<!doctype html'))
+                  if ext=='pdf':
+                      assert raw.startswith(b'%PDF-') and b'%%EOF' in raw[-4096:]
+                      a['validation']='PDF signature and EOF'
+                  else:
+                      for enc in ('utf-8-sig','cp932'):
+                          try: decoded=raw.decode(enc); break
+                          except UnicodeDecodeError: continue
+                      else: raise ValueError('unknown encoding')
+                      assert '\x00' not in decoded
+                      rows=0
+                      widths=set()
+                      for row in csv.reader(io.StringIO(decoded),strict=True):
+                          rows+=1
+                          widths.add(len(row))
+                      assert rows>1 and max(widths)>1
+                      a.update(encoding=enc,rows=rows,widths=sorted(widths),validation='strict CSV parse')
+                  if p.exists(): assert p.read_bytes()==raw
+                  else: tmp.replace(p)
+                  a.update(status='ARCHIVED_CANDIDATE',path=str(p))
+              except Exception as e:
+                  a.update(status='FAILED',error=repr(e))
+              finally:
+                  tmp.unlink(missing_ok=True)
+              results.append(a)
+          report={'recordedAtJST':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'results':results,'adoption':'HOLD','analysis':'STOPPED'}
+          pathlib.Path('data/audits/C02_OVERSIZED_ORIGINALS_ACQUISITION_20261207.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+          print(json.dumps(report,ensure_ascii=False))
+          PY
+      - name: Save evidence
+        run: |
+          git config user.name 'research-audit[bot]'
+          git config user.email 'research-audit@users.noreply.github.com'
+          for f in data/raw/c02/recovery/20261207/000040533689.pdf data/raw/c02/recovery/20261207/000032189776.csv; do
+            if test -f "$f"; then git add -f -- "$f"; fi
+          done
+          git add data/audits/C02_OVERSIZED_ORIGINALS_ACQUISITION_20261207.json
+          git diff --cached --quiet || git commit -m 'Archive C02 recovery evidence and validated originals'
+          git push origin HEAD:main
