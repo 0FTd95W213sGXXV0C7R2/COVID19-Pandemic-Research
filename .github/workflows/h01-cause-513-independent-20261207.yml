@@ -1,0 +1,99 @@
+name: H01 independent 3336-cell cause-and-sex original readback
+on:
+  push:
+    paths:
+      - '.github/workflows/h01-cause-513-independent-20261207.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  independent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Re-read each original source coordinate without extractor
+        run: |
+          python - <<'PY'
+          import csv,datetime,hashlib,json,pathlib,re,collections
+          raw=pathlib.Path("data/raw/mortality/h01/h01_estat_513_2024_statInfId_000040316506_original.csv")
+          extract=pathlib.Path("data/curated/public_source_transcriptions/h01_estat_2024_table_5_13_cause_sex_2017_2024_source_cells_20261207.csv")
+          expected_sha="a0185a550d27e9e170d33b8acd1c81f6c27a10f5800217b9b03d72567739ebf2"
+          assert len(raw.read_bytes())==79876 and hashlib.sha256(raw.read_bytes()).hexdigest()==expected_sha
+          with raw.open(encoding="cp932",newline="") as f: original=list(csv.reader(f,strict=True))
+          with extract.open(encoding="utf-8",newline="") as f: observations=list(csv.DictReader(f,strict=True))
+          assert len(original)==438 and len(observations)==3336
+          keys=set()
+          checked=0
+          death_numeric=0
+          rate_numeric=0
+          symbols=collections.Counter()
+          for rec in observations:
+              y=int(rec["calendar_year"])
+              src=int(rec["original_csv_line"])
+              dc=int(rec["original_death_column"])
+              rc=int(rec["original_rate_column"])
+              assert y>=2017 and y<=2024
+              assert rec["source_dataset_id"]=="000040316506"
+              assert rec["original_sha256"]==expected_sha
+              assert original[14][dc-1]==str(y) and original[14][rc-1]==str(y)
+              assert 1<=dc<=15 and 16<=rc<=30
+              original_row=original[src-1]
+              assert len(original_row)==31
+              assert rec["deaths_source_literal"]==original_row[dc-1]
+              assert rec["rate_source_literal"]==original_row[rc-1]
+              m=re.match(r"^\s*([0-9]{5})\s*(.*?)\s*$",original_row[0])
+              assert m and m.group(1)==rec["cause_code"] and m.group(2)==rec["cause_label_original"]
+              sex="total" if 17<=src<=156 else "male" if 158<=src<=297 else "female" if 299<=src<=438 else None
+              assert rec["sex"]==sex
+              key=(y,sex,rec["cause_code"])
+              assert key not in keys
+              keys.add(key)
+              for field,source,tag in (("deaths_persons",rec["deaths_source_literal"],"death"),("crude_death_rate_per_100000_published",rec["rate_source_literal"],"rate")):
+                  value=rec[field]
+                  if value:
+                      assert value==source.strip()
+                      assert re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.[0-9]+)?",value)
+                      if tag=="death":
+                          assert "." not in value
+                          death_numeric+=1
+                      else: rate_numeric+=1
+                  else: symbols[tag]+=1
+              checked+=1
+          assert checked==3336 and len(keys)==3336
+          assert death_numeric==3212 and rate_numeric==3212
+          assert symbols["death"]==124 and symbols["rate"]==124
+          targets=["09000","02100","10200","10601","22201"]
+          selected={}
+          for code in targets:
+              z=[x for x in observations if x["cause_code"]==code]
+              assert len(z)==24
+              selected[code]={"total_2024":next(x["deaths_persons"] for x in z if x["sex"]=="total" and x["calendar_year"]=="2024"),
+                "years":sorted(set(int(x["calendar_year"]) for x in z))}
+          outcome={
+              "recorded_at_jst":datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),
+              "source_original":str(raw),"source_sha256":expected_sha,"extracted":str(extract),
+              "extracted_file_sha256":hashlib.sha256(extract.read_bytes()).hexdigest(),
+              "original_rows":len(original),"independent_source_coordinates_matched":checked,
+              "independent_source_coordinates_mismatched":0,"death_numeric_cells":death_numeric,
+              "rate_numeric_cells":rate_numeric,"preserved_missing_death_cells":symbols["death"],
+              "preserved_missing_rate_cells":symbols["rate"],
+              "verified_target_2024_deaths":selected,
+              "scope":"2017-2024, nationwide, three sexes and 139 official simplified cause groups",
+              "formal_adoption":"HOLD","statistical_analysis":"STOPPED",
+              "status":"INDEPENDENT_ALL_SOURCE_COORDINATES_MATCH"
+          }
+          p=pathlib.Path("data/audits/H01_CAUSE_513_INDEPENDENT_3336_CELL_READBACK_20261207.json")
+          p.parent.mkdir(parents=True,exist_ok=True)
+          p.write_text(json.dumps(outcome,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({"verified":checked,"death_numeric":death_numeric,"rate_numeric":rate_numeric},ensure_ascii=False))
+          PY
+      - name: Commit independent source readback
+        run: |
+          git config user.name 'research-audit[bot]'
+          git config user.email 'research-audit@users.noreply.github.com'
+          git add data/audits/H01_CAUSE_513_INDEPENDENT_3336_CELL_READBACK_20261207.json
+          git diff --cached --quiet || git commit -m 'Independently confirm all 3336 H01 cause-and-sex source rows'
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
