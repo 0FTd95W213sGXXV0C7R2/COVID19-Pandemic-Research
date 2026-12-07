@@ -1,0 +1,55 @@
+name: Research branch inventory
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/research-branch-inventory.yml'
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Inventory tracked files
+        run: |
+          python3 - <<'PY'
+          import subprocess, json, pathlib, datetime
+          def git(*args):
+              return subprocess.check_output(['git', *args])
+          refs = git('for-each-ref','--format=%(refname)','refs/remotes/origin').decode().splitlines()
+          blobs = {}
+          branches = {}
+          for ref in refs:
+              if ref.endswith('/HEAD'):
+                  continue
+              name = ref.removeprefix('refs/remotes/origin/')
+              sha = git('rev-parse',ref).decode().strip()
+              branches[name] = sha
+              for entry in git('ls-tree','-r','-l','-z',sha).split(b'\0'):
+                  if not entry:
+                      continue
+                  meta, path = entry.split(b'\t',1)
+                  mode, kind, oid, size = meta.decode().split()
+                  if kind != 'blob':
+                      continue
+                  key = (oid,path.decode('utf-8','surrogateescape'))
+                  if key not in blobs:
+                      blobs[key] = {'sha':oid,'path':key[1],'bytes':int(size),'branches':[]}
+                  blobs[key]['branches'].append(name)
+          out = pathlib.Path('data/audits/REPOSITORY_BRANCH_INVENTORY_20261207.json')
+          out.parent.mkdir(parents=True,exist_ok=True)
+          out.write_text(json.dumps({'recorded_jst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'branches':branches,'unique_path_blob_count':len(blobs),'files':list(blobs.values()),'scope':'Tracked blobs only; presence does not establish variable correspondence.'},ensure_ascii=True,indent=2))
+          print(len(branches),len(blobs))
+          PY
+      - name: Save inventory
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/audits/REPOSITORY_BRANCH_INVENTORY_20261207.json
+          git commit -m "Record all branch tracked file inventory" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
