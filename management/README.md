@@ -14,3 +14,7 @@
 | 6 | その他・予備 | [MISC.md](MISC.md) |
 
 開始時は最新HEADと1・2・3・5を確認する。研究チャットは問題を2へ登録し、Dotは同じIDへ修正・検証報告を記録する。研究側が解消を確認する。終了時は該当ページと5を更新し、保存後読み戻す。詳細は1を参照。旧管理ページは[移行前の記録](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/89da9f5b4f3715006c7deb455dba87a0f8724e59/management/README.md)に保存されている。
+
+## 新規研究チャットへの引き継ぎ
+
+[共通引き継ぎ指示書（送信用）](HANDOFF_TEMPLATE.md)を新しい研究チャットに送信する。最新の作業記録は[引き継ぎ日誌](HANDOFF.md)を参照する。
