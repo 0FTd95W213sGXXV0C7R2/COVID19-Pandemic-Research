@@ -57,6 +57,28 @@ def api_check(name, prior):
             "evidence_files": [prior, f"data/audits/R147_API_{name}.json"]}
 
 
+def mortality():
+    prior = "data/audits/H01_8_OFFICIAL_MORTALITY_API_20261207.json"
+    checked = api_check("mortality_selected", prior)
+    fresh = api("mortality_selected")
+    table = fresh["data"]["GET_STATS_DATA"]["STATISTICAL_DATA"]
+    rows = api_rows(fresh)
+    age_codes = {c["@code"] for entry in table["CLASS_INF"]["CLASS_OBJ"] if entry["@id"] == "cat01"
+                 for c in entry["CLASS"] if c["@name"] != "不詳"}
+    expected = {(f"{year}000000", sex, age) for year in range(2017, 2025)
+                for sex in ("00110", "00120") for age in age_codes}
+    actual = {(r["@time"], r["@cat02"], r["@cat01"]) for r in rows
+              if (r["@tab"], r["@cat03"], r["@unit"]) == ("10110", "Hi00", "人口10万対")}
+    if len(age_codes) != 22 or actual != expected or len(rows) != len(expected):
+        raise ValueError("Published mortality coordinate coverage differs")
+    if not all(Decimal(r["$"]).is_finite() and Decimal(r["$"]) >= 0 for r in rows):
+        raise ValueError("Missing or negative rate in published series")
+    checked.update(published_age_categories=len(age_codes),
+                   table_updated=table["TABLE_INF"]["UPDATED_DATE"],
+                   scope="全国、2017–2024暦年、男女別、全死因、公表年齢区分21と総数、人口10万対")
+    return checked
+
+
 def age_population():
     path = "data/metadata/a05/age_population_candidate.csv"
     d = api("age_population")
@@ -64,6 +86,41 @@ def age_population():
     return {**compare(prior, api_rows(d)), "page_audit": d["pageAudit"], "provenance": d["provenance"],
             "selected": "三重県・2017–2020年・総人口・年齢×性別・千人",
             "evidence_files": [path, "data/audits/R147_API_age_population.json"]}
+
+
+def activity():
+    prior = "data/audits/H03_7_STEPS_API_20261208.json"
+    previous = jsonfile(prior)["responses"]
+    names = [f"steps_{year}" for year in range(2017, 2020)]
+    pages = [api(name) for name in names]
+    if not all(p["pageAudit"]["complete"] for p in pages):
+        raise ValueError("Incomplete annual activity subset")
+    checked = compare([r for p in previous for r in api_rows(p)], [r for p in pages for r in api_rows(p)])
+    checked.update(provenance=[p["provenance"] for p in pages],
+                   evidence_files=[prior, *(f"data/audits/R147_API_{n}.json" for n in names)])
+    return checked
+
+
+def absence():
+    path = "data/provisional/employment/lfs_absence_reference_20230808_excerpt.csv"
+    fresh = api("absence_total")
+    if not fresh["pageAudit"]["complete"]:
+        raise ValueError("Incomplete quarterly absence subset")
+    actual = {}
+    for row in api_rows(fresh):
+        if (row["@tab"], row["@cat01"], row["@cat02"], row["@cat03"], row["@cat04"],
+                row["@area"], row["@unit"]) != ("15", "0", "001", "00", "00", "00000", "万人"):
+            raise ValueError("Wrong absence dimensions")
+        time = row["@time"]
+        q = f"{time[:4]}-Q{(int(time[6:8]) - 1) // 3 + 1}"
+        actual[q] = row["$"]
+    if set(actual) != {f"{y}-Q{q}" for y in range(2017, 2025) for q in range(1, 5)}:
+        raise ValueError("Quarterly coverage incomplete")
+    differences = [{"quarter": row["quarter"], "reference": row["absent_total"], "api": actual[row["quarter"]]}
+                   for row in records(path) if row["absent_total"] != actual[row["quarter"]]]
+    return {"compared": 9, "matched": 9-len(differences), "different_vintage": differences,
+            "api_numeric_cells": len(actual), "provenance": fresh["provenance"],
+            "evidence_files": [path, "data/audits/R147_API_absence_total.json"]}
 
 
 def annual_proxy():
@@ -170,9 +227,10 @@ def workbook(item):
 
 def run():
     jobs = {
-        "H01-8": lambda: api_check("mortality_selected", "data/audits/H01_8_OFFICIAL_MORTALITY_API_20261207.json"),
+        "H01-8": mortality,
         "C05-4": lambda: api_check("income", "data/audits/C05_4_INCOME_API_20261207.json"),
-        "H03-7": lambda: api_check("activity", "data/audits/H03_7_STEPS_API_20261208.json"),
+        "H03-7": activity,
+        "C02-4": absence,
         "A05-2": age_population,
         "P01-20": annual_proxy,
         "P01-6/P01-7": policy_intervals,

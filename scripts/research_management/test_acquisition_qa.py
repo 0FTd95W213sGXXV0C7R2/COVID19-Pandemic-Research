@@ -25,8 +25,8 @@ class AcquisitionDateTest(unittest.TestCase):
 
     def test_register_regression(self):
         report = screen_register()
-        self.assertEqual((report["rows"], report["pass_count"], report["hold_count"]), (109, 14, 95))
-        self.assertEqual(report["pass_ids_added_since_r141"], ["A05-1", "E00-1"])
+        self.assertEqual((report["rows"], report["pass_count"], report["hold_count"]), (109, 15, 94))
+        self.assertEqual(report["pass_ids_added_since_r141"], ["A05-1", "E00-1", "H01-8"])
         self.assertFalse(report["pass_ids_removed_since_r141"])
         self.assertFalse(report["registered_pass_metadata_conflicts"])
         for row in report["records"]:
