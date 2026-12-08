@@ -1,0 +1,2749 @@
+{
+  "audit_id": "DOT-AUD-20261209-02",
+  "start_jst": "2026-12-09T00:32:37.441642+09:00",
+  "end_jst": "2026-12-09T00:33:26+09:00",
+  "actor": "Dot",
+  "source_head": "12d31688941a4ed4083edf00d07c578d5e332682",
+  "path": "data/processed/R201_R186_ESTAT_DATA_BATCH5_part1.jsonl",
+  "blob": "47ba2964e853d5b23a2342eae03b05051f39e744",
+  "table": "0002042989",
+  "study_item": "C05-8",
+  "db_updated": "2026-11-18",
+  "db_open_date": "2024-03-25",
+  "original": {
+    "csv_url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000040076606",
+    "catalog": "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040076606",
+    "published": "2023-07-04 15:00 JST",
+    "format": "CP932 CSV CRLF",
+    "sha256": "414784ffb2b17fc588fce824d3d30c14a4ff2a7319c971173791f3bd1125caec",
+    "bytes": 1742,
+    "survey_year": 2022,
+    "income_years": "1985–2021 periodic; 2018 old and new separately",
+    "notes": [
+      [
+        3,
+        "　　注：１）貧困率は、ＯＥＣＤの作成基準に基づいて算出している。"
+      ],
+      [
+        4,
+        "　　　　２）大人とは18歳以上の者、子どもとは17歳以下の者をいい、現役世帯とは世帯主が18歳以上65歳未満の世帯をいう。"
+      ],
+      [
+        5,
+        "　　　　３）等価可処分所得金額不詳の世帯員は除く。"
+      ],
+      [
+        6,
+        "　　　　４）平成６年の数値は、兵庫県を除いたものである。"
+      ],
+      [
+        7,
+        "　　　　５）平成27年の数値は、熊本県を除いたものである。"
+      ],
+      [
+        8,
+        "　　　　６）平成30年の「新基準」は、ＯＥＣＤの所得定義の新たな基準で、従来の可処分所得から更に"
+      ],
+      [
+        9,
+        "　　　　　　「自動車税・軽自動車税・自動車重量税」、「企業年金の掛金」及び「仕送り額」を差し引いたものである。"
+      ],
+      [
+        10,
+        "　　　　７）令和３年からは、新基準の数値である。"
+      ]
+    ]
+  },
+  "plan": {
+    "commit": "28b6880c9960c7275137ace19792ef1b9a4c7cac",
+    "path": "data/audits/DOT-AUD-20261209-02_PLAN.json",
+    "population_sha256": "ddbdd9699416a1280db78df61a35e8556aa3f517ecb3262c5a047736088e22e3",
+    "N": 126,
+    "ordinary_k": 98,
+    "selected": 126,
+    "percent": 100,
+    "reason": "Mixed units and absent per-cell units; potential misclassification of income year and comparability at the 2018 break. A single table makes census practical."
+  },
+  "results": {
+    "match": 126,
+    "mismatch": 0,
+    "indeterminate": 0,
+    "units": {
+      "％": 70,
+      "万円": 56
+    },
+    "exact_csv_lexeme": 122,
+    "equivalent_csv_lexeme": 4,
+    "census_2018_relative_poverty": [
+      [
+        "(旧基準)",
+        "15.4"
+      ],
+      [
+        "(新基準)",
+        "15.7"
+      ]
+    ],
+    "prior_dot_overlap": 0,
+    "prior_research_coordinate_overlap": 126,
+    "cumulative_direct": 600,
+    "cumulative_provisional": 8
+  },
+  "current_same_vintage_api_check": {
+    "count": 14,
+    "exact": 14,
+    "vals": [
+      {
+        "@tab": "213",
+        "@cat01": "10",
+        "@cat02": "10",
+        "@time": "15",
+        "$": "12"
+      },
+      {
+        "@tab": "213",
+        "@cat01": "20",
+        "@cat02": "10",
+        "@time": "15",
+        "$": "13.2"
+      },
+      {
+        "@tab": "213",
+        "@cat01": "30",
+        "@cat02": "10",
+        "@time": "15",
+        "$": "13.5"
+      },
+      {
+        "@tab": "213",
+        "@cat01": "40",
+        "@cat02": "10",
+        "@time": "15",
+        "$": "13.8"
+      },
+      {
+        "@tab": "213",
+        "@cat01": "50",
+        "@cat02": "10",
+        "@time": "15",
+        "$": "14.6"
+      },
+      {
+        "@tab": "213",
+        "@cat01": "60",
+        "@cat02": "10",
+        "@time": "15",
+        "$": "15.3"
+      },
+      {
+        "@tab": "213",
+        "@cat01": "70",
+        "@cat02": "10",
+        "@time": "15",
+        "$": "14.9"
+      },
+      {
+        "@tab": "213",
+        "@cat01": "80",
+        "@cat02": "10",
+        "@time": "15",
+        "$": "15.7"
+      },
+      {
+        "@tab": "213",
+        "@cat01": "90",
+        "@cat02": "10",
+        "@time": "15",
+        "$": "16"
+      },
+      {
+        "@tab": "213",
+        "@cat01": "100",
+        "@cat02": "10",
+        "@time": "15",
+        "$": "16.1"
+      },
+      {
+        "@tab": "213",
+        "@cat01": "110",
+        "@cat02": "10",
+        "@time": "15",
+        "$": "15.7"
+      },
+      {
+        "@tab": "213",
+        "@cat01": "120",
+        "@cat02": "10",
+        "@time": "15",
+        "$": "15.4"
+      },
+      {
+        "@tab": "213",
+        "@cat01": "130",
+        "@cat02": "10",
+        "@time": "15",
+        "$": "15.7"
+      },
+      {
+        "@tab": "213",
+        "@cat01": "140",
+        "@cat02": "10",
+        "@time": "15",
+        "$": "15.4"
+      }
+    ],
+    "start": "2024-03-25",
+    "update": "2026-11-18",
+    "provenance": {
+      "source": "e-Stat",
+      "operation": "getStatsData",
+      "parameters": {
+        "statsDataId": "0002042989",
+        "limit": "15",
+        "metaGetFlg": "N",
+        "annotationGetFlg": "Y",
+        "cdTab": "213",
+        "cdTime": "15",
+        "cdCat02": "10"
+      },
+      "retrievedAtUTC": "2026-12-08T15:33:03.059Z",
+      "retrievedAtJST": "2026-12-09T00:33:03.059+09:00",
+      "sha256": "513aa56af123c2e3ec0eb454df56015146fe6c1dd809fd1219cdfcafa47c3e92",
+      "apiResponseSha256": "513aa56af123c2e3ec0eb454df56015146fe6c1dd809fd1219cdfcafa47c3e92",
+      "pagination": {
+        "TOTAL_NUMBER": 14,
+        "FROM_NUMBER": 1,
+        "TO_NUMBER": 14
+      },
+      "upstreamStatus": 0
+    }
+  },
+  "limitations": [
+    "Current DB relative-poverty category 14/14 equals retained API lexical values. The remaining 112 are independent comparisons with official fixed CSV, not full live-DB same-vintage re-fetch.",
+    "Source percentages and amounts are separate. No imputation into raw missing @unit; official CSV section + DB category gives semantic unit.",
+    "Coverage excludes Hyogo for 1994 and Kumamoto for 2015 as noted by the publisher. No recoding of 2018 old/new as one year key; 2022 is survey, not income year.",
+    "The newer 2025 survey is not this population; its 2024 income values and other years between the observed columns were not audited."
+  ],
+  "records": [
+    {
+      "id": "0002042989|@cat01=10|@cat02=10|@tab=213|@time=15",
+      "csv_cell": [
+        13,
+        2
+      ],
+      "income_year": 1985,
+      "standard": "old before 2018",
+      "metric": "相対的貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "12.0",
+      "saved_lexeme": "12",
+      "numeric_decimal": "12",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": false,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=10|@cat02=20|@tab=213|@time=15",
+      "csv_cell": [
+        14,
+        2
+      ],
+      "income_year": 1985,
+      "standard": "old before 2018",
+      "metric": "子どもの貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "10.9",
+      "saved_lexeme": "10.9",
+      "numeric_decimal": "10.9",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=10|@cat02=30|@tab=213|@time=15",
+      "csv_cell": [
+        15,
+        2
+      ],
+      "income_year": 1985,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "10.3",
+      "saved_lexeme": "10.3",
+      "numeric_decimal": "10.3",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=10|@cat02=40|@tab=213|@time=15",
+      "csv_cell": [
+        16,
+        2
+      ],
+      "income_year": 1985,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が一人",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "54.5",
+      "saved_lexeme": "54.5",
+      "numeric_decimal": "54.5",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=10|@cat02=50|@tab=213|@time=15",
+      "csv_cell": [
+        17,
+        2
+      ],
+      "income_year": 1985,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が二人以上",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "9.6",
+      "saved_lexeme": "9.6",
+      "numeric_decimal": "9.6",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=10|@cat02=60|@tab=213|@time=15",
+      "csv_cell": [
+        19,
+        2
+      ],
+      "income_year": 1985,
+      "standard": "old before 2018",
+      "metric": "中央値（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "216",
+      "saved_lexeme": "216",
+      "numeric_decimal": "216",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=10|@cat02=70|@tab=213|@time=15",
+      "csv_cell": [
+        20,
+        2
+      ],
+      "income_year": 1985,
+      "standard": "old before 2018",
+      "metric": "貧困線（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "108",
+      "saved_lexeme": "108",
+      "numeric_decimal": "108",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=10|@cat02=80|@tab=213|@time=15",
+      "csv_cell": [
+        22,
+        2
+      ],
+      "income_year": 1985,
+      "standard": "old before 2018",
+      "metric": "中央値（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "216",
+      "saved_lexeme": "216",
+      "numeric_decimal": "216",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=10|@cat02=90|@tab=213|@time=15",
+      "csv_cell": [
+        23,
+        2
+      ],
+      "income_year": 1985,
+      "standard": "old before 2018",
+      "metric": "貧困線（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "108",
+      "saved_lexeme": "108",
+      "numeric_decimal": "108",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=20|@cat02=10|@tab=213|@time=15",
+      "csv_cell": [
+        13,
+        3
+      ],
+      "income_year": 1988,
+      "standard": "old before 2018",
+      "metric": "相対的貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "13.2",
+      "saved_lexeme": "13.2",
+      "numeric_decimal": "13.2",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=20|@cat02=20|@tab=213|@time=15",
+      "csv_cell": [
+        14,
+        3
+      ],
+      "income_year": 1988,
+      "standard": "old before 2018",
+      "metric": "子どもの貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "12.9",
+      "saved_lexeme": "12.9",
+      "numeric_decimal": "12.9",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=20|@cat02=30|@tab=213|@time=15",
+      "csv_cell": [
+        15,
+        3
+      ],
+      "income_year": 1988,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "11.9",
+      "saved_lexeme": "11.9",
+      "numeric_decimal": "11.9",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=20|@cat02=40|@tab=213|@time=15",
+      "csv_cell": [
+        16,
+        3
+      ],
+      "income_year": 1988,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が一人",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "51.4",
+      "saved_lexeme": "51.4",
+      "numeric_decimal": "51.4",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=20|@cat02=50|@tab=213|@time=15",
+      "csv_cell": [
+        17,
+        3
+      ],
+      "income_year": 1988,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が二人以上",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "11.1",
+      "saved_lexeme": "11.1",
+      "numeric_decimal": "11.1",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=20|@cat02=60|@tab=213|@time=15",
+      "csv_cell": [
+        19,
+        3
+      ],
+      "income_year": 1988,
+      "standard": "old before 2018",
+      "metric": "中央値（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "227",
+      "saved_lexeme": "227",
+      "numeric_decimal": "227",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=20|@cat02=70|@tab=213|@time=15",
+      "csv_cell": [
+        20,
+        3
+      ],
+      "income_year": 1988,
+      "standard": "old before 2018",
+      "metric": "貧困線（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "114",
+      "saved_lexeme": "114",
+      "numeric_decimal": "114",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=20|@cat02=80|@tab=213|@time=15",
+      "csv_cell": [
+        22,
+        3
+      ],
+      "income_year": 1988,
+      "standard": "old before 2018",
+      "metric": "中央値（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "226",
+      "saved_lexeme": "226",
+      "numeric_decimal": "226",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=20|@cat02=90|@tab=213|@time=15",
+      "csv_cell": [
+        23,
+        3
+      ],
+      "income_year": 1988,
+      "standard": "old before 2018",
+      "metric": "貧困線（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "113",
+      "saved_lexeme": "113",
+      "numeric_decimal": "113",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=30|@cat02=10|@tab=213|@time=15",
+      "csv_cell": [
+        13,
+        4
+      ],
+      "income_year": 1991,
+      "standard": "old before 2018",
+      "metric": "相対的貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "13.5",
+      "saved_lexeme": "13.5",
+      "numeric_decimal": "13.5",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=30|@cat02=20|@tab=213|@time=15",
+      "csv_cell": [
+        14,
+        4
+      ],
+      "income_year": 1991,
+      "standard": "old before 2018",
+      "metric": "子どもの貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "12.8",
+      "saved_lexeme": "12.8",
+      "numeric_decimal": "12.8",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=30|@cat02=30|@tab=213|@time=15",
+      "csv_cell": [
+        15,
+        4
+      ],
+      "income_year": 1991,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "11.6",
+      "saved_lexeme": "11.6",
+      "numeric_decimal": "11.6",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=30|@cat02=40|@tab=213|@time=15",
+      "csv_cell": [
+        16,
+        4
+      ],
+      "income_year": 1991,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が一人",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "50.1",
+      "saved_lexeme": "50.1",
+      "numeric_decimal": "50.1",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=30|@cat02=50|@tab=213|@time=15",
+      "csv_cell": [
+        17,
+        4
+      ],
+      "income_year": 1991,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が二人以上",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "10.7",
+      "saved_lexeme": "10.7",
+      "numeric_decimal": "10.7",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=30|@cat02=60|@tab=213|@time=15",
+      "csv_cell": [
+        19,
+        4
+      ],
+      "income_year": 1991,
+      "standard": "old before 2018",
+      "metric": "中央値（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "270",
+      "saved_lexeme": "270",
+      "numeric_decimal": "270",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=30|@cat02=70|@tab=213|@time=15",
+      "csv_cell": [
+        20,
+        4
+      ],
+      "income_year": 1991,
+      "standard": "old before 2018",
+      "metric": "貧困線（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "135",
+      "saved_lexeme": "135",
+      "numeric_decimal": "135",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=30|@cat02=80|@tab=213|@time=15",
+      "csv_cell": [
+        22,
+        4
+      ],
+      "income_year": 1991,
+      "standard": "old before 2018",
+      "metric": "中央値（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "246",
+      "saved_lexeme": "246",
+      "numeric_decimal": "246",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=30|@cat02=90|@tab=213|@time=15",
+      "csv_cell": [
+        23,
+        4
+      ],
+      "income_year": 1991,
+      "standard": "old before 2018",
+      "metric": "貧困線（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "123",
+      "saved_lexeme": "123",
+      "numeric_decimal": "123",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=40|@cat02=10|@tab=213|@time=15",
+      "csv_cell": [
+        13,
+        5
+      ],
+      "income_year": 1994,
+      "standard": "old before 2018",
+      "metric": "相対的貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "13.8",
+      "saved_lexeme": "13.8",
+      "numeric_decimal": "13.8",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=40|@cat02=20|@tab=213|@time=15",
+      "csv_cell": [
+        14,
+        5
+      ],
+      "income_year": 1994,
+      "standard": "old before 2018",
+      "metric": "子どもの貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "12.2",
+      "saved_lexeme": "12.2",
+      "numeric_decimal": "12.2",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=40|@cat02=30|@tab=213|@time=15",
+      "csv_cell": [
+        15,
+        5
+      ],
+      "income_year": 1994,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "11.3",
+      "saved_lexeme": "11.3",
+      "numeric_decimal": "11.3",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=40|@cat02=40|@tab=213|@time=15",
+      "csv_cell": [
+        16,
+        5
+      ],
+      "income_year": 1994,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が一人",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "53.5",
+      "saved_lexeme": "53.5",
+      "numeric_decimal": "53.5",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=40|@cat02=50|@tab=213|@time=15",
+      "csv_cell": [
+        17,
+        5
+      ],
+      "income_year": 1994,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が二人以上",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "10.2",
+      "saved_lexeme": "10.2",
+      "numeric_decimal": "10.2",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=40|@cat02=60|@tab=213|@time=15",
+      "csv_cell": [
+        19,
+        5
+      ],
+      "income_year": 1994,
+      "standard": "old before 2018",
+      "metric": "中央値（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "289",
+      "saved_lexeme": "289",
+      "numeric_decimal": "289",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=40|@cat02=70|@tab=213|@time=15",
+      "csv_cell": [
+        20,
+        5
+      ],
+      "income_year": 1994,
+      "standard": "old before 2018",
+      "metric": "貧困線（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "144",
+      "saved_lexeme": "144",
+      "numeric_decimal": "144",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=40|@cat02=80|@tab=213|@time=15",
+      "csv_cell": [
+        22,
+        5
+      ],
+      "income_year": 1994,
+      "standard": "old before 2018",
+      "metric": "中央値（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "255",
+      "saved_lexeme": "255",
+      "numeric_decimal": "255",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=40|@cat02=90|@tab=213|@time=15",
+      "csv_cell": [
+        23,
+        5
+      ],
+      "income_year": 1994,
+      "standard": "old before 2018",
+      "metric": "貧困線（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "127",
+      "saved_lexeme": "127",
+      "numeric_decimal": "127",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=50|@cat02=10|@tab=213|@time=15",
+      "csv_cell": [
+        13,
+        6
+      ],
+      "income_year": 1997,
+      "standard": "old before 2018",
+      "metric": "相対的貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "14.6",
+      "saved_lexeme": "14.6",
+      "numeric_decimal": "14.6",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=50|@cat02=20|@tab=213|@time=15",
+      "csv_cell": [
+        14,
+        6
+      ],
+      "income_year": 1997,
+      "standard": "old before 2018",
+      "metric": "子どもの貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "13.4",
+      "saved_lexeme": "13.4",
+      "numeric_decimal": "13.4",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=50|@cat02=30|@tab=213|@time=15",
+      "csv_cell": [
+        15,
+        6
+      ],
+      "income_year": 1997,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "12.2",
+      "saved_lexeme": "12.2",
+      "numeric_decimal": "12.2",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=50|@cat02=40|@tab=213|@time=15",
+      "csv_cell": [
+        16,
+        6
+      ],
+      "income_year": 1997,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が一人",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "63.1",
+      "saved_lexeme": "63.1",
+      "numeric_decimal": "63.1",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=50|@cat02=50|@tab=213|@time=15",
+      "csv_cell": [
+        17,
+        6
+      ],
+      "income_year": 1997,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が二人以上",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "10.8",
+      "saved_lexeme": "10.8",
+      "numeric_decimal": "10.8",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=50|@cat02=60|@tab=213|@time=15",
+      "csv_cell": [
+        19,
+        6
+      ],
+      "income_year": 1997,
+      "standard": "old before 2018",
+      "metric": "中央値（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "297",
+      "saved_lexeme": "297",
+      "numeric_decimal": "297",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=50|@cat02=70|@tab=213|@time=15",
+      "csv_cell": [
+        20,
+        6
+      ],
+      "income_year": 1997,
+      "standard": "old before 2018",
+      "metric": "貧困線（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "149",
+      "saved_lexeme": "149",
+      "numeric_decimal": "149",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=50|@cat02=80|@tab=213|@time=15",
+      "csv_cell": [
+        22,
+        6
+      ],
+      "income_year": 1997,
+      "standard": "old before 2018",
+      "metric": "中央値（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "259",
+      "saved_lexeme": "259",
+      "numeric_decimal": "259",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=50|@cat02=90|@tab=213|@time=15",
+      "csv_cell": [
+        23,
+        6
+      ],
+      "income_year": 1997,
+      "standard": "old before 2018",
+      "metric": "貧困線（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "130",
+      "saved_lexeme": "130",
+      "numeric_decimal": "130",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=60|@cat02=10|@tab=213|@time=15",
+      "csv_cell": [
+        13,
+        7
+      ],
+      "income_year": 2000,
+      "standard": "old before 2018",
+      "metric": "相対的貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "15.3",
+      "saved_lexeme": "15.3",
+      "numeric_decimal": "15.3",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=60|@cat02=20|@tab=213|@time=15",
+      "csv_cell": [
+        14,
+        7
+      ],
+      "income_year": 2000,
+      "standard": "old before 2018",
+      "metric": "子どもの貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "14.4",
+      "saved_lexeme": "14.4",
+      "numeric_decimal": "14.4",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=60|@cat02=30|@tab=213|@time=15",
+      "csv_cell": [
+        15,
+        7
+      ],
+      "income_year": 2000,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "13.0",
+      "saved_lexeme": "13",
+      "numeric_decimal": "13",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": false,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=60|@cat02=40|@tab=213|@time=15",
+      "csv_cell": [
+        16,
+        7
+      ],
+      "income_year": 2000,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が一人",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "58.2",
+      "saved_lexeme": "58.2",
+      "numeric_decimal": "58.2",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=60|@cat02=50|@tab=213|@time=15",
+      "csv_cell": [
+        17,
+        7
+      ],
+      "income_year": 2000,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が二人以上",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "11.5",
+      "saved_lexeme": "11.5",
+      "numeric_decimal": "11.5",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=60|@cat02=60|@tab=213|@time=15",
+      "csv_cell": [
+        19,
+        7
+      ],
+      "income_year": 2000,
+      "standard": "old before 2018",
+      "metric": "中央値（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "274",
+      "saved_lexeme": "274",
+      "numeric_decimal": "274",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=60|@cat02=70|@tab=213|@time=15",
+      "csv_cell": [
+        20,
+        7
+      ],
+      "income_year": 2000,
+      "standard": "old before 2018",
+      "metric": "貧困線（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "137",
+      "saved_lexeme": "137",
+      "numeric_decimal": "137",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=60|@cat02=80|@tab=213|@time=15",
+      "csv_cell": [
+        22,
+        7
+      ],
+      "income_year": 2000,
+      "standard": "old before 2018",
+      "metric": "中央値（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "240",
+      "saved_lexeme": "240",
+      "numeric_decimal": "240",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=60|@cat02=90|@tab=213|@time=15",
+      "csv_cell": [
+        23,
+        7
+      ],
+      "income_year": 2000,
+      "standard": "old before 2018",
+      "metric": "貧困線（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "120",
+      "saved_lexeme": "120",
+      "numeric_decimal": "120",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=70|@cat02=10|@tab=213|@time=15",
+      "csv_cell": [
+        13,
+        8
+      ],
+      "income_year": 2003,
+      "standard": "old before 2018",
+      "metric": "相対的貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "14.9",
+      "saved_lexeme": "14.9",
+      "numeric_decimal": "14.9",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=70|@cat02=20|@tab=213|@time=15",
+      "csv_cell": [
+        14,
+        8
+      ],
+      "income_year": 2003,
+      "standard": "old before 2018",
+      "metric": "子どもの貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "13.7",
+      "saved_lexeme": "13.7",
+      "numeric_decimal": "13.7",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=70|@cat02=30|@tab=213|@time=15",
+      "csv_cell": [
+        15,
+        8
+      ],
+      "income_year": 2003,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "12.5",
+      "saved_lexeme": "12.5",
+      "numeric_decimal": "12.5",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=70|@cat02=40|@tab=213|@time=15",
+      "csv_cell": [
+        16,
+        8
+      ],
+      "income_year": 2003,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が一人",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "58.7",
+      "saved_lexeme": "58.7",
+      "numeric_decimal": "58.7",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=70|@cat02=50|@tab=213|@time=15",
+      "csv_cell": [
+        17,
+        8
+      ],
+      "income_year": 2003,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が二人以上",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "10.5",
+      "saved_lexeme": "10.5",
+      "numeric_decimal": "10.5",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=70|@cat02=60|@tab=213|@time=15",
+      "csv_cell": [
+        19,
+        8
+      ],
+      "income_year": 2003,
+      "standard": "old before 2018",
+      "metric": "中央値（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "260",
+      "saved_lexeme": "260",
+      "numeric_decimal": "260",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=70|@cat02=70|@tab=213|@time=15",
+      "csv_cell": [
+        20,
+        8
+      ],
+      "income_year": 2003,
+      "standard": "old before 2018",
+      "metric": "貧困線（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "130",
+      "saved_lexeme": "130",
+      "numeric_decimal": "130",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=70|@cat02=80|@tab=213|@time=15",
+      "csv_cell": [
+        22,
+        8
+      ],
+      "income_year": 2003,
+      "standard": "old before 2018",
+      "metric": "中央値（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "233",
+      "saved_lexeme": "233",
+      "numeric_decimal": "233",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=70|@cat02=90|@tab=213|@time=15",
+      "csv_cell": [
+        23,
+        8
+      ],
+      "income_year": 2003,
+      "standard": "old before 2018",
+      "metric": "貧困線（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "116",
+      "saved_lexeme": "116",
+      "numeric_decimal": "116",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=80|@cat02=10|@tab=213|@time=15",
+      "csv_cell": [
+        13,
+        9
+      ],
+      "income_year": 2006,
+      "standard": "old before 2018",
+      "metric": "相対的貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "15.7",
+      "saved_lexeme": "15.7",
+      "numeric_decimal": "15.7",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=80|@cat02=20|@tab=213|@time=15",
+      "csv_cell": [
+        14,
+        9
+      ],
+      "income_year": 2006,
+      "standard": "old before 2018",
+      "metric": "子どもの貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "14.2",
+      "saved_lexeme": "14.2",
+      "numeric_decimal": "14.2",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=80|@cat02=30|@tab=213|@time=15",
+      "csv_cell": [
+        15,
+        9
+      ],
+      "income_year": 2006,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "12.2",
+      "saved_lexeme": "12.2",
+      "numeric_decimal": "12.2",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=80|@cat02=40|@tab=213|@time=15",
+      "csv_cell": [
+        16,
+        9
+      ],
+      "income_year": 2006,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が一人",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "54.3",
+      "saved_lexeme": "54.3",
+      "numeric_decimal": "54.3",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=80|@cat02=50|@tab=213|@time=15",
+      "csv_cell": [
+        17,
+        9
+      ],
+      "income_year": 2006,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が二人以上",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "10.2",
+      "saved_lexeme": "10.2",
+      "numeric_decimal": "10.2",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=80|@cat02=60|@tab=213|@time=15",
+      "csv_cell": [
+        19,
+        9
+      ],
+      "income_year": 2006,
+      "standard": "old before 2018",
+      "metric": "中央値（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "254",
+      "saved_lexeme": "254",
+      "numeric_decimal": "254",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=80|@cat02=70|@tab=213|@time=15",
+      "csv_cell": [
+        20,
+        9
+      ],
+      "income_year": 2006,
+      "standard": "old before 2018",
+      "metric": "貧困線（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "127",
+      "saved_lexeme": "127",
+      "numeric_decimal": "127",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=80|@cat02=80|@tab=213|@time=15",
+      "csv_cell": [
+        22,
+        9
+      ],
+      "income_year": 2006,
+      "standard": "old before 2018",
+      "metric": "中央値（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "228",
+      "saved_lexeme": "228",
+      "numeric_decimal": "228",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=80|@cat02=90|@tab=213|@time=15",
+      "csv_cell": [
+        23,
+        9
+      ],
+      "income_year": 2006,
+      "standard": "old before 2018",
+      "metric": "貧困線（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "114",
+      "saved_lexeme": "114",
+      "numeric_decimal": "114",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=90|@cat02=10|@tab=213|@time=15",
+      "csv_cell": [
+        13,
+        10
+      ],
+      "income_year": 2009,
+      "standard": "old before 2018",
+      "metric": "相対的貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "16.0",
+      "saved_lexeme": "16",
+      "numeric_decimal": "16",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": false,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=90|@cat02=20|@tab=213|@time=15",
+      "csv_cell": [
+        14,
+        10
+      ],
+      "income_year": 2009,
+      "standard": "old before 2018",
+      "metric": "子どもの貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "15.7",
+      "saved_lexeme": "15.7",
+      "numeric_decimal": "15.7",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=90|@cat02=30|@tab=213|@time=15",
+      "csv_cell": [
+        15,
+        10
+      ],
+      "income_year": 2009,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "14.6",
+      "saved_lexeme": "14.6",
+      "numeric_decimal": "14.6",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=90|@cat02=40|@tab=213|@time=15",
+      "csv_cell": [
+        16,
+        10
+      ],
+      "income_year": 2009,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が一人",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "50.8",
+      "saved_lexeme": "50.8",
+      "numeric_decimal": "50.8",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=90|@cat02=50|@tab=213|@time=15",
+      "csv_cell": [
+        17,
+        10
+      ],
+      "income_year": 2009,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が二人以上",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "12.7",
+      "saved_lexeme": "12.7",
+      "numeric_decimal": "12.7",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=90|@cat02=60|@tab=213|@time=15",
+      "csv_cell": [
+        19,
+        10
+      ],
+      "income_year": 2009,
+      "standard": "old before 2018",
+      "metric": "中央値（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "250",
+      "saved_lexeme": "250",
+      "numeric_decimal": "250",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=90|@cat02=70|@tab=213|@time=15",
+      "csv_cell": [
+        20,
+        10
+      ],
+      "income_year": 2009,
+      "standard": "old before 2018",
+      "metric": "貧困線（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "125",
+      "saved_lexeme": "125",
+      "numeric_decimal": "125",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=90|@cat02=80|@tab=213|@time=15",
+      "csv_cell": [
+        22,
+        10
+      ],
+      "income_year": 2009,
+      "standard": "old before 2018",
+      "metric": "中央値（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "224",
+      "saved_lexeme": "224",
+      "numeric_decimal": "224",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=90|@cat02=90|@tab=213|@time=15",
+      "csv_cell": [
+        23,
+        10
+      ],
+      "income_year": 2009,
+      "standard": "old before 2018",
+      "metric": "貧困線（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "112",
+      "saved_lexeme": "112",
+      "numeric_decimal": "112",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=100|@cat02=10|@tab=213|@time=15",
+      "csv_cell": [
+        13,
+        11
+      ],
+      "income_year": 2012,
+      "standard": "old before 2018",
+      "metric": "相対的貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "16.1",
+      "saved_lexeme": "16.1",
+      "numeric_decimal": "16.1",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=100|@cat02=20|@tab=213|@time=15",
+      "csv_cell": [
+        14,
+        11
+      ],
+      "income_year": 2012,
+      "standard": "old before 2018",
+      "metric": "子どもの貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "16.3",
+      "saved_lexeme": "16.3",
+      "numeric_decimal": "16.3",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=100|@cat02=30|@tab=213|@time=15",
+      "csv_cell": [
+        15,
+        11
+      ],
+      "income_year": 2012,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "15.1",
+      "saved_lexeme": "15.1",
+      "numeric_decimal": "15.1",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=100|@cat02=40|@tab=213|@time=15",
+      "csv_cell": [
+        16,
+        11
+      ],
+      "income_year": 2012,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が一人",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "54.6",
+      "saved_lexeme": "54.6",
+      "numeric_decimal": "54.6",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=100|@cat02=50|@tab=213|@time=15",
+      "csv_cell": [
+        17,
+        11
+      ],
+      "income_year": 2012,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が二人以上",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "12.4",
+      "saved_lexeme": "12.4",
+      "numeric_decimal": "12.4",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=100|@cat02=60|@tab=213|@time=15",
+      "csv_cell": [
+        19,
+        11
+      ],
+      "income_year": 2012,
+      "standard": "old before 2018",
+      "metric": "中央値（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "244",
+      "saved_lexeme": "244",
+      "numeric_decimal": "244",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=100|@cat02=70|@tab=213|@time=15",
+      "csv_cell": [
+        20,
+        11
+      ],
+      "income_year": 2012,
+      "standard": "old before 2018",
+      "metric": "貧困線（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "122",
+      "saved_lexeme": "122",
+      "numeric_decimal": "122",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=100|@cat02=80|@tab=213|@time=15",
+      "csv_cell": [
+        22,
+        11
+      ],
+      "income_year": 2012,
+      "standard": "old before 2018",
+      "metric": "中央値（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "221",
+      "saved_lexeme": "221",
+      "numeric_decimal": "221",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=100|@cat02=90|@tab=213|@time=15",
+      "csv_cell": [
+        23,
+        11
+      ],
+      "income_year": 2012,
+      "standard": "old before 2018",
+      "metric": "貧困線（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "111",
+      "saved_lexeme": "111",
+      "numeric_decimal": "111",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=110|@cat02=10|@tab=213|@time=15",
+      "csv_cell": [
+        13,
+        12
+      ],
+      "income_year": 2015,
+      "standard": "old before 2018",
+      "metric": "相対的貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "15.7",
+      "saved_lexeme": "15.7",
+      "numeric_decimal": "15.7",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=110|@cat02=20|@tab=213|@time=15",
+      "csv_cell": [
+        14,
+        12
+      ],
+      "income_year": 2015,
+      "standard": "old before 2018",
+      "metric": "子どもの貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "13.9",
+      "saved_lexeme": "13.9",
+      "numeric_decimal": "13.9",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=110|@cat02=30|@tab=213|@time=15",
+      "csv_cell": [
+        15,
+        12
+      ],
+      "income_year": 2015,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "12.9",
+      "saved_lexeme": "12.9",
+      "numeric_decimal": "12.9",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=110|@cat02=40|@tab=213|@time=15",
+      "csv_cell": [
+        16,
+        12
+      ],
+      "income_year": 2015,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が一人",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "50.8",
+      "saved_lexeme": "50.8",
+      "numeric_decimal": "50.8",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=110|@cat02=50|@tab=213|@time=15",
+      "csv_cell": [
+        17,
+        12
+      ],
+      "income_year": 2015,
+      "standard": "old before 2018",
+      "metric": "子どもがいる現役世帯_大人が二人以上",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "10.7",
+      "saved_lexeme": "10.7",
+      "numeric_decimal": "10.7",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=110|@cat02=60|@tab=213|@time=15",
+      "csv_cell": [
+        19,
+        12
+      ],
+      "income_year": 2015,
+      "standard": "old before 2018",
+      "metric": "中央値（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "244",
+      "saved_lexeme": "244",
+      "numeric_decimal": "244",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=110|@cat02=70|@tab=213|@time=15",
+      "csv_cell": [
+        20,
+        12
+      ],
+      "income_year": 2015,
+      "standard": "old before 2018",
+      "metric": "貧困線（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "122",
+      "saved_lexeme": "122",
+      "numeric_decimal": "122",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=110|@cat02=80|@tab=213|@time=15",
+      "csv_cell": [
+        22,
+        12
+      ],
+      "income_year": 2015,
+      "standard": "old before 2018",
+      "metric": "中央値（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "211",
+      "saved_lexeme": "211",
+      "numeric_decimal": "211",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=110|@cat02=90|@tab=213|@time=15",
+      "csv_cell": [
+        23,
+        12
+      ],
+      "income_year": 2015,
+      "standard": "old before 2018",
+      "metric": "貧困線（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "106",
+      "saved_lexeme": "106",
+      "numeric_decimal": "106",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=120|@cat02=10|@tab=213|@time=15",
+      "csv_cell": [
+        13,
+        13
+      ],
+      "income_year": 2018,
+      "standard": "(旧基準)",
+      "metric": "相対的貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "15.4",
+      "saved_lexeme": "15.4",
+      "numeric_decimal": "15.4",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=120|@cat02=20|@tab=213|@time=15",
+      "csv_cell": [
+        14,
+        13
+      ],
+      "income_year": 2018,
+      "standard": "(旧基準)",
+      "metric": "子どもの貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "13.5",
+      "saved_lexeme": "13.5",
+      "numeric_decimal": "13.5",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=120|@cat02=30|@tab=213|@time=15",
+      "csv_cell": [
+        15,
+        13
+      ],
+      "income_year": 2018,
+      "standard": "(旧基準)",
+      "metric": "子どもがいる現役世帯",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "12.6",
+      "saved_lexeme": "12.6",
+      "numeric_decimal": "12.6",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=120|@cat02=40|@tab=213|@time=15",
+      "csv_cell": [
+        16,
+        13
+      ],
+      "income_year": 2018,
+      "standard": "(旧基準)",
+      "metric": "子どもがいる現役世帯_大人が一人",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "48.1",
+      "saved_lexeme": "48.1",
+      "numeric_decimal": "48.1",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=120|@cat02=50|@tab=213|@time=15",
+      "csv_cell": [
+        17,
+        13
+      ],
+      "income_year": 2018,
+      "standard": "(旧基準)",
+      "metric": "子どもがいる現役世帯_大人が二人以上",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "10.7",
+      "saved_lexeme": "10.7",
+      "numeric_decimal": "10.7",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=120|@cat02=60|@tab=213|@time=15",
+      "csv_cell": [
+        19,
+        13
+      ],
+      "income_year": 2018,
+      "standard": "(旧基準)",
+      "metric": "中央値（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "253",
+      "saved_lexeme": "253",
+      "numeric_decimal": "253",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=120|@cat02=70|@tab=213|@time=15",
+      "csv_cell": [
+        20,
+        13
+      ],
+      "income_year": 2018,
+      "standard": "(旧基準)",
+      "metric": "貧困線（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "127",
+      "saved_lexeme": "127",
+      "numeric_decimal": "127",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=120|@cat02=80|@tab=213|@time=15",
+      "csv_cell": [
+        22,
+        13
+      ],
+      "income_year": 2018,
+      "standard": "(旧基準)",
+      "metric": "中央値（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "215",
+      "saved_lexeme": "215",
+      "numeric_decimal": "215",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=120|@cat02=90|@tab=213|@time=15",
+      "csv_cell": [
+        23,
+        13
+      ],
+      "income_year": 2018,
+      "standard": "(旧基準)",
+      "metric": "貧困線（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "108",
+      "saved_lexeme": "108",
+      "numeric_decimal": "108",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=130|@cat02=10|@tab=213|@time=15",
+      "csv_cell": [
+        13,
+        14
+      ],
+      "income_year": 2018,
+      "standard": "(新基準)",
+      "metric": "相対的貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "15.7",
+      "saved_lexeme": "15.7",
+      "numeric_decimal": "15.7",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=130|@cat02=20|@tab=213|@time=15",
+      "csv_cell": [
+        14,
+        14
+      ],
+      "income_year": 2018,
+      "standard": "(新基準)",
+      "metric": "子どもの貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "14.0",
+      "saved_lexeme": "14",
+      "numeric_decimal": "14",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": false,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=130|@cat02=30|@tab=213|@time=15",
+      "csv_cell": [
+        15,
+        14
+      ],
+      "income_year": 2018,
+      "standard": "(新基準)",
+      "metric": "子どもがいる現役世帯",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "13.1",
+      "saved_lexeme": "13.1",
+      "numeric_decimal": "13.1",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=130|@cat02=40|@tab=213|@time=15",
+      "csv_cell": [
+        16,
+        14
+      ],
+      "income_year": 2018,
+      "standard": "(新基準)",
+      "metric": "子どもがいる現役世帯_大人が一人",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "48.3",
+      "saved_lexeme": "48.3",
+      "numeric_decimal": "48.3",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=130|@cat02=50|@tab=213|@time=15",
+      "csv_cell": [
+        17,
+        14
+      ],
+      "income_year": 2018,
+      "standard": "(新基準)",
+      "metric": "子どもがいる現役世帯_大人が二人以上",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "11.2",
+      "saved_lexeme": "11.2",
+      "numeric_decimal": "11.2",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=130|@cat02=60|@tab=213|@time=15",
+      "csv_cell": [
+        19,
+        14
+      ],
+      "income_year": 2018,
+      "standard": "(新基準)",
+      "metric": "中央値（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "248",
+      "saved_lexeme": "248",
+      "numeric_decimal": "248",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=130|@cat02=70|@tab=213|@time=15",
+      "csv_cell": [
+        20,
+        14
+      ],
+      "income_year": 2018,
+      "standard": "(新基準)",
+      "metric": "貧困線（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "124",
+      "saved_lexeme": "124",
+      "numeric_decimal": "124",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=130|@cat02=80|@tab=213|@time=15",
+      "csv_cell": [
+        22,
+        14
+      ],
+      "income_year": 2018,
+      "standard": "(新基準)",
+      "metric": "中央値（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "210",
+      "saved_lexeme": "210",
+      "numeric_decimal": "210",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=130|@cat02=90|@tab=213|@time=15",
+      "csv_cell": [
+        23,
+        14
+      ],
+      "income_year": 2018,
+      "standard": "(新基準)",
+      "metric": "貧困線（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "105",
+      "saved_lexeme": "105",
+      "numeric_decimal": "105",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=140|@cat02=10|@tab=213|@time=15",
+      "csv_cell": [
+        13,
+        15
+      ],
+      "income_year": 2021,
+      "standard": "(新基準)",
+      "metric": "相対的貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "15.4",
+      "saved_lexeme": "15.4",
+      "numeric_decimal": "15.4",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=140|@cat02=20|@tab=213|@time=15",
+      "csv_cell": [
+        14,
+        15
+      ],
+      "income_year": 2021,
+      "standard": "(新基準)",
+      "metric": "子どもの貧困率",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "11.5",
+      "saved_lexeme": "11.5",
+      "numeric_decimal": "11.5",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=140|@cat02=30|@tab=213|@time=15",
+      "csv_cell": [
+        15,
+        15
+      ],
+      "income_year": 2021,
+      "standard": "(新基準)",
+      "metric": "子どもがいる現役世帯",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "10.6",
+      "saved_lexeme": "10.6",
+      "numeric_decimal": "10.6",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=140|@cat02=40|@tab=213|@time=15",
+      "csv_cell": [
+        16,
+        15
+      ],
+      "income_year": 2021,
+      "standard": "(新基準)",
+      "metric": "子どもがいる現役世帯_大人が一人",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "44.5",
+      "saved_lexeme": "44.5",
+      "numeric_decimal": "44.5",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=140|@cat02=50|@tab=213|@time=15",
+      "csv_cell": [
+        17,
+        15
+      ],
+      "income_year": 2021,
+      "standard": "(新基準)",
+      "metric": "子どもがいる現役世帯_大人が二人以上",
+      "official_unit": "％",
+      "unit_source_row": 13,
+      "csv_lexeme": "8.6",
+      "saved_lexeme": "8.6",
+      "numeric_decimal": "8.6",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=140|@cat02=60|@tab=213|@time=15",
+      "csv_cell": [
+        19,
+        15
+      ],
+      "income_year": 2021,
+      "standard": "(新基準)",
+      "metric": "中央値（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "254",
+      "saved_lexeme": "254",
+      "numeric_decimal": "254",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=140|@cat02=70|@tab=213|@time=15",
+      "csv_cell": [
+        20,
+        15
+      ],
+      "income_year": 2021,
+      "standard": "(新基準)",
+      "metric": "貧困線（名目値）",
+      "official_unit": "万円",
+      "unit_source_row": 18,
+      "csv_lexeme": "127",
+      "saved_lexeme": "127",
+      "numeric_decimal": "127",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=140|@cat02=80|@tab=213|@time=15",
+      "csv_cell": [
+        22,
+        15
+      ],
+      "income_year": 2021,
+      "standard": "(新基準)",
+      "metric": "中央値（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "215",
+      "saved_lexeme": "215",
+      "numeric_decimal": "215",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    },
+    {
+      "id": "0002042989|@cat01=140|@cat02=90|@tab=213|@time=15",
+      "csv_cell": [
+        23,
+        15
+      ],
+      "income_year": 2021,
+      "standard": "(新基準)",
+      "metric": "貧困線（実質値（昭和60年基準））",
+      "official_unit": "万円",
+      "unit_source_row": 21,
+      "csv_lexeme": "108",
+      "saved_lexeme": "108",
+      "numeric_decimal": "108",
+      "api_unit": null,
+      "marker": null,
+      "exact_lexeme": true,
+      "fieldmatch": true,
+      "result": "MATCH"
+    }
+  ]
+}
