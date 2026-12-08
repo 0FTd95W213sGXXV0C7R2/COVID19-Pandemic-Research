@@ -202,6 +202,16 @@ SOURCE_PATHS = {
     "www.fujipress.jp": ("/jdr/",), "square.umin.ac.jp": ("/biomedicalethics/",),
     "www.tsr-net.co.jp": ("/news/status/detail/",), "www.med.or.jp": ("/dl-med/",),
     "www.nurse.or.jp": ("/nursing/home/publication/",),
+    "onlinelibrary.wiley.com": ("/doi/10.1002/ams2.584", "/doi/10.1002/jja2.12603"),
+    "link.springer.com": ("/10.1007/s11150-024-09715-8", "/10.1186/s12910-026-01442-2",
+                          "/article/10.1007/s11150-024-09715-8", "/article/10.1186/s12910-026-01442-2"),
+    "www.cambridge.org": ("/core/product/identifier/S0950268826102234/type/journal_article",),
+    "bmjpaedsopen.bmj.com": ("/lookup/doi/10.1136/bmjpo-2025-003832",),
+    "journals.sagepub.com": ("/doi/10.1177/03000605221097375",),
+    "dx.plos.org": ("/10.1371/journal.pone.0252468",),
+    "journals.plos.org": ("/plosone/article",),
+    "www.ssph-journal.org": ("/articles/10.3389/ijph.2024.1607639/full",),
+    "figshare.com": ("/articles/dataset/Japan_s_Voluntary_Lockdown/14658618/1",),
     "www.gender.go.jp": ("/policy/no_violence/e-vaw/",), "www.cfa.go.jp": ("/assets/contents/",),
 }
 MAX_FILE = 16_000_000
