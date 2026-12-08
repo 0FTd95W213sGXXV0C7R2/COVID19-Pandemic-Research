@@ -225,7 +225,7 @@
   "seven_condition_gates": [
     {
       "criterion": "管理台帳の全18列確定（不明なし、非該当明記）",
-      "result": "PASS_AFTER_REGISTER_UPDATE",
+      "result": "PASS",
       "basis": "C02-2取得年月日を2026/12/08の公式API直接再取得日として確定。元保存CSV初回取得日不明は別途保持。統合対象は本指標単独取得について非該当"
     },
     {
@@ -259,7 +259,7 @@
       "basis": "新規公式転記CSVのGitHub読み戻し全文一致、blob SHA 71a85bb8bc6f8b362fbef43963672d224db0dc67"
     }
   ],
-  "seven_condition_decision": "PASS_CONDITIONAL_ON_REGISTER_READBACK",
+  "seven_condition_decision": "PASS",
   "formal_research_adoption": "HOLD",
   "limitations": [
     "The record establishes the official API subset 2017–2024, not the entire official series or research causal validity",
@@ -268,5 +268,20 @@
     "Old CSV contains other variables (unemployed count, nonregular employment) outside C02-2 final acceptance and not all original source verified",
     "JPSRE v20 dataset validation itself returns qualityState HOLD for unspecified semantic gates; separate project 7-condition QA is evaluated here"
   ],
-  "recording_note": "All dates in Japan Standard Time (UTC+09:00)."
+  "recording_note": "All dates in Japan Standard Time (UTC+09:00).",
+  "register_readback": {
+    "verified_at_jst": "2026-12-08T11:30:37+09:00",
+    "register_path": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+    "register_git_blob_sha1": "3c198951fa13cd6020afb84716e0985b95741aa2",
+    "c02_2_row_readback": true,
+    "columns_count": 18,
+    "all_columns_resolved": true,
+    "acquired_date": "2026/12/08",
+    "research_adoption": "HOLD"
+  },
+  "previous_final_pass_count": 3,
+  "current_final_pass_count": 4,
+  "total_research_items": 109,
+  "final_new_pass_count": 1,
+  "note_finalized_at_jst": "2026-12-08T11:30:37+09:00"
 }
