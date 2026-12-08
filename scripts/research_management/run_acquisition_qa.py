@@ -71,6 +71,17 @@ def task_manifest(queue, cache):
             initial = AUDITS / f"R147_API_{name}.json"
             entry = load(initial)
             paths = [initial, *(AUDITS / "r148_api" / f"{name}_{p}.json" for p in positions)]
+            # Include later committed continuation pages, ordered by official start position.
+            later = {}
+            for directory in sorted(AUDITS.glob("r*_api")):
+                if directory.name == "r148_api":
+                    continue
+                for candidate in directory.glob(f"{name}_*.json"):
+                    position = int(candidate.stem.rsplit("_", 1)[1])
+                    if position in positions or position in later:
+                        raise ValueError(f"Duplicate committed seed position: {name}/{position}")
+                    later[position] = candidate
+            paths.extend(later[p] for p in sorted(later))
             tasks.append({"task_id": ident + "-estat-" + name, "handler": "resume_estat", "route": "api",
                           "input_parameters": filters(entry["provenance"]["parameters"]),
                           "dependencies": [str(p.relative_to(ROOT)) for p in paths],
