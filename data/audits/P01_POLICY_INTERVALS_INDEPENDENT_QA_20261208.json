@@ -1,0 +1,99 @@
+{
+  "recorded_at_jst": "2026-12-08T09:09:45.028+09:00",
+  "quality_state": "HOLD",
+  "source_csv": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/data/policy/verified/policy_intervals.csv",
+  "source_blob_sha": "cb070fc3f37f8b1988c8e0101f7cf89b80174cb7",
+  "rows": 177,
+  "columns": 15,
+  "unique_interval_ids": 177,
+  "invalid_intervals": [],
+  "missing_source_ids": 0,
+  "same_policy_overlaps": [],
+  "cross_policy_overlaps": [],
+  "series_summary": {
+    "emergency_2020": {
+      "rows": 47,
+      "unique_prefectures": 47,
+      "earliest": "2020-04-07",
+      "latest": "2020-05-25",
+      "end_semantics": [
+        "release_decision_boundary"
+      ]
+    },
+    "emergency_2021": {
+      "rows": 41,
+      "unique_prefectures": 21,
+      "earliest": "2021-01-08",
+      "latest": "2021-09-30",
+      "end_semantics": [
+        "inclusive"
+      ]
+    },
+    "priority_2021": {
+      "rows": 53,
+      "unique_prefectures": 33,
+      "earliest": "2021-04-05",
+      "latest": "2021-09-30",
+      "end_semantics": [
+        "inclusive"
+      ]
+    },
+    "priority_2022": {
+      "rows": 36,
+      "unique_prefectures": 36,
+      "earliest": "2022-01-09",
+      "latest": "2022-03-21",
+      "end_semantics": [
+        "inclusive"
+      ]
+    }
+  },
+  "crosschecks": {
+    "emergency_2020_initial_7": {
+      "expected": [
+        "東京都",
+        "神奈川県",
+        "埼玉県",
+        "千葉県",
+        "大阪府",
+        "兵庫県",
+        "福岡県"
+      ],
+      "actual": [
+        "兵庫県",
+        "千葉県",
+        "埼玉県",
+        "大阪府",
+        "東京都",
+        "神奈川県",
+        "福岡県"
+      ],
+      "passed": true,
+      "official_source": "https://www8.cao.go.jp/shougai/whitepaper/r02hakusho/zenbun/hosyo_03.html"
+    },
+    "emergency_2020_all_47": {
+      "expected": 47,
+      "actual": 47,
+      "passed": true,
+      "official_source": "https://hakusyo1.moj.go.jp/jp/69/nfm/n69_2_7_2_0_3.html"
+    },
+    "priority_2021_33": {
+      "expected": 33,
+      "actual": 33,
+      "passed": true,
+      "official_source": "https://hakusyo1.moj.go.jp/jp/69/nfm/n69_2_7_2_0_3.html"
+    },
+    "priority_2022_march4_31": {
+      "expected": 31,
+      "matched": 31,
+      "mismatches": [],
+      "official_source": "https://www.cao.go.jp/minister/2111_d_yamagiwa/kaiken/20220304kaiken.html"
+    }
+  },
+  "caveats": [
+    "2020 emergency end_semantics release_decision_boundary; not unified to inclusive end",
+    "Official cross-check supports group totals and specifically 2022 March 6/21 ends, not all 177 starts/ends",
+    "Policy area population join not performed",
+    "Governor-specific restrictions and population within smaller areas not inferred"
+  ]
+}
