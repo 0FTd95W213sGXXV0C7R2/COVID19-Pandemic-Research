@@ -101,6 +101,7 @@ def screen_register():
     pass_ids = []
     by_condition = defaultdict(list)
     by_source = defaultdict(set)
+    by_route = defaultdict(set)
     contradictions = []
     for row in rows:
         if None in row or None in row.values():
@@ -123,6 +124,17 @@ def screen_register():
                     by_condition[i].append(row["変数ID"])
             for url in URL_PATTERN.findall(row["ソースURL"]):
                 by_source[url].add(row["変数ID"])
+                parsed = urlsplit(url)
+                path = parsed.path.lower()
+                if parsed.hostname == "www.e-stat.go.jp" and ("dbview" in path or "database" in path):
+                    route = "e-Stat API / database"
+                elif "file-download" in path and parsed.hostname == "www.e-stat.go.jp":
+                    route = "e-Stat official file"
+                else:
+                    route = Path(path).suffix.lower().removeprefix(".")
+                    if route not in {"csv", "xlsx", "xls", "pdf", "zip", "json"}:
+                        route = "catalog or landing page"
+                by_route[route].add(row["変数ID"])
         records.append({
             "id": row["変数ID"], "title": row["README変数"],
             "registered_qa": "PASS" if registered_pass else "HOLD",
@@ -146,6 +158,7 @@ def screen_register():
             "registered_pass_metadata_conflicts": contradictions,
             "hold_ids_by_missing_condition": dict(by_condition),
             "hold_groups_by_source_url": {url: sorted(members) for url, members in sorted(by_source.items())},
+            "hold_groups_by_route": {route: sorted(members) for route, members in sorted(by_route.items())},
             "records": records}
 
 
