@@ -1,6 +1,6 @@
 # 研究状況共通管理ページ
 
-更新日時（JST）：2026-12-08T21:52:20.287+09:00
+更新日時（JST）：2026-12-08T22:11:29.200+09:00
 
 対象ブランチ：`research/acquisition-qa-r142`。研究計画の最上位規程は[ルートREADME](../README.md)。
 
@@ -12,8 +12,9 @@
 | 4 | リポジトリ内リンク集 | [LINKS.md](LINKS.md) |
 | 5 | 引き継ぎ日誌 | [HANDOFF.md](HANDOFF.md) |
 | 6 | その他・予備 | [MISC.md](MISC.md) |
+| 7 | Dot独立品質監査・逐次報告 | [DOT_AUDIT.md](DOT_AUDIT.md) |
 
-開始時は最新HEADと1・2・3・5を確認する。研究チャットは問題を2へ登録し、Dotは同じIDへ修正・検証報告を記録する。研究側が解消を確認する。終了時は該当ページと5を更新し、保存後読み戻す。詳細は1を参照。旧管理ページは[移行前の記録](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/89da9f5b4f3715006c7deb455dba87a0f8724e59/management/README.md)に保存されている。
+開始時は最新HEADと1・2・3・5・7を確認する。研究チャットは問題を2へ登録し、Dotは同じIDへ修正・検証報告を記録する。研究側が解消を確認する。終了時は該当ページと5を更新し、保存後読み戻す。詳細は1を参照。旧管理ページは[移行前の記録](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/89da9f5b4f3715006c7deb455dba87a0f8724e59/management/README.md)に保存されている。
 
 ## 新規研究チャットへの引き継ぎ
 
