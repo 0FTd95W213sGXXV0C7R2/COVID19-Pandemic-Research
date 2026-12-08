@@ -31,3 +31,5 @@
 
 - [既存109項目取得CSV](../data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv)
 - [AGENTS.md](../AGENTS.md)
+
+- [研究チャット共通引き継ぎ指示書](HANDOFF_TEMPLATE.md)（固定送信用文書）
