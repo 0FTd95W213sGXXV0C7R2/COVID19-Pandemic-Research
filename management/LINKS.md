@@ -33,3 +33,5 @@
 - [AGENTS.md](../AGENTS.md)
 
 - [研究チャット共通引き継ぎ指示書](HANDOFF_TEMPLATE.md)（固定送信用文書）
+
+- [Dot独立品質監査・逐次報告](DOT_AUDIT.md)
