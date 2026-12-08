@@ -26,3 +26,8 @@
 - [JPSRE障害記録 Issue 23](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/23)
 
 既存CSV台帳の正式パスは未特定。確認後にここへ登録する。
+
+## 台帳・エージェント入口（2026-12-08T22:02:06.737+09:00）
+
+- [既存109項目取得CSV](../data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv)
+- [AGENTS.md](../AGENTS.md)
