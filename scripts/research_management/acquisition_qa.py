@@ -12,7 +12,8 @@ import subprocess
 import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from collections import defaultdict
+from datetime import date, datetime
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import parse_qsl, urlsplit
@@ -47,6 +48,47 @@ def write_json(path, value):
     atomic_write(path, (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode())
 
 
+DATE_PREFIX = re.compile(
+    r"(?P<year>[0-9]{4})(?P<sep>[-/])(?P<month>[0-9]{1,2})"
+    r"(?P=sep)(?P<day>[0-9]{1,2})"  # dash and slash must match
+    r"|(?P<jy>[0-9]{4})年(?P<jm>[0-9]{1,2})月(?P<jd>[0-9]{1,2})日"
+)
+TIME_RANGE = re.compile(r" [0-9]{2}:[0-9]{2}:[0-9]{2}[–〜～][0-9]{2}:[0-9]{2}:[0-9]{2} JST")
+URL_PATTERN = re.compile(r'https://[^\s；、，（）<>"]+')
+
+
+def acquisition_dates(value):
+    """Validate each recorded calendar date, preserving the original field as evidence context."""
+    dates = []
+    for entry in re.split(r"[;；]", value.strip()):
+        # The register stores trailing parenthetical provenance annotations.
+        entry = re.split(r"[（(]", entry.strip(), maxsplit=1)[0].rstrip()
+        match = DATE_PREFIX.match(entry)
+        if not match:
+            return []
+        year, month, day = (match.group("jy", "jm", "jd") if match.group("jy")
+                            else match.group("year", "month", "day"))
+        suffix = entry[match.end():]
+        try:
+            calendar_day = date(int(year), int(month), int(day))
+            if suffix:
+                if match.group("sep") != "-" or len(month) != 2 or len(day) != 2:
+                    return []
+                if TIME_RANGE.fullmatch(suffix):
+                    for clock in re.split("[–〜～]", suffix.strip().removesuffix(" JST")):
+                        datetime.strptime(clock.strip(), "%H:%M:%S")
+                elif re.fullmatch(r"[T ][0-9]{2}:[0-9]{2}(?::[0-9]{2}(?:[.,][0-9]+)?)?(?:Z|[+-][0-9]{2}:[0-9]{2})?", suffix):
+                    if re.search(r"[+-](?:2[4-9]|[3-9][0-9]):|[+-][0-9]{2}:[6-9][0-9]$", suffix):
+                        return []
+                    datetime.fromisoformat(entry.replace("Z", "+00:00"))
+                else:
+                    return []
+        except ValueError:
+            return []
+        dates.append(calendar_day.isoformat())
+    return dates
+
+
 def screen_register():
     with REGISTER.open(encoding="utf-8-sig", newline="") as source:
         reader = csv.DictReader(source)
@@ -57,6 +99,9 @@ def screen_register():
     criteria = json.loads(CRITERIA.read_text())["criteria"]
     records = []
     pass_ids = []
+    by_condition = defaultdict(list)
+    by_source = defaultdict(set)
+    contradictions = []
     for row in rows:
         if None in row or None in row.values():
             raise ValueError(f'Malformed row {row["変数ID"]}')
@@ -64,15 +109,27 @@ def screen_register():
         if registered_pass:
             pass_ids.append(row["変数ID"])
         blanks = [key for key, value in row.items() if not value.strip() or value.strip() == "不明"]
+        dates = acquisition_dates(row["取得年月日"])
         presence = [
             not blanks, bool(row["対象期間"].strip()), bool(row["粒度"].strip()),
-            "https://" in row["ソースURL"], bool(re.search(r"\d{4}[-年]", row["取得年月日"])),
+            "https://" in row["ソースURL"], bool(dates),
             "https://github.com/" in row["GitHub証拠リンク"], bool(row["GitHub保存確認日時（JST）"]),
         ]
+        if registered_pass and not all(presence):
+            contradictions.append(row["変数ID"])
+        if not registered_pass:
+            for i, present in enumerate(presence, 1):
+                if not present:
+                    by_condition[i].append(row["変数ID"])
+            for url in URL_PATTERN.findall(row["ソースURL"]):
+                by_source[url].add(row["変数ID"])
         records.append({
             "id": row["変数ID"], "title": row["README変数"],
             "registered_qa": "PASS" if registered_pass else "HOLD",
             "formal_adoption": "HOLD", "empty_or_unknown_columns": blanks,
+            "acquisition_date_form": "VALID" if dates else "MISSING_OR_INVALID",
+            "acquisition_dates": dates, "acquisition_date_field": row["取得年月日"],
+            "acquisition_evidence": "PRIOR_PASS_RECORDED" if registered_pass else "EVIDENCE_REVIEW_REQUIRED",
             "conditions": [
                 {"id": i, "criterion": criterion,
                  "state": "MISSING_REGISTER_FIELD" if not present else
@@ -86,6 +143,9 @@ def screen_register():
     return {"register_sha256": digest(REGISTER.read_bytes()), "rows": len(rows),
             "pass_count": len(pass_ids), "hold_count": len(rows) - len(pass_ids),
             "matches_r141_pass_ids": set(reference["pass_ids"]) == set(pass_ids),
+            "registered_pass_metadata_conflicts": contradictions,
+            "hold_ids_by_missing_condition": dict(by_condition),
+            "hold_groups_by_source_url": {url: sorted(members) for url, members in sorted(by_source.items())},
             "records": records}
 
 
