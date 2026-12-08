@@ -58,6 +58,10 @@
 - **資料突合（2026-12-08 21:53 JST 開始、同日 21:57:09 JST 記録。担当：Dot。起点 `b4e0efcea99b60600488e4b7947ed70a5945e46e`）**：[保存済みe-Stat XLSX](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/b4e0efcea99b60600488e4b7947ed70a5945e46e/data/raw/research/r144/821800f83e6f4eb7c02a26dfd2263bcac35ba31e761e32a911198c4937a9be67.xlsx)（配布ファイルID `000040366333`、37,417 B）を読み戻し、SHA-256 `821800f83e6f4eb7c02a26dfd2263bcac35ba31e761e32a911198c4937a9be67` がR192の原本記録と一致。シート `小中長欠(4-1-2)` の10・14・18行（小学校・中学校・小中合計）を[文科省の現行概要 p.27（PDF 28ページ）](https://www.mext.go.jp/content/20260305-mxt_jidou02-100002753_3.pdf#page=28)の「令和6年度の状況」と照合し、**人数21/21、割合18/18（表示精度の小数1桁）が一致**。人数はC/E/G/I/K列、割合はD/F/H/J/L列、分母はM列。不登校児童生徒のうち90日以上欠席はG+I+K、同割合はその和÷M。小中合計では分母353,970人、90日以上191,958人（54.2%）。脚注所定の出席扱い日数は欠席日数に含む。
 - **再開**：URL到達確認から「令和6年度・全国・小中の不登校者の欠席期間別」1表の数値照合まで進んだ。この範囲なら研究側は保存済みXLSXを再利用でき、同XLSX・旧PDFの再取得は不要。全理由や都道府県別が必要なら[e-Stat 全国・理由別](https://www.e-stat.go.jp/stat-search/files?stat_infid=000040366334)・[令和6年度 都道府県別](https://www.e-stat.go.jp/stat-search/files?stat_infid=000040366345)を別表として確認する（今回未検証）。他年度・地域・旧URL原本との同一性・JPSREのPDF取り込みは未確認。個別照合は研究側確認待ち。T04全体、C01-12のHOLD、採用・進捗指標、本番は変更しない。
 
+### T04 / C01-9：2022年2月の公立学校臨時休業の時点資料を確認（P0、Dot）
+
+- 2026/12/08 22:03:15 JST。[調査・照合記録](../data/audits/C01_9_MEXT_FEB_SNAPSHOT_SCOPE_20261208.md)。既存の休業日数資料のURLは取得記録上404。別の文科省発表2件で、2月9日・22日時点の公立学校の臨時休業校数・割合を確認。2月22日の47都道府県の合算は全国値2区分と一致（3,951校、270校）。時点の校数は休業日数を代替しない。原本保存・日数資料・研究側の実利用は未確認。T04とC01-9のHOLDは維持。
+
 ### T03：JPSRE原本取得・保存の障害診断（P0、Dot）
 
 - [公式PDF 10件の暗号化と診断の検証](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/23#issuecomment-7513372020)：受信バイト数が一致しても構造検査を通らない事例を特定。既存ゲートは維持。[R195失敗の再送防止計画](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/23#issuecomment-7516289418)：47候補のうち完全性10件・404の1件を要確認に移し、36候補を残した。計画であり取得成功ではない。
