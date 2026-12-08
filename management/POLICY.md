@@ -49,3 +49,11 @@
 
 ## 高リスク資料の優先監査（2026-12-08T22:16:08.862+09:00、ユーザー追加指示）
 誤りが事前に見込まれるファイル、読み込み失敗が反復したファイルは通常資料より優先して監査し、通常の部分照合より標本数を大幅に増やすか全件照合を実施する。選択理由、過去の失敗・異常の証拠、母集団、通常標本数と強化標本数、抽出方式、検証結果を記録する。重大・系統的誤りが判明した場合は影響範囲を全件検査する。具体的な強化倍率はユーザー未指定のためリスクと資料規模に応じて根拠を明記する。通常の監査結果はDOT_AUDIT.mdへ、誤りはPROBLEMS.mdへ登録し、重大な誤りまたは本人対応が必要な問題は直接通知する。既存緊急障害対応の優先規程は維持する。
+
+## 共通標本抽出ツール（2026-12-08T22:29:46.525+09:00）
+[sample_audit.py](../scripts/research_management/sample_audit.py)を追加。固定した固有セルIDのJSON配列を入力し、監査者・母集団・版・理由・独立シードを指定する。例：
+```sh
+python scripts/research_management/sample_audit.py ids.json plan.json --seed 12345 --actor research --population table-id --source-version commit-sha --reason routine
+python -m unittest discover -s scripts/research_management -p test_sample_audit.py
+```
+例のシードは実運用で使い回さない。高リスクは --rate を下げる、--confidence を上げる、または --full を指定し理由を記録。計画JSONを照合前に保存する。出力は監査計画のみでQA合格を意味しない。Python実行試験は未実施。
