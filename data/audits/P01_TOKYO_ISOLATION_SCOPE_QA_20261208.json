@@ -1,0 +1,64 @@
+{
+  "recorded_at_jst": "2026-12-08T09:10:14.109+09:00",
+  "quality_state": "HOLD",
+  "source_files": [
+    {
+      "path": "data/processed/P01_TOKYO_POLICY_ARCHIVED_20261208.json",
+      "blob_sha": "2e2c7deae56431b6911d1b3ece3f4c47f8e91ab9"
+    },
+    {
+      "path": "data/processed/ISOLATION_POLICY_EXPANDED_20261208.json",
+      "blob_sha": "9b662aa82cf660a502695a8a1cfa9e2358479474"
+    }
+  ],
+  "counts": {
+    "tokyo_rows": 7,
+    "isolation_rows": 9,
+    "tokyo_source_html_archives": 3
+  },
+  "checks": {
+    "tokyo_jan2022_inclusive_days": {
+      "declared": 24,
+      "recomputed": 24,
+      "passed": true
+    },
+    "tokyo_july2021_observations": {
+      "total": 277102,
+      "after20": 265350,
+      "declared_difference": 11752,
+      "recomputed_difference": 11752,
+      "declared_percent": 95.75896240373581,
+      "recomputed_percent": 95.75896240373581,
+      "passed": true
+    },
+    "archived_html": {
+      "original_count": 3,
+      "all_readback_verified": true,
+      "passed": true
+    },
+    "isolation_conditions": {
+      "records": 9,
+      "from_2023_05_08": 6,
+      "pre_transition_unknown_start": 3,
+      "unverified_historical_start": true
+    }
+  },
+  "source_urls": [
+    "https://www.spt.metro.tokyo.lg.jp/seisakukikaku/corona_torikumi_2306a/pageindices/index121.html",
+    "https://www.sangyo-rodo.metro.tokyo.lg.jp/information/topics/2022/01/2022011901",
+    "https://www.bousai.metro.tokyo.lg.jp/1009757/1020863.html",
+    "https://www.mhlw.go.jp/stf/corona5rui.html"
+  ],
+  "scope_by_variable": {
+    "P01-10": "Tokyo selected 2021 and 2022 periods only",
+    "P01-22": "Tokyo sample administrative counts and statute references; historical statutory source not independently checked",
+    "P01-23": "Tokyo sampled exemptions, not all municipalities/periods",
+    "P01-18": "MHLW near May 8 2023 transition, historical policy start date and earlier revisions missing"
+  },
+  "limitations": [
+    "Saved-source readback is from prior archival workflow, not independent raw-byte confirmation in this session",
+    "Administrative visit counts are not unique establishments",
+    "May 8 post-reclassification recommendation not a general legally compelled isolation",
+    "Nothing supports full nationwide completion"
+  ]
+}
