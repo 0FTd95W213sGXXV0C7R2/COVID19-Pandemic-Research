@@ -11,13 +11,14 @@ import re
 import subprocess
 import tempfile
 import time
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict
 from datetime import date, datetime
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.parse import parse_qsl, urlsplit
-from urllib.request import Request, urlopen
+from urllib.parse import parse_qsl, unquote, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -155,6 +156,8 @@ def screen_register():
     return {"register_sha256": digest(REGISTER.read_bytes()), "rows": len(rows),
             "pass_count": len(pass_ids), "hold_count": len(rows) - len(pass_ids),
             "matches_r141_pass_ids": set(reference["pass_ids"]) == set(pass_ids),
+            "pass_ids_added_since_r141": sorted(set(pass_ids) - set(reference["pass_ids"])),
+            "pass_ids_removed_since_r141": sorted(set(reference["pass_ids"]) - set(pass_ids)),
             "registered_pass_metadata_conflicts": contradictions,
             "hold_ids_by_missing_condition": dict(by_condition),
             "hold_groups_by_source_url": {url: sorted(members) for url, members in sorted(by_source.items())},
@@ -171,55 +174,173 @@ def parse_csv(raw):
     raise ValueError("CSV encoding")
 
 
+SOURCE_PATHS = {
+    "www.e-stat.go.jp": ("/dbview", "/stat-search/"),
+    "www.mhlw.go.jp": ("/stf/", "/content/", "/toukei/", "/bunya/"),
+    "covid19.mhlw.go.jp": ("/public/opendata/", "/extensions/public/"),
+    "www.fdma.go.jp": ("/publication/", "/pressrelease/"),
+    "www.mext.go.jp": ("/content/", "/component/", "/sports/"),
+    "www.caicm.go.jp": ("/citizen/", "/emergency/", "/expert-meeting/", "/news/"),
+    "www.cao.go.jp": ("/kodoku_koritsu/", "/minister/"),
+    "www8.cao.go.jp": ("/shougai/",), "www5.cao.go.jp": ("/j-j/",),
+    "www.cas.go.jp": ("/jp/seisakukaigi/",), "www.kantei.go.jp": ("/jp/singi/",),
+    "www.caa.go.jp": ("/policies/",), "www.stat.go.jp": ("/data/", "/info/"),
+    "www.chusho.meti.go.jp": ("/koukai/chousa/", "/pamflet/hakusyo/"),
+    "www.mlit.go.jp": ("/hakusyo/",), "www.nier.go.jp": ("/04_kenkyu_annai/", "/23chousakekkahoukoku/"),
+    "www.niid.go.jp": ("/niid/images/cepr/",), "id-info.jihs.go.jp": ("/surveillance/",),
+    "www.bunka.go.jp": ("/seisaku/",), "www.jil.go.jp": ("/press/documents/",),
+    "www.ipss.go.jp": ("/syoushika/bunken/",), "ipss.repo.nii.ac.jp": ("/record/",),
+    "report.jbaudit.go.jp": ("/org/",), "hakusyo1.moj.go.jp": ("/jp/",),
+    "www.bousai.metro.tokyo.lg.jp": ("/1009757/",),
+    "www.sangyo-rodo.metro.tokyo.lg.jp": ("/information/topics/",),
+    "www.spt.metro.tokyo.lg.jp": ("/seisakukikaku/",),
+    "ganjoho.jp": ("/public/qa_links/report/",), "www.who.int": ("/data/",),
+    "pmc.ncbi.nlm.nih.gov": ("/articles/",), "pubmed.ncbi.nlm.nih.gov": ("/34715458/",),
+    "www.jstage.jst.go.jp": ("/article/",), "ndownloader.figshare.com": ("/files/",),
+    "doi.org": ("/10.",), "academic.oup.com": ("/fampra/article/",),
+    "jamanetwork.com": ("/journals/",), "cegh.net": ("/article/",),
+    "www.fujipress.jp": ("/jdr/",), "square.umin.ac.jp": ("/biomedicalethics/",),
+    "www.tsr-net.co.jp": ("/news/status/detail/",), "www.med.or.jp": ("/dl-med/",),
+    "www.nurse.or.jp": ("/nursing/home/publication/",),
+    "www.gender.go.jp": ("/policy/no_violence/e-vaw/",), "www.cfa.go.jp": ("/assets/contents/",),
+}
+MAX_FILE = 16_000_000
+
+
+def allowed_url(url):
+    parts = urlsplit(url)
+    path = unquote(parts.path)
+    if (parts.scheme != "https" or parts.netloc != parts.hostname or parts.fragment
+            or any(ord(c) <= 32 for c in path) or any(c in path for c in "%\\")
+            or any(segment in {".", ".."} for segment in path.split("/"))):
+        return False
+    return any(path.startswith(prefix) if prefix.endswith(("/", ".")) else path == prefix
+               for prefix in SOURCE_PATHS.get(parts.hostname, ()))
+
+
+class OfficialRedirect(HTTPRedirectHandler):
+    max_redirections = 4
+    max_repeats = 2
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not allowed_url(newurl):
+            raise ValueError("REDIRECT_TARGET_NOT_ALLOWLISTED")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def zip_inventory(raw):
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        members = archive.infolist()
+        if (len(members) > 2000 or sum(m.file_size for m in members) > 64_000_000
+                or any(m.flag_bits & 1 for m in members)):
+            raise ValueError("ARCHIVE_MEMBER_LIMIT_OR_ENCRYPTION")
+        for m in members:
+            name = m.filename.replace(chr(92), "/")
+            if name.startswith("/") or ".." in name.split("/") or ":" in name:
+                raise ValueError("UNSAFE_ARCHIVE_MEMBER_PATH")
+        return {m.filename for m in members}
+
+
+def detect_format(raw, media_type):
+    head = raw[:2048].lstrip(b"\xef\xbb\xbf \t\r\n").lower()
+    if raw.startswith(b"%PDF-"):
+        return "pdf"
+    if raw.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"):
+        return "xls"
+    if raw.startswith(b"PK"):
+        names = zip_inventory(raw)
+        return "xlsx" if "xl/workbook.xml" in names else "zip"
+    if "html" in media_type or head.startswith((b"<!doctype html", b"<html", b"<head")):
+        return "html"
+    if head.startswith((b"{", b"[")):
+        return "json"
+    if b"," in head:
+        return "csv"
+    raise ValueError("UNRECOGNIZED_RESPONSE_FORMAT")
+
+
 def inspect_file(path, kind):
     raw = path.read_bytes()
     if kind == "csv":
-        return {"rows": len(parse_csv(raw))}
+        rows = parse_csv(raw)
+        if not rows or max(map(len, rows)) < 2:
+            raise ValueError("CSV_HAS_NO_TABULAR_FIELDS")
+        return {"rows": len(rows)}
+    if kind == "html":
+        from lxml import html
+        page = html.fromstring(raw)
+        return {"title": " ".join(page.xpath("//title/text()"))[:250],
+                "links": len(page.xpath("//a[@href]")), "tables": len(page.xpath("//table"))}
+    if kind == "json":
+        value = json.loads(raw)
+        return {"root": type(value).__name__, "entries": len(value) if isinstance(value, (dict, list)) else None}
+    if kind == "zip":
+        return {"members": len(zip_inventory(raw))}
     if kind == "xlsx":
         from openpyxl import load_workbook
-        with path.open("rb") as stream:
-            book = load_workbook(stream, read_only=True, data_only=True)
-            try:
-                return {"sheets": {sheet.title: sum(1 for _ in sheet.values) for sheet in book}}
-            finally:
-                book.close()
+        zip_inventory(raw)
+        book = load_workbook(io.BytesIO(raw), read_only=True, data_only=True)
+        try:
+            return {"sheets": {sheet.title: sheet.max_row for sheet in book}}
+        finally:
+            book.close()
+    if kind == "xls":
+        import xlrd
+        book = xlrd.open_workbook(file_contents=raw, on_demand=True)
+        try:
+            return {"sheets": {sheet.name: sheet.nrows for sheet in book.sheets()}}
+        finally:
+            book.release_resources()
     if kind == "pdf":
-        output = subprocess.run(["pdftotext", "-layout", str(path), "-"], check=True,
-                                capture_output=True, timeout=30).stdout.decode("utf-8")
-        return {"text_characters": len(output.strip()), "image_review_required": not output.strip()}
+        output = subprocess.run(["pdfinfo", str(path)], check=True, capture_output=True, timeout=15).stdout
+        pages = re.search(rb"(?m)^Pages:\s+(\d+)", output)
+        if not pages:
+            raise ValueError("PDF_PAGE_COUNT_UNAVAILABLE")
+        return {"pages": int(pages.group(1)), "coordinate_review_required": True}
     raise ValueError(f"Unsupported file format {kind}")
 
 
 def acquire(spec, archive, refresh):
     url = spec["url"]
-    parts = urlsplit(url)
-    if parts.scheme != "https" or parts.hostname not in {"www.e-stat.go.jp", "www.mhlw.go.jp"}:
-        raise ValueError("Unapproved official source")
+    if not allowed_url(url):
+        raise ValueError("SOURCE_NOT_ALLOWLISTED")
     key = digest(url.encode())
     archive.mkdir(parents=True, exist_ok=True)
     with (archive / f".{key}.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        return acquire_locked(spec, archive, refresh, key, parts)
+        return acquire_locked(spec, archive, refresh, key)
 
 
-def acquire_locked(spec, archive, refresh, key, parts):
+def acquire_locked(spec, archive, refresh, key):
     url = spec["url"]
     checkpoint = archive / f"{key}.json"
     previous = json.loads(checkpoint.read_text()) if checkpoint.exists() else None
     if previous and not refresh and previous["catalog_revision"] == spec.get("catalog_revision"):
         path = archive / previous["file"]
-        if path.is_file() and digest(path.read_bytes()) == previous["sha256"]:
+        if (path.is_file() and digest(path.read_bytes()) == previous["sha256"]
+                and spec["kind"] in ("auto", previous.get("kind", path.suffix[1:]))):
             return previous
     for attempt in range(1, 4):
         try:
             request = Request(url, headers={"User-Agent": "ResearchSourceAudit/1.0"})
-            with urlopen(request, timeout=20) as response:
-                final = urlsplit(response.url)
-                if final.scheme != "https" or final.hostname != parts.hostname:
-                    raise ValueError("Unexpected download redirect")
-                raw = response.read(16_000_001)
-                if not raw or len(raw) > 16_000_000 or "html" in response.headers.get_content_type():
-                    raise ValueError("Unexpected download size or media type")
+            deadline = time.monotonic() + 22
+            with build_opener(OfficialRedirect()).open(request, timeout=10) as response:
+                final = response.url
+                media_type = response.headers.get_content_type()
+                length = response.headers.get("Content-Length")
+                if length and int(length) > MAX_FILE:
+                    raise ValueError("RESPONSE_SIZE_LIMIT")
+                payload = bytearray()
+                while len(payload) <= MAX_FILE:
+                    if time.monotonic() > deadline:
+                        raise TimeoutError("RESPONSE_DEADLINE")
+                    chunk = response.read1(min(65536, MAX_FILE + 1 - len(payload)))
+                    if not chunk:
+                        break
+                    payload.extend(chunk)
+                if not payload or len(payload) > MAX_FILE:
+                    raise ValueError("EMPTY_RESPONSE_OR_SIZE_LIMIT")
+                raw = bytes(payload)
                 modified = response.headers.get("Last-Modified")
                 etag = response.headers.get("ETag")
             break
@@ -237,13 +358,16 @@ def acquire_locked(spec, archive, refresh, key, parts):
                 raise
         time.sleep(2 ** attempt)
     checksum = digest(raw)
-    filename = f"{checksum}.{spec['kind']}"
+    kind = detect_format(raw, media_type)
+    if spec["kind"] not in ("auto", kind):
+        raise ValueError(f"EXPECTED_{spec['kind']}_GOT_{kind}")
+    filename = f"{checksum}.{kind}"
     path = archive / filename
     atomic_write(path, raw)
-    inspection = inspect_file(path, spec["kind"])
-    result = {"url": url, "parameters": dict(parse_qsl(parts.query)),
+    inspection = inspect_file(path, kind)
+    result = {"url": url, "parameters": dict(parse_qsl(urlsplit(url).query)),
               "retrieved_at_jst": datetime.now(JST).isoformat(), "file": filename,
-              "sha256": checksum, "bytes": len(raw), "last_modified": modified,
+              "sha256": checksum, "bytes": len(raw), "kind": kind, "final_url": final, "last_modified": modified,
               "etag": etag, "catalog_revision": spec.get("catalog_revision"),
               "previous_sha256": previous["sha256"] if previous else None, "inspection": inspection}
     if previous and previous["sha256"] != checksum:
@@ -268,8 +392,9 @@ def main():
         def run(spec):
             try:
                 return acquire(spec, args.archive, args.refresh)
-            except (OSError, ValueError, ImportError, RuntimeError, subprocess.SubprocessError) as exc:
-                return {"url": spec["url"], "status": "HOLD", "error": str(exc)}
+            except (OSError, ValueError, ImportError, RuntimeError, subprocess.SubprocessError,
+                    zipfile.BadZipFile, csv.Error) as exc:
+                return {"url": spec["url"], "status": "HOLD", "checked_at_jst": datetime.now(JST).isoformat(), "error": str(exc)}
 
         with ThreadPoolExecutor(max_workers=2) as pool:
             report["acquisitions"] = list(pool.map(run, sources.values()))

@@ -25,10 +25,48 @@ class AcquisitionDateTest(unittest.TestCase):
 
     def test_register_regression(self):
         report = screen_register()
-        self.assertEqual((report["rows"], report["pass_count"], report["hold_count"]), (109, 12, 97))
-        self.assertTrue(report["matches_r141_pass_ids"])
+        self.assertEqual((report["rows"], report["pass_count"], report["hold_count"]), (109, 13, 96))
+        self.assertEqual(report["pass_ids_added_since_r141"], ["E00-1"])
+        self.assertFalse(report["pass_ids_removed_since_r141"])
         self.assertFalse(report["registered_pass_metadata_conflicts"])
         for row in report["records"]:
             if row["registered_qa"] == "PASS":
                 self.assertEqual(row["acquisition_date_form"], "VALID")
                 self.assertEqual(row["acquisition_evidence"], "PRIOR_PASS_RECORDED")
+
+
+class SourceArchiveTest(unittest.TestCase):
+    def test_approved_paths_and_redirects(self):
+        from urllib.request import Request
+        from acquisition_qa import OfficialRedirect, allowed_url
+
+        start = "https://www.e-stat.go.jp/stat-search/file-download"
+        self.assertTrue(allowed_url(start))
+        self.assertTrue(allowed_url("https://www.fdma.go.jp/publication/hakusho/report.pdf"))
+        for url in ("http://www.e-stat.go.jp/dbview", "https://www.e-stat.go.jp:443/dbview",
+                    "https://www.e-stat.go.jp@localhost/dbview",
+                    "https://www.e-stat.go.jp/stat-search/%2e%2e/dbview",
+                    "https://www.e-stat.go.jp/unapproved/path"):
+            with self.subTest(url=url):
+                self.assertFalse(allowed_url(url))
+                with self.assertRaises(ValueError):
+                    OfficialRedirect().redirect_request(Request(start), None, 302, "", {}, url)
+
+    def test_payload_signatures_and_archive_member_safety(self):
+        import io
+        import zipfile
+        from acquisition_qa import detect_format
+
+        for data, kind in [(b"<html></html>", "html"), (b'{"result": 2}', "json"),
+                           (b"date,count\n2026-12-08,2\n", "csv"), (b"%PDF-1.4", "pdf"),
+                           (bytes.fromhex("d0cf11e0a1b11ae1"), "xls")]:
+            self.assertEqual(detect_format(data, "application/octet-stream"), kind)
+        for filename, kind in [("xl/workbook.xml", "xlsx"), ("content.csv", "zip"), ("../escape", None)]:
+            stream = io.BytesIO()
+            with zipfile.ZipFile(stream, "w") as archive:
+                archive.writestr(filename, "contents")
+            if kind:
+                self.assertEqual(detect_format(stream.getvalue(), "application/octet-stream"), kind)
+            else:
+                with self.assertRaises(ValueError):
+                    detect_format(stream.getvalue(), "application/octet-stream")
