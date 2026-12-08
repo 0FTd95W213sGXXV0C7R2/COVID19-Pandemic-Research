@@ -13,3 +13,16 @@
 - [R199分析準備](../data/audits/R199_ANALYSIS_READINESS.json)
 
 これらは初期参照。新しい正式台帳が作成されたら本ページの参照先と指標を同時更新する。既存台帳を複製しない。
+
+## 管理ページ相互参照（2026-12-08T21:59:44.447+09:00）
+
+- [総合入口](README.md)
+- [研究運用規程](POLICY.md)
+- [Dot問題・修正報告](PROBLEMS.md)
+- [全体進捗](PROGRESS.md)
+- [引き継ぎ日誌](HANDOFF.md)
+- [その他・予備](MISC.md)
+- [JPSREリポジトリ](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine)（問題台帳から参照）
+- [JPSRE障害記録 Issue 23](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/23)
+
+既存CSV台帳の正式パスは未特定。確認後にここへ登録する。
