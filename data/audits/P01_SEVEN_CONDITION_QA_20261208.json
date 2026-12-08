@@ -1,0 +1,80 @@
+{
+  "recorded_at_jst": "2026-12-08T09:27:50+09:00",
+  "subject": "P01 seven-condition QA and annual population proxy join",
+  "criteria": [
+    "all CSV register columns are resolved (no 不明; non-applicable values explicitly marked)",
+    "acquisition scope confirmed",
+    "granularity confirmed",
+    "official source URL confirmed",
+    "acquisition date confirmed",
+    "GitHub evidence link confirmed",
+    "GitHub stored data readback confirmed"
+  ],
+  "registered_source": {
+    "path": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+    "blob_sha_before": "1590ccf632749eef7a8200fc8445b468bccee736",
+    "rows": 109,
+    "columns": 18
+  },
+  "oxcgrt": {
+    "source_path": "data/policy/verified/oxcgrt_jpn_compact_national_v1.csv",
+    "source_blob_sha": "2d73e4610c9e1533ad95dfeedbe3265b0df312da",
+    "official_upstream": "https://github.com/OxCGRT/covid-policy-dataset/blob/main/data/OxCGRT_compact_national_v1.csv",
+    "official_upstream_blob_sha": "9dacbe049b034904ab7a2656a983d7fd367766fd",
+    "rows": 1096,
+    "columns": 56,
+    "exact_row_mismatches": 0,
+    "ids": [
+      "P01-2",
+      "P01-8",
+      "P01-12"
+    ],
+    "verification_recorded_at_jst": "2026-12-08T09:18:08.341+09:00",
+    "scope": "Japan NAT_TOTAL 2020-01-01 through 2022-12-31 inclusive",
+    "note": "Acquisition date 2026-12-08 refers to verified retrieval of official upstream; first collection of local archive may have happened earlier. Formal research adoption stays HOLD."
+  },
+  "annual_proxy": {
+    "path": "data/processed/P01_POLICY_INTERVAL_POPULATION_ANNUAL_PROXY_20261208.csv",
+    "blob_sha": "fd05011a04077ca49f3e2c18c265acd626428543",
+    "source_policy_csv_blob_sha": "cb070fc3f37f8b1988c8e0101f7cf89b80174cb7",
+    "source_population_csv_blob_sha": "6dfdfd2262e0648060d2843512c77f9dcbbceea9",
+    "policy_intervals": 177,
+    "population_reference_records": 144,
+    "matched_intervals": 177,
+    "missing": 0,
+    "counts": {
+      "emergency_2020": 47,
+      "emergency_2021": 41,
+      "priority_2021": 53,
+      "priority_2022": 36
+    },
+    "source_stats_data_ids": [
+      "0003448222",
+      "0004001644"
+    ],
+    "population_metadata_checked_at_jst": "2026-12-08T09:27:16+09:00",
+    "limitations": [
+      "Annual October 1 population, not observed at policy start/end dates",
+      "2020 policy end_date may mean release decision date rather than last designated day",
+      "Not a distinct count of people affected across overlapping intervals",
+      "P01-20 remains HOLD pending definition of policy-target population and historical coverage"
+    ]
+  },
+  "p01": {
+    "pass_7_conditions": [
+      "P01-2",
+      "P01-8",
+      "P01-12"
+    ],
+    "hold": [
+      "P01-6",
+      "P01-7",
+      "P01-10",
+      "P01-18",
+      "P01-20",
+      "P01-22",
+      "P01-23"
+    ],
+    "formal_research_adoption": "HOLD"
+  }
+}
