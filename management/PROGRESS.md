@@ -210,3 +210,7 @@ C04-4 2023/24月次24URL特定、Firecrawl 2023年12要求は利用枠不足で�
 - ユーザーの「Firecrawl枯渇時JPSRE v20代替」指示に従い、実際にJPSRE `get_service_capabilities`・`get_source_capabilities`・`download_official_url`・`search_statistics`・`search_official_files`・`search_saved_files` を実行。
 - [取得可否証拠](../data/audits/R224_JPSRE_V20_FALLBACK.json)：TSRドメインは `OFFICIAL_HOST_NOT_APPROVED`（拒否は取得前、受信0バイト）。e-Stat「企業倒産」「倒産件数」等に同定義の系列を確認できず、対象外資料への置換なし。原典追加0・暫定数値追加0・統合行34,752・候補月次712/960（残248）・項目QA PASS15/HOLD94・正式採用0・分析0すべて不変。
 - [POLICY.md](POLICY.md)にユーザー指示の優先代替手順を記録。Dot修正完了は未確認、研究側は別の既存独立タスクを継続。JPSRE検索結果0は全外部統計の不存在を意味しない。
+
+## 2026-12-09 19:03:04 JST C04-4 候補座標の不足248を取得
+
+[新規候補248件](../data/provisional/DOT_C04_4_TSR_MONTHLY_GAPS_20261209.jsonl)。R223の候補712に重複しない追加248。候補960/960、月計28・年業種20一致。独立照合済みなのは今回追加で既存32点。正式統合・採否・HOLDは変更なし。[証拠](../data/audits/DOT-AUD-20261209-40.json)。
