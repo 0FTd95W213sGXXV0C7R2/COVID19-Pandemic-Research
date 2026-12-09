@@ -65,3 +65,6 @@ R218 年間36/40本文一致、4未確認、1月10値本文確認。証拠 data/
 
 ## R221 — 2026-12-09T18:50:50.751+09:00
 開始HEAD a479e514cc32d6d1a2608cfeabbe7471fd482a65。2019年TSR月次12本文取得、[取得応答](../data/audits/R221_TSR_2019_MONTHLY_RETRIEVAL.json)読戻し解析成功、[暫定数値](../data/provisional/R221_TSR_MONTHLY_2019.jsonl) 117件保存読戻しtrue、月総数一致9/12。2月金融保険0は発生なし明記、3月サービス、8月農林漁鉱・金融保険は未確認、4月製造本文76は前年2018年83と矛盾し月合計も不一致、原文保持し要照合。月次暫定含む476/960（疑義含む）、統合34752、PASS15/HOLD94、採用0、分析0維持。原本バイト・SHA256・独立監査未完。取得終了18:50:37.339 JST。
+
+## R222 — 2026-12-09T18:53:47.178+09:00
+開始HEAD 8f70c9ae3f8b2b6eeae004dd1cf88fe157ff3ceb。2021・2022暦年24月TSR公表本文取得、2022後半URL候補6件は別年資料のため除外し正しいURL再取得。新規[暫定数値](../data/provisional/R222_TSR_MONTHLY_2021_2022.jsonl) 232件、読戻しtrue、[月別検算](../data/audits/R222_TSR_MONTHLY_CHECKS.json) 20/24一致。月次暫定含む708/960、統合34752、PASS15/HOLD94、採用0、分析0維持。原本バイト・SHA256・独立監査未完。2021未記載は画像確認、逆算補完なし。取得応答 R222_TSR_2021_MONTHLY_RETRIEVAL.json、R222_TSR_2022_MONTHLY_RETRIEVAL.json、R222_TSR_2022_SECOND_HALF_RETRIEVAL.json。
