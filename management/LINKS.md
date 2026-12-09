@@ -52,3 +52,5 @@
 - [R215統合マニフェスト](../data/audits/R215_COMBINED_CORPUS_MANIFEST.json)
 
 - [R216年間倒産取得証拠](../data/audits/R216_TSR_ANNUAL_COMPLETION.json)
+
+- [R217月次暫定データ](../data/provisional/R217_TSR_MONTHLY_201701.jsonl)
