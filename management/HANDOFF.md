@@ -395,3 +395,7 @@ R218 年間36/40本文一致、4未確認、1月10値本文確認。証拠 data/
 
 - [独立照合](../data/audits/DOT-AUD-20261209-38.json)。R216/R217対象50とR219の109を原表で全数一致。先行本文が未確認だった2017年11月を195件で埋める独立候補を保存。実測・T01/T03/T04解除条件はPROBLEMSに記録。
 - 再開：[別計画](../data/audits/DOT-AUD-20261209-39_PLAN.json)でR221の2019年3・4・8月を公式表で確認。課金変更・再実行なし、研究HOLD・正式採否維持。
+
+
+## R222 — 2026-12-09T18:53:47.178+09:00
+開始HEAD 8f70c9ae3f8b2b6eeae004dd1cf88fe157ff3ceb。2021・2022暦年24月TSR公表本文取得、2022後半URL候補6件は別年資料のため除外し正しいURL再取得。新規[暫定数値](../data/provisional/R222_TSR_MONTHLY_2021_2022.jsonl) 232件、読戻しtrue、[月別検算](../data/audits/R222_TSR_MONTHLY_CHECKS.json) 20/24一致。月次暫定含む708/960、統合34752、PASS15/HOLD94、採用0、分析0維持。原本バイト・SHA256・独立監査未完。2021未記載は画像確認、逆算補完なし。取得応答 R222_TSR_2021_MONTHLY_RETRIEVAL.json、R222_TSR_2022_MONTHLY_RETRIEVAL.json、R222_TSR_2022_SECOND_HALF_RETRIEVAL.json。
