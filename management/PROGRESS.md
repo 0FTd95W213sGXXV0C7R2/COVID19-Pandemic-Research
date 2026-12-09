@@ -174,3 +174,7 @@ H03-7に[別指標候補を追加](../data/provisional/h03/H03_7_WEEKLY_EXERCISE
 
 ## R216 — 2026-12-09T18:35:02.624+09:00
 開始HEAD 21de00f87d090f59fe188e643d599e0cfed00253。C04-4不足年間2017/18/19/21の40数値を東京商工リサーチ原典本文36・画像4から直接取得、[正規化](../data/processed/R216_TSR_ANNUAL_ADDITIONAL.jsonl)・[監査](../data/audits/R216_TSR_ANNUAL_COMPLETION.json)保存読戻し一致。新規4年全国総数一致、年間80座標重複0、月次120/960。主台帳更新。統合34752（数値32536、欠測等2216）、109項目、PASS15/HOLD94、採用0、分析0。原本バイト保存・SHA256・独立監査未完、HOLD。次回は月次不足840と他項目取得。
+
+
+## R217 — 2026-12-09T18:36:41.891+09:00
+開始HEAD 79bc94e5eb88021473a87b84244186561cbd6987。TSR 2017年1月原典本文 https://www.tsr-net.co.jp/news/status/detail/1196443_1610.html の10産業数値を[暫定JSONL](../data/provisional/R217_TSR_MONTHLY_201701.jsonl)保存・読戻し一致。合計605、原典全国総数一致。原本バイト保存・SHA256・独立監査未完。統合34752、月次統合120/960、暫定追加10、PASS15/HOLD94、採用0維持。次回は月次複数月一括取得と原本保存。
