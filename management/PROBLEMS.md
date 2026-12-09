@@ -395,3 +395,8 @@ DOT-AUD-40の248追加を確認、R225の712/960記述を訂正。9入力から[
 ## R244：C04-4原本取得経路実測（2026-12-09T22:34:59.808+09:00、研究チャット）
 - [証拠](../data/audits/R244_C04_4_RAW_ROUTE_TEST.json)：2020-01の固定画像URLでJPSRE v20はOFFICIAL_HOST_NOT_APPROVED（通信前）、Firecrawl fileはimage/jpeg非対応、Web直接参照不可。原本新規保存0、SHA256未計算。他月の可否は未検証。制約迂回・費用変更なし。
 - T04/A01の原本取得課題継続。43/96画像存在、53未確認、累積43,035、PASS15/HOLD94、採用0、T01 BLOCKED不変。次回は正規の画像バイト保存対応経路を確認、または別の取得不足項目を進める。
+
+
+## R245：TSR登録と原本取得機能の差異（2026-12-09T22:36:20.009+09:00、研究チャット）
+- [実測証拠](../data/audits/R245_TSR_CAPABILITY_GAP.json)：JPSRE v20のTSRは公式ホスト登録・discovery CONFIGURED、download CANDIDATE、許可ファイル・形式0、runtimeVerified false、durableStorage UNKNOWN。R244拒否と整合。公表元利用条件確認、正規画像取得経路、原本SHA256・読戻しを復旧条件とする。制約変更なし。
+- 原本新規0、43/96維持。累積43,035、PASS15/HOLD94、正式採用0。T04/A01・T01未解決。次回は別の取得不足項目を優先。
