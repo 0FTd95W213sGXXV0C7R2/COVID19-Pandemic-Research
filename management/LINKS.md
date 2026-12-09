@@ -35,3 +35,6 @@
 - [研究チャット共通引き継ぎ指示書](HANDOFF_TEMPLATE.md)（固定送信用文書）
 
 - [Dot独立品質監査・逐次報告](DOT_AUDIT.md)
+
+- [R210正規化統合マニフェスト（34,424セル/20ファイル）](../data/audits/R210_COMBINED_NORMALIZATION_MANIFEST.json)
+- [R210主台帳取得不足整理・重点7項目](../data/audits/R210_ACQUISITION_QUEUE_RECONCILIATION.json)
