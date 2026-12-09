@@ -57,3 +57,8 @@ python scripts/research_management/sample_audit.py ids.json plan.json --seed 123
 python -m unittest discover -s scripts/research_management -p test_sample_audit.py
 ```
 例のシードは実運用で使い回さない。高リスクは --rate を下げる、--confidence を上げる、または --full を指定し理由を記録。計画JSONを照合前に保存する。出力は監査計画のみでQA合格を意味しない。Python実行試験は未実施。
+
+
+## 取得プラグイン利用枠枯渇時の代替優先（ユーザー指示：2026-12-09T19:00:29.645+09:00）
+
+Firecrawl等の取得手段で利用枠が枯渇した場合、JPSRE v20を代替手段として実際に呼び出して利用可否を確認する。JPSREが対象の公式原典を扱える場合は同ツールで取得・保存・検証し、原本ハッシュ・日本時間・取得先・失敗理由を記録する。対象ドメインがJPSREの許可ホストでない場合はホスト制約を迂回したり、異なる統計系列で機械的に代替したりせず、既存T04／A01等の問題台帳に証拠・再開条件を記録する。[今回の実測](../data/audits/R224_JPSRE_V20_FALLBACK.json)。この運用は研究範囲・QA・正式採用条件を変更しない。
