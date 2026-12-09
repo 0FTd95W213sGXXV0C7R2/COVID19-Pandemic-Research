@@ -205,3 +205,8 @@ R218 年間36/40本文一致、4未確認、1月10値本文確認。証拠 data/
 
 ## R223 — 2026-12-09T18:56:25.265+09:00
 C04-4 2023/24月次24URL特定、Firecrawl 2023年12要求は利用枠不足で拒否（取得値0）、2024本文未取得。[取得待ち台帳](../data/audits/R223_TSR_COVERAGE_QUEUE.json)保存読戻し一致。DOT-AUD-38/39の4不足値・2019訂正版を参照する候補範囲712/960、残248（2021年8、2023/24年240）。正式統合34752、PASS15/HOLD94、採用0維持。T04/A01/A02既存課題として代替原典取得経路をDotに依頼、課金変更なし。960充足未達。
+
+## R224 — 2026-12-09T19:00:47.963+09:00
+- ユーザーの「Firecrawl枯渇時JPSRE v20代替」指示に従い、実際にJPSRE `get_service_capabilities`・`get_source_capabilities`・`download_official_url`・`search_statistics`・`search_official_files`・`search_saved_files` を実行。
+- [取得可否証拠](../data/audits/R224_JPSRE_V20_FALLBACK.json)：TSRドメインは `OFFICIAL_HOST_NOT_APPROVED`（拒否は取得前、受信0バイト）。e-Stat「企業倒産」「倒産件数」等に同定義の系列を確認できず、対象外資料への置換なし。原典追加0・暫定数値追加0・統合行34,752・候補月次712/960（残248）・項目QA PASS15/HOLD94・正式採用0・分析0すべて不変。
+- [POLICY.md](POLICY.md)にユーザー指示の優先代替手順を記録。Dot修正完了は未確認、研究側は別の既存独立タスクを継続。JPSRE検索結果0は全外部統計の不存在を意味しない。
