@@ -48,3 +48,5 @@
 - [R213訂正照合](../data/audits/R213_C03_6_2018_REVISION_CHECK.json)
 
 - [R214補足マニフェスト](../data/audits/R214_SUPPLEMENT_MANIFEST.json)
+
+- [R215統合マニフェスト](../data/audits/R215_COMBINED_CORPUS_MANIFEST.json)
