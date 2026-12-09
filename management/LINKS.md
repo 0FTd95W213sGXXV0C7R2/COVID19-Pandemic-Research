@@ -40,3 +40,6 @@
 - [R210主台帳取得不足整理・重点7項目](../data/audits/R210_ACQUISITION_QUEUE_RECONCILIATION.json)
 
 - [R211 C03-6 2024年度原本取得証拠](../data/audits/R211_C03_6_2024_ACQUISITION.json)
+
+- [R212 PDF照合証拠](../data/audits/R212_C03_6_PDF_RECONCILIATION.json)
+- [R212 2024年度候補CSV](../data/provisional/C03_6_2024_PDF_TABLE3_R212.csv)
