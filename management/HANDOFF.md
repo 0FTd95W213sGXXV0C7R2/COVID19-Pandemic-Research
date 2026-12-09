@@ -524,3 +524,7 @@ R236監査blob読戻し一致。Dot A05-2愛知4ページ228座標、同一版20
 ### JPSRE v20：自動取得から分離できる配備候補（2026-12-09 21:49:27 JST、Dot）
 - 原本取得の失敗理由を分けて表示する修正だけを、TSR対応済みの本番ソース `ce96f1bb7d25aa01c900284d6251f79b020a5896f6e31a7469f73108345c325f` 上に分離した。[候補コミット](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/commit/4d672717cfe87a71229c447ab4b045393e626f8ec58db22d9a389b074113aabf)。変更は実行時2ファイルと試験1ファイルで、候補作成前後のツリーを全件比較。TSR設定、認証、保存条件、ワーカーは不変。この修正は暗号化PDFを取り込めるようにするものではない。
 - 元の修正にローカル試験の証拠あり。分離候補の回帰・保護付き環境での受入・配備枠確認は未実施。全件解消前に先行反映してよいか本人に確認中。配備していない。本番 `dpl_CQicBxfWjh4XoTwvsfeE5nkmWGDG` から変更なし。T01は未解消、無課金の代替は継続。
+
+### JPSRE v20：原本取得エラーの判別改善だけ先行反映（2026-12-09 21:56:02 JST、Dot）
+- 本人の「検証済みの独立修正を先に反映」に基づき2実行ファイルだけ変更。暗号化PDF・構造不一致・サイズ不一致を切り分け、既存の拒否・非再試行・未保存を維持。[ソース](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/commit/4d672717cfe87a71229c447ab4b045393e626f8ec58db22d9a389b074113aabf)、[検証記録](../data/audits/DOT-JPSRE-T03-DIAGNOSTIC-ONLY-RELEASE-20261209.json)。回帰9/9、既存文科省PDF原本で暗号化診断と保存0件を確認。保護プレビューでは合成PDFで暗号化と破損を別分類し、正常PDFはバイトを保持。外部への取得・保存なし。
+- 本番 `dpl_4rCh1tn3vMvNebPnibiVwNUhtbda` READY、公開入口の配備ID・125/125ファイルSHA-1一致。未認証401、試験専用経路404、TSRリンク・e-Stat応答／継続位置・既存原本読戻し確認。戻し先 `dpl_CQicBxfWjh4XoTwvsfeE5nkmWGDG`。文科省実URLはChatGPTコネクタで `INVALID_ARGUMENT` のため詳細表示はその経路で未確認。暗号化PDFの取り込みを有効にしていない。他の未検証修正、T01ワーカー、予算、認証設定と研究採否は変更なし。次回はT01の無課金経路および未確認の独立修正を個別に検証。
