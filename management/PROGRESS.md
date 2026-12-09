@@ -182,3 +182,7 @@ H03-7に[別指標候補を追加](../data/provisional/h03/H03_7_WEEKLY_EXERCISE
 
 ## R218–R219 — 2026-12-09T18:48:01.953+09:00
 R218 年間36/40本文一致、4未確認、1月10値本文確認。証拠 data/audits/R218_TSR_ANNUAL_COMPARISON.json。R219開始HEAD e625069deb7766082287aaef945134b05bbd6259。2017年2–12月TSR公表本文11件取得、[取得応答](../data/audits/R219_TSR_2017_MONTHLY_RETRIEVAL.json)保存読戻し解析成功。新規109数値（[60](../data/provisional/R219_TSR_MONTHLY_2017.jsonl)＋[49](../data/provisional/R219_TSR_MONTHLY_2017_SUPPLEMENT.jsonl)）保存読戻し一致。10か月100値は月総数一致、11月9値は本文直接記載、サービス業他未確認・差引補完なし。R217の10値と合わせ2017年119/120暫定。統合34752、PASS15/HOLD94、採用0、分析0維持。原本バイト・SHA256・独立監査未完。次回2018以降一括取得、11月画像確認、原本保存。取得時刻18:47:41.135 JSTは一括取得終了時刻。
+
+
+## R220 — 2026-12-09T18:49:22.916+09:00
+開始HEAD 1d1dc46928e8f9a9d4218ed89a3dff468cdc2442。2018年12か月TSR本文取得、[取得応答](../data/audits/R220_TSR_2018_MONTHLY_RETRIEVAL.json)保存読戻し解析成功。新規[120数値](../data/provisional/R220_TSR_MONTHLY_2018.jsonl)保存読戻し一致、月総数12/12、年業種合計10/10一致。[照合](../data/audits/R220_TSR_2018_CHECKS.json)。月次暫定含む359/960、統合34752維持、PASS15/HOLD94、採用0、分析0。原本バイト・SHA256・独立監査未完。取得終了18:49:04.799 JST。次回2019以降並列取得と別項目。
