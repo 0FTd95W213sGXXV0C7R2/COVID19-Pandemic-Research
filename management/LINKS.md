@@ -68,3 +68,6 @@ R218 年間36/40本文一致、4未確認、1月10値本文確認。証拠 data/
 
 ## R222 — 2026-12-09T18:53:47.178+09:00
 開始HEAD 8f70c9ae3f8b2b6eeae004dd1cf88fe157ff3ceb。2021・2022暦年24月TSR公表本文取得、2022後半URL候補6件は別年資料のため除外し正しいURL再取得。新規[暫定数値](../data/provisional/R222_TSR_MONTHLY_2021_2022.jsonl) 232件、読戻しtrue、[月別検算](../data/audits/R222_TSR_MONTHLY_CHECKS.json) 20/24一致。月次暫定含む708/960、統合34752、PASS15/HOLD94、採用0、分析0維持。原本バイト・SHA256・独立監査未完。2021未記載は画像確認、逆算補完なし。取得応答 R222_TSR_2021_MONTHLY_RETRIEVAL.json、R222_TSR_2022_MONTHLY_RETRIEVAL.json、R222_TSR_2022_SECOND_HALF_RETRIEVAL.json。
+
+## R223 — 2026-12-09T18:56:25.265+09:00
+C04-4 2023/24月次24URL特定、Firecrawl 2023年12要求は利用枠不足で拒否（取得値0）、2024本文未取得。[取得待ち台帳](../data/audits/R223_TSR_COVERAGE_QUEUE.json)保存読戻し一致。DOT-AUD-38/39の4不足値・2019訂正版を参照する候補範囲712/960、残248（2021年8、2023/24年240）。正式統合34752、PASS15/HOLD94、採用0維持。T04/A01/A02既存課題として代替原典取得経路をDotに依頼、課金変更なし。960充足未達。
