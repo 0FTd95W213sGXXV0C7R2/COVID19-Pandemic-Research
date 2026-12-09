@@ -1,0 +1,29 @@
+{
+  "id": "DOT-AUD-20261210-09",
+  "item": "H01-2",
+  "frozenAtJST": "2026-12-10T05:00:12+09:00",
+  "priorHead": "367bce3aa41c9fd3bb80e659056ef541368f223a",
+  "targets": [
+    {
+      "year": 2019,
+      "path": "data/raw/mortality/h01/estat/000031982794_fileKind1.csv",
+      "gitBlob": "d1514bbe7d4574887503fadb860b801e4bab5881"
+    },
+    {
+      "year": 2020,
+      "path": "data/raw/mortality/h01/estat/000032119367_fileKind1.csv",
+      "gitBlob": "c861634064e214a9fe6262ff73fdb48520560890"
+    }
+  ],
+  "fixedScope": "両暦年の大阪府（コード27、府全体。大阪市・堺市・大阪府内の一部保健所を除く）、各配布版136死因×総数/男/女、年齢総数。全死因総数00000は監査07・08済みなので対象外。",
+  "populationSize": 816,
+  "plannedComparisonSize": 816,
+  "sampling": "目的区画の全数、高リスク（年度で原記号の見た目が異なる）につき無作為抽出なし。他府県に外挿しない。",
+  "comparator": {
+    "catalog": "https://www.pref.osaka.lg.jp/o100010/kenisomu/syuyoufukusidate/jinkou1.html",
+    "titles": "令和元年・令和2年 死因別死亡数、性・年齢（5歳階級）の府計・年齢計。",
+    "requirements": "日本における日本人の人口動態統計（確定数）の同定義。入手後に年、府計、年齢計、性、表名・注記を確認。出現順で結合せず、原因分類コード、年、府、性を照合。全死因総数は比較母集団には含めず、定義確認のみ。"
+  },
+  "failurePolicy": "不明なコード・単位・年・地域・性・原記号は補完せず判定不能。数値差・系統的差は台帳登録し原因調査。厳密な原値一致と、明示的に同じ意味を確認した記号表記差を分離する。",
+  "quality": "HOLD"
+}
