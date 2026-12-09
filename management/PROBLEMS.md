@@ -310,3 +310,8 @@ DOT-AUD-40の248追加を確認、R225の712/960記述を訂正。9入力から[
 - 本人の優先指示・今回の単独配備指示を適用。開発全体候補は混ぜず、Git `ce96f1bb7d25aa01c900284d6251f79b020a5896f6e31a7469f73108345c325f` の設定1ファイルだけを更新。保護付きプレビュー `dpl_3Gin6aVDWcrRX4x48sF3fKUzYe8r` READY、[本番](https://vercel.com/allocation/jpsre-v20-chatgpt/CQicBxfWjh4XoTwvsfeE5nkmWGDG) `dpl_CQicBxfWjh4XoTwvsfeE5nkmWGDG` READY、125/125の配備入力を照合し、124ファイルは従前と同じ。ロールバック先 `dpl_BvUhsEm5zSx5AP2xvzajvsdtxug3`。認証・権限、不変。
 - 既存OAuthコネクタで `get_source_capabilities` が `tsr` と[全国企業倒産状況](https://www.tsr-net.co.jp/news/status/)を返し、`discover_official_file_links` の初期ページ12リンクすべて取得、未認証401。アーカイブ全期間・JPSREでの自動取得・画像保存を検証したわけではない。[証拠](../data/audits/DOT-JPSRE-TSR-LINK-20261209.json)。
 - 次回：本人指定どおり自動全件取得（T01等）を最優先。GitHub Actionsの解除証拠までは無駄な再実行をせず、必要な安全な代替経路を切り分ける。T03/T04全体、採否/HOLDは維持。
+
+### T01：GitHub Actionsの追加利用停止を確認、無料の代替経路を検証（2026-12-09 19:27:27 JST、Dot）
+- GitHubの[停止注記](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/47976967347)はジョブ開始前の支払い／予算制限を明示。対象所有者の実画面でActions予算「月 $0 / Usage blocked」を確認。支払い滞納自体は未確認。ユーザー指示により課金、予算、権限、本番配備は変更しない。固定コミットの対象106ファイルが照合一致、同じpreflightのローカル実行は15/15合格（Node 24、GitHub側のNode 22での実行は未確認）。
+- 課金不要の暫定経路：認証済みJPSRE v20の既存ページ取得 → 研究GitHubにページと再開位置保存 → 検証スクリプトで連続性・条件・座標・版を検証。試験は表0003411563の全国・区分100・2017–2024のみ。先頭2/8件を [0264ab9ac1](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/commit/0264ab9ac10c4a490b7f5e60765c7f34a0965087) へ保存・読戻し後、位置3から再開（先頭再取得なし）。4ページ／8座標を確認、異常系を含む試験7/7。 [根拠](../data/audits/JPSRE_T01_NO_COST_20261209/evidence.json)。保存はコネクタ応答であり、e-Statの元バイト保管・研究の正式採用ではない。
+- 次回：既存30分枠で既承認の未取得区画だけを最新台帳と照合し、範囲・表IDを固定してから少量ずつ取得。全ページ読戻し・条件確認まで完了扱いにせず、件数不一致、版変更、利用制限で停止。GitHub Actionsの本番ワーカーは引き続きBLOCKED。代替の定期実行・実案件での大規模完遂は別途検証。研究範囲・QA・採否は変更なし。
