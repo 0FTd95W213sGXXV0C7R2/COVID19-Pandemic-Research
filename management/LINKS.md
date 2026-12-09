@@ -43,3 +43,6 @@
 
 - [R212 PDF照合証拠](../data/audits/R212_C03_6_PDF_RECONCILIATION.json)
 - [R212 2024年度候補CSV](../data/provisional/C03_6_2024_PDF_TABLE3_R212.csv)
+
+- [R213月次原本取得](../data/audits/R213_C03_6_MONTHLY_ORIGINALS.json)
+- [R213訂正照合](../data/audits/R213_C03_6_2018_REVISION_CHECK.json)
