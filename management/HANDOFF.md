@@ -407,3 +407,8 @@ R218 年間36/40本文一致、4未確認、1月10値本文確認。証拠 data/
 
 ## R223 — 2026-12-09T18:56:25.265+09:00
 C04-4 2023/24月次24URL特定、Firecrawl 2023年12要求は利用枠不足で拒否（取得値0）、2024本文未取得。[取得待ち台帳](../data/audits/R223_TSR_COVERAGE_QUEUE.json)保存読戻し一致。DOT-AUD-38/39の4不足値・2019訂正版を参照する候補範囲712/960、残248（2021年8、2023/24年240）。正式統合34752、PASS15/HOLD94、採用0維持。T04/A01/A02既存課題として代替原典取得経路をDotに依頼、課金変更なし。960充足未達。
+
+## R224 — 2026-12-09T19:00:47.963+09:00
+- ユーザー追加指示「Firecrawl利用枠枯渇時はJPSRE-v20」を受け、開始HEAD `401b43427b3d18cc8b8a5a3d505420ed49aeba0e` より実行。[実測監査](../data/audits/R224_JPSRE_V20_FALLBACK.json) commit `bf0a34e73c9f4cafb30f1839edb58c0a62481f53`、Git blob `a2ea13f21c3be7fd9bdbf6f798e05a56bb338de5`。TSR 2023-01公式本文URLへのJPSRE原本取得は `OFFICIAL_HOST_NOT_APPROVED`（networkAttempted=false）；e-Stat関連語は該当同義資料を未特定、代入なし。
+- [POLICY.md](POLICY.md)に将来の代替優先規則を保存済み。PROBLEMS同一T04・A01・A02への修正依頼／解除条件を追記、Dot受領未確認。取得0、暫定月次712/960・残248、統合34,752、QA PASS15/HOLD94、正式採用0、分析0。
+- 再開手順：最新HEADとDOT_AUDITを再読込し、まずJPSREの承認済み統計について別項目RS-03/04取得を進める。C04-4はTSRホスト制限を迂回せず、同一定義の別公式配信経路かDot審査済み代替経路が確認された時だけ取得。24件の原典URLはR223台帳。保存後の読戻しを行う。
