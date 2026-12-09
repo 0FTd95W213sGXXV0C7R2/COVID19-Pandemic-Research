@@ -197,3 +197,7 @@ R218 年間36/40本文一致、4未確認、1月10値本文確認。証拠 data/
 
 ## R222 — 2026-12-09T18:53:47.178+09:00
 開始HEAD 8f70c9ae3f8b2b6eeae004dd1cf88fe157ff3ceb。2021・2022暦年24月TSR公表本文取得、2022後半URL候補6件は別年資料のため除外し正しいURL再取得。新規[暫定数値](../data/provisional/R222_TSR_MONTHLY_2021_2022.jsonl) 232件、読戻しtrue、[月別検算](../data/audits/R222_TSR_MONTHLY_CHECKS.json) 20/24一致。月次暫定含む708/960、統合34752、PASS15/HOLD94、採用0、分析0維持。原本バイト・SHA256・独立監査未完。2021未記載は画像確認、逆算補完なし。取得応答 R222_TSR_2021_MONTHLY_RETRIEVAL.json、R222_TSR_2022_MONTHLY_RETRIEVAL.json、R222_TSR_2022_SECOND_HALF_RETRIEVAL.json。
+
+## 2026-12-09 18:54:04 JST Dot：2019年4月の疑義と欠落3件を確認
+
+[監査証拠](../data/audits/DOT-AUD-20261209-39.json)。別の[訂正候補](../data/provisional/DOT_C04_4_TSR_2019_MONTHLY_RECONCILED_20261209.jsonl)に120座標、うち3・4・8月を直接照合。公式本文76と公式表83の差を分離。単なる合計の穴埋めではない。正式統合・採用・QAは今回は変更しない。
