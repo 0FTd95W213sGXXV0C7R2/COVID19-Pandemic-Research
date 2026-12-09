@@ -428,3 +428,9 @@ DOT-AUD-40の248追加を確認、R225の712/960記述を訂正。9入力から[
 
 ## R227 — 2026-12-09T19:07:51.507+09:00
 JPSRE v20 0004012621 Se34 2020年度職業別死亡統計3区画各450、[取得証拠](../data/audits/R227_H02_11_OCCUPATION_2020.json)、[暫定正規化](../data/provisional/R227_H02_11_OCCUPATION_2020.jsonl)1350セル、数値1258、記号92、固有1350、[構造検査](../data/audits/R227_H02_11_CHECKS.json)。2015年度表は対象外、2020年度と暦年R225を混同しない。職業別の他年・非掲載定義・既存重複・独立監査未完。統合34752、PASS15/HOLD94、採用0、C04-4候補960維持。JPSRE修正完了未確認。
+
+### 2026-12-09 19:08:35 JST T04 / JPSRE v20：東京商工リサーチのリンク追加のみ本番反映
+
+- 本人の優先指示・今回の単独配備指示を適用。開発全体候補は混ぜず、Git `ce96f1bb7d25aa01c900284d6251f79b020a5896f6e31a7469f73108345c325f` の設定1ファイルだけを更新。保護付きプレビュー `dpl_3Gin6aVDWcrRX4x48sF3fKUzYe8r` READY、[本番](https://vercel.com/allocation/jpsre-v20-chatgpt/CQicBxfWjh4XoTwvsfeE5nkmWGDG) `dpl_CQicBxfWjh4XoTwvsfeE5nkmWGDG` READY、125/125の配備入力を照合し、124ファイルは従前と同じ。ロールバック先 `dpl_BvUhsEm5zSx5AP2xvzajvsdtxug3`。認証・権限、不変。
+- 既存OAuthコネクタで `get_source_capabilities` が `tsr` と[全国企業倒産状況](https://www.tsr-net.co.jp/news/status/)を返し、`discover_official_file_links` の初期ページ12リンクすべて取得、未認証401。アーカイブ全期間・JPSREでの自動取得・画像保存を検証したわけではない。[証拠](../data/audits/DOT-JPSRE-TSR-LINK-20261209.json)。
+- 次回：本人指定どおり自動全件取得（T01等）を最優先。GitHub Actionsの解除証拠までは無駄な再実行をせず、必要な安全な代替経路を切り分ける。T03/T04全体、採否/HOLDは維持。
