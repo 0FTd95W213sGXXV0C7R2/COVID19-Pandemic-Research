@@ -83,3 +83,8 @@ DOT-AUD-40の248追加を確認、R225の712/960記述を訂正。9入力から[
 
 ## R227 — 2026-12-09T19:07:51.507+09:00
 JPSRE v20 0004012621 Se34 2020年度職業別死亡統計3区画各450、[取得証拠](../data/audits/R227_H02_11_OCCUPATION_2020.json)、[暫定正規化](../data/provisional/R227_H02_11_OCCUPATION_2020.jsonl)1350セル、数値1258、記号92、固有1350、[構造検査](../data/audits/R227_H02_11_CHECKS.json)。2015年度表は対象外、2020年度と暦年R225を混同しない。職業別の他年・非掲載定義・既存重複・独立監査未完。統合34752、PASS15/HOLD94、採用0、C04-4候補960維持。JPSRE修正完了未確認。
+
+## R228 — 2026-12-09 19:20 JST
+- [H02-11 2020年度地域別自殺死亡数暫定213行](../data/provisional/R228_H02_11_REGION_2020.jsonl)
+- [H02-11 2020年度産業別死亡数・率暫定2340行](../data/provisional/R228_H02_11_INDUSTRY_2020.jsonl)
+- [R228 公式API取得・構造検査・出典日時](../data/audits/R228_H02_11_ADDITIONAL_ACQUISITION.json)
