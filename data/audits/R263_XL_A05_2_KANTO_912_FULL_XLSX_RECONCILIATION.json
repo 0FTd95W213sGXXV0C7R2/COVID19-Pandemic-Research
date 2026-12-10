@@ -1,0 +1,139 @@
+{
+  "id": "R263-XL",
+  "recordedAtJST": "2026-12-10T23:20:48+09:00",
+  "actor": "research_chat",
+  "purpose": "Additional research-side complete literal comparison of all R262 normalized Kanto age-sex total population cells to 2021-2024 official Table 10 XLSX originals",
+  "plan": "data/audits/R263_A05_2_2021_2024_ORIGINAL_AND_DUPLICATE_PLAN.json",
+  "planCommit": "59cf76b3cd5971dc3db4b4203af5e6c7f72e4189",
+  "baseHeadBeforeRecording": "b01eb3d93b50fc3f466eb7510b3032a0f76b41bf",
+  "scope": {
+    "table": "0003448237",
+    "population": "総人口",
+    "reference_date": "October 1",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "prefectureCodes": [
+      "11000",
+      "12000",
+      "13000",
+      "14000"
+    ],
+    "sex": [
+      "000",
+      "001",
+      "002"
+    ],
+    "ageGroups": 19,
+    "unit": "千人",
+    "expected": 912
+  },
+  "originalVerification": {
+    "source": "https://www.e-stat.go.jp/stat-search/file-download",
+    "officialDownloadDirect": true,
+    "githublReadbackShaMatch": 4,
+    "githubDotBridgeShaMatch": 4,
+    "excelParser": "JPSRE v20 NODE_XLSX_WORKER",
+    "sourceSheets": [
+      "第10表"
+    ],
+    "years": [
+      {
+        "year": 2021,
+        "id": "000032191051",
+        "original": "4617cf8741c162cc6daa3a70e386c64fa6e4029d36a1e2c559314b781c7b98c5",
+        "parsed": "b2f377942f6e0fe840082ffd7bcfaa2421e7415bf7a37afaaf1b5a859d6fd777",
+        "blob": "2bdc3db1932e2a92d7e75838639b988715e03c78",
+        "provenance": "4ad1964f56d1d6eb12acc0b9ed18b3659c6970cdfabdf05444e8f5a1cb5feab4",
+        "sourceURL": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032191051&fileKind=0",
+        "savedGitHubPath": "data/raw/a05/estat/000032191051_fileKind0.xlsx",
+        "count": 228,
+        "matches": 228,
+        "recordPath": "data/audits/R263_XL_2021_XLSX_ALL228_RESULT.json"
+      },
+      {
+        "year": 2022,
+        "id": "000040045496",
+        "original": "93426c1081e3b4fb6768e8c0dc4b0c646d7eb007a31dc49089b896e0d9674a32",
+        "parsed": "357c0484dd14fdc91ebbb8d998f21ad537a83dd713986d24fdb5321fa62fa1e4",
+        "blob": "279dc84d0033bea047e43c041a2531b97a926586",
+        "provenance": "817062104024d771b7185fca81535c1b4454f746cb142e30cea9b0db6ec2fe73",
+        "sourceURL": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040045496&fileKind=0",
+        "savedGitHubPath": "data/raw/a05/estat/000040045496_fileKind0.xlsx",
+        "count": 228,
+        "matches": 228,
+        "recordPath": "data/audits/R263_XL_2022_XLSX_ALL228_RESULT.json"
+      },
+      {
+        "year": 2023,
+        "id": "000040166082",
+        "original": "da6266f78f72b807fbf0ba82e6e2bdf517b7f49ecf98d7fddc15893fcf6795fe",
+        "parsed": "eaef8711a5b3a71c27247f2971c26e57e5d6c802416fc681360e7c5ca395b40f",
+        "blob": "0fb23c0274c7cfe2fba1a5c9608b37e9a88e961e",
+        "provenance": "b98a2cd65c2b5e375665cc2b276a6def27c451f8b6981a076b3bc576a812e414",
+        "sourceURL": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040166082&fileKind=0",
+        "savedGitHubPath": "data/raw/a05/estat/000040166082_fileKind0.xlsx",
+        "count": 228,
+        "matches": 228,
+        "recordPath": "data/audits/R263_XL_2023_XLSX_ALL228_RESULT.json"
+      },
+      {
+        "year": 2024,
+        "id": "000040268918",
+        "original": "01eb89479ecfe24b072c6bd5e93a3d34efbb1bc7c1f7cba1aba0fe1ad9d14c53",
+        "parsed": "82d3b22aaed2624322c24df62c3cc753db0c4c74ff37ec06d9c83610722a92c6",
+        "blob": "6a69b5b962d0118d399b7af084cc419afd7be4b8",
+        "provenance": "7df3205b14c5c861fe38521bc34daea3f50b6cecd88429066b3212ef76cac2bd",
+        "sourceURL": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040268918&fileKind=0",
+        "savedGitHubPath": "data/raw/a05/estat/000040268918_fileKind0.xlsx",
+        "count": 228,
+        "matches": 228,
+        "recordPath": "data/audits/R263_XL_2024_XLSX_ALL228_RESULT.json"
+      }
+    ]
+  },
+  "comparison": {
+    "expected": 912,
+    "compared": 912,
+    "exactRawMatches": 912,
+    "uniqueKeys": 912,
+    "missing": 0,
+    "duplicate": 0,
+    "malformed": 0,
+    "yearRows": {
+      "2021": 228,
+      "2022": 228,
+      "2023": 228,
+      "2024": 228
+    },
+    "rowNumbers": "19-22, 67-70, 115-118 in each year; verify all context columns area, sex, population, date, unit; age values P:AH",
+    "rawValueClass": "numeric integer, no markers",
+    "method": "Read authenticated JPSRE owner-verified XLSX archive cells by worksheet offsets; compare literal raw numeric with archived R262 JSONL one by one; retain each workbook ref and original in four result files."
+  },
+  "preexistingFindings": {
+    "dotR262": "DOT-AUD-20261210-36_R262_RESULT.json",
+    "dotNew219Existing162": "Do not add any of the 912 research-side checks to Dot independent audit counts.",
+    "r263ReferenceTable22": "data/audits/R263_A05_2_R262_VS_REFERENCE_TABLE22_VERIFICATION.json",
+    "r264DirectAge": "data/audits/R264_A05_2_2021_2024_T10_T11_VERIFICATION.json"
+  },
+  "quality": {
+    "newDistinctResearchObservations": 0,
+    "canonicalCorpusRows": 51243,
+    "numeric": 48622,
+    "originalMarkers": 2621,
+    "QA_PASS": 15,
+    "QA_HOLD": 94,
+    "formalAdoption": 0,
+    "analysis": "STOPPED"
+  },
+  "limitations": [
+    "Research-side official XLSX full check is not a new independent Dot audit and does not count 912 additional independent audit cells.",
+    "Reference Table 22 person values have different precision; use previous R263 cross-publication finding, not a duplicated newly credited verification.",
+    "Formal research applicability, denominator choice and other item joins remain HOLD.",
+    "JPSRE service has archived originals with digest checks but the e-Stat API response upstream exact raw-byte digest remains separate and not independently verified.",
+    "No original or existing raw/provisional datasets overwritten; no deployment or paid settings changed."
+  ]
+}
