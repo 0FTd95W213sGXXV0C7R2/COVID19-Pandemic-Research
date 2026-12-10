@@ -1,0 +1,133 @@
+{
+  "id": "R263",
+  "recorded_at_jst": "2026-12-10T23:06:29+09:00",
+  "scope": "R262 4 Kanto prefectures 2021-2024 total population x 3 sexes x 19 age groups; 912 matching coordinates",
+  "actor": "research_chat",
+  "source": {
+    "table10": "data/provisional/R262_A05_2_{11000,12000,13000,14000}.jsonl",
+    "table10Source": "https://www.e-stat.go.jp/dbview?sid=0003448237",
+    "table10_unit": "千人",
+    "candidate": "data/metadata/a05/age_population_candidate.csv",
+    "candidate_git_blob": "79448da806b69d019fbb98a2a610b2f18bb5f879",
+    "candidate_tableIds_by_year": {
+      "2021": "0003448418",
+      "2022": "0004001660",
+      "2023": "0004012968",
+      "2024": "0004026268"
+    },
+    "candidate_unit": "人",
+    "standard": "令和2年国勢調査基準、各年10月1日、総人口",
+    "independentDotAudit": "data/audits/DOT-AUD-20261210-36_R262_RESULT.json",
+    "independentDotAuditNew219": "219/219; not recounted here",
+    "preexisting2017_2020Audit": "data/audits/DOT-AUD-20261210-35_A05_2_9PREF_RESULT.json"
+  },
+  "crosswalk": {
+    "path": "data/audits/R263_A05_2_R262_VS_REFERENCE_TABLE22_912_CROSSWALK.jsonl",
+    "git_blob_sha": "d494b9a9eea8e6c4d8fc28dac4884a172a382573",
+    "rows": 912,
+    "columns": [
+      "year",
+      "area_code",
+      "area",
+      "sex_code",
+      "sex",
+      "age_code",
+      "age",
+      "population",
+      "reference_date",
+      "table10_id",
+      "table10_unit",
+      "table10_raw",
+      "table10_value",
+      "candidate_reference_id",
+      "candidate_unit",
+      "candidate_raw",
+      "candidate_value",
+      "delta_persons",
+      "half_up_rounded_thousands",
+      "matches",
+      "candidate_csv_line",
+      "r262_jsonl_line",
+      "r262_path"
+    ],
+    "candidate_csv_line_coverage": [
+      11288,
+      21091
+    ]
+  },
+  "method": {
+    "primary_key": "observation year | prefecture code | sex code | age code | total population",
+    "axes": "Table 10 cat01=sex,cat02=age,cat03=total,tab=001; Table 22 cat01=age,cat02=sex,cat03=total only 2021,tab=008",
+    "numerical_test": "floor((candidate persons + 500) / 1000) equals Table 10 published integer thousands, for nonnegative values; half-up ties explicit",
+    "no_person_conversion": "Do not treat published thousands as exact persons; this is rounded compatibility only",
+    "sources_are_independent": false
+  },
+  "checks": {
+    "candidate_coordinates": 912,
+    "table10_coordinates": 912,
+    "joinable": 912,
+    "source_fields_verified": 912,
+    "rounded_consistent": 912,
+    "mismatches": 0,
+    "duplicate": 0,
+    "missing": 0,
+    "invalid": 0,
+    "by_year": {
+      "2021": {
+        "n": 228,
+        "matching": 228,
+        "max_abs_difference_persons": 498,
+        "source_id": "0003448418"
+      },
+      "2022": {
+        "n": 228,
+        "matching": 228,
+        "max_abs_difference_persons": 499,
+        "source_id": "0004001660"
+      },
+      "2023": {
+        "n": 228,
+        "matching": 228,
+        "max_abs_difference_persons": 500,
+        "source_id": "0004012968"
+      },
+      "2024": {
+        "n": 228,
+        "matching": 228,
+        "max_abs_difference_persons": 500,
+        "source_id": "0004026268"
+      }
+    },
+    "max_abs_delta_persons": 500,
+    "half_unit_ties": [
+      {
+        "year": 2023,
+        "area": "東京都",
+        "sex": "男女計",
+        "age": "25～29歳",
+        "table10_thousands": 1043,
+        "candidate_persons": 1042500,
+        "delta_persons": -500,
+        "candidate_csv_line": 17999
+      },
+      {
+        "year": 2024,
+        "area": "神奈川県",
+        "sex": "女",
+        "age": "55～59歳",
+        "table10_thousands": 338,
+        "candidate_persons": 337500,
+        "delta_persons": -500,
+        "candidate_csv_line": 21045
+      }
+    ]
+  },
+  "interpretation": "Two official e-Stat tables present the same total-population coordinates with person and thousand-person units. All observed person counts round to the saved thousand-unit values. Treat as semantic overlap, not 912 unique extra population observations. The 2021-2024 candidate data preserve finer reported precision and separate source/vintage; no automatic replacement of a study denominator.",
+  "limitations": [
+    "Same statistical program, different official tables; not independent study-level correctness verification.",
+    "The candidate file contains rounded-compatible persons, but full source original XLSX precision provenance and all cross-item joins remain outside this check.",
+    "Population table metadata update 2025-10-03 does not establish unchanged annual historical vintage on its own.",
+    "Official person counts should not be treated as precisely recoverable from the thousand-unit publication.",
+    "No formal adoption or research QA change; no dataset append to canonical corpus."
+  ]
+}
