@@ -1,0 +1,49 @@
+{
+  "id": "R264",
+  "recorded_at_jst": "2026-12-10T23:14:10+09:00",
+  "start_head": "19995c95df550426506babb569b5bc061cb8f24f",
+  "actor": "research_chat",
+  "objective": "Evaluate display rounding and denominator risk for 2021 and 2024 in official same-program Table 10 vs Table 11, all prefectures, both sexes incl total, without repeating Dot 2022/2023 checks",
+  "sources": {
+    "table10": "https://www.e-stat.go.jp/dbview?sid=0003448237",
+    "table11": "https://www.e-stat.go.jp/dbview?sid=0003448225",
+    "official_2020_census_base": true,
+    "reference": "2021,2024 October 1"
+  },
+  "unit": "千人",
+  "axes": {
+    "area": "prefectures 01000...47000, exclude national 00000",
+    "sex": {
+      "000": "男女計",
+      "001": "男",
+      "002": "女"
+    },
+    "time": {
+      "1301": 2021,
+      "1901": 2024
+    },
+    "pop": "cat03=001 total population",
+    "tab": "001",
+    "table10Age": "cat02 01000,01001...01017,04018",
+    "table11Age": {
+      "000": "総数",
+      "008": "15歳未満",
+      "002": "15～64歳",
+      "003": "65歳以上",
+      "006": "65～74歳",
+      "007": "75歳以上"
+    }
+  },
+  "planned": {
+    "table10_cells": 5358,
+    "table11_cells": 1692,
+    "group_comparisons": 1692
+  },
+  "method": [
+    "Compare original values directly for age total, sum published thousand-person 5yr bins in other five groups and subtract directly published Table 11 groups; use official category metadata for mapping.",
+    "Preserve all 1,692 coordinates, direct originals and signed differences. Flag absent or duplicate; do not infer exact persons from rounded thousands.",
+    "Do not classify rounding difference as source corruption or change denominators automatically. If e-Stat API refuses full fetch, record partial coverage accurately.",
+    "Do not update research corpus count, QA PASS/HOLD, adoption or policy analysis; no repeats of Dot 2022/2023 sample."
+  ],
+  "quality_gate": "HOLD until methodological/source version comparability and original independent audit. Public-year source update dates may differ; inspect metadata."
+}
