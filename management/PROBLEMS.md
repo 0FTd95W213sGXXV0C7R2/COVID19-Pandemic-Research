@@ -696,3 +696,7 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 - [証拠・原本SHA・3回修復](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/audits/R293_C04_9_JPSRE_METADATA_OFFICIAL_FILE_AND_INDEX_INCIDENT_20261211.json)。JPSRE v20 production `dpl_5UU7vNYtShwBez5gwR4dsQebMtXZ`、e-Statの2018年旧確報XLS／2024年旧確報XLSX／2025年新確報XLSXを直接取得。HTTP 200、実バイト長69,632/18,955/15,237、原本SHA-256と来歴読戻し**3/3成功**。しかし3件とも保存後索引登録 `INDEX_REGISTRATION_FAILED`, `REPAIR_REQUIRED`。`repair_official_acquisition`を各1回実行しても全3件で失敗、修復処理自体はネットワーク再取得せず。新規失敗を成功・全体復旧とは扱わない。
 - recovery IDs：`f7e147ed69a953182c165efe22b83b650199aeab0f4cd780684d2370736d333e`（2018XLS）、`1839d235fc5eee9421df9e6d8e6a87a2ae08d46a7209e19646313ccd782ba9de`（2024XLSX）、`29f97b1f421e70364872786d1ee9f09e123fd1f94c2ee75ac88b25fba86eca41`（2025XLSX）。原本への再DL不要。T01所有者索引・T03保存段階分離の既存課題として、保存索引書込時の実エラーと所有者範囲/シャード境界を診断し、同じrecoveryIdを修復→検索→ハッシュ読戻しで実環境確認することが解除条件。実本番障害の原因が既存PR #43の容量境界修正と同一かは**不明**。
 - 別の解析障害：2018刊行旧確報XLSの`parse_official_excel`は`PARSER_STARTUP_FAILED / LOCAL_LANDLOCK / LAUNCHER_MISSING`、XLSX2件は`NODE_XLSX_WORKER`で解析成功。2017確報ファイルの取得は`CATALOG_RETRIEVAL_FAILED`。版差の研究QA C04-9は引き続きHOLD。
+
+
+### T01/T03/T04 基盤統合（2026-12-11T17:55:18+09:00 JST／Codex）
+- V1の同一所有者索引109件・63,613 BとR293復旧記録3件を照合。最小登録JSONでも各64,049 Bで現行64,000 B上限を超える。V2・限定XML修正候補を作成したがR277配備条件が未充足。XLSの隔離ランチャー欠落は未解決。2017カタログは読取り専用の再解決に成功し、原本取得は未実施。[基盤PR #43記録](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/43#issuecomment-7615256707)
