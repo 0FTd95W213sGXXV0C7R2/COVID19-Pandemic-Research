@@ -1442,3 +1442,6 @@ Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat
 
 ### R318 政策・倫理・児童文献照合（2026-12-12T08:14:00.635+09:00）
 - 開始HEAD 3755cbd。[R318](../data/audits/R318_POLICY_ETHICS_CHILD_LITERATURE_CHECK.json)。P03-LIT-02機関原著抄録・方法、H02-LIT-01 PubMed抄録一致。B03-LIT-01二次索引抄録一致のみ、PubMed本文取得不可、原典確認保留。候補部分照合10/25、残15。引用承認なし、QA16/93、採用0、分析STOPPED。
+
+### Issue #20 原典分母・版比較（2026-12-12T08:15:58.039+09:00／Codex）
+- R314を受継ぎH05-5の残5年度3,840座標追加、暫定59,793。公表率除外候補照合35/35、2017–2019の市区町村内訳は保留。C02-15の2017年版差36座標中24、原値維持。残存条件と障害別の優先順位を93件に付与。QA16/93、採用0、分析STOPPED。 [引き継ぎ](../docs/CODEX_ISSUE20_RESEARCH_HANDOFF.md)

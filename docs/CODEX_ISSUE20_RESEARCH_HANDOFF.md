@@ -2,14 +2,14 @@
 
 記録日時（JST） 2026-12-12T00:32:55.504+09:00  根拠コミット `f6eb3eebac4c399c2e40ce7daf9280331fe855b6`
 
-分析開始判定は **STOPPED**。項目QAはPASS 16、HOLD 93。正式採用0。暫定コーパスは55,953座標（数値53,225、記号2,728）。
+分析開始判定は **STOPPED**。項目QAはPASS 16、HOLD 93。正式採用0。暫定コーパスは59,793座標（数値56,864、記号2,929）。
 
 ## 成果物
 
 - [109項目の7条件・採用候補・残件](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)
 - [取得・原典照合・標本結果](../data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json)
 - [追加取得経路・書誌訂正の証拠](../data/audits/CODEX_ISSUE20_ADDITIONAL_SOURCE_CHECKS.json)
-- [暫定統合マニフェスト（55,953座標）](../data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V3.json)
+- [暫定統合マニフェスト（59,793座標）](../data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V4.json)
 - [今回の追加観測288座標](../data/provisional/CODEX_ISSUE20_C02_15_LFS_MONTHLY_288_HOLD.jsonl)
 - [乳幼児健診の追加原数384座標](../data/provisional/CODEX_ISSUE20_H05_5_EXAMINATION_COUNTS_384_HOLD.jsonl)
 - [最新主台帳](../data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv)
@@ -53,3 +53,11 @@
 - DotのV7国指定開始・終了をそれぞれ177/177で引き継いだ。地方適用・改訂はDotの範囲内で取り込み、国指定と区別した。
 - 7条件を全範囲で新規充足した項目は0。PASS16/HOLD93、採用0、分析STOPPED。
 - R312でWiley訂正文を確認。27→32か月の訂正を継承し、PubMed旧抄録と区別。 [R312](../data/audits/R312_H06_CORRECTION_PRIMARY_VERIFICATION.json)
+
+## 追加原典照合（2026-12-12T08:15:58.039+09:00）
+
+- 2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 2017～2019年度の個別市区町村の除外内訳、公式除外リスト及び地域別公表率の対応が残る。全国原数と公表率は別系列のまま。 追加3,840座標（全件原値再読一致）。 [健診分母監査](../data/audits/CODEX_ISSUE20_H05_5_DENOMINATOR_AND_REMAINING_YEARS.json)
+- 2017年の全国月次・3産業区分36座標を照合。長期接続用表に対し宿泊・飲食12/12一致、全産業12/12・製造業12/12に差。2017年は補間補正区間内だが、保存DBの接続値置換は2018年1月以降。 2017年当時の月別発行ファイルを独立照合していない。今回確認した保存DBと接続用表の選択、事業所ベース・地域・規模・就業形態の研究要件の整合が残る。 [2017年の版照合](../data/audits/CODEX_ISSUE20_C02_15_2017_VINTAGE_COMPARE.json)
+- 取得経路の障害、直接証拠の不足、研究設計上の判断、実行可能な原典QA、Dot担当を分け、明示HOLDと限定確認も区別。 [優先順位と判断項目](../data/audits/CODEX_ISSUE20_HOLD93_RESOLUTION_PRIORITY.json)
+- PASS16/HOLD93、正式採用0、分析STOPPED。
+- 優先QAのA01-1を実行。保存消防庁ワークブック4シートはそれぞれ52消防本部。完全な週別列の52本部合計は834/834一致。前回の0行表示は先頭空列と都道府県の継続欄の読み違い。今回系列の3/7～3/13週の秋田市は原表空欄。補完せず、欠測理由及び対象消防本部の全期間版を確認。52本部から全消防本部・全都道府県への外挿不可。 [消防庁ワークブック照合](../data/audits/CODEX_ISSUE20_A01_1_FDMA_COHORT_COLUMN_CORRECTION.json)

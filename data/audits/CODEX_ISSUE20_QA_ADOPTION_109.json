@@ -1,11 +1,11 @@
 {
-  "recorded_at_jst": "2026-12-12T08:04:00.714+09:00",
-  "source_head": "a63b8c351796faeed2fa1337c516aaaf550649c3",
+  "recorded_at_jst": "2026-12-12T08:15:58.039+09:00",
+  "source_head": "441a42df17d2caccd304326d79e861e6bb0241b8",
   "inputs": [
     {
       "path": "data/audits/CODEX_109_CROSS_EVIDENCE_INDEX_20261211.json",
-      "git_blob": "cd29101e2d969b2415167199206fd14ac70b03e4",
-      "sha256": "47fc04b59d0e237eea043fa3db7914a52045af677f98a8d757692c54e685102a"
+      "git_blob": "63ecb9316a3fb0fdedd03d7faac036c13834b134",
+      "sha256": "6a521c42329cd74dfa7782384bc585c839f514de119c1315ffa238533fcc5521"
     },
     {
       "path": "data/audits/REGISTER_QA_R192_20261208.json",
@@ -24,8 +24,8 @@
     },
     {
       "path": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
-      "git_blob": "bd59d55c7d2a29dee5e12ceb72ce93637a1827eb",
-      "sha256": "fd923492224d8ecf5aead592ad2be00fd0d590d0a0765b8a836eddb72281497c"
+      "git_blob": "2ec3dc15646861f65f8ad1c0cc9fb955c857fda2",
+      "sha256": "6f9fecd94d8394deadb51ab64e6899c6c568f661108e7c89d38e12edec145419"
     },
     {
       "path": "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V2.json",
@@ -51,6 +51,26 @@
       "path": "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json",
       "git_blob": "dad18921acb96cfe430e5c4478b47169ba76998f",
       "sha256": "edf15a7fbcb585979437d4fc935074c19ce897f174d1bc9a555bc6820afe5761"
+    },
+    {
+      "path": "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V4.json",
+      "git_blob": "bef19d6cc4c0c9933083b24323d56a8938cbff27",
+      "sha256": "1d2ebd72285337f0c05dffe08c59b01243ea699fe95e9faef985675db721b981"
+    },
+    {
+      "path": "data/audits/CODEX_ISSUE20_H05_5_DENOMINATOR_AND_REMAINING_YEARS.json",
+      "git_blob": "72d6415c98d716787f8b7235992af3a18a156ba1",
+      "sha256": "5a144dfe798a88189c1e2659d47baa6d084ad16bd9a7517aa59f73179f9f613f"
+    },
+    {
+      "path": "data/audits/CODEX_ISSUE20_C02_15_2017_VINTAGE_COMPARE.json",
+      "git_blob": "eb01f7a8cb055ef1cfbcff36c5b0c8abc855cf6b",
+      "sha256": "3a1e7780f0c232cc8a0389cd075913e3af803c026f66cc3637e8f8fba4ca397b"
+    },
+    {
+      "path": "data/audits/R314_CODEX_SCOPE_EXTENSION_RECEIPT.json",
+      "git_blob": "a88bbda1bb63ce788493eb16dea4e2ed62a4fb9c",
+      "sha256": "a150b3993ce3163c2af5fa0362c4d9863842851aeaeae9616e22513ed96b1e4a"
     }
   ],
   "item_qa_counts": {
@@ -2361,7 +2381,7 @@
         "plan": "README.md",
         "register": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
       },
-      "bounded_new_check": "消防庁ワークブック4シートの週軸・消防本部行・数値構造を確認。今回・前年同期・疑い・非疑いを保持。",
+      "bounded_new_check": "保存消防庁ワークブック4シートはそれぞれ52消防本部。完全な週別列の52本部合計は834/834一致。前回の0行表示は先頭空列と都道府県の継続欄の読み違い。",
       "series_qa": "BOUNDED_CHECK",
       "conditions": [
         {
@@ -2375,14 +2395,14 @@
           "id": 2,
           "criterion": "acquisition scope confirmed",
           "status": "HOLD",
-          "reason": "研究要求期間・地域・属性と原本の観測範囲を比較して不足を確定。 各週の参加消防本部・記録変更・対象定義。消防本部の集計を県全体へ外挿しない。",
+          "reason": "保存消防庁ワークブック4シートはそれぞれ52消防本部。完全な週別列の52本部合計は834/834一致。前回の0行表示は先頭空列と都道府県の継続欄の読み違い。 今回系列の3/7～3/13週の秋田市は原表空欄。補完せず、欠測理由及び対象消防本部の全期間版を確認。52本部から全消防本部・全都道府県への外挿不可。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 3,
           "criterion": "granularity confirmed",
           "status": "HOLD",
-          "reason": "期間単位・地域単位・集計対象・原単位を原表と照合。 各週の参加消防本部・記録変更・対象定義。消防本部の集計を県全体へ外挿しない。",
+          "reason": "保存消防庁ワークブック4シートはそれぞれ52消防本部。完全な週別列の52本部合計は834/834一致。前回の0行表示は先頭空列と都道府県の継続欄の読み違い。 今回系列の3/7～3/13週の秋田市は原表空欄。補完せず、欠測理由及び対象消防本部の全期間版を確認。52本部から全消防本部・全都道府県への外挿不可。",
           "prior_r192_decision": "HOLD"
         },
         {
@@ -2410,12 +2430,13 @@
           "id": 7,
           "criterion": "GitHub stored data readback confirmed",
           "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "対象範囲の自動構造検査と規程に沿う原値照合・読戻しを完了。 各週の参加消防本部・記録変更・対象定義。消防本部の集計を県全体へ外挿しない。",
+          "reason": "保存消防庁ワークブック4シートはそれぞれ52消防本部。完全な週別列の52本部合計は834/834一致。前回の0行表示は先頭空列と都道府県の継続欄の読み違い。 今回系列の3/7～3/13週の秋田市は原表空欄。補完せず、欠測理由及び対象消防本部の全期間版を確認。52本部から全消防本部・全都道府県への外挿不可。",
           "prior_r192_decision": "PASS"
         }
       ],
       "evidence": [
-        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_ISSUE20_A01_1_FDMA_COHORT_COLUMN_CORRECTION.json"
       ],
       "source_urls": [
         "https://www.fdma.go.jp/disaster/coronavirus/items/coronavirus_data.xlsx"
@@ -2436,7 +2457,7 @@
           }
         }
       ],
-      "remaining": "各週の参加消防本部・記録変更・対象定義。消防本部の集計を県全体へ外挿しない。",
+      "remaining": "今回系列の3/7～3/13週の秋田市は原表空欄。補完せず、欠測理由及び対象消防本部の全期間版を確認。52本部から全消防本部・全都道府県への外挿不可。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
@@ -2447,8 +2468,8 @@
         "reference_granularity": "週次・消防本部／都道府県別、コロナ疑い区分を含む候補",
         "requested_scope_reference": "README.md",
         "observed_scope": "保存週次系列の起終点のみ確認・全取得範囲未確定HOLD",
-        "source_scope_check": "登録範囲・粒度、初回記録とR301の原典候補を照合。今回の個別原表の範囲・座標の追加確認なし。",
-        "remaining_gap": "各週の参加消防本部・記録変更・対象定義。消防本部の集計を県全体へ外挿しない。",
+        "source_scope_check": "保存消防庁ワークブック4シートはそれぞれ52消防本部。完全な週別列の52本部合計は834/834一致。前回の0行表示は先頭空列と都道府県の継続欄の読み違い。",
+        "remaining_gap": "今回系列の3/7～3/13週の秋田市は原表空欄。補完せず、欠測理由及び対象消防本部の全期間版を確認。52本部から全消防本部・全都道府県への外挿不可。",
         "status": "PRIOR_RECORD_REVIEW",
         "prior_triage": "EXISTING_SCOPE_QA_PENDING"
       }
@@ -5026,63 +5047,63 @@
       "title": "乳幼児健診受診率",
       "domain": "H05",
       "item_qa": "HOLD",
-      "observed_scope": "健診保存範囲確認済・公表受診率56値の原典定義HOLD／2020–2021年度の全国・47都道府県、1歳6か月児・3歳児一般健診の対象/受診実人員384座標を別系列で暫定統合。／2020・2021・2024年度の8年齢区分・全国47県の対象/実受診数に拡張。公表率分母の対応は保留。",
+      "observed_scope": "2017～2024年度の全国・47都道府県×8年齢区分×対象/受診実人員6,144座標を暫定統合。2020～2024年度の除外照合35/35。公表率は原典を保持。",
       "period": "2017～2024年度（公表受診率候補56件、健診関連保存全260セル）",
       "granularity": "全国・年度・乳幼児健診の月齢/年齢群別・公表受診率（％）",
       "required_scope": {
         "plan": "README.md",
         "register": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
       },
-      "bounded_new_check": "2020・2021・2024年度の全国・47都道府県、8年齢区分について一般健診対象・受診実人員の計2,304座標を保存。概況表3/4との全国受診実人員は24/24一致。",
+      "bounded_new_check": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。",
       "series_qa": "BOUNDED_CHECK",
       "conditions": [
         {
           "id": 1,
           "criterion": "all CSV register columns are resolved (no 不明; non-applicable values explicitly marked)",
-          "status": "HOLD",
-          "reason": "主台帳の取得範囲、統合ID、単位と来歴欄を対象系列で確定。",
+          "status": "PASS",
+          "reason": "主台帳の統合対象IDと対象範囲を補記し全列の入力を確認。項目QAは別。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 2,
           "criterion": "acquisition scope confirmed",
-          "status": "HOLD",
-          "reason": "2020・2021・2024年度の全国・47都道府県、8年齢区分について一般健診対象・受診実人員の計2,304座標を保存。概況表3/4との全国受診実人員は24/24一致。 他年度（2017–2019・2022–2023）の地域分母と不詳自治体の照合が残る。公表率のある21組中13組は別表の全国原数が公表率の丸め範囲に入らない。適合8組も同一母集団の確認前は接続保留。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 2017～2019年度の個別市区町村の除外内訳、公式除外リスト及び地域別公表率の対応が残る。全国原数と公表率は別系列のまま。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 3,
           "criterion": "granularity confirmed",
-          "status": "HOLD",
-          "reason": "2020・2021・2024年度の全国・47都道府県、8年齢区分について一般健診対象・受診実人員の計2,304座標を保存。概況表3/4との全国受診実人員は24/24一致。 他年度（2017–2019・2022–2023）の地域分母と不詳自治体の照合が残る。公表率のある21組中13組は別表の全国原数が公表率の丸め範囲に入らない。適合8組も同一母集団の確認前は接続保留。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 2017～2019年度の個別市区町村の除外内訳、公式除外リスト及び地域別公表率の対応が残る。全国原数と公表率は別系列のまま。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 4,
           "criterion": "official source URL confirmed",
           "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "2020・2021・2024年度の全国・47都道府県、8年齢区分について一般健診対象・受診実人員の計2,304座標を保存。概況表3/4との全国受診実人員は24/24一致。 他年度（2017–2019・2022–2023）の地域分母と不詳自治体の照合が残る。公表率のある21組中13組は別表の全国原数が公表率の丸め範囲に入らない。適合8組も同一母集団の確認前は接続保留。",
+          "reason": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 2017～2019年度の個別市区町村の除外内訳、公式除外リスト及び地域別公表率の対応が残る。全国原数と公表率は別系列のまま。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 5,
           "criterion": "acquisition date confirmed",
           "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "2020・2021・2024年度の全国・47都道府県、8年齢区分について一般健診対象・受診実人員の計2,304座標を保存。概況表3/4との全国受診実人員は24/24一致。 他年度（2017–2019・2022–2023）の地域分母と不詳自治体の照合が残る。公表率のある21組中13組は別表の全国原数が公表率の丸め範囲に入らない。適合8組も同一母集団の確認前は接続保留。",
+          "reason": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 2017～2019年度の個別市区町村の除外内訳、公式除外リスト及び地域別公表率の対応が残る。全国原数と公表率は別系列のまま。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 6,
           "criterion": "GitHub evidence link confirmed",
           "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "2020・2021・2024年度の全国・47都道府県、8年齢区分について一般健診対象・受診実人員の計2,304座標を保存。概況表3/4との全国受診実人員は24/24一致。 他年度（2017–2019・2022–2023）の地域分母と不詳自治体の照合が残る。公表率のある21組中13組は別表の全国原数が公表率の丸め範囲に入らない。適合8組も同一母集団の確認前は接続保留。",
+          "reason": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 2017～2019年度の個別市区町村の除外内訳、公式除外リスト及び地域別公表率の対応が残る。全国原数と公表率は別系列のまま。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 7,
           "criterion": "GitHub stored data readback confirmed",
           "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "2020・2021・2024年度の全国・47都道府県、8年齢区分について一般健診対象・受診実人員の計2,304座標を保存。概況表3/4との全国受診実人員は24/24一致。 他年度（2017–2019・2022–2023）の地域分母と不詳自治体の照合が残る。公表率のある21組中13組は別表の全国原数が公表率の丸め範囲に入らない。適合8組も同一母集団の確認前は接続保留。",
+          "reason": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 2017～2019年度の個別市区町村の除外内訳、公式除外リスト及び地域別公表率の対応が残る。全国原数と公表率は別系列のまま。",
           "prior_r192_decision": "HOLD"
         }
       ],
@@ -5093,14 +5114,21 @@
         "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V2.json",
         "data/audits/CODEX_ISSUE20_H05_5_SCOPE_AND_RATE_BRIDGE.json",
         "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V3.json",
-        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
+        "data/audits/CODEX_ISSUE20_H05_5_DENOMINATOR_AND_REMAINING_YEARS.json",
+        "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V4.json"
       ],
       "source_urls": [
         "https://www.mhlw.go.jp/toukei/saikin/hw/c-hoken/19/dl/R01gaikyo.pdf",
         "https://www.mhlw.go.jp/toukei/saikin/hw/c-hoken/24/dl/kekka1.pdf",
         "https://www.e-stat.go.jp/dbview?sid=0004027755",
         "https://www.e-stat.go.jp/dbview?sid=0004044990",
-        "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040423443"
+        "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040423443",
+        "https://www.e-stat.go.jp/stat-search/files?stat_infid=000031806475",
+        "https://www.e-stat.go.jp/stat-search/files?stat_infid=000031963457",
+        "https://www.e-stat.go.jp/stat-search/files?stat_infid=000032100905",
+        "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040165248",
+        "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040261819"
       ],
       "current_official_probes": [
         {
@@ -5114,19 +5142,19 @@
           "first_page": "令和３年６月 29 日 【照会先】 政策統括官付参事官付行政報告統計室 室 長 前原 正男 衛生統計第二係 （代表番号） 03（5253）1111 (内線 7512) （直通番号） 03（3595）2919 令和元年度地域保健・健康増進事業報告の概況 目 次 頁 Ⅰ 地域保健・健康増進事業報告の概要 ………………………………………………… １ Ⅱ 結果の概要 ……………………………………………………………………………… ２ 地域保健編 １ 母子保健 …………………………………………………………………………… ２ ２ 健康増進 …………………………………………………………………………… ５ ３ 歯科保健 ………………………………………"
         }
       ],
-      "remaining": "他年度（2017–2019・2022–2023）の地域分母と不詳自治体の照合が残る。公表率のある21組中13組は別表の全国原数が公表率の丸め範囲に入らない。適合8組も同一母集団の確認前は接続保留。",
+      "remaining": "2017～2019年度の個別市区町村の除外内訳、公式除外リスト及び地域別公表率の対応が残る。全国原数と公表率は別系列のまま。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
       "analysis_permission": false,
       "scope_granularity_review": {
-        "reviewed_at_jst": "2026-12-12T08:04:00.714+09:00",
+        "reviewed_at_jst": "2026-12-12T08:15:58.039+09:00",
         "reference_scope": "2017～2024年度（公表受診率候補56件、健診関連保存全260セル）",
         "reference_granularity": "全国・年度・乳幼児健診の月齢/年齢群別・公表受診率（％）",
         "requested_scope_reference": "README.md",
-        "observed_scope": "健診保存範囲確認済・公表受診率56値の原典定義HOLD／2020–2021年度の全国・47都道府県、1歳6か月児・3歳児一般健診の対象/受診実人員384座標を別系列で暫定統合。／2020・2021・2024年度の8年齢区分・全国47県の対象/実受診数に拡張。公表率分母の対応は保留。",
-        "source_scope_check": "2020・2021・2024年度の全国・47都道府県、8年齢区分について一般健診対象・受診実人員の計2,304座標を保存。概況表3/4との全国受診実人員は24/24一致。",
-        "remaining_gap": "他年度（2017–2019・2022–2023）の地域分母と不詳自治体の照合が残る。公表率のある21組中13組は別表の全国原数が公表率の丸め範囲に入らない。適合8組も同一母集団の確認前は接続保留。",
+        "observed_scope": "2017～2024年度の全国・47都道府県×8年齢区分×対象/受診実人員6,144座標を暫定統合。2020～2024年度の除外照合35/35。公表率は原典を保持。",
+        "source_scope_check": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。",
+        "remaining_gap": "2017～2019年度の個別市区町村の除外内訳、公式除外リスト及び地域別公表率の対応が残る。全国原数と公表率は別系列のまま。",
         "status": "BOUNDED_CONTENT_CHECK_OR_INHERITED_AUDIT",
         "prior_triage": "EXISTING_SCOPE_QA_PENDING"
       }
@@ -7257,14 +7285,14 @@
       "title": "業種別雇用変化",
       "domain": "C02",
       "item_qa": "HOLD",
-      "observed_scope": "産業別候補データ2017～2024年保存範囲既存監査確認・単位/定義HOLD／労働力調査の全国月次288座標を別系列で暫定統合（全産業・製造業・宿泊業，飲食サービス業）。",
+      "observed_scope": "産業別候補データ2017～2024年保存範囲既存監査確認・単位/定義HOLD／労働力調査の全国月次288座標を別系列で暫定統合（全産業・製造業・宿泊業，飲食サービス業）。／2017年月次・3産業区分の公表時データベース版と長期時系列接続用版36座標を照合。一致12、差24。",
       "period": "2017～2024年（既存監査による候補55,279行・数値751,425・空欄22,481）",
       "granularity": "産業分類×暦年/月次×規模×就業形態候補。採用時の系列分類は未確定",
       "required_scope": {
         "plan": "README.md",
         "register": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
       },
-      "bounded_new_check": "統計局原典により第14回の基本集計適用は2026年1月、詳細集計は2026年1～3月。2018–2021全国月次は補間/遡及版。2017–2024の288座標は全国月次3産業区分の範囲。",
+      "bounded_new_check": "2017年の全国月次・3産業区分36座標を照合。長期接続用表に対し宿泊・飲食12/12一致、全産業12/12・製造業12/12に差。2017年は補間補正区間内だが、保存DBの接続値置換は2018年1月以降。",
       "series_qa": "BOUNDED_CHECK",
       "conditions": [
         {
@@ -7277,43 +7305,43 @@
         {
           "id": 2,
           "criterion": "acquisition scope confirmed",
-          "status": "HOLD",
-          "reason": "統計局原典により第14回の基本集計適用は2026年1月、詳細集計は2026年1～3月。2018–2021全国月次は補間/遡及版。2017–2024の288座標は全国月次3産業区分の範囲。 2017年の接続用系列との原値比較、事業所ベース雇用・地域・規模・就業形態との母集団対応が残る。同じコードを分類版をまたいで自動接続しない。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "2017年の全国月次・3産業区分36座標を照合。長期接続用表に対し宿泊・飲食12/12一致、全産業12/12・製造業12/12に差。2017年は補間補正区間内だが、保存DBの接続値置換は2018年1月以降。 2017年当時の月別発行ファイルを独立照合していない。今回確認した保存DBと接続用表の選択、事業所ベース・地域・規模・就業形態の研究要件の整合が残る。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 3,
           "criterion": "granularity confirmed",
-          "status": "HOLD",
-          "reason": "統計局原典により第14回の基本集計適用は2026年1月、詳細集計は2026年1～3月。2018–2021全国月次は補間/遡及版。2017–2024の288座標は全国月次3産業区分の範囲。 2017年の接続用系列との原値比較、事業所ベース雇用・地域・規模・就業形態との母集団対応が残る。同じコードを分類版をまたいで自動接続しない。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "2017年の全国月次・3産業区分36座標を照合。長期接続用表に対し宿泊・飲食12/12一致、全産業12/12・製造業12/12に差。2017年は補間補正区間内だが、保存DBの接続値置換は2018年1月以降。 2017年当時の月別発行ファイルを独立照合していない。今回確認した保存DBと接続用表の選択、事業所ベース・地域・規模・就業形態の研究要件の整合が残る。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 4,
           "criterion": "official source URL confirmed",
           "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "統計局原典により第14回の基本集計適用は2026年1月、詳細集計は2026年1～3月。2018–2021全国月次は補間/遡及版。2017–2024の288座標は全国月次3産業区分の範囲。 2017年の接続用系列との原値比較、事業所ベース雇用・地域・規模・就業形態との母集団対応が残る。同じコードを分類版をまたいで自動接続しない。",
+          "reason": "2017年の全国月次・3産業区分36座標を照合。長期接続用表に対し宿泊・飲食12/12一致、全産業12/12・製造業12/12に差。2017年は補間補正区間内だが、保存DBの接続値置換は2018年1月以降。 2017年当時の月別発行ファイルを独立照合していない。今回確認した保存DBと接続用表の選択、事業所ベース・地域・規模・就業形態の研究要件の整合が残る。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 5,
           "criterion": "acquisition date confirmed",
           "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "統計局原典により第14回の基本集計適用は2026年1月、詳細集計は2026年1～3月。2018–2021全国月次は補間/遡及版。2017–2024の288座標は全国月次3産業区分の範囲。 2017年の接続用系列との原値比較、事業所ベース雇用・地域・規模・就業形態との母集団対応が残る。同じコードを分類版をまたいで自動接続しない。",
+          "reason": "2017年の全国月次・3産業区分36座標を照合。長期接続用表に対し宿泊・飲食12/12一致、全産業12/12・製造業12/12に差。2017年は補間補正区間内だが、保存DBの接続値置換は2018年1月以降。 2017年当時の月別発行ファイルを独立照合していない。今回確認した保存DBと接続用表の選択、事業所ベース・地域・規模・就業形態の研究要件の整合が残る。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 6,
           "criterion": "GitHub evidence link confirmed",
           "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "統計局原典により第14回の基本集計適用は2026年1月、詳細集計は2026年1～3月。2018–2021全国月次は補間/遡及版。2017–2024の288座標は全国月次3産業区分の範囲。 2017年の接続用系列との原値比較、事業所ベース雇用・地域・規模・就業形態との母集団対応が残る。同じコードを分類版をまたいで自動接続しない。",
+          "reason": "2017年の全国月次・3産業区分36座標を照合。長期接続用表に対し宿泊・飲食12/12一致、全産業12/12・製造業12/12に差。2017年は補間補正区間内だが、保存DBの接続値置換は2018年1月以降。 2017年当時の月別発行ファイルを独立照合していない。今回確認した保存DBと接続用表の選択、事業所ベース・地域・規模・就業形態の研究要件の整合が残る。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 7,
           "criterion": "GitHub stored data readback confirmed",
           "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "統計局原典により第14回の基本集計適用は2026年1月、詳細集計は2026年1～3月。2018–2021全国月次は補間/遡及版。2017–2024の288座標は全国月次3産業区分の範囲。 2017年の接続用系列との原値比較、事業所ベース雇用・地域・規模・就業形態との母集団対応が残る。同じコードを分類版をまたいで自動接続しない。",
+          "reason": "2017年の全国月次・3産業区分36座標を照合。長期接続用表に対し宿泊・飲食12/12一致、全産業12/12・製造業12/12に差。2017年は補間補正区間内だが、保存DBの接続値置換は2018年1月以降。 2017年当時の月別発行ファイルを独立照合していない。今回確認した保存DBと接続用表の選択、事業所ベース・地域・規模・就業形態の研究要件の整合が残る。",
           "prior_r192_decision": "HOLD"
         }
       ],
@@ -7321,25 +7349,28 @@
         "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
         "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST.json",
         "data/audits/CODEX_ISSUE20_ADDITIONAL_SOURCE_CHECKS.json",
-        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
+        "data/audits/CODEX_ISSUE20_C02_15_2017_VINTAGE_COMPARE.json"
       ],
       "source_urls": [
-        "https://www.e-stat.go.jp/dbview?sid=0003005880"
+        "https://www.e-stat.go.jp/dbview?sid=0003005880",
+        "https://www.e-stat.go.jp/stat-search/files?stat_infid=000031831374",
+        "https://www.stat.go.jp/data/roudou/pdf/setsuzoku2022.pdf"
       ],
       "current_official_probes": [],
-      "remaining": "2017年の接続用系列との原値比較、事業所ベース雇用・地域・規模・就業形態との母集団対応が残る。同じコードを分類版をまたいで自動接続しない。",
+      "remaining": "2017年当時の月別発行ファイルを独立照合していない。今回確認した保存DBと接続用表の選択、事業所ベース・地域・規模・就業形態の研究要件の整合が残る。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
       "analysis_permission": false,
       "scope_granularity_review": {
-        "reviewed_at_jst": "2026-12-12T08:04:00.714+09:00",
+        "reviewed_at_jst": "2026-12-12T08:15:58.039+09:00",
         "reference_scope": "2017～2024年（既存監査による候補55,279行・数値751,425・空欄22,481）",
         "reference_granularity": "産業分類×暦年/月次×規模×就業形態候補。採用時の系列分類は未確定",
         "requested_scope_reference": "README.md",
-        "observed_scope": "産業別候補データ2017～2024年保存範囲既存監査確認・単位/定義HOLD／労働力調査の全国月次288座標を別系列で暫定統合（全産業・製造業・宿泊業，飲食サービス業）。",
-        "source_scope_check": "統計局原典により第14回の基本集計適用は2026年1月、詳細集計は2026年1～3月。2018–2021全国月次は補間/遡及版。2017–2024の288座標は全国月次3産業区分の範囲。",
-        "remaining_gap": "2017年の接続用系列との原値比較、事業所ベース雇用・地域・規模・就業形態との母集団対応が残る。同じコードを分類版をまたいで自動接続しない。",
+        "observed_scope": "産業別候補データ2017～2024年保存範囲既存監査確認・単位/定義HOLD／労働力調査の全国月次288座標を別系列で暫定統合（全産業・製造業・宿泊業，飲食サービス業）。／2017年月次・3産業区分の公表時データベース版と長期時系列接続用版36座標を照合。一致12、差24。",
+        "source_scope_check": "2017年の全国月次・3産業区分36座標を照合。長期接続用表に対し宿泊・飲食12/12一致、全産業12/12・製造業12/12に差。2017年は補間補正区間内だが、保存DBの接続値置換は2018年1月以降。",
+        "remaining_gap": "2017年当時の月別発行ファイルを独立照合していない。今回確認した保存DBと接続用表の選択、事業所ベース・地域・規模・就業形態の研究要件の整合が残る。",
         "status": "BOUNDED_CONTENT_CHECK_OR_INHERITED_AUDIT",
         "prior_triage": "EXISTING_SCOPE_QA_PENDING"
       }
@@ -10805,5 +10836,6 @@
     "direct_items_reviewed": 14,
     "item_pass_promotions": 0,
     "basis": "残りの項目は既往記録に基づく範囲対照。全件原典再照合とは区別。"
-  }
+  },
+  "hold_resolution_priority": "data/audits/CODEX_ISSUE20_HOLD93_RESOLUTION_PRIORITY.json"
 }
