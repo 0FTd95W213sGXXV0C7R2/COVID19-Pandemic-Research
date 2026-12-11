@@ -47,3 +47,9 @@
 後続の[文献回収バッチ02](../data/audits/RESEARCH_LITERATURE_CITATION_RECOVERY_BATCH02_20261211.json)も参照。
 
 並行作業で追加された[文献候補の27領域対応表](../data/audits/RESEARCH_LITERATURE_27_DOMAIN_MAPPING_20261211.json)も参照。対応表の判定は候補として引き継ぐ。記録日時（JST） 2026-12-11T18:44:21+09:00。
+
+## 文献・倫理評価統合（2026-12-11T22:34:15.878+09:00）
+
+27領域・37主張・38参考文献（訂正文1件）・48対応・27代替案。限定引用32、保留4、用途制限1。公的統計QAとは別判定。
+
+[領域別根拠](../data/audits/RESEARCH_MANUSCRIPT_27_DOMAIN_GUIDE_20261211.json)（Sider保存確認済み）、[数値監査統合](../data/audits/RESEARCH_NUMERIC_FINAL_AUDIT_INTEGRATED_20261211.json)、[比較軸・健診照合](../data/audits/RESEARCH_MANUSCRIPT_COMPARISON_AND_A02_VERIFICATION_20261211.json)、[参考文献](../data/audits/RESEARCH_BIBLIOGRAPHY_INTEGRATED_38_V2_20261211.json)。保留C05-LIT-01、B01-LIT-01、A05-LIT-01、C01-LIT-01は維持。代替案未評価。後続数値監査の解除を自動適用しない。今回原著再照合なし、QA変更0、独自分析STOPPED維持。Codex最新集計は別途確認。12/12探索原則凍結、13日初稿、14日引用監査、15日提出。ユーザー指定章構成を維持し、最上位計画は変更しない。
