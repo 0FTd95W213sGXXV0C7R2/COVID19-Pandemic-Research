@@ -623,3 +623,7 @@ DOT-AUD-40の248追加を確認、R225の712/960記述を訂正。9入力から[
 - [R284 68件個別課題と残作業](../data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json)、[CSV作業キュー](../data/metadata/R284_PARTIAL_68_ITEM_ACTION_QUEUE_20261211.csv)。内訳は`STUDY_DESIGN_EXTERNAL_VALIDITY`19、`TEMPORAL_SPATIAL_COVERAGE_GAP`17、`SOURCE_DEFINITION_VINTAGE`11、`POLICY_GEOGRAPHY_APPLICABILITY`10、`SOURCE_VINTAGE_CONFLICT`6、`BOUNDED_COVERAGE_VALIDATION`5（合計68、重複0）。台帳語句による一次判定を含むため、**取得率・原典QA・正式採用の確定区分ではない**。68全件再取得禁止でも、必ず再取得でもない。原本を再取得する前に現存データ・出典を照合する。
 - [R284 A05-2三重県の保存済み原本⇄正規化の再照合](../data/audits/R284_A05_2_MIE_228_GITHUB_SOURCE_NORMALIZATION_READBACK_20261211.json)は228/228一致、重複・欠落・座標差0。本工程の限定ゲート「保管済みAPI応答からの正規化転記」は合格。ただしe-Stat配布元独立原本SHA、2017～2024年の版整合・年齢人口母数、全47都道府県の横断独立監査は未認定。A05-2正式採用・統計分析の停止解除なし。
 - 最優先は5件の保存済み対象範囲QA（A05-2,E00-7,A02-1,H02-11,H04-9）と6件の版差問題（C05-4,C04-9,C02-4,C02-6,C05-8,C05-9）。リリース未完JPSREと切り離し、保存一次資料の範囲検証を進める。**QA PASS15/HOLD94、正式採用0、独自統計分析STOPPED**を維持。
+
+
+### R284追加A02-1：保存値の算術整合と原典照合不足の分離（2026-12-11T16:30:27.936+09:00）
+- [R284 A02-1監査](../data/audits/R284_A02_1_286_SAVED_OUTPATIENT_MONTHLY_INTERNAL_QA_20261211.json)。全国病院外来患者延数・保存CSV286行で、**年計22/22、病院種別加算91/91、欠損/重複0**を別途再計算。2017～2023の年総数/一般/精神科は各年39行だが2024年の病院種別は保存CSVに存在せず、2024は総数13行のみ。独立原典全数値照合、2018年豪雨影響を含む刊行版・定義の比較可能性、都道府県・実患者数は未解決。取得不足とQA不足を混同しない。正式採用HOLD、実証分析STOPPED。
