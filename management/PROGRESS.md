@@ -621,3 +621,13 @@ R236監査blob読戻し一致。Dot A05-2愛知4ページ228座標、同一版20
 - 管理[POLICY.md](POLICY.md)に従い、旧版→改訂版の全国144か月の[Dot既存公式リンク係数原本監査](../data/audits/DOT-AUD-20261211-32_C04_9_LINK_RESULT.json)（`76飲食店・事業活動別売上高・L32=0.84705220`、144/144完全一致）を**再実行せず再利用**。並行して別の研究作業で[無作為112/144部分照合](../data/audits/R291_C04_9_LINK_COEFFICIENT_OFFICIAL_112_RANDOM_SAMPLE_RESULT_20261211.json)が実施済み（112/112一致、母集団144・1%異常に対する名目検出確率95.18%、新規固有原典照合は重複のため加算0）。
 - **研究側が追加した別対象の年次QA**：[先に固定した4/12年の目的抽出計画](../data/audits/R291_C04_9_FOUR_YEAR_TARGETED_PARTIAL_PLAN_20261211.json)（2017・2018＝年次リンク値の丸め上限超、2020＝COVID対象年、2024＝旧調査の最終年）を**年次原本確認前にコミット**してから、[別々の保存API年次原本と月次照合結果](../data/audits/R291_C04_9_FOUR_YEAR_OFFICIAL_ANNUAL_SAMPLED_RESULT_20261211.json)を取得。旧年次`0004012604`と改訂年次`0004024069`各4年＝**8/8原値一致**、年度別各12か月の保存旧新版月次を自動算術確認。2017/2018は**旧公表年次×公表リンク係数に対して改訂年次が二段階丸め限界を超過**、2020/2024は当該換算上限内。旧版の年次対表示月次差が1百万円超なのは対象4年中2017のみ、改訂版は2017/2018/2020。目的抽出4/12年は**無作為抽出でなく95%検出保証なし**。年次の未丸め算定基準・元公表版は未特定、年次原値の補正や統計的因果分析は禁止のまま。
 - [109項目主台帳](../data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv)はC04-9**1行のみに4年QAの計画/結果/JSTを追加**。保存原値・他108項目・研究正式採用0・QA PASS15/HOLD94・独自分析STOPPED・暫定観測51,243件を不変更。原本新規DL0、JPSRE本番変更0。
+
+## R292 C04-9 official annual-method source gate
+R292 official source audit, 2026-12-11T17:24:23+09:00
+Evidence: https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/audits/R292_C04_9_PUBLISHER_METHOD_AND_ANNUAL_VINTAGE_SOURCE_GATE_20261211.json
+Publisher methodology: https://www.stat.go.jp/data/mbss/yougo.html confirms calendar annual is rounded mean of pre-rounded monthly figures; 2025 survey/sample/tax transition and retrospective links.
+Source histories reviewed: https://www.stat.go.jp/data/mssi/kako.html and https://www.stat.go.jp/data/mbss/kako.html ; 2017/2018 edition-specific revision record and pre-rounding inputs NOT identified.
+Study group proposal https://www.stat.go.jp/info/kenkyu/si/pdf/si30-3.pdf is an option comparison, not proof of adopted specific method.
+Previously R291 selected 2017/2018 residuals 1.174651 / 1.379510 million JPY exceed double rounding allowance 0.9235261; same-publication-version assumption is not established.
+Existing 144-month Dot full verification and R291 112-month sample not repeated. New numeric source verification 0, new observations 0. C04-9 QA HOLD and publication-vintage cause UNKNOWN.
+109 items, QA PASS15/HOLD94, adopted 0, total provisional 51243, independent analysis STOPPED. Next: source-date-stamped annual tables and notices for 2017/2018, test vintage correspondence before attributing discrepancy.
