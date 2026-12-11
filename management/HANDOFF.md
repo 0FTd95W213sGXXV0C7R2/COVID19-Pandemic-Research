@@ -1274,3 +1274,6 @@ Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat
 
 ### 2026-12-11T21:32:47.719+09:00（Dot／DOT-AUD-20261211-41：A02-1 2019・2020年の都市再掲原本）
 - [原本所在・全座標](../data/audits/DOT-AUD-20261211-41_A02_1_G4_2019_2020_RESULT.json)。2019/20年のG4原本はリポジトリの `data/raw/mhlw/hospital_report_prefecture/annual/{年}/T04_{年}.csv` に存在し、公式CSVと同一。次回は上流再取得せず、R201以降の都市年×病院区分と重複を照合し、必要な640原表座標のうち真に未統合のみ研究側の手順へ。都道府県・都市の粒度は分離し、半角「･」は原値維持。HOLD、本番、分析停止を変更しない。
+
+### 2026-12-11T22:00:18.296+09:00（Dot／DOT-AUD-20261211-42：A02-1 都市再掲の重複確認）
+- [640件の未統合候補](../data/curated/research_candidates/DOT_A02_1_G4_CITY_REPRINT_2019_2020_640_HOLD.csv)と[重複検査](../data/audits/DOT-AUD-20261211-42_A02_1_G4_2019_2020_OVERLAP.json)を保存。次は研究側が最新マニフェストで再確認し、必要分だけ統合。既保存T04原本・今回の候補を再取得不要。都市コードは根拠なしで付与しない。本番・研究採否・分析停止・暫定件数は不変。
