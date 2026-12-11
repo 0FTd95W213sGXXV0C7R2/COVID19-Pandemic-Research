@@ -1424,3 +1424,6 @@ Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat
 
 ### Issue #20 取得範囲・粒度の照合（2026-12-12T08:04:00.714+09:00／Codex）
 - [範囲照合](../data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json)・[最新QA](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)。前回未対応7件、直接資料14件の実質範囲を記録。H05-5追加1,920座標、暫定55,953。Dot国指定開始・終了各177/177と地方の限定証拠を継承。PASS16/HOLD93、採用0、分析STOPPED。次はH05残年度と不詳自治体、C02-15の2017版接続、直接資料の不足範囲を確認。
+
+### R313 既存文献3件出版社照合（2026-12-12T08:04:55.916+09:00）
+- 開始HEAD 76e8162。H03-LIT-01、A03-LIT-01、P03-LIT-01の出版社抄録・表示本文を既存記録と照合。[R313](../data/audits/R313_EXISTING_LITERATURE_PUBLISHER_CHECK_3.json)。全文・表の網羅監査、引用承認なし。未着手候補21。Codex最新報告暫定55,953（独立受入未了）、QA16/93、採用0、分析STOPPED。次は追加1920座標の受入と残る文献確認。
