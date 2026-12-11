@@ -1207,3 +1207,6 @@ Previously R291 selected 2017/2018 residuals 1.174651 / 1.379510 million JPY exc
 Existing 144-month Dot full verification and R291 112-month sample not repeated. New numeric source verification 0, new observations 0. C04-9 QA HOLD and publication-vintage cause UNKNOWN.
 109 items, QA PASS15/HOLD94, adopted 0, total provisional 51243, independent analysis STOPPED. Next: source-date-stamped annual tables and notices for 2017/2018, test vintage correspondence before attributing discrepancy.
 Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat old/revised annual and monthly edition match, and publisher revisions or unrounded source data; record first, then only bounded targeted sample verification. No R291 monthly rerun. Leave HOLD if evidence unavailable.
+
+## 2026-12-11T17:29:44.739+09:00（Dot／DOT-AUD-20261211-33）
+- [A02-1の災害関連4か月](../data/audits/DOT-AUD-20261211-33_A02_1_FLOOD_MONTHS_RESULT.json)は原典12/12一致。2018年の除外と2020年の一部報告を区別した。2020年6件を重複加算せず、2018年の固有6座標を記録。次回は別の未監査範囲を優先（2018年は本調査で確認した2か月以外33座標）。原典の月次被災施設数や実人数、研究正式採用は未確定。新規取得ジョブ・配備なし。
