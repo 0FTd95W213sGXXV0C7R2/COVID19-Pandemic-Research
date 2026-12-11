@@ -801,3 +801,7 @@
 ### 2026-12-11T22:32:26.251+09:00（Dot／DOT-AUD-20261211-43：P01 2020年緊急事態宣言の区域解除）
 - [事前固定](../data/audits/DOT-AUD-20261211-43_P01_2020_TRANSITIONS_PLAN.json) `339fc368c4bba0b41a64a39dffe64dfc88776052`。[全47区間の証拠](../data/audits/DOT-AUD-20261211-43_P01_2020_TRANSITIONS_RESULT.json)。[政府の国会報告第2節](https://www.caicm.go.jp/news/pdf/kinkyujitaisengen_houkoku0604.pdf#page=3)と[対処方針](https://www.kantei.go.jp/jp/singi/novel_coronavirus/th_siryou/kihon_h_0525.pdf#page=3)を直接確認。全国指定から、5月14日39県、5月21日京都・大阪・兵庫の3府県、5月25日に残る5都道県が対象外となった移行日は**47/47一致**（N=k=47、100%、不一致・判定不能0）。最後の5都道県は北海道・埼玉・千葉・東京・神奈川。
 - 2020年は解除・区域変更の**移行日**であり、丸一日の適用最終日とはしない。翌日は暦日計算のみ。[5月25日付の移行期通知](https://www.caicm.go.jp/news/pdf/ikoukikan_taiou_0525.pdf#page=1)に段階的緩和があり、すべての要請が同時に消滅したとはみなさない。同一V7の過去74キーと重複せず、独立累積121/177、残56。HOLD・正式採否は不変。
+
+### 2026-12-11T23:01:11.359+09:00（Dot／DOT-AUD-20261211-44：P01 2021年緊急事態措置の残り13区間）
+- [固定計画](../data/audits/DOT-AUD-20261211-44_P01_2021_EMERGENCY_PLAN.json) `b51522a08bfb757086b249df4b64010aa24fc10b`。[全区間の根拠](../data/audits/DOT-AUD-20261211-44_P01_2021_EMERGENCY_RESULT.json)。政府資料と13/13一致（N=k=13、100%、不一致・判定不能0）。[第2回の区域変更・終了](https://www.caicm.go.jp/news/pdf/houkoku_r031008.pdf#page=3)：2月2日決定・2月7日最終の栃木1、2月26日決定・2月28日最終の6府県、[3月18日決定・3月21日最終の4都県](https://japan.kantei.go.jp/99_suga/actions/202103/_00020.html)。[9月9日決定・9月12日最終の宮城・岡山2県](https://www.mext.go.jp/content/20210913-mxt_kouhou01-000004520_1.pdf#page=1)。
+- 宮城・岡山は翌13日から重点措置へ移行。緊急事態の対象外になったことを「全要請なし」としない。既監査121件と重複なし、独立累積134/177、残43は2021年の重点措置。本番・正式採用・HOLD不変。
