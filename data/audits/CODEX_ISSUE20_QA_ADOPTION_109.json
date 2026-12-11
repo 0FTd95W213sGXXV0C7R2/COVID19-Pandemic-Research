@@ -1,6 +1,6 @@
 {
-  "recorded_at_jst": "2026-12-12T08:15:58.039+09:00",
-  "source_head": "441a42df17d2caccd304326d79e861e6bb0241b8",
+  "recorded_at_jst": "2026-12-12T08:59:17.680+09:00",
+  "source_head": "c4d3c6ab018690a9368732079eef4bfea2817d75",
   "inputs": [
     {
       "path": "data/audits/CODEX_109_CROSS_EVIDENCE_INDEX_20261211.json",
@@ -25,7 +25,7 @@
     {
       "path": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
       "git_blob": "2ec3dc15646861f65f8ad1c0cc9fb955c857fda2",
-      "sha256": "6f9fecd94d8394deadb51ab64e6899c6c568f661108e7c89d38e12edec145419"
+      "sha256": "fe647724f307e9ef6aed41d160d2a54647670b49ce59c0b0f9a40b07ea59b5e6"
     },
     {
       "path": "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V2.json",
@@ -71,6 +71,26 @@
       "path": "data/audits/R314_CODEX_SCOPE_EXTENSION_RECEIPT.json",
       "git_blob": "a88bbda1bb63ce788493eb16dea4e2ed62a4fb9c",
       "sha256": "a150b3993ce3163c2af5fa0362c4d9863842851aeaeae9616e22513ed96b1e4a"
+    },
+    {
+      "path": "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
+      "git_blob": "86a8df63279de8ea87027876ff3355d7c9916602",
+      "sha256": "6bdf91ac4358008059f8353a5885c70bdc34d58f74ab852bfb6119c1bfd6b67a"
+    },
+    {
+      "path": "data/audits/CODEX_PRIORITY5_C07_9_SOURCE_COMPARISON.json",
+      "git_blob": "aa042db981d2db7f0534bcda71b8762b14546178",
+      "sha256": "0027f13e9cdbb0ad8be804e38364971d439789f1463e5059f9d412c8c0a170d1"
+    },
+    {
+      "path": "data/provisional/CODEX_PRIORITY5_BOUNDED_SOURCE_ROWS_HOLD.jsonl",
+      "git_blob": "9787f46cc83a96199354551fef9bed50255233ba",
+      "sha256": "e3fb1f236c025773d05eb2b610d4315ec3979b09012b3391bd74196989afb947"
+    },
+    {
+      "path": "management/POLICY.md",
+      "git_blob": "75807e0713f7de84c4aa49841f6778aef0660120",
+      "sha256": "4bc048af934cf1c0f6abf59d1d485cc34a4866e980e1a8256000d4657b58be7c"
     }
   ],
   "item_qa_counts": {
@@ -2281,64 +2301,69 @@
         "plan": "README.md",
         "register": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
       },
-      "bounded_new_check": null,
-      "series_qa": "PRIOR_EVIDENCE_OR_UNASSESSED",
+      "bounded_new_check": "厚労省のVRS県別NDJSONを入手。接種日2021-04-12～2024-03-30、47県、年齢3区分・性・接種1～7回・死亡情報。830,350固有キー。日別・県別公表サマリー、年齢別率・人口原表を保存。",
+      "series_qa": "BOUNDED_CHECK",
       "conditions": [
         {
           "id": 1,
           "criterion": "all CSV register columns are resolved (no 不明; non-applicable values explicitly marked)",
           "status": "HOLD",
-          "reason": "主台帳の取得範囲、統合ID、単位と来歴欄を対象系列で確定。",
+          "reason": "原典取得状況と来歴を追記。研究全範囲の統合ID・対応範囲に未確定が残る。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 2,
           "criterion": "acquisition scope confirmed",
           "status": "HOLD",
-          "reason": "研究要求期間・地域・属性と原本の観測範囲を比較して不足を確定。 Verify original scope/unit/denominator and version; publish source-specific bounded subset only",
+          "reason": "日別サマリーは3月31日まで。NDJSONとの単純照合は日別2,741/7,595・県別328/329で原値差。母集団・締め時点・訂正の相違が未解明。人口分母は2023年1月1日住基、死亡者除外は厚労省注記の適用範囲に限定。率は原表値のまま。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 3,
           "criterion": "granularity confirmed",
           "status": "HOLD",
-          "reason": "期間単位・地域単位・集計対象・原単位を原表と照合。 Verify original scope/unit/denominator and version; publish source-specific bounded subset only",
+          "reason": "日別サマリーは3月31日まで。NDJSONとの単純照合は日別2,741/7,595・県別328/329で原値差。母集団・締め時点・訂正の相違が未解明。人口分母は2023年1月1日住基、死亡者除外は厚労省注記の適用範囲に限定。率は原表値のまま。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 4,
           "criterion": "official source URL confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "該当指標と公式一次URL又は研究評価の原著を対応付け。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "保存済み観測範囲の公式URL、取得JST、GitHub証拠は対象監査に記載。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 5,
           "criterion": "acquisition date confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "該当版の実取得JSTを原本記録と照合。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "保存済み観測範囲の公式URL、取得JST、GitHub証拠は対象監査に記載。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 6,
           "criterion": "GitHub evidence link confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "項目別のGitHub証拠と保存版を固定。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "保存済み観測範囲の公式URL、取得JST、GitHub証拠は対象監査に記載。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 7,
           "criterion": "GitHub stored data readback confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "対象範囲の自動構造検査と規程に沿う原値照合・読戻しを完了。 Verify original scope/unit/denominator and version; publish source-specific bounded subset only",
+          "status": "HOLD",
+          "reason": "元データの全件構造検査済。サマリーとの原値差を影響範囲ごとに保留。",
           "prior_r192_decision": "PASS"
         }
       ],
       "evidence": [
-        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json"
       ],
       "source_urls": [
-        "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/syukeihou_00002.html"
+        "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/syukeihou_00002.html",
+        "https://www.mhlw.go.jp/content/001244169.zip",
+        "https://www.mhlw.go.jp/content/001243481.csv",
+        "https://www.mhlw.go.jp/content/001243482.csv",
+        "https://www.mhlw.go.jp/content/nenreikaikyubetsu-vaccination_data.xlsx"
       ],
       "current_official_probes": [
         {
@@ -2352,19 +2377,19 @@
           "title": "特例臨時接種期間における新型コロナワクチンの接種回数について｜厚生労働省"
         }
       ],
-      "remaining": "Verify original scope/unit/denominator and version; publish source-specific bounded subset only",
+      "remaining": "日別サマリーは3月31日まで。NDJSONとの単純照合は日別2,741/7,595・県別328/329で原値差。母集団・締め時点・訂正の相違が未解明。人口分母は2023年1月1日住基、死亡者除外は厚労省注記の適用範囲に限定。率は原表値のまま。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
       "analysis_permission": false,
       "scope_granularity_review": {
-        "reviewed_at_jst": "2026-12-12T08:04:00.714+09:00",
+        "reviewed_at_jst": "2026-12-12T08:59:17.680+09:00",
         "reference_scope": "2024-03-31累積",
         "reference_granularity": "全国・年齢4区分・接種回数別",
         "requested_scope_reference": "README.md",
         "observed_scope": "部分取得（公式接種回数22・接種率14数値）",
-        "source_scope_check": "登録範囲・粒度、初回記録とR301の原典候補を照合。今回の個別原表の範囲・座標の追加確認なし。",
-        "remaining_gap": "Verify original scope/unit/denominator and version; publish source-specific bounded subset only",
+        "source_scope_check": "厚労省のVRS県別NDJSONを入手。接種日2021-04-12～2024-03-30、47県、年齢3区分・性・接種1～7回・死亡情報。830,350固有キー。日別・県別公表サマリー、年齢別率・人口原表を保存。",
+        "remaining_gap": "日別サマリーは3月31日まで。NDJSONとの単純照合は日別2,741/7,595・県別328/329で原値差。母集団・締め時点・訂正の相違が未解明。人口分母は2023年1月1日住基、死亡者除外は厚労省注記の適用範囲に限定。率は原表値のまま。",
         "status": "PRIOR_RECORD_REVIEW",
         "prior_triage": "SOURCE_DEFINITION_VINTAGE"
       }
@@ -3799,64 +3824,66 @@
         "plan": "README.md",
         "register": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
       },
-      "bounded_new_check": null,
-      "series_qa": "PRIOR_EVIDENCE_OR_UNASSESSED",
+      "bounded_new_check": "2024年の死因01000（感染症及び寄生虫症）、男女計、総年齢と0～4歳、全国・47県×12月と年計の1,248座標を取得。座標と原値を応答から全件読戻し。原典記号を保持。",
+      "series_qa": "BOUNDED_CHECK",
       "conditions": [
         {
           "id": 1,
           "criterion": "all CSV register columns are resolved (no 不明; non-applicable values explicitly marked)",
           "status": "HOLD",
-          "reason": "主台帳の取得範囲、統合ID、単位と来歴欄を対象系列で確定。",
+          "reason": "原典取得状況と来歴を追記。研究全範囲の統合ID・対応範囲に未確定が残る。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 2,
           "criterion": "acquisition scope confirmed",
           "status": "HOLD",
-          "reason": "研究要求期間・地域・属性と原本の観測範囲を比較して不足を確定。 Define observed subset, verify original and obtain only truly missing coordinates",
+          "reason": "全死因、他年齢・性の区分と他年度の地域月次原表の取得、及び独立した原典経路照合を要する。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 3,
           "criterion": "granularity confirmed",
           "status": "HOLD",
-          "reason": "期間単位・地域単位・集計対象・原単位を原表と照合。 Define observed subset, verify original and obtain only truly missing coordinates",
+          "reason": "全死因、他年齢・性の区分と他年度の地域月次原表の取得、及び独立した原典経路照合を要する。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 4,
           "criterion": "official source URL confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "該当指標と公式一次URL又は研究評価の原著を対応付け。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "保存済み観測範囲の公式URL、取得JST、GitHub証拠は対象監査に記載。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 5,
           "criterion": "acquisition date confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "該当版の実取得JSTを原本記録と照合。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "保存済み観測範囲の公式URL、取得JST、GitHub証拠は対象監査に記載。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 6,
           "criterion": "GitHub evidence link confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "項目別のGitHub証拠と保存版を固定。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "保存済み観測範囲の公式URL、取得JST、GitHub証拠は対象監査に記載。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 7,
           "criterion": "GitHub stored data readback confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "対象範囲の自動構造検査と規程に沿う原値照合・読戻しを完了。 Define observed subset, verify original and obtain only truly missing coordinates",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "保存応答との座標・原値読戻し1,248/1,248。独立原典経路と取得全範囲は未検証。",
           "prior_r192_decision": "PASS"
         }
       ],
       "evidence": [
-        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json"
       ],
       "source_urls": [
-        "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040316506"
+        "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040316506",
+        "https://www.e-stat.go.jp/dbview?sid=0003412077"
       ],
       "current_official_probes": [
         {
@@ -3870,19 +3897,19 @@
           "title": "人口動態調査 上巻 5-13 死因（死因簡単分類）別にみた性・年次別死亡数及び死亡率（人口10万対） | ファイル | 統計データを探す | 政府統計の総合窓口"
         }
       ],
-      "remaining": "Define observed subset, verify original and obtain only truly missing coordinates",
+      "remaining": "全死因、他年齢・性の区分と他年度の地域月次原表の取得、及び独立した原典経路照合を要する。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
       "analysis_permission": false,
       "scope_granularity_review": {
-        "reviewed_at_jst": "2026-12-12T08:04:00.714+09:00",
+        "reviewed_at_jst": "2026-12-12T08:59:17.680+09:00",
         "reference_scope": "2017～2024暦年（年次8観測×男女計・男性・女性、死因ごと）",
         "reference_granularity": "全国、男女計・男性・女性、死因簡単分類139コード、暦年別死亡数・公表粗死亡率（10万人対）",
         "requested_scope_reference": "README.md",
         "observed_scope": "部分取得（指標範囲限定）",
-        "source_scope_check": "登録範囲・粒度、初回記録とR301の原典候補を照合。今回の個別原表の範囲・座標の追加確認なし。",
-        "remaining_gap": "Define observed subset, verify original and obtain only truly missing coordinates",
+        "source_scope_check": "2024年の死因01000（感染症及び寄生虫症）、男女計、総年齢と0～4歳、全国・47県×12月と年計の1,248座標を取得。座標と原値を応答から全件読戻し。原典記号を保持。",
+        "remaining_gap": "全死因、他年齢・性の区分と他年度の地域月次原表の取得、及び独立した原典経路照合を要する。",
         "status": "PRIOR_RECORD_REVIEW",
         "prior_triage": "TEMPORAL_SPATIAL_COVERAGE_GAP"
       }
@@ -6814,61 +6841,63 @@
         "plan": "README.md",
         "register": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
       },
-      "bounded_new_check": null,
-      "series_qa": "PRIOR_EVIDENCE_OR_UNASSESSED",
+      "bounded_new_check": "2019～2023年度の47都道府県・小中別と、2020～2023年度全国小中の学年別、計506セルを正規化しPDF別読取経路506/506一致。",
+      "series_qa": "BOUNDED_CHECK",
       "conditions": [
         {
           "id": 1,
           "criterion": "all CSV register columns are resolved (no 不明; non-applicable values explicitly marked)",
           "status": "HOLD",
-          "reason": "主台帳の取得範囲、統合ID、単位と来歴欄を対象系列で確定。",
+          "reason": "原典取得状況と来歴を追記。研究全範囲の統合ID・対応範囲に未確定が残る。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 2,
           "criterion": "acquisition scope confirmed",
           "status": "HOLD",
-          "reason": "研究要求期間・地域・属性と原本の観測範囲を比較して不足を確定。 Define observed subset, verify original and obtain only truly missing coordinates",
+          "reason": "既存Dotの2024都道府県範囲を継承。県×学年の同時粒度、高校地域別全年度、訂正通知の影響座標は未確定。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 3,
           "criterion": "granularity confirmed",
           "status": "HOLD",
-          "reason": "期間単位・地域単位・集計対象・原単位を原表と照合。 Define observed subset, verify original and obtain only truly missing coordinates",
+          "reason": "既存Dotの2024都道府県範囲を継承。県×学年の同時粒度、高校地域別全年度、訂正通知の影響座標は未確定。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 4,
           "criterion": "official source URL confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "該当指標と公式一次URL又は研究評価の原著を対応付け。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "保存済み観測範囲の公式URL、取得JST、GitHub証拠は対象監査に記載。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 5,
           "criterion": "acquisition date confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "該当版の実取得JSTを原本記録と照合。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "保存済み観測範囲の公式URL、取得JST、GitHub証拠は対象監査に記載。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 6,
           "criterion": "GitHub evidence link confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "項目別のGitHub証拠と保存版を固定。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "保存済み観測範囲の公式URL、取得JST、GitHub証拠は対象監査に記載。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 7,
           "criterion": "GitHub stored data readback confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "対象範囲の自動構造検査と規程に沿う原値照合・読戻しを完了。 Define observed subset, verify original and obtain only truly missing coordinates",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "2019～2023年度の47都道府県・小中別と、2020～2023年度全国小中の学年別、計506セルを正規化しPDF別読取経路506/506一致。",
           "prior_r192_decision": "PASS"
         }
       ],
       "evidence": [
-        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
+        "data/audits/DOT-AUD-20261211-38_C01_12_2024_PREFECTURE_RESULT.json"
       ],
       "source_urls": [
         "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040366333&fileKind=0",
@@ -6876,7 +6905,7 @@
         "https://www.mext.go.jp/component/a_menu/education/detail/__icsFiles/afieldfile/2019/10/25/1412082-30.pdf",
         "https://www.mext.go.jp/content/20260116-mxt_jidou02-100002753_2_2.pdf",
         "https://www.mext.go.jp/content/20260305-mxt_jidou02-100002753_3.pdf",
-        "https://www.mext.go.jp/content/20260116-mxt_jidou02-100002753_2_2.pdf"
+        "https://www.mext.go.jp/a_menu/shotou/seitoshidou/1302902.htm"
       ],
       "current_official_probes": [
         {
@@ -6894,19 +6923,19 @@
           }
         }
       ],
-      "remaining": "Define observed subset, verify original and obtain only truly missing coordinates",
+      "remaining": "既存Dotの2024都道府県範囲を継承。県×学年の同時粒度、高校地域別全年度、訂正通知の影響座標は未確定。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
       "analysis_permission": false,
       "scope_granularity_review": {
-        "reviewed_at_jst": "2026-12-12T08:04:00.714+09:00",
+        "reviewed_at_jst": "2026-12-12T08:59:17.680+09:00",
         "reference_scope": "高校2017～2024年度；小中2017・2018・2024年度（不登校）",
         "reference_granularity": "2017・2018年度：全国・47都道府県・小中合計；2024年度：全国・小中別；高校全国・年度・人数/千人当たり/新規/継続",
         "requested_scope_reference": "README.md",
         "observed_scope": "部分取得（指標範囲限定）",
-        "source_scope_check": "登録範囲・粒度、初回記録とR301の原典候補を照合。今回の個別原表の範囲・座標の追加確認なし。",
-        "remaining_gap": "Define observed subset, verify original and obtain only truly missing coordinates",
+        "source_scope_check": "2019～2023年度の47都道府県・小中別と、2020～2023年度全国小中の学年別、計506セルを正規化しPDF別読取経路506/506一致。",
+        "remaining_gap": "既存Dotの2024都道府県範囲を継承。県×学年の同時粒度、高校地域別全年度、訂正通知の影響座標は未確定。",
         "status": "PRIOR_RECORD_REVIEW",
         "prior_triage": "TEMPORAL_SPATIAL_COVERAGE_GAP"
       }
@@ -7487,64 +7516,68 @@
         "plan": "README.md",
         "register": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
       },
-      "bounded_new_check": null,
-      "series_qa": "PRIOR_EVIDENCE_OR_UNASSESSED",
+      "bounded_new_check": "2024年度・全国1／指定・中核市を除く47県欄／指定都市20／中核市62の12月、1,560座標を原Excel XMLと全件一致。全国月次の地域内訳12/12一致。年度計259,517は第6表と一致。",
+      "series_qa": "BOUNDED_CHECK",
       "conditions": [
         {
           "id": 1,
           "criterion": "all CSV register columns are resolved (no 不明; non-applicable values explicitly marked)",
           "status": "HOLD",
-          "reason": "主台帳の取得範囲、統合ID、単位と来歴欄を対象系列で確定。",
+          "reason": "原典取得状況と来歴を追記。研究全範囲の統合ID・対応範囲に未確定が残る。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 2,
           "criterion": "acquisition scope confirmed",
           "status": "HOLD",
-          "reason": "研究要求期間・地域・属性と原本の観測範囲を比較して不足を確定。 Define observed subset, verify original and obtain only truly missing coordinates",
+          "reason": "2025年度以降の地域月次、過年度の月次全対象は未確定。速報と確定、都市除外県欄と全県を区別。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 3,
           "criterion": "granularity confirmed",
           "status": "HOLD",
-          "reason": "期間単位・地域単位・集計対象・原単位を原表と照合。 Define observed subset, verify original and obtain only truly missing coordinates",
+          "reason": "2025年度以降の地域月次、過年度の月次全対象は未確定。速報と確定、都市除外県欄と全県を区別。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 4,
           "criterion": "official source URL confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "該当指標と公式一次URL又は研究評価の原著を対応付け。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "保存済み観測範囲の公式URL、取得JST、GitHub証拠は対象監査に記載。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 5,
           "criterion": "acquisition date confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "該当版の実取得JSTを原本記録と照合。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "保存済み観測範囲の公式URL、取得JST、GitHub証拠は対象監査に記載。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 6,
           "criterion": "GitHub evidence link confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "項目別のGitHub証拠と保存版を固定。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "保存済み観測範囲の公式URL、取得JST、GitHub証拠は対象監査に記載。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 7,
           "criterion": "GitHub stored data readback confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "対象範囲の自動構造検査と規程に沿う原値照合・読戻しを完了。 Define observed subset, verify original and obtain only truly missing coordinates",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "2024年度・全国1／指定・中核市を除く47県欄／指定都市20／中核市62の12月、1,560座標を原Excel XMLと全件一致。全国月次の地域内訳12/12一致。年度計259,517は第6表と一致。",
           "prior_r192_decision": "PASS"
         }
       ],
       "evidence": [
-        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
+        "data/audits/DOT-JPSRE-T03-C03_6-READBACK-20261209.json"
       ],
       "source_urls": [
-        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040255748&fileKind=0"
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040255748&fileKind=0",
+        "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040417854",
+        "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040417861"
       ],
       "current_official_probes": [
         {
@@ -7562,19 +7595,19 @@
           }
         }
       ],
-      "remaining": "Define observed subset, verify original and obtain only truly missing coordinates",
+      "remaining": "2025年度以降の地域月次、過年度の月次全対象は未確定。速報と確定、都市除外県欄と全県を区別。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
       "analysis_permission": false,
       "scope_granularity_review": {
-        "reviewed_at_jst": "2026-12-12T08:04:00.714+09:00",
+        "reviewed_at_jst": "2026-12-12T08:59:17.680+09:00",
         "reference_scope": "1956～2023年度（申請1956欠測、1957部分年度）",
         "reference_granularity": "全国・年度・月平均及び年度累計",
         "requested_scope_reference": "README.md",
         "observed_scope": "部分取得（全国年度別申請件数・保護開始廃止）",
-        "source_scope_check": "登録範囲・粒度、初回記録とR301の原典候補を照合。今回の個別原表の範囲・座標の追加確認なし。",
-        "remaining_gap": "Define observed subset, verify original and obtain only truly missing coordinates",
+        "source_scope_check": "2024年度・全国1／指定・中核市を除く47県欄／指定都市20／中核市62の12月、1,560座標を原Excel XMLと全件一致。全国月次の地域内訳12/12一致。年度計259,517は第6表と一致。",
+        "remaining_gap": "2025年度以降の地域月次、過年度の月次全対象は未確定。速報と確定、都市除外県欄と全県を区別。",
         "status": "PRIOR_RECORD_REVIEW",
         "prior_triage": "TEMPORAL_SPATIAL_COVERAGE_GAP"
       }
@@ -8337,61 +8370,63 @@
         "plan": "README.md",
         "register": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
       },
-      "bounded_new_check": null,
-      "series_qa": "PRIOR_EVIDENCE_OR_UNASSESSED",
+      "bounded_new_check": "2021年度Q16・Q30、2022年度Q29の追加40割合を、設問・性別・理由・基数を固定して原PDFと40/40照合。PDF別読取経路も40/40一致。",
+      "series_qa": "BOUNDED_CHECK",
       "conditions": [
         {
           "id": 1,
           "criterion": "all CSV register columns are resolved (no 不明; non-applicable values explicitly marked)",
           "status": "HOLD",
-          "reason": "主台帳の取得範囲、統合ID、単位と来歴欄を対象系列で確定。",
+          "reason": "原典取得状況と来歴を追記。研究全範囲の統合ID・対応範囲に未確定が残る。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 2,
           "criterion": "acquisition scope confirmed",
           "status": "HOLD",
-          "reason": "研究要求期間・地域・属性と原本の観測範囲を比較して不足を確定。 Verify original scope/unit/denominator and version; publish source-specific bounded subset only",
+          "reason": "文化活動の参加機会・阻害要因の複数年度原表と地域・属性の範囲が未確定。スポーツの設問間で回答母集団が異なる。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 3,
           "criterion": "granularity confirmed",
           "status": "HOLD",
-          "reason": "期間単位・地域単位・集計対象・原単位を原表と照合。 Verify original scope/unit/denominator and version; publish source-specific bounded subset only",
+          "reason": "文化活動の参加機会・阻害要因の複数年度原表と地域・属性の範囲が未確定。スポーツの設問間で回答母集団が異なる。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 4,
           "criterion": "official source URL confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "該当指標と公式一次URL又は研究評価の原著を対応付け。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "保存済み観測範囲の公式URL、取得JST、GitHub証拠は対象監査に記載。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 5,
           "criterion": "acquisition date confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "該当版の実取得JSTを原本記録と照合。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "保存済み観測範囲の公式URL、取得JST、GitHub証拠は対象監査に記載。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 6,
           "criterion": "GitHub evidence link confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "項目別のGitHub証拠と保存版を固定。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "保存済み観測範囲の公式URL、取得JST、GitHub証拠は対象監査に記載。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 7,
           "criterion": "GitHub stored data readback confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "対象範囲の自動構造検査と規程に沿う原値照合・読戻しを完了。 Verify original scope/unit/denominator and version; publish source-specific bounded subset only",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "2021年度Q16・Q30、2022年度Q29の追加40割合を、設問・性別・理由・基数を固定して原PDFと40/40照合。PDF別読取経路も40/40一致。",
           "prior_r192_decision": "PASS"
         }
       ],
       "evidence": [
-        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
+        "data/audits/CODEX_PRIORITY5_C07_9_SOURCE_COMPARISON.json"
       ],
       "source_urls": [
         "https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/20/08/pdf/93863102_05.pdf",
@@ -8416,19 +8451,19 @@
           "first_page": "参考資料４ 文化審議会第 20 期文化政策部会 スケジュール（案） 令和４年 ６月 28 日 文化審議会総会（第２回） 諮問 ８月８日 第１回 ８月 22 日 第２回 文化芸術関係者ヒアリング ８月 23 日 第３回 文化芸術関係者ヒアリング ９月６日 第４回 文化芸術関係者ヒアリング ９月 16 日 第５回 ヒアリング聴取事項等の整理 10 月 13 日 第６回 委員からの意見発表、独法ヒアリング 11 月 16 日 第７回（予定） 11 月 28 日 第８回（予定） 12 月 第９回（予定） 12 月 19 日 文化審議会総会（第３回） 中間報告 （予定） 令和５年 １月 第 10 回（予定） 年度内 第 11 回（予定） 文化"
         }
       ],
-      "remaining": "Verify original scope/unit/denominator and version; publish source-specific bounded subset only",
+      "remaining": "文化活動の参加機会・阻害要因の複数年度原表と地域・属性の範囲が未確定。スポーツの設問間で回答母集団が異なる。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
       "analysis_permission": false,
       "scope_granularity_review": {
-        "reviewed_at_jst": "2026-12-12T08:04:00.714+09:00",
+        "reviewed_at_jst": "2026-12-12T08:59:17.680+09:00",
         "reference_scope": "文化2019～2024年度；スポーツ2016・2021年；阻害要因2020・2021年度；暫定候補2021・2022年度",
         "reference_granularity": "全国成人文化鑑賞・参加制約、全国及び都道府県・男女・年齢スポーツ行動者率、全国成人スポーツ阻害理由；2021年度Q16/Q30・2022年度Q29総数/男女の暫定転記40割合",
         "requested_scope_reference": "README.md",
         "observed_scope": "部分取得（文化・スポーツ参加制約・行動者率）",
-        "source_scope_check": "登録範囲・粒度、初回記録とR301の原典候補を照合。今回の個別原表の範囲・座標の追加確認なし。",
-        "remaining_gap": "Verify original scope/unit/denominator and version; publish source-specific bounded subset only",
+        "source_scope_check": "2021年度Q16・Q30、2022年度Q29の追加40割合を、設問・性別・理由・基数を固定して原PDFと40/40照合。PDF別読取経路も40/40一致。",
+        "remaining_gap": "文化活動の参加機会・阻害要因の複数年度原表と地域・属性の範囲が未確定。スポーツの設問間で回答母集団が異なる。",
         "status": "PRIOR_RECORD_REVIEW",
         "prior_triage": "SOURCE_DEFINITION_VINTAGE"
       }
@@ -10837,5 +10872,6 @@
     "item_pass_promotions": 0,
     "basis": "残りの項目は既往記録に基づく範囲対照。全件原典再照合とは区別。"
   },
-  "hold_resolution_priority": "data/audits/CODEX_ISSUE20_HOLD93_RESOLUTION_PRIORITY.json"
+  "hold_resolution_priority": "data/audits/CODEX_ISSUE20_HOLD93_RESOLUTION_PRIORITY.json",
+  "priority_five_latest_evidence": "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json"
 }

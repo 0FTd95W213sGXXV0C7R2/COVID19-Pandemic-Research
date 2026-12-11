@@ -783,3 +783,6 @@ Existing 144-month Dot full verification and R291 112-month sample not repeated.
 
 ### R324 — 2026-12-12T08:49:19.486+09:00
 ChatGPT担当 A01-1/A04-1/A04-3。公式G-MIS掲載43日と保存manifest43日が一致、欠落0。manifest施設時点116214（報告済113049、未報告3165）とR146指標枠116164の差50は未解決。公式定義と未報告の旧値扱い、消防庁52本部・搬送困難定義を確認。監査 data/audits/R324_FDMA_GMIS_OFFICIAL_SCOPE_CHECK.json (a28de3001d9cd14ad27f2def8bebf6de24b0f364) 読戻し一致。全研究範囲・個別未報告処理・FDMA欠測と統合照合未完、3項目HOLD維持。Codex担当5項目には着手せず。正式採用・分析変更なし。
+
+### 優先5項目の原典照合（2026-12-12T08:59:17.680+09:00／Codex）
+- [証拠](../data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json)。C01-12 506、C03-6 1,560を独立読取一致、H01-2 1,248は保存応答原値・座標一致。C07-9 追加割合40/40独立照合。E00-13 VRS 830,350座標・サマリーとの差を記録。全範囲未充足のためQA PASS16/HOLD93、採用0、分析STOPPED。今回候補3,314座標は既存コーパス59,793に未算入。
