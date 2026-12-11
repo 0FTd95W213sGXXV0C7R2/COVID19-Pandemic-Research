@@ -1297,3 +1297,7 @@ Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat
 
 ### 研究側候補構造検査（2026-12-11T23:26:09.485+09:00）
 - A02-1候補640の構造検査済み。次は最新統合マニフェストとDot重複監査のblob対応を確認し、担当競合がない場合のみ未統合座標を追加。P0残15項目の原典照合は別途継続。今回原典再照合なし。 [監査記録](../data/audits/RESEARCH_A02_1_CITY_CANDIDATE_STRUCTURE_20261211.json)
+
+
+### R299 都市再掲暫定統合（2026-12-11T23:28:34.259+09:00）
+- 2019/20都市再掲640件（数値633、記号7）を追加。保存原表640/640一致、既往重複監査blob57/57一致。暫定52,721→53,361（数値50,726、記号2,635）。QA16/93、正式採用0、分析STOPPED。新規外部取得0。都市コード・実患者数・要求範囲はHOLD。次はE00-7等のP0残件を処理。[監査](../data/audits/R299_A02_1_CITY_INTEGRATION_20261211.json)・[マニフェスト](../data/audits/R299_COMBINED_CORPUS_MANIFEST.json)
