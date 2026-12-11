@@ -681,3 +681,7 @@ Existing 144-month Dot full verification and R291 112-month sample not repeated.
 ### P0の原典照合（2026-12-11T23:23:47+09:00 JST）
 
 - C04-4 項目QA PASS。96月960座標・8年80産業座標、年次50セルの原画像照合と後年既往30セル。H05-5 初出版受診率7/7、E00-8 260無作為日＋境界2日で262/262。取得はH05 PDF2件、E00既往SHA一致原本の保存1件。暫定52,721不変、QA PASS15/HOLD94→16/93、正式採用0、分析STOPPED。 [C04-4判定](../data/audits/CODEX_P0_C04_4_SEVEN_CONDITIONS_20261211.json)
+
+
+### 研究側候補構造検査（2026-12-11T23:26:09.485+09:00）
+- A02-1 都市再掲2019/20候補640座標の構造検査：一意640、数値633、原典記号7、内訳156/156、包含157/157、不一致0。新規取得・統合0、暫定52,721、QA16/93、正式採用0、分析STOPPED。 [監査記録](../data/audits/RESEARCH_A02_1_CITY_CANDIDATE_STRUCTURE_20261211.json)
