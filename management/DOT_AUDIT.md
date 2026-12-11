@@ -878,3 +878,9 @@
 - [事前固定](../data/audits/DOT-AUD-20261212-59_P01_MAY09_LOCAL_SCOPE_PLAN.json) `fe9bcac369dee3837022ada5d4da5b030895917d`／[原典・結果](../data/audits/DOT-AUD-20261212-59_P01_MAY09_LOCAL_SCOPE_RESULT.json)。V7では岐阜・三重だけでなく北海道も同日開始。N=k=3、100%、3/3、国指定との矛盾・主要条件の判定不能0。地方の当初条件累積14、改訂11。国指定は各177/177で別集計。
 - [三重](https://www.pref.mie.lg.jp/common/content/001009562.pdf#page=3)は重点12市町と区域外で20時閉店。酒類停止・持込不可は重点区域、区域外の時短は24条9項。[岐阜](https://www.pref.gifu.lg.jp/site/covid19/151761.html)は重点16市町のみ20時閉店・酒類停止、カラオケ設備の利用自粛は全県。両県の協力金・準備猶予と要請の開始を別記。
 - [北海道](https://www.pref.hokkaido.lg.jp/fs/1/0/0/1/3/4/9/7/_/%28030508%29%E6%9C%AD%E5%B9%8C%E5%B8%82%E5%8C%BB%E7%99%82%E9%9D%9E%E5%B8%B8%E4%BA%8B%E6%85%8B%E5%AE%A3%E8%A8%80%E3%82%92%E8%B8%8F%E3%81%BE%E3%81%88%E3%81%9F%E9%87%8D%E7%82%B9%E6%8E%AA%E7%BD%AE%20%E2%97%8B.pdf#page=3)の重点区域は札幌市。5/9～11は従前の24条9項で20時閉店・酒類19時まで。5/12から31条の6第1項で酒類終日停止。市外や5/16以後へそのまま適用しない。V7・研究HOLD、採用・分析状態は変更なし。
+
+### 2026-12-12T07:02:42.684+09:00（Dot／DOT-AUD-20261212-60：P01 5月9日群の改訂と終了）
+
+- [事前固定](../data/audits/DOT-AUD-20261212-60_P01_MAY09_TRANSITIONS_PLAN.json) `4424e334554d61242f0e97b676a520f1331a49e9`／[原典・結果](../data/audits/DOT-AUD-20261212-60_P01_MAY09_TRANSITIONS_RESULT.json)。N=k=3（100%）、3/3、V7国指定との差・主要条件の判定不能0。地方当初・改訂は各14区間、国指定開始・終了各177/177と別集計。
+- [北海道](https://www.pref.hokkaido.lg.jp/fs/5/0/4/6/4/3/6/_/030515-haifu01.pdf#page=29)：5/15まで重点措置、5/16から全道緊急事態。石狩管内（札幌含む）・小樽・旭川の特定措置区域は酒類やカラオケ継続店の休業要請、対象のその他店は20時まで。特定区域外は20時まで、酒類19時まで。全道を一律休業扱いしない。
+- [岐阜](https://www.pref.gifu.lg.jp/uploaded/attachment/248155.pdf#page=1)：5/16に16→22市町、[6/5に八百津町を加え23](https://www.pref.gifu.lg.jp/site/covid19/155719.html)。6/20で重点措置が終了し、[6/21～7/4は6市](https://www.pref.gifu.lg.jp/uploaded/attachment/253974.pdf#page=2)で別根拠の21時閉店・酒類20時まで。[三重](https://www.pref.mie.lg.jp/common/content/000960608.pdf#page=2)：6/14に12→四日市のみ、外れた11市町の20時時短は継続したが酒類停止は解除。[6/21～30](https://www.pref.mie.lg.jp/common/content/000962988.pdf#page=1)は四日市のみ21時まで、酒類・カラオケ停止要請なし。関連する三重の振り返り資料の法条表記差は問題台帳へ。HOLD維持。

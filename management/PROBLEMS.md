@@ -741,3 +741,7 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 ### 2026-12-12T06:02:22.440+09:00（Dot／DOT-AUD-20261212-58：P01・松山市の重点措置前3日）
 
 - **松山市4/22–24の酒類時刻、県資料間の不一致（READY_FOR_VALIDATION）**。[県振り返り](https://www.pref.ehime.jp/uploaded/attachment/110358.pdf#page=147)は20:30、[当時の県説明資料](https://www.pref.ehime.jp/uploaded/attachment/92953.pdf#page=16)と[松山市告知](https://www.city.matsuyama.ehime.jp/hodo/r3/202104/jitannyousei.html)は11～19時。対象は閉店20時の4/22–24。20:30は直前の別要請とも同じだが誤記原因は未確認。加えて[5月延長時の概要](https://www.pref.ehime.jp/uploaded/attachment/91779.pdf#page=4)に全期間4/22以降と31条の6第1項が併記されるが、当時の県資料と[県振り返り本文](https://www.pref.ehime.jp/uploaded/attachment/110358.pdf#page=145)で4/22–24は24条9項、31条の6第1項は4/25以降と再確認。[補足根拠](../data/audits/DOT-AUD-20261212-58_P01_EHIME_TRANSITIONS_RESULT.json)。V7に該当の地方時刻・法条欄はなく変更不要。地方別表に再利用する場合は19時・24条9項を根拠付きで使用し、他期間へ波及させない。前回の市協力金日付誤記とは別。
+
+### 2026-12-12T07:02:42.684+09:00（Dot／DOT-AUD-20261212-60：P01 三重の事業者要請の法条）
+
+- **三重県の検証表で事業者／利用者の条項が不一致（READY_FOR_VALIDATION）**。[県の後日の検証表](https://www.pref.mie.lg.jp/common/content/000964401.pdf#page=84)は重点区域内飲食店の時短・酒類・カラオケ要請を31条の6第2項と記載。[当時の県対策本部議事録](https://www.pref.mie.lg.jp/common/content/001009562.pdf#page=3)では事業者は第1項、県民の出入りに関する要請は第2項。[6/11の発表](https://www.pref.mie.lg.jp/common/content/000960608.pdf#page=2)でも区域外に移る店舗の根拠が31条の6から24条9項へ移ることを確認。地方の再利用では事業者・利用者を分離。原因未確認、V7の県指定と研究HOLDに変更なし。[監査結果](../data/audits/DOT-AUD-20261212-60_P01_MAY09_TRANSITIONS_RESULT.json)。
