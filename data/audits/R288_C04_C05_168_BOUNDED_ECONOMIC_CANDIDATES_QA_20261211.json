@@ -1,0 +1,150 @@
+{
+  "id": "R288",
+  "recorded_at_jst": "2026-12-11T16:51:34.966+09:00",
+  "scope": "Economic candidate source subsets 2017-2024, not a statistical model, causal inference, official download or formal adoption",
+  "branch": "research/acquisition-qa-r142",
+  "sources": [
+    {
+      "path": "data/curated/research_candidates/R288_C04_9_RESTAURANT_ADJUSTED_MONTHLY_2017_2024_HOLD.csv",
+      "git_blob_sha": "08224135d8d875ef51759eec840dd3ea2482048c",
+      "rows": 96
+    },
+    {
+      "path": "data/curated/research_candidates/R288_C05_4_INCOME_2017_2024_2025SURVEY_HOLD.csv",
+      "git_blob_sha": "bf05c72ab188cacd29727aa66af84c12c6a20254",
+      "rows": 72
+    },
+    {
+      "path": "data/metadata/R288_C04_C05_YEARLY_OBSERVATION_COVERAGE_AND_JOIN_GATES_2017_2024.csv",
+      "git_blob_sha": "f7bb4cc3f85c8fbee4fb67685d6e08e76d93545f",
+      "rows": 8
+    },
+    {
+      "path": "data/processed/C04_9_RESTAURANT_ADJUSTED_R172.csv",
+      "git_blob_sha": "4430274ef7d06ea97c9285bdf028d825978bfb84",
+      "rows": null
+    },
+    {
+      "path": "data/processed/C05_4_INCOME_2017_2024_R172.csv",
+      "git_blob_sha": "b225ecb307439b5e1ef2e5ff95eb85fbdd759e1d",
+      "rows": null
+    },
+    {
+      "path": "data/audits/R287_C04_9_REVISED_ANNUAL_VS_MONTHLY_MEAN_13Y_20261211.json",
+      "git_blob_sha": "4c49553ca3a108c493daaaae490006e354d6dc97",
+      "rows": null
+    },
+    {
+      "path": "data/audits/DOT_R286_PUBLISHER_CORROBORATION_20261211.json",
+      "git_blob_sha": "5f85840664b12a6a902af1f8949cd56f19d684af",
+      "rows": null
+    }
+  ],
+  "verification": {
+    "prior_R286": "data/audits/R286_C05_4_C04_9_OFFICIAL_VINTAGE_SOURCE_GATE_20261211.json",
+    "official_restaurant_old_all_144_matched_previous": true,
+    "official_restaurant_adjusted_all_165_matched_previous": true,
+    "official_income_original_all_72_matched_previous": true,
+    "dot_publisher": {
+      "path": "data/audits/DOT_R286_PUBLISHER_CORROBORATION_20261211.json",
+      "income_001_pdf_8_of_8": 8,
+      "restaurant_2025_link_coefficient_confirmed_by_report": true,
+      "link_coefficient_values_individually_checked": false
+    }
+  },
+  "staged": {
+    "restaurant": {
+      "path": "data/curated/research_candidates/R288_C04_9_RESTAURANT_ADJUSTED_MONTHLY_2017_2024_HOLD.csv",
+      "git_blob_sha": "08224135d8d875ef51759eec840dd3ea2482048c",
+      "source": "data/processed/C04_9_RESTAURANT_ADJUSTED_R172.csv",
+      "source_blob_sha": "4430274ef7d06ea97c9285bdf028d825978bfb84",
+      "rows": 96,
+      "unique_months": 96,
+      "from": "2017-01",
+      "to": "2024-12",
+      "source_table_id": "0004024060",
+      "industry_code": "06020",
+      "area_code": "00000",
+      "unit": "百万円",
+      "prior_original_match_within_subscope": 96,
+      "older_vintage_mixed": false,
+      "post_2025_new_survey_included": false,
+      "annual_publication_values_included": false,
+      "seasonal_adjustment": "NOT_ASSUMED",
+      "quality": "HOLD_RESEARCH_ADOPTION"
+    },
+    "income": {
+      "path": "data/curated/research_candidates/R288_C05_4_INCOME_2017_2024_2025SURVEY_HOLD.csv",
+      "git_blob_sha": "bf05c72ab188cacd29727aa66af84c12c6a20254",
+      "source": "data/processed/C05_4_INCOME_2017_2024_R172.csv",
+      "source_blob_sha": "b225ecb307439b5e1ef2e5ff95eb85fbdd759e1d",
+      "rows": 72,
+      "years": "2017-2024",
+      "nine_indicators_per_year": true,
+      "survey_vintage_year": 2025,
+      "publication_date": "2026-07-15",
+      "source_statInfId": "000040473360",
+      "prior_original_match_within_subscope": 72,
+      "valid_numeric": 63,
+      "missing_due_to_2020_survey_cancellation_for_2019_income_year": 9,
+      "missing_imputation": 0,
+      "disposable_income_2018_method_break_indicator_codes": [
+        "004",
+        "005",
+        "006"
+      ],
+      "indicator_labels": "reference only to 2024 survey API classifications; needs separate 2025 source header certification",
+      "quality": "HOLD_RESEARCH_ADOPTION"
+    },
+    "cross_year_matrix": {
+      "path": "data/metadata/R288_C04_C05_YEARLY_OBSERVATION_COVERAGE_AND_JOIN_GATES_2017_2024.csv",
+      "git_blob_sha": "f7bb4cc3f85c8fbee4fb67685d6e08e76d93545f",
+      "years": 8,
+      "restaurant_monthly_per_year": 12,
+      "income_indicators_per_year": 9,
+      "income_year_2019_structural_missing_all_9": true,
+      "joined_data_created": false
+    }
+  },
+  "R287_annual_diagnostic": {
+    "path": "data/audits/R287_C04_9_REVISED_ANNUAL_VS_MONTHLY_MEAN_13Y_20261211.json",
+    "git_blob_sha": "4c49553ca3a108c493daaaae490006e354d6dc97",
+    "published_annual_years": 13,
+    "annual_rounded_monthly_mean_matches": 4,
+    "annual_rounded_monthly_mean_differences": 9,
+    "exact_mean_matches": 0,
+    "explanation": "UNCONFIRMED",
+    "rule": "Do not regenerate official annual mean from 12 monthly cells; preserve annual separately"
+  },
+  "quality": {
+    "source_literality": "PASS_168_OF_168",
+    "yearly_coverage": "PASS_8_OF_8",
+    "duplicates": 0,
+    "year2019_income_nonconducted_marker_retained": 9,
+    "source_definition": "HOLD",
+    "statistical_comparability": "HOLD",
+    "formal_adoption": "HOLD",
+    "independent_statistical_analysis": "STOPPED"
+  },
+  "caveats": [
+    "These 168 candidate rows are copies of pre-existing values and do NOT add new observations to the 51,243 provisional study count.",
+    "No aggregation, join, trend, correlation, effect or statistical model has been performed.",
+    "The 2025 survey vintage of the retrospective income table does not mean income year 2024 is the 2024 survey.",
+    "The 2025 transition method relates to adjustment but does not certify perfect equivalence between survey frames.",
+    "The 2018 disposable-income methodology change, the 2019 income structural missingness, and C04 annual table mismatch remain unresolved."
+  ],
+  "research_state": {
+    "items": 109,
+    "QA_PASS": 15,
+    "QA_HOLD": 94,
+    "provisional_observations": 51243,
+    "new_official_observations": 0,
+    "formal_adoption": 0,
+    "analysis": "STOPPED"
+  },
+  "next": [
+    "Determine exact published C04 annual computation before using year aggregates; current 9/13 discrepancy cannot be explained as simple unit rounding.",
+    "Verify 2025 income table source headings and 2018 disposable income survey methodology before treating all codes as comparable.",
+    "After researcher specifies core endpoints, audit the final bounded dataset with original binary where needed; do not automatically adopt or analyze."
+  ]
+}
