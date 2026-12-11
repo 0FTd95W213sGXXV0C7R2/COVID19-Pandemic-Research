@@ -1,16 +1,17 @@
 # Issue #20 取得・QA・分析準備の引き継ぎ
 
-記録日時（JST） 2026-12-12T00:32:55.504+09:00  根拠コミット `f3670c90e563648eb2f3d1d818fda1e8a404f051`
+記録日時（JST） 2026-12-12T00:32:55.504+09:00  根拠コミット `f6eb3eebac4c399c2e40ce7daf9280331fe855b6`
 
-分析開始判定は **STOPPED**。項目QAはPASS 16、HOLD 93。正式採用0。暫定コーパスは53,649座標（数値51,014、記号2,635）。
+分析開始判定は **STOPPED**。項目QAはPASS 16、HOLD 93。正式採用0。暫定コーパスは54,033座標（数値51,398、記号2,635）。
 
 ## 成果物
 
 - [109項目の7条件・採用候補・残件](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)
 - [取得・原典照合・標本結果](../data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json)
 - [追加取得経路・書誌訂正の証拠](../data/audits/CODEX_ISSUE20_ADDITIONAL_SOURCE_CHECKS.json)
-- [暫定統合マニフェスト（53,649座標）](../data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST.json)
+- [暫定統合マニフェスト（54,033座標）](../data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V2.json)
 - [今回の追加観測288座標](../data/provisional/CODEX_ISSUE20_C02_15_LFS_MONTHLY_288_HOLD.jsonl)
+- [乳幼児健診の追加原数384座標](../data/provisional/CODEX_ISSUE20_H05_5_EXAMINATION_COUNTS_384_HOLD.jsonl)
 - [最新主台帳](../data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv)
 - [109項目の分母・比較可能性（R302更新）](../data/audits/R302_PREANALYSIS_READINESS_109_20261211.json)
 - [既存文献19項目・37評価・38書誌](../data/audits/CODEX_ISSUE20_FROZEN_LITERATURE_INDEX.json)
@@ -24,7 +25,7 @@
 |---|---|---|
 | 1 | 作業中 | 58件は条件別に記録。初回引継ぎ51件中44件に今回の限定照合または公式URL試行。全件の原値照合と条件解消は残る。 |
 | 2 | 作業中 | 公的資料とe-Statを取得。直接資料14件は資料の適用範囲と再開条件を記録。直接証拠未確定の項目が残る。 |
-| 3 | 今回取得分を処理 | C02-15の288座標を独立系列で追加。C02-4は既存96/96のため追加0。暫定53,361→53,649。 |
+| 3 | 今回取得分を処理 | C02-15の288座標を独立系列で追加。C02-4は既存96/96のため追加0。H05-5の健診対象・受診人員384座標を追加。暫定53,361→54,033。 |
 | 4 | 暫定判定保存 | 109項目に7条件の記録を添付。既存PASS16を継承。HOLD93は全条件の解消前。 |
 | 5 | 候補台帳更新 | R302に時間・地域・対象・分母・版の確認理由を反映。新たな人口率や結合の認証は保留。 |
 | 6 | 既存記録整理済み | 19項目、37評価、38書誌を対応付け。出版社登録情報で訂正DOIの親を確認。訂正文全文と引用時の根拠確認が残る。 |

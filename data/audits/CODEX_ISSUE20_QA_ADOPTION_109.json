@@ -1,11 +1,11 @@
 {
-  "recorded_at_jst": "2026-12-12T00:30:43.355+09:00",
-  "source_head": "f3670c90e563648eb2f3d1d818fda1e8a404f051",
+  "recorded_at_jst": "2026-12-12T00:39:10.836+09:00",
+  "source_head": "f6eb3eebac4c399c2e40ce7daf9280331fe855b6",
   "inputs": [
     {
       "path": "data/audits/CODEX_109_CROSS_EVIDENCE_INDEX_20261211.json",
-      "git_blob": "5ee93ee06927af6dbadd090e0dbcdfc7238f8ff1",
-      "sha256": "76237a980020aafe499b06388251b53b418a51b85ac571f2598314139e774cff"
+      "git_blob": "63d63dbe82101cc7af9ae9e226869dd20aef872c",
+      "sha256": "f1a88723e778f4f956818195a05a611a9a7e41b194d9b73053ad84c181981298"
     },
     {
       "path": "data/audits/REGISTER_QA_R192_20261208.json",
@@ -24,8 +24,13 @@
     },
     {
       "path": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
-      "git_blob": "3b0a933e7122c96ae483abc6a276abce3a732ed6",
-      "sha256": "fd275dfb8903b3235369dbb5f7cf7bd0b7d34d770af39ae5bd9a9b674347e524"
+      "git_blob": "9c45fbb6b92becbb73a3e6a413c7cb20732b1d94",
+      "sha256": "fd29a6715836d9ba92bd1611851951c9ba08430f5edf0251148fe12a716e6368"
+    },
+    {
+      "path": "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V2.json",
+      "git_blob": "42b33cf4ad7e2d0ea0f57bcffae05b87c2f57669",
+      "sha256": "b9e5ef19d84295ddb43bef094fae59a79384407f704a0e5c9dcc9db56228129a"
     }
   ],
   "item_qa_counts": {
@@ -4450,15 +4455,15 @@
       "title": "乳幼児健診受診率",
       "domain": "H05",
       "item_qa": "HOLD",
-      "observed_scope": "健診保存範囲確認済・公表受診率56値の原典定義HOLD",
+      "observed_scope": "健診保存範囲確認済・公表受診率56値の原典定義HOLD／2020–2021年度の全国・47都道府県、1歳6か月児・3歳児一般健診の対象/受診実人員384座標を別系列で暫定統合。",
       "period": "2017～2024年度（公表受診率候補56件、健診関連保存全260セル）",
       "granularity": "全国・年度・乳幼児健診の月齢/年齢群別・公表受診率（％）",
       "required_scope": {
         "plan": "README.md",
         "register": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
       },
-      "bounded_new_check": null,
-      "series_qa": "PRIOR_EVIDENCE_OR_UNASSESSED",
+      "bounded_new_check": "2020・2021年度、全国・47都道府県、1歳6か月児・3歳児一般健診の対象人員と受診実人員を各192、計384座標で取得。",
+      "series_qa": "BOUNDED_CHECK",
       "conditions": [
         {
           "id": 1,
@@ -4471,53 +4476,56 @@
           "id": 2,
           "criterion": "acquisition scope confirmed",
           "status": "HOLD",
-          "reason": "研究要求期間・地域・属性と原本の観測範囲を比較して不足を確定。 地域分母、不詳自治体、全要求範囲の別表を要確認。",
+          "reason": "他年度、乳児月齢別、不詳・未報告自治体の範囲と公表率の分母・時点接続は確認中。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 3,
           "criterion": "granularity confirmed",
           "status": "HOLD",
-          "reason": "期間単位・地域単位・集計対象・原単位を原表と照合。 地域分母、不詳自治体、全要求範囲の別表を要確認。",
+          "reason": "他年度、乳児月齢別、不詳・未報告自治体の範囲と公表率の分母・時点接続は確認中。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 4,
           "criterion": "official source URL confirmed",
-          "status": "HOLD",
-          "reason": "該当指標と公式一次URL又は研究評価の原著を対応付け。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "2020・2021年度、全国・47都道府県、1歳6か月児・3歳児一般健診の対象人員と受診実人員を各192、計384座標で取得。 同一応答の原値・座標384/384の保存読戻し一致。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 5,
           "criterion": "acquisition date confirmed",
-          "status": "HOLD",
-          "reason": "該当版の実取得JSTを原本記録と照合。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "2020・2021年度、全国・47都道府県、1歳6か月児・3歳児一般健診の対象人員と受診実人員を各192、計384座標で取得。 同一応答の原値・座標384/384の保存読戻し一致。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 6,
           "criterion": "GitHub evidence link confirmed",
-          "status": "HOLD",
-          "reason": "項目別のGitHub証拠と保存版を固定。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "2020・2021年度、全国・47都道府県、1歳6か月児・3歳児一般健診の対象人員と受診実人員を各192、計384座標で取得。 同一応答の原値・座標384/384の保存読戻し一致。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 7,
           "criterion": "GitHub stored data readback confirmed",
-          "status": "HOLD",
-          "reason": "対象範囲の自動構造検査と規程に沿う原値照合・読戻しを完了。 地域分母、不詳自治体、全要求範囲の別表を要確認。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "2020・2021年度、全国・47都道府県、1歳6か月児・3歳児一般健診の対象人員と受診実人員を各192、計384座標で取得。 同一応答の原値・座標384/384の保存読戻し一致。",
           "prior_r192_decision": "HOLD"
         }
       ],
       "evidence": [
         "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
         "data/audits/CODEX_P0_16_SCOPE_AND_EVIDENCE_20261211.json",
-        "data/audits/CODEX_ISSUE20_ADDITIONAL_SOURCE_CHECKS.json"
+        "data/audits/CODEX_ISSUE20_ADDITIONAL_SOURCE_CHECKS.json",
+        "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V2.json"
       ],
       "source_urls": [
         "https://www.mhlw.go.jp/toukei/saikin/hw/c-hoken/19/dl/R01gaikyo.pdf",
-        "https://www.mhlw.go.jp/toukei/saikin/hw/c-hoken/24/dl/kekka1.pdf"
+        "https://www.mhlw.go.jp/toukei/saikin/hw/c-hoken/24/dl/kekka1.pdf",
+        "https://www.e-stat.go.jp/dbview?sid=0004027755",
+        "https://www.e-stat.go.jp/dbview?sid=0004044990"
       ],
       "current_official_probes": [
         {
@@ -4531,7 +4539,7 @@
           "first_page": "令和３年６月 29 日 【照会先】 政策統括官付参事官付行政報告統計室 室 長 前原 正男 衛生統計第二係 （代表番号） 03（5253）1111 (内線 7512) （直通番号） 03（3595）2919 令和元年度地域保健・健康増進事業報告の概況 目 次 頁 Ⅰ 地域保健・健康増進事業報告の概要 ………………………………………………… １ Ⅱ 結果の概要 ……………………………………………………………………………… ２ 地域保健編 １ 母子保健 …………………………………………………………………………… ２ ２ 健康増進 …………………………………………………………………………… ５ ３ 歯科保健 ………………………………………"
         }
       ],
-      "remaining": "地域分母、不詳自治体、全要求範囲の別表を要確認。",
+      "remaining": "他年度、乳児月齢別、不詳・未報告自治体の範囲と公表率の分母・時点接続は確認中。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
