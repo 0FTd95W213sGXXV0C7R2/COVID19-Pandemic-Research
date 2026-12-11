@@ -1465,3 +1465,6 @@ Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat
 
 - [岡山・広島の初版](../data/audits/DOT-AUD-20261212-63_P01_MAY16_EMERGENCY_LOCAL_SCOPE_RESULT.json)2/2。地方の当初確認累積17。広島は政策期間、支援金第1期、6/1の要請改訂を分離。V7・HOLDは変更せず。H05-5のJPSRE索引は既存T01/T03に紐づき、重複再試行なし。
 - 次回：5/16開始の重点措置3県（P126熊本、P128石川、P134群馬）の地方区域・時短・酒類・法条を事前固定して照合。その後、岡山・広島の6月延長と終了後を別軸で検証。
+
+### R323 提出用主張・証拠対応台帳（2026-12-12T08:30:27.273+09:00）
+- 開始HEAD a640d5d432c05d673fd1c4dd7fa841b1d5c9613b。[統合台帳](../data/audits/R323_SUBMISSION_CLAIM_EVIDENCE_REGISTER.json)。既存37文献の書誌・DOI・章・引用制限・過去監査を統合。分類 {"PARTIAL_PRIMARY_REPORTED":18,"EXCLUDE_CURRENT_DRAFT":4,"INDEX_LIMITED_REPORTED":7,"LIMITED_BACKGROUND":1,"LIMITED_ABSTRACT_PENDING_CITATION_CHECK":6,"LIMITED_DIRECT_PENDING_CITATION_CHECK":1}。35設計案を4承認群に集約、未承認。今回外部原典再取得0、R321/R322外部閲覧報告は独立再確認なし、索引限定7残存。正式引用承認0。暫定59,793、QA16/93、採用0、分析STOPPED。次は索引限定7の実際の原典取得・照合と引用箇所確認。
