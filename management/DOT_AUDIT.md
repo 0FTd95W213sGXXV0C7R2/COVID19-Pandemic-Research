@@ -884,3 +884,9 @@
 - [事前固定](../data/audits/DOT-AUD-20261212-60_P01_MAY09_TRANSITIONS_PLAN.json) `4424e334554d61242f0e97b676a520f1331a49e9`／[原典・結果](../data/audits/DOT-AUD-20261212-60_P01_MAY09_TRANSITIONS_RESULT.json)。N=k=3（100%）、3/3、V7国指定との差・主要条件の判定不能0。地方当初・改訂は各14区間、国指定開始・終了各177/177と別集計。
 - [北海道](https://www.pref.hokkaido.lg.jp/fs/5/0/4/6/4/3/6/_/030515-haifu01.pdf#page=29)：5/15まで重点措置、5/16から全道緊急事態。石狩管内（札幌含む）・小樽・旭川の特定措置区域は酒類やカラオケ継続店の休業要請、対象のその他店は20時まで。特定区域外は20時まで、酒類19時まで。全道を一律休業扱いしない。
 - [岐阜](https://www.pref.gifu.lg.jp/uploaded/attachment/248155.pdf#page=1)：5/16に16→22市町、[6/5に八百津町を加え23](https://www.pref.gifu.lg.jp/site/covid19/155719.html)。6/20で重点措置が終了し、[6/21～7/4は6市](https://www.pref.gifu.lg.jp/uploaded/attachment/253974.pdf#page=2)で別根拠の21時閉店・酒類20時まで。[三重](https://www.pref.mie.lg.jp/common/content/000960608.pdf#page=2)：6/14に12→四日市のみ、外れた11市町の20時時短は継続したが酒類停止は解除。[6/21～30](https://www.pref.mie.lg.jp/common/content/000962988.pdf#page=1)は四日市のみ21時まで、酒類・カラオケ停止要請なし。関連する三重の振り返り資料の法条表記差は問題台帳へ。HOLD維持。
+
+### 2026-12-12T07:31:31.696+09:00（Dot／DOT-AUD-20261212-61：P01 5月12日福岡の当初緊急事態措置）
+
+- [事前固定](../data/audits/DOT-AUD-20261212-61_P01_MAY12_LOCAL_SCOPE_PLAN.json) `5720f240b64fdfea2e690e5e4c1b480d2179d614`／[原典・結果](../data/audits/DOT-AUD-20261212-61_P01_MAY12_LOCAL_SCOPE_RESULT.json)。V7の新規開始は愛知・福岡の緊急事態措置2県のみ。福岡N=k=1・100%、1/1、矛盾・判定不能0。愛知はDOT56の検証結果を再利用し新規件数に算入しない。地方の当初条件の新規固有累積15、改訂14。国指定は各177/177。
+- [福岡県の当時資料](https://www.pref.fukuoka.lg.jp/uploaded/attachment/192214.pdf#page=3)によると5/12 0時から県全域、当初5/31 24時まで。法45条2項により酒類（店内持込を含む）又はカラオケ提供を続ける対象店は休業、提供をやめる対象店は20時まで。要請対象には飲食用設備のある屋台等も含む。宅配・テイクアウトと宿泊目的利用に当たる店舗の扱いは別欄。
+- 5/6からの前段は法24条9項の県独自措置。福岡・久留米は20時閉店／酒類19時注文停止、その他は21時／20時。[5/3版](https://www.city.kurume.fukuoka.jp/1090sangyou/2020shoukougyou/3010shienseido/files/5ki6ki-fukuoka0504.pdf#page=1)の予定は5/19、[県の後続案内](https://www.town.mizumaki.lg.jp/s029/kurashi/010/010/kansenkakudaibousikyouryokukin-leaflet9.pdf#page=1)の第6期は5/11 24時まで。5/12からの法条と区域を別に記録。V7・HOLD変更なし。
