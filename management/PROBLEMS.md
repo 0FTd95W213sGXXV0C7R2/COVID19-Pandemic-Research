@@ -680,3 +680,14 @@ DOT-AUD-40の248追加を確認、R225の712/960記述を訂正。9入力から[
 - [固定計画4年](../data/audits/R291_C04_9_FOUR_YEAR_TARGETED_PARTIAL_PLAN_20261211.json)→[目的抽出原本照合4年・旧新版8セル](../data/audits/R291_C04_9_FOUR_YEAR_OFFICIAL_ANNUAL_SAMPLED_RESULT_20261211.json)を実施し、数値転記不一致0。予め選んだ2017/2018/2020/2024の年次旧表`0004012604`・改訂年次表`0004024069`の公式API保存原値が[Dot原本監査](../data/audits/DOT-AUD-20261211-32_C04_9_LINK_RESULT.json)の既記録と一致。全144月はDotが既確認であり重複再監査を実施しない。
 - 総務省公式係数`0.84705220`による旧公表年次の換算は2017年残差**約1.174651百万円**、2018年**約1.379510百万円**。独立表示丸め二段階の上限`0.5*(1+係数)≈0.9235261百万円`を両年とも超過。2020年約0.638706、2024年約0.845491は上限内だが、差異の原因が丸めのみとは確定していない。2017・2018年の年次版/公表時点/未丸め推計値を照合せず単純接合・改竄・値の自動置換は不可。
 - [別のR291無作為112/144監査](../data/audits/R291_C04_9_LINK_COEFFICIENT_OFFICIAL_112_RANDOM_SAMPLE_RESULT_20261211.json)は名目95.18%を満たす設計で112/112一致したが、当該144件は[Dot公式原本144/144](../data/audits/DOT-AUD-20261211-32_C04_9_LINK_RESULT.json)と重複。今回の**年次4/12は目的抽出**でありこの検出保証を転用しない。全研究QA PASS15/HOLD94、採用0、モデルSTOPPEDを維持。解除には公式年間値の計算元・2017/2018年公表版・遡及調整注記の一次資料特定が必要。
+
+### R292 C04-9 unresolved annual publication-vintage mismatch (existing R289/R291 problem; INVESTIGATING)
+R292 official source audit, 2026-12-11T17:24:23+09:00
+Evidence: https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/audits/R292_C04_9_PUBLISHER_METHOD_AND_ANNUAL_VINTAGE_SOURCE_GATE_20261211.json
+Publisher methodology: https://www.stat.go.jp/data/mbss/yougo.html confirms calendar annual is rounded mean of pre-rounded monthly figures; 2025 survey/sample/tax transition and retrospective links.
+Source histories reviewed: https://www.stat.go.jp/data/mssi/kako.html and https://www.stat.go.jp/data/mbss/kako.html ; 2017/2018 edition-specific revision record and pre-rounding inputs NOT identified.
+Study group proposal https://www.stat.go.jp/info/kenkyu/si/pdf/si30-3.pdf is an option comparison, not proof of adopted specific method.
+Previously R291 selected 2017/2018 residuals 1.174651 / 1.379510 million JPY exceed double rounding allowance 0.9235261; same-publication-version assumption is not established.
+Existing 144-month Dot full verification and R291 112-month sample not repeated. New numeric source verification 0, new observations 0. C04-9 QA HOLD and publication-vintage cause UNKNOWN.
+109 items, QA PASS15/HOLD94, adopted 0, total provisional 51243, independent analysis STOPPED. Next: source-date-stamped annual tables and notices for 2017/2018, test vintage correspondence before attributing discrepancy.
+Resolution: official annual 2017/2018 publication snapshots, corrections, and unrounded underlying monthly estimates must be identified and linked to table IDs 0004012604/0004024069 and 0004012600/0004024060. Do not replace published annual values.
