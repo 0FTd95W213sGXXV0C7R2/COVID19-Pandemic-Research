@@ -611,3 +611,9 @@ DOT-AUD-40の248追加を確認、R225の712/960記述を訂正。9入力から[
 - [R281監査](../data/audits/R281_OWNER_INDEX_STORED_ENVELOPE_CAPACITY_AND_NODE22_20261211.json)／[PR #43](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/43)。V2書込は索引本体JSONの60,000B、読戻しは認証済みownerScope付加後のJSON全体60,000Bで判定していたため、64桁ownerScope付与による**80Bの計測差**を発見。論理59,999B／物理60,079Bの開発候補における書込/読戻し不整合を合成入力で再現した。**既存本番のINDEX_REGISTRATION_FAILED原因とは断定しない**。
 - 修正コミット`35774de43e17f9f78d54eb4231db69189539678901620bc7644e93e4397c2423`で書込判定に保存後JSONのバイト数を使用し、テストコミット`d7c20b1aeba431d2e0ee574bd1c550b426cfed6fd3890c9d76bad6dccbacca6c`で丁度60KB/超過/次シャード繰越を検査可能にした。新ソースGit blob SHA-256は`358e1c58f27f8a3219bb3cc4e090a2b3e2a47adcca3695ccc5820d7000caf6f7`。Node22の隔離・独立3/3はPASS、修正前1件はFAIL。モック境界による限定検証であり、GitHub Actions全suite及び実永続ストレージ安全性は未認定。
 - PR #43は引き続きdraft・未マージ。本番原本/来歴の2本と登録済索引不在、子XML索引失敗、本番V1 JSON実バイト数、Landlock問題、runner未割当、V1/V2の混在バージョンとロールバックは未解決。新しいCIもステップ0でfailure。**実証データ正式採用0・分析停止・サービスHOLD、マージ/配備禁止**を維持する。
+
+
+### T01/T03：R282 GitHub原本Node22限定10/10通過、7ファイル未認定（2026-12-11T16:12:39.525+09:00／HOLD）
+- [R282監査](../data/audits/R282_NODE22_COMMITTED_INDEX_REGRESSION_10_OF_10_20261211.json)。PR #43確定HEAD`d7c20b1aeba431d2e0ee574bd1c550b426cfed6fd3890c9d76bad6dccbacca6c`のコミット済みV1/V2索引回帰テスト10件は**Node v22.24.0実体で10/10 PASS**（`cmd_e92e271420ee4c42a2de56062737`）。R281保存後容量境界修正に対するGitHubテストファイルの実行確認を獲得。ただしモックの所有者ストアのため本番修復・永続CAS・混在版ロールバックの認定はしない。
+- 7ファイル拡張は`37 tests / pass29 / fail8`で未通過（`cmd_a578dffe07054ad7bda42c9306f2`）。隔離ファイルセットのworker不足による`XLSX_WORKER_FAILED`を確認、完全転送後の再試行はSandbox停止で未確認。対象コードに対する8つの確定不具合とはせず、**同一HEAD 7ファイル・完全suiteのリリース受入れを継続HOLD**。
+- CIの0ステップ障害、実稼働V1索引サイズ、保存原本の索引不在・6/7子XML修復失敗、元ExcelのLOCAL_LANDLOCK、実永続のV1/V2共存は引き続き未解決。PR #43はdraft・未マージ、本番配備0、正式研究採用0、独自統計分析STOPPEDを維持。新規公式取得・研究原本変更なし。
