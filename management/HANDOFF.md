@@ -1114,3 +1114,9 @@ R236監査blob読戻し一致。Dot A05-2愛知4ページ228座標、同一版20
 ## 2026-12-11T13:31:05.493+09:00（Dot／T03・C02-6）
 - [受取側検証](../data/audits/DOT-T03-C02-OWNER-XLSX-READBACK-20261211.json)。a40の所有者認証付き原本全58,924 B・5分割のSHA独立一致、必須XML7部品は読取専用で構文確認。a20は12,000 Bのみ一致。API原応答バイト・月間無料使用量・本番修正は未確認。配備・新規ジョブ・原本再取得なし。
 - 次回：T03の最新HEADでa20の読込経路と既存索引問題に新しい確認材料があるか確認。C02-6の値に進む場合は表・版・座標を先に固定し、R271/R272と重複しない。緊急実行作業がなければC04-4の2017年11月サービス業他1座標の監査へ戻る。HOLD維持。
+
+
+## 2026-12-11T13:40:32.497+09:00（研究チャット／R273）
+- 起点研究HEAD `ba52f51ce311b7585737718e3ac4ce498b03744f`。優先T03の実作業：[R273監査](../data/audits/R273_C02_ORIGINAL_SHA_EMPTY_OFFICE_PI_STAGING_20261211.json)にa20原XLSXの**全307,065バイト／13チャンク**のJPSRE所有者読戻し＋受取SHA-256一致を記録（2026-12-11T13:33:26.904+09:00）。a40と共通の219 B `customXml`をオリジナルSHA `5efcaf9ad70d9c29f406ee438f8f428b021a881d2c5afff0e53b00b1f67ae51e`で原文字確認し、空`<?mso-contentType?>`が既存NodeのPI本文MIME制限に違反することを特定。a20 Landlock失敗は未解決・別障害。
+- 本番`dpl_5UU7vNYtShwBez5gwR4dsQebMtXZ`の配布ファイルUIDと`fix/v20-xlsx-xml-m11-20261207`の配布manifestがNode関係3ファイルで一致（所有者索引1件は異なる版）。Node本番に近いコードを別ブランチ`research/r273-node-xlsx-empty-office-pi-20261211`で限定修正し、テスト追加・**[draft PR #42](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/42)**（base`fix/v20-xlsx-xml-m11-20261207`）を開設。変更コミット`c16555951e238b954d0fc636fa1e9a5d5ef09c26380aa87c29615907a3d7bf2d`／`6eceebdd8c4af02b9864b2a6e5e272679086264029cac46ef8b3441a3e6babc9`、ローカルPIガード条件13/13のみPASS。GitHub Actionsはrunner割当0/steps0でfailure、**ZIP/SAX実体試験は未PASS**。T03の[Issue #40](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/40)へコメント `7610036320`で連結済み。
+- **次の実作業**：①GitHub Actionsのrunner未割当（原因未確定）を解除しNode22＋固定依存の全suite・悪性XML負例PASS、②既存a40 SHAを候補ワーカーで隔離解析し必要セル・版・母集団を確認、③a20 LOCAL_LANDLOCK・原本子XML索引6件の別障害復旧、④基盤のVercel quota・ロールバックを検証してから**検証済み関連修正を統合し一回の本番反映のみ判断**。現状ドラフトPR #41/#42は未マージ、本番デプロイ0。研究109項目、暫定51,243、PASS15/HOLD94、正式採用0、分析STOPPED、原本と既存Dot記録を改変せず。
