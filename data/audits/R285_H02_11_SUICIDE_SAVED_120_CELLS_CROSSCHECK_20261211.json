@@ -1,0 +1,130 @@
+{
+  "id": "R285_H02_11_SAVED_SUICIDE_ANNUAL_MONTHLY_QA",
+  "recordedAtJST": "2026-12-11T16:34:13.474+09:00",
+  "itemId": "H02-11",
+  "checksType": "Independent repeated arithmetic and coordinate checks of two GitHub-stored suicide original-transcription CSVs; no new official PDF image/source verification or causal analysis",
+  "sources": {
+    "monthly": {
+      "path": "data/curated/public_source_transcriptions/h02_npa_suicide_monthly_final_2019_2024_96_published_cells_20261203.csv",
+      "gitBlob": "0532f19445147f5fae59dfc7efc8f4501bfa9aea",
+      "originalPDF": "https://www.npa.go.jp/safetylife/seianki/jisatsu/R07/R6jisatsunojoukyou.pdf",
+      "priorVerificationLabel": "pdf_page_image_verified"
+    },
+    "annual": {
+      "path": "data/curated/public_source_transcriptions/h02_npa_suicide_annual_final_2017_2024_24_published_cells_20261203.csv",
+      "gitBlob": "1bbcc503a3ad1bde80c4a06e80ff3464d2f2c8af",
+      "originalPDF": "https://www.mhlw.go.jp/content/11907000/001536781.pdf",
+      "priorVerificationLabel": "parsed_pdf_text_checked_and_year_totals_crosschecked"
+    }
+  },
+  "checks": {
+    "annualCells": 24,
+    "annualYears": 8,
+    "annualMaleFemaleEqualsTotal": 8,
+    "annualSexMismatches": 0,
+    "monthlyCells": 96,
+    "year2019To2024AnnualVs12Months": 6,
+    "annualVsMonthlyMismatches": 0,
+    "year2024SexSpecific12MonthsVsAnnual": 2,
+    "year2024SexSpecificMonthlyMismatches": 0,
+    "year2024EachMonthMaleFemaleEqualsTotal": 12,
+    "year2024MonthlySexMismatches": 0,
+    "duplicateCoordinates": 0,
+    "missingWithinDeclaredMonthlyScope": 0,
+    "invalidValues": 0,
+    "yearBreakdown": [
+      {
+        "year": 2017,
+        "annualTotal": 21321,
+        "members": {
+          "male": 14826,
+          "female": 6495
+        },
+        "monthlyTotalCount": 0
+      },
+      {
+        "year": 2018,
+        "annualTotal": 20840,
+        "members": {
+          "male": 14290,
+          "female": 6550
+        },
+        "monthlyTotalCount": 0
+      },
+      {
+        "year": 2019,
+        "annualTotal": 20169,
+        "members": {
+          "male": 14078,
+          "female": 6091
+        },
+        "monthlyTotalCount": 12
+      },
+      {
+        "year": 2020,
+        "annualTotal": 21081,
+        "members": {
+          "male": 14055,
+          "female": 7026
+        },
+        "monthlyTotalCount": 12
+      },
+      {
+        "year": 2021,
+        "annualTotal": 21007,
+        "members": {
+          "male": 13939,
+          "female": 7068
+        },
+        "monthlyTotalCount": 12
+      },
+      {
+        "year": 2022,
+        "annualTotal": 21881,
+        "members": {
+          "male": 14746,
+          "female": 7135
+        },
+        "monthlyTotalCount": 12
+      },
+      {
+        "year": 2023,
+        "annualTotal": 21837,
+        "members": {
+          "male": 14862,
+          "female": 6975
+        },
+        "monthlyTotalCount": 12
+      },
+      {
+        "year": 2024,
+        "annualTotal": 20320,
+        "members": {
+          "male": 13801,
+          "female": 6519
+        },
+        "monthlyTotalCount": 12
+      }
+    ]
+  },
+  "blockers": [
+    "The official annual-series PDF was previously checked by text extraction, but page-image-level independent recheck has not been done in this turn.",
+    "Only annual total and sex categories exist for 2017-2018, no monthly 2017-2018 counts; do not interpolate.",
+    "2019-2023 monthly available only for total, 2024 has total+male+female.",
+    "NPA police suicide statistics must not be conflated with MHLW vital-statistics cause-of-death tabulations.",
+    "2022-01 recording/category methodology update and annual/monthly final publication vintage require separate comparison.",
+    "The earlier H02-11 e-Stat fiscal-year and multiple-table 4983-coordinate corpus is outside this bounded check."
+  ],
+  "quality": {
+    "storedInternalIntegrity": "PASS_WITHIN_DECLARED_SAVED_SCOPE",
+    "officialOriginalAllCellsIndependent": "NOT_DONE_THIS_ROUND",
+    "overallItem": "HOLD",
+    "formalAdoption": false
+  },
+  "changes": {
+    "originalDataModified": false,
+    "officialNewDownloads": 0,
+    "newModelOrRate": false,
+    "newOriginalObservations": 0
+  }
+}
