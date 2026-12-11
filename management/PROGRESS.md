@@ -692,3 +692,6 @@ Existing 144-month Dot full verification and R291 112-month sample not repeated.
 
 ### R300 E00-7地域構造監査（2026-12-11T23:50:07.355+09:00）
 - 保存原本1096日×47県、全地域数値あり993日で全国値993/993一致。非数値110セル・103日を原表記と座標付き保存。R284既往照合を再利用。定義・要求期間・配布元独立照合はHOLD。新規取得・統合0、暫定53,361、QA16/93、正式採用0、分析STOPPED。[監査](../data/audits/R300_E00_7_REGIONAL_STRUCTURE_20261211.json)（3934348260942d8bca5b0989143ab13ab1adacc9）。次はR299索引同期、E00-7定義、A05-2等。P01はDot担当を維持。
+
+### R301 HOLD93分担整理（2026-12-11T23:52:21.446+09:00）
+- 109項目索引のPASS16/HOLD93を確認。HOLD全93を取得QA候補58、直接資料探索＋研究者判断14、既存文献証拠整理＋研究者判断19、Dot待ち2に分類。[台帳](../data/audits/R301_HOLD93_CODEX_QUEUE_20261211.json)・[Codex依頼Issue #20](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/issues/20)。Issue登録済み、Codex受領・実行未確認。文献凍結維持、P01重複回避、R299/R300索引同期先行。新規取得・統合0、暫定53,361、QA16/93、正式採用0、分析STOPPED。
