@@ -1227,3 +1227,11 @@ Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat
 
 ### T01/T03/T04 基盤統合（2026-12-11T17:55:18+09:00 JST／Codex）
 - 開始研究HEAD `f38d126`、追記前HEAD `cf4b884`。候補 `21d4f78568c077f1df633284c10d5d737674b033b036b7ef46cc515c64f0f400`。次はR277の時点スナップショット、書込み停止、V2互換ロールバックを確保し、全体FAILを切り分ける。その後にR293の同じ復旧IDを実行し、別呼出しで検索・原本SHA・重複なしを確認する。V1専用readerへ切り戻さない。研究品質HOLD、分析STOPPED。[根拠](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/43#issuecomment-7615256707)
+
+## R296–R297：A02-1全国月次150＋都道府県年次752件を一括暫定統合（記録 2026-12-11T18:01:40.139+09:00）
+- 開始時HEAD cf4b884bf86eff4166aff01b24887fb038a6c02e。最上位READMEと管理POLICY/PROBLEMS/PROGRESS/HANDOFF/DOT_AUDIT確認。Codex基盤側は別担当のため変更なし。
+- R296：[非重複正規化150件](../data/provisional/R296_A02_1_NATIONAL_2017_2020_NONOVERLAP.jsonl)・[監査](../data/audits/R296_A02_1_150_NONOVERLAP_INTEGRATION_AUDIT_20261211.json)・[統合マニフェスト](../data/audits/R296_COMBINED_CORPUS_MANIFEST.json)。R295既存R201 34,088件の重複証跡を再利用し、後続**52ファイル17,155件を全行読み、A02-1該当0件**（内A05-2 10,716、他6,439）。候補312件中既存162、未統合150（2017年36/2018年39/2019年39/2020年36）。Git保存の既存第13表4年×39座標を原値照合156/156一致、原典生バイトSHAの新規独立再計算ではない。暫定51,243→51,393件。
+- R297：[47都道府県×4年×4公表項目=752座標](../data/provisional/R297_A02_1_G4_2017_2020_PREFECTURE_752_NONOVERLAP.jsonl)・[監査](../data/audits/R297_A02_1_G4_752_PREFECTURE_INTEGRATION_AUDIT_20261211.json)・[最終統合マニフェスト](../data/audits/R297_COMBINED_CORPUS_MANIFEST.json)。保存済G4公表テキスト/2019・2020年検証CSVと752/752原値一致、47県総数と全国総数の年別合計4/4一致、県内総数=精神科+一般188/188、重複0。地域医療支援病院（再掲）188件は一般病院の再掲部分集合であり合算禁止。指定都市・特別区・中核市の再掲を混入せず、2017–2020年の都道府県47県のみ。さらに+752件。
+- **今回合計+902件、暫定観測値52,145件（数値49,524、原典記号2,621）**。主研究109項目、QA PASS15/HOLD94、正式採用0、独自分析STOPPED据置。外部原本新規DL0・プラグイン基盤修正0・独立上流原本照合0。2018/2020豪雨の報告制約、外来延数と実患者数の区別を維持。研究採用・因果推定なし。
+- [109項目主台帳](../data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv)のA02-1のみ更新し、他108対象項目の内容は不変更。各成果物はGitHubへ保存し読み戻し確認。
+- **次回具体的作業**：既保存G4の2017～2020年指定都市/特別区/中核市「再掲」行を都道府県47県と区別し、所在地/年度/区分の座標重複を検証、必要なら新候補のみを暫定統合。対象が他項目へ移る場合も取得・正規化・集約を一括実施し、既存QAを重複実行しない。
