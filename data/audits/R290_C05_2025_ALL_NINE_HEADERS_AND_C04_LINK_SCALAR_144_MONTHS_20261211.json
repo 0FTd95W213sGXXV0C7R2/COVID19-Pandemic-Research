@@ -331,7 +331,20 @@
     "official_link_coefficient_xlsx_url": "https://www.stat.go.jp/data/mbss/zuhyou/link_202501k.xlsx",
     "official_link_coefficient_numerically_compared": false,
     "source_ratio_interpretation": "One approximately constant scaling ratio explains 144 displayed source pairs within two-stage rounding. The exact official 2025 link coefficient, cumulative earlier link factors, and additional tax corrections require official workbook inspection. This does not explain R289 annual-vs-monthly 9-year discrepancies.",
-    "full_annual_semantic_gate": "HOLD"
+    "full_annual_semantic_gate": "HOLD",
+    "feasible_common_positive_scalar_interval_due_to_rounding": {
+      "strict_positive_multiplier_exists": true,
+      "lower_inclusive_approx": 0.8470519831503713,
+      "upper_inclusive_approx": 0.8470524087695548,
+      "lower_bound_binding_month": "2017-06",
+      "upper_bound_binding_month": "2018-11",
+      "original_value_rounding_tolerance_million_yen": 0.5,
+      "revised_value_rounding_tolerance_million_yen": 0.5,
+      "derivation": "Let old displayed integer X=round(x), revised displayed Y=round(k*x) with k>0. Then k must satisfy (Y-0.5)/(X+0.5) ≤ k ≤ (Y+0.5)/(X-0.5), for each month. The intersection across all 144 observed pairs is nonempty.",
+      "source_pair_git_blob": "e9cccbc32e04fab325da27b1d8156da9d76e3325",
+      "official_coefficient_match": "NOT_CHECKED",
+      "why_it_matters": "A single coefficient is algebraically consistent with all published vintage pairs without hypothesizing month-specific errors; it does not independently identify the official coefficient."
+    }
   },
   "research_state": {
     "formal_adoption": 0,
@@ -344,5 +357,6 @@
     "Validate regression coefficient against official industry-specific 2025 link coefficient workbook and test annual discrepancy relation; do not treat fitted ratio as official coefficient.",
     "Use directly verified nine 2025 original source headers in future bounded C05 indicator metadata, preserve 2018 break and 2019 nonconducted markers.",
     "Avoid updating R288 immutable candidate raw values or adopting them pending source definition/comparability gates."
-  ]
+  ],
+  "updated_at_jst": "2026-12-11T17:02:12.142+09:00"
 }
