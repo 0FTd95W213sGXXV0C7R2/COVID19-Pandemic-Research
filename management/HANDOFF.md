@@ -1418,3 +1418,6 @@ Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat
 
 ### R311 論文主張単位監査様式（2026-12-12T08:01:21.846+09:00）
 - 開始HEAD 114a694。ユーザー指定5章、37文献評価行、109統計項目、7引用条件、3重大度を監査様式へ登録。[R311](../data/audits/R311_MANUSCRIPT_AUDIT_TEMPLATE.json)。原稿未受領、実際の主張監査0、引用許可・採用・分析変更なし。次はR312既存引用根拠の個別確認をCodexと重複回避して実施。QA16/93、採用0、分析STOPPED。
+
+### R312 H06訂正文原典確認（2026-12-12T08:03:35.692+09:00）
+- 開始HEAD abd7df1。Wiley訂正文本文で27→32か月、2020年3月下旬～2022年12月上旬、抄録・結果・考察・図1凡例の4箇所を確認。[R312](../data/audits/R312_H06_CORRECTION_PRIMARY_VERIFICATION.json)。PubMed旧抄録は27のまま。単施設限定、原論文全文・本文引用承認は未了。他24候補と抄録6は残る。Firecrawl残高不足、PMC認証画面、Europe PMC取得不可。QA16/93、採用0、分析STOPPED。
