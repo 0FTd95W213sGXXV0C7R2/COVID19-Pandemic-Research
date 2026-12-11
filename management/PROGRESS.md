@@ -749,3 +749,6 @@ Existing 144-month Dot full verification and R291 112-month sample not repeated.
 
 ### R315 文献方法・期間照合（2026-12-12T08:09:27.997+09:00）
 - 開始HEAD 8fe4ca8。[R315](../data/audits/R315_LITERATURE_METHOD_AND_PERIOD_CHECK.json)。P02-LIT-01原著抄録・方法、H01-LIT-01表1を確認。死亡推定期間は2020/2/13–12/31、図の期間と区別。A01-LIT-01取得障害で保留。累計部分照合6/25、残19（うち取得試行1）。引用承認なし、QA16/93、採用0、分析STOPPED。
+
+### R316 経済文献原典照合（2026-12-12T08:11:02.611+09:00）
+- 開始HEAD 84721a9。[R316](../data/audits/R316_ECONOMIC_LITERATURE_PRIMARY_CHECK.json)。C03-LIT-01の6週MPC、C02-LIT-01出版社抄録確認。C05-LIT-01抄録と結果本文のOR・年齢差を確認しHOLD維持。候補部分照合8/25、残17、別枠HOLD1照合。表2モデル・訂正有無未確認。引用承認なし、QA16/93、採用0、分析STOPPED。
