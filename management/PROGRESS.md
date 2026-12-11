@@ -755,3 +755,6 @@ Existing 144-month Dot full verification and R291 112-month sample not repeated.
 
 ### R317 C05統計表不整合精査（2026-12-12T08:12:19.732+09:00）
 - 開始HEAD 2dc095d。[R317](../data/audits/R317_C05_TABLE_DISCREPANCY.json)。表2貧困調整OR男性1.29女性1.48、本文女性2.11は恐怖変数と一致。表3男性新規症状も抄録不一致。訂正文は検索結果で特定できず、正値未確定、HOLD維持。候補8/25、残17。新規文献なし、QA16/93、採用0、分析STOPPED。次は残候補を優先。
+
+### R318 政策・倫理・児童文献照合（2026-12-12T08:14:00.635+09:00）
+- 開始HEAD 3755cbd。[R318](../data/audits/R318_POLICY_ETHICS_CHILD_LITERATURE_CHECK.json)。P03-LIT-02機関原著抄録・方法、H02-LIT-01 PubMed抄録一致。B03-LIT-01二次索引抄録一致のみ、PubMed本文取得不可、原典確認保留。候補部分照合10/25、残15。引用承認なし、QA16/93、採用0、分析STOPPED。
