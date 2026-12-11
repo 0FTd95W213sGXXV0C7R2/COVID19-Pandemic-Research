@@ -45,3 +45,5 @@
 既存文献の書誌と解釈上の留保は[文献回収記録](../data/audits/RESEARCH_LITERATURE_CITATION_RECOVERY_20261211.json)を参照。
 
 後続の[文献回収バッチ02](../data/audits/RESEARCH_LITERATURE_CITATION_RECOVERY_BATCH02_20261211.json)も参照。
+
+並行作業で追加された[文献候補の27領域対応表](../data/audits/RESEARCH_LITERATURE_27_DOMAIN_MAPPING_20261211.json)も参照。対応表の判定は候補として引き継ぐ。記録日時（JST） 2026-12-11T18:44:21+09:00。
