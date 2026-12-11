@@ -1329,3 +1329,6 @@ Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat
 
 ### R305 Codex初回成果受領（2026-12-12T00:12:16.932+09:00）
 - 3d518f5固定で93/93 ID一致、重複0、未完理由93/93、参照Git blob16/16一致、索引53,361同期を確認。[受領監査](../data/audits/R305_CODEX_ISSUE20_INITIAL_RECEIPT.json)。管理情報限定受領、独立原本SHA256・7条件再判定なし。QA16/93、採用0、分析STOPPED。次はCodexの51件個別照合を優先、DotはP01開始・公示・範囲、研究側は重複回避。
+
+### R306 解釈境界の整理（2026-12-12T00:16:58.560+09:00）
+- 既存統合主張倫理台帳と凍結文献37/37 ID結合。観測・関連・因果推定・政策効果・倫理判断の5層と項目別禁止推論を保存。[R306](../data/audits/R306_INTERPRETATION_BOUNDARIES.json)。引用許可変更・新規文献・独自分析なし。Codex実装と重複回避。次は5横断論証群の証拠不足と反証の整理。開始HEAD 968622c、QA16/93、採用0、分析STOPPED。
