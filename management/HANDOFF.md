@@ -1156,3 +1156,10 @@ R236監査blob読戻し一致。Dot A05-2愛知4ページ228座標、同一版20
 ## 2026-12-11T15:33:46.774+09:00（Dot／DOT-AUD-20261211-29）
 - [H02-11](../data/audits/DOT-AUD-20261211-29_H02_11_REGION_RESIDUAL_RESULT.json)未照合43/43一致。FY2020地域別指定座標213/213、HOLD維持。新規公開CSV1件のみ、同一範囲の再取得不要。本番配備・修復・課金なし。
 - 次回：T01/T03の新しい実行可能な検証を確認。並行で進められる場合はH04-5の2019/20都道府県表を全国監査と分け、座標を事前固定。
+
+
+## 2026-12-11T15:33:55.228+09:00（研究チャット／R277：旧索引復元・破損シャード安全側拒否）
+- 起点研究HEAD `bc3264452654461126c5958dd74a0f728a9baf6f`、R277保存直前HEAD `841092b1369c8d7512f1b47f5513debf30d4873b`。[R277監査](../data/audits/R277_OWNER_INDEX_ROLLBACK_SHARD_GAP_AND_LEGACY_TESTS_20261211.json)。JPSRE `research/r275-owner-index-v2-overflow-20261211`のPR #43はHEAD `8c843032e7e19ce23ecdda8a77f41ffd080f8c26867a246a99ca81b1dcc6f4c9`、**draft・未マージ**。
+- Node22の従来`test/v20-owner-original-index.test.mjs`＋R275テストは**8/8 PASS**（`cmd_858552e181aa4a4e9ec58469867d`）。正規旧V1読者をコード固定fixtureにした新試験で、V2登録済物理データが旧V1専用readerに不可視、`recoveredAcquisition`も失敗することを確認。V2書込み後は旧V1-only切戻し禁止、V2対応readerを保持し読み取り専用で切戻すこと（[手順書](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/research/r275-owner-index-v2-overflow-20261211/docs/v20-owner-index-v2-rollback-r277.md)）。
+- シャード1欠落・シャード2ありという異常状態への`ORIGINAL_INDEX_SHARD_GAP`、シャード上限超への`ORIGINAL_INDEX_INVALID`を追加（コード`62c58a709f62ec78f9f62622532f4fb5f70c2f5b56effb96008ba351beb5143c`、テスト`c42d7918c1f46d8a6bdf6f05a424cb79897d7991bd0f74645951d7009a26b158`）。修正後Node22専用**9/9 PASS**（`cmd_0389b03d75a443c1b8a2f36c8a12`）。二組は同一ソースHEADでの全11/11検証ではないことを明示。Sandboxは停止済、実Vercel本番未変更。
+- JPSRE所有者索引の末尾`offset=104`→`108`→`null`を読み取り、登録済109件の完了を確認（未登録物の完全性は保証しない）。次回：①同じ最終HEADで従来全テストと新規テストの同時Node22実行、②実運用の原本永続ストアでV1/V2の差異・ロールバック前後の所有者別読戻し・索引未登録エラーを分類、③GitHub Actions runner割当問題、④a20 LANDLOCK原本読込・子ZIP6件の修復、⑤フルQA・制限・rollback試験の後に関連修正を統合配備。**本番デプロイ0／正式採用0／分析STOPPED／研究109項目・暫定51,243件・PASS15/HOLD94不変**。
