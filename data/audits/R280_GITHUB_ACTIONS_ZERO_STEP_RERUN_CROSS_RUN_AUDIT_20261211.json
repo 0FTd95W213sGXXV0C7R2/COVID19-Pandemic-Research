@@ -125,5 +125,27 @@
     "lastSuccess": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/47508443582"
   },
   "releaseGate": "BLOCK_MERGE_AND_PRODUCTION_DEPLOYMENT",
-  "status": "R280_CI_PRE_STEP_FAILURE_REPRODUCED_ROOT_CAUSE_UNKNOWN"
+  "status": "R280_CI_PRE_STEP_FAILURE_REPRODUCED_ROOT_CAUSE_UNKNOWN",
+  "supplementaryExternalCrossCheck": {
+    "checkedAtJST": "2026-12-11T16:01:16.325+09:00",
+    "sources": [
+      {
+        "url": "https://github.com/orgs/community/discussions/214481",
+        "kind": "GitHub community public-preview announcement",
+        "finding": "Git SHA-256 repositories publicly previewed from December 2026; 64-character object IDs and third-party compatibility risks; other SHA-256 repositories report working GitHub Actions, so SHA-256 is NOT established as root cause."
+      },
+      {
+        "url": "https://github.com/orgs/community/discussions/213474",
+        "kind": "public community discussion, not internal account diagnostic",
+        "finding": "Same symptom runner_id=0, empty steps, ~2 seconds and no logs reported elsewhere; advise inspecting check-run annotation and private billing/usage/restrictions; user-specific root cause remains unknown."
+      },
+      {
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs",
+        "kind": "official GitHub docs",
+        "finding": "A job rerun retains original GITHUB_SHA and GITHUB_REF."
+      }
+    ],
+    "existingCITrackingIssue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/22",
+    "interpretation": "Corroborating public sources motivate account/runner diagnostics; no conclusion of billing restriction, GitHub outage, SHA-256 or runner provisioning root cause."
+  }
 }
