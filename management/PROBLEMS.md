@@ -545,3 +545,7 @@ DOT-AUD-40の248追加を確認、R225の712/960記述を訂正。9入力から[
 ### T01 / T03：R272でZIP子部品の保存は成功したが索引登録6/7が失敗（2026-12-11T13:30:04.925+09:00／研究チャット、未解決・優先P1）
 - [R272 JPSRE抽出証拠](../data/audits/R272_C02_XLSX_PLUGIN_ROOT_CAUSE_AND_STAGING_TEST_20261211.json)。既存a20/a40の正式ZIP部品7件をJPSRE `extract_official_archive`でSHAと親原本/来歴を紐付けて復元し、**7/7 `durableReadbackVerified=true`**。うちa40`xl/worksheets/sheet3.xml`1件は`indexState=REGISTERED`、その他の`workbook.xml`・`sharedStrings.xml`・`customXml/item*`の計6件は`INDEX_REGISTRATION_FAILED` / `indexState=REPAIR_REQUIRED`。対応する`list_official_acquisition_recoveries(state=REPAIR_REQUIRED)`は0件で、子XMLの`transfer_official_file`と`read_official_file_chunk`は`FILE_TRANSFER_FORMAT_UNAVAILABLE`。**保存成功を索引利用可・独立原典QA完了と誤認しない**。原本親XLSXおよび研究本体には変更なし。
 - 解除条件：所有者スコープの子部品索引登録を回復し、修復APIから観測可能なrecoveryIdを返すか明確に拒否。データ損失なし・同一原本SHA・親子来歴・失敗後の一貫した再試行性を検証。GitHub側の[Issue #40](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/40)にも報告。未試験の本番コードを変更せず、実稼働QAはHOLD。
+
+### T03・C02-6：原本転送と解析拒否を独立切り分け（2026-12-11T13:31:05.493+09:00／Dot）
+- [受取側検証](../data/audits/DOT-T03-C02-OWNER-XLSX-READBACK-20261211.json)。本番の所有者認証付き保存済み原本転送でa40の5チャンク58,924 Bを連結し、受取側で各チャンクと全体のSHA-256を再計算、既存台帳と一致。a20は先頭12,000 Bのみ独立一致、全体未確認。a20の部分転送成功は、LOCAL_LANDLOCK解析経路での原本読込成功を示さない。
+- a40はZIP 31部品のうちcustomXml系9部品を読まず、当該原本の必須XML7部品を別の読取専用環境で構文確認。DTD・実体・処理命令は拒否し、外部リンク追跡なし。原本の改変・本番解析修正・統計値比較はなし。安全な別経路の候補とし、本番ワーカー・a20全体・索引回復の検証は未完了。T03/HOLD維持。
