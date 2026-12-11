@@ -890,3 +890,9 @@
 - [事前固定](../data/audits/DOT-AUD-20261212-61_P01_MAY12_LOCAL_SCOPE_PLAN.json) `5720f240b64fdfea2e690e5e4c1b480d2179d614`／[原典・結果](../data/audits/DOT-AUD-20261212-61_P01_MAY12_LOCAL_SCOPE_RESULT.json)。V7の新規開始は愛知・福岡の緊急事態措置2県のみ。福岡N=k=1・100%、1/1、矛盾・判定不能0。愛知はDOT56の検証結果を再利用し新規件数に算入しない。地方の当初条件の新規固有累積15、改訂14。国指定は各177/177。
 - [福岡県の当時資料](https://www.pref.fukuoka.lg.jp/uploaded/attachment/192214.pdf#page=3)によると5/12 0時から県全域、当初5/31 24時まで。法45条2項により酒類（店内持込を含む）又はカラオケ提供を続ける対象店は休業、提供をやめる対象店は20時まで。要請対象には飲食用設備のある屋台等も含む。宅配・テイクアウトと宿泊目的利用に当たる店舗の扱いは別欄。
 - 5/6からの前段は法24条9項の県独自措置。福岡・久留米は20時閉店／酒類19時注文停止、その他は21時／20時。[5/3版](https://www.city.kurume.fukuoka.jp/1090sangyou/2020shoukougyou/3010shienseido/files/5ki6ki-fukuoka0504.pdf#page=1)の予定は5/19、[県の後続案内](https://www.town.mizumaki.lg.jp/s029/kurashi/010/010/kansenkakudaibousikyouryokukin-leaflet9.pdf#page=1)の第6期は5/11 24時まで。5/12からの法条と区域を別に記録。V7・HOLD変更なし。
+
+### 2026-12-12T08:00:19.267+09:00（Dot／DOT-AUD-20261212-62：P01 愛知・福岡の6月延長と重点措置移行）
+
+- [固定計画](../data/audits/DOT-AUD-20261212-62_P01_MAY12_TRANSITIONS_PLAN.json) `206f73477f15903db56f1aee0fbb6fc5b41d4e7a`／[原典・結果](../data/audits/DOT-AUD-20261212-62_P01_MAY12_TRANSITIONS_RESULT.json)。地方事業者要請の改訂・移行 N=k=2、100%、V7切替2/2一致、不一致・判定不能0。地方改訂の固有累積16（当初15・国指定の開始／終了各177と別）。
+- [愛知県](https://www.pref.aichi.jp/uploaded/life/425811_1909180_misc.pdf#page=3)：6月20日まで県全域の緊急措置、6/21から重点14市町は20時閉店、条件付き酒類19時まで。区域外は21時まで、酒類の注文停止は閉店に間に合うよう設定し、固定20時ではない。[7/3の改訂](https://www.pref.aichi.jp/uploaded/life/425811_1909187_misc.pdf#page=1)で名古屋・豊橋・蒲郡・小牧の4市に変更。
+- [福岡県](https://www.pref.fukuoka.lg.jp/uploaded/attachment/192225.pdf#page=5)：6月20日まで全県の緊急措置。6/21から北九州・福岡・久留米は20時閉店・酒類19時注文停止、その他は21時閉店・酒類20時注文停止。酒類のステッカー・4人以下等の条件は両区域共通。HOLD・正式採用変更なし。
