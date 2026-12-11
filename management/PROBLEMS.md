@@ -719,3 +719,8 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 
 ### 2026-12-11T20:30:42.264+09:00（Dot／DOT-AUD-20261211-39：R293の既保存2024・2025確報XLSX）
 - T01/T03：残る2件は[所有者認証での保存原本読戻しと独立SHA-256](../data/audits/DOT-AUD-20261211-39_R293_2024_2025_XLSX_RESULT.json)に成功。索引や解析基盤の修復ではない。PR #43はドラフトのまま、R277ゲート・同じ復旧IDによる索引/重複検証は未了。書込み・原典再取得・配備は0。C04-9は研究HOLD。
+
+
+### P0 公的統計照合（2026-12-11T23:13:47+09:00 JST）
+
+- H05-5 地域分母・不詳自治体・対象範囲が未解決。C04-1/4は2022–2024年の限定照合済み、全期間・分類接続が残る。JPSRE索引・バッチはCONFIGURED、PDF解析DISABLED。基盤変更なし。 [監査](../data/audits/CODEX_P0_16_SCOPE_AND_EVIDENCE_20261211.json)

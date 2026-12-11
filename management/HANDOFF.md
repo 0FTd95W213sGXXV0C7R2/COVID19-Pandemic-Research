@@ -1283,3 +1283,8 @@ Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat
 
 ### 2026-12-11T23:01:11.359+09:00（Dot／DOT-AUD-20261211-44：P01 2021年緊急事態措置の残り13区間）
 - [解除・終了13/13](../data/audits/DOT-AUD-20261211-44_P01_2021_EMERGENCY_RESULT.json)で独立累積134/177。次は未確認43件の2021年重点措置だけを、終了と緊急事態への移行を分けて照合。研究採否・分析・本番不変。
+
+
+### P0 公的統計照合（2026-12-11T23:13:47+09:00 JST）
+
+- 開始HEAD b36135e。P0残存条件を項目別に保存。P01はDotの重点措置43区間を先に照合。C04は2017–2021の既存監査を先に接続。H05は地域分母の一次資料を確認。P1/P2の実値監査は未着手。 [監査](../data/audits/CODEX_P0_16_SCOPE_AND_EVIDENCE_20261211.json)

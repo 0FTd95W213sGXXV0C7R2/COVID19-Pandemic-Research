@@ -671,3 +671,8 @@ Existing 144-month Dot full verification and R291 112-month sample not repeated.
 ### 後続監査証拠の統合（2026-12-11T18:41:30+09:00 JST／Codex）
 
 - 初回未割当233件を含む後続521ファイルを解析。442ファイルに参照候補、79ファイルは未割当。R283/284の更新版とC04-9・C05-4・A02-1の条件別判断を保存。新規取得0、新規正規化0、暫定52,721のまま。確認済みQA PASS15/HOLD94、採用0、分析STOPPED。 [監査記録](../data/audits/CODEX_FOLLOWUP_EVIDENCE_INTEGRATION_20261211.json)
+
+
+### P0 公的統計照合（2026-12-11T23:13:47+09:00 JST）
+
+- P0 16項目の残件を記録。H05-5 公表PDF1件・2017年度再掲原値7/7一致。C04は既存360値を来歴付き候補へ整形（新観測0）、36月・年次30産業を照合、画像24件のSHA一致。暫定52,721件、QA PASS15/HOLD94、採用0、分析STOPPED。 [監査](../data/audits/CODEX_P0_16_SCOPE_AND_EVIDENCE_20261211.json)
