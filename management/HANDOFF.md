@@ -1332,3 +1332,6 @@ Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat
 
 ### R306 解釈境界の整理（2026-12-12T00:16:58.560+09:00）
 - 既存統合主張倫理台帳と凍結文献37/37 ID結合。観測・関連・因果推定・政策効果・倫理判断の5層と項目別禁止推論を保存。[R306](../data/audits/R306_INTERPRETATION_BOUNDARIES.json)。引用許可変更・新規文献・独自分析なし。Codex実装と重複回避。次は5横断論証群の証拠不足と反証の整理。開始HEAD 968622c、QA16/93、採用0、分析STOPPED。
+
+### R307 横断論証群対応（2026-12-12T00:18:34.041+09:00）
+- 開始HEAD e9fb0fb。109項目を5群へ対応、PASS/HOLDは8/28、1/14、0/16、4/13、3/22。[R307](../data/audits/R307_CROSS_DOMAIN_ARGUMENT_GAPS.json)。NEW-SUPPLY-01の領域欄空白を検出し論証上のみ経済家庭社会へ仮配置、正本変更なし。文献候補と禁止推論を継承、反証原典の再確認なし。QA16/93、採用0、分析STOPPED。次は短期提出用の論点別証拠強度・未解決事項整理。Codexと重複回避。
