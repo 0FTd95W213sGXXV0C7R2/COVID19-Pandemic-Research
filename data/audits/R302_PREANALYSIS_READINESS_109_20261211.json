@@ -1823,12 +1823,16 @@
           "data/processed/E00_13_MHLW_VACCINATION_FINAL_20261207.csv",
           "data/processed/H01_8_OFFICIAL_MORTALITY_2017_2024_20261207.csv"
         ],
-        "gate": "他年度、乳児月齢別、不詳・未報告自治体の範囲と公表率の分母・時点接続は確認中。",
+        "gate": "他年度（2017–2019・2022–2023）の地域分母と不詳自治体の照合が残る。公表率のある21組中13組は別表の全国原数が公表率の丸め範囲に入らない。適合8組も同一母集団の確認前は接続保留。",
         "population_link": "対象人員を取得済みの2年度・2年齢群に限定。総人口を分母に置換しない。",
         "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
         "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
-        "observed_subset": "2020・2021年度、全国・47都道府県、1歳6か月児・3歳児一般健診の対象人員と受診実人員を各192、計384座標で取得。",
-        "denominator_series": "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V2.json"
+        "observed_subset": "2020・2021・2024年度の全国・47都道府県、8年齢区分について一般健診対象・受診実人員の計2,304座標を保存。概況表3/4との全国受診実人員は24/24一致。",
+        "denominator_series": "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V2.json",
+        "scope_evidence": [
+          "data/audits/CODEX_ISSUE20_H05_5_SCOPE_AND_RATE_BRIDGE.json",
+          "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V3.json"
+        ]
       }
     },
     {
@@ -2622,10 +2626,14 @@
         "denominator_evidence": [
           "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
         ],
-        "gate": "全国3区分の限定取得。第12～14回改定とベンチマークの対応、地域・事業所規模・就業形態は未確認。",
+        "gate": "2017年の接続用系列との原値比較、事業所ベース雇用・地域・規模・就業形態との母集団対応が残る。同じコードを分類版をまたいで自動接続しない。",
         "population_link": "NO_NEW_CERTIFICATION",
         "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
-        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+        "observed_subset": "統計局原典により第14回の基本集計適用は2026年1月、詳細集計は2026年1～3月。2018–2021全国月次は補間/遡及版。2017–2024の288座標は全国月次3産業区分の範囲。",
+        "scope_evidence": [
+          "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+        ]
       }
     },
     {
@@ -3805,6 +3813,7 @@
     "prior_blob": "4626ca1a3f98a432d0abfcb7a8c814cf229c5bb1",
     "source_head": "f3670c90e563648eb2f3d1d818fda1e8a404f051",
     "boundary": "分母適合性の再認証と独自分析なし。",
-    "latest_denominator_update_head": "f6eb3eebac4c399c2e40ce7daf9280331fe855b6"
+    "latest_denominator_update_head": "f6eb3eebac4c399c2e40ce7daf9280331fe855b6",
+    "latest_scope_reconciliation": "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
   }
 }

@@ -1421,3 +1421,6 @@ Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat
 
 ### R312 H06訂正文原典確認（2026-12-12T08:03:35.692+09:00）
 - 開始HEAD abd7df1。Wiley訂正文本文で27→32か月、2020年3月下旬～2022年12月上旬、抄録・結果・考察・図1凡例の4箇所を確認。[R312](../data/audits/R312_H06_CORRECTION_PRIMARY_VERIFICATION.json)。PubMed旧抄録は27のまま。単施設限定、原論文全文・本文引用承認は未了。他24候補と抄録6は残る。Firecrawl残高不足、PMC認証画面、Europe PMC取得不可。QA16/93、採用0、分析STOPPED。
+
+### Issue #20 取得範囲・粒度の照合（2026-12-12T08:04:00.714+09:00／Codex）
+- [範囲照合](../data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json)・[最新QA](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)。前回未対応7件、直接資料14件の実質範囲を記録。H05-5追加1,920座標、暫定55,953。Dot国指定開始・終了各177/177と地方の限定証拠を継承。PASS16/HOLD93、採用0、分析STOPPED。次はH05残年度と不詳自治体、C02-15の2017版接続、直接資料の不足範囲を確認。

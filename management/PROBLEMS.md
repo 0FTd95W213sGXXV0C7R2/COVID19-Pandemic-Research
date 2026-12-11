@@ -745,3 +745,6 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 ### 2026-12-12T07:02:42.684+09:00（Dot／DOT-AUD-20261212-60：P01 三重の事業者要請の法条）
 
 - **三重県の検証表で事業者／利用者の条項が不一致（READY_FOR_VALIDATION）**。[県の後日の検証表](https://www.pref.mie.lg.jp/common/content/000964401.pdf#page=84)は重点区域内飲食店の時短・酒類・カラオケ要請を31条の6第2項と記載。[当時の県対策本部議事録](https://www.pref.mie.lg.jp/common/content/001009562.pdf#page=3)では事業者は第1項、県民の出入りに関する要請は第2項。[6/11の発表](https://www.pref.mie.lg.jp/common/content/000960608.pdf#page=2)でも区域外に移る店舗の根拠が31条の6から24条9項へ移ることを確認。地方の再利用では事業者・利用者を分離。原因未確認、V7の県指定と研究HOLDに変更なし。[監査結果](../data/audits/DOT-AUD-20261212-60_P01_MAY09_TRANSITIONS_RESULT.json)。
+
+### Issue #20 取得範囲・粒度の照合（2026-12-12T08:04:00.714+09:00／Codex）
+- H05-5のJPSRE索引登録失敗を既存T01/T03に関連付け。公開CSVとJPSRE原本SHA-256は一致。受診実人員は24/24一致、公表率の丸め範囲は13/21不適合。不詳自治体除外を同一母集団で確認するまで分母接続HOLD。 [証拠](../data/audits/CODEX_ISSUE20_H05_5_SCOPE_AND_RATE_BRIDGE.json)
