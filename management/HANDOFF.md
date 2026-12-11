@@ -1219,3 +1219,7 @@ Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat
 ## R294：A02-1全国外来患者延数の候補補完（2026-12-11T17:48:31.405+09:00）
 - 本人指示によりCodex基盤修正と独立した研究作業を実施。既存R142の286件とDot-31の2024年病院種別26件を統合し、[候補CSV](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/curated/research_candidates/R294_A02_1_NATIONAL_OUTPATIENT_2017_2024_312_HOLD.csv)312件を保存。[監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/audits/R294_A02_1_312_CANDIDATE_SUPPLEMENT_INTEGRATION_20261211.json)。2017～2024年×3病院区分×13期間、重複・欠落0、年計対月計24/24、総数対種別104/104、2024年Dot原値39/39一致。新規上流取得・独立原典照合0。原本・旧CSVを変更せず、延べ受診と実人数を区別し災害注記を維持。
 - 26件は候補への補完であり全体コーパスの重複排除未実施のため暫定51,243件に加算しない。QA PASS15/HOLD94、正式採用0、分析STOPPED。次回は候補と既存コーパスの座標重複確認、Dotと重複しない地域・系列の不足を優先。Codexの基盤修正には介入しない。
+
+## R295：A02-1統合前重複検証（2026-12-11T17:51:00.477+09:00）
+- [座標別証拠](../data/audits/R295_A02_1_R201_SEMANTIC_OVERLAP_20261211.json)。R201の19ファイル34,088行をblob・件数照合し、A02-1関連2ファイルの全国・暦年/月・病院区分・外来患者延数・人を照合。R294候補312件のうち162件は既存原値一致、150件はR201内未発見、矛盾0。2024年補完26件は全て既存表0004045393に収録済み。候補CSV補完とコーパス追加を区別し26件は加算しない。
+- 後続追加ファイルは今回独立走査していないため150件の全コーパス非重複は未確定。次回はR210以降の追加ファイルを走査し、2017～2020年の非重複候補を原本来歴付きで正規化する。暫定51,243件、PASS15/HOLD94、正式採用0、分析STOPPED。新規原典取得・基盤改修なし。根拠コミット b84f3defa2565f960fe5edf1b12db365fc1ffce4。
