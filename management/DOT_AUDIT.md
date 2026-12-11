@@ -854,3 +854,9 @@
 
 - [事前固定](../data/audits/DOT-AUD-20261212-55_P01_APRIL20_LOCAL_SCOPE_PLAN.json) `f05bdf682c6f52c2c7ac26c7f687368e055d166b`／[結果と公式資料](../data/audits/DOT-AUD-20261212-55_P01_APRIL20_LOCAL_SCOPE_RESULT.json)。N=k=4、100%、確認4、V7国指定との矛盾・判定不能0。地方の当初条件の固有累積10、国指定の開始・終了は各177/177。
 - 20時時短の重点区域は千葉5市・埼玉2市・愛知1市・神奈川3市。区域外は別根拠の21時。愛知の区域外は酒類注文を21時閉店前に終了する相対条件で、固定時刻に変換しない。埼玉の区域外は会見抜粋の20時と公式スライドの21時が相違。会見全体版、当日スライド、県検証資料で21時に統一。研究HOLD維持。
+
+### 2026-12-12T05:02:03.146+09:00（Dot／DOT-AUD-20261212-56：P01 4月20日群の地方措置改訂）
+
+- [事前固定](../data/audits/DOT-AUD-20261212-56_P01_APRIL20_TRANSITIONS_PLAN.json) `becc024fa0a0d87b7eb586f0a9f61bdea3dcbc0a`／[原典・結果](../data/audits/DOT-AUD-20261212-56_P01_APRIL20_TRANSITIONS_RESULT.json)。N=k=4（100%）、対象の地方改訂・切替を4/4確認、V7の国指定との矛盾0、今回の判定不能0。地方切替の固有累積10、地方当初条件10は同じ区間の別軸。国指定の開始・終了は各177/177のまま。
+- 4/24の公表を4/28から適用。[千葉](https://www.pref.chiba.lg.jp/kenfuku/kansenshou/ncov/documents/28kai-siryou.pdf#page=15)は5→12市、[埼玉](https://www.pref.saitama.lg.jp/documents/197568/panel0424.pdf#page=1)は2→15市町（追加13、ふじみ野市を含む）、[神奈川](https://www.pref.kanagawa.jp/documents/59216/210424kaigishiryou.pdf#page=49)は3→9市。重点区域は全て20時閉店・酒類終日自粛。区域外は21時閉店だが、千葉は酒類11～20時、埼玉は原則終日自粛（単独・同居家族のみを除く）、神奈川は提供本数・時間等の制限。
+- [愛知](https://www.pref.aichi.jp/site/covid19-aichi/covid19-aichi1.html)は4/27に集団飲酒対策等を改訂したが、[県検証の飲食店欄](https://www.pref.aichi.jp/uploaded/attachment/575334.pdf#page=54)では5/11まで名古屋市20時・酒類19時、市外は21時・相対的な注文停止。5/12に[全県緊急事態措置](https://www.pref.aichi.jp/uploaded/life/425811_1909163_misc.pdf#page=2)へ切替。酒類・カラオケ継続なら休業、それらを取り止める該当店は20時まで。V7・HOLD・正式採用・分析状態は変更なし。
