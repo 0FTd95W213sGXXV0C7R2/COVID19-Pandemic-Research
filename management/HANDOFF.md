@@ -1248,3 +1248,6 @@ Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat
 
 ### 109項目・基盤統合の追跡（2026-12-11T18:30:48+09:00 JST／Codex）
 - 開始HEAD c61b271。[横断索引](../data/audits/CODEX_109_CROSS_EVIDENCE_INDEX_20261211.json)の後続証拠候補・未割当と項目別保留条件を起点に、取得済み原本を優先して条件別に再判定する。基盤は固定候補21d4f78、現本番dpl_5UU7vNYtShwBez5gwR4dsQebMtXZ。R277前提確実化後に同一R293復旧IDで確認。共通台帳・原本・採用状態は維持。
+
+### 2026-12-11T18:31:57.071+09:00（Dot／DOT-AUD-20261211-35：C04-9 2017年の当初公表確報）
+- [2017年確報の原本・照合](../data/audits/DOT-AUD-20261211-35_C04_9_2017_RELEASE_RESULT.json)を保存。2018年証拠と合わせて当初公表値の取得は完了したため再取得しない。次工程は未丸めの算出基準・版別の改訂説明が見つかった場合だけ進め、他の実行可能な高優先度項目と並行。統計API原バイト監査、既存Codex本番ゲート、正式採用0は変更なし。
