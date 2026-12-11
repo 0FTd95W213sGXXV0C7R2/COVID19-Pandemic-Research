@@ -587,3 +587,9 @@ DOT-AUD-40の248追加を確認、R225の712/960記述を訂正。9入力から[
 ### 2026-12-11T14:31:24.030+09:00（Dot／T01・T03 本番所有者索引のソース照合）
 - [証拠](../data/audits/DOT-T03-PROD-OWNER-INDEX-SOURCE-20261211.json)。本番 `dpl_5UU7vNYtShwBez5gwR4dsQebMtXZ` の配布元ファイル `src/lib/v20-owner-original-index.mjs`（UID `a3c44167432053a9e00467db6bcb9fd3fd98fdc3`）を所有者権限で読み取り。開発V1とファイル版は異なるが、**本番ソースの読めた範囲にもV1索引と `limit=64_000` 宣言がある**。ZIP子部品はe-Stat検索用キーを生成しない分岐も確認。原本・来歴SHAは保持する構造で、子部品の物理保存失敗とは別。
 - 応答は途中省略。実際の索引シリアライズサイズ・容量チェック到達有無・6/7障害の原因・来歴付き子部品の通常検索可否はこの確認だけでは未確定。109件を容量超過の証明にしない。次回は本番エラーの非機密な分類/カウンタ、開発候補との混在読戻し・切戻し検証を優先。修復API再試行、配備、研究取得ジョブの停止・追加なし。HOLD維持。
+
+
+### T01/T03：R277 旧V1への切戻しでV2原本が不可視／シャード欠落で後続が不可視となる問題（2026-12-11T15:33:55.228+09:00／研究チャット、HOLD）
+- [R277監査証拠](../data/audits/R277_OWNER_INDEX_ROLLBACK_SHARD_GAP_AND_LEGACY_TESTS_20261211.json)、[基盤PR #43修正](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/43#issuecomment-7612242836)。既存`fix/v20-xlsx-xml-m11-20261207`の**実際の旧V1リーダーを固定テスト化**し、新V2シャードにのみ登録した同一オーナーの1件について検証した。新V2 readerは当該記録を読めるが、旧V1専用readerは検索0件・取得ジョブ`ACQUISITION_CONFIRMATION_REQUIRED`で復元できない。原本V2シャード自体は未消失。**V2書込み開始後に旧V1リーダーへ戻すことは危険な切戻し**。ロールバックは書込み停止とV2対応の読み取り専用版による全レコード可視性・来歴確認を必須とする（[手順](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/research/r275-owner-index-v2-overflow-20261211/docs/v20-owner-index-v2-rollback-r277.md)）。
+- V2の`readShards`旧実装は途中シャードが無い場合に最初の空スロットで走査をやめるため、後続シャードを沈黙のまま無視するリスク。**後続シャードありの空隙は`ORIGINAL_INDEX_SHARD_GAP`、シャードJSON 60000B超は`ORIGINAL_INDEX_INVALID`でfail-closed**へ変更し、双方に検索・復旧・登録の安全側拒否試験を追加。元オブジェクト上書きなし（Node22専用テスト9/9 PASS）。既存V1索引の保存・内容は変更しない。
+- 実JPSREは登録索引109件で`indexedScanComplete=true`、ただし登録済範囲限定の証拠。ZIP子XML索引6/7失敗の根本原因・実V1 JSONのバイト数はなおUNKNOWN。旧版切戻し検証は模擬所有者ストアであり**実本番の切戻し、索引修復、Landlock障害解決は行っていない**。最新GitHub Actions `48728966972`はrunner_id=0、steps=0、2秒でfailure。既存8件と後修正9件は別々のソース時点で実行、最終同一HEAD全suite成功未認定。**PR #43はdraft、merge=0、deploy=0**。T01/T03 HOLDを維持。
