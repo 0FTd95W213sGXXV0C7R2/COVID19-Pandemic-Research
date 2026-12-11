@@ -1,0 +1,70 @@
+{
+  "id": "DOT-AUD-20261211-36",
+  "base": "5d352d54c05ded98013e670d3952dce5b57860ac",
+  "start_jst": "2026-12-11T18:59:08.000+09:00",
+  "item": "C05-4",
+  "method": "Targeted boundary census, not random; compare 004 annual national mean disposable household income for 2017 and 2018 income years to contemporary MHLW summary table, if both vintages available. Also classify the definition impact on codes 004–006 and keep separate from poverty indicators.",
+  "N": 2,
+  "k": 2,
+  "scope": "national; all households; 万円; income year 2017 and 2018, separately published in 2018 and 2019 surveys, not report years",
+  "stored_path": "data/processed/C05_4_INCOME_2017_2024_R172.csv",
+  "stored_blob": "b225ecb307439b5e1ef2e5ff95eb85fbdd759e1d",
+  "end_jst": "2026-12-11T18:59:41.698+09:00",
+  "plan_commit": "f2aae450f3af2012d6ec2201eae130548fc94a3d",
+  "numeric_audit": {
+    "N": 2,
+    "k": 2,
+    "fraction": 1,
+    "matched": 2,
+    "mismatch": 0,
+    "indeterminate": 0,
+    "records": [
+      {
+        "income_year": 2017,
+        "survey_year": 2018,
+        "code": "004",
+        "scope": "全国、全世帯、1世帯当たり平均可処分所得金額",
+        "unit": "万円",
+        "contemporary_summary": "421.3",
+        "saved_value": "421.3",
+        "retrospective_source_row": 51,
+        "retrospective_source_col": 5,
+        "url": "https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa18/dl/10.pdf#page=16",
+        "table": 2
+      },
+      {
+        "income_year": 2018,
+        "survey_year": 2019,
+        "code": "004",
+        "scope": "全国、全世帯、1世帯当たり平均可処分所得金額",
+        "unit": "万円",
+        "contemporary_summary": "417.7",
+        "saved_value": "417.7",
+        "retrospective_source_row": 52,
+        "retrospective_source_col": 5,
+        "url": "https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa19/dl/06.pdf#page=2",
+        "table": 2
+      }
+    ],
+    "method": "retrospective stored CSV vs independent public dissemination of then-current survey values; these are not independent samples"
+  },
+  "definition": {
+    "mhlw_glossary": "https://www.mhlw.go.jp/toukei/list/dl/20-21-yougo_r4.pdf#page=13",
+    "contemporary_errata": "https://www.mhlw.go.jp/toukei/list/dl/20_21_r021222_seigo.pdf#page=3",
+    "estat_metadata": "https://www.e-stat.go.jp/dbview?sid=0002042783",
+    "old": "Through income year 2017 deduct income/resident tax, social insurance and fixed asset tax.",
+    "new": "From income year 2018 official definition includes fixed asset/city planning tax and automobile taxes, along with income/resident tax and social insurance.",
+    "oecd_distinction": "The OECD new-standard treatment in the poverty-distribution tables is separately stated in the erratum and includes pension contributions and remittances; do not automatically assign that entire deduction rule to C05-4 Table 1 codes. The footnote on the method boundary is not a bridge series.",
+    "decisions": {
+      "codes_004_to_006": "mark structural break; no direct 2017-to-2018 change, pooled cross-break estimate, or fixed conversion until same-definition series is found; verified numeric comparison only for 004",
+      "codes_001_to_003": "not subject to this specific disposable-income deduction change; this does not certify their full time-series comparability",
+      "income_year_2019": "not surveyed in 2020; original marker, no interpolation or zero"
+    }
+  },
+  "quality": "HOLD",
+  "adoption": 0,
+  "analysis": "STOPPED",
+  "increment_to_corpus": 0,
+  "api_calls_for_acquisition": 0,
+  "production_changes": 0
+}

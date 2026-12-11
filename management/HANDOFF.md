@@ -1256,3 +1256,6 @@ Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat
 ### 後続監査証拠の統合（2026-12-11T18:41:30+09:00 JST／Codex）
 
 - 起点HEAD 8c819ca、Batch01の13件はblob同一を照合し再判断を省略。次は残79件を公式表・原本対応で照合し、候補があっても全項目QAを昇格させない。優先3件の次作業は監査JSONを参照。 [監査記録](../data/audits/CODEX_FOLLOWUP_EVIDENCE_INTEGRATION_20261211.json)
+
+### 2026-12-11T18:59:41.698+09:00（Dot／DOT-AUD-20261211-36：C05-4 可処分所得の算定境界）
+- [C05-4の境界監査](../data/audits/DOT-AUD-20261211-36_C05_4_DEFINITION_RESULT.json)は保存版の004について当年の厚労省公表値2/2を確認。2017→2018の変化は定義が異なり解釈しない。005/006の境界値は今回直接照合していない。※同一定義の橋渡し系列が見つからない限り、可処分所得の境界越し比較はHOLD。旧2年の再取得は不要。次は他の優先取得・未監査範囲へ。JPSRE基盤・暫定数・正式採否・独自分析停止不変。
