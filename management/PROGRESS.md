@@ -701,3 +701,6 @@ Existing 144-month Dot full verification and R291 112-month sample not repeated.
 
 ### R303 論文証拠対応・Codex受領準備（2026-12-11T23:59:30.392+09:00）
 - 109項目の論文参照候補と旧7条件、凍結文献37行の利用制限、成果受領8検査を別層で保存。[R303](../data/audits/R303_THESIS_EVIDENCE_AND_RECEIPT_PLAN_20261211.json)。書誌38件との件数差は未照合、旧条件の再認証なし。Codexと重複する取得・QAなし。暫定53,361、QA16/93、正式採用0、分析STOPPED。次は書誌差分確認、倫理評価・交絡・図表仕様の準備。論文本文はユーザー執筆。
+
+### R304 書誌差分・評価設計（2026-12-12T00:02:01.843+09:00）
+- 開始HEAD 1ca91d0、並行更新検知後937866bへ再取得。37主張と38書誌のID/DOI一致37、差分H06訂正1。交絡6群、倫理11軸、図表4種の設計候補を保存。[R304](../data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json)。原典訂正内容未再確認、分析・採用・QA変更なし。次はCodex成果差分の受領確認と設計の項目別適用。研究本文はユーザー執筆。
