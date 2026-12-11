@@ -1,0 +1,298 @@
+{
+  "audit_id": "R289_C04_ROUNDING_BOUND_C05_PUBLISHER_2025_FOUR_INDICATORS",
+  "recorded_at_jst": "2026-12-11T16:55:49.761+09:00",
+  "repository": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+  "branch": "research/acquisition-qa-r142",
+  "priority": "Research-source semantics QA, not engine engineering",
+  "github_sources": [
+    {
+      "path": "data/audits/R287_C04_9_REVISED_ANNUAL_VS_MONTHLY_MEAN_13Y_20261211.json",
+      "git_blob_sha": "4c49553ca3a108c493daaaae490006e354d6dc97"
+    },
+    {
+      "path": "data/curated/research_candidates/R288_C05_4_INCOME_2017_2024_2025SURVEY_HOLD.csv",
+      "git_blob_sha": "bf05c72ab188cacd29727aa66af84c12c6a20254"
+    },
+    {
+      "path": "data/audits/C05_4_INCOME_API_20261207.json",
+      "git_blob_sha": "31c218e75e93bf65ed8a8e029e6092713035223a"
+    },
+    {
+      "path": "data/audits/DOT_R286_PUBLISHER_CORROBORATION_20261211.json",
+      "git_blob_sha": "5f85840664b12a6a902af1f8949cd56f19d684af"
+    }
+  ],
+  "public_official_sources": {
+    "C04_official_definition_html": "https://www.stat.go.jp/data/mbss/yougo.html",
+    "C04_evidence_section": "利用上の注意: 四半期と年間値は月間値の四捨五入前の平均を四捨五入; year/month totals are independently published; 2025 January survey transition; retrospective re-adjustment, tax inclusion corrections and sample changes",
+    "C05_2025_survey_publisher_page": "https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/",
+    "C05_2025_publisher_official_pdf": "https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/dl/06.pdf",
+    "C05_PDF_inspected_page_zero_based": 4,
+    "C05_PDF_printed_page": 30,
+    "C05_table": "第５表 各種世帯別にみた所得の状況; 2025（令和７）年調査; 全世帯 column"
+  },
+  "C04_rounding_theory": {
+    "definition": "For a value displayed in units of 1 million yen after nearest integer rounding, each published monthly value differs from the underlying monthly value by at most 0.5. Their simple annual mean differs from the mean of the underlying monthly values by at most 0.5. A published annual figure rounded from that unrounded mean differs by at most 0.5. Consequently |mean(published monthly) - published annual| ≤ 1.0 (published unit), assuming both tables use the same 12 underlying unrounded monthly values and methodology.",
+    "necessary_condition_not_sufficient": true,
+    "strict_limit_in_million_yen": 1,
+    "all13_r287_compared": 13,
+    "difference_within_rounding_bound": 4,
+    "exceed_bound_and_require_other_explanation": 9,
+    "exceed_years": [
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "within_years": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "observations": [
+      {
+        "year": 2013,
+        "published_annual_value": "1733415",
+        "published_annual_table": "0004024069",
+        "month_table": "0004024060",
+        "monthly_observation_count": 12,
+        "arithmetic_average_published_monthly": 1733371.6666666667,
+        "average_minus_published_annual": -43.333333,
+        "absolute_difference": 43.333333,
+        "strictly_exceeds_theoretical_rounding_only_limit": true,
+        "disposition": "PUBLISHED_AVERAGE_DISCREPANCY_NOT_ATTRIBUTABLE_TO_ROUNDING_ALONE"
+      },
+      {
+        "year": 2014,
+        "published_annual_value": "1747977",
+        "published_annual_table": "0004024069",
+        "month_table": "0004024060",
+        "monthly_observation_count": 12,
+        "arithmetic_average_published_monthly": 1747898.3333333333,
+        "average_minus_published_annual": -78.666667,
+        "absolute_difference": 78.666667,
+        "strictly_exceeds_theoretical_rounding_only_limit": true,
+        "disposition": "PUBLISHED_AVERAGE_DISCREPANCY_NOT_ATTRIBUTABLE_TO_ROUNDING_ALONE"
+      },
+      {
+        "year": 2015,
+        "published_annual_value": "1792036",
+        "published_annual_table": "0004024069",
+        "month_table": "0004024060",
+        "monthly_observation_count": 12,
+        "arithmetic_average_published_monthly": 1792004.5,
+        "average_minus_published_annual": -31.5,
+        "absolute_difference": 31.5,
+        "strictly_exceeds_theoretical_rounding_only_limit": true,
+        "disposition": "PUBLISHED_AVERAGE_DISCREPANCY_NOT_ATTRIBUTABLE_TO_ROUNDING_ALONE"
+      },
+      {
+        "year": 2016,
+        "published_annual_value": "1799254",
+        "published_annual_table": "0004024069",
+        "month_table": "0004024060",
+        "monthly_observation_count": 12,
+        "arithmetic_average_published_monthly": 1799251.8333333333,
+        "average_minus_published_annual": -2.166667,
+        "absolute_difference": 2.166667,
+        "strictly_exceeds_theoretical_rounding_only_limit": true,
+        "disposition": "PUBLISHED_AVERAGE_DISCREPANCY_NOT_ATTRIBUTABLE_TO_ROUNDING_ALONE"
+      },
+      {
+        "year": 2017,
+        "published_annual_value": "1812731",
+        "published_annual_table": "0004024069",
+        "month_table": "0004024060",
+        "monthly_observation_count": 12,
+        "arithmetic_average_published_monthly": 1812728.75,
+        "average_minus_published_annual": -2.25,
+        "absolute_difference": 2.25,
+        "strictly_exceeds_theoretical_rounding_only_limit": true,
+        "disposition": "PUBLISHED_AVERAGE_DISCREPANCY_NOT_ATTRIBUTABLE_TO_ROUNDING_ALONE"
+      },
+      {
+        "year": 2018,
+        "published_annual_value": "1808839",
+        "published_annual_table": "0004024069",
+        "month_table": "0004024060",
+        "monthly_observation_count": 12,
+        "arithmetic_average_published_monthly": 1808836.9166666667,
+        "average_minus_published_annual": -2.083333,
+        "absolute_difference": 2.083333,
+        "strictly_exceeds_theoretical_rounding_only_limit": true,
+        "disposition": "PUBLISHED_AVERAGE_DISCREPANCY_NOT_ATTRIBUTABLE_TO_ROUNDING_ALONE"
+      },
+      {
+        "year": 2019,
+        "published_annual_value": "1775179",
+        "published_annual_table": "0004024069",
+        "month_table": "0004024060",
+        "monthly_observation_count": 12,
+        "arithmetic_average_published_monthly": 1775177.0833333333,
+        "average_minus_published_annual": -1.916667,
+        "absolute_difference": 1.916667,
+        "strictly_exceeds_theoretical_rounding_only_limit": true,
+        "disposition": "PUBLISHED_AVERAGE_DISCREPANCY_NOT_ATTRIBUTABLE_TO_ROUNDING_ALONE"
+      },
+      {
+        "year": 2020,
+        "published_annual_value": "1292831",
+        "published_annual_table": "0004024069",
+        "month_table": "0004024060",
+        "monthly_observation_count": 12,
+        "arithmetic_average_published_monthly": 1292829.75,
+        "average_minus_published_annual": -1.25,
+        "absolute_difference": 1.25,
+        "strictly_exceeds_theoretical_rounding_only_limit": true,
+        "disposition": "PUBLISHED_AVERAGE_DISCREPANCY_NOT_ATTRIBUTABLE_TO_ROUNDING_ALONE"
+      },
+      {
+        "year": 2021,
+        "published_annual_value": "1080189",
+        "published_annual_table": "0004024069",
+        "month_table": "0004024060",
+        "monthly_observation_count": 12,
+        "arithmetic_average_published_monthly": 1080187.9166666667,
+        "average_minus_published_annual": -1.083333,
+        "absolute_difference": 1.083333,
+        "strictly_exceeds_theoretical_rounding_only_limit": true,
+        "disposition": "PUBLISHED_AVERAGE_DISCREPANCY_NOT_ATTRIBUTABLE_TO_ROUNDING_ALONE"
+      },
+      {
+        "year": 2022,
+        "published_annual_value": "1228193",
+        "published_annual_table": "0004024069",
+        "month_table": "0004024060",
+        "monthly_observation_count": 12,
+        "arithmetic_average_published_monthly": 1228192.5833333333,
+        "average_minus_published_annual": -0.416667,
+        "absolute_difference": 0.416667,
+        "strictly_exceeds_theoretical_rounding_only_limit": false,
+        "disposition": "PUBLISHED_AVERAGE_DIFFERENCE_WITHIN_ROUNDING_BOUND_CANNOT_PROVE_CAUSE"
+      },
+      {
+        "year": 2023,
+        "published_annual_value": "1433886",
+        "published_annual_table": "0004024069",
+        "month_table": "0004024060",
+        "monthly_observation_count": 12,
+        "arithmetic_average_published_monthly": 1433885.75,
+        "average_minus_published_annual": -0.25,
+        "absolute_difference": 0.25,
+        "strictly_exceeds_theoretical_rounding_only_limit": false,
+        "disposition": "PUBLISHED_AVERAGE_DIFFERENCE_WITHIN_ROUNDING_BOUND_CANNOT_PROVE_CAUSE"
+      },
+      {
+        "year": 2024,
+        "published_annual_value": "1502829",
+        "published_annual_table": "0004024069",
+        "month_table": "0004024060",
+        "monthly_observation_count": 12,
+        "arithmetic_average_published_monthly": 1502828.6666666667,
+        "average_minus_published_annual": -0.333333,
+        "absolute_difference": 0.333333,
+        "strictly_exceeds_theoretical_rounding_only_limit": false,
+        "disposition": "PUBLISHED_AVERAGE_DIFFERENCE_WITHIN_ROUNDING_BOUND_CANNOT_PROVE_CAUSE"
+      },
+      {
+        "year": 2025,
+        "published_annual_value": "1629957",
+        "published_annual_table": "0004024069",
+        "month_table": "0004024060",
+        "monthly_observation_count": 12,
+        "arithmetic_average_published_monthly": 1629956.5,
+        "average_minus_published_annual": -0.5,
+        "absolute_difference": 0.5,
+        "strictly_exceeds_theoretical_rounding_only_limit": false,
+        "disposition": "PUBLISHED_AVERAGE_DIFFERENCE_WITHIN_ROUNDING_BOUND_CANNOT_PROVE_CAUSE"
+      }
+    ],
+    "interpretation": "2013-2021 cannot be explained by simple presentation rounding *alone* if the underlying monthly numbers are common. Potential annual/monthly update, vintage, estimation differences not demonstrated; do not infer which without release-note evidence. 2022-2025 are merely consistent with rounding, not proven caused by rounding.",
+    "quality": "ROUNDING_BOUND_REASON_IDENTIFIED_ONLY_FOR_EXPECTED_SMALL_DIFFERENCES; 9 YEARS DIFFERENT_COHERENCE_GATE_HOLD"
+  },
+  "C05_publisher_pdf_validation": {
+    "scope": "2025 published table 5 (all households) 2024 income-year indicators, direct image inspection of publisher PDF, compared against 2025-vintage CSV R288 archived candidate literals",
+    "verified_indicators": [
+      {
+        "indicator_code": "001",
+        "pdf_published_label": "１世帯当たり平均所得金額",
+        "pdf_2025_total_household_value": "575.2",
+        "source_row": 58,
+        "source_column": 2,
+        "matched_against_preexisting_GitHub_R288": true,
+        "source_published_page_number": 30,
+        "source_pdf_zero_index_page": 4
+      },
+      {
+        "indicator_code": "002",
+        "pdf_published_label": "世帯人員１人当たり平均所得金額",
+        "pdf_2025_total_household_value": "259.2",
+        "source_row": 58,
+        "source_column": 3,
+        "matched_against_preexisting_GitHub_R288": true,
+        "source_published_page_number": 30,
+        "source_pdf_zero_index_page": 4
+      },
+      {
+        "indicator_code": "004",
+        "pdf_published_label": "１世帯当たり平均可処分所得金額",
+        "pdf_2025_total_household_value": "439.4",
+        "source_row": 58,
+        "source_column": 5,
+        "matched_against_preexisting_GitHub_R288": true,
+        "source_published_page_number": 30,
+        "source_pdf_zero_index_page": 4
+      },
+      {
+        "indicator_code": "007",
+        "pdf_published_label": "有業人員１人当たり平均稼働所得金額",
+        "pdf_2025_total_household_value": "356.1",
+        "source_row": 58,
+        "source_column": 8,
+        "matched_against_preexisting_GitHub_R288": true,
+        "source_published_page_number": 30,
+        "source_pdf_zero_index_page": 4
+      }
+    ],
+    "verified_count": 4,
+    "total_candidate_indicator_codes": 9,
+    "remaining_unverified_indicator_codes": [
+      "003",
+      "005",
+      "006",
+      "008",
+      "009"
+    ],
+    "publisher_pdf_source_is_independent_publication_form_not_independent_microdata": true,
+    "source_label_status": "VERIFIED_ONLY_FOUR_CODES_FOR_YEAR2024",
+    "year2019_structural_missing_preserved": true,
+    "year2018_disposable_income_method_change_before_after_comparison": "HOLD",
+    "other_years_full_nine_codes_independently_verified": false,
+    "independent_publication_numeric_match": 4
+  },
+  "research_state": {
+    "items": 109,
+    "QA_PASS": 15,
+    "QA_HOLD": 94,
+    "formal_adoption": 0,
+    "independent_statistical_analysis": "STOPPED",
+    "new_observations": 0,
+    "provisional_corpus_cumulative_unchanged": 51243
+  },
+  "limitations": [
+    "No official methodology page identifies which specific source revision accounts for 2013-2021 annual/monthly discrepancy. Statistical values are not corrected or replaced.",
+    "The 2025 summary PDF table 5 publishes four, not all nine, requested indicator names in a directly comparable all-household row. Cross-vintage labels for the other five are still not independently certified.",
+    "Historical source data are copied neither corrected nor aggregated; per-user thesis decisions and independent statistical modeling remain unperformed."
+  ],
+  "next": [
+    "Investigate source-specific C04 annual/monthly tables 2013-2021 year revisions, selected sample release notices and retrospective bridge notes, before claiming compatibility.",
+    "Retrieve 2025 original annual income spreadsheet table headers to certify indicator codes 003,005,006,008,009, with timestamp and unit checks; do not infer from older API headers.",
+    "Retain 0 official dataset adoption and STOPPED unless user authorizes final adoption and the individual seven-condition QA passes."
+  ]
+}
