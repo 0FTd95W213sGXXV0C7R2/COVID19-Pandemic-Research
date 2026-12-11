@@ -844,3 +844,8 @@
 
 - [事前固定](../data/audits/DOT-AUD-20261212-53_P01_APRIL12_LOCAL_SCOPE_PLAN.json) `f96a989f8623544cfecb3025f29ea00306cbffc0`／[結果と原典](../data/audits/DOT-AUD-20261212-53_P01_APRIL12_LOCAL_SCOPE_RESULT.json)。N=k=3（100%）、3/3確認、国指定との矛盾・判定不能0。初回地方適用の固有累積6府県区間。国の開始・終了は各177/177のまま。
 - [京都府](https://www.pref.kyoto.jp/kikikanri/news/corona_210409taiou.html)は京都市が20時（酒類19時）、山城・乙訓15市町村は別根拠で21時（酒類20時半）。[東京都](https://www.bousai.metro.tokyo.lg.jp/_res/projects/default_project/_page_/001/013/609/20210409.pdf#page=2)は23区・6市で20時（酒類19時）、区域外は別根拠で21時（酒類20時）。[沖縄県](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/317/0410taishohoshin.pdf#page=1)は指定9市と区域外どちらも20時（酒類19時）だが法的根拠が異なる。対象業種・例外と当初予定終期も分離して保存。原典ファイルの独立SHA未実施、V7・研究HOLDは変更なし。
+
+### 2026-12-12T04:02:51.026+09:00（Dot／DOT-AUD-20261212-54：P01 4月12日群の地方措置改訂・切替）
+
+- [事前固定](../data/audits/DOT-AUD-20261212-54_P01_APRIL12_TRANSITIONS_PLAN.json) `7f1ff898b970d254a5afc58b95753845df7cf8f9`／[資料と結果](../data/audits/DOT-AUD-20261212-54_P01_APRIL12_TRANSITIONS_RESULT.json)。N=k=3（100%）、3/3、国指定との矛盾0、今回の暦日境界の判定不能0。地方切替の固有累積6、国の開始・終了各177/177は別集計。
+- [東京](https://www.bousai.metro.tokyo.lg.jp/taisaku/saigai/1000036/1030669/1007617/1013654.html)・[京都](https://www.pref.kyoto.jp/kikikanri/news/corona_210423taiou.html)は重点措置最終日4/24、4/25 00:00に全域の緊急事態措置へ切替。対象飲食店は酒類・カラオケ提供により休業／20時までの時短を区分。[沖縄](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/364/0510yaisyohoshisyusei.pdf#page=5)は4/24宮古島市、5/1に5町、5/12に石垣市。決定日と適用日を別欄で保存。予定5/31に対し実施5/22までで、[5/23に県全域の緊急事態措置](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/363/0521taishohoshin.pdf#page=5)。重点措置の時短自体は県内全域で、法的根拠のみ区域区分あり。V7とHOLDは変更せず。
