@@ -1293,3 +1293,7 @@ Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat
 ### P0の原典照合（2026-12-11T23:23:47+09:00 JST）
 
 - 起点ba4733f。C04-4のPASSは取得・原値QAの範囲限定。H05-5地域分母の別表を確認。E00-8地域と報告日定義の監査を別層で実施。対象外P0とP1の原値監査は未実施。 [C04-4判定](../data/audits/CODEX_P0_C04_4_SEVEN_CONDITIONS_20261211.json)
+
+
+### 研究側候補構造検査（2026-12-11T23:26:09.485+09:00）
+- A02-1候補640の構造検査済み。次は最新統合マニフェストとDot重複監査のblob対応を確認し、担当競合がない場合のみ未統合座標を追加。P0残15項目の原典照合は別途継続。今回原典再照合なし。 [監査記録](../data/audits/RESEARCH_A02_1_CITY_CANDIDATE_STRUCTURE_20261211.json)
