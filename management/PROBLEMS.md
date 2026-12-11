@@ -737,3 +737,7 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 ### 2026-12-12T05:31:03.811+09:00（Dot／DOT-AUD-20261212-57：P01関連資料の適用日誤記）
 
 - **P01／松山市の時短協力金第4弾・日付誤記（READY_FOR_VALIDATION、資料再利用時に確認）**。[5/18告知の算出区分B](https://www.city.matsuyama.ehime.jp/hodo/r3/202105/kyouryokukin4.html)は4/24開始。[市の公式訂正](https://www.city.matsuyama.ehime.jp/hodo/r3/202105/kyouryokukin4teisei.html)では4/25開始、Aは4/22～24。県当初要請でも重点措置は4/25開始。両記載をそのまま使うと4/24が区分重複する。V7 P116は当初から4/25で変更不要。市の誤記経緯と実際の支払いへの波及は未確認。再利用時は訂正版でA・Bの重複なしを確認し、協力金申請期間を飲食店措置の期間と同一視しない。
+
+### 2026-12-12T06:02:22.440+09:00（Dot／DOT-AUD-20261212-58：P01・松山市の重点措置前3日）
+
+- **松山市4/22–24の酒類時刻、県資料間の不一致（READY_FOR_VALIDATION）**。[県振り返り](https://www.pref.ehime.jp/uploaded/attachment/110358.pdf#page=147)は20:30、[当時の県説明資料](https://www.pref.ehime.jp/uploaded/attachment/92953.pdf#page=16)と[松山市告知](https://www.city.matsuyama.ehime.jp/hodo/r3/202104/jitannyousei.html)は11～19時。対象は閉店20時の4/22–24。20:30は直前の別要請とも同じだが誤記原因は未確認。加えて[5月延長時の概要](https://www.pref.ehime.jp/uploaded/attachment/91779.pdf#page=4)に全期間4/22以降と31条の6第1項が併記されるが、当時の県資料と[県振り返り本文](https://www.pref.ehime.jp/uploaded/attachment/110358.pdf#page=145)で4/22–24は24条9項、31条の6第1項は4/25以降と再確認。[補足根拠](../data/audits/DOT-AUD-20261212-58_P01_EHIME_TRANSITIONS_RESULT.json)。V7に該当の地方時刻・法条欄はなく変更不要。地方別表に再利用する場合は19時・24条9項を根拠付きで使用し、他期間へ波及させない。前回の市協力金日付誤記とは別。
