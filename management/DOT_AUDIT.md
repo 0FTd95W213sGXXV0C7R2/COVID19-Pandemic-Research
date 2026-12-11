@@ -896,3 +896,9 @@
 - [固定計画](../data/audits/DOT-AUD-20261212-62_P01_MAY12_TRANSITIONS_PLAN.json) `206f73477f15903db56f1aee0fbb6fc5b41d4e7a`／[原典・結果](../data/audits/DOT-AUD-20261212-62_P01_MAY12_TRANSITIONS_RESULT.json)。地方事業者要請の改訂・移行 N=k=2、100%、V7切替2/2一致、不一致・判定不能0。地方改訂の固有累積16（当初15・国指定の開始／終了各177と別）。
 - [愛知県](https://www.pref.aichi.jp/uploaded/life/425811_1909180_misc.pdf#page=3)：6月20日まで県全域の緊急措置、6/21から重点14市町は20時閉店、条件付き酒類19時まで。区域外は21時まで、酒類の注文停止は閉店に間に合うよう設定し、固定20時ではない。[7/3の改訂](https://www.pref.aichi.jp/uploaded/life/425811_1909187_misc.pdf#page=1)で名古屋・豊橋・蒲郡・小牧の4市に変更。
 - [福岡県](https://www.pref.fukuoka.lg.jp/uploaded/attachment/192225.pdf#page=5)：6月20日まで全県の緊急措置。6/21から北九州・福岡・久留米は20時閉店・酒類19時注文停止、その他は21時閉店・酒類20時注文停止。酒類のステッカー・4人以下等の条件は両区域共通。HOLD・正式採用変更なし。
+
+### 2026-12-12T08:30:05.762+09:00（Dot／DOT-AUD-20261212-63：P01 岡山・広島の5月16日緊急措置初版）
+
+- [固定計画](../data/audits/DOT-AUD-20261212-63_P01_MAY16_EMERGENCY_LOCAL_SCOPE_PLAN.json) `b39a3a2fe806e0315d17398eab041a6b58807b4e`／[照合結果](../data/audits/DOT-AUD-20261212-63_P01_MAY16_EMERGENCY_LOCAL_SCOPE_RESULT.json)。新規照合 N=k=2、100%、V7の県指定・開始日2/2一致、不一致・判定不能0。北海道はDOT60の検証再利用（重複計上なし）。地方の新規当初固有累積17、改訂16、国指定開始・終了各177とは別。
+- [岡山](https://www.pref.okayama.jp/uploaded/attachment/328673.pdf#page=2)：5/16から県全域で、法45条2項の休業又は酒類・カラオケをやめて20時閉店。夜間滞在型施設の時短除外と酒類等の停止を分離。岡山・倉敷の5/14～15は別の地方要請。
+- [広島](https://www.pref.hiroshima.lg.jp/uploaded/attachment/436983.pdf#page=7)：5/16から県全域で、対象店は原則休業又は酒類・カラオケ停止＋20時閉店。広島市中心部5/12～15の酒類19時の別要請と区別。5/15版では6/1時短予定だったが[後続版](https://www.pref.hiroshima.lg.jp/uploaded/attachment/438597.pdf#page=7)は同日も休業又は酒類等停止の条件を継続。協力金期間と国指定は別。HOLD維持。
