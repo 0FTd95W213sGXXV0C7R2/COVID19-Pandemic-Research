@@ -716,3 +716,6 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 ### 後続監査証拠の統合（2026-12-11T18:41:30+09:00 JST／Codex）
 
 - C04-9の年次公表版接続、C05-4の算定変更・系列比較、A02-1の都市再掲範囲が残る。項目対応が未確定の79ファイルと、参照候補の条件別裏付けは要確認。基盤障害は変更なし。 [監査記録](../data/audits/CODEX_FOLLOWUP_EVIDENCE_INTEGRATION_20261211.json)
+
+### 2026-12-11T20:30:42.264+09:00（Dot／DOT-AUD-20261211-39：R293の既保存2024・2025確報XLSX）
+- T01/T03：残る2件は[所有者認証での保存原本読戻しと独立SHA-256](../data/audits/DOT-AUD-20261211-39_R293_2024_2025_XLSX_RESULT.json)に成功。索引や解析基盤の修復ではない。PR #43はドラフトのまま、R277ゲート・同じ復旧IDによる索引/重複検証は未了。書込み・原典再取得・配備は0。C04-9は研究HOLD。
