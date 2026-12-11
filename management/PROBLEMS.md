@@ -617,3 +617,9 @@ DOT-AUD-40の248追加を確認、R225の712/960記述を訂正。9入力から[
 - [R282監査](../data/audits/R282_NODE22_COMMITTED_INDEX_REGRESSION_10_OF_10_20261211.json)。PR #43確定HEAD`d7c20b1aeba431d2e0ee574bd1c550b426cfed6fd3890c9d76bad6dccbacca6c`のコミット済みV1/V2索引回帰テスト10件は**Node v22.24.0実体で10/10 PASS**（`cmd_e92e271420ee4c42a2de56062737`）。R281保存後容量境界修正に対するGitHubテストファイルの実行確認を獲得。ただしモックの所有者ストアのため本番修復・永続CAS・混在版ロールバックの認定はしない。
 - 7ファイル拡張は`37 tests / pass29 / fail8`で未通過（`cmd_a578dffe07054ad7bda42c9306f2`）。隔離ファイルセットのworker不足による`XLSX_WORKER_FAILED`を確認、完全転送後の再試行はSandbox停止で未確認。対象コードに対する8つの確定不具合とはせず、**同一HEAD 7ファイル・完全suiteのリリース受入れを継続HOLD**。
 - CIの0ステップ障害、実稼働V1索引サイズ、保存原本の索引不在・6/7子XML修復失敗、元ExcelのLOCAL_LANDLOCK、実永続のV1/V2共存は引き続き未解決。PR #43はdraft・未マージ、本番配備0、正式研究採用0、独自統計分析STOPPEDを維持。新規公式取得・研究原本変更なし。
+
+
+### R284：部分取得68件は一括未取得ではなく、6種の異なる残課題（2026-12-11T16:29:30.579+09:00）
+- [R284 68件個別課題と残作業](../data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json)、[CSV作業キュー](../data/metadata/R284_PARTIAL_68_ITEM_ACTION_QUEUE_20261211.csv)。内訳は`STUDY_DESIGN_EXTERNAL_VALIDITY`19、`TEMPORAL_SPATIAL_COVERAGE_GAP`17、`SOURCE_DEFINITION_VINTAGE`11、`POLICY_GEOGRAPHY_APPLICABILITY`10、`SOURCE_VINTAGE_CONFLICT`6、`BOUNDED_COVERAGE_VALIDATION`5（合計68、重複0）。台帳語句による一次判定を含むため、**取得率・原典QA・正式採用の確定区分ではない**。68全件再取得禁止でも、必ず再取得でもない。原本を再取得する前に現存データ・出典を照合する。
+- [R284 A05-2三重県の保存済み原本⇄正規化の再照合](../data/audits/R284_A05_2_MIE_228_GITHUB_SOURCE_NORMALIZATION_READBACK_20261211.json)は228/228一致、重複・欠落・座標差0。本工程の限定ゲート「保管済みAPI応答からの正規化転記」は合格。ただしe-Stat配布元独立原本SHA、2017～2024年の版整合・年齢人口母数、全47都道府県の横断独立監査は未認定。A05-2正式採用・統計分析の停止解除なし。
+- 最優先は5件の保存済み対象範囲QA（A05-2,E00-7,A02-1,H02-11,H04-9）と6件の版差問題（C05-4,C04-9,C02-4,C02-6,C05-8,C05-9）。リリース未完JPSREと切り離し、保存一次資料の範囲検証を進める。**QA PASS15/HOLD94、正式採用0、独自統計分析STOPPED**を維持。
