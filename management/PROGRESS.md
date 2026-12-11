@@ -676,3 +676,8 @@ Existing 144-month Dot full verification and R291 112-month sample not repeated.
 ### P0 公的統計照合（2026-12-11T23:13:47+09:00 JST）
 
 - P0 16項目の残件を記録。H05-5 公表PDF1件・2017年度再掲原値7/7一致。C04は既存360値を来歴付き候補へ整形（新観測0）、36月・年次30産業を照合、画像24件のSHA一致。暫定52,721件、QA PASS15/HOLD94、採用0、分析STOPPED。 [監査](../data/audits/CODEX_P0_16_SCOPE_AND_EVIDENCE_20261211.json)
+
+
+### P0の原典照合（2026-12-11T23:23:47+09:00 JST）
+
+- C04-4 項目QA PASS。96月960座標・8年80産業座標、年次50セルの原画像照合と後年既往30セル。H05-5 初出版受診率7/7、E00-8 260無作為日＋境界2日で262/262。取得はH05 PDF2件、E00既往SHA一致原本の保存1件。暫定52,721不変、QA PASS15/HOLD94→16/93、正式採用0、分析STOPPED。 [C04-4判定](../data/audits/CODEX_P0_C04_4_SEVEN_CONDITIONS_20261211.json)

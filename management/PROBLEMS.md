@@ -724,3 +724,8 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 ### P0 公的統計照合（2026-12-11T23:13:47+09:00 JST）
 
 - H05-5 地域分母・不詳自治体・対象範囲が未解決。C04-1/4は2022–2024年の限定照合済み、全期間・分類接続が残る。JPSRE索引・バッチはCONFIGURED、PDF解析DISABLED。基盤変更なし。 [監査](../data/audits/CODEX_P0_16_SCOPE_AND_EVIDENCE_20261211.json)
+
+
+### P0の原典照合（2026-12-11T23:23:47+09:00 JST）
+
+- C04-1 白書XLSX403のためHOLD。H05-5 2017年公表の地域別附表に乳幼児健診の分母は掲載されず、別表・不詳自治体を要確認。E00-8は地域・発生日・先頭以前接続が残る。C04-4の2019年4月製造業は本文76と原表83の差を保存し原表を採用。 [C04-4判定](../data/audits/CODEX_P0_C04_4_SEVEN_CONDITIONS_20261211.json)
