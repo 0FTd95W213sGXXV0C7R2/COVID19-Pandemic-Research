@@ -566,3 +566,7 @@ DOT-AUD-40の248追加を確認、R225の712/960記述を訂正。9入力から[
 
 ### T01/T03：R274 子XML索引の明示修復も未達成（2026-12-11T13:55:19.850+09:00／研究チャット）
 - [R274監査](../data/audits/R274_MERGED_PRS_AND_ISOLATED_C02_XLSX_PARSER_VALIDATION_20261211.json)。JPSRE`verify_official_file(repairIndex=true)`でa40`customXml/item3.xml`（13:49:03.585 JST）、a20`customXml/item2.xml`（13:49:07.481 JST）を個別検証。**原バイトと取得来歴は2/2 VERIFIED**だが、索引は**2/2 `INDEX_REGISTRATION_FAILED`／`REPAIR_REQUIRED`／`retryable=false`**。R272の6/7索引異常は解除できず、元原本XLSXの候補解析成功は索引回復の根拠としない。既存インデックス型・親子来歴・recoveryId管理の安全な修正が必要。無根拠の繰り返し修復は避ける。
+
+### 2026-12-11T14:01:27.012+09:00（Dot／T03・Node22独立確認）
+- [証拠](../data/audits/DOT-T03-NODE22-A40-20261211.json)。PR #42のマージ済み `46f814700a99dec439d95d31f5b25a23d9593dbf3f8638d78a0c9433ae0d7552` のNodeワーカーを、Node **v22.18.0**・固定依存の隔離環境で実行。既保存公式a40の所有者認証3チャンクを受取側で全SHA確認し、4シート5,044セル、出力原本SHA一致、解析成功（ワーカー159 ms）。Node24だったR274に対し、対象1冊のNode22正経路を補完。数値の意味・全回帰・a20本番Landlock・原本子索引を正常としない。
+- 保存原本を再利用。取得ジョブ・本番配備・Actions再実行なし。次回は別原因のa20読込/索引の新しい証拠と、同版・座標事前固定による値の検証可否を確認。API原バイト・月次無料枠は引き続き未確認、HOLD維持。
