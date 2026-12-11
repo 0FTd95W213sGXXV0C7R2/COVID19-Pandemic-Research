@@ -707,3 +707,6 @@ Existing 144-month Dot full verification and R291 112-month sample not repeated.
 
 ### Issue #20 HOLD93 初回作業（2026-12-12T00:02:48.094+09:00／Codex）
 - [93項目の作業記録](../data/audits/CODEX_ISSUE20_HOLD93_WORKLOG_20261211.json)に取得・QA候補58件、直接資料14件、凍結済み文献19件、Dot待ち2件の結果・未完理由・出典を記録。E00-7は厚労省配布CSVと保存原本130,329バイトのSHA-256一致を確認。新規観測0、暫定53,361、QA PASS16/HOLD93、採用0、分析STOPPED。厚労省の第117回資料にある自治体別定義変更を確認し、日次CSVと公表図の版差を残件に記録。
+
+### R305 Codex初回成果受領（2026-12-12T00:12:12.447+09:00）
+- 3d518f5固定で93/93 ID一致、重複0、未完理由93/93、参照Git blob16/16一致、索引53,361同期を確認。[受領監査](../data/audits/R305_CODEX_ISSUE20_INITIAL_RECEIPT.json)。管理情報限定受領、独立原本SHA256・7条件再判定なし。QA16/93、採用0、分析STOPPED。次はCodexの51件個別照合を優先、DotはP01開始・公示・範囲、研究側は重複回避。
