@@ -1195,3 +1195,15 @@ R236監査blob読戻し一致。Dot A05-2愛知4ページ228座標、同一版20
 - 研究対象C04-9。最上位規程と[管理POLICY](POLICY.md)に従い、[事前計画](../data/audits/R291_C04_9_FOUR_YEAR_TARGETED_PARTIAL_PLAN_20261211.json)をsource checking前に保存、[保存旧新版年次8件の目的照合・比較](../data/audits/R291_C04_9_FOUR_YEAR_OFFICIAL_ANNUAL_SAMPLED_RESULT_20261211.json)を実施（2017/2018/2020/2024、転記一致8/8）。月次144件の[先行Dot全件監査](../data/audits/DOT-AUD-20261211-32_C04_9_LINK_RESULT.json)と[別実行R291無作為112件](../data/audits/R291_C04_9_LINK_COEFFICIENT_OFFICIAL_112_RANDOM_SAMPLE_RESULT_20261211.json)は**既存証拠再利用であり固有監査数に二重加算しない**。特に2017/2018の年次は公式リンク係数を適用しても二段階丸めでは説明不可。年次12年に4年だけの目的抽出（確率保証なし）、他8年の年次新規監査結果とはしない。
 - 研究成果差：前回「公式リンク係数が未照合」→Dotの**公式係数0.84705220・L32原本証拠を認定済み**、年次の版差問題は継続HOLD。109項目、PASS15/HOLD94、正式採用0、暫定51,243件、独自分析STOPPED、GitHub元CSV改変0、新規公式取得0。
 - **具体的再開点**：①総務省の旧年次`0004012604`と改訂年次`0004024069`の2017/2018確報・遡及改訂履歴と年次算出前の未丸め月次素材を特定（既往GitHub保存の原典証拠と異なる資料・公表版だけ追加調査）、②例外の原因が系統的ならPOLICYの高リスク規則に従い影響範囲を増標本/全件調査、③解明時も正式採用・独自統計分析はユーザーが判断。R291年次検証は保管済み原本の部分照合であり、原因確定ではない。
+
+### R292 C04-9 annual vintage source handoff
+Started HEAD 75bcc4b4eff3141b5302470db1f9020910628bd8. Read management/README.md, POLICY, PROGRESS, PROBLEMS, HANDOFF, DOT_AUDIT and top-level README and priority register.
+R292 official source audit, 2026-12-11T17:24:23+09:00
+Evidence: https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/audits/R292_C04_9_PUBLISHER_METHOD_AND_ANNUAL_VINTAGE_SOURCE_GATE_20261211.json
+Publisher methodology: https://www.stat.go.jp/data/mbss/yougo.html confirms calendar annual is rounded mean of pre-rounded monthly figures; 2025 survey/sample/tax transition and retrospective links.
+Source histories reviewed: https://www.stat.go.jp/data/mssi/kako.html and https://www.stat.go.jp/data/mbss/kako.html ; 2017/2018 edition-specific revision record and pre-rounding inputs NOT identified.
+Study group proposal https://www.stat.go.jp/info/kenkyu/si/pdf/si30-3.pdf is an option comparison, not proof of adopted specific method.
+Previously R291 selected 2017/2018 residuals 1.174651 / 1.379510 million JPY exceed double rounding allowance 0.9235261; same-publication-version assumption is not established.
+Existing 144-month Dot full verification and R291 112-month sample not repeated. New numeric source verification 0, new observations 0. C04-9 QA HOLD and publication-vintage cause UNKNOWN.
+109 items, QA PASS15/HOLD94, adopted 0, total provisional 51243, independent analysis STOPPED. Next: source-date-stamped annual tables and notices for 2017/2018, test vintage correspondence before attributing discrepancy.
+Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat old/revised annual and monthly edition match, and publisher revisions or unrounded source data; record first, then only bounded targeted sample verification. No R291 monthly rerun. Leave HOLD if evidence unavailable.
