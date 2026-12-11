@@ -631,3 +631,8 @@ Study group proposal https://www.stat.go.jp/info/kenkyu/si/pdf/si30-3.pdf is an 
 Previously R291 selected 2017/2018 residuals 1.174651 / 1.379510 million JPY exceed double rounding allowance 0.9235261; same-publication-version assumption is not established.
 Existing 144-month Dot full verification and R291 112-month sample not repeated. New numeric source verification 0, new observations 0. C04-9 QA HOLD and publication-vintage cause UNKNOWN.
 109 items, QA PASS15/HOLD94, adopted 0, total provisional 51243, independent analysis STOPPED. Next: source-date-stamped annual tables and notices for 2017/2018, test vintage correspondence before attributing discrepancy.
+
+## R293：C04-9旧新年次表のe-Stat公表版証拠・JPSRE取得索引障害（2026-12-11T17:38:02+09:00）
+- [R293 JPSRE直接取得・原本保存・障害記録](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/audits/R293_C04_9_JPSRE_METADATA_OFFICIAL_FILE_AND_INDEX_INCIDENT_20261211.json)。旧`0004012604`/`0004012600`は2025-05-26公開・更新、改訂年次`0004024069`は2026-05-25公開/2026-11-17更新、改訂月次`0004024060`は2026-11-24公開・更新。調査コード00200544→00200546。改訂メタデータは2025-06-23確報時点の2013～2024年遡及調整値採用を明記。ただし元の2017/18年次の特定未丸め値および版差原因は未知。
+- e-Stat公式ファイルカタログから2017年確報2018-05-31、2018年確報2019-05-31、旧2024確報2025-05-26、新2025確報2026-05-25を発見。2017年確報リソースの取得はCATALOG_RETRIEVAL_FAILED。その他3件原本実バイト保存・来歴読戻し成功（69,632/18,955/15,237B、各SHAはR293記録）。しかし**3/3索引登録INDEX_REGISTRATION_FAILED**、同一recoveryId修復3回とも不成功。新旧確報のXLSX2件は隔離ワーカー解析成功、2018年の古いXLSはLOCAL_LANDLOCKランチャ欠如で解析不可。旧2017/2018の刊行時原値は新たに照合できず。
+- 独立数値原典照合新規0、既存Dot144/144月再監査0、研究109件・QA PASS15/HOLD94・正式採用0・暫定51,243・独自分析STOPPED不変更。T01/T03の索引障害と2017/18年次公表法を区別してHOLD。
