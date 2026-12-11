@@ -746,3 +746,6 @@ Existing 144-month Dot full verification and R291 112-month sample not repeated.
 
 ### R314 H05追加受入（2026-12-12T08:06:29.721+09:00）
 - 開始HEAD 8bcc03d、検証対象76e8162。[R314](../data/audits/R314_CODEX_SCOPE_EXTENSION_RECEIPT.json)。{"rows":1920,"unique":1920,"overlap_previous_H05":0,"numeric":1827,"markers":93,"base_sha_match":true,"append_sha_match":true,"numerator_matches":24,"rate_mismatch":13}。暫定55,953（数値53,225、記号2,728）、QA16/93、採用0、分析STOPPED。原典再取得・全コーパス重複検査なし。分母接続HOLD。次は既存文献確認。
+
+### R315 文献方法・期間照合（2026-12-12T08:09:27.997+09:00）
+- 開始HEAD 8fe4ca8。[R315](../data/audits/R315_LITERATURE_METHOD_AND_PERIOD_CHECK.json)。P02-LIT-01原著抄録・方法、H01-LIT-01表1を確認。死亡推定期間は2020/2/13–12/31、図の期間と区別。A01-LIT-01取得障害で保留。累計部分照合6/25、残19（うち取得試行1）。引用承認なし、QA16/93、採用0、分析STOPPED。
