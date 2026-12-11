@@ -743,3 +743,6 @@ Existing 144-month Dot full verification and R291 112-month sample not repeated.
 
 ### R313 既存文献3件出版社照合（2026-12-12T08:04:55.916+09:00）
 - 開始HEAD 76e8162。H03-LIT-01、A03-LIT-01、P03-LIT-01の出版社抄録・表示本文を既存記録と照合。[R313](../data/audits/R313_EXISTING_LITERATURE_PUBLISHER_CHECK_3.json)。全文・表の網羅監査、引用承認なし。未着手候補21。Codex最新報告暫定55,953（独立受入未了）、QA16/93、採用0、分析STOPPED。次は追加1920座標の受入と残る文献確認。
+
+### R314 H05追加受入（2026-12-12T08:06:29.721+09:00）
+- 開始HEAD 8bcc03d、検証対象76e8162。[R314](../data/audits/R314_CODEX_SCOPE_EXTENSION_RECEIPT.json)。{"rows":1920,"unique":1920,"overlap_previous_H05":0,"numeric":1827,"markers":93,"base_sha_match":true,"append_sha_match":true,"numerator_matches":24,"rate_mismatch":13}。暫定55,953（数値53,225、記号2,728）、QA16/93、採用0、分析STOPPED。原典再取得・全コーパス重複検査なし。分母接続HOLD。次は既存文献確認。
