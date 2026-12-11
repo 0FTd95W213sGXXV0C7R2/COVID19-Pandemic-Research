@@ -29,6 +29,14 @@
         "sha256": "e95d477871cffee636f1eeabc04934a8e895d6b97a9d42704f916c8b1148d1f2",
         "retrievedAtJST": "2026-12-11T13:08:39.024+09:00",
         "source": "https://www.e-stat.go.jp/dbview?sid=0002070004"
+      },
+      {
+        "statsDataId": "0002137112",
+        "title": "国民生活基礎調査 年次推移 平均所得金額－平均世帯人員－平均有業人員",
+        "sha256": "f46d0570693fcb23add227dcb3c71a831598920f491c68d56e83c6f2b06857e1",
+        "retrievedAtJST": "2026-12-11T13:09:47.933+09:00",
+        "source": "https://www.e-stat.go.jp/dbview?sid=0002137112",
+        "axes": "cat01=income year, cat02=average household income (001, 万円), time=survey year 2024 (17)"
       }
     ],
     "bounded_pilot_cells": [
@@ -61,10 +69,13 @@
         "page_complete": true,
         "apiResponseSha256": "ff9db15f4c9836fc53862319d94f67dc37690b18ae2da7e4c27a5c39a7958b07",
         "retrievedAtJST": "2026-12-11T13:08:55.271+09:00",
-        "limitations": "Monthly actual income among 2+-person working households, not income of all national households and not annual income."
+        "limitations": "Monthly actual income among 2+-person working households, not income of all national households and not annual income.",
+        "limits": "WRONG-DOMAIN-FOR-CANONICAL-C05-4: e-Stat 0002070004 is 家計調査 working household monthly actual income 2024-01, NOT 国民生活基礎調査 annual household mean income (0002137112). Retain this comparison only as a non-interchangeability witness."
       }
     ],
-    "full_original_sha_recheck": false
+    "full_original_sha_recheck": false,
+    "c05_original_series_reacquisition": false,
+    "corrected_at_jst": "2026-12-11T13:10:01.567+09:00"
   },
   "summary": {
     "r265_not_individually_certified": 53,
@@ -240,14 +251,15 @@
       "register_row": 83,
       "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
       "gate_type": "HOUSEHOLD_SURVEY_SAMPLED_INCOME",
-      "observational_definition": "Jan 2024 monthly mean 実収入 in yen for 二人以上の世帯のうち勤労者世帯, 5th-income group average",
-      "denominator_exclusion_rule": "This is not income of all households, nor annual income; household respondent/sampling-weight denominator and 2018 book-change must remain distinct.",
+      "observational_definition": "C05-4 canonical source (2024 survey edition) is 国民生活基礎調査 e-Stat 0002137112: average household income by INCOME year (cat01) and measure (cat02), unit 万円; separate survey-year time=17. It is NOT the narrow monthly worker-household 家計調査 pilot.",
+      "denominator_exclusion_rule": "2024 survey year is distinct from annual income reference year; 2020 income is in 2021 survey due to 2020 survey interruption. Disposable-income methodology changed from 2018 income. The monthly 家計調査 worker-household mean (2024-01) is non-equivalent and must NOT be joined/substituted for C05-4.",
       "source_evidence": [
-        "docs/C04_C07_20261205_SOCIAL_ECONOMIC_SOURCE_QA_AND_ETHICS_GATE.md",
-        "docs/C02_C04_C05_EXISTING_SOURCE_INVENTORY_20261201.md",
-        "https://www.e-stat.go.jp/dbview?sid=0002070004"
+        "management/PROBLEMS.md (2026-12-09 C05-4 Dot correction)",
+        "data/audits/DOT-AUD-20261209-09.json",
+        "https://www.e-stat.go.jp/dbview?sid=0002137112",
+        "docs/C04_C07_20261205_SOCIAL_ECONOMIC_SOURCE_QA_AND_ETHICS_GATE.md"
       ],
-      "next_acceptance_requirement": "Select intended household population and income notion (annual household income, monthly earned/actual income, equivalised income etc). Existing pilot only proves one narrow monthly survey cell.",
+      "next_acceptance_requirement": "Retain 0002137112 income year cat01, cat02=001 one-household mean and 万円; verify target population, income-year/survey-year, 2018 disposable-income method change, and region/exclusion notes. Separate family-income survey from household expenditure survey and verify matched archived original before adoption.",
       "total_population_denominator_certified": false,
       "source_original_cells_comprehensively_verified": false,
       "formal_adoption": "HOLD"
@@ -512,6 +524,7 @@
     }
   ],
   "source_qualifications": [
+    "C05-4 source-equivalence gate: the owner/source-of-truth existing 0002137112 official annual survey differs from 0002070004 家計調査; the pilot cannot verify or overwrite C05-4, as independently confirmed by Dot on 2026-12-09 and JPSRE 2026-12-11 metadata.",
     "The 25 screens are source-definition triage; they do NOT verify all original numeric observations, eliminate study-specific missing information or authorize a denominator.",
     "For C04-9 and C05-4 only the explicitly filtered 2024-01 source cell was retrieved; the rest of each long series not accessed.",
     "R267 40-of-42 random sample is solely the R265/register textual comparison, not a source-value audit; R268 does not reuse it for a different statistical claim.",
