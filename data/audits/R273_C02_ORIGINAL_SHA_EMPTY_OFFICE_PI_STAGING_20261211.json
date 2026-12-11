@@ -1,0 +1,285 @@
+{
+  "id": "R273",
+  "recorded_at_jst": "2026-12-11T13:40:01.659+09:00",
+  "actor": "research_chat",
+  "source_scope": "T03/C02-6 original XLSX owner readback and exact deployed Node OOXML PI guard staged security fix",
+  "research_branch": "research/acquisition-qa-r142",
+  "starting_research_head": "ba52f51ce311b7585737718e3ac4ce498b03744f",
+  "before_write_head": "ba52f51ce311b7585737718e3ac4ce498b03744f",
+  "original_owner_readback": {
+    "file": "lt01-a20.xlsx",
+    "source_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031831359&fileKind=0",
+    "original_sha256": "cd6897eab770ed535baee1edbf8559b1690ac4fb1145f40f053f7c7cf53a318a",
+    "provenance_sha256": "65fa6536bdb632d6dfa0fa32cc08c02b72f6b6e61046305c8b6b23f3893a2851",
+    "total_bytes": 307065,
+    "transfer": "JPSRE v20 owner-authenticated read_official_file_chunk; no fresh e-Stat download",
+    "verification": "Client-side pure JavaScript independently implemented SHA-256 and a known abc SHA-256 test; each base64 chunk decoded and digest checked vs owner receipt; contiguous ordered copy hashed again",
+    "verified_at_jst": "2026-12-11T13:33:26.904+09:00",
+    "sha256_reference_test": "abc -> ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad PASS",
+    "chunk_count": 13,
+    "received_bytes": 307065,
+    "all_chunks_pass": true,
+    "contiguous_no_gaps": true,
+    "full_receiving_sha256": "cd6897eab770ed535baee1edbf8559b1690ac4fb1145f40f053f7c7cf53a318a",
+    "full_digest_match": true,
+    "receipts": [
+      {
+        "index": 0,
+        "offset": 0,
+        "bytes": 24000,
+        "sha256": "936f1d9a13ad6ab13249685419e899e53c8c1b0f23d2affacc1c21bf5e73f8a3",
+        "chunkIndependentSha256Matches": true
+      },
+      {
+        "index": 1,
+        "offset": 24000,
+        "bytes": 24000,
+        "sha256": "04f1f7fb4fc8d205158d72cbe5df9ee9a53a342b0b725702e4ec851f227c02b9",
+        "chunkIndependentSha256Matches": true
+      },
+      {
+        "index": 2,
+        "offset": 48000,
+        "bytes": 24000,
+        "sha256": "4cd7f505e87b8a87c0a32fb2361d1492a29fd674986c9ec219d0b4484270819e",
+        "chunkIndependentSha256Matches": true
+      },
+      {
+        "index": 3,
+        "offset": 72000,
+        "bytes": 24000,
+        "sha256": "8ffd980697da3bd0ebdd6e9c11fe7a2ec532214ba4a21d905b6f70ec3b3f2f33",
+        "chunkIndependentSha256Matches": true
+      },
+      {
+        "index": 4,
+        "offset": 96000,
+        "bytes": 24000,
+        "sha256": "cca2a01892b9df5742124da578f4c5d401d3bc7143b0d3b02f12051b870c1f56",
+        "chunkIndependentSha256Matches": true
+      },
+      {
+        "index": 5,
+        "offset": 120000,
+        "bytes": 24000,
+        "sha256": "d89f75e458f71a8c68b76b1be50f636ab99dad112ad36dedb7ae0b24608141e2",
+        "chunkIndependentSha256Matches": true
+      },
+      {
+        "index": 6,
+        "offset": 144000,
+        "bytes": 24000,
+        "sha256": "40458b659ce4f61b1bfb25a0996b18250a3d778fc25602876c5299cceadc475c",
+        "chunkIndependentSha256Matches": true
+      },
+      {
+        "index": 7,
+        "offset": 168000,
+        "bytes": 24000,
+        "sha256": "1545ad7c3f206f5146e000bf20ac498f2f6f2c7eeb902c25dec2aa4045589ba8",
+        "chunkIndependentSha256Matches": true
+      },
+      {
+        "index": 8,
+        "offset": 192000,
+        "bytes": 24000,
+        "sha256": "b616858501a6ab39ab09a8c1c7d224325f1d2e3ddb29011cbd5fbd01b7086f55",
+        "chunkIndependentSha256Matches": true
+      },
+      {
+        "index": 9,
+        "offset": 216000,
+        "bytes": 24000,
+        "sha256": "3fb4e18ab97d223b599711f60f65f99f0bfd2311cad39924d8e7c3c1f518c36f",
+        "chunkIndependentSha256Matches": true
+      },
+      {
+        "index": 10,
+        "offset": 240000,
+        "bytes": 24000,
+        "sha256": "06d5eb8c56f1057e891a5f49f07db15f95d1cb18a3f379b9bb753650ddad13bc",
+        "chunkIndependentSha256Matches": true
+      },
+      {
+        "index": 11,
+        "offset": 264000,
+        "bytes": 24000,
+        "sha256": "1698b479504a74be85d5430b77b236de0a3f1a72b4dfe8cd65f645eef6dd6298",
+        "chunkIndependentSha256Matches": true
+      },
+      {
+        "index": 12,
+        "offset": 288000,
+        "bytes": 19065,
+        "sha256": "6015b1bc45635ed3090faddd887c0337a61224a9529ccd3c981c58c2aef52536",
+        "chunkIndependentSha256Matches": true
+      }
+    ],
+    "limitations": [
+      "This proves saved-owner byte transfer integrity only, not read permission or parser isolation in LOCAL_LANDLOCK.",
+      "It is not an independent new e-Stat upstream acquisition or independent original-release revision comparison.",
+      "No data cells extracted from a20 in this audit."
+    ]
+  },
+  "shared_official_xml": {
+    "a20": "lt01-a20.xlsx: customXml/item2.xml",
+    "a40": "lt01-a40.xlsx: customXml/item3.xml",
+    "a40_source_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032061153&fileKind=0",
+    "a40_original_sha256": "713e80b17e4ec612261c9bad91003eced6e960007ef90fd99a47c92e12afdd03",
+    "uncompressed_bytes": 219,
+    "source_member_sha256": "5efcaf9ad70d9c29f406ee438f8f428b021a881d2c5afff0e53b00b1f67ae51e",
+    "crc32": "236284bd",
+    "exact_utf8_literal": "<?mso-contentType?><FormTemplates xmlns=\"http://schemas.microsoft.com/sharepoint/v3/contenttype/forms\"><Display>DocumentLibraryForm</Display><Edit>DocumentLibraryForm</Edit><New>DocumentLibraryForm</New></FormTemplates>",
+    "read_method": "JPSRE v20 previously verified owner ZIP member bytes parsed with strict UTF-8 one-column lexical CSV view solely to expose the original inert XML literal (not statistical CSV); JPSRE verified original to parsed cell",
+    "parse_verification": {
+      "originalSha256": "5efcaf9ad70d9c29f406ee438f8f428b021a881d2c5afff0e53b00b1f67ae51e",
+      "manifestSha256": "81be96f150b817f7d868821d6c6b985ed9b9e3fa3d5b304006a559c7f9338468",
+      "attestationSha256": "7a442555c050b2e9b2ebad9e1521b5cc39d54fea451cf22f09c9aceb4cdb77e0c",
+      "verified_at_jst": "2026-12-11T13:36:03.515+09:00",
+      "rows": 1,
+      "cells": 1,
+      "reconfirmed": "SELECTED_CELLS_MATCH_ORIGINAL",
+      "semantic_quality": "HOLD"
+    },
+    "root_cause_a40": "Exact literal <?mso-contentType?> has EMPTY body; deployed Node worker processinginstruction guard previously rejected every non-application/ MIME body with PROCESSING_INSTRUCTION_ARGUMENT. Prior observed failure matches this guard and optional numeric customXml member. No claim that this caused distinct a20 ORIGINAL_READ/LOCAL_LANDLOCK error.",
+    "original_bytes_unchanged": true
+  },
+  "deployment_provenance": {
+    "deployment": "dpl_5UU7vNYtShwBez5gwR4dsQebMtXZ",
+    "project": "jpsre-v20-chatgpt",
+    "deployment_state": "READY",
+    "environment": "production",
+    "deployed_source_file_count": 127,
+    "deploy_files_listing_complete": true,
+    "github_source_repo": "0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+    "github_reference_branch": "fix/v20-xlsx-xml-m11-20261207",
+    "github_release_manifest": "release/v20-xlsx-xml-m11-manifest.json",
+    "github_release_archive_sha256": "97cecd67ac9330230ca6623b14c3f6edfb5901a359ff72f3a144421259761293",
+    "github_release_source_commit": "825ebe49ff30ed396077874b7e8ecebacbbace24123b95dd4a5940d51c2a0c62",
+    "deployed_uid_sha1_matches_manifest": [
+      {
+        "file": "lib/v20-xlsx-worker.mjs",
+        "vercel_uid": "611bce71d47d9fb5e0c549508b9155f1e2ce4322",
+        "manifest_sha1": "611bce71d47d9fb5e0c549508b9155f1e2ce4322",
+        "match": true,
+        "manifest_sha256": "5f13a41ba03ced3f237be562c4b38445ae3546011c7eeefe108f14d661115a92"
+      },
+      {
+        "file": "lib/v20-xlsx-parser.mjs",
+        "vercel_uid": "c0fc171869cf8b3acbb6691eb8f12f90657d403e",
+        "manifest_sha1": "c0fc171869cf8b3acbb6691eb8f12f90657d403e",
+        "match": true,
+        "manifest_sha256": "93c0b3cfb4d8e5e079e323f00da5bdb04725f2f84870566ad33d405ee72ea60f"
+      },
+      {
+        "file": "lib/v20-parser-worker-client.mjs",
+        "vercel_uid": "c72d2befd08add77aae514dc319c42111dd691ca",
+        "manifest_sha1": "c72d2befd08add77aae514dc319c42111dd691ca",
+        "match": true,
+        "manifest_sha256": "078577fb269753fa231e088f21e1532842fb8b6ed1fb71a6b8452a24da0ea19a"
+      }
+    ],
+    "owner_original_index_differs": {
+      "file": "lib/v20-owner-original-index.mjs",
+      "vercel_uid": "a3c44167432053a9e00467db6bcb9fd3fd98fdc3",
+      "manifest_sha1": "b2523b3a56a29e12028358a6532e17986bb6d988",
+      "match": false
+    },
+    "whole_deployment_matches_manifest": false,
+    "full_binary_file_contents_from_vercel": "Vercel get_deployment_file_contents returned first 1500 byte prefixes due output truncation; SHA-1 file IDs match referenced manifest for three files, not all files. No deployment changed."
+  },
+  "staging": {
+    "branch": "research/r273-node-xlsx-empty-office-pi-20261211",
+    "base_branch": "fix/v20-xlsx-xml-m11-20261207",
+    "base_commit": "2dae0e288fad840a25371063960b8af48fed2d1ce5db8f6313778bc6e6a162dc",
+    "source_worker_commit": "c16555951e238b954d0fc636fa1e9a5d5ef09c26380aa87c29615907a3d7bf2d",
+    "test_commit": "6eceebdd8c4af02b9864b2a6e5e272679086264029cac46ef8b3441a3e6babc9",
+    "changed_files": [
+      "lib/v20-xlsx-worker.mjs",
+      "test/v20-node-xlsx.test.mjs"
+    ],
+    "diff": {
+      "files": 2,
+      "worker_additions": 4,
+      "worker_deletions": 2,
+      "tests_added_lines": 36
+    },
+    "guard_change": "Allow exactly empty mso-contentType PI body only in already-existing numeric customXml/itemN.xml allowance, retain 127-char maximum, once-only, MIME token for nonempty bodies, reject all other target/parts; no DTD, XInclude, XML base, external relationship loosening.",
+    "original_literal_test": "Verify source XML 219 UTF-8 bytes, SHA256 equality, positive in customXml/item2 and item3 with baseline worksheet equality",
+    "malicious_negative_tests": 8,
+    "security_cases": [
+      "duplicate",
+      "href argument",
+      "wrong target",
+      "itemProps category",
+      "required sheet",
+      "DTD/ENTITY",
+      "xml:base",
+      "XInclude"
+    ],
+    "draft_pr": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/42",
+    "draft": true,
+    "merged": false,
+    "production_deployed": false,
+    "reference_python_test_draft_pr": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/41",
+    "local_isolated_guard_validation": {
+      "node_version": "v22.16.0",
+      "source_digest_verified": true,
+      "conditions_tested": 13,
+      "failed": 0,
+      "validates": "source SHA, exact isolated guard branch + caller allowlisted numeric customXml path",
+      "does_not_validate": "full ZIP+SAX Node worker, npm dependencies, original XLSX parse, Landlock, live service"
+    },
+    "ci": {
+      "push_runs": [
+        {
+          "id": 48714639856,
+          "commit": "6eceebdd8c4af02b9864b2a6e5e272679086264029cac46ef8b3441a3e6babc9",
+          "outcome": "failure",
+          "runner_id": 0,
+          "steps": 0,
+          "elapsed_seconds": 2
+        },
+        {
+          "id": 48714600820,
+          "commit": "c16555951e238b954d0fc636fa1e9a5d5ef09c26380aa87c29615907a3d7bf2d",
+          "outcome": "failure",
+          "runner_id": 0,
+          "steps": 0
+        }
+      ],
+      "test_executed_proven": false,
+      "github_actions_runner_root_cause": "UNKNOWN",
+      "complete_node_parser_tests": "NOT_RUN_OR_VERIFIED",
+      "production_release_gate": "BLOCKED"
+    }
+  },
+  "github_tracking": {
+    "issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/40",
+    "issue_comment_id": 7610036320,
+    "source_pr": 42,
+    "reference_pr": 41
+  },
+  "risks_and_next": [
+    "Run exact staged Node tests under controlled Node22 with pinned deps once a CI runner works; check pre-existing M1.1 negatives and malicious fixture cases.",
+    "Run an isolated candidate parser on the full existing a40 SHA and compare original numeric source cells and original SHA. Do not deploy untested patch.",
+    "Diagnose a20 original-read Landlock path as a separate issue; owner byte transfer is verified but worker file access not.",
+    "Resolve six INDEX_REGISTRATION_FAILED owner XML children and owner recovery record listing.",
+    "After full regression, negative security gates, rollback and quota check, consider one consolidated production release. Do not merge draft PR before gate satisfied."
+  ],
+  "research_counters": {
+    "research_items": 109,
+    "provisional_total": 51243,
+    "provisional_numeric": 48622,
+    "original_markers": 2621,
+    "item_qa_pass": 15,
+    "item_qa_hold": 94,
+    "formal_adoption": 0,
+    "analysis_state": "STOPPED",
+    "new_official_re_downloads": 0,
+    "new_statistical_analysis": 0,
+    "production_deployments": 0,
+    "source_original_mutations": 0,
+    "quality_state": "HOLD"
+  }
+}
