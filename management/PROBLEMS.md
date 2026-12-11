@@ -700,3 +700,6 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 
 ### T01/T03/T04 基盤統合（2026-12-11T17:55:18+09:00 JST／Codex）
 - V1の同一所有者索引109件・63,613 BとR293復旧記録3件を照合。最小登録JSONでも各64,049 Bで現行64,000 B上限を超える。V2・限定XML修正候補を作成したがR277配備条件が未充足。XLSの隔離ランチャー欠落は未解決。2017カタログは読取り専用の再解決に成功し、原本取得は未実施。[基盤PR #43記録](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/43#issuecomment-7615256707)
+
+### 2026-12-11T18:03:07.097+09:00（Dot／DOT-AUD-20261211-34：R293の既保存2018年確報XLS）
+- T01/T03・R293の「2018 XLS未確認」を、JPSREの保存済み原本の所有者読戻しと別環境の読み取り専用確認で限定解消。[保存原本の独立SHAと1座標](../data/audits/DOT-AUD-20261211-34_R293_2018_XLS_RESULT.json)。本番XLS解析ランチャー・索引の修復は未実行。CodexのR277配備条件と同じrecoveryIdでの修復再検証を妨げない。C04-9の年次比較は出版当初と遡及版を分け、原数値と公表年次の算出法を確認するまで引き続きHOLD。
