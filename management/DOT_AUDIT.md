@@ -714,3 +714,7 @@
 ### 2026-12-11T11:01:00.680+09:00 DOT-AUD-20261211-23：C04-4 東京商工リサーチ2023年下半期60件、暦年全数終了
 - 開始 2026-12-11T11:00:22.291+09:00、起点 1a1e2ae4324ea720e2f9bf53fc465dfcbb4ff951、[事前計画](../data/audits/DOT-AUD-20261211-23_C04_4_TSR_2023_SECOND_HALF_PLAN.json) 6e4c1768ee90920611d4565c175c427d0c94dafa。[7月](https://www.tsr-net.co.jp/news/status/detail/1197884_1610.html)～[12月](https://www.tsr-net.co.jp/news/status/detail/1198284_1610.html)の高リスク6か月×10産業の全数（60/60座標、100%）。原表60/60・月計6/6一致、不一致・判定不能0。下半期合計4,648件。全国、負債1,000万円以上の企業倒産、当月件数。10月金融保険は前年0・前年比「－」・当月2を区別。
 - [照合証拠](../data/audits/DOT-AUD-20261211-23_C04_4_TSR_2023_SECOND_HALF_RESULT.json)。保存済み原表画像6点の独立SHA・バイト数・Git blobが台帳一致。2023年累積は120/120、[暦年集計](https://www.tsr-net.co.jp/news/status/detail/1198286_1610.html)8,690件と一致、既監査暦年表への業種合計10/10。年度・コロナ関連限定統計ではない。全研究監査累積下限、HOLD・正式採用は不変。
+
+### 2026-12-11T11:31:04.387+09:00 DOT-AUD-20261211-24：C04-4 東京商工リサーチ2024年1～6月
+- 開始 2026-12-11T11:30:31.042+09:00、起点 55039f7d73e06824c822c03cd53d7e0e2b475d0d、[事前計画](../data/audits/DOT-AUD-20261211-24_C04_4_TSR_2024_FIRST_HALF_PLAN.json) 483dcaa34da2691e509c4498cb92cec2180fa5b0。[1月](https://www.tsr-net.co.jp/news/status/detail/1198356_1610.html)～[6月](https://www.tsr-net.co.jp/news/status/detail/1198733_1610.html)の未監査6か月×10産業全数（N=k=60、100%）。当月件数60/60、月計6/6一致、不一致・判定不能0。上半期合計4,931件。全国、負債1,000万円以上、各暦月。対象当月件数に欠損・0なし。
+- [座標・証拠](../data/audits/DOT-AUD-20261211-24_C04_4_TSR_2024_FIRST_HALF_RESULT.json)。保存原表6点の独立SHA-256・サイズ・Git blob確認、追加取得・転載なし。2024年累積60/120、残60。研究全体下限据置、HOLD・正式採用不変。
