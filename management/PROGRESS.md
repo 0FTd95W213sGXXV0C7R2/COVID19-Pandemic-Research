@@ -716,3 +716,6 @@ Existing 144-month Dot full verification and R291 112-month sample not repeated.
 
 ### R307 横断論証群対応（2026-12-12T00:18:29.248+09:00）
 - 開始HEAD e9fb0fb。109項目を5群へ対応、PASS/HOLDは8/28、1/14、0/16、4/13、3/22。[R307](../data/audits/R307_CROSS_DOMAIN_ARGUMENT_GAPS.json)。NEW-SUPPLY-01の領域欄空白を検出し論証上のみ経済家庭社会へ仮配置、正本変更なし。文献候補と禁止推論を継承、反証原典の再確認なし。QA16/93、採用0、分析STOPPED。次は短期提出用の論点別証拠強度・未解決事項整理。Codexと重複回避。
+
+### Issue #20 追加取得・QAと分析前準備（2026-12-12T00:32:55.504+09:00／Codex）
+- [引き継ぎと残件](../docs/CODEX_ISSUE20_RESEARCH_HANDOFF.md)。開始HEAD 968622c、研究側R306/R307取得後b6841ffを基準に作業。C02-15全国月次288座標を追加し暫定53,649、C02-4は既存96/96一致、H03-1は更新版標本164/164。PASS16/HOLD93、正式採用0、分析STOPPED。合成試験7件、図表4種。初回引継ぎ51件中44件に限定照合又は公式URL試行。
