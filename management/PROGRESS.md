@@ -704,3 +704,6 @@ Existing 144-month Dot full verification and R291 112-month sample not repeated.
 
 ### R304 書誌差分・評価設計（2026-12-12T00:02:01.843+09:00）
 - 開始HEAD 1ca91d0、並行更新検知後937866bへ再取得。37主張と38書誌のID/DOI一致37、差分H06訂正1。交絡6群、倫理11軸、図表4種の設計候補を保存。[R304](../data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json)。原典訂正内容未再確認、分析・採用・QA変更なし。次はCodex成果差分の受領確認と設計の項目別適用。研究本文はユーザー執筆。
+
+### Issue #20 HOLD93 初回作業（2026-12-12T00:02:48.094+09:00／Codex）
+- [93項目の作業記録](../data/audits/CODEX_ISSUE20_HOLD93_WORKLOG_20261211.json)に取得・QA候補58件、直接資料14件、凍結済み文献19件、Dot待ち2件の結果・未完理由・出典を記録。E00-7は厚労省配布CSVと保存原本130,329バイトのSHA-256一致を確認。新規観測0、暫定53,361、QA PASS16/HOLD93、採用0、分析STOPPED。厚労省の第117回資料にある自治体別定義変更を確認し、日次CSVと公表図の版差を残件に記録。
