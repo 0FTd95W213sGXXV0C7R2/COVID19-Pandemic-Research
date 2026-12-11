@@ -779,3 +779,7 @@ Existing 144-month Dot full verification and R291 112-month sample not repeated.
 
 ### R323 提出用主張・証拠対応台帳（2026-12-12T08:30:27.273+09:00）
 - 開始HEAD a640d5d432c05d673fd1c4dd7fa841b1d5c9613b。[統合台帳](../data/audits/R323_SUBMISSION_CLAIM_EVIDENCE_REGISTER.json)。既存37文献の書誌・DOI・章・引用制限・過去監査を統合。分類 {"PARTIAL_PRIMARY_REPORTED":18,"EXCLUDE_CURRENT_DRAFT":4,"INDEX_LIMITED_REPORTED":7,"LIMITED_BACKGROUND":1,"LIMITED_ABSTRACT_PENDING_CITATION_CHECK":6,"LIMITED_DIRECT_PENDING_CITATION_CHECK":1}。35設計案を4承認群に集約、未承認。今回外部原典再取得0、R321/R322外部閲覧報告は独立再確認なし、索引限定7残存。正式引用承認0。暫定59,793、QA16/93、採用0、分析STOPPED。次は索引限定7の実際の原典取得・照合と引用箇所確認。
+
+
+### R324 — 2026-12-12T08:49:19.486+09:00
+ChatGPT担当 A01-1/A04-1/A04-3。公式G-MIS掲載43日と保存manifest43日が一致、欠落0。manifest施設時点116214（報告済113049、未報告3165）とR146指標枠116164の差50は未解決。公式定義と未報告の旧値扱い、消防庁52本部・搬送困難定義を確認。監査 data/audits/R324_FDMA_GMIS_OFFICIAL_SCOPE_CHECK.json (a28de3001d9cd14ad27f2def8bebf6de24b0f364) 読戻し一致。全研究範囲・個別未報告処理・FDMA欠測と統合照合未完、3項目HOLD維持。Codex担当5項目には着手せず。正式採用・分析変更なし。
