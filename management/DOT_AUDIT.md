@@ -860,3 +860,9 @@
 - [事前固定](../data/audits/DOT-AUD-20261212-56_P01_APRIL20_TRANSITIONS_PLAN.json) `becc024fa0a0d87b7eb586f0a9f61bdea3dcbc0a`／[原典・結果](../data/audits/DOT-AUD-20261212-56_P01_APRIL20_TRANSITIONS_RESULT.json)。N=k=4（100%）、対象の地方改訂・切替を4/4確認、V7の国指定との矛盾0、今回の判定不能0。地方切替の固有累積10、地方当初条件10は同じ区間の別軸。国指定の開始・終了は各177/177のまま。
 - 4/24の公表を4/28から適用。[千葉](https://www.pref.chiba.lg.jp/kenfuku/kansenshou/ncov/documents/28kai-siryou.pdf#page=15)は5→12市、[埼玉](https://www.pref.saitama.lg.jp/documents/197568/panel0424.pdf#page=1)は2→15市町（追加13、ふじみ野市を含む）、[神奈川](https://www.pref.kanagawa.jp/documents/59216/210424kaigishiryou.pdf#page=49)は3→9市。重点区域は全て20時閉店・酒類終日自粛。区域外は21時閉店だが、千葉は酒類11～20時、埼玉は原則終日自粛（単独・同居家族のみを除く）、神奈川は提供本数・時間等の制限。
 - [愛知](https://www.pref.aichi.jp/site/covid19-aichi/covid19-aichi1.html)は4/27に集団飲酒対策等を改訂したが、[県検証の飲食店欄](https://www.pref.aichi.jp/uploaded/attachment/575334.pdf#page=54)では5/11まで名古屋市20時・酒類19時、市外は21時・相対的な注文停止。5/12に[全県緊急事態措置](https://www.pref.aichi.jp/uploaded/life/425811_1909163_misc.pdf#page=2)へ切替。酒類・カラオケ継続なら休業、それらを取り止める該当店は20時まで。V7・HOLD・正式採用・分析状態は変更なし。
+
+### 2026-12-12T05:31:03.811+09:00（Dot／DOT-AUD-20261212-57：P01 愛媛の当初地方適用）
+
+- [事前固定](../data/audits/DOT-AUD-20261212-57_P01_EHIME_LOCAL_SCOPE_PLAN.json) `3cefeb5ca1a9c774a55fbb2247ef84a6c713222e`／[結果・根拠](../data/audits/DOT-AUD-20261212-57_P01_EHIME_LOCAL_SCOPE_RESULT.json)。N=k=1（100%）、当初条件確認1、V7の国指定との矛盾0、主要条件の判定不能0。地方当初条件の固有累積11、地方改訂は10のまま。国指定の開始・終了各177/177は別軸。
+- [愛媛県の4/24付事業者向け文書](https://www.pref.ehime.jp/uploaded/attachment/92950.pdf#page=3)によると、松山市は4/25から20時閉店・酒類11～19時、営業許可のある対象飲食店（非酒類店を含む）。市外19市町は[知事会見](https://www.pref.ehime.jp/page/17340.html)のとおり4/26から21時閉店・酒類11～20時半、酒類提供店のみ。根拠はそれぞれ法31条の6第1項と24条9項。松山市の4/22～24は時刻が同じでも県独自要請。日付・地域・業態を統合しない。
+- 県資料の公表日4/24、国の決定4/23、適用4/25を分離。市長説明の県指定4/23は別欄の参考とし、地方の内部決裁日は未確定。市協力金告知の誤記は公式訂正で確認し問題台帳へ。HOLD維持。

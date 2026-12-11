@@ -733,3 +733,7 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 ### 2026-12-12T04:31:56.131+09:00（Dot／DOT-AUD-20261212-55：P01 4月20日群の当初地方適用）
 
 - **P01／埼玉県4月20日区域外の営業時間、公式資料間の不一致（出典選択：READY_FOR_VALIDATION）**。[県会見抜粋](https://www.pref.saitama.lg.jp/a0701/kaiken20210420.html)の閉店20時に対し、[当日スライド](https://www.pref.saitama.lg.jp/documents/197214/r30420.pdf#page=3)、[会見全文](https://www.pref.saitama.lg.jp/a0001/room-kaiken/kaiken20210420.html)、県政策検証記録は閉店21時・酒類20時。差は同一会見の抜粋と全文にもあり、転記経緯は未確認。影響候補は初版の区域外の閉店時刻だけ。V7は国指定のため該当欄なし。[証拠・再検証](../data/audits/DOT-AUD-20261212-55_P01_APRIL20_LOCAL_SCOPE_RESULT.json)で閉店21時を採録し、研究側が地方表への再利用時に確認する。研究HOLD継続。
+
+### 2026-12-12T05:31:03.811+09:00（Dot／DOT-AUD-20261212-57：P01関連資料の適用日誤記）
+
+- **P01／松山市の時短協力金第4弾・日付誤記（READY_FOR_VALIDATION、資料再利用時に確認）**。[5/18告知の算出区分B](https://www.city.matsuyama.ehime.jp/hodo/r3/202105/kyouryokukin4.html)は4/24開始。[市の公式訂正](https://www.city.matsuyama.ehime.jp/hodo/r3/202105/kyouryokukin4teisei.html)では4/25開始、Aは4/22～24。県当初要請でも重点措置は4/25開始。両記載をそのまま使うと4/24が区分重複する。V7 P116は当初から4/25で変更不要。市の誤記経緯と実際の支払いへの波及は未確認。再利用時は訂正版でA・Bの重複なしを確認し、協力金申請期間を飲食店措置の期間と同一視しない。
