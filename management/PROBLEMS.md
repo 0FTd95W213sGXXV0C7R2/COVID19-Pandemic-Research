@@ -729,3 +729,7 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 ### P0の原典照合（2026-12-11T23:23:47+09:00 JST）
 
 - C04-1 白書XLSX403のためHOLD。H05-5 2017年公表の地域別附表に乳幼児健診の分母は掲載されず、別表・不詳自治体を要確認。E00-8は地域・発生日・先頭以前接続が残る。C04-4の2019年4月製造業は本文76と原表83の差を保存し原表を採用。 [C04-4判定](../data/audits/CODEX_P0_C04_4_SEVEN_CONDITIONS_20261211.json)
+
+### 2026-12-12T04:31:56.131+09:00（Dot／DOT-AUD-20261212-55：P01 4月20日群の当初地方適用）
+
+- **P01／埼玉県4月20日区域外の営業時間、公式資料間の不一致（出典選択：READY_FOR_VALIDATION）**。[県会見抜粋](https://www.pref.saitama.lg.jp/a0701/kaiken20210420.html)の閉店20時に対し、[当日スライド](https://www.pref.saitama.lg.jp/documents/197214/r30420.pdf#page=3)、[会見全文](https://www.pref.saitama.lg.jp/a0001/room-kaiken/kaiken20210420.html)、県政策検証記録は閉店21時・酒類20時。差は同一会見の抜粋と全文にもあり、転記経緯は未確認。影響候補は初版の区域外の閉店時刻だけ。V7は国指定のため該当欄なし。[証拠・再検証](../data/audits/DOT-AUD-20261212-55_P01_APRIL20_LOCAL_SCOPE_RESULT.json)で閉店21時を採録し、研究側が地方表への再利用時に確認する。研究HOLD継続。

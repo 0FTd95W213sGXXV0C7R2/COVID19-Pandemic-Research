@@ -849,3 +849,8 @@
 
 - [事前固定](../data/audits/DOT-AUD-20261212-54_P01_APRIL12_TRANSITIONS_PLAN.json) `7f1ff898b970d254a5afc58b95753845df7cf8f9`／[資料と結果](../data/audits/DOT-AUD-20261212-54_P01_APRIL12_TRANSITIONS_RESULT.json)。N=k=3（100%）、3/3、国指定との矛盾0、今回の暦日境界の判定不能0。地方切替の固有累積6、国の開始・終了各177/177は別集計。
 - [東京](https://www.bousai.metro.tokyo.lg.jp/taisaku/saigai/1000036/1030669/1007617/1013654.html)・[京都](https://www.pref.kyoto.jp/kikikanri/news/corona_210423taiou.html)は重点措置最終日4/24、4/25 00:00に全域の緊急事態措置へ切替。対象飲食店は酒類・カラオケ提供により休業／20時までの時短を区分。[沖縄](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/364/0510yaisyohoshisyusei.pdf#page=5)は4/24宮古島市、5/1に5町、5/12に石垣市。決定日と適用日を別欄で保存。予定5/31に対し実施5/22までで、[5/23に県全域の緊急事態措置](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/363/0521taishohoshin.pdf#page=5)。重点措置の時短自体は県内全域で、法的根拠のみ区域区分あり。V7とHOLDは変更せず。
+
+### 2026-12-12T04:31:56.131+09:00（Dot／DOT-AUD-20261212-55：P01 4月20日群の当初地方適用）
+
+- [事前固定](../data/audits/DOT-AUD-20261212-55_P01_APRIL20_LOCAL_SCOPE_PLAN.json) `f05bdf682c6f52c2c7ac26c7f687368e055d166b`／[結果と公式資料](../data/audits/DOT-AUD-20261212-55_P01_APRIL20_LOCAL_SCOPE_RESULT.json)。N=k=4、100%、確認4、V7国指定との矛盾・判定不能0。地方の当初条件の固有累積10、国指定の開始・終了は各177/177。
+- 20時時短の重点区域は千葉5市・埼玉2市・愛知1市・神奈川3市。区域外は別根拠の21時。愛知の区域外は酒類注文を21時閉店前に終了する相対条件で、固定時刻に変換しない。埼玉の区域外は会見抜粋の20時と公式スライドの21時が相違。会見全体版、当日スライド、県検証資料で21時に統一。研究HOLD維持。

@@ -1368,3 +1368,7 @@ Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat
 ### 2026-12-12T04:02:51.026+09:00（Dot／DOT-AUD-20261212-54：P01 4月12日群の地方措置改訂・切替）
 
 - [3都府県の変更版と切替根拠](../data/audits/DOT-AUD-20261212-54_P01_APRIL12_TRANSITIONS_RESULT.json)。沖縄の追加日を自治体別に固定し、決定・適用・予定終期・実際の終期を分離した。次は4/20群（埼玉・千葉・神奈川・愛知）の当初地方適用。HOLD維持。
+
+### 2026-12-12T04:31:56.131+09:00（Dot／DOT-AUD-20261212-55：P01 4月20日群の当初地方適用）
+
+- [4県の初回地方適用監査](../data/audits/DOT-AUD-20261212-55_P01_APRIL20_LOCAL_SCOPE_RESULT.json)。愛知の区域外酒類は時刻を補完せず、埼玉の会見抜粋は同時期の要請資料と照合。次は4/28前後の千葉・埼玉・神奈川の変更と愛知の5/12移行。HOLD維持。
