@@ -1,0 +1,115 @@
+{
+  "recorded_at_jst": "2026-12-11T21:10:32.138+09:00",
+  "previous": {
+    "path": "data/audits/RESEARCH_MANUSCRIPT_CITATION_MAP_V4_20261211.json",
+    "sha": "e5ffe28b63438d1657ec0083742198a0009120d5"
+  },
+  "checks": [
+    {
+      "id": "H06-LIT-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11669422/",
+      "scrape_id": "01a26501-5a55-75b9-a879-0c637aec4948",
+      "http": 200,
+      "doi": "10.1111/irv.70063",
+      "pmid": 39721605,
+      "date": "2024-12-25",
+      "volume": 18,
+      "issue": 12,
+      "article": "e70063",
+      "old_months": 27,
+      "new_months": 32,
+      "interval": "late March 2020 to early December 2022",
+      "decision": "PASS_LIMITED_SOURCE_REPORT",
+      "scope": "single center; correction text directly obtained in preceding turn"
+    },
+    {
+      "id": "C05-LIT-01",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9915459/",
+      "scrape_id": "01a26502-f2d0-7140-a95f-98af53701772",
+      "http": 200,
+      "table2": {
+        "male": {
+          "abstract": [
+            1.28,
+            1.19,
+            1.83
+          ],
+          "crude": [
+            1.28,
+            1.19,
+            1.83
+          ],
+          "adjusted": [
+            1.29,
+            1.02,
+            1.63
+          ]
+        },
+        "female": {
+          "abstract": [
+            1.42,
+            1.14,
+            1.82
+          ],
+          "crude": [
+            1.42,
+            1.13,
+            1.78
+          ],
+          "adjusted": [
+            1.48,
+            1.17,
+            1.88
+          ]
+        }
+      },
+      "table3": {
+        "male": {
+          "abstract": [
+            1.32,
+            1.05,
+            1.66
+          ],
+          "adjusted": [
+            1.29,
+            1.02,
+            1.63
+          ]
+        },
+        "female": {
+          "adjusted": [
+            0.94,
+            0.79,
+            1.14
+          ]
+        }
+      },
+      "adjustments": [
+        "age",
+        "educational attainment",
+        "employment status",
+        "fear of COVID-19",
+        "RSMC in 2020"
+      ],
+      "internal_checks": [
+        {
+          "table": 2,
+          "issue": "female displayed subgroup counts sum to 10575 vs stated 9575; 124/3086=4.02%, not 5.9%"
+        },
+        {
+          "table": 3,
+          "issue": "male reference 488/6564=7.43%, not 9.4%; 190/1979=9.60%, not 9.1%"
+        }
+      ],
+      "decision": "HOLD",
+      "gate": "Compare independent publisher rendering or PDF; extraction error vs publication error unresolved; do not substitute adjusted estimates automatically"
+    }
+  ],
+  "counts": {
+    "total": 28,
+    "limited": 20,
+    "hold": 7,
+    "block": 1
+  },
+  "qa_change": 0
+}
