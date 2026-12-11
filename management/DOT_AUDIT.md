@@ -817,3 +817,7 @@
 ### 2026-12-12T00:30:45.388+09:00（Dot／DOT-AUD-20261212-47：P01 2020年緊急事態措置の開始）
 - [事前固定](../data/audits/DOT-AUD-20261212-47_P01_2020_START_PLAN.json) `4cf4390a807c1d51d145ec07b53b7486971d4f98`。[47区間の照合記録](../data/audits/DOT-AUD-20261212-47_P01_2020_START_RESULT.json)。政府対策本部長の[4月16日付区域変更・記(1)(2)](https://www.fdma.go.jp/laws/tutatsu/items/0417jimurennraku.pdf#page=8)、[消防白書](https://www.fdma.go.jp/publication/hakusho/r2/topics2/56714.html)、[文化庁通知](https://www.bunka.go.jp/koho_hodo_oshirase/sonota_oshirase/2020041601.html)から、4月7日初回指定7都府県・4月16日新規追加40道府県の開始決定日と指定期間初日を照合。**47/47一致**、N=k=47、100%、不一致0・判定不能0。
 - 4月16日の既指定7は継続、新規40は区域拡大。名指し7+6だけが指定対象だったわけではない。空欄の別途発表日を「公示なし」と扱わず、国の指定開始を自治体別措置や丸一日の曝露開始に置換しない。V7の開始境界固有47/177、残130。終了・遷移177/177とは別。HOLD・採用・分析停止不変。
+
+### 2026-12-12T01:02:08.112+09:00（Dot／DOT-AUD-20261212-48：P01 2021年緊急事態措置の開始）
+- [事前固定](../data/audits/DOT-AUD-20261212-48_P01_2021_EMERGENCY_START_PLAN.json) `cad9b8a7b9c476a2e9ce55d8e434411d2c97b9ad`。[41区間の照合](../data/audits/DOT-AUD-20261212-48_P01_2021_EMERGENCY_START_RESULT.json)。[政府の国会報告・第2節](https://www.cas.go.jp/jp/seisakukaigi/novel_coronavirus/th_siryou/sidai_r031008.pdf)で10群について発出日と政府指定期間初日を別々に比較し、**41/41一致**（N=k=41、100%、不一致0・判定不能0）。時差は1日11区間、2日16区間、3日11区間、4日1区間、5日2区間。7月12日の東京都は再追加、沖縄は継続。
+- 同一V7の開始境界固有累積 **88/177**、残89は重点措置。終了・遷移177/177は別軸。官報掲載時刻、別の発表、自治体内要請、政策曝露・採否は確認外。P01 HOLD、正式採用0、分析停止維持。新規取得・本番更新なし。
