@@ -711,3 +711,8 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 
 ### 2026-12-11T18:31:57.071+09:00（Dot／DOT-AUD-20261211-35：C04-9 2017年の当初公表確報）
 - R293の2017確報は[公式原本1件](../data/raw/c04/statgo/2017_final_annual_a010_000031703148.xls)の直接公開経路で資料を取得し、[対象セル1件](../data/audits/DOT-AUD-20261211-35_C04_9_2017_RELEASE_RESULT.json)を検証した。刊行版証拠不足は2017・2018の対象セルで解消。正確な未丸め年次計算と本番のカタログ・索引・XLS解析は引き続き別課題であり、修復やデプロイは行っていない。研究HOLD維持。
+
+
+### 後続監査証拠の統合（2026-12-11T18:41:30+09:00 JST／Codex）
+
+- C04-9の年次公表版接続、C05-4の算定変更・系列比較、A02-1の都市再掲範囲が残る。項目対応が未確定の79ファイルと、参照候補の条件別裏付けは要確認。基盤障害は変更なし。 [監査記録](../data/audits/CODEX_FOLLOWUP_EVIDENCE_INTEGRATION_20261211.json)

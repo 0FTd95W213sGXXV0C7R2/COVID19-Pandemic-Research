@@ -666,3 +666,8 @@ Existing 144-month Dot full verification and R291 112-month sample not repeated.
 
 ### 109項目・基盤統合の追跡（2026-12-11T18:30:48+09:00 JST／Codex）
 - 取得管理CSVとR192を109/109結合。[27領域証拠索引](../docs/CODEX_27_DOMAIN_EVIDENCE_INDEX_20261211.md)と[項目別JSON](../data/audits/CODEX_109_CROSS_EVIDENCE_INDEX_20261211.json)を作成。R296–R298の1,478行と保存出典8ファイルをハッシュ・行/座標・原典記号で確認。本作業の新規取得0、新規正規化0。既存暫定52,721件→52,721件、項目QA PASS15/HOLD94→15/94、正式採用0、分析STOPPED。標本抽出既存試験4件合格。
+
+
+### 後続監査証拠の統合（2026-12-11T18:41:30+09:00 JST／Codex）
+
+- 初回未割当233件を含む後続521ファイルを解析。442ファイルに参照候補、79ファイルは未割当。R283/284の更新版とC04-9・C05-4・A02-1の条件別判断を保存。新規取得0、新規正規化0、暫定52,721のまま。確認済みQA PASS15/HOLD94、採用0、分析STOPPED。 [監査記録](../data/audits/CODEX_FOLLOWUP_EVIDENCE_INTEGRATION_20261211.json)

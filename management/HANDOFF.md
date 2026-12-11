@@ -1251,3 +1251,8 @@ Next exact step: locate dated 2017/2018 annual release snapshots, confirm e-Stat
 
 ### 2026-12-11T18:31:57.071+09:00（Dot／DOT-AUD-20261211-35：C04-9 2017年の当初公表確報）
 - [2017年確報の原本・照合](../data/audits/DOT-AUD-20261211-35_C04_9_2017_RELEASE_RESULT.json)を保存。2018年証拠と合わせて当初公表値の取得は完了したため再取得しない。次工程は未丸めの算出基準・版別の改訂説明が見つかった場合だけ進め、他の実行可能な高優先度項目と並行。統計API原バイト監査、既存Codex本番ゲート、正式採用0は変更なし。
+
+
+### 後続監査証拠の統合（2026-12-11T18:41:30+09:00 JST／Codex）
+
+- 起点HEAD 8c819ca、Batch01の13件はblob同一を照合し再判断を省略。次は残79件を公式表・原本対応で照合し、候補があっても全項目QAを昇格させない。優先3件の次作業は監査JSONを参照。 [監査記録](../data/audits/CODEX_FOLLOWUP_EVIDENCE_INTEGRATION_20261211.json)
