@@ -1,0 +1,2441 @@
+{
+  "recorded_at_jst": "2026-12-11T23:57:43.131+09:00",
+  "source_head": "382803dd78a082bf3dfce847e9d9ba5112d8fb71",
+  "sources": [
+    {
+      "path": "data/audits/CODEX_109_CROSS_EVIDENCE_INDEX_20261211.json",
+      "sha": "7098233d40f2cd3e3cd97b81bc5e05e42ca5c07f"
+    },
+    {
+      "path": "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+      "sha": "8ede873aca1a124ffde6db667370760f2dfe0c98"
+    },
+    {
+      "path": "data/audits/R299_COMBINED_CORPUS_MANIFEST.json",
+      "sha": "db65dced21dd8ccbbaffe647ae0004f4a651fafe"
+    }
+  ],
+  "scope": "read-only metadata join; historical denominator decisions not recertified; no statistical analysis",
+  "groups": {
+    "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER": 53,
+    "POLICY_DATE_NO_ADDITIONAL_PERSON_COUNTS": 2,
+    "ANNUAL_POLICY_PROXY_NOT_AFFECTED_PERSONS": 1,
+    "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION": 15,
+    "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION": 22,
+    "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION": 11,
+    "POPULATION_REFERENCE_NOT_ADOPTED": 2,
+    "RATE_UNCOMPUTABLE_MISSING_SPECIFIC_NUMERATOR_AND_ELIGIBLE_DENOM": 1,
+    "DEMOGRAPHIC_COVARIATE_NOT_A_SECOND_POPULATION_SOURCE": 2
+  },
+  "items": [
+    {
+      "id": "P01-2",
+      "title": "Stringency Index",
+      "domain": "P01",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P01-6",
+      "title": "緊急事態宣言の発出・適用・解除",
+      "domain": "P01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "POLICY_DATE_NO_ADDITIONAL_PERSON_COUNTS",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Policy intervals are temporal/geographic events; their annual stock is tracked under P01-20 and cannot be summed into unique persons.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P01-7",
+      "title": "まん延防止等重点措置の発出・適用・解除",
+      "domain": "P01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "POLICY_DATE_NO_ADDITIONAL_PERSON_COUNTS",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Policy intervals are temporal/geographic events; their annual stock is tracked under P01-20 and cannot be summed into unique persons.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P01-8",
+      "title": "学校閉鎖政策",
+      "domain": "P01",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P01-10",
+      "title": "営業時間短縮要請",
+      "domain": "P01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P01-20",
+      "title": "政策対象地域及び対象人口",
+      "domain": "P01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "ANNUAL_POLICY_PROXY_NOT_AFFECTED_PERSONS",
+      "prior_population_rate_permission": false,
+      "prior_reason": "177 policy intervals reference annual October-1 prefecture stock through only 116 unique year×prefecture keys, not people affected on policy days.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P01-22",
+      "title": "政策の法的拘束力",
+      "domain": "P01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P01-23",
+      "title": "政策の例外規定",
+      "domain": "P01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P02-1",
+      "title": "人流",
+      "domain": "P02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P02-13",
+      "title": "自発的な行動変容",
+      "domain": "P02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P03-1",
+      "title": "政策別感染抑制効果",
+      "domain": "P03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P03-3",
+      "title": "入院抑制効果",
+      "domain": "P03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P03-4",
+      "title": "重症化抑制効果",
+      "domain": "P03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P03-5",
+      "title": "死亡抑制効果",
+      "domain": "P03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P03-6",
+      "title": "医療逼迫軽減効果",
+      "domain": "P03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P03-12",
+      "title": "政策別の効果量及び信頼区間",
+      "domain": "P03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P03-13",
+      "title": "政策効果を推定した先行研究のモデル及び仮定",
+      "domain": "P03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "E00-1",
+      "title": "新規陽性者数",
+      "domain": "E00",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "E00-4",
+      "title": "検査陽性率",
+      "domain": "E00",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "E00-7",
+      "title": "重症者数",
+      "domain": "E00",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "E00-8",
+      "title": "死亡者数及び死亡報告増分",
+      "domain": "E00",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "E00-12",
+      "title": "変異株構成比",
+      "domain": "E00",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "E00-13",
+      "title": "ワクチン接種回数及び接種率",
+      "domain": "E00",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "A01-1",
+      "title": "救急搬送困難事案件数",
+      "domain": "A01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "A01-3",
+      "title": "救急搬送人員",
+      "domain": "A01",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "A01-6",
+      "title": "病院収容所要時間",
+      "domain": "A01",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "A02-1",
+      "title": "外来患者数及び延数",
+      "domain": "A02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "A02-2",
+      "title": "新入院患者数",
+      "domain": "A02",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "A02-14",
+      "title": "医療を受けられなかった患者の割合",
+      "domain": "A02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "A03-4",
+      "title": "がん検診受診者数及び受診率",
+      "domain": "A03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "A03-6",
+      "title": "がん診断時の進行度",
+      "domain": "A03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "A03-14",
+      "title": "診断遅延",
+      "domain": "A03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "A04-1",
+      "title": "COVID-19実入院患者数",
+      "domain": "A04",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "A04-3",
+      "title": "即応病床数",
+      "domain": "A04",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "A05-1",
+      "title": "全国及び都道府県別人口",
+      "domain": "A05",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "POPULATION_REFERENCE_NOT_ADOPTED",
+      "prior_population_rate_permission": false,
+      "prior_reason": "These are population data sources, not blanket permission to divide other items. Match nationality, era, as-of date, age, sex, precision, region and publication edition.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "A05-2",
+      "title": "年齢階級別人口",
+      "domain": "A05",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "POPULATION_REFERENCE_NOT_ADOPTED",
+      "prior_population_rate_permission": false,
+      "prior_reason": "These are population data sources, not blanket permission to divide other items. Match nationality, era, as-of date, age, sex, precision, region and publication edition.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "A05-13",
+      "title": "実際に稼働可能な医療資源",
+      "domain": "A05",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H01-1",
+      "title": "全死因死亡者数",
+      "domain": "H01",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H01-2",
+      "title": "死因別死亡者数",
+      "domain": "H01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H01-3",
+      "title": "超過死亡",
+      "domain": "H01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H01-8",
+      "title": "年齢別・性別死亡率",
+      "domain": "H01",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H01-11",
+      "title": "COVID-19後遺症",
+      "domain": "H01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H01-12",
+      "title": "疾病負担",
+      "domain": "H01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H02-3",
+      "title": "抑うつ症状の有症率",
+      "domain": "H02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H02-8",
+      "title": "孤独感",
+      "domain": "H02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H02-11",
+      "title": "自殺死亡数及び死亡率の公的集計",
+      "domain": "H02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H03-1",
+      "title": "小学生の裸眼視力",
+      "domain": "H03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H03-7",
+      "title": "身体活動量",
+      "domain": "H03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H04-1",
+      "title": "フレイルの発生及び進行",
+      "domain": "H04",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H04-5",
+      "title": "介護サービス利用者数",
+      "domain": "H04",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H04-9",
+      "title": "障害福祉サービス利用状況",
+      "domain": "H04",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H05-5",
+      "title": "乳幼児健診受診率",
+      "domain": "H05",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H05-6",
+      "title": "小児定期予防接種率",
+      "domain": "H05",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H06-1",
+      "title": "インフルエンザ患者報告数",
+      "domain": "H06",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H06-2",
+      "title": "RSウイルス感染症",
+      "domain": "H06",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "B01-5",
+      "title": "時間外労働",
+      "domain": "B01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "B01-7",
+      "title": "心理的負担",
+      "domain": "B01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "B01-11",
+      "title": "医療従事者の安全確保状況",
+      "domain": "B01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "B02-1",
+      "title": "面会制限実施率",
+      "domain": "B02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "B02-4",
+      "title": "終末期患者への面会例外",
+      "domain": "B02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "B02-6",
+      "title": "インフォームド・コンセントへの影響",
+      "domain": "B02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "B02-11",
+      "title": "隔離等による権利制限",
+      "domain": "B02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "B02-12",
+      "title": "人権保障のための例外措置",
+      "domain": "B02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "B03-1",
+      "title": "トリアージ指針",
+      "domain": "B03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "B03-9",
+      "title": "年齢・地域・所得・障害等による医療アクセスの差",
+      "domain": "B03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "B03-10",
+      "title": "配分指針の実際の運用状況",
+      "domain": "B03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C01-1",
+      "title": "全国学力・学習状況調査得点",
+      "domain": "C01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C01-7",
+      "title": "学習損失に関する効果推定値",
+      "domain": "C01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C01-9",
+      "title": "休校日数",
+      "domain": "C01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C01-12",
+      "title": "不登校児童生徒数",
+      "domain": "C01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C01-16",
+      "title": "家庭環境及び所得別学力格差",
+      "domain": "C01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C02-2",
+      "title": "完全失業率",
+      "domain": "C02",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C02-4",
+      "title": "休業者数",
+      "domain": "C02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C02-6",
+      "title": "非正規雇用者数",
+      "domain": "C02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C02-15",
+      "title": "業種別雇用変化",
+      "domain": "C02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C03-1",
+      "title": "雇用調整助成金支給件数及び支給額",
+      "domain": "C03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C03-6",
+      "title": "生活保護申請件数",
+      "domain": "C03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C03-13",
+      "title": "支援を受けられなかった人の割合",
+      "domain": "C03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_UNCOMPUTABLE_MISSING_SPECIFIC_NUMERATOR_AND_ELIGIBLE_DENOM",
+      "prior_population_rate_permission": false,
+      "prior_reason": "New social support consultations are not a count of people who did not receive support. No valid numerator or eligible denominator for requested rate.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C04-1",
+      "title": "全国企業倒産件数",
+      "domain": "C04",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C04-4",
+      "title": "業種別倒産件数",
+      "domain": "C04",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C04-9",
+      "title": "飲食店売上高",
+      "domain": "C04",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C05-4",
+      "title": "世帯所得",
+      "domain": "C05",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C05-8",
+      "title": "貧困率",
+      "domain": "C05",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C06-1",
+      "title": "DV相談件数",
+      "domain": "C06",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C06-2",
+      "title": "児童虐待相談対応件数",
+      "domain": "C06",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C07-9",
+      "title": "文化活動及びスポーツ活動への参加機会",
+      "domain": "C07",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "G01-4",
+      "title": "政策決定の科学的根拠",
+      "domain": "G01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "G01-5",
+      "title": "政策発出基準",
+      "domain": "G01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "G01-6",
+      "title": "政策解除基準",
+      "domain": "G01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "G01-8",
+      "title": "政策の事後検証資料",
+      "domain": "G01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "G01-15",
+      "title": "政策の透明性",
+      "domain": "G01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P03-10",
+      "title": "政策強度別の効果",
+      "domain": "P03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "G01-16",
+      "title": "政策決定過程における倫理的検討",
+      "domain": "G01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P01-12",
+      "title": "外出自粛要請",
+      "domain": "P01",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P01-18",
+      "title": "隔離政策",
+      "domain": "P01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "B02-9",
+      "title": "感染者及び関係者への差別",
+      "domain": "B02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "H03-16",
+      "title": "社会性及び発達への影響",
+      "domain": "H03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "P03-9",
+      "title": "政策解除後の効果持続期間",
+      "domain": "P03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "C05-9",
+      "title": "所得格差",
+      "domain": "C05",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "NEW-SUPPLY-01",
+      "title": "一般感染対策用品の需給バランス及び配分格差",
+      "domain": "",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "X01-1",
+      "title": "全国・都道府県・市区町村",
+      "domain": "X01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "X01-3",
+      "title": "年齢",
+      "domain": "X01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "DEMOGRAPHIC_COVARIATE_NOT_A_SECOND_POPULATION_SOURCE",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Age and sex use the same saved Japanese-population dataset; these are covariates and should not generate duplicate research observations.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "X01-4",
+      "title": "性別",
+      "domain": "X01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "DEMOGRAPHIC_COVARIATE_NOT_A_SECOND_POPULATION_SOURCE",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Age and sex use the same saved Japanese-population dataset; these are covariates and should not generate duplicate research observations.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "X01-5",
+      "title": "所得",
+      "domain": "X01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "X01-12",
+      "title": "障害の有無",
+      "domain": "X01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "X01-13",
+      "title": "基礎疾患",
+      "domain": "X01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "X01-16",
+      "title": "季節性",
+      "domain": "X01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "X01-19",
+      "title": "国内外の経済情勢",
+      "domain": "X01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    },
+    {
+      "id": "X01-20",
+      "title": "パンデミック以前からの長期的傾向",
+      "domain": "X01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ]
+    }
+  ],
+  "qa": {
+    "PASS": 16,
+    "HOLD": 93,
+    "adopted": 0,
+    "analysis": "STOPPED"
+  },
+  "combined": {
+    "rows": 53361,
+    "numeric": 50726,
+    "markers": 2635
+  }
+}
