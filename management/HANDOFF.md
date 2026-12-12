@@ -1535,3 +1535,8 @@ ChatGPT担当 A01-1/A04-1/A04-3。公式G-MIS掲載43日と保存manifest43日�
 
 - [沖縄の9月延長・終了後](../data/audits/DOT-AUD-20261212-72_P01_OKINAWA_SEPTEMBER_RELEASE_RESULT.json)：国指定最終日9/30、10/1から県独自措置。認証別の時短と酒類の差を証拠付きで保存。同じP079なので地方改訂固有累積22。HOLD維持。
 - 次回：6/21開始の重点措置7府県のうち愛知・福岡の既存監査を再利用し、北海道・東京・大阪・兵庫・京都の新規地方初版を固定して監査。
+
+### R327 — 2026-12-12T13:23:59.829+09:00（ChatGPT／G-MIS全43時点直接監査）
+- [監査](../data/audits/R327_GMIS_ALL_43_DIRECT_COMPARISON.json) Git blob 6e8d71a4c653f03fe9597d85db3a17c8b3f42cf6 をGitHub Actionsで実行・保存・読み戻し。全43/43時点一致、116,164論理施設レコード、348,492指標座標（確保、即応、入院）、欠落0、余剰0。未報告3,160。R326の11時点だけ同一原本blobの再利用を記録し、他32時点は今回直接照合。旧manifest計数116,214との差50は現時点で物理行起因の可能性があるが未確定。
+- 新規スクリプト `scripts/audit_r327_gmis_direct.py`、ワークフロー `.github/workflows/r327-gmis-direct-full.yml`、起動ファイル `data/requests/run_r327_gmis_full_audit.txt`。実行 https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/48930467318 成功。原本再取得は行わず、候補バイトSHA256・全原本バイトSHA256とGit blobを保存。
+- 次回：原manifestとR327の時点別行数差を確定し、CSV引用符内改行の計上差か別要因かを証明。未報告旧値の使用不可条件と時系列の施設掲載・報告母集団、A04-1/A04-3の研究要求範囲・七条件を検証。QA16/93、採用0、分析STOPPED変更なし。
