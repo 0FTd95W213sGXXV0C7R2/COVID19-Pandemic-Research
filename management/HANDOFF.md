@@ -1899,3 +1899,8 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 - 既存R413の3,976座標に先頭11,000座標をJPSRE v19で独立に再取得し、e-Stat 0003412077の全死因・全年齢月別／年計データ15ページ・14,976座標をGitHubに保存。v20ジョブの `STAT_ARCHIVE_NOT_VERIFIED` のため既存v20ページは直接読戻しできず、v19完結経路を採用。
 - 座標欠落・重複・対象外・12か月合計/年計・男女計/男性+女性の差は全件0。2017～2024年の既存県別年間原表と1,128/1,128原値一致。[構造監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/59f48e046a1fef52e915cf2d73ad0ef919b35264/data/audits/R414_H01_2_ALLCAUSE_MONTHLY_STRUCTURAL_QA.json)、[年次照合](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/3c93c9952f1d607478dbef1362a5d221a9b46c14/data/audits/R414_H01_2_ALLCAUSE_MONTHLY_ANNUAL_INDEPENDENT_QA.json)、[正規化](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/f6c2e28aa2431a80ae5a17e4879b19196bbe1b0b/data/provisional/source_first/r414_h01_2_allcause_monthly_2017_2024.csv)。各GitHub更新後の読み戻し一致。
 - 未解決：全国計と47県合計に8年連続の差（原典定義確認が必要）、原HTTPバイト再検証、死因別・年齢別月次、分類改訂。H01-2 QA HOLD、正式採用0、分析未実施。次回は原典の地域定義を確認し、追加必要範囲の死因・年齢別を取得する。既存14,976座標の重複再取得をしない。
+
+
+### R414 地域合計差追補（2026-12-12T23:09:33.792+09:00、研究管理ChatGPT）
+- 原典 e-Stat `0003411654` を追加取得。全国計と47県合計の差8年分は住所地外国＋不詳の死亡数と全8年一致し、R414の男女計の差異を統計上説明できた。[原典](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/8e8a1683688f00e892693eff1e35d6b0b46f6c57/data/raw/research/r414/H01-2-annual-foreign-unknown-official.json)、[8年監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/e5aa095d520fc1f998b3d8a69757de7f1b8ec071/data/audits/R414_H01_2_NATIONAL_PREFECTURE_GAP_RESOLVED.json)。保存後読み戻し一致。
+- この整合確認で死因別・年齢別月次の未取得や原HTTPバイト検証の未完は解消しない。H01-2 QA HOLD、正式採用0、分析なし。次に対象の死因分類・年齢階級・版を検討し必要分のみ取得する。
