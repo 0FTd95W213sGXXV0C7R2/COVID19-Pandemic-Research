@@ -1863,3 +1863,7 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 ### 2026-12-12T22:00:15+09:00 JST Dot／DOT-OIDC-EVIDENCE-01（READY_FOR_VALIDATION）
 
 [訂正記録](../data/audits/DOT_JPSRE_OIDC_PROBE_FAIL_CLOSED_20261212.json)・[模擬試験の実出力](../data/audits/DOT_JPSRE_OIDC_PROBE_MOCK_SUMMARY_20261212.json)。Git固定版の実バイトで不正な3欄を再現し、正しいSHA-256を再計算。誤りは証拠組立時の文字位置参照で、コネクタ変換ではない。旧版はコミットSHA固定で保存、16件の再実行結果は全ケース一致。実トークン認証、研究QA、正式採用は変更なし。
+
+### 2026-12-12T22:03:37+09:00（Dot／DOT-AUD-20261212-87）
+
+[監査結果](../data/audits/DOT-AUD-20261212-87_P01_NOV_LOCAL_END_RESULT.json)。千葉のみ当初計画の12/1と実際の11/25切替に差。県年次整理・当時会見・配布案で確認し、旧版の予定終期は残した。次回は大阪12/23→24、東京1/10→11、沖縄1/3→4、千葉1/20→21の境界を固定。独立して実トークン認証は未確認、代替取得・原典監査は継続。
