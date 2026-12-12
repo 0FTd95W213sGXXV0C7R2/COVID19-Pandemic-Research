@@ -15,12 +15,18 @@ def acquire(c,p):
  if c.get("jpsre_receipt"):
   import base64
   envelope=json.loads((ROOT/c["jpsre_receipt"]).read_text())
-  chunk=json.loads(envelope["readback"]["content"])
-  b=base64.b64decode(chunk["base64"],validate=True)
-  assert chunk["complete"] and chunk["chunkOffset"]==0 and chunk["nextOffset"] is None
-  assert len(b)==chunk["originalBytes"]==chunk["chunkBytes"]
-  assert sha(b)==chunk["chunkSha256"]==chunk["originalSha256"]==c["sha256"]
-  assert chunk["provenanceSha256"]==c["provenance_sha256"]
+  chunks=envelope["chunks"] if "chunks" in envelope else [json.loads(envelope["readback"]["content"])]
+  if not chunks:raise ValueError("empty transfer")
+  parts=[]; offset=0; total=chunks[0]["originalBytes"]
+  if type(total) is not int or not 0<total<=16000000:raise ValueError("invalid original size")
+  for i,chunk in enumerate(chunks):
+   part=base64.b64decode(chunk["base64"],validate=True)
+   end=offset+len(part); final=i==len(chunks)-1
+   if not (chunk["chunkOffset"]==offset and 0<len(part)==chunk["chunkBytes"] and end<=total and sha(part)==chunk["chunkSha256"] and chunk["originalBytes"]==total and chunk["originalSha256"]==c["sha256"] and chunk["provenanceSha256"]==c["provenance_sha256"] and chunk["complete"] is final and chunk["nextOffset"]==(None if final else end) and (end==total)==final):
+    raise ValueError("invalid chunk sequence or integrity")
+   parts.append(part);offset=end
+  b=b"".join(parts)
+  if len(b)!=total or sha(b)!=c["sha256"]:raise ValueError("original integrity mismatch")
   if p.exists():assert p.read_bytes()==b,"JPSRE original differs from archive"
   else:put(p,b)
   return b,"JPSRE_RECEIPT_VERIFIED",c["acquired_at_jst"]
