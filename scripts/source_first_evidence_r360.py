@@ -11,7 +11,7 @@ def verify(url,expected=None):
   return {"status":"HOLD_URL"}
  tail=u.path[len(PREFIX):]; rev,sep,path=tail.partition("/")
  path=unquote(path)
- if not sep or not re.fullmatch(r"[0-9a-f]{40}",rev) or not path.startswith("data/") or any(x in ("",".","..") for x in path.split("/")) or any(ord(x)<32 for x in path):
+ if not sep or not re.fullmatch(r"[0-9a-f]{40}",rev) or not path.startswith(("data/","docs/")) or any(x in ("",".","..") for x in path.split("/")) or any(ord(x)<32 for x in path):
   return {"status":"HOLD_UNPINNED_OR_PATH"}
  try:
   kind=subprocess.check_output(["git","cat-file","-t",rev],cwd=ROOT,stderr=subprocess.DEVNULL).strip()
