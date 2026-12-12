@@ -1,0 +1,89 @@
+{
+  "checkedAtJST": "2026-12-09 21:04:09",
+  "startHead": "5503b991634c3b5469a8e2c2458fdc914c61a9d4",
+  "test": "Three separate Node invocations, local filesystem, saved connector JSON response replay",
+  "isProduction": false,
+  "jobRefUserRequested": false,
+  "sourceSnapshot": "3d23d0d404d45b63535415264cd49689917a7dd3",
+  "sourceDir": "data/audits/JPSRE_T01_A05_2_GIFU_SHIZUOKA_20261209",
+  "workerCommit": "b0c34bae5e42730d4e843f9c4cce51ab611da926a6871e41cf4ea265f24a34d9",
+  "replaySourceSHA256": [
+    {
+      "start": 1,
+      "sha256": "0969611c94c325b20c3658112922ec3f408f6722d5f4646cddbd6982c8041f8a"
+    },
+    {
+      "start": 115,
+      "sha256": "1aaf3ba062767c34597808ac13f28905ba1b34c851d6ca67d400cf13cc4739ea"
+    },
+    {
+      "start": 229,
+      "sha256": "817813d682f2d299bf67e4809490eb0af84b1a6eca0bbffa55aeb16f265a1d4a"
+    },
+    {
+      "start": 343,
+      "sha256": "4233b0e76445848408e4b5d34e59dcd8b84efc5bbc796271044504e91d8dbdf4"
+    }
+  ],
+  "script": "scripts/research_management/probes/jpsre_t01_real_replay_20261209.mjs",
+  "steps": [
+    {
+      "mode": "first",
+      "state": "PAUSED",
+      "rows": 228,
+      "next": 229,
+      "positions": [
+        1,
+        115
+      ]
+    },
+    {
+      "mode": "resume",
+      "state": "COMPLETE",
+      "rows": 456,
+      "next": null,
+      "positions": [
+        229,
+        343
+      ]
+    },
+    {
+      "mode": "audit",
+      "compared": 456,
+      "otherOwnerNotFound": true,
+      "positions": [],
+      "hashes": [
+        {
+          "position": 1,
+          "connectorReportedOriginalSha256": "46d90272a3668bd3c2d33b675d346af09c055491a366ceaf520b0e9a2b2e9514",
+          "replayedPayloadSha256": "6dcc3088b9b0665c46bcf5a5ebed3e513e132338d09d6ffd191e6656ff8cb71e"
+        },
+        {
+          "position": 115,
+          "connectorReportedOriginalSha256": "86e4c4145dbb8266fd0a6bf6705c492f7c61d1b0a1c276c3a05da69e57a23fbb",
+          "replayedPayloadSha256": "494fd9886dda2c7a9ff0ae56916fa3c44875836af5d8cc6c92b03418658c8945"
+        },
+        {
+          "position": 229,
+          "connectorReportedOriginalSha256": "883d20eb2e057053cb5d3525993b13cd76f90a843352a2a27b8e85c4f324643b",
+          "replayedPayloadSha256": "81ceb5c9beccd2498794a34ee6ab112c81972d6a9abdb2f6e59c8d6e846b14e2"
+        },
+        {
+          "position": 343,
+          "connectorReportedOriginalSha256": "19bc0061e0eacc9246e959fc91c93ab7ee6364d15a043399054b7065b18f21da",
+          "replayedPayloadSha256": "0e3df1bfdf2a9924472cb612f3c07b56059b8cc9ed60e4ef36eeff2fb60246a9"
+        }
+      ],
+      "providerCalls": 0,
+      "binaryOriginalIdentityClaimed": false
+    }
+  ],
+  "doesNotVerify": [
+    "Vercel schedule firing",
+    "hosted storage",
+    "live fetch in worker",
+    "source byte identity",
+    "production OAuth enrollment"
+  ],
+  "deploymentChanged": false
+}

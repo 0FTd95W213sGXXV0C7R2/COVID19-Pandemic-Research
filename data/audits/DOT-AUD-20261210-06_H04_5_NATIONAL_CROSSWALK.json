@@ -1,0 +1,965 @@
+{
+  "id": "DOT-AUD-20261210-06",
+  "item": "H04-5",
+  "recordedAtJST": "2026-12-10T03:30:05+09:00",
+  "sourceHead": "87908e779ffd0c45b5b61f38a2d066a5db5f0901",
+  "years": [
+    2019,
+    2020
+  ],
+  "measure": "介護サービス年間実受給者数",
+  "unit": "千人",
+  "servicePeriod": "各年度4月～翌3月。審査月5月～翌4月、年間累計、介護予防を合わせた総数と区別。被保険者番号変更時は別受給者。サービスの受給者数を足して総数にしない。",
+  "pinnedInputs": [
+    {
+      "path": "data/raw/h04/estat/000032020815_fileKind1.csv",
+      "gitBlob": "1b23375f9b962434cb5bf3b0c465565b15584ad2"
+    },
+    {
+      "path": "data/raw/h04/estat/000032130480_fileKind1.csv",
+      "gitBlob": "1b0171a88dd0d7bf08aae3f912ab5e043c090567"
+    }
+  ],
+  "pdfSources": {
+    "fy2019": "https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/kyufu/19/dl/11.pdf#page=4",
+    "fy2020": "https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/kyufu/20/dl/11.pdf#page=5",
+    "legendFY2019": "https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/kyufu/19/dl/11.pdf#page=2",
+    "contemporaneousMonthFY2020": "https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/kyufu/2020/12.html"
+  },
+  "method": "全国行の全38分類を各年度分照合。列番号だけでなく、2019原見出し、2020原階層、厚労省PDF分類を突合。PDF値は第2-2表の年間実受給者数の公表桁で比較。2020 PDFの前年度欄が2019 PDF同値であることも38件確認（別観測として加算しない）。数値への変換・補間なし。ラベル比較に限りNFKCおよび空白除去。",
+  "coverage": {
+    "definedNationalStratum": 76,
+    "compared": 76,
+    "matching": 76,
+    "mismatch": 0,
+    "indeterminate": 0,
+    "knownPreviouslyMatchedOverlap": 20,
+    "newUnique": 56,
+    "nationalStratumRate": 1,
+    "totalTwoFiles": 3648,
+    "overallRate": 0.020833333333333332,
+    "newUniqueOverallRate": 0.015350877192982455,
+    "unverifiedPrefectureValues": 3572,
+    "globalMinimumDistinct": 8149,
+    "globalMinimumDirect": 8141,
+    "globalProvisional": 8,
+    "randomSample": false
+  },
+  "symbols": {
+    "statsByFiscalYear": [
+      {
+        "numericOther": 1524,
+        "roundedZero": 233,
+        "dash": 67
+      },
+      {
+        "numericOther": 1510,
+        "roundedZero": 245,
+        "dash": 69
+      }
+    ],
+    "fy2019Dash": "公式の「計数のない場合」に対応する公表記号。CSVはASCII '-'; 表の記号を保持。",
+    "fy2020Dash": "同時期の厚労省月報の凡例は同じだが、ここでは別資料の裏付けとして扱いCSV原記号を維持。",
+    "roundedZero": "公表最小桁の表示（0.0）を保持。厳密に0人とみなさない。",
+    "noNewIndependentRegionalValueChecks": true
+  },
+  "crosswalk": [
+    {
+      "column1Based": 2,
+      "key": [
+        "総数"
+      ],
+      "raw2019": "総数",
+      "raw2020": [
+        "総数",
+        "",
+        ""
+      ],
+      "pdfLabel2019": "総 数",
+      "nationalTable08": [
+        "5272.3",
+        "5328.0"
+      ],
+      "nationalTable2_2": [
+        "5272.3",
+        "5328.0"
+      ],
+      "priorYearPrintedInFY2020": "5272.3"
+    },
+    {
+      "column1Based": 3,
+      "key": [
+        "居宅サービス",
+        "計"
+      ],
+      "raw2019": "居宅ｻｰﾋﾞｽ計",
+      "raw2020": [
+        "居宅ｻｰﾋﾞｽ",
+        "計",
+        ""
+      ],
+      "pdfLabel2019": "居宅サービス",
+      "nationalTable08": [
+        "4014.2",
+        "4062.7"
+      ],
+      "nationalTable2_2": [
+        "4014.2",
+        "4062.7"
+      ],
+      "priorYearPrintedInFY2020": "4014.2"
+    },
+    {
+      "column1Based": 4,
+      "key": [
+        "居宅サービス",
+        "訪問通所",
+        "計"
+      ],
+      "raw2019": "訪問通所計",
+      "raw2020": [
+        "",
+        "訪問通所",
+        "計"
+      ],
+      "pdfLabel2019": "訪問通所",
+      "nationalTable08": [
+        "3489.3",
+        "3530.5"
+      ],
+      "nationalTable2_2": [
+        "3489.3",
+        "3530.5"
+      ],
+      "priorYearPrintedInFY2020": "3489.3"
+    },
+    {
+      "column1Based": 5,
+      "key": [
+        "居宅サービス",
+        "訪問通所",
+        "訪問介護"
+      ],
+      "raw2019": "訪問介護",
+      "raw2020": [
+        "",
+        "",
+        "訪問介護"
+      ],
+      "pdfLabel2019": "訪問介護",
+      "nationalTable08": [
+        "1461.9",
+        "1477.3"
+      ],
+      "nationalTable2_2": [
+        "1461.9",
+        "1477.3"
+      ],
+      "priorYearPrintedInFY2020": "1461.9"
+    },
+    {
+      "column1Based": 6,
+      "key": [
+        "居宅サービス",
+        "訪問通所",
+        "訪問入浴介護"
+      ],
+      "raw2019": "訪問入浴介護",
+      "raw2020": [
+        "",
+        "",
+        "訪問入浴介護"
+      ],
+      "pdfLabel2019": "訪問入浴介護",
+      "nationalTable08": [
+        "121.0",
+        "135.4"
+      ],
+      "nationalTable2_2": [
+        "121.0",
+        "135.4"
+      ],
+      "priorYearPrintedInFY2020": "121.0"
+    },
+    {
+      "column1Based": 7,
+      "key": [
+        "居宅サービス",
+        "訪問通所",
+        "訪問看護"
+      ],
+      "raw2019": "訪問看護",
+      "raw2020": [
+        "",
+        "",
+        "訪問看護"
+      ],
+      "pdfLabel2019": "訪問看護",
+      "nationalTable08": [
+        "746.6",
+        "810.6"
+      ],
+      "nationalTable2_2": [
+        "746.6",
+        "810.6"
+      ],
+      "priorYearPrintedInFY2020": "746.6"
+    },
+    {
+      "column1Based": 8,
+      "key": [
+        "居宅サービス",
+        "訪問通所",
+        "訪問リハビリテーション"
+      ],
+      "raw2019": "訪問ﾘﾊﾋﾞﾘﾃｰｼｮﾝ",
+      "raw2020": [
+        "",
+        "",
+        "訪問ﾘﾊﾋﾞﾘﾃｰｼｮﾝ"
+      ],
+      "pdfLabel2019": "訪問リハビリテーション",
+      "nationalTable08": [
+        "157.9",
+        "166.9"
+      ],
+      "nationalTable2_2": [
+        "157.9",
+        "166.9"
+      ],
+      "priorYearPrintedInFY2020": "157.9"
+    },
+    {
+      "column1Based": 9,
+      "key": [
+        "居宅サービス",
+        "訪問通所",
+        "通所介護"
+      ],
+      "raw2019": "通所介護",
+      "raw2020": [
+        "",
+        "",
+        "通所介護"
+      ],
+      "pdfLabel2019": "通所介護",
+      "nationalTable08": [
+        "1626.1",
+        "1572.6"
+      ],
+      "nationalTable2_2": [
+        "1626.1",
+        "1572.6"
+      ],
+      "priorYearPrintedInFY2020": "1626.1"
+    },
+    {
+      "column1Based": 10,
+      "key": [
+        "居宅サービス",
+        "訪問通所",
+        "通所リハビリテーション"
+      ],
+      "raw2019": "通所ﾘﾊﾋﾞﾘﾃｰｼｮﾝ",
+      "raw2020": [
+        "",
+        "",
+        "通所ﾘﾊﾋﾞﾘﾃｰｼｮﾝ"
+      ],
+      "pdfLabel2019": "通所リハビリテーション",
+      "nationalTable08": [
+        "632.6",
+        "595.7"
+      ],
+      "nationalTable2_2": [
+        "632.6",
+        "595.7"
+      ],
+      "priorYearPrintedInFY2020": "632.6"
+    },
+    {
+      "column1Based": 11,
+      "key": [
+        "居宅サービス",
+        "訪問通所",
+        "福祉用具貸与"
+      ],
+      "raw2019": "福祉用具貸与",
+      "raw2020": [
+        "",
+        "",
+        "福祉用具貸与"
+      ],
+      "pdfLabel2019": "福祉用具貸与",
+      "nationalTable08": [
+        "2491.7",
+        "2578.1"
+      ],
+      "nationalTable2_2": [
+        "2491.7",
+        "2578.1"
+      ],
+      "priorYearPrintedInFY2020": "2491.7"
+    },
+    {
+      "column1Based": 12,
+      "key": [
+        "居宅サービス",
+        "短期入所",
+        "計"
+      ],
+      "raw2019": "短期入所",
+      "raw2020": [
+        "",
+        "短期入所",
+        "計"
+      ],
+      "pdfLabel2019": "短期入所",
+      "nationalTable08": [
+        "846.0",
+        "725.1"
+      ],
+      "nationalTable2_2": [
+        "846.0",
+        "725.1"
+      ],
+      "priorYearPrintedInFY2020": "846.0"
+    },
+    {
+      "column1Based": 13,
+      "key": [
+        "居宅サービス",
+        "短期入所",
+        "短期入所生活介護"
+      ],
+      "raw2019": "短期入所生活介護",
+      "raw2020": [
+        "",
+        "",
+        "短期入所生活介護"
+      ],
+      "pdfLabel2019": "短期入所生活介護",
+      "nationalTable08": [
+        "727.5",
+        "628.8"
+      ],
+      "nationalTable2_2": [
+        "727.5",
+        "628.8"
+      ],
+      "priorYearPrintedInFY2020": "727.5"
+    },
+    {
+      "column1Based": 14,
+      "key": [
+        "居宅サービス",
+        "短期入所",
+        "短期入所療養介護(老健)"
+      ],
+      "raw2019": "短期入所療養介護（老健）",
+      "raw2020": [
+        "",
+        "",
+        "短期入所療養介護（老健）"
+      ],
+      "pdfLabel2019": "短期入所療養介護（老健）",
+      "nationalTable08": [
+        "147.1",
+        "116.8"
+      ],
+      "nationalTable2_2": [
+        "147.1",
+        "116.8"
+      ],
+      "priorYearPrintedInFY2020": "147.1"
+    },
+    {
+      "column1Based": 15,
+      "key": [
+        "居宅サービス",
+        "短期入所",
+        "短期入所療養介護(病院等)"
+      ],
+      "raw2019": "短期入所療養介護（病院等）",
+      "raw2020": [
+        "",
+        "",
+        "短期入所療養介護（病院等）"
+      ],
+      "pdfLabel2019": "短期入所療養介護（病院等）",
+      "nationalTable08": [
+        "4.3",
+        "2.7"
+      ],
+      "nationalTable2_2": [
+        "4.3",
+        "2.7"
+      ],
+      "priorYearPrintedInFY2020": "4.3"
+    },
+    {
+      "column1Based": 16,
+      "key": [
+        "居宅サービス",
+        "短期入所",
+        "短期入所療養介護(医療院)"
+      ],
+      "raw2019": "短期入所療養介護（医療院）",
+      "raw2020": [
+        "",
+        "",
+        "短期入所療養介護（医療院）"
+      ],
+      "pdfLabel2019": "短期入所療養介護（医療院）",
+      "nationalTable08": [
+        "0.6",
+        "0.8"
+      ],
+      "nationalTable2_2": [
+        "0.6",
+        "0.8"
+      ],
+      "priorYearPrintedInFY2020": "0.6"
+    },
+    {
+      "column1Based": 17,
+      "key": [
+        "居宅サービス",
+        "居宅療養管理指導"
+      ],
+      "raw2019": "居宅療養管理指導",
+      "raw2020": [
+        "",
+        "居宅療養管理指導",
+        ""
+      ],
+      "pdfLabel2019": "居宅療養管理指導",
+      "nationalTable08": [
+        "1126.7",
+        "1218.2"
+      ],
+      "nationalTable2_2": [
+        "1126.7",
+        "1218.2"
+      ],
+      "priorYearPrintedInFY2020": "1126.7"
+    },
+    {
+      "column1Based": 18,
+      "key": [
+        "居宅サービス",
+        "特定施設入居者生活介護(短期利用以外)"
+      ],
+      "raw2019": "特定施設入居者生活介護（短期利用以外）",
+      "raw2020": [
+        "",
+        "特定施設入居者生活介護（短期利用以外）",
+        ""
+      ],
+      "pdfLabel2019": "特定施設入居者生活介護（短期利用以外）",
+      "nationalTable08": [
+        "286.8",
+        "287.6"
+      ],
+      "nationalTable2_2": [
+        "286.8",
+        "287.6"
+      ],
+      "priorYearPrintedInFY2020": "286.8"
+    },
+    {
+      "column1Based": 19,
+      "key": [
+        "居宅サービス",
+        "特定施設入居者生活介護(短期利用)"
+      ],
+      "raw2019": "特定施設入居者生活介護（短期利用）",
+      "raw2020": [
+        "",
+        "特定施設入居者生活介護（短期利用）",
+        ""
+      ],
+      "pdfLabel2019": "特定施設入居者生活介護（短期利用）",
+      "nationalTable08": [
+        "3.7",
+        "2.2"
+      ],
+      "nationalTable2_2": [
+        "3.7",
+        "2.2"
+      ],
+      "priorYearPrintedInFY2020": "3.7"
+    },
+    {
+      "column1Based": 20,
+      "key": [
+        "居宅介護支援"
+      ],
+      "raw2019": "居宅介護支援",
+      "raw2020": [
+        "居宅介護支援",
+        "",
+        ""
+      ],
+      "pdfLabel2019": "居宅介護支援",
+      "nationalTable08": [
+        "3640.8",
+        "3674.4"
+      ],
+      "nationalTable2_2": [
+        "3640.8",
+        "3674.4"
+      ],
+      "priorYearPrintedInFY2020": "3640.8"
+    },
+    {
+      "column1Based": 21,
+      "key": [
+        "地域密着型サービス",
+        "計"
+      ],
+      "raw2019": "地域密着型ｻｰﾋﾞｽ計",
+      "raw2020": [
+        "地域密着型ｻｰﾋﾞｽ",
+        "計",
+        ""
+      ],
+      "pdfLabel2019": "地域密着型サービス",
+      "nationalTable08": [
+        "1202.4",
+        "1187.6"
+      ],
+      "nationalTable2_2": [
+        "1202.4",
+        "1187.6"
+      ],
+      "priorYearPrintedInFY2020": "1202.4"
+    },
+    {
+      "column1Based": 22,
+      "key": [
+        "地域密着型サービス",
+        "定期巡回・随時対応型訪問介護看護"
+      ],
+      "raw2019": "定期巡回・随時対応型訪問介護看護",
+      "raw2020": [
+        "",
+        "定期巡回・随時対応型訪問介護看護",
+        ""
+      ],
+      "pdfLabel2019": "定期巡回・随時対応型訪問介護看護",
+      "nationalTable08": [
+        "42.5",
+        "47.7"
+      ],
+      "nationalTable2_2": [
+        "42.5",
+        "47.7"
+      ],
+      "priorYearPrintedInFY2020": "42.5"
+    },
+    {
+      "column1Based": 23,
+      "key": [
+        "地域密着型サービス",
+        "夜間対応型訪問介護"
+      ],
+      "raw2019": "夜間対応型訪問介護",
+      "raw2020": [
+        "",
+        "夜間対応型訪問介護",
+        ""
+      ],
+      "pdfLabel2019": "夜間対応型訪問介護",
+      "nationalTable08": [
+        "11.8",
+        "12.4"
+      ],
+      "nationalTable2_2": [
+        "11.8",
+        "12.4"
+      ],
+      "priorYearPrintedInFY2020": "11.8"
+    },
+    {
+      "column1Based": 24,
+      "key": [
+        "地域密着型サービス",
+        "地域密着型通所介護"
+      ],
+      "raw2019": "地域密着型通所介護",
+      "raw2020": [
+        "",
+        "地域密着型通所介護",
+        ""
+      ],
+      "pdfLabel2019": "地域密着型通所介護",
+      "nationalTable08": [
+        "603.0",
+        "577.1"
+      ],
+      "nationalTable2_2": [
+        "603.0",
+        "577.1"
+      ],
+      "priorYearPrintedInFY2020": "603.0"
+    },
+    {
+      "column1Based": 25,
+      "key": [
+        "地域密着型サービス",
+        "認知症対応型通所介護"
+      ],
+      "raw2019": "認知症対応型通所介護",
+      "raw2020": [
+        "",
+        "認知症対応型通所介護",
+        ""
+      ],
+      "pdfLabel2019": "認知症対応型通所介護",
+      "nationalTable08": [
+        "80.9",
+        "76.7"
+      ],
+      "nationalTable2_2": [
+        "80.9",
+        "76.7"
+      ],
+      "priorYearPrintedInFY2020": "80.9"
+    },
+    {
+      "column1Based": 26,
+      "key": [
+        "地域密着型サービス",
+        "小規模多機能型居宅介護(短期利用以外)"
+      ],
+      "raw2019": "小規模多機能型居宅介護（短期利用以外）",
+      "raw2020": [
+        "",
+        "小規模多機能型居宅介護（短期利用以外）",
+        ""
+      ],
+      "pdfLabel2019": "小規模多機能型居宅介護（短期利用以外）",
+      "nationalTable08": [
+        "143.4",
+        "144.6"
+      ],
+      "nationalTable2_2": [
+        "143.4",
+        "144.6"
+      ],
+      "priorYearPrintedInFY2020": "143.4"
+    },
+    {
+      "column1Based": 27,
+      "key": [
+        "地域密着型サービス",
+        "小規模多機能型居宅介護(短期利用)"
+      ],
+      "raw2019": "小規模多機能型居宅介護（短期利用）",
+      "raw2020": [
+        "",
+        "小規模多機能型居宅介護（短期利用）",
+        ""
+      ],
+      "pdfLabel2019": "小規模多機能型居宅介護（短期利用）",
+      "nationalTable08": [
+        "2.1",
+        "1.7"
+      ],
+      "nationalTable2_2": [
+        "2.1",
+        "1.7"
+      ],
+      "priorYearPrintedInFY2020": "2.1"
+    },
+    {
+      "column1Based": 28,
+      "key": [
+        "地域密着型サービス",
+        "認知症対応型共同生活介護(短期利用以外)"
+      ],
+      "raw2019": "認知症対応型共同生活介護（短期利用以外）",
+      "raw2020": [
+        "",
+        "認知症対応型共同生活介護（短期利用以外）",
+        ""
+      ],
+      "pdfLabel2019": "認知症対応型共同生活介護（短期利用以外）",
+      "nationalTable08": [
+        "258.5",
+        "260.6"
+      ],
+      "nationalTable2_2": [
+        "258.5",
+        "260.6"
+      ],
+      "priorYearPrintedInFY2020": "258.5"
+    },
+    {
+      "column1Based": 29,
+      "key": [
+        "地域密着型サービス",
+        "認知症対応型共同生活介護(短期利用)"
+      ],
+      "raw2019": "認知症対応型共同生活介護（短期利用）",
+      "raw2020": [
+        "",
+        "認知症対応型共同生活介護（短期利用）",
+        ""
+      ],
+      "pdfLabel2019": "認知症対応型共同生活介護（短期利用）",
+      "nationalTable08": [
+        "2.1",
+        "1.9"
+      ],
+      "nationalTable2_2": [
+        "2.1",
+        "1.9"
+      ],
+      "priorYearPrintedInFY2020": "2.1"
+    },
+    {
+      "column1Based": 30,
+      "key": [
+        "地域密着型サービス",
+        "地域密着型特定施設入居者生活介護(短期利用以外)"
+      ],
+      "raw2019": "地域密着型特定施設入居者生活介護（短期利用以外）",
+      "raw2020": [
+        "",
+        "地域密着型特定施設入居者生活介護（短期利用以外）",
+        ""
+      ],
+      "pdfLabel2019": "地域密着型特定施設入居者生活介護（短期利用以外）",
+      "nationalTable08": [
+        "10.5",
+        "10.6"
+      ],
+      "nationalTable2_2": [
+        "10.5",
+        "10.6"
+      ],
+      "priorYearPrintedInFY2020": "10.5"
+    },
+    {
+      "column1Based": 31,
+      "key": [
+        "地域密着型サービス",
+        "地域密着型特定施設入居者生活介護(短期利用)"
+      ],
+      "raw2019": "地域密着型特定施設入居者生活介護（短期利用）",
+      "raw2020": [
+        "",
+        "地域密着型特定施設入居者生活介護（短期利用）",
+        ""
+      ],
+      "pdfLabel2019": "地域密着型特定施設入居者生活介護（短期利用）",
+      "nationalTable08": [
+        "0.1",
+        "0.1"
+      ],
+      "nationalTable2_2": [
+        "0.1",
+        "0.1"
+      ],
+      "priorYearPrintedInFY2020": "0.1"
+    },
+    {
+      "column1Based": 32,
+      "key": [
+        "地域密着型サービス",
+        "地域密着型介護老人福祉施設入所者生活介護"
+      ],
+      "raw2019": "地域密着型介護老人福祉施設入所者生活介護",
+      "raw2020": [
+        "",
+        "地域密着型介護老人福祉施設入所者生活介護",
+        ""
+      ],
+      "pdfLabel2019": "地域密着型介護老人福祉施設入所者生活介護",
+      "nationalTable08": [
+        "77.6",
+        "79.3"
+      ],
+      "nationalTable2_2": [
+        "77.6",
+        "79.3"
+      ],
+      "priorYearPrintedInFY2020": "77.6"
+    },
+    {
+      "column1Based": 33,
+      "key": [
+        "地域密着型サービス",
+        "複合型サービス(看護小規模多機能型居宅介護・短期利用以外)"
+      ],
+      "raw2019": "複合型ｻｰﾋﾞｽ（看護小規模多機能型居宅介護・短期利用以外）",
+      "raw2020": [
+        "",
+        "複合型ｻｰﾋﾞｽ（看護小規模多機能型居宅介護・短期利用以外）",
+        ""
+      ],
+      "pdfLabel2019": "複合型サービス（看護小規模多機能型居宅介護・短期利用以外）",
+      "nationalTable08": [
+        "20.4",
+        "23.8"
+      ],
+      "nationalTable2_2": [
+        "20.4",
+        "23.8"
+      ],
+      "priorYearPrintedInFY2020": "20.4"
+    },
+    {
+      "column1Based": 34,
+      "key": [
+        "地域密着型サービス",
+        "複合型サービス(看護小規模多機能型居宅介護・短期利用)"
+      ],
+      "raw2019": "複合型ｻｰﾋﾞｽ（看護小規模多機能型居宅介護・短期利用）",
+      "raw2020": [
+        "",
+        "複合型ｻｰﾋﾞｽ（看護小規模多機能型居宅介護・短期利用）",
+        ""
+      ],
+      "pdfLabel2019": "複合型サービス（看護小規模多機能型居宅介護・短期利用）",
+      "nationalTable08": [
+        "0.9",
+        "1.0"
+      ],
+      "nationalTable2_2": [
+        "0.9",
+        "1.0"
+      ],
+      "priorYearPrintedInFY2020": "0.9"
+    },
+    {
+      "column1Based": 35,
+      "key": [
+        "施設サービス",
+        "計"
+      ],
+      "raw2019": "施設ｻｰﾋﾞｽ計",
+      "raw2020": [
+        "施設ｻｰﾋﾞｽ",
+        "計",
+        ""
+      ],
+      "pdfLabel2019": "施設サービス",
+      "nationalTable08": [
+        "1299.8",
+        "1291.9"
+      ],
+      "nationalTable2_2": [
+        "1299.8",
+        "1291.9"
+      ],
+      "priorYearPrintedInFY2020": "1299.8"
+    },
+    {
+      "column1Based": 36,
+      "key": [
+        "施設サービス",
+        "介護福祉施設サービス"
+      ],
+      "raw2019": "介護福祉施設ｻｰﾋﾞｽ",
+      "raw2020": [
+        "",
+        "介護福祉施設ｻｰﾋﾞｽ",
+        ""
+      ],
+      "pdfLabel2019": "介護福祉施設サービス",
+      "nationalTable08": [
+        "703.1",
+        "707.8"
+      ],
+      "nationalTable2_2": [
+        "703.1",
+        "707.8"
+      ],
+      "priorYearPrintedInFY2020": "703.1"
+    },
+    {
+      "column1Based": 37,
+      "key": [
+        "施設サービス",
+        "介護保健施設サービス"
+      ],
+      "raw2019": "介護保健施設ｻｰﾋﾞｽ",
+      "raw2020": [
+        "",
+        "介護保健施設ｻｰﾋﾞｽ",
+        ""
+      ],
+      "pdfLabel2019": "介護保健施設サービス",
+      "nationalTable08": [
+        "568.3",
+        "551.2"
+      ],
+      "nationalTable2_2": [
+        "568.3",
+        "551.2"
+      ],
+      "priorYearPrintedInFY2020": "568.3"
+    },
+    {
+      "column1Based": 38,
+      "key": [
+        "施設サービス",
+        "介護療養施設サービス"
+      ],
+      "raw2019": "介護療養施設ｻｰﾋﾞｽ",
+      "raw2020": [
+        "",
+        "介護療養施設ｻｰﾋﾞｽ",
+        ""
+      ],
+      "pdfLabel2019": "介護療養施設サービス",
+      "nationalTable08": [
+        "54.5",
+        "29.6"
+      ],
+      "nationalTable2_2": [
+        "54.5",
+        "29.6"
+      ],
+      "priorYearPrintedInFY2020": "54.5"
+    },
+    {
+      "column1Based": 39,
+      "key": [
+        "施設サービス",
+        "介護医療院サービス"
+      ],
+      "raw2019": "介護医療院ｻｰﾋﾞｽ",
+      "raw2020": [
+        "",
+        "介護医療院ｻｰﾋﾞｽ",
+        ""
+      ],
+      "pdfLabel2019": "介護医療院サービス",
+      "nationalTable08": [
+        "31.8",
+        "53.7"
+      ],
+      "nationalTable2_2": [
+        "31.8",
+        "53.7"
+      ],
+      "priorYearPrintedInFY2020": "31.8"
+    }
+  ],
+  "researchQuality": "HOLD unchanged",
+  "jpsre": {
+    "deployment": "dpl_5UU7vNYtShwBez5gwR4dsQebMtXZ",
+    "fourNativeToolsListed": true,
+    "capabilityReadOnlyChecks": 1,
+    "newJobs": 0,
+    "resumeCalls": 0,
+    "upstreamReacquisitions": 0,
+    "monthlyQuota": "UNVERIFIED",
+    "apiRawReadback": "UNVERIFIED"
+  },
+  "restart": "47都道府県の同定義・同年度の独立した公式照合表を確認できた場合だけ、対象を固定して照合。月次・全国・受給者一人当たり費用で代用しない。原本は既存分を再利用し、別の重要な未取得・未監査区画も検討。"
+}

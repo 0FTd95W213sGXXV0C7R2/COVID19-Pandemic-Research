@@ -1,0 +1,64 @@
+{
+  "kind": "T01 independent technical triage",
+  "recorded_at_jst": "2026-12-12T23:31:56.626+09:00",
+  "initial_research_head": "214b3b27debfe3fc1c93cac00a7fad4320ea82a7",
+  "source_branch_worker": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/d3ea1e30469ddd4233e68907df27d62a64257d255deb66492c243104969f1c78/lib/v20-stat-worker.mjs#L43-L57",
+  "source_limitation": "versioned candidate branch source, not a fresh extraction of service executable",
+  "reported_incident": {
+    "dataset": "0003412077",
+    "reported_progress": 11000,
+    "reported_expected": 14976,
+    "reported_readback_error": "STAT_ARCHIVE_NOT_VERIFIED",
+    "evidence": "dd26c15c47500d3d4c743ca2c135c07c38463a7f",
+    "job_id_in_examined_publications": null,
+    "terminal_or_pause_reason": null
+  },
+  "demonstrated": {
+    "policy": "completed archive read requires COMPLETE and status.complete===true and archiveReceipt; one error message does not distinguish which requirement was missing",
+    "completed_owner_control": {
+      "previous_acceptance_commit": "20102b6c0dd6a2dc107b3b10f5c8122dfb1febf3",
+      "get": {
+        "state": "COMPLETE",
+        "rows": 54,
+        "complete": true
+      },
+      "read": {
+        "page": 2,
+        "pages": 2,
+        "from": 28,
+        "rows": 27,
+        "observations": 1,
+        "shaProvided": true,
+        "upstreamBytesReturned": false
+      },
+      "method": "one requested row from already saved page 2; no upstream request, no new job"
+    }
+  },
+  "research": {
+    "fallback_14976_coordinates": "59f48e046a1fef52e915cf2d73ad0ef919b35264",
+    "annual_crosscheck_1128": "3c93c9952f1d607478dbef1362a5d221a9b46c14",
+    "reuse_only": true,
+    "raw_response_SHA256": "not independently verifiable in this readback",
+    "qa": "HOLD_UNCHANGED"
+  },
+  "next": "Only when the original v20 job identifier is available to the same authenticated owner, read get_statistical_collection once and record state, reason, verifiedRows, nextPosition. No new or resumed job for the already backed-up 14,976 rows. If COMPLETE but the archive gate persists, investigate missing receipt/checkpoint; this observed case alone does not establish that. Avoid changing production, archive access or quotas.",
+  "status": "INVESTIGATING",
+  "cost_or_deployment_change": false,
+  "followup": {
+    "recorded_at_jst": "2026-12-12T23:33:47.543+09:00",
+    "checkpoint_commit": "5e2cdf2c16f5702637c5b3acd79212a87bf68d1e",
+    "checkpoint_path": "data/audits/R412_H01_2_MONTHLY_CHECKPOINT.json",
+    "actual_owner_get": {
+      "state": "PAUSED",
+      "revision": 56,
+      "reason": "save_failed",
+      "rows": 11000,
+      "total": 14976,
+      "next": 11001,
+      "complete": false
+    },
+    "actual_page_11_read_error": "STAT_ARCHIVE_NOT_VERIFIED",
+    "source_diagnosis": "candidate collect-pages.mjs L45–47 separates save_failed (savePage) from checkpoint_failed (persistCheckpoint). persistent-collector.mjs L16–32 makes savePage cover raw validation, immutable write, stored bytes readback and semantics; substage not disclosed.",
+    "next": "No resume/refetch of the fallback-complete scope. Check sanitized stage-specific diagnostics or isolated fault injection before any production change."
+  }
+}

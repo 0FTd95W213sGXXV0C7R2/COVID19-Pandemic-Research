@@ -1,0 +1,120 @@
+{
+  "id": "R296-A02-1-ADD-150",
+  "recorded_at_jst": "2026-12-11T17:57:40.903+09:00",
+  "scope": "A02-1 national hospital outpatient visit-events calendar 2017-2020, 3 hospital categories, annual and monthly. Partial QA/HOLD.",
+  "starting_base": {
+    "manifest": "data/audits/R261_COMBINED_CORPUS_MANIFEST.json",
+    "blob": "b89b4ebfb561629834b6716bfbb44a87c57acf16",
+    "rows": 51243,
+    "numeric": 48622,
+    "markers": 2621
+  },
+  "candidate": {
+    "path": "data/curated/research_candidates/R294_A02_1_NATIONAL_OUTPATIENT_2017_2024_312_HOLD.csv",
+    "blob": "3c5dbb4ec050d497568d01f2b44924eb8b57a87c",
+    "rows": 312
+  },
+  "cross_corpus": {
+    "source_audit": "data/audits/R295_A02_1_R201_SEMANTIC_OVERLAP_20261211.json",
+    "blob": "fcaa8a874556aaccbd0ab8121caca5a87d358b81",
+    "r201_rows": 34088,
+    "r201_matches": 162,
+    "r201_nonoverlap": 150,
+    "later_append_files_all_scanned": 52,
+    "later_append_rows_all_scanned": 17155,
+    "later_append_research_items": [
+      "A05-2",
+      "C04-4",
+      "H01-8",
+      "H02-11",
+      "H03-7"
+    ],
+    "later_append_A02_1_hits": 0,
+    "net_nonoverlap": 150,
+    "conflicting_matching_values": 0,
+    "reading": "R210→R261 existing append files 52, 17,155 records parsed and research_item_ids / item inspected; all outside A02-1. Reuse R295 19-file base scan; no extra full review of unchanged base files."
+  },
+  "archived_source_checks": {
+    "source_prior_qa": "data/audits/A02_1_MONTHLY_QA_R142_20261208.json",
+    "prior_qa_blob": "91c327f4be51ba7c20abe08d146dde353038e0aa",
+    "archive_git_text_vs_R294_candidate_2017_2020": 156,
+    "archive_git_text_value_mismatch": 0,
+    "source_original_bytes_digest_recomputed_this_round": false,
+    "source_sha256_read_from_prior_jpsre_audit": true,
+    "years": [
+      {
+        "year": 2017,
+        "candidates": 39,
+        "already_in_R201": 3,
+        "added": 36,
+        "source_statInfId": "000031781108",
+        "official_original_sha256_prior_audit": "c51d94534f9e387f136559f80c4f2544a245bf7185a0c5facb50ae962461b378",
+        "raw_github_blob": "1eee5d848bf93d633c4d67a8cdfa6d246a126dc8"
+      },
+      {
+        "year": 2018,
+        "candidates": 39,
+        "already_in_R201": 0,
+        "added": 39,
+        "source_statInfId": "000031865547",
+        "official_original_sha256_prior_audit": "d1c4aa3b145b219c081098cd0755eb32dc3aedb1381eb8a533a9ab9e8652468a",
+        "raw_github_blob": "c33c32203cb9ecdec4f90d5f786d84247ec2c462"
+      },
+      {
+        "year": 2019,
+        "candidates": 39,
+        "already_in_R201": 0,
+        "added": 39,
+        "source_statInfId": "000031978322",
+        "official_original_sha256_prior_audit": "812e2b04891e07dff41e8ba6a523800baff7a8cb51821dd5458e3c2018ce2c97",
+        "raw_github_blob": "ea0d0d18252aea4ba106f3c87fb5b4c93d53970e"
+      },
+      {
+        "year": 2020,
+        "candidates": 39,
+        "already_in_R201": 3,
+        "added": 36,
+        "source_statInfId": "000032191385",
+        "official_original_sha256_prior_audit": "41680e51eb347a8bbc874b77263d10273f36e1fb18b78374c42e8a946e6abb6f",
+        "raw_github_blob": "206c92872930cef36f26f391fe6882fed2a52bf9"
+      }
+    ]
+  },
+  "new_file": {
+    "path": "data/provisional/R296_A02_1_NATIONAL_2017_2020_NONOVERLAP.jsonl",
+    "blob": "3fb2b1b8814f0c3fb87ba128f5841e964f55c9b8",
+    "rows": 150,
+    "unique": 150,
+    "individually_valid_numeric": 150,
+    "year_breakdown": {
+      "2017": 36,
+      "2018": 39,
+      "2019": 39,
+      "2020": 36
+    }
+  },
+  "counts": {
+    "old_rows": 51243,
+    "append_rows": 150,
+    "new_rows": 51393,
+    "old_numeric": 48622,
+    "new_numeric": 48772,
+    "markers_unchanged": 2621
+  },
+  "qa": {
+    "PASS_items": 15,
+    "HOLD_items": 94,
+    "formal_adopted": 0,
+    "independent_statistical_analysis": "STOPPED",
+    "new_independent_upstream_audit": 0,
+    "new_external_downloads": 0
+  },
+  "caveats": [
+    "Annual 2017/2020 national 3 categories each already present in R201 from alternative annual release; excluded from this append.",
+    "2024 hospital categories 26 already in R201 0004045393, zero double counted.",
+    "GitHub archived CSV is a UTF-8 readable transcription; prior official CP932 original SHA-256 is cited from R142, not newly independently hashed from this representation.",
+    "2018 Hiroshima 7/8 reports excluded one nonreporting hospital; 2020 Kumamoto 6/7 includes only reported patients. Do not impute zeros or interpret as policy causal effect.",
+    "Visit-event patient counts not unique patients; no full region/department coverage.",
+    "Full item seven-condition QA remains HOLD; new rows are provisional, no formal adoption."
+  ]
+}

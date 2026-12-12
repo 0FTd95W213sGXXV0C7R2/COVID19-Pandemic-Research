@@ -1,0 +1,186 @@
+{
+  "id": "R286",
+  "recorded_at_jst": "2026-12-11T16:44:01.261+09:00",
+  "subject": "C05-4 household income and C04-9 restaurant sales official source vintage reconciliation",
+  "action_type": "RESEARCH_SOURCE_QA_AND_REPRODUCIBLE_METADATA",
+  "precedents": [
+    "R168",
+    "R269",
+    "R284",
+    "R285"
+  ],
+  "source_repository": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+  "branch": "research/acquisition-qa-r142",
+  "source_index_status": "JPSRE_v20_production_service_HOLD",
+  "jpsre_v20": {
+    "deployment": "dpl_5UU7vNYtShwBez5gwR4dsQebMtXZ",
+    "checked_at_jst": "2026-12-11T16:37:24.638+09:00",
+    "get_service_capabilities_quality": "HOLD",
+    "official_calls": "Direct e-Stat getMetaInfo, getStatsData, getDataCatalog; stored owner file verify and cp932 parse; no production deployment, new original download or index repair"
+  },
+  "income": {
+    "id": "C05-4",
+    "issue_before": "h20001.csv downloaded by statInfId 000040473360 had unknown publication/survey vintage; do not compare income-year 2024 with survey-year 2024 getStatsData table 0002137112 (latest income year 2023).",
+    "catalog": {
+      "survey": "令和７年国民生活基礎調査",
+      "survey_year": 2025,
+      "stat_code": "00450061",
+      "dataset": "令和７年国民生活基礎調査_所得・貯蓄_年次_2025年",
+      "catalog_id": "000001485413",
+      "resource_id": "000010897717",
+      "download_statInfId": "000040473360",
+      "format": "CSV",
+      "table_number": 1,
+      "table_name": "年次推移（第1表～第20表）_1_平均所得金額－平均世帯人員－平均有業人員，年次別",
+      "release_date": "2026-07-15",
+      "last_modified_date": "2026-07-15",
+      "original_url": "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000040473360&fileKind=1",
+      "catalog_result_complete": true,
+      "catalog_status": 0,
+      "catalog_retrieved_at_jst": "2026-12-11T16:41:05.777+09:00",
+      "important": "e-Stat getDataCatalog resourceId 000040473360 returned 0 because 000040473360 is statInfId (download identifier); resourceId 000010897717 with catalogId 000001485413 returned one exact record."
+    },
+    "stored_owner_original": {
+      "state": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+      "originalSha256": "4d5b81c72ff487ea22ae885dda19957ac6d1581d1073813aee67e012e793901d",
+      "provenanceSha256": "36207fb4393f47caa2a14df3a3351939a24d25c7e7c527edd6e489a57c24e0c0",
+      "filename": "h20001.csv",
+      "bytes": 3804,
+      "encoding": "cp932",
+      "manifestSha256": "8f6f65585cb2900f8a416bbc68cdea701029103ff839785864772654277618d7",
+      "attestationSha256": "3407f2ecd36e1a479784eca16ed14c198b19615a0daeba89d6a1cd99a7c0800a",
+      "parser_state": "VERIFIED_PARSE_COMPLETE",
+      "parser_total_rows": 58,
+      "parser_total_cells": 467,
+      "parser_verified_at_jst": "2026-12-11T16:42:00.827+09:00",
+      "statistical_semantics_verified": false,
+      "official_publisher_independently_authenticated": false
+    },
+    "github_source": {
+      "path": "data/processed/C05_4_INCOME_2017_2024_R172.csv",
+      "git_blob": "b225ecb307439b5e1ef2e5ff95eb85fbdd759e1d"
+    },
+    "checks": {
+      "years": "2017-2024",
+      "rows_annual_indicator": 72,
+      "identical_original_literal_cells": 72,
+      "original_literal_mismatches": 0,
+      "year2019_non_survey_markers": 9,
+      "year2019_zero_imputations": 0,
+      "year2024_original_row": 58,
+      "year2024_nine_numeric_values": [
+        "575.2",
+        "259.2",
+        "410.8",
+        "439.4",
+        "207.3",
+        "320.5",
+        "356.1",
+        "2.22",
+        "1.20"
+      ],
+      "previous_2024_survey_api_table": "0002137112",
+      "previous_2024_survey_latest_income_year": "2023",
+      "prior_api_2017_2023_overlap_semantically_numeric_equal": 63,
+      "prior_api_raw_rendering_differences": "5 decimal formatting only (such as 536 vs 536.0), not source numerical conflicts"
+    },
+    "gate_result": "SOURCE_CATALOG_VINTAGE_ATTRIBUTION_RESOLVED_AND_SAVED_72_OF_72_ORIGINAL_LITERALS_MATCH",
+    "unresolved": [
+      "Do not call catalog discovery or saved literal checks full independent official source semantics QA.",
+      "Survey-year 2025 includes income-year 2024; the API table from survey-year 2024 cannot independently validate 2024 income year.",
+      "Income/deductible-income definition footnote changed in 2018; 2019 survey non-conducted marker cannot be filled in.",
+      "Publication revision history and time-series survey methodology beyond this source require separate quality gate; remain item HOLD."
+    ]
+  },
+  "restaurant": {
+    "id": "C04-9",
+    "metric": "76飲食店、全国、売上（収入）金額、月次、百万円",
+    "official_old": {
+      "id": "0004012600",
+      "survey": "サービス産業動向調査",
+      "title": "＜時系列＞事業活動の産業（中分類）別売上高（月次）【2013年1月～】※2022年12月までは調整値",
+      "survey_code": "00200544",
+      "open_date": "2025-05-26",
+      "updated_date": "2025-05-26",
+      "official_api_complete_rows": 144,
+      "github_path": "data/provisional/c04/c04_restaurant_sales_estat_20261207.csv",
+      "github_blob": "f7a9520c330c9c500399eb591ad9468edc4772c5",
+      "jpsre_api_response_sha256": "8d95fbd147869ae7540550e176e32c061ba0c4ffde5d1906e61bab7486908377",
+      "jpsre_retrieved_at_jst": "2026-12-11T16:43:16.542+09:00"
+    },
+    "official_adjusted": {
+      "id": "0004024060",
+      "survey": "サービス産業動態統計調査",
+      "title": "＜時系列＞事業活動の産業（中分類）別売上（収入）金額（月次）【2013年1月～】※2024年12月までは調整値",
+      "survey_code": "00200546",
+      "open_date": "2026-11-24",
+      "updated_date": "2026-11-24",
+      "official_api_complete_rows": 165,
+      "github_path": "data/processed/C04_9_RESTAURANT_ADJUSTED_R172.csv",
+      "github_blob": "4430274ef7d06ea97c9285bdf028d825978bfb84",
+      "jpsre_api_response_sha256": "add1813a57d9e31c74a210883454e8b8d3507ac6b46425cf2eb08db0a01dd50f",
+      "jpsre_retrieved_at_jst": "2026-12-11T16:43:18.482+09:00",
+      "methodological_explanation": "The new statistic reports results from Services Industry Dynamics Statistics Survey from January 2025; earlier values re-adjusted from Services Industry Trends Survey to account for population and sample changes, published corrected version at June 23 2025."
+    },
+    "full_saved_against_live_official": {
+      "old_144_of_144_literal_equal": true,
+      "adjusted_165_of_165_literal_equal": true,
+      "old_from": "2013-01",
+      "old_through": "2024-12",
+      "adjusted_from": "2013-01",
+      "adjusted_through": "2026-09",
+      "same_month_overlap": 144,
+      "overlap_literal_values_different": 144,
+      "overlap_equal": 0,
+      "official_source_page_complete_for_each": true,
+      "supplemental_months_adjusted_only": 21,
+      "example_month": "2024-01",
+      "example_earlier_literal": "1667977",
+      "example_adjusted_literal": "1412864",
+      "error_count": 0,
+      "all_144_original_to_adjusted_pairs_path": "data/metadata/R286_C04_9_144_MONTH_VINTAGE_PAIRS_20261211.csv"
+    },
+    "jpsre_meta_compare": {
+      "same_fields": [
+        "tableNumber",
+        "agency",
+        "period"
+      ],
+      "different": [
+        "title",
+        "survey",
+        "surveyCode",
+        "tab label",
+        "some category labels",
+        "time coverage"
+      ],
+      "statisticalEquivalence": "UNCONFIRMED"
+    },
+    "gate_result": "TWO_VINTAGES_ARCHIVED_AND_OFFICIAL_VALUES_RECONCILED_BUT_STATISTICAL_EQUIVALENCE_NOT_ESTABLISHED",
+    "candidate_decision": "Preserve both with explicit IDs, select adjusted 0004024060 as the provisional single-vintage candidate for bounded within-vintage QA, NOT formally adopted research measure.",
+    "unresolved": [
+      "Need source-methodological scope for both historical revisions and exactly how 2025 onward changes affect comparability.",
+      "Need publication notes, sample framework, revision events and annual mean definition. Do not splice two sources, equate old/revised values or interpret diagnostic differences as COVID policy effects.",
+      "The adjusted-vintage 2026 July-September observations marked provisional must not be interpreted as definitive.",
+      "Do not treat year-specific annual monthly mean as the sum of 12 monthly revenue observations."
+    ]
+  },
+  "research_state": {
+    "register_items": 109,
+    "item_qa_pass": 15,
+    "item_qa_hold": 94,
+    "provisional_rows": 51243,
+    "formal_adoption": 0,
+    "independent_statistical_analysis": "STOPPED",
+    "new_original_downloads": 0,
+    "statistical_model_runs": 0,
+    "production_deployment": 0,
+    "engine_pr_43_merge": false
+  },
+  "next_priority": [
+    "C05-4: match official survey-year 2025 table notes with 2024 income-year estimates and cross-year coding before adoption.",
+    "C04-9: verify revisions and definition of adjusted source 0004024060 against published method notes and identify time windows that can be compared without assuming same population/sample.",
+    "Update exact two main register source/evidence pointers and retain QA HOLD; do not use either dataset in statistical models absent explicit authorization."
+  ],
+  "quality_summary": "C05_SOURCE_VINTAGE_RESOLVED_C04_INTER_VINTAGE_DIFFERENCE_PROVEN_NO_FORMAL_ADOPTION"
+}

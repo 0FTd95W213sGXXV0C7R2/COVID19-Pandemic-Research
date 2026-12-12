@@ -1,0 +1,170 @@
+{
+  "audit_id": "DOT-AUD-20261209-26",
+  "started_jst": "2026-12-09 12:29:41 JST",
+  "base": "537a3b403a6809194d04d2a5d3fb91a5ed845bb0",
+  "item": "C07-9",
+  "target": "data/processed/C07_9_CULTURE_ACCESS_BARRIERS_20261208.csv",
+  "blob": "eceed2606514f11b31fc037c9c8140cbe44cca38",
+  "population": "全国 対面の文化芸術鑑賞をしなかった理由、対象CSVの2020・2021調査の4選択肢。対象人数と設問条件は補助照合。",
+  "selection": "全件。公式ホストがJPSREで取得前に拒否され、初回は図未確認の記録がある。代替保存後の同版への照合、設問と分母の定義の違いを優先。",
+  "N": 8,
+  "k": 8,
+  "reference_min_k": 8,
+  "seed": null,
+  "ids": [
+    "2020:covid_cancellation_or_avoidance",
+    "2021:covid_cancellation_or_avoidance",
+    "2020:no_nearby_events",
+    "2021:no_nearby_events",
+    "2020:no_interest",
+    "2021:no_interest",
+    "2020:no_reason_or_unknown",
+    "2021:no_reason_or_unknown"
+  ],
+  "prior_dot_overlap": 0,
+  "url": "https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/20/01/pdf/93754301_07.pdf",
+  "plan_commit": "59de26d2fecd4d3154167ea0ce09e6e77aa41b01",
+  "ended_jst": "2026-12-09T12:31:28+09:00",
+  "source_original": {
+    "url": "https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/20/01/pdf/93754301_07.pdf",
+    "bytes": 5068985,
+    "sha256": "b8686e21b6bca8333fbd7ecaf43030bdfff5020c26626d3d1959ed8c8a837720",
+    "pages": 110,
+    "saved_hash_match": true,
+    "source_permissions": "print/copy permitted, editing disallowed; not changed."
+  },
+  "primary_report": {
+    "url": "https://www.bunka.go.jp/tokei_hakusho_shuppan/tokeichosa/pdf/93739101_01.pdf",
+    "bytes": 2986236,
+    "sha256": "d5105ea6b2d9fcc87309780e663fd8d3baf3dc13b1140f5bc488f7089b54578a",
+    "official_question": "Q6SQ1",
+    "physical_page": 15,
+    "printed_page": 13,
+    "checks": 8
+  },
+  "official_prior_overview": {
+    "url": "https://www.bunka.go.jp/koho_hodo_oshirase/hodohappyo/pdf/93042902_01.pdf",
+    "bytes": 319110,
+    "sha256": "274eaacde91904b3911ee9c401a63c1a2f0ddbf82a51ec804215ea8fb9d1d3d0",
+    "matched_items": 3
+  },
+  "scope": {
+    "unit": "percent",
+    "denominator": "全国18歳以上の日本国籍を有するウェブパネル回答者で直接鑑賞なしと答えた者",
+    "all_respondents": [
+      3000,
+      20006
+    ],
+    "eligible_non_attendees": [
+      1654,
+      12065
+    ],
+    "survey_dates": [
+      [
+        "2021-01-29",
+        "2021-02-01"
+      ],
+      [
+        "2022-01-28",
+        "2022-02-03"
+      ]
+    ],
+    "annual_reference": "各調査の過去1年。調査年度・暦年名は調査実施日ではない。",
+    "multiple_answers": true,
+    "screening_change": "鑑賞経験の設問で「分からない」削除（2021年度）。前年の不明3.0％を非鑑賞へ付け替えない。理由の「特にない・分からない」は2021年度でも残存。",
+    "missing": "対象8セルに空欄・ゼロ・記号なし。"
+  },
+  "cells": [
+    {
+      "id": "2020:covid_cancellation_or_avoidance",
+      "source": "https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/20/01/pdf/93754301_07.pdf#page=14",
+      "detail": "https://www.bunka.go.jp/tokei_hakusho_shuppan/tokeichosa/pdf/93739101_01.pdf#page=15",
+      "label_ja": "感染症による公演等の中止または外出自粛",
+      "raw_percent": "56.8",
+      "stored_percent": 56.8,
+      "denominator": 1654,
+      "match": true
+    },
+    {
+      "id": "2021:covid_cancellation_or_avoidance",
+      "source": "https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/20/01/pdf/93754301_07.pdf#page=14",
+      "detail": "https://www.bunka.go.jp/tokei_hakusho_shuppan/tokeichosa/pdf/93739101_01.pdf#page=15",
+      "label_ja": "感染症による公演等の中止または外出自粛",
+      "raw_percent": "37.6",
+      "stored_percent": 37.6,
+      "denominator": 12065,
+      "match": true
+    },
+    {
+      "id": "2020:no_nearby_events",
+      "source": "https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/20/01/pdf/93754301_07.pdf#page=14",
+      "detail": "https://www.bunka.go.jp/tokei_hakusho_shuppan/tokeichosa/pdf/93739101_01.pdf#page=15",
+      "label_ja": "近所で公演や展覧会などが行われていない",
+      "raw_percent": "13.7",
+      "stored_percent": 13.7,
+      "denominator": 1654,
+      "match": true
+    },
+    {
+      "id": "2021:no_nearby_events",
+      "source": "https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/20/01/pdf/93754301_07.pdf#page=14",
+      "detail": "https://www.bunka.go.jp/tokei_hakusho_shuppan/tokeichosa/pdf/93739101_01.pdf#page=15",
+      "label_ja": "近所で公演や展覧会などが行われていない",
+      "raw_percent": "16.3",
+      "stored_percent": 16.3,
+      "denominator": 12065,
+      "match": true
+    },
+    {
+      "id": "2020:no_interest",
+      "source": "https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/20/01/pdf/93754301_07.pdf#page=14",
+      "detail": "https://www.bunka.go.jp/tokei_hakusho_shuppan/tokeichosa/pdf/93739101_01.pdf#page=15",
+      "label_ja": "関心がない",
+      "raw_percent": "23.2",
+      "stored_percent": 23.2,
+      "denominator": 1654,
+      "match": true
+    },
+    {
+      "id": "2021:no_interest",
+      "source": "https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/20/01/pdf/93754301_07.pdf#page=14",
+      "detail": "https://www.bunka.go.jp/tokei_hakusho_shuppan/tokeichosa/pdf/93739101_01.pdf#page=15",
+      "label_ja": "関心がない",
+      "raw_percent": "22.8",
+      "stored_percent": 22.8,
+      "denominator": 12065,
+      "match": true
+    },
+    {
+      "id": "2020:no_reason_or_unknown",
+      "source": "https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/20/01/pdf/93754301_07.pdf#page=14",
+      "detail": "https://www.bunka.go.jp/tokei_hakusho_shuppan/tokeichosa/pdf/93739101_01.pdf#page=15",
+      "label_ja": "特にない・分からない",
+      "raw_percent": "8.9",
+      "stored_percent": 8.9,
+      "denominator": 1654,
+      "match": true
+    },
+    {
+      "id": "2021:no_reason_or_unknown",
+      "source": "https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/20/01/pdf/93754301_07.pdf#page=14",
+      "detail": "https://www.bunka.go.jp/tokei_hakusho_shuppan/tokeichosa/pdf/93739101_01.pdf#page=15",
+      "label_ja": "特にない・分からない",
+      "raw_percent": "28.2",
+      "stored_percent": 28.2,
+      "denominator": 12065,
+      "match": true
+    }
+  ],
+  "results": {
+    "matched": 8,
+    "mismatched": 0,
+    "undetermined": 0,
+    "cumulative": 4977,
+    "direct": 4969,
+    "provisional": 8
+  },
+  "limitations": "中止と外出自粛は一つの回答。施設休止・供給減少の客観的件数、子供、オンライン鑑賞、スポーツ調査、全回答者割合とは別。回答者構成が異なるので無条件の前年比・因果効果にしない。",
+  "platform": "従前JPSRE OFFICIAL_HOST_NOT_APPROVED はネットワーク前。公式配信の独立GETと保存ハッシュにより読取可能な来歴は確認したが、JPSREのアクセス許可・永続保存・本番は未変更。",
+  "adoption": "HOLD unchanged"
+}

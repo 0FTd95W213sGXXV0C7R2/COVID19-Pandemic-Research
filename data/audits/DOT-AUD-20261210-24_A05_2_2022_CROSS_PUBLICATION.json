@@ -1,0 +1,74 @@
+{
+  "audit": "DOT-AUD-20261210-24",
+  "atJST": "2026-12-10T17:03:22+09:00",
+  "head": "0ff23eb3ba47afa393496303f46e38547b680317",
+  "item": "A05-2",
+  "publisher": "総務省統計局",
+  "date": "2022-10-01",
+  "unit": "千人（公表値を人数に戻さない）",
+  "references": {
+    "workbook": {
+      "fileId": "000040045496",
+      "path": "data/raw/a05/estat/000040045496_fileKind0.xlsx",
+      "sha256": "93426c1081e3b4fb6768e8c0dc4b0c646d7eb007a31dc49089b896e0d9674a32",
+      "sheet": "第10表",
+      "bytes": 61349
+    },
+    "tables": {
+      "url": "https://www.stat.go.jp/data/jinsui/2022np/pdf/2022tables.pdf",
+      "path": "data/raw/a05/statgo/2022_POPULATION_ESTIMATES_TABLES.pdf",
+      "sha256": "af9fc2e72d072a08dd1ccb2fd0da440fd046a21fc4e325c9b6435ef4f51cf598",
+      "bytes": 119267
+    },
+    "method": "https://www.stat.go.jp/data/jinsui/2022np/"
+  },
+  "method": "Same annual estimate, independent comparison across official publications. Purposive census of the displayed age-total stratum and a separate arithmetic/rounding test. No random sample, no inference to 5-year-bin values. PDF layout checked and prefecture keys matched, not just order.",
+  "anchors": {
+    "fullEligibleWorkbook": 5358,
+    "scope": "47 prefectures × 3 sexes × total and Japanese population, age total, excluding national",
+    "N": 282,
+    "k": 282,
+    "rate": 1,
+    "match": 282,
+    "mismatch": 0,
+    "indeterminate": 0,
+    "remainingAges": 5076
+  },
+  "rounding": {
+    "scope": "47 prefectures × 3 sexes × 4 age groups, total population only",
+    "N": 564,
+    "k": 564,
+    "rate": 1,
+    "same": 327,
+    "diff1": 221,
+    "diff2": 15,
+    "diff3": 1,
+    "example": {
+      "prefecture": "岐阜県",
+      "sex": "男",
+      "age": "15～64歳",
+      "excel": "T77:AC77",
+      "sum": 559,
+      "official": 562
+    },
+    "interpretation": "Separate rounding of source displays; no extraction errors inferred. Use published denominator only when population/date/geography/sex/age/unit match. This check does not establish usage or impact in research."
+  },
+  "coordinates": {
+    "path": "data/audits/DOT-AUD-20261210-24_A05_2_2022_COORDINATES.zip",
+    "sha256": "5b3ed24fa1b2e7e91c160cc5b53826f1378ced6716fddc73540dcd3ee5153688",
+    "bytes": 16035
+  },
+  "reproducibility": "scripts/research_management/verify_a05_2_2022_cross_publication.py",
+  "overlaps": [
+    "P01-20 age-total denominators in persons, including DOT-AUD-20261209-34",
+    "Saitama and Chiba A05-2 2022 finite job, DOT-AUD-20261210-03"
+  ],
+  "cumulative": {
+    "lowerBound": 12632,
+    "direct": 12624,
+    "provisional": 8,
+    "added": 0
+  },
+  "hold": "unchanged",
+  "apiCalls": 0
+}

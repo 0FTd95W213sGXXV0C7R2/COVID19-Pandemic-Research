@@ -1,0 +1,65 @@
+{
+  "id": "DOT-AUD-20261210-23",
+  "checkedJST": "2026-12-10T16:49:37+09:00",
+  "checkedHead": "eeb770d37fe01ddf034c2f1d193ab813ffb91127",
+  "item": "A05-2",
+  "source": {
+    "workbook": "data/raw/a05/estat/000040166082_fileKind0.xlsx",
+    "workbookBlob": "1dd39e794773df3e7466703b392145205f537998",
+    "workbookManifest": "data/audits/A05_2_OFFICIAL_TABLE10_2023_ORIGINAL_20261210.json",
+    "pdf": "https://www.stat.go.jp/data/jinsui/2023np/pdf/2023tables.pdf",
+    "publisherNotes": "https://www.stat.go.jp/data/jinsui/2023np/",
+    "published": "2024-04-12"
+  },
+  "proof": [
+    {
+      "blob": "de063939af2b3796775ba6f6ae3c62121b666489",
+      "sha256": "34f6b005705cb9f6ed784aa3c09066adb1eeee6b304def04f6c2c65284a97c98",
+      "path": "data/raw/a05/statgo/2023_POPULATION_ESTIMATES_TABLES.pdf"
+    },
+    {
+      "blob": "b8656b4d9bc1db88aa5facae2f260378a95f6ce8",
+      "sha256": "4ba07b6e22ec79eb5015259a790fe6967522d7e532bba72ef8ece2eee67c3103",
+      "path": "data/audits/DOT-AUD-20261210-23_A05_2_2023_COORDINATES.zip"
+    }
+  ],
+  "design": {
+    "date": "2023-10-01",
+    "unit": "千人",
+    "stratum": "47 prefectures × 3 sexes × 2 population concepts × all-age total",
+    "method": "Purposeful full audit of all-age stratum, same-publisher distinct publication; code, name, sex and population checked against PDF Table 2 page 3; different from 5-year ages and a separate measurement.",
+    "N": 282,
+    "k": 282,
+    "compared": 282,
+    "matched": 282,
+    "mismatched": 0,
+    "indeterminate": 0,
+    "fullWorkbookCells": 5358,
+    "uncheckedFiveYearAgeCells": 5076
+  },
+  "rounding": {
+    "population": "総人口 only",
+    "source": "PDF Table 3 page 4",
+    "N": 564,
+    "byAbsoluteDifference": {
+      "0": 321,
+      "1": 223,
+      "2": 20
+    },
+    "example": {
+      "place": "栃木県",
+      "sex": "男",
+      "age": "15～64歳",
+      "workbookRange": "T65:AC65",
+      "sum": 584,
+      "published": 582,
+      "unit": "千人"
+    },
+    "interpretation": "Difference is consistent with independent rounding. Do not overwrite bins, substitute total for Japanese-population aggregate, or convert rounded thousands to exact headcounts."
+  },
+  "cumulativePreviouslyReportedMinimum": 12632,
+  "cumulativeNotIncreased": "Cross-item overlaps not excluded.",
+  "quality": "HOLD",
+  "operation": "Reused workbook; no JPSRE acquisitions, no new jobs, no billing or deployment changes; quota unverified.",
+  "reproductionScript": "scripts/research_management/verify_a05_2_2023_cross_publication.py"
+}

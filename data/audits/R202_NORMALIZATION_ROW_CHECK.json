@@ -1,0 +1,89 @@
+{
+  "recorded_at_jst": "2026-12-08T22:51:33.401+09:00",
+  "input_commit": "dc820b1fd9c6f8a5ee8ada313ec09099dda8408d",
+  "manifest": "data/audits/R201_NORMALIZATION_MANIFEST.json",
+  "method": "Read all nine source JSON and nineteen JSONL files; join within each source by table ID, page start and 1-based row; compare raw value, all @ codes, unit, updated date, retrieval timestamp, recorded provenance SHA, numeric string/marker; compare blob identifiers and manifest counts; check duplicate coordinates within each source.",
+  "results": [
+    {
+      "source": "R182_ESTAT_DATA_BATCH1.json",
+      "source_rows": 2096,
+      "normalized_rows": 2096,
+      "missing": 0,
+      "duplicate_coordinates_within_source": 0,
+      "errors": {}
+    },
+    {
+      "source": "R182_ESTAT_DATA_BATCH1_CONTINUATION.json",
+      "source_rows": 2120,
+      "normalized_rows": 2120,
+      "missing": 0,
+      "duplicate_coordinates_within_source": 0,
+      "errors": {}
+    },
+    {
+      "source": "R183_ESTAT_DATA_BATCH2.json",
+      "source_rows": 2122,
+      "normalized_rows": 2122,
+      "missing": 0,
+      "duplicate_coordinates_within_source": 0,
+      "errors": {}
+    },
+    {
+      "source": "R184_ESTAT_HOSPITAL_DATA.json",
+      "source_rows": 2574,
+      "normalized_rows": 2574,
+      "missing": 0,
+      "duplicate_coordinates_within_source": 0,
+      "errors": {}
+    },
+    {
+      "source": "R184_ESTAT_SCREENING_DATA.json",
+      "source_rows": 4760,
+      "normalized_rows": 4760,
+      "missing": 0,
+      "duplicate_coordinates_within_source": 0,
+      "errors": {}
+    },
+    {
+      "source": "R185_ESTAT_DATA_BATCH4.json",
+      "source_rows": 6922,
+      "normalized_rows": 6922,
+      "missing": 0,
+      "duplicate_coordinates_within_source": 0,
+      "errors": {}
+    },
+    {
+      "source": "R186_ESTAT_DATA_BATCH5.json",
+      "source_rows": 1677,
+      "normalized_rows": 1677,
+      "missing": 0,
+      "duplicate_coordinates_within_source": 0,
+      "errors": {}
+    },
+    {
+      "source": "R187_TARGETED_ESTAT_DATA.json",
+      "source_rows": 597,
+      "normalized_rows": 597,
+      "missing": 0,
+      "duplicate_coordinates_within_source": 0,
+      "errors": {}
+    },
+    {
+      "source": "R188_TARGETED_ESTAT_DATA.json",
+      "source_rows": 11220,
+      "normalized_rows": 11220,
+      "missing": 0,
+      "duplicate_coordinates_within_source": 0,
+      "errors": {}
+    }
+  ],
+  "total": 34088,
+  "limitations": [
+    "No cross-source duplicate check",
+    "Labels and research item IDs not independently checked",
+    "Recorded hashes compared, not recomputed from upstream bytes",
+    "Not independent official source audit",
+    "QA and adoption unchanged",
+    "Executed in two batches after tool call limit"
+  ]
+}

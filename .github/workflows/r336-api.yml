@@ -1,0 +1,32 @@
+name: R336 e-Stat saved API response verification
+on:
+  push:
+    paths:
+      - data/requests/run_r336.txt
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check saved response pagination, all raw coordinates and reproducibility
+        run: |
+          python scripts/source_first_r336_api.py data/requests/r336_api_config.json
+          sha256sum data/provisional/estat/r336_five_saved_api_responses.jsonl > /tmp/r336.sha
+          python scripts/source_first_r336_api.py data/requests/r336_api_config.json
+          sha256sum -c /tmp/r336.sha
+      - name: Save and verify GitHub-side source-value transcription
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/provisional/estat/r336_five_saved_api_responses.jsonl data/audits/R336_SAVED_ESTAT_API_QA.json
+          git commit -m "R336 verify five saved JPSRE/e-Stat response scopes"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          git fetch origin "$GITHUB_REF_NAME"
+          expected=$(cut -d' ' -f1 /tmp/r336.sha)
+          actual=$(git show "origin/$GITHUB_REF_NAME:data/provisional/estat/r336_five_saved_api_responses.jsonl" | sha256sum | cut -d' ' -f1)
+          test "$expected" = "$actual"
+          git show "origin/$GITHUB_REF_NAME:data/audits/R336_SAVED_ESTAT_API_QA.json" | cmp - data/audits/R336_SAVED_ESTAT_API_QA.json

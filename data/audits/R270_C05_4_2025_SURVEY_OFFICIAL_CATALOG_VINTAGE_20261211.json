@@ -1,0 +1,105 @@
+{
+  "id": "R270",
+  "recorded_at_jst": "2026-12-11T13:18:14.066+09:00",
+  "actor": "research_chat",
+  "starting_head": "4785670791b438ca9ea2de36a11f535718da070f",
+  "task": "Identify e-Stat official file catalog for C05-4 h20001.csv 000040473360 and distinguish 2025 survey vs 2024 income year. Keep prior observations/QA unchanged.",
+  "official_catalog": {
+    "search": {
+      "query": {
+        "searchWord": "平均所得金額",
+        "openYears": "2026",
+        "limit": "10"
+      },
+      "retrieved_at_jst": "2026-12-11T13:17:33.033+09:00",
+      "response_sha256": "96f142161aa2f01976c09f86306d442c3ebe8f50d1c2e09c28c8c641e7f9ec34",
+      "page_complete": true,
+      "datasets": 1
+    },
+    "direct": {
+      "catalogId": "000001485413",
+      "retrieved_at_jst": "2026-12-11T13:17:48.508+09:00",
+      "response_sha256": "98477a9365a3a076655434d6030fcc208f63f8f54c447c378f8978fab94f413b",
+      "page_complete": true,
+      "datasets": 1
+    },
+    "dataset": {
+      "catalogId": "000001485413",
+      "survey_name": "国民生活基礎調査",
+      "title": "令和７年国民生活基礎調査_所得・貯蓄_年次_2025年",
+      "surveyYear": 2025,
+      "releaseDate": "2026-07-15",
+      "lastModifiedDate": "2026-07-15",
+      "landingPage": "https://www.e-stat.go.jp/stat-search/files?layout=datalist&toukei=00450061&tstat=000001244376&cycle=7&year=20250&month=0&tclass1=000001244380"
+    },
+    "resource": {
+      "resourceId": "000010897717",
+      "statInfId": "000040473360",
+      "fileKind": "1",
+      "format": "CSV",
+      "title": "年次推移（第1表～第20表）_1_平均所得金額－平均世帯人員－平均有業人員，年次別",
+      "tableNo": 1,
+      "releaseDate": "2026-07-15",
+      "lastModifiedDate": "2026-07-15",
+      "url": "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000040473360&fileKind=1"
+    }
+  },
+  "stored_original": {
+    "originalSha256": "4d5b81c72ff487ea22ae885dda19957ac6d1581d1073813aee67e012e793901d",
+    "provenanceSha256": "36207fb4393f47caa2a14df3a3351939a24d25c7e7c527edd6e489a57c24e0c0",
+    "fileName": "h20001.csv",
+    "bytes": 3804,
+    "readbackState": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+    "sourceIndependentlyAuthenticated": false,
+    "statisticalSemanticsVerified": false,
+    "re_downloaded": false,
+    "githubEvidence": [
+      "data/audits/R171_INCOME_CSV_VERIFIED.json",
+      "data/processed/C05_4_INCOME_2017_2024_R172.csv"
+    ],
+    "github2024": {
+      "incomeYear": 2024,
+      "indicator": "001",
+      "literalValue": "575.2",
+      "unit": "万円",
+      "originalCsvRow": 58,
+      "originalCsvColumn": 2,
+      "statInfId": "000040473360",
+      "original2024IndicatorCellsInGithub": 9
+    }
+  },
+  "prior_api": {
+    "statsDataId": "0002137112",
+    "surveyDate": "202401-202412",
+    "surveyYearCode": "17",
+    "lastIncomeYear": 2023,
+    "metadataResponseSha256": "688579f3f9354711f8941d4c1305a622b181a7688a53c1af5b26e70c41e421ba",
+    "retrieved_at_jst": "2026-12-11T13:17:50.251+09:00"
+  },
+  "interpretation": "2025 survey official catalog resource 000040473360 holds the 2024 income year in archived original. 2024 survey API 0002137112 ends at 2023 income year. This distinguishes survey vintages without any inference of same-table contradiction. Catalog identity and publication date verified; stored literal 575.2 from saved CSV remains archived but a fresh separate source-byte authentication and independent numerical audit were not performed.",
+  "gate": {
+    "catalogIdentity": "CERTIFIED",
+    "surveyAndIncomeYearDistinction": "CONFIRMED",
+    "storedOriginalIntegrity": "JPSRE_OWNER_READBACK_CONFIRMED",
+    "formalAdoption": "HOLD",
+    "researchQA": "UNCHANGED",
+    "postReleaseErrata": "NOT_CHECKED",
+    "completeSourceSemanticQA": "HOLD"
+  },
+  "remaining": [
+    "Review eventual corrections to 2025 survey original; verify file-specific population and income definition before formal adoption.",
+    "C04-9 version series alignment and C02-6 labor-population retrospective benchmarks remain HOLD."
+  ],
+  "impact": {
+    "items": 109,
+    "provisionalRecords": 51243,
+    "numeric": 48622,
+    "symbols": 2621,
+    "qaPass": 15,
+    "qaHold": 94,
+    "formallyAdopted": 0,
+    "analysis": "STOPPED",
+    "newAcquisitionJobs": 0,
+    "newRateCalculations": 0
+  }
+}

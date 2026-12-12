@@ -1,0 +1,110 @@
+{
+  "id": "R224_JPSRE_V20_FALLBACK",
+  "recorded_at_jst": "2026-12-09T19:00:16.991+09:00",
+  "start_head": "401b43427b3d18cc8b8a5a3d505420ed49aeba0e",
+  "user_instruction": "When prior website acquisition is exhausted, invoke JPSRE-v20 as fallback.",
+  "target": {
+    "item": "C04-4",
+    "source": "Tokyo Shoko Research",
+    "target_periods": "2023-01 to 2024-12",
+    "coordinates_total": 240,
+    "backlog_total": 248
+  },
+  "execution": [
+    {
+      "tool": "get_service_capabilities",
+      "time_jst": "2026-12-09T18:57:58.570+09:00",
+      "observed": "originalAcquisition AVAILABLE, official HTTPS; pdfParser DISABLED; qualityState HOLD; not confirmation of TSR host access"
+    },
+    {
+      "tool": "get_source_capabilities",
+      "observed": "Source registry includes estat and meti official hosts; TSR not established as registered source"
+    },
+    {
+      "tool": "download_official_url",
+      "url": "https://www.tsr-net.co.jp/news/status/detail/1197239_1610.html",
+      "time_jst": "2026-12-09T18:58:01.329+09:00",
+      "outcome": "OFFICIAL_HOST_NOT_APPROVED",
+      "network_attempted": false,
+      "bytes_received": 0,
+      "retryable": false
+    },
+    {
+      "tool": "search_statistics",
+      "query": "企業倒産 産業別 月別",
+      "time_jst": "2026-12-09T18:58:11.330+09:00",
+      "upstream_total": 0,
+      "sha256": "9495aeb66287d9c0a8c1b1e9466e0e8d7f68e83c4636640f903e5579ebb3733d"
+    },
+    {
+      "tool": "search_official_files",
+      "query": "倒産 産業別",
+      "time_jst": "2026-12-09T18:58:13.860+09:00",
+      "upstream_total": 0,
+      "sha256": "c279bb64aa1d2355009d9d0732560bad2cf7dea82f489f255a2ac2e8ba3855b4"
+    },
+    {
+      "tool": "search_statistics",
+      "query": "倒産",
+      "time_jst": "2026-12-09T18:58:40.697+09:00",
+      "upstream_total": 406,
+      "sha256": "3beb77f4a3d2a473c740e92e59042a3a917126e9441a89f0f3885f76d0873b56",
+      "note": "Includes employment-separation reasons, not equivalent TSR monthly industry bankruptcy counts; only first 20 evaluated"
+    },
+    {
+      "tool": "search_official_files",
+      "query": "倒産",
+      "time_jst": "2026-12-09T18:58:50.640+09:00",
+      "upstream_total": 1,
+      "sha256": "5cfc3d75a41bbe199c1c887a5e5589c736fa172a1e28086be57661ee26559665",
+      "note": "2017 Employment Status Survey, not equivalent series"
+    },
+    {
+      "tool": "search_statistics",
+      "query": "企業倒産",
+      "upstream_total": 0,
+      "sha256": "dadba36fede9f85bb19b9c07ad1317eb725e91f0ed95d0e02502135649ae45d5"
+    },
+    {
+      "tool": "search_official_files",
+      "query": "企業倒産",
+      "upstream_total": 0,
+      "sha256": "c8dfdcfa79d399271d714f3f40c4ced240419f9d66c7965aec56c777ab75203b"
+    },
+    {
+      "tool": "search_statistics",
+      "query": "倒産件数",
+      "time_jst": "2026-12-09T19:00:01.412+09:00",
+      "upstream_total": 0,
+      "sha256": "e0368d2dad22f9deb89921c5ffd71bf373bd31391e5d0dee5facad338a3b4276"
+    },
+    {
+      "tool": "search_saved_files",
+      "url": "https://www.tsr-net.co.jp/news/status/detail/1197239_1610.html",
+      "scanned": 32,
+      "matched": 0,
+      "coverage_complete": false
+    },
+    {
+      "tool": "get_source_capabilities",
+      "sourceIds": [
+        "tsr",
+        "estat",
+        "meti"
+      ],
+      "outcome": "OFFICIAL_SOURCE_UNAVAILABLE"
+    }
+  ],
+  "resolution": "JPSRE_v20 executed. Exact TSR URLs rejected at host validation; e-Stat results cannot be substituted for TSR industry counts. No source bytes or new numeric coordinates acquired.",
+  "next_steps": "Dot/T04: review whether an approved and security-reviewed original-source route exists or use an existing authorized trusted channel; keep source identity, source hashes and quality HOLD. Research side continues other JPSRE-supported records without conflating series.",
+  "quality": {
+    "monthly_candidates_before": 712,
+    "monthly_candidates_after": 712,
+    "missing_coordinates": 248,
+    "combined_rows": 34752,
+    "item_qa_pass": 15,
+    "item_qa_hold": 94,
+    "formal_adoption": 0,
+    "analysis": 0
+  }
+}

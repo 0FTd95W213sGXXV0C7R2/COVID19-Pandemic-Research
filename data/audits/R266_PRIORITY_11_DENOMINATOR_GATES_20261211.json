@@ -1,0 +1,200 @@
+{
+  "id": "R266",
+  "recorded_at_jst": "2026-12-11T13:01:00+09:00",
+  "actor": "research_chat",
+  "start_head": "eef9674b8254460724133170b5dcc2c087a478b5",
+  "scope": "11 priority selected items out of the 53 R265 not individually certified; no reclassification of remaining 42",
+  "method": "Read R265 matrix and saved primary-source audits; fetch fresh e-Stat table metadata via JPSRE v20; assign conservative denominator gate, not statistical QA or adoption",
+  "jpsre": {
+    "checkedAtJST": "2026-12-11T12:59:35.038+09:00",
+    "serviceVersion": "v20",
+    "metadata": [
+      {
+        "statsDataId": "0003448237",
+        "title": "2020 census-base five-year age and sex by total/Japanese population",
+        "sha256": "5e1cda21f7681f44d37628e91aad39b17d75ac812e86fdc2e412ee6538766783"
+      },
+      {
+        "statsDataId": "0003448225",
+        "title": "2020 census-base three-age-group population by sex and total/Japanese population",
+        "sha256": "36a52930ee147c04e6cd994858a873ef80007ed6c764cac8df31feca6eb0378d"
+      },
+      {
+        "statsDataId": "0004048423",
+        "title": "2024 T24 per-100000 clinic bed counts",
+        "sha256": "39fffd460a4cc828ba08c7274e6c631323669aababb786d8c7720408734e66c0"
+      },
+      {
+        "statsDataId": "0004048413",
+        "title": "2024 T14 hospital bed counts",
+        "sha256": "44f4eee799841c0039991d7a0ff1ce511477a479c43cf8a5f69c09d69433883b"
+      },
+      {
+        "statsDataId": "0004048406",
+        "title": "2024 T7 hospital counts",
+        "sha256": "5233119b6c55da610d67197ac94947a6635fe5187b0ebff46cf7fa21d6f11fff"
+      }
+    ],
+    "metadataDefinitions": [
+      "Population tables measure 1 October stocks in thousand persons, with separate total/Japanese populations and age/sex axes",
+      "2024 T24 is per-100000 clinic beds (not raw hospital beds); 2024 T14 raw hospital bed count; T7 hospital count"
+    ],
+    "no_new_acquisition_job": true,
+    "no_raw_original_byte_audit": true
+  },
+  "baseline": {
+    "items": 109,
+    "uncertified": 53,
+    "qa_pass": 15,
+    "qa_hold": 94,
+    "formal_adoption": 0,
+    "analysis": "STOPPED",
+    "provisional_records": 51243
+  },
+  "results": {
+    "examined": 11,
+    "not_examined": 42,
+    "original_source_audits_reused": true,
+    "certified_total_population_denominator": 0,
+    "created_rates": 0,
+    "changed_canonical_rows": 0
+  },
+  "items": [
+    {
+      "item": "A04-1",
+      "variable": "COVID-19実入院患者数",
+      "decision": "POPULATION_DENOMINATOR_NOT_CERTIFIED",
+      "unit": "facility-level patient census at published snapshot",
+      "evidence": [
+        "docs/A04_A05_ANALYSIS_INPUT_CONTRACT_AND_QUALITY_GATE_20261202.md",
+        "management/PROBLEMS.md (2026-12-11 G-MIS updates)"
+      ],
+      "why": "Facility report coverage varies; reporting absence is not zero, and annual October-1 population cannot represent facility census or validate reporting frame.",
+      "next": "Determine snapshot date, facility frame, reporting/zero/missing codes and exact eligible numerator before any derived per-capita measure."
+    },
+    {
+      "item": "A04-3",
+      "variable": "即応病床数",
+      "decision": "POPULATION_DENOMINATOR_NOT_CERTIFIED",
+      "unit": "operational beds by reporting facility and date",
+      "evidence": [
+        "docs/A04_A05_ANALYSIS_INPUT_CONTRACT_AND_QUALITY_GATE_20261202.md",
+        "management/PROBLEMS.md (2026-12-11 G-MIS updates)"
+      ],
+      "why": "Operational beds are a facility-capacity count, not residents or total hospital beds; reporting frame and period differ.",
+      "next": "Confirm facility coverage, precise ready-bed definition, reporting dates and zero/dash handling."
+    },
+    {
+      "item": "A05-13",
+      "variable": "実際に稼働可能な医療資源",
+      "decision": "POPULATION_DENOMINATOR_NOT_CERTIFIED",
+      "unit": "prefecture specific ready/secured bed counts, reference file 2024-03-27",
+      "evidence": [
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+        "docs/A04_A05_ANALYSIS_INPUT_CONTRACT_AND_QUALITY_GATE_20261202.md"
+      ],
+      "why": "Operational capacity not interchangeable with registered hospital beds; per-capita normalization would need same geography/time and an explicitly approved definition.",
+      "next": "Verify actual 2024-03-27 snapshot and meaning of ready versus secured beds; do not substitute 2024-10-01 population."
+    },
+    {
+      "item": "H01-3",
+      "variable": "超過死亡",
+      "decision": "MODEL_ESTIMATE_NO_AUTOMATIC_POPULATION_DENOMINATOR",
+      "unit": "model-derived excess deaths by research-specific periods",
+      "evidence": [
+        "docs/H01_MHLW_2017_2024_ANNUAL_FINAL_AND_EXCESS_MORTALITY_METHOD_AUDIT_20261203.md"
+      ],
+      "why": "Expected versus observed mortality is model specific, not a population-normalized rate; periods, model counterfactual and standardization vary.",
+      "next": "Link each of six published estimates to model-specific expected deaths, uncertainty intervals, age/sex and observation window; do not infer policy causality."
+    },
+    {
+      "item": "P03-1",
+      "variable": "政策別感染抑制効果",
+      "decision": "OUTCOME_AND_EFFECT_SCALE_NOT_CERTIFIED",
+      "unit": "study-level published estimates",
+      "evidence": [
+        "docs/P03_PRIMARY_STUDY_EVIDENCE_REGISTER_20261201.md"
+      ],
+      "why": "Published mobility/behavior effects are not interchangeable with infection reduction; denominators and estimands derive from each original study.",
+      "next": "Find original infection endpoint and effect unit, sampling frame, counterfactual and confidence interval before assigning any infection-reduction estimate."
+    },
+    {
+      "item": "P03-3",
+      "variable": "入院抑制効果",
+      "decision": "DIRECT_ENDPOINT_NOT_YET_VERIFIED",
+      "unit": "study/model-specific effect",
+      "evidence": [
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "why": "Existing register says related mortality model only; an admission endpoint and population at risk are unconfirmed.",
+      "next": "Obtain direct hospitalization endpoint, estimand, time at risk, model controls and primary source."
+    },
+    {
+      "item": "P03-4",
+      "variable": "重症化抑制効果",
+      "decision": "DIRECT_ENDPOINT_NOT_YET_VERIFIED",
+      "unit": "study/model-specific effect",
+      "evidence": [
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "why": "Related mortality model does not independently establish severe-disease reduction or its eligible population.",
+      "next": "Identify published severe-disease endpoint, case definition, sampling frame and effect scale."
+    },
+    {
+      "item": "P03-5",
+      "variable": "死亡抑制効果",
+      "decision": "MODEL_EFFECT_NO_AUTOMATIC_POPULATION_DENOMINATOR",
+      "unit": "modelled counterfactual deaths in first three waves",
+      "evidence": [
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+        "docs/P03_PRIMARY_STUDY_EVIDENCE_REGISTER_20261201.md"
+      ],
+      "why": "A modelled death count is not an observed death rate; the study-specific model and counterfactual define the estimand.",
+      "next": "Confirm primary paper and first-three-wave date bounds, counterfactual, effect uncertainty and competing mechanisms."
+    },
+    {
+      "item": "A01-6",
+      "variable": "病院収容所要時間",
+      "decision": "NO_POPULATION_DENOMINATOR_NEEDED_FOR_PUBLISHED_MEAN",
+      "unit": "mean elapsed minutes",
+      "evidence": [
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "why": "An elapsed-time mean must not be divided by prefecture population.",
+      "next": "Preserve original call-to-handoff interval, included dispatches and source version."
+    },
+    {
+      "item": "B01-5",
+      "variable": "時間外労働",
+      "decision": "SURVEY_DOCTOR_FRAME_NOT_GENERAL_POPULATION",
+      "unit": "annualized top-decile threshold among responding full-time hospital doctors",
+      "evidence": [
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "why": "Respondent doctors and survey-week definition, not annual prefecture residents, determine measure.",
+      "next": "Check respondent sampling frame, nonresponse and annualization before longitudinal comparison."
+    },
+    {
+      "item": "C02-4",
+      "variable": "休業者数",
+      "decision": "COUNT_ONLY_RATE_NOT_AUTHORIZED",
+      "unit": "national quarterly leave-of-work people by reason",
+      "evidence": [
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "why": "Population-wide rates would require a well-specified labor force or eligible employed denominator and revised-series consistency.",
+      "next": "Compare original survey labor definitions and version changes; keep count series untouched."
+    }
+  ],
+  "limits": [
+    "This is source-specific pre-analysis denominator triage, not a 7-gate QA PASS or formal adoption.",
+    "JPSRE metadata validates names and axes only; not full original files, literal cells, suitability of population at policy time, or result precision.",
+    "Remaining 42 R265 uncategorized items still not individually certified.",
+    "2021 RSV 71.96 versus 71.98 cross-publication discrepancy and R265 H06 citation correction are preserved through existing DOT-AUD-20261211-07; no duplicate audit."
+  ],
+  "next": [
+    "Continue prioritised 42 remaining items using saved source-specific published denominator footnotes and release vintages.",
+    "Investigate unresolved upstream original API response bytes and source frame definition independently.",
+    "Keep 109 main register and all QA/adoption/analysis counters unchanged."
+  ]
+}

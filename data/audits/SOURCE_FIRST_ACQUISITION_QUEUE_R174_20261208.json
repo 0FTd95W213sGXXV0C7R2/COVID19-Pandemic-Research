@@ -1,0 +1,3184 @@
+{
+  "recorded_at_jst": "2026-12-08T16:36:42.628+09:00",
+  "schema": "source-first-acquisition-queue-v1",
+  "register_blob_sha": "6454c24761f0aad224647f466845f9729c33a406",
+  "policy": "Group by provider and exact registered URL; reuse raw acquisition across items. Registered periods and granularity are existing coverage, not approved required scope. Verify source identity and missing coverage before retrieval. Do not promote QA solely by source reuse.",
+  "groups": [
+    {
+      "provider_key": "mhlw.go.jp",
+      "hosts": [
+        "www.mhlw.go.jp",
+        "covid19.mhlw.go.jp"
+      ],
+      "sources": {
+        "https://www.mhlw.go.jp/content/11601000/000810687.pdf": [
+          {
+            "id": "P01-7",
+            "variable": "まん延防止等重点措置の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2021-04-05～2022-03-21（89区間、既存監査範囲）"
+          }
+        ],
+        "https://covid19.mhlw.go.jp/public/opendata/newly_confirmed_cases_daily.csv": [
+          {
+            "id": "E00-1",
+            "variable": "新規陽性者数",
+            "status": "対応データあり・指定7条件QA合格（全国日次公表系列1,209日）／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・報告日別・新規陽性者報告数",
+            "registered_period": "2020-01-16～2023-05-08（保存データ1,209日・日付欠落0）"
+          }
+        ],
+        "https://covid19.mhlw.go.jp/extensions/public/index2.html": [
+          {
+            "id": "E00-4",
+            "variable": "検査陽性率",
+            "status": "部分取得（北区週別公表陽性率10値）",
+            "qa": "HOLD",
+            "registered_granularity": "東京都北区・週別・指定検査機関",
+            "registered_period": "2022-06-06～2022-08-22週（2週判読保留）"
+          }
+        ],
+        "https://www.mhlw.go.jp/stf/covid-19/open-data.html": [
+          {
+            "id": "E00-4",
+            "variable": "検査陽性率",
+            "status": "部分取得（北区週別公表陽性率10値）",
+            "qa": "HOLD",
+            "registered_granularity": "東京都北区・週別・指定検査機関",
+            "registered_period": "2022-06-06～2022-08-22週（2週判読保留）"
+          }
+        ],
+        "https://covid19.mhlw.go.jp/public/opendata/severe_cases_daily.csv": [
+          {
+            "id": "E00-7",
+            "variable": "重症者数",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・日次",
+            "registered_period": "全国公表CSV照合済み2020-05-09～2023-05-08（1,095日）；補助系列・公表末日はHOLD"
+          }
+        ],
+        "https://covid19.mhlw.go.jp/public/opendata/deaths_cumulative_daily.csv": [
+          {
+            "id": "E00-8",
+            "variable": "死亡者数及び死亡報告増分",
+            "status": "保存日次範囲確認済（1,095日）・公的原典全件照合HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "全国・報告日別・累積死亡報告／日次増分／7日移動平均",
+            "registered_period": "2020-05-09～2023-05-08（保存1,095日。初日増分は計算対象外）"
+          }
+        ],
+        "https://www.mhlw.go.jp/content/10906000/000836424.pdf#page=7": [
+          {
+            "id": "E00-12",
+            "variable": "変異株構成比",
+            "status": "部分取得（既存監査記録の3数値、原典再照合未実施）",
+            "qa": "HOLD",
+            "registered_granularity": "民間検査機関ゲノム解析標本・3系統",
+            "registered_period": "2024年第26～29週"
+          }
+        ],
+        "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/syukeihou_00002.html": [
+          {
+            "id": "E00-13",
+            "variable": "ワクチン接種回数及び接種率",
+            "status": "部分取得（公式接種回数22・接種率14数値）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年齢4区分・接種回数別",
+            "registered_period": "2024-03-31累積"
+          }
+        ],
+        "https://www.mhlw.go.jp/content/12404000/001527623.pdf": [
+          {
+            "id": "A01-6",
+            "variable": "病院収容所要時間",
+            "status": "対応データあり・取得範囲確定（2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年・119番通報から現場到着/医師引継ぎまでの平均所要時間（分）",
+            "registered_period": "2017～2024年8年"
+          }
+        ],
+        "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00335.html": [
+          {
+            "id": "A04-1",
+            "variable": "COVID-19実入院患者数",
+            "status": "GMIS保存候補43公表時点確認済・原典・定義HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "医療機関別・都道府県別・公表スナップショット（COVID-19入院候補）",
+            "registered_period": "2021-12-01～2024-03-06（43公表時点の候補セル）"
+          },
+          {
+            "id": "A04-3",
+            "variable": "即応病床数",
+            "status": "GMIS保存候補43公表時点確認済・原典・定義HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "医療機関別・都道府県別・公表スナップショット（即応病床候補）",
+            "registered_period": "2021-12-01～2024-03-06（43公表時点の候補セル）"
+          }
+        ],
+        "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00327.html": [
+          {
+            "id": "A04-1",
+            "variable": "COVID-19実入院患者数",
+            "status": "GMIS保存候補43公表時点確認済・原典・定義HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "医療機関別・都道府県別・公表スナップショット（COVID-19入院候補）",
+            "registered_period": "2021-12-01～2024-03-06（43公表時点の候補セル）"
+          },
+          {
+            "id": "A04-3",
+            "variable": "即応病床数",
+            "status": "GMIS保存候補43公表時点確認済・原典・定義HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "医療機関別・都道府県別・公表スナップショット（即応病床候補）",
+            "registered_period": "2021-12-01～2024-03-06（43公表時点の候補セル）"
+          }
+        ],
+        "https://www.mhlw.go.jp/content/10906000/001553837.pdf#page=15": [
+          {
+            "id": "H01-11",
+            "variable": "COVID-19後遺症",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "八尾市・札幌市、成人・小児別、感染後3・12・24か月、自己申告罹患後症状割合（%）",
+            "registered_period": "令和6年度調査、12公表値（暦年系列ではない）"
+          }
+        ],
+        "https://www.mhlw.go.jp/content/11907000/001536781.pdf": [
+          {
+            "id": "H02-11",
+            "variable": "自殺死亡数及び死亡率の公的集計",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国年次・性別自殺死亡数（2017～2024年、年齢・職業・死亡率未確認）",
+            "registered_period": "2017、2018、2019、2020、2021、2022、2023、2024年（保存CSV）"
+          }
+        ],
+        "https://www.mhlw.go.jp/content/001435372.pdf#page=15": [
+          {
+            "id": "H03-7",
+            "variable": "身体活動量",
+            "status": "部分取得（国民健康・栄養調査歩数）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・性別・年齢階級別",
+            "registered_period": "2017～2019、2022～2023年（2020・2021調査中止）"
+          }
+        ],
+        "https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/kyufu/24/dl/11.pdf": [
+          {
+            "id": "H04-5",
+            "variable": "介護サービス利用者数",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年度別、一部月次・介護区分別",
+            "registered_period": "2021～2024年度"
+          }
+        ],
+        "https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/kyufu/2024/dl/202412_gaiyou.pdf": [
+          {
+            "id": "H04-5",
+            "variable": "介護サービス利用者数",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年度別、一部月次・介護区分別",
+            "registered_period": "2021～2024年度"
+          }
+        ],
+        "https://www.mhlw.go.jp/toukei/saikin/hw/c-hoken/19/dl/R01gaikyo.pdf": [
+          {
+            "id": "H05-5",
+            "variable": "乳幼児健診受診率",
+            "status": "健診保存範囲確認済・公表受診率56値の原典定義HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年度・乳幼児健診の月齢/年齢群別・公表受診率（％）",
+            "registered_period": "2017～2024年度（公表受診率候補56件、健診関連保存全260セル）"
+          }
+        ],
+        "https://www.mhlw.go.jp/toukei/saikin/hw/c-hoken/24/dl/kekka1.pdf": [
+          {
+            "id": "H05-5",
+            "variable": "乳幼児健診受診率",
+            "status": "健診保存範囲確認済・公表受診率56値の原典定義HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年度・乳幼児健診の月齢/年齢群別・公表受診率（％）",
+            "registered_period": "2017～2024年度（公表受診率候補56件、健診関連保存全260セル）"
+          }
+        ],
+        "https://www.mhlw.go.jp/bunya/kenkou/kekkaku-kansenshou21/dl/250929-01.pdf": [
+          {
+            "id": "H05-6",
+            "variable": "小児定期予防接種率",
+            "status": "部分取得（麻しん・風しん公式接種率24セル）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・疾病2・接種期2",
+            "registered_period": "2020～2025年度"
+          }
+        ],
+        "https://www.mhlw.go.jp/bunya/kenkou/kekkaku-kansenshou21/dl/261007-01.pdf": [
+          {
+            "id": "H05-6",
+            "variable": "小児定期予防接種率",
+            "status": "部分取得（麻しん・風しん公式接種率24セル）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・疾病2・接種期2",
+            "registered_period": "2020～2025年度"
+          }
+        ],
+        "https://www.mhlw.go.jp/content/10800000/000653217.pdf": [
+          {
+            "id": "B01-5",
+            "variable": "時間外労働",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・回答病院常勤医・上位10%境界の年換算",
+            "registered_period": "2019年9月（調査週）"
+          }
+        ],
+        "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/dengue_fever_qa_00036.html": [
+          {
+            "id": "B02-11",
+            "variable": "隔離等による権利制限",
+            "status": "関連データあり・直接対応未確認（制度上の権限、実施件数未取得）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・感染労働者に対する制度上の措置",
+            "registered_period": "歴史的適用期間未確定"
+          }
+        ],
+        "https://www.mhlw.go.jp/content/10900000/000895938.pdf#page=11": [
+          {
+            "id": "C01-9",
+            "variable": "休校日数",
+            "status": "部分取得",
+            "qa": "HOLD",
+            "registered_granularity": "学校設置者別休業日数分布・休業事象別平均日数",
+            "registered_period": "2020-04-01～06-23、2022-01-01～01-31"
+          }
+        ],
+        "https://www.mhlw.go.jp/stf/newpage_36560.html": [
+          {
+            "id": "C03-1",
+            "variable": "雇用調整助成金支給件数及び支給額",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・公表時点累計",
+            "registered_period": "2023-09-22公表（累計終期不明）"
+          }
+        ],
+        "https://www.mhlw.go.jp/content/001465097.pdf": [
+          {
+            "id": "C03-13",
+            "variable": "支援を受けられなかった人の割合",
+            "status": "関連データあり・直接対応未確認",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年度別新規相談件数（未受給率の分子・分母なし）",
+            "registered_period": "2019～2023年度"
+          }
+        ],
+        "https://www.mhlw.go.jp/content/000829136.pdf#page=43": [
+          {
+            "id": "G01-5",
+            "variable": "政策発出基準",
+            "status": "部分取得（感染状況ステージ判断指標6数値）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・分科会提言の判断指標",
+            "registered_period": "2021-04-15"
+          }
+        ],
+        "https://www.mhlw.go.jp/content/10900000/001036023.pdf": [
+          {
+            "id": "G01-16",
+            "variable": "政策決定過程における倫理的検討",
+            "status": "関連データあり・直接対応未確認",
+            "qa": "HOLD",
+            "registered_granularity": "2023-01-11アドバイザリーボードELSI専門家提言・7提案",
+            "registered_period": "2023年1月11日"
+          }
+        ],
+        "https://www.mhlw.go.jp/stf/corona5rui.html": [
+          {
+            "id": "P01-18",
+            "variable": "隔離政策",
+            "status": "部分取得（5類移行前後の政策条件）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・対象者別政策条件",
+            "registered_period": "2023-05-08前後（旧制度開始日未確定）"
+          }
+        ],
+        "https://www.mhlw.go.jp/content/10200000/000723783.pdf": [
+          {
+            "id": "NEW-SUPPLY-01",
+            "variable": "一般感染対策用品の需給バランス及び配分格差",
+            "status": "部分取得（供給・在庫・配布実績）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・四半期・物資別・施設群別",
+            "registered_period": "2019Q1～2020Q3；2020年6～12月の配布"
+          }
+        ]
+      },
+      "unique_items": [
+        "P01-7",
+        "E00-1",
+        "E00-4",
+        "E00-7",
+        "E00-8",
+        "E00-12",
+        "E00-13",
+        "A01-6",
+        "A04-1",
+        "A04-3",
+        "H01-11",
+        "H02-11",
+        "H03-7",
+        "H04-5",
+        "H05-5",
+        "H05-6",
+        "B01-5",
+        "B02-11",
+        "C01-9",
+        "C03-1",
+        "C03-13",
+        "G01-5",
+        "G01-16",
+        "P01-18",
+        "NEW-SUPPLY-01"
+      ],
+      "hold_items": [
+        "P01-7",
+        "E00-4",
+        "E00-7",
+        "E00-8",
+        "E00-12",
+        "E00-13",
+        "A04-1",
+        "A04-3",
+        "H01-11",
+        "H02-11",
+        "H03-7",
+        "H04-5",
+        "H05-5",
+        "H05-6",
+        "B01-5",
+        "B02-11",
+        "C01-9",
+        "C03-1",
+        "C03-13",
+        "G01-5",
+        "G01-16",
+        "P01-18",
+        "NEW-SUPPLY-01"
+      ]
+    },
+    {
+      "provider_key": "www.e-stat.go.jp",
+      "hosts": [
+        "www.e-stat.go.jp"
+      ],
+      "sources": {
+        "https://www.e-stat.go.jp/dbview?sid=0003448222": [
+          {
+            "id": "P01-20",
+            "variable": "政策対象地域及び対象人口",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間；人口母数候補：全国・47都道府県、毎年10月1日",
+            "registered_period": "2020～2022年；人口母数2020～2022年"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004001644": [
+          {
+            "id": "P01-20",
+            "variable": "政策対象地域及び対象人口",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間；人口母数候補：全国・47都道府県、毎年10月1日",
+            "registered_period": "2020～2022年；人口母数2020～2022年"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004019978": [
+          {
+            "id": "A02-1",
+            "variable": "外来患者数及び延数",
+            "status": "部分取得・全国病院外来患者延数2017～2024年の月次・年計を保存／実患者数・地域全範囲・独立照合HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "病院外来患者延数・全国及び47都道府県年次、全国月次",
+            "registered_period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004024166": [
+          {
+            "id": "A02-1",
+            "variable": "外来患者数及び延数",
+            "status": "部分取得・全国病院外来患者延数2017～2024年の月次・年計を保存／実患者数・地域全範囲・独立照合HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "病院外来患者延数・全国及び47都道府県年次、全国月次",
+            "registered_period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004029026": [
+          {
+            "id": "A02-1",
+            "variable": "外来患者数及び延数",
+            "status": "部分取得・全国病院外来患者延数2017～2024年の月次・年計を保存／実患者数・地域全範囲・独立照合HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "病院外来患者延数・全国及び47都道府県年次、全国月次",
+            "registered_period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004045407": [
+          {
+            "id": "A02-1",
+            "variable": "外来患者数及び延数",
+            "status": "部分取得・全国病院外来患者延数2017～2024年の月次・年計を保存／実患者数・地域全範囲・独立照合HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "病院外来患者延数・全国及び47都道府県年次、全国月次",
+            "registered_period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004045393": [
+          {
+            "id": "A02-1",
+            "variable": "外来患者数及び延数",
+            "status": "部分取得・全国病院外来患者延数2017～2024年の月次・年計を保存／実患者数・地域全範囲・独立照合HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "病院外来患者延数・全国及び47都道府県年次、全国月次",
+            "registered_period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004045387": [
+          {
+            "id": "A02-1",
+            "variable": "外来患者数及び延数",
+            "status": "部分取得・全国病院外来患者延数2017～2024年の月次・年計を保存／実患者数・地域全範囲・独立照合HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "病院外来患者延数・全国及び47都道府県年次、全国月次",
+            "registered_period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000031781108&fileKind=1": [
+          {
+            "id": "A02-1",
+            "variable": "外来患者数及び延数",
+            "status": "部分取得・全国病院外来患者延数2017～2024年の月次・年計を保存／実患者数・地域全範囲・独立照合HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "病院外来患者延数・全国及び47都道府県年次、全国月次",
+            "registered_period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000031865547&fileKind=1": [
+          {
+            "id": "A02-1",
+            "variable": "外来患者数及び延数",
+            "status": "部分取得・全国病院外来患者延数2017～2024年の月次・年計を保存／実患者数・地域全範囲・独立照合HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "病院外来患者延数・全国及び47都道府県年次、全国月次",
+            "registered_period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000031978322&fileKind=1": [
+          {
+            "id": "A02-1",
+            "variable": "外来患者数及び延数",
+            "status": "部分取得・全国病院外来患者延数2017～2024年の月次・年計を保存／実患者数・地域全範囲・独立照合HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "病院外来患者延数・全国及び47都道府県年次、全国月次",
+            "registered_period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000032191385&fileKind=1": [
+          {
+            "id": "A02-1",
+            "variable": "外来患者数及び延数",
+            "status": "部分取得・全国病院外来患者延数2017～2024年の月次・年計を保存／実患者数・地域全範囲・独立照合HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "病院外来患者延数・全国及び47都道府県年次、全国月次",
+            "registered_period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004019963": [
+          {
+            "id": "A02-1",
+            "variable": "外来患者数及び延数",
+            "status": "部分取得・全国病院外来患者延数2017～2024年の月次・年計を保存／実患者数・地域全範囲・独立照合HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "病院外来患者延数・全国及び47都道府県年次、全国月次",
+            "registered_period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004024132": [
+          {
+            "id": "A02-1",
+            "variable": "外来患者数及び延数",
+            "status": "部分取得・全国病院外来患者延数2017～2024年の月次・年計を保存／実患者数・地域全範囲・独立照合HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "病院外来患者延数・全国及び47都道府県年次、全国月次",
+            "registered_period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004029012": [
+          {
+            "id": "A02-1",
+            "variable": "外来患者数及び延数",
+            "status": "部分取得・全国病院外来患者延数2017～2024年の月次・年計を保存／実患者数・地域全範囲・独立照合HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "病院外来患者延数・全国及び47都道府県年次、全国月次",
+            "registered_period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000031781150&fileKind=1": [
+          {
+            "id": "A02-1",
+            "variable": "外来患者数及び延数",
+            "status": "部分取得・全国病院外来患者延数2017～2024年の月次・年計を保存／実患者数・地域全範囲・独立照合HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "病院外来患者延数・全国及び47都道府県年次、全国月次",
+            "registered_period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000031865589&fileKind=1": [
+          {
+            "id": "A02-1",
+            "variable": "外来患者数及び延数",
+            "status": "部分取得・全国病院外来患者延数2017～2024年の月次・年計を保存／実患者数・地域全範囲・独立照合HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "病院外来患者延数・全国及び47都道府県年次、全国月次",
+            "registered_period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/database?statdisp_id=0004019961": [
+          {
+            "id": "A02-2",
+            "variable": "新入院患者数",
+            "status": "全国月次2017～2024年・年計8＋月次96・公式104/104値一致／指定7条件QA合格（全国総数系列）／研究正式採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年／月次・病院報告の新入院患者総数（人）・病院／病床別原資料は保持（横断比較は別途HOLD）",
+            "registered_period": "2017～2024年の全国総数（各年12か月＋年計、8年104値）。2017～2020年原本CSV・2021～2024年公式e-Stat API"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/database?statdisp_id=0004024130": [
+          {
+            "id": "A02-2",
+            "variable": "新入院患者数",
+            "status": "全国月次2017～2024年・年計8＋月次96・公式104/104値一致／指定7条件QA合格（全国総数系列）／研究正式採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年／月次・病院報告の新入院患者総数（人）・病院／病床別原資料は保持（横断比較は別途HOLD）",
+            "registered_period": "2017～2024年の全国総数（各年12か月＋年計、8年104値）。2017～2020年原本CSV・2021～2024年公式e-Stat API"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/database?statdisp_id=0004029010": [
+          {
+            "id": "A02-2",
+            "variable": "新入院患者数",
+            "status": "全国月次2017～2024年・年計8＋月次96・公式104/104値一致／指定7条件QA合格（全国総数系列）／研究正式採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年／月次・病院報告の新入院患者総数（人）・病院／病床別原資料は保持（横断比較は別途HOLD）",
+            "registered_period": "2017～2024年の全国総数（各年12か月＋年計、8年104値）。2017～2020年原本CSV・2021～2024年公式e-Stat API"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/database?statdisp_id=0004045391": [
+          {
+            "id": "A02-2",
+            "variable": "新入院患者数",
+            "status": "全国月次2017～2024年・年計8＋月次96・公式104/104値一致／指定7条件QA合格（全国総数系列）／研究正式採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年／月次・病院報告の新入院患者総数（人）・病院／病床別原資料は保持（横断比較は別途HOLD）",
+            "registered_period": "2017～2024年の全国総数（各年12か月＋年計、8年104値）。2017～2020年原本CSV・2021～2024年公式e-Stat API"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031781106&fileKind=1": [
+          {
+            "id": "A02-2",
+            "variable": "新入院患者数",
+            "status": "全国月次2017～2024年・年計8＋月次96・公式104/104値一致／指定7条件QA合格（全国総数系列）／研究正式採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年／月次・病院報告の新入院患者総数（人）・病院／病床別原資料は保持（横断比較は別途HOLD）",
+            "registered_period": "2017～2024年の全国総数（各年12か月＋年計、8年104値）。2017～2020年原本CSV・2021～2024年公式e-Stat API"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031865545&fileKind=1": [
+          {
+            "id": "A02-2",
+            "variable": "新入院患者数",
+            "status": "全国月次2017～2024年・年計8＋月次96・公式104/104値一致／指定7条件QA合格（全国総数系列）／研究正式採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年／月次・病院報告の新入院患者総数（人）・病院／病床別原資料は保持（横断比較は別途HOLD）",
+            "registered_period": "2017～2024年の全国総数（各年12か月＋年計、8年104値）。2017～2020年原本CSV・2021～2024年公式e-Stat API"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031978320&fileKind=1": [
+          {
+            "id": "A02-2",
+            "variable": "新入院患者数",
+            "status": "全国月次2017～2024年・年計8＋月次96・公式104/104値一致／指定7条件QA合格（全国総数系列）／研究正式採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年／月次・病院報告の新入院患者総数（人）・病院／病床別原資料は保持（横断比較は別途HOLD）",
+            "registered_period": "2017～2024年の全国総数（各年12か月＋年計、8年104値）。2017～2020年原本CSV・2021～2024年公式e-Stat API"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032191383&fileKind=1": [
+          {
+            "id": "A02-2",
+            "variable": "新入院患者数",
+            "status": "全国月次2017～2024年・年計8＋月次96・公式104/104値一致／指定7条件QA合格（全国総数系列）／研究正式採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年／月次・病院報告の新入院患者総数（人）・病院／病床別原資料は保持（横断比較は別途HOLD）",
+            "registered_period": "2017～2024年の全国総数（各年12か月＋年計、8年104値）。2017～2020年原本CSV・2021～2024年公式e-Stat API"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0003442407": [
+          {
+            "id": "A03-4",
+            "variable": "がん検診受診者数及び受診率",
+            "status": "部分取得・全国公表値追加／定義・範囲HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "調査年・地域コード・がん種・年齢・性別・受診区分別（コード意味未確定）",
+            "registered_period": "2019・2022年（国民生活基礎調査）；2021年度（地域保健・健康増進事業報告）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0002041074": [
+          {
+            "id": "A03-4",
+            "variable": "がん検診受診者数及び受診率",
+            "status": "部分取得・全国公表値追加／定義・範囲HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "調査年・地域コード・がん種・年齢・性別・受診区分別（コード意味未確定）",
+            "registered_period": "2019・2022年（国民生活基礎調査）；2021年度（地域保健・健康増進事業報告）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004044898": [
+          {
+            "id": "A03-4",
+            "variable": "がん検診受診者数及び受診率",
+            "status": "部分取得・全国公表値追加／定義・範囲HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "調査年・地域コード・がん種・年齢・性別・受診区分別（コード意味未確定）",
+            "registered_period": "2019・2022年（国民生活基礎調査）；2021年度（地域保健・健康増進事業報告）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004044899": [
+          {
+            "id": "A03-4",
+            "variable": "がん検診受診者数及び受診率",
+            "status": "部分取得・全国公表値追加／定義・範囲HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "調査年・地域コード・がん種・年齢・性別・受診区分別（コード意味未確定）",
+            "registered_period": "2019・2022年（国民生活基礎調査）；2021年度（地域保健・健康増進事業報告）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004044900": [
+          {
+            "id": "A03-4",
+            "variable": "がん検診受診者数及び受診率",
+            "status": "部分取得・全国公表値追加／定義・範囲HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "調査年・地域コード・がん種・年齢・性別・受診区分別（コード意味未確定）",
+            "registered_period": "2019・2022年（国民生活基礎調査）；2021年度（地域保健・健康増進事業報告）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004044901": [
+          {
+            "id": "A03-4",
+            "variable": "がん検診受診者数及び受診率",
+            "status": "部分取得・全国公表値追加／定義・範囲HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "調査年・地域コード・がん種・年齢・性別・受診区分別（コード意味未確定）",
+            "registered_period": "2019・2022年（国民生活基礎調査）；2021年度（地域保健・健康増進事業報告）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004021108": [
+          {
+            "id": "A05-1",
+            "variable": "全国及び都道府県別人口",
+            "status": "対応データあり・指定7条件QA合格（全国及び47都道府県の総人口384値）／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "年次・全国及び都道府県・男女計総人口・千人",
+            "registered_period": "2017～2024年各年10月1日（全国＋47都道府県、384セル）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0003448231": [
+          {
+            "id": "A05-1",
+            "variable": "全国及び都道府県別人口",
+            "status": "対応データあり・指定7条件QA合格（全国及び47都道府県の総人口384値）／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "年次・全国及び都道府県・男女計総人口・千人",
+            "registered_period": "2017～2024年各年10月1日（全国＋47都道府県、384セル）"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003411651": [
+          {
+            "id": "H01-1",
+            "variable": "全死因死亡者数",
+            "status": "取得範囲確定・公式e-Stat96/96値一致・指定7条件品質保証合格／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年月次・男女総数・全死因死亡数（人）",
+            "registered_period": "2017年1月～2024年12月（連続96カ月、欠損0）"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040316506": [
+          {
+            "id": "H01-2",
+            "variable": "死因別死亡者数",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国、男女計・男性・女性、死因簡単分類139コード、暦年別死亡数・公表粗死亡率（10万人対）",
+            "registered_period": "2017～2024暦年（年次8観測×男女計・男性・女性、死因ごと）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0003411659": [
+          {
+            "id": "H01-8",
+            "variable": "年齢別・性別死亡率",
+            "status": "対応データあり・指定7条件QA合格（全国年齢別・性別公表死亡率352値）／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年・全死因・男女別・公表年齢21区分及び総数・人口10万対",
+            "registered_period": "2017～2024年（各年・男女別22公表区分、352値）"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409506&fileKind=0": [
+          {
+            "id": "H03-1",
+            "variable": "小学生の裸眼視力",
+            "status": "小学生データ保存範囲312セル確認済・原典定義HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "年度別・小学校・性別・視力区分別、原表数値単位はpercentage_points",
+            "registered_period": "2017～2024年度（小学生312公表候補セル、共通4校種1,248セル）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0003224464": [
+          {
+            "id": "H03-7",
+            "variable": "身体活動量",
+            "status": "部分取得（国民健康・栄養調査歩数）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・性別・年齢階級別",
+            "registered_period": "2017～2019、2022～2023年（2020・2021調査中止）"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031747673&fileKind=0": [
+          {
+            "id": "H04-9",
+            "variable": "障害福祉サービス利用状況",
+            "status": "部分取得（2011～2024年利用実人員・2018～2024年地域別11サービス）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・サービス別、2018～2024年都道府県別",
+            "registered_period": "2011～2024年各9月"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040366333&fileKind=0": [
+          {
+            "id": "C01-12",
+            "variable": "不登校児童生徒数",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "2017・2018年度：全国・47都道府県・小中合計；2024年度：全国・小中別；高校全国・年度・人数/千人当たり/新規/継続",
+            "registered_period": "高校2017～2024年度；小中2017・2018・2024年度（不登校）"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040440897": [
+          {
+            "id": "C02-2",
+            "variable": "完全失業率",
+            "status": "対応データあり・取得範囲確定（全国年次2017～2024年・男女別24値）／指定7条件QA合格／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年・性別（総数・男性・女性）・完全失業率（％）",
+            "registered_period": "2017～2024年（取得済み対象範囲8年、年次24値。公式原典の全提供期間とは区別）"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003008332": [
+          {
+            "id": "C02-2",
+            "variable": "完全失業率",
+            "status": "対応データあり・取得範囲確定（全国年次2017～2024年・男女別24値）／指定7条件QA合格／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年・性別（総数・男性・女性）・完全失業率（％）",
+            "registered_period": "2017～2024年（取得済み対象範囲8年、年次24値。公式原典の全提供期間とは区別）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0003024374": [
+          {
+            "id": "C02-4",
+            "variable": "休業者数",
+            "status": "部分取得・現行API288セル完結／版差HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "全国・四半期・男女計・理由別",
+            "registered_period": "2017Q1～2024Q4（現行API）；2021Q2～2023Q2（旧参考表）"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040248465": [
+          {
+            "id": "C02-6",
+            "variable": "非正規雇用者数",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・男女別",
+            "registered_period": "2020～2024年"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040255748&fileKind=0": [
+          {
+            "id": "C03-6",
+            "variable": "生活保護申請件数",
+            "status": "部分取得（全国年度別申請件数・保護開始廃止）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年度・月平均及び年度累計",
+            "registered_period": "1956～2023年度（申請1956欠測、1957部分年度）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004012600": [
+          {
+            "id": "C04-9",
+            "variable": "飲食店売上高",
+            "status": "部分取得（更新済み全国系列・項目HOLD）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・76飲食店・月次／年次・百万円",
+            "registered_period": "2013～2026年9月（月次）；2013～2025年（年平均）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004012604": [
+          {
+            "id": "C04-9",
+            "variable": "飲食店売上高",
+            "status": "部分取得（更新済み全国系列・項目HOLD）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・76飲食店・月次／年次・百万円",
+            "registered_period": "2013～2026年9月（月次）；2013～2025年（年平均）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004024060": [
+          {
+            "id": "C04-9",
+            "variable": "飲食店売上高",
+            "status": "部分取得（更新済み全国系列・項目HOLD）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・76飲食店・月次／年次・百万円",
+            "registered_period": "2013～2026年9月（月次）；2013～2025年（年平均）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0004024069": [
+          {
+            "id": "C04-9",
+            "variable": "飲食店売上高",
+            "status": "部分取得（更新済み全国系列・項目HOLD）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・76飲食店・月次／年次・百万円",
+            "registered_period": "2013～2026年9月（月次）；2013～2025年（年平均）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0002137112": [
+          {
+            "id": "C05-4",
+            "variable": "世帯所得",
+            "status": "部分取得（更新済み全国系列・項目HOLD）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・9指標",
+            "registered_period": "2017～2024所得対象年"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040473360&fileKind=1": [
+          {
+            "id": "C05-4",
+            "variable": "世帯所得",
+            "status": "部分取得（更新済み全国系列・項目HOLD）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・9指標",
+            "registered_period": "2017～2024所得対象年"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0002042989": [
+          {
+            "id": "C05-8",
+            "variable": "貧困率",
+            "status": "部分取得（更新済み全国系列・項目HOLD）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・所得年・世帯類型別",
+            "registered_period": "1985～2024年（3年間隔、2018年新旧基準）"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040474889&fileKind=1": [
+          {
+            "id": "C05-8",
+            "variable": "貧困率",
+            "status": "部分取得（更新済み全国系列・項目HOLD）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・所得年・世帯類型別",
+            "registered_period": "1985～2024年（3年間隔、2018年新旧基準）"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0003192941": [
+          {
+            "id": "C07-9",
+            "variable": "文化活動及びスポーツ活動への参加機会",
+            "status": "部分取得（文化・スポーツ参加制約・行動者率）",
+            "qa": "HOLD",
+            "registered_granularity": "全国成人文化鑑賞・参加制約、全国及び都道府県・男女・年齢スポーツ行動者率、全国成人スポーツ阻害理由；2021年度Q16/Q30・2022年度Q29総数/男女の暫定転記40割合",
+            "registered_period": "文化2019～2024年度；スポーツ2016・2021年；阻害要因2020・2021年度；暫定候補2021・2022年度"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0003455173": [
+          {
+            "id": "C07-9",
+            "variable": "文化活動及びスポーツ活動への参加機会",
+            "status": "部分取得（文化・スポーツ参加制約・行動者率）",
+            "qa": "HOLD",
+            "registered_granularity": "全国成人文化鑑賞・参加制約、全国及び都道府県・男女・年齢スポーツ行動者率、全国成人スポーツ阻害理由；2021年度Q16/Q30・2022年度Q29総数/男女の暫定転記40割合",
+            "registered_period": "文化2019～2024年度；スポーツ2016・2021年；阻害要因2020・2021年度；暫定候補2021・2022年度"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0003188460": [
+          {
+            "id": "C07-9",
+            "variable": "文化活動及びスポーツ活動への参加機会",
+            "status": "部分取得（文化・スポーツ参加制約・行動者率）",
+            "qa": "HOLD",
+            "registered_granularity": "全国成人文化鑑賞・参加制約、全国及び都道府県・男女・年齢スポーツ行動者率、全国成人スポーツ阻害理由；2021年度Q16/Q30・2022年度Q29総数/男女の暫定転記40割合",
+            "registered_period": "文化2019～2024年度；スポーツ2016・2021年；阻害要因2020・2021年度；暫定候補2021・2022年度"
+          }
+        ],
+        "https://www.e-stat.go.jp/dbview?sid=0003456409": [
+          {
+            "id": "C07-9",
+            "variable": "文化活動及びスポーツ活動への参加機会",
+            "status": "部分取得（文化・スポーツ参加制約・行動者率）",
+            "qa": "HOLD",
+            "registered_granularity": "全国成人文化鑑賞・参加制約、全国及び都道府県・男女・年齢スポーツ行動者率、全国成人スポーツ阻害理由；2021年度Q16/Q30・2022年度Q29総数/男女の暫定転記40割合",
+            "registered_period": "文化2019～2024年度；スポーツ2016・2021年；阻害要因2020・2021年度；暫定候補2021・2022年度"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040391325": [
+          {
+            "id": "C05-9",
+            "variable": "所得格差",
+            "status": "部分取得（公式ジニ係数24数値）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・世帯単位及び等価所得世帯員単位・4所得定義",
+            "registered_period": "2017・2021・2023調査年"
+          }
+        ],
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032103846&fileKind=1": [
+          {
+            "id": "X01-19",
+            "variable": "国内外の経済情勢",
+            "status": "部分取得（国内経済指標）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年度GDP（名目・実質）、月次季節調整済CPI",
+            "registered_period": "GDP 2017～2024年度；CPI 2010年1月～2026年10月"
+          }
+        ]
+      },
+      "unique_items": [
+        "P01-20",
+        "A02-1",
+        "A02-2",
+        "A03-4",
+        "A05-1",
+        "H01-1",
+        "H01-2",
+        "H01-8",
+        "H03-1",
+        "H03-7",
+        "H04-9",
+        "C01-12",
+        "C02-2",
+        "C02-4",
+        "C02-6",
+        "C03-6",
+        "C04-9",
+        "C05-4",
+        "C05-8",
+        "C07-9",
+        "C05-9",
+        "X01-19"
+      ],
+      "hold_items": [
+        "P01-20",
+        "A02-1",
+        "A03-4",
+        "H01-2",
+        "H03-1",
+        "H03-7",
+        "H04-9",
+        "C01-12",
+        "C02-4",
+        "C02-6",
+        "C03-6",
+        "C04-9",
+        "C05-4",
+        "C05-8",
+        "C07-9",
+        "C05-9",
+        "X01-19"
+      ]
+    },
+    {
+      "provider_key": "doi.org",
+      "hosts": [
+        "doi.org"
+      ],
+      "sources": {
+        "https://doi.org/10.6084/m9.figshare.14658618.v1": [
+          {
+            "id": "P02-1",
+            "variable": "人流",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "日次・都道府県別",
+            "registered_period": "2020年（全期間未確認）"
+          }
+        ],
+        "https://doi.org/10.1371/journal.pone.0252468": [
+          {
+            "id": "P02-13",
+            "variable": "自発的な行動変容",
+            "status": "部分取得（査読論文のモデル推定値4件）",
+            "qa": "HOLD",
+            "registered_granularity": "47都道府県モデル・東京都寄与割合",
+            "registered_period": "2020年初期"
+          }
+        ],
+        "https://doi.org/10.1017/S0950268826102234": [
+          {
+            "id": "P03-3",
+            "variable": "入院抑制効果",
+            "status": "関連データあり・直接対応未確認",
+            "qa": "HOLD",
+            "registered_granularity": "死亡モデルのみ・対象アウトカム未確認",
+            "registered_period": "未確定"
+          },
+          {
+            "id": "P03-4",
+            "variable": "重症化抑制効果",
+            "status": "関連データあり・直接対応未確認",
+            "qa": "HOLD",
+            "registered_granularity": "死亡モデルのみ・対象アウトカム未確認",
+            "registered_period": "未確定"
+          },
+          {
+            "id": "P03-5",
+            "variable": "死亡抑制効果",
+            "status": "部分取得（公表研究の推定値・観測値）",
+            "qa": "HOLD",
+            "registered_granularity": "modeled counterfactual deaths",
+            "registered_period": "first three waves 2020–2021"
+          }
+        ],
+        "https://doi.org/10.3389/ijph.2024.1607639": [
+          {
+            "id": "A02-14",
+            "variable": "医療を受けられなかった患者の割合",
+            "status": "部分取得（未充足医療ニーズ調査）",
+            "qa": "HOLD",
+            "registered_granularity": "日本オンライン調査・在日ベトナム人別標本",
+            "registered_period": "2023年・別標本調査時期未確認"
+          }
+        ],
+        "https://doi.org/10.1177/03000605221097375": [
+          {
+            "id": "A03-14",
+            "variable": "診断遅延",
+            "status": "部分取得（肺がん診断期間の直接測定）",
+            "qa": "HOLD",
+            "registered_granularity": "単一病院・82人対75人",
+            "registered_period": "2018年3月～2019年3月・2020年3月～2021年3月"
+          }
+        ],
+        "https://doi.org/10.1002/ams2.584": [
+          {
+            "id": "B01-11",
+            "variable": "医療従事者の安全確保状況",
+            "status": "部分取得（PPE使用・不足・再使用の直接調査）",
+            "qa": "HOLD",
+            "registered_granularity": "ICU医療従事者460人・施設調査",
+            "registered_period": "2020年4～5月"
+          }
+        ],
+        "https://doi.org/10.1002/jja2.12603": [
+          {
+            "id": "B01-11",
+            "variable": "医療従事者の安全確保状況",
+            "status": "部分取得（PPE使用・不足・再使用の直接調査）",
+            "qa": "HOLD",
+            "registered_granularity": "ICU医療従事者460人・施設調査",
+            "registered_period": "2020年4～5月"
+          }
+        ],
+        "https://doi.org/10.2512/jspm.20.171": [
+          {
+            "id": "B02-1",
+            "variable": "面会制限実施率",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "回答緩和ケア病棟別集計",
+            "registered_period": "2021年3月・11月"
+          }
+        ],
+        "https://doi.org/10.11153/jaccn.18.0_81": [
+          {
+            "id": "B02-4",
+            "variable": "終末期患者への面会例外",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "救急・集中治療領域の回答施設集計",
+            "registered_period": "2021年6～7月"
+          }
+        ],
+        "https://doi.org/10.20593/jabedit.34.1_21": [
+          {
+            "id": "B02-6",
+            "variable": "インフォームド・コンセントへの影響",
+            "status": "部分取得（単施設調査）",
+            "qa": "HOLD",
+            "registered_granularity": "単施設・患者/家族・項目別",
+            "registered_period": "2020年12月～2021年3月、2021年12月～2022年8月（調査記録）"
+          }
+        ],
+        "https://doi.org/10.3918/jsicm.27_509": [
+          {
+            "id": "B03-1",
+            "variable": "トリアージ指針",
+            "status": "部分取得（非拘束的トリアージ提言1件）",
+            "qa": "HOLD",
+            "registered_granularity": "提言文書単位",
+            "registered_period": "2020年3～4月（保存版）"
+          }
+        ],
+        "https://doi.org/10.1186/s12910-026-01442-2": [
+          {
+            "id": "B03-10",
+            "variable": "配分指針の実際の運用状況",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "回答高度救命救急センター集計",
+            "registered_period": "2020～2023年（2025年回顧調査）"
+          }
+        ],
+        "https://doi.org/10.1007/s11150-024-09715-8": [
+          {
+            "id": "C01-7",
+            "variable": "学習損失に関する効果推定値",
+            "status": "部分取得（公表研究の推定値・観測値）",
+            "qa": "HOLD",
+            "registered_granularity": "SD",
+            "registered_period": "2018–2021"
+          }
+        ],
+        "https://doi.org/10.1136/bmjpo-2025-003832": [
+          {
+            "id": "H03-16",
+            "variable": "社会性及び発達への影響",
+            "status": "部分取得（単一自治体出生コホート）",
+            "qa": "HOLD",
+            "registered_granularity": "神戸市・18か月健診・出生群",
+            "registered_period": "2014～2020年出生"
+          }
+        ]
+      },
+      "unique_items": [
+        "P02-1",
+        "P02-13",
+        "P03-3",
+        "P03-4",
+        "P03-5",
+        "A02-14",
+        "A03-14",
+        "B01-11",
+        "B02-1",
+        "B02-4",
+        "B02-6",
+        "B03-1",
+        "B03-10",
+        "C01-7",
+        "H03-16"
+      ],
+      "hold_items": [
+        "P02-1",
+        "P02-13",
+        "P03-3",
+        "P03-4",
+        "P03-5",
+        "A02-14",
+        "A03-14",
+        "B01-11",
+        "B02-1",
+        "B02-4",
+        "B02-6",
+        "B03-1",
+        "B03-10",
+        "C01-7",
+        "H03-16"
+      ]
+    },
+    {
+      "provider_key": "pmc.ncbi.nlm.nih.gov",
+      "hosts": [
+        "pmc.ncbi.nlm.nih.gov"
+      ],
+      "sources": {
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7429510/": [
+          {
+            "id": "P03-1",
+            "variable": "政策別感染抑制効果",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "研究別・地域別の公表推定値またはモデル概要",
+            "registered_period": "2020～2021年（研究別、連続系列ではない）"
+          },
+          {
+            "id": "P03-12",
+            "variable": "政策別の効果量及び信頼区間",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県ペア別・研究推定値",
+            "registered_period": "2021年3月1日前後21日"
+          },
+          {
+            "id": "P03-13",
+            "variable": "政策効果を推定した先行研究のモデル及び仮定",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "研究別・地域別の公表推定値またはモデル概要",
+            "registered_period": "2020～2021年（研究別、連続系列ではない）"
+          },
+          {
+            "id": "P03-9",
+            "variable": "政策解除後の効果持続期間",
+            "status": "関連データあり・直接対応未確認",
+            "qa": "HOLD",
+            "registered_granularity": "研究別・地域別の公表推定値またはモデル概要",
+            "registered_period": "2020～2021年（研究別、連続系列ではない）"
+          }
+        ],
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9315273/": [
+          {
+            "id": "P03-1",
+            "variable": "政策別感染抑制効果",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "研究別・地域別の公表推定値またはモデル概要",
+            "registered_period": "2020～2021年（研究別、連続系列ではない）"
+          },
+          {
+            "id": "P03-12",
+            "variable": "政策別の効果量及び信頼区間",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県ペア別・研究推定値",
+            "registered_period": "2021年3月1日前後21日"
+          },
+          {
+            "id": "P03-13",
+            "variable": "政策効果を推定した先行研究のモデル及び仮定",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "研究別・地域別の公表推定値またはモデル概要",
+            "registered_period": "2020～2021年（研究別、連続系列ではない）"
+          },
+          {
+            "id": "P03-10",
+            "variable": "政策強度別の効果",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "研究別・地域別の公表推定値またはモデル概要",
+            "registered_period": "2020～2021年（研究別、連続系列ではない）"
+          }
+        ],
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8101538/": [
+          {
+            "id": "P03-1",
+            "variable": "政策別感染抑制効果",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "研究別・地域別の公表推定値またはモデル概要",
+            "registered_period": "2020～2021年（研究別、連続系列ではない）"
+          },
+          {
+            "id": "P03-12",
+            "variable": "政策別の効果量及び信頼区間",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県ペア別・研究推定値",
+            "registered_period": "2021年3月1日前後21日"
+          },
+          {
+            "id": "P03-13",
+            "variable": "政策効果を推定した先行研究のモデル及び仮定",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "研究別・地域別の公表推定値またはモデル概要",
+            "registered_period": "2020～2021年（研究別、連続系列ではない）"
+          },
+          {
+            "id": "P03-10",
+            "variable": "政策強度別の効果",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "研究別・地域別の公表推定値またはモデル概要",
+            "registered_period": "2020～2021年（研究別、連続系列ではない）"
+          },
+          {
+            "id": "P03-9",
+            "variable": "政策解除後の効果持続期間",
+            "status": "関連データあり・直接対応未確認",
+            "qa": "HOLD",
+            "registered_granularity": "研究別・地域別の公表推定値またはモデル概要",
+            "registered_period": "2020～2021年（研究別、連続系列ではない）"
+          }
+        ],
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12542345/": [
+          {
+            "id": "A02-14",
+            "variable": "医療を受けられなかった患者の割合",
+            "status": "部分取得（未充足医療ニーズ調査）",
+            "qa": "HOLD",
+            "registered_granularity": "日本オンライン調査・在日ベトナム人別標本",
+            "registered_period": "2023年・別標本調査時期未確認"
+          }
+        ],
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9454255/": [
+          {
+            "id": "H02-3",
+            "variable": "抑うつ症状の有症率",
+            "status": "部分取得（単一大学PHQ-9縦断研究）",
+            "qa": "HOLD",
+            "registered_granularity": "秋田県内単一大学・追跡985人",
+            "registered_period": "2020年5～6月・2021年3～5月"
+          }
+        ],
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8206977/": [
+          {
+            "id": "B01-7",
+            "variable": "心理的負担",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "回答者・回答病院別集計",
+            "registered_period": "2020～2021年（保存調査対象期間）"
+          }
+        ],
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10020069/": [
+          {
+            "id": "B01-7",
+            "variable": "心理的負担",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "回答者・回答病院別集計",
+            "registered_period": "2020～2021年（保存調査対象期間）"
+          },
+          {
+            "id": "B02-9",
+            "variable": "感染者及び関係者への差別",
+            "status": "部分取得（指標範囲限定・品質未解決）",
+            "qa": "HOLD",
+            "registered_granularity": "看護職調査回答者集計",
+            "registered_period": "2020年3月～2021年9月"
+          }
+        ],
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8590925/": [
+          {
+            "id": "B02-9",
+            "variable": "感染者及び関係者への差別",
+            "status": "部分取得（指標範囲限定・品質未解決）",
+            "qa": "HOLD",
+            "registered_granularity": "看護職調査回答者集計",
+            "registered_period": "2020年3月～2021年9月"
+          }
+        ],
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/": [
+          {
+            "id": "X01-1",
+            "variable": "全国・都道府県・市区町村",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・日次（市区町村未確認）",
+            "registered_period": "2020-01-06～2020-06-28（定義台帳記載）"
+          }
+        ]
+      },
+      "unique_items": [
+        "P03-1",
+        "P03-12",
+        "P03-13",
+        "P03-9",
+        "P03-10",
+        "A02-14",
+        "H02-3",
+        "B01-7",
+        "B02-9",
+        "X01-1"
+      ],
+      "hold_items": [
+        "P03-1",
+        "P03-12",
+        "P03-13",
+        "P03-9",
+        "P03-10",
+        "A02-14",
+        "H02-3",
+        "B01-7",
+        "B02-9",
+        "X01-1"
+      ]
+    },
+    {
+      "provider_key": "cao.go.jp",
+      "hosts": [
+        "www8.cao.go.jp",
+        "www5.cao.go.jp",
+        "www.cao.go.jp"
+      ],
+      "sources": {
+        "https://www8.cao.go.jp/shougai/whitepaper/r02hakusho/zenbun/hosyo_03.html": [
+          {
+            "id": "P01-6",
+            "variable": "緊急事態宣言の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）"
+          }
+        ],
+        "https://www5.cao.go.jp/j-j/cr/cr22/pdf/chr22_4-1.pdf": [
+          {
+            "id": "P01-6",
+            "variable": "緊急事態宣言の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）"
+          },
+          {
+            "id": "P01-7",
+            "variable": "まん延防止等重点措置の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2021-04-05～2022-03-21（89区間、既存監査範囲）"
+          }
+        ],
+        "https://www.cao.go.jp/minister/2111_d_yamagiwa/kaiken/20220304kaiken.html": [
+          {
+            "id": "P01-7",
+            "variable": "まん延防止等重点措置の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2021-04-05～2022-03-21（89区間、既存監査範囲）"
+          }
+        ],
+        "https://www8.cao.go.jp/shougai/whitepaper/r03hakusho/zenbun/h2_01_02.html": [
+          {
+            "id": "P01-7",
+            "variable": "まん延防止等重点措置の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2021-04-05～2022-03-21（89区間、既存監査範囲）"
+          }
+        ],
+        "https://www.cao.go.jp/kodoku_koritsu/torikumi/yushikisha_arikata/dai8/pdf/siryou1-1.pdf": [
+          {
+            "id": "H02-8",
+            "variable": "孤独感",
+            "status": "部分取得（全国・年齢別孤独感70割合・回答者数5）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・年齢8階級",
+            "registered_period": "2021～2025年"
+          }
+        ],
+        "https://www.cao.go.jp/minister/1909_s_kitamura/kaiken/20200529kaiken.html": [
+          {
+            "id": "G01-15",
+            "variable": "政策の透明性",
+            "status": "関連データあり・直接対応未確認",
+            "qa": "HOLD",
+            "registered_granularity": "会議資料・議事概要・公文書管理に関する政府説明",
+            "registered_period": "2020年以降（資料群）"
+          }
+        ],
+        "https://www8.cao.go.jp/shougai/suishin/tyosa/r01toukei/h4_04_01_07.html": [
+          {
+            "id": "X01-12",
+            "variable": "障害の有無",
+            "status": "関連データあり・直接対応未確認",
+            "qa": "HOLD",
+            "registered_granularity": "2019年WG・ES・制度利用有無別サンプルクロス集計",
+            "registered_period": "2019年"
+          }
+        ]
+      },
+      "unique_items": [
+        "P01-6",
+        "P01-7",
+        "H02-8",
+        "G01-15",
+        "X01-12"
+      ],
+      "hold_items": [
+        "P01-6",
+        "P01-7",
+        "H02-8",
+        "G01-15",
+        "X01-12"
+      ]
+    },
+    {
+      "provider_key": "www.mext.go.jp",
+      "hosts": [
+        "www.mext.go.jp"
+      ],
+      "sources": {
+        "https://www.mext.go.jp/content/20210929-mxt_kyoiku01-000017645_s4-1.pdf": [
+          {
+            "id": "C01-1",
+            "variable": "全国学力・学習状況調査得点",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・小中学校・国語数学等の平均正答数/率",
+            "registered_period": "2019・2021年度"
+          }
+        ],
+        "https://www.mext.go.jp/content/20200424-mxt_kouhou01-000006590_1.pdf": [
+          {
+            "id": "C01-9",
+            "variable": "休校日数",
+            "status": "部分取得",
+            "qa": "HOLD",
+            "registered_granularity": "学校設置者別休業日数分布・休業事象別平均日数",
+            "registered_period": "2020-04-01～06-23、2022-01-01～01-31"
+          }
+        ],
+        "https://www.mext.go.jp/content/20200513-mxt_kouhou02-000006590_2.pdf": [
+          {
+            "id": "C01-9",
+            "variable": "休校日数",
+            "status": "部分取得",
+            "qa": "HOLD",
+            "registered_granularity": "学校設置者別休業日数分布・休業事象別平均日数",
+            "registered_period": "2020-04-01～06-23、2022-01-01～01-31"
+          }
+        ],
+        "https://www.mext.go.jp/component/a_menu/education/detail/__icsFiles/afieldfile/2019/10/25/1412082-29.pdf": [
+          {
+            "id": "C01-12",
+            "variable": "不登校児童生徒数",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "2017・2018年度：全国・47都道府県・小中合計；2024年度：全国・小中別；高校全国・年度・人数/千人当たり/新規/継続",
+            "registered_period": "高校2017～2024年度；小中2017・2018・2024年度（不登校）"
+          }
+        ],
+        "https://www.mext.go.jp/component/a_menu/education/detail/__icsFiles/afieldfile/2019/10/25/1412082-30.pdf": [
+          {
+            "id": "C01-12",
+            "variable": "不登校児童生徒数",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "2017・2018年度：全国・47都道府県・小中合計；2024年度：全国・小中別；高校全国・年度・人数/千人当たり/新規/継続",
+            "registered_period": "高校2017～2024年度；小中2017・2018・2024年度（不登校）"
+          }
+        ],
+        "https://www.mext.go.jp/content/20260116-mxt_jidou02-100002753_2_2.pdf": [
+          {
+            "id": "C01-12",
+            "variable": "不登校児童生徒数",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "2017・2018年度：全国・47都道府県・小中合計；2024年度：全国・小中別；高校全国・年度・人数/千人当たり/新規/継続",
+            "registered_period": "高校2017～2024年度；小中2017・2018・2024年度（不登校）"
+          }
+        ],
+        "https://www.mext.go.jp/content/20260305-mxt_jidou02-100002753_3.pdf": [
+          {
+            "id": "C01-12",
+            "variable": "不登校児童生徒数",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "2017・2018年度：全国・47都道府県・小中合計；2024年度：全国・小中別；高校全国・年度・人数/千人当たり/新規/継続",
+            "registered_period": "高校2017～2024年度；小中2017・2018・2024年度（不登校）"
+          }
+        ],
+        "https://www.mext.go.jp/content/20230605-mxt_chousa02-000029720-1-0.pdf": [
+          {
+            "id": "C01-16",
+            "variable": "家庭環境及び所得別学力格差",
+            "status": "部分取得（公式報告・中学校SES別偏差値24点、原本未保存）",
+            "qa": "HOLD",
+            "registered_granularity": "2013・2017・2021年、中学校・国語/数学・SES4階層",
+            "registered_period": "2013・2017・2021年度"
+          }
+        ],
+        "https://www.mext.go.jp/sports/content/20210624-spt_kensport02-000016333_8.pdf": [
+          {
+            "id": "C07-9",
+            "variable": "文化活動及びスポーツ活動への参加機会",
+            "status": "部分取得（文化・スポーツ参加制約・行動者率）",
+            "qa": "HOLD",
+            "registered_granularity": "全国成人文化鑑賞・参加制約、全国及び都道府県・男女・年齢スポーツ行動者率、全国成人スポーツ阻害理由；2021年度Q16/Q30・2022年度Q29総数/男女の暫定転記40割合",
+            "registered_period": "文化2019～2024年度；スポーツ2016・2021年；阻害要因2020・2021年度；暫定候補2021・2022年度"
+          }
+        ],
+        "https://www.mext.go.jp/sports/content/20220310-spt_kensport01-000020487_5.pdf": [
+          {
+            "id": "C07-9",
+            "variable": "文化活動及びスポーツ活動への参加機会",
+            "status": "部分取得（文化・スポーツ参加制約・行動者率）",
+            "qa": "HOLD",
+            "registered_granularity": "全国成人文化鑑賞・参加制約、全国及び都道府県・男女・年齢スポーツ行動者率、全国成人スポーツ阻害理由；2021年度Q16/Q30・2022年度Q29総数/男女の暫定転記40割合",
+            "registered_period": "文化2019～2024年度；スポーツ2016・2021年；阻害要因2020・2021年度；暫定候補2021・2022年度"
+          }
+        ],
+        "https://www.mext.go.jp/sports/content/20230324-spt_kensport02-000028561_1.pdf": [
+          {
+            "id": "C07-9",
+            "variable": "文化活動及びスポーツ活動への参加機会",
+            "status": "部分取得（文化・スポーツ参加制約・行動者率）",
+            "qa": "HOLD",
+            "registered_granularity": "全国成人文化鑑賞・参加制約、全国及び都道府県・男女・年齢スポーツ行動者率、全国成人スポーツ阻害理由；2021年度Q16/Q30・2022年度Q29総数/男女の暫定転記40割合",
+            "registered_period": "文化2019～2024年度；スポーツ2016・2021年；阻害要因2020・2021年度；暫定候補2021・2022年度"
+          }
+        ]
+      },
+      "unique_items": [
+        "C01-1",
+        "C01-9",
+        "C01-12",
+        "C01-16",
+        "C07-9"
+      ],
+      "hold_items": [
+        "C01-1",
+        "C01-9",
+        "C01-12",
+        "C01-16",
+        "C07-9"
+      ]
+    },
+    {
+      "provider_key": "metro.tokyo.lg.jp",
+      "hosts": [
+        "www.spt.metro.tokyo.lg.jp",
+        "www.sangyo-rodo.metro.tokyo.lg.jp",
+        "www.bousai.metro.tokyo.lg.jp"
+      ],
+      "sources": {
+        "https://www.spt.metro.tokyo.lg.jp/seisakukikaku/corona_torikumi_2306a/pageindices/index121.html": [
+          {
+            "id": "P01-10",
+            "variable": "営業時間短縮要請",
+            "status": "部分取得（東京都公式資料）",
+            "qa": "HOLD",
+            "registered_granularity": "東京都・政策条件及び行政記録",
+            "registered_period": "2021～2022年の一部措置期間"
+          },
+          {
+            "id": "P01-22",
+            "variable": "政策の法的拘束力",
+            "status": "部分取得（東京都公式資料）",
+            "qa": "HOLD",
+            "registered_granularity": "東京都・政策条件及び行政記録",
+            "registered_period": "2021～2022年の一部措置期間"
+          },
+          {
+            "id": "P01-23",
+            "variable": "政策の例外規定",
+            "status": "部分取得（東京都公式資料）",
+            "qa": "HOLD",
+            "registered_granularity": "東京都・政策条件及び行政記録",
+            "registered_period": "2022-01-21～02-13"
+          }
+        ],
+        "https://www.sangyo-rodo.metro.tokyo.lg.jp/information/topics/2022/01/2022011901": [
+          {
+            "id": "P01-10",
+            "variable": "営業時間短縮要請",
+            "status": "部分取得（東京都公式資料）",
+            "qa": "HOLD",
+            "registered_granularity": "東京都・政策条件及び行政記録",
+            "registered_period": "2021～2022年の一部措置期間"
+          },
+          {
+            "id": "P01-22",
+            "variable": "政策の法的拘束力",
+            "status": "部分取得（東京都公式資料）",
+            "qa": "HOLD",
+            "registered_granularity": "東京都・政策条件及び行政記録",
+            "registered_period": "2021～2022年の一部措置期間"
+          },
+          {
+            "id": "P01-23",
+            "variable": "政策の例外規定",
+            "status": "部分取得（東京都公式資料）",
+            "qa": "HOLD",
+            "registered_granularity": "東京都・政策条件及び行政記録",
+            "registered_period": "2022-01-21～02-13"
+          }
+        ],
+        "https://www.bousai.metro.tokyo.lg.jp/1009757/1020863.html": [
+          {
+            "id": "P01-10",
+            "variable": "営業時間短縮要請",
+            "status": "部分取得（東京都公式資料）",
+            "qa": "HOLD",
+            "registered_granularity": "東京都・政策条件及び行政記録",
+            "registered_period": "2021～2022年の一部措置期間"
+          },
+          {
+            "id": "P01-22",
+            "variable": "政策の法的拘束力",
+            "status": "部分取得（東京都公式資料）",
+            "qa": "HOLD",
+            "registered_granularity": "東京都・政策条件及び行政記録",
+            "registered_period": "2021～2022年の一部措置期間"
+          },
+          {
+            "id": "P01-23",
+            "variable": "政策の例外規定",
+            "status": "部分取得（東京都公式資料）",
+            "qa": "HOLD",
+            "registered_granularity": "東京都・政策条件及び行政記録",
+            "registered_period": "2022-01-21～02-13"
+          }
+        ]
+      },
+      "unique_items": [
+        "P01-10",
+        "P01-22",
+        "P01-23"
+      ],
+      "hold_items": [
+        "P01-10",
+        "P01-22",
+        "P01-23"
+      ]
+    },
+    {
+      "provider_key": "www.fujipress.jp",
+      "hosts": [
+        "www.fujipress.jp"
+      ],
+      "sources": {
+        "https://www.fujipress.jp/jdr/dr/dsstr001600010006/?lang=ja": [
+          {
+            "id": "P03-6",
+            "variable": "医療逼迫軽減効果",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "研究別・地域別の公表推定値またはモデル概要",
+            "registered_period": "2020～2021年（研究別、連続系列ではない）"
+          },
+          {
+            "id": "P03-12",
+            "variable": "政策別の効果量及び信頼区間",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県ペア別・研究推定値",
+            "registered_period": "2021年3月1日前後21日"
+          },
+          {
+            "id": "P03-13",
+            "variable": "政策効果を推定した先行研究のモデル及び仮定",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "研究別・地域別の公表推定値またはモデル概要",
+            "registered_period": "2020～2021年（研究別、連続系列ではない）"
+          }
+        ]
+      },
+      "unique_items": [
+        "P03-6",
+        "P03-12",
+        "P03-13"
+      ],
+      "hold_items": [
+        "P03-6",
+        "P03-12",
+        "P03-13"
+      ]
+    },
+    {
+      "provider_key": "www.ipss.go.jp",
+      "hosts": [
+        "www.ipss.go.jp"
+      ],
+      "sources": {
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/18740403.pdf#page=13": [
+          {
+            "id": "A05-2",
+            "variable": "年齢階級別人口",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・男女2区分・19年齢階級・年次（日本人人口、直接確認範囲）",
+            "registered_period": "2017～2024年"
+          },
+          {
+            "id": "X01-3",
+            "variable": "年齢",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・性別・19年齢階級（日本人人口）",
+            "registered_period": "2017～2024年"
+          },
+          {
+            "id": "X01-4",
+            "variable": "性別",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・性別・19年齢階級（日本人人口）",
+            "registered_period": "2017～2024年"
+          }
+        ],
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/25810407.pdf#page=13": [
+          {
+            "id": "A05-2",
+            "variable": "年齢階級別人口",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・男女2区分・19年齢階級・年次（日本人人口、直接確認範囲）",
+            "registered_period": "2017～2024年"
+          },
+          {
+            "id": "X01-3",
+            "variable": "年齢",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・性別・19年齢階級（日本人人口）",
+            "registered_period": "2017～2024年"
+          },
+          {
+            "id": "X01-4",
+            "variable": "性別",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・性別・19年齢階級（日本人人口）",
+            "registered_period": "2017～2024年"
+          }
+        ],
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/20760111.pdf#page=13": [
+          {
+            "id": "X01-3",
+            "variable": "年齢",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・性別・19年齢階級（日本人人口）",
+            "registered_period": "2017～2024年"
+          },
+          {
+            "id": "X01-4",
+            "variable": "性別",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・性別・19年齢階級（日本人人口）",
+            "registered_period": "2017～2024年"
+          }
+        ],
+        "https://www.ipss.go.jp/syoushika/bunken/data/pdf/20760408.pdf#page=13": [
+          {
+            "id": "X01-3",
+            "variable": "年齢",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・性別・19年齢階級（日本人人口）",
+            "registered_period": "2017～2024年"
+          },
+          {
+            "id": "X01-4",
+            "variable": "性別",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・性別・19年齢階級（日本人人口）",
+            "registered_period": "2017～2024年"
+          }
+        ],
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/22780113.pdf#page=13": [
+          {
+            "id": "X01-3",
+            "variable": "年齢",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・性別・19年齢階級（日本人人口）",
+            "registered_period": "2017～2024年"
+          },
+          {
+            "id": "X01-4",
+            "variable": "性別",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・性別・19年齢階級（日本人人口）",
+            "registered_period": "2017～2024年"
+          }
+        ],
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/22780409.pdf#page=13": [
+          {
+            "id": "X01-3",
+            "variable": "年齢",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・性別・19年齢階級（日本人人口）",
+            "registered_period": "2017～2024年"
+          },
+          {
+            "id": "X01-4",
+            "variable": "性別",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・性別・19年齢階級（日本人人口）",
+            "registered_period": "2017～2024年"
+          }
+        ],
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/23790410.pdf#page=13": [
+          {
+            "id": "X01-3",
+            "variable": "年齢",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・性別・19年齢階級（日本人人口）",
+            "registered_period": "2017～2024年"
+          },
+          {
+            "id": "X01-4",
+            "variable": "性別",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・性別・19年齢階級（日本人人口）",
+            "registered_period": "2017～2024年"
+          }
+        ]
+      },
+      "unique_items": [
+        "A05-2",
+        "X01-3",
+        "X01-4"
+      ],
+      "hold_items": [
+        "A05-2",
+        "X01-3",
+        "X01-4"
+      ]
+    },
+    {
+      "provider_key": "hakusyo1.moj.go.jp",
+      "hosts": [
+        "hakusyo1.moj.go.jp"
+      ],
+      "sources": {
+        "https://hakusyo1.moj.go.jp/jp/69/nfm/n69_2_7_2_0_3.html": [
+          {
+            "id": "P01-6",
+            "variable": "緊急事態宣言の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）"
+          },
+          {
+            "id": "P01-7",
+            "variable": "まん延防止等重点措置の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2021-04-05～2022-03-21（89区間、既存監査範囲）"
+          }
+        ]
+      },
+      "unique_items": [
+        "P01-6",
+        "P01-7"
+      ],
+      "hold_items": [
+        "P01-6",
+        "P01-7"
+      ]
+    },
+    {
+      "provider_key": "www.kantei.go.jp",
+      "hosts": [
+        "www.kantei.go.jp"
+      ],
+      "sources": {
+        "https://www.kantei.go.jp/jp/singi/novel_coronavirus/th_siryou/sidai_r030416.pdf#page=31": [
+          {
+            "id": "P01-6",
+            "variable": "緊急事態宣言の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）"
+          }
+        ],
+        "https://www.kantei.go.jp/jp/singi/novel_coronavirus/th_siryou/sidai_r030817.pdf#page=45": [
+          {
+            "id": "P01-7",
+            "variable": "まん延防止等重点措置の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2021-04-05～2022-03-21（89区間、既存監査範囲）"
+          }
+        ]
+      },
+      "unique_items": [
+        "P01-6",
+        "P01-7"
+      ],
+      "hold_items": [
+        "P01-6",
+        "P01-7"
+      ]
+    },
+    {
+      "provider_key": "www.caicm.go.jp",
+      "hosts": [
+        "www.caicm.go.jp"
+      ],
+      "sources": {
+        "https://www.caicm.go.jp/expert-meeting/pdf/kihon_h_20210817.pdf": [
+          {
+            "id": "P01-6",
+            "variable": "緊急事態宣言の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）"
+          },
+          {
+            "id": "P01-7",
+            "variable": "まん延防止等重点措置の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2021-04-05～2022-03-21（89区間、既存監査範囲）"
+          }
+        ],
+        "https://www.caicm.go.jp/expert-meeting/pdf/kihon_h_20210928.pdf": [
+          {
+            "id": "P01-6",
+            "variable": "緊急事態宣言の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）"
+          },
+          {
+            "id": "P01-7",
+            "variable": "まん延防止等重点措置の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2021-04-05～2022-03-21（89区間、既存監査範囲）"
+          }
+        ],
+        "https://www.caicm.go.jp/citizen/corona/emergency.html": [
+          {
+            "id": "P01-6",
+            "variable": "緊急事態宣言の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）"
+          },
+          {
+            "id": "P01-7",
+            "variable": "まん延防止等重点措置の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2021-04-05～2022-03-21（89区間、既存監査範囲）"
+          }
+        ],
+        "https://www.caicm.go.jp/news/pdf/houkoku_r031008.pdf": [
+          {
+            "id": "P01-6",
+            "variable": "緊急事態宣言の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）"
+          },
+          {
+            "id": "P01-7",
+            "variable": "まん延防止等重点措置の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2021-04-05～2022-03-21（89区間、既存監査範囲）"
+          }
+        ],
+        "https://www.caicm.go.jp/emergency/pdf/kouji_20210423.pdf": [
+          {
+            "id": "P01-6",
+            "variable": "緊急事態宣言の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）"
+          },
+          {
+            "id": "P01-7",
+            "variable": "まん延防止等重点措置の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2021-04-05～2022-03-21（89区間、既存監査範囲）"
+          }
+        ],
+        "https://www.caicm.go.jp/expert-meeting/pdf/kihon_h_20210514.pdf": [
+          {
+            "id": "P01-6",
+            "variable": "緊急事態宣言の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）"
+          },
+          {
+            "id": "P01-7",
+            "variable": "まん延防止等重点措置の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2021-04-05～2022-03-21（89区間、既存監査範囲）"
+          }
+        ],
+        "https://www.caicm.go.jp/emergency/pdf/kouji_20210909.pdf": [
+          {
+            "id": "P01-6",
+            "variable": "緊急事態宣言の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）"
+          },
+          {
+            "id": "P01-7",
+            "variable": "まん延防止等重点措置の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2021-04-05～2022-03-21（89区間、既存監査範囲）"
+          }
+        ]
+      },
+      "unique_items": [
+        "P01-6",
+        "P01-7"
+      ],
+      "hold_items": [
+        "P01-6",
+        "P01-7"
+      ]
+    },
+    {
+      "provider_key": "www.nurse.or.jp",
+      "hosts": [
+        "www.nurse.or.jp"
+      ],
+      "sources": {
+        "https://www.nurse.or.jp/nursing/home/publication/pdf/research/98.pdf": [
+          {
+            "id": "B01-7",
+            "variable": "心理的負担",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "回答者・回答病院別集計",
+            "registered_period": "2020～2021年（保存調査対象期間）"
+          },
+          {
+            "id": "B02-9",
+            "variable": "感染者及び関係者への差別",
+            "status": "部分取得（指標範囲限定・品質未解決）",
+            "qa": "HOLD",
+            "registered_granularity": "看護職調査回答者集計",
+            "registered_period": "2020年3月～2021年9月"
+          }
+        ]
+      },
+      "unique_items": [
+        "B01-7",
+        "B02-9"
+      ],
+      "hold_items": [
+        "B01-7",
+        "B02-9"
+      ]
+    },
+    {
+      "provider_key": "academic.oup.com",
+      "hosts": [
+        "academic.oup.com"
+      ],
+      "sources": {
+        "https://academic.oup.com/fampra/article/39/5/883/6555049": [
+          {
+            "id": "B03-9",
+            "variable": "年齢・地域・所得・障害等による医療アクセスの差",
+            "status": "部分取得（地域別関連推定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国インターネット標本・都道府県感染規模四分位",
+            "registered_period": "2020年4～5月"
+          },
+          {
+            "id": "X01-13",
+            "variable": "基礎疾患",
+            "status": "部分取得（研究内基礎疾患区分）",
+            "qa": "HOLD",
+            "registered_granularity": "全国インターネット標本・疾患別推定",
+            "registered_period": "2020年4～5月"
+          }
+        ]
+      },
+      "unique_items": [
+        "B03-9",
+        "X01-13"
+      ],
+      "hold_items": [
+        "B03-9",
+        "X01-13"
+      ]
+    },
+    {
+      "provider_key": "www.nier.go.jp",
+      "hosts": [
+        "www.nier.go.jp"
+      ],
+      "sources": {
+        "https://www.nier.go.jp/23chousakekkahoukoku/": [
+          {
+            "id": "C01-1",
+            "variable": "全国学力・学習状況調査得点",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・小中学校・国語数学等の平均正答数/率",
+            "registered_period": "2019・2021年度"
+          }
+        ],
+        "https://www.nier.go.jp/04_kenkyu_annai/pdf3/2021_hattatsu_a.pdf#page=51": [
+          {
+            "id": "C01-9",
+            "variable": "休校日数",
+            "status": "部分取得",
+            "qa": "HOLD",
+            "registered_granularity": "学校設置者別休業日数分布・休業事象別平均日数",
+            "registered_period": "2020-04-01～06-23、2022-01-01～01-31"
+          }
+        ]
+      },
+      "unique_items": [
+        "C01-1",
+        "C01-9"
+      ],
+      "hold_items": [
+        "C01-1",
+        "C01-9"
+      ]
+    },
+    {
+      "provider_key": "www.stat.go.jp",
+      "hosts": [
+        "www.stat.go.jp"
+      ],
+      "sources": {
+        "https://www.stat.go.jp/info/t-news/pdf/2504.pdf": [
+          {
+            "id": "C02-2",
+            "variable": "完全失業率",
+            "status": "対応データあり・取得範囲確定（全国年次2017～2024年・男女別24値）／指定7条件QA合格／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年・性別（総数・男性・女性）・完全失業率（％）",
+            "registered_period": "2017～2024年（取得済み対象範囲8年、年次24値。公式原典の全提供期間とは区別）"
+          },
+          {
+            "id": "X01-20",
+            "variable": "パンデミック以前からの長期的傾向",
+            "status": "部分取得（流行前比較系列）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・失業率",
+            "registered_period": "2017～2024年"
+          }
+        ],
+        "https://www.stat.go.jp/data/cpi/2020/mikata/pdf/0.pdf": [
+          {
+            "id": "X01-16",
+            "variable": "季節性",
+            "status": "関連データあり・直接対応未確認",
+            "qa": "HOLD",
+            "registered_granularity": "CPI季節品目の重み規則",
+            "registered_period": "2020年基準"
+          }
+        ]
+      },
+      "unique_items": [
+        "C02-2",
+        "X01-20",
+        "X01-16"
+      ],
+      "hold_items": [
+        "X01-20",
+        "X01-16"
+      ]
+    },
+    {
+      "provider_key": "www.chusho.meti.go.jp",
+      "hosts": [
+        "www.chusho.meti.go.jp"
+      ],
+      "sources": {
+        "https://www.chusho.meti.go.jp/pamflet/hakusyo/2025/chusho/excel/b1_1_60.xlsx": [
+          {
+            "id": "C04-1",
+            "variable": "全国企業倒産件数",
+            "status": "全国年次倒産8値の保存範囲確認済・元XLSX独立照合HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "全国・暦年・負債総額1000万円以上の企業倒産件数（件）",
+            "registered_period": "2017～2024年の年次8値（別概念の休廃業8値は含めない）"
+          }
+        ],
+        "https://www.chusho.meti.go.jp/koukai/chousa/tousan/index.html": [
+          {
+            "id": "C04-4",
+            "variable": "業種別倒産件数",
+            "status": "部分取得（年間産業別倒産件数29数値保存）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・10産業・暦年（月次未取得）",
+            "registered_period": "2022～2024年（2022年1産業欠損）"
+          }
+        ]
+      },
+      "unique_items": [
+        "C04-1",
+        "C04-4"
+      ],
+      "hold_items": [
+        "C04-1",
+        "C04-4"
+      ]
+    },
+    {
+      "provider_key": "report.jbaudit.go.jp",
+      "hosts": [
+        "report.jbaudit.go.jp"
+      ],
+      "sources": {
+        "https://report.jbaudit.go.jp/org/r02/2020-r02-0599-0.htm": [
+          {
+            "id": "G01-8",
+            "variable": "政策の事後検証資料",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "監査報告・事業・指標別",
+            "registered_period": "2020～2024年（監査対象時点）"
+          }
+        ],
+        "https://report.jbaudit.go.jp/org/r03/2021-r03-0179-0.htm": [
+          {
+            "id": "G01-8",
+            "variable": "政策の事後検証資料",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "監査報告・事業・指標別",
+            "registered_period": "2020～2024年（監査対象時点）"
+          }
+        ],
+        "https://report.jbaudit.go.jp/org/r05/2023-r05-0262-0.htm": [
+          {
+            "id": "G01-8",
+            "variable": "政策の事後検証資料",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "監査報告・事業・指標別",
+            "registered_period": "2020～2024年（監査対象時点）"
+          }
+        ],
+        "https://report.jbaudit.go.jp/org/r02/2020-r02-0565-0.htm": [
+          {
+            "id": "NEW-SUPPLY-01",
+            "variable": "一般感染対策用品の需給バランス及び配分格差",
+            "status": "部分取得（供給・在庫・配布実績）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・四半期・物資別・施設群別",
+            "registered_period": "2019Q1～2020Q3；2020年6～12月の配布"
+          }
+        ]
+      },
+      "unique_items": [
+        "G01-8",
+        "NEW-SUPPLY-01"
+      ],
+      "hold_items": [
+        "G01-8",
+        "NEW-SUPPLY-01"
+      ]
+    },
+    {
+      "provider_key": "ipss.repo.nii.ac.jp",
+      "hosts": [
+        "ipss.repo.nii.ac.jp"
+      ],
+      "sources": {
+        "https://ipss.repo.nii.ac.jp/record/2000445/files/j331.pdf#page=157": [
+          {
+            "id": "X01-3",
+            "variable": "年齢",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・性別・19年齢階級（日本人人口）",
+            "registered_period": "2017～2024年"
+          },
+          {
+            "id": "X01-4",
+            "variable": "性別",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・年次・性別・19年齢階級（日本人人口）",
+            "registered_period": "2017～2024年"
+          }
+        ]
+      },
+      "unique_items": [
+        "X01-3",
+        "X01-4"
+      ],
+      "hold_items": [
+        "X01-3",
+        "X01-4"
+      ]
+    },
+    {
+      "provider_key": "www.caa.go.jp",
+      "hosts": [
+        "www.caa.go.jp"
+      ],
+      "sources": {
+        "https://www.caa.go.jp/policies/policy/consumer_research/white_paper/2021/white_paper_145.html": [
+          {
+            "id": "P01-6",
+            "variable": "緊急事態宣言の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）"
+          }
+        ]
+      },
+      "unique_items": [
+        "P01-6"
+      ],
+      "hold_items": [
+        "P01-6"
+      ]
+    },
+    {
+      "provider_key": "www.mlit.go.jp",
+      "hosts": [
+        "www.mlit.go.jp"
+      ],
+      "sources": {
+        "https://www.mlit.go.jp/hakusyo/mlit/r01/hakusho/r02/html/nt102000.html": [
+          {
+            "id": "P01-6",
+            "variable": "緊急事態宣言の発出・適用・解除",
+            "status": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県別・指定期間",
+            "registered_period": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）"
+          }
+        ]
+      },
+      "unique_items": [
+        "P01-6"
+      ],
+      "hold_items": [
+        "P01-6"
+      ]
+    },
+    {
+      "provider_key": "ndownloader.figshare.com",
+      "hosts": [
+        "ndownloader.figshare.com"
+      ],
+      "sources": {
+        "https://ndownloader.figshare.com/files/28166295": [
+          {
+            "id": "P02-1",
+            "variable": "人流",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "日次・都道府県別",
+            "registered_period": "2020年（全期間未確認）"
+          }
+        ]
+      },
+      "unique_items": [
+        "P02-1"
+      ],
+      "hold_items": [
+        "P02-1"
+      ]
+    },
+    {
+      "provider_key": "cegh.net",
+      "hosts": [
+        "cegh.net"
+      ],
+      "sources": {
+        "https://cegh.net/article/S2213398422001919/pdf": [
+          {
+            "id": "P03-12",
+            "variable": "政策別の効果量及び信頼区間",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "都道府県ペア別・研究推定値",
+            "registered_period": "2021年3月1日前後21日"
+          }
+        ]
+      },
+      "unique_items": [
+        "P03-12"
+      ],
+      "hold_items": [
+        "P03-12"
+      ]
+    },
+    {
+      "provider_key": "www.niid.go.jp",
+      "hosts": [
+        "www.niid.go.jp"
+      ],
+      "sources": {
+        "https://www.niid.go.jp/niid/images/cepr/covid-19/240913_KP3.pdf#page=2": [
+          {
+            "id": "E00-12",
+            "variable": "変異株構成比",
+            "status": "部分取得（既存監査記録の3数値、原典再照合未実施）",
+            "qa": "HOLD",
+            "registered_granularity": "民間検査機関ゲノム解析標本・3系統",
+            "registered_period": "2024年第26～29週"
+          }
+        ]
+      },
+      "unique_items": [
+        "E00-12"
+      ],
+      "hold_items": [
+        "E00-12"
+      ]
+    },
+    {
+      "provider_key": "www.fdma.go.jp",
+      "hosts": [
+        "www.fdma.go.jp"
+      ],
+      "sources": {
+        "https://www.fdma.go.jp/disaster/coronavirus/items/coronavirus_data.xlsx": [
+          {
+            "id": "A01-1",
+            "variable": "救急搬送困難事案件数",
+            "status": "保存週次系列の起終点のみ確認・全取得範囲未確定HOLD",
+            "qa": "HOLD",
+            "registered_granularity": "週次・消防本部／都道府県別、コロナ疑い区分を含む候補",
+            "registered_period": "先頭2020-03-30、最後に確認した非コロナ疑い系列2024-03-31（全指標の最終観測日未確定）"
+          }
+        ],
+        "https://www.fdma.go.jp/pressrelease/houdou/items/230118_kyuuki_1.pdf": [
+          {
+            "id": "A01-3",
+            "variable": "救急搬送人員",
+            "status": "対応データあり・取得範囲確定（2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年・救急自動車搬送人員（人）／出動件数（件）",
+            "registered_period": "2017～2024年8年"
+          }
+        ],
+        "https://www.fdma.go.jp/pressrelease/houdou/items/20240126_kyuki_01.pdf": [
+          {
+            "id": "A01-3",
+            "variable": "救急搬送人員",
+            "status": "対応データあり・取得範囲確定（2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年・救急自動車搬送人員（人）／出動件数（件）",
+            "registered_period": "2017～2024年8年"
+          }
+        ],
+        "https://www.fdma.go.jp/pressrelease/houdou/items/kyuuki_20260116.pdf": [
+          {
+            "id": "A01-3",
+            "variable": "救急搬送人員",
+            "status": "対応データあり・取得範囲確定（2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年・救急自動車搬送人員（人）／出動件数（件）",
+            "registered_period": "2017～2024年8年"
+          },
+          {
+            "id": "A01-6",
+            "variable": "病院収容所要時間",
+            "status": "対応データあり・取得範囲確定（2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年・119番通報から現場到着/医師引継ぎまでの平均所要時間（分）",
+            "registered_period": "2017～2024年8年"
+          }
+        ],
+        "https://www.fdma.go.jp/publication/hakusho/r5/items/r5_kihonkoumoku.pdf": [
+          {
+            "id": "A01-6",
+            "variable": "病院収容所要時間",
+            "status": "対応データあり・取得範囲確定（2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年・119番通報から現場到着/医師引継ぎまでの平均所要時間（分）",
+            "registered_period": "2017～2024年8年"
+          }
+        ],
+        "https://www.fdma.go.jp/publication/hakusho/r7/report4/69320.html": [
+          {
+            "id": "A01-6",
+            "variable": "病院収容所要時間",
+            "status": "対応データあり・取得範囲確定（2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年・119番通報から現場到着/医師引継ぎまでの平均所要時間（分）",
+            "registered_period": "2017～2024年8年"
+          }
+        ]
+      },
+      "unique_items": [
+        "A01-1",
+        "A01-3",
+        "A01-6"
+      ],
+      "hold_items": [
+        "A01-1"
+      ]
+    },
+    {
+      "provider_key": "ganjoho.jp",
+      "hosts": [
+        "ganjoho.jp"
+      ],
+      "sources": {
+        "https://ganjoho.jp/public/qa_links/report/hosp_c/pdf/2022_report.pdf": [
+          {
+            "id": "A03-6",
+            "variable": "がん診断時の進行度",
+            "status": "部分取得（院内がん登録病期別465数値）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・継続参加施設別集計・がん種別・病期別",
+            "registered_period": "2018～2022年（749施設）、2018～2023年（738施設）"
+          }
+        ],
+        "https://ganjoho.jp/public/qa_links/report/hosp_c/pdf/2023_report.pdf": [
+          {
+            "id": "A03-6",
+            "variable": "がん診断時の進行度",
+            "status": "部分取得（院内がん登録病期別465数値）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・継続参加施設別集計・がん種別・病期別",
+            "registered_period": "2018～2022年（749施設）、2018～2023年（738施設）"
+          }
+        ]
+      },
+      "unique_items": [
+        "A03-6"
+      ],
+      "hold_items": [
+        "A03-6"
+      ]
+    },
+    {
+      "provider_key": "www.who.int",
+      "hosts": [
+        "www.who.int"
+      ],
+      "sources": {
+        "https://www.who.int/data/global-health-estimates/": [
+          {
+            "id": "H01-12",
+            "variable": "疾病負担",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "日本全国・年次・22年齢コード・男女別及び合計・全疾病/COVID-19・DALY/YLL/YLD総量/人口10万人当たり/上下限/人口",
+            "registered_period": "2019–2023"
+          }
+        ]
+      },
+      "unique_items": [
+        "H01-12"
+      ],
+      "hold_items": [
+        "H01-12"
+      ]
+    },
+    {
+      "provider_key": "www.npa.go.jp",
+      "hosts": [
+        "www.npa.go.jp"
+      ],
+      "sources": {
+        "https://www.npa.go.jp/safetylife/seianki/jisatsu/R07/R6jisatsunojoukyou.pdf": [
+          {
+            "id": "H02-11",
+            "variable": "自殺死亡数及び死亡率の公的集計",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "全国年次・性別自殺死亡数（2017～2024年、年齢・職業・死亡率未確認）",
+            "registered_period": "2017、2018、2019、2020、2021、2022、2023、2024年（保存CSV）"
+          }
+        ]
+      },
+      "unique_items": [
+        "H02-11"
+      ],
+      "hold_items": [
+        "H02-11"
+      ]
+    },
+    {
+      "provider_key": "pubmed.ncbi.nlm.nih.gov",
+      "hosts": [
+        "pubmed.ncbi.nlm.nih.gov"
+      ],
+      "sources": {
+        "https://pubmed.ncbi.nlm.nih.gov/34715458/": [
+          {
+            "id": "H04-1",
+            "variable": "フレイルの発生及び進行",
+            "status": "部分取得（公表研究の推定値・観測値）",
+            "qa": "HOLD",
+            "registered_granularity": "percent",
+            "registered_period": "2020 May–2021 January"
+          }
+        ]
+      },
+      "unique_items": [
+        "H04-1"
+      ],
+      "hold_items": [
+        "H04-1"
+      ]
+    },
+    {
+      "provider_key": "www.jil.go.jp",
+      "hosts": [
+        "www.jil.go.jp"
+      ],
+      "sources": {
+        "https://www.jil.go.jp/press/documents/20210709.pdf": [
+          {
+            "id": "B01-7",
+            "variable": "心理的負担",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "回答者・回答病院別集計",
+            "registered_period": "2020～2021年（保存調査対象期間）"
+          }
+        ]
+      },
+      "unique_items": [
+        "B01-7"
+      ],
+      "hold_items": [
+        "B01-7"
+      ]
+    },
+    {
+      "provider_key": "www.med.or.jp",
+      "hosts": [
+        "www.med.or.jp"
+      ],
+      "sources": {
+        "https://www.med.or.jp/dl-med/kinmu/202206kinmuikenko.pdf": [
+          {
+            "id": "B01-7",
+            "variable": "心理的負担",
+            "status": "部分取得（指標範囲限定）",
+            "qa": "HOLD",
+            "registered_granularity": "回答者・回答病院別集計",
+            "registered_period": "2020～2021年（保存調査対象期間）"
+          }
+        ]
+      },
+      "unique_items": [
+        "B01-7"
+      ],
+      "hold_items": [
+        "B01-7"
+      ]
+    },
+    {
+      "provider_key": "www.jstage.jst.go.jp",
+      "hosts": [
+        "www.jstage.jst.go.jp"
+      ],
+      "sources": {
+        "https://www.jstage.jst.go.jp/article/jaccn/18/0/18_81/_article/-char/ja": [
+          {
+            "id": "B02-12",
+            "variable": "人権保障のための例外措置",
+            "status": "関連データあり・直接対応未確認",
+            "qa": "HOLD",
+            "registered_granularity": "終末期面会・施設別調査",
+            "registered_period": "不明"
+          }
+        ]
+      },
+      "unique_items": [
+        "B02-12"
+      ],
+      "hold_items": [
+        "B02-12"
+      ]
+    },
+    {
+      "provider_key": "square.umin.ac.jp",
+      "hosts": [
+        "square.umin.ac.jp"
+      ],
+      "sources": {
+        "https://square.umin.ac.jp/biomedicalethics/activities/ventilator_allocation.html": [
+          {
+            "id": "B03-1",
+            "variable": "トリアージ指針",
+            "status": "部分取得（非拘束的トリアージ提言1件）",
+            "qa": "HOLD",
+            "registered_granularity": "提言文書単位",
+            "registered_period": "2020年3～4月（保存版）"
+          }
+        ]
+      },
+      "unique_items": [
+        "B03-1"
+      ],
+      "hold_items": [
+        "B03-1"
+      ]
+    },
+    {
+      "provider_key": "www.tsr-net.co.jp",
+      "hosts": [
+        "www.tsr-net.co.jp"
+      ],
+      "sources": {
+        "https://www.tsr-net.co.jp/news/status/detail/1196443_1610.html": [
+          {
+            "id": "C04-4",
+            "variable": "業種別倒産件数",
+            "status": "部分取得（年間産業別倒産件数29数値保存）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・10産業・暦年（月次未取得）",
+            "registered_period": "2022～2024年（2022年1産業欠損）"
+          }
+        ],
+        "https://www.tsr-net.co.jp/news/status/detail/1200857_1610.html": [
+          {
+            "id": "C04-4",
+            "variable": "業種別倒産件数",
+            "status": "部分取得（年間産業別倒産件数29数値保存）",
+            "qa": "HOLD",
+            "registered_granularity": "全国・10産業・暦年（月次未取得）",
+            "registered_period": "2022～2024年（2022年1産業欠損）"
+          }
+        ]
+      },
+      "unique_items": [
+        "C04-4"
+      ],
+      "hold_items": [
+        "C04-4"
+      ]
+    },
+    {
+      "provider_key": "www.bunka.go.jp",
+      "hosts": [
+        "www.bunka.go.jp"
+      ],
+      "sources": {
+        "https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/20/08/pdf/93863102_05.pdf": [
+          {
+            "id": "C07-9",
+            "variable": "文化活動及びスポーツ活動への参加機会",
+            "status": "部分取得（文化・スポーツ参加制約・行動者率）",
+            "qa": "HOLD",
+            "registered_granularity": "全国成人文化鑑賞・参加制約、全国及び都道府県・男女・年齢スポーツ行動者率、全国成人スポーツ阻害理由；2021年度Q16/Q30・2022年度Q29総数/男女の暫定転記40割合",
+            "registered_period": "文化2019～2024年度；スポーツ2016・2021年；阻害要因2020・2021年度；暫定候補2021・2022年度"
+          }
+        ],
+        "https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/23/01/pdf/94236901_13.pdf": [
+          {
+            "id": "C07-9",
+            "variable": "文化活動及びスポーツ活動への参加機会",
+            "status": "部分取得（文化・スポーツ参加制約・行動者率）",
+            "qa": "HOLD",
+            "registered_granularity": "全国成人文化鑑賞・参加制約、全国及び都道府県・男女・年齢スポーツ行動者率、全国成人スポーツ阻害理由；2021年度Q16/Q30・2022年度Q29総数/男女の暫定転記40割合",
+            "registered_period": "文化2019～2024年度；スポーツ2016・2021年；阻害要因2020・2021年度；暫定候補2021・2022年度"
+          }
+        ]
+      },
+      "unique_items": [
+        "C07-9"
+      ],
+      "hold_items": [
+        "C07-9"
+      ]
+    },
+    {
+      "provider_key": "www.cas.go.jp",
+      "hosts": [
+        "www.cas.go.jp"
+      ],
+      "sources": {
+        "https://www.cas.go.jp/jp/seisakukaigi/novel_coronavirus/taisaku_honbu.html": [
+          {
+            "id": "G01-4",
+            "variable": "政策決定の科学的根拠",
+            "status": "関連データあり・直接対応未確認",
+            "qa": "HOLD",
+            "registered_granularity": "政策関連専門家提言・政府決定資料、個別政策対応未照合",
+            "registered_period": "2020～2023年（資料群）"
+          }
+        ]
+      },
+      "unique_items": [
+        "G01-4"
+      ],
+      "hold_items": [
+        "G01-4"
+      ]
+    },
+    {
+      "provider_key": "jamanetwork.com",
+      "hosts": [
+        "jamanetwork.com"
+      ],
+      "sources": {
+        "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2781935": [
+          {
+            "id": "X01-5",
+            "variable": "所得",
+            "status": "代替指標のみ取得",
+            "qa": "HOLD",
+            "registered_granularity": "47都道府県を対象とした所得群別研究推定値（個票なし）",
+            "registered_period": "2021-02-13まで（研究対象終期）"
+          }
+        ]
+      },
+      "unique_items": [
+        "X01-5"
+      ],
+      "hold_items": [
+        "X01-5"
+      ]
+    },
+    {
+      "provider_key": "github.com",
+      "hosts": [
+        "github.com"
+      ],
+      "sources": {
+        "https://github.com/OxCGRT/covid-policy-dataset": [
+          {
+            "id": "P01-2",
+            "variable": "Stringency Index",
+            "status": "対応データあり・取得範囲確定（OxCGRT全国日次2020-01-01～2022-12-31／1096日、対象変数全日確認）",
+            "qa": "PASS",
+            "registered_granularity": "日本全国（NAT_TOTAL）・日次",
+            "registered_period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）"
+          },
+          {
+            "id": "P01-8",
+            "variable": "学校閉鎖政策",
+            "status": "対応データあり・取得範囲確定（OxCGRT全国日次2020-01-01～2022-12-31／1096日、対象変数全日確認）",
+            "qa": "PASS",
+            "registered_granularity": "日本全国（NAT_TOTAL）・日次",
+            "registered_period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）"
+          },
+          {
+            "id": "P01-12",
+            "variable": "外出自粛要請",
+            "status": "対応データあり・取得範囲確定（OxCGRT全国日次2020-01-01～2022-12-31／1096日、対象変数全日確認）",
+            "qa": "PASS",
+            "registered_granularity": "日本全国（NAT_TOTAL）・日次",
+            "registered_period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）"
+          }
+        ],
+        "https://github.com/OxCGRT/covid-policy-dataset/blob/main/documentation_and_codebook.md": [
+          {
+            "id": "P01-2",
+            "variable": "Stringency Index",
+            "status": "対応データあり・取得範囲確定（OxCGRT全国日次2020-01-01～2022-12-31／1096日、対象変数全日確認）",
+            "qa": "PASS",
+            "registered_granularity": "日本全国（NAT_TOTAL）・日次",
+            "registered_period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）"
+          },
+          {
+            "id": "P01-8",
+            "variable": "学校閉鎖政策",
+            "status": "対応データあり・取得範囲確定（OxCGRT全国日次2020-01-01～2022-12-31／1096日、対象変数全日確認）",
+            "qa": "PASS",
+            "registered_granularity": "日本全国（NAT_TOTAL）・日次",
+            "registered_period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）"
+          },
+          {
+            "id": "P01-12",
+            "variable": "外出自粛要請",
+            "status": "対応データあり・取得範囲確定（OxCGRT全国日次2020-01-01～2022-12-31／1096日、対象変数全日確認）",
+            "qa": "PASS",
+            "registered_granularity": "日本全国（NAT_TOTAL）・日次",
+            "registered_period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）"
+          }
+        ],
+        "https://github.com/OxCGRT/covid-policy-dataset/blob/main/data/OxCGRT_compact_national_v1.csv": [
+          {
+            "id": "P01-2",
+            "variable": "Stringency Index",
+            "status": "対応データあり・取得範囲確定（OxCGRT全国日次2020-01-01～2022-12-31／1096日、対象変数全日確認）",
+            "qa": "PASS",
+            "registered_granularity": "日本全国（NAT_TOTAL）・日次",
+            "registered_period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）"
+          },
+          {
+            "id": "P01-8",
+            "variable": "学校閉鎖政策",
+            "status": "対応データあり・取得範囲確定（OxCGRT全国日次2020-01-01～2022-12-31／1096日、対象変数全日確認）",
+            "qa": "PASS",
+            "registered_granularity": "日本全国（NAT_TOTAL）・日次",
+            "registered_period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）"
+          },
+          {
+            "id": "P01-12",
+            "variable": "外出自粛要請",
+            "status": "対応データあり・取得範囲確定（OxCGRT全国日次2020-01-01～2022-12-31／1096日、対象変数全日確認）",
+            "qa": "PASS",
+            "registered_granularity": "日本全国（NAT_TOTAL）・日次",
+            "registered_period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）"
+          }
+        ]
+      },
+      "unique_items": [
+        "P01-2",
+        "P01-8",
+        "P01-12"
+      ],
+      "hold_items": []
+    },
+    {
+      "provider_key": "ecitizen.jp",
+      "hosts": [
+        "ecitizen.jp"
+      ],
+      "sources": {
+        "https://ecitizen.jp/Statdb/StatsData/0003411651": [
+          {
+            "id": "H01-1",
+            "variable": "全死因死亡者数",
+            "status": "取得範囲確定・公式e-Stat96/96値一致・指定7条件品質保証合格／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年月次・男女総数・全死因死亡数（人）",
+            "registered_period": "2017年1月～2024年12月（連続96カ月、欠損0）"
+          }
+        ]
+      },
+      "unique_items": [
+        "H01-1"
+      ],
+      "hold_items": []
+    },
+    {
+      "provider_key": "id-info.jihs.go.jp",
+      "hosts": [
+        "id-info.jihs.go.jp"
+      ],
+      "sources": {
+        "https://id-info.jihs.go.jp/surveillance/idwr/idwr/2024/year-data/teiten/index.html": [
+          {
+            "id": "H06-1",
+            "variable": "インフルエンザ患者報告数",
+            "status": "対応データあり・取得範囲確定（定点報告系列2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年・インフルエンザ定点の報告数・定点当たり・定点数",
+            "registered_period": "2017～2024年8年（対象年次・報告数8、定点当たり8、定点数8）"
+          },
+          {
+            "id": "H06-2",
+            "variable": "RSウイルス感染症",
+            "status": "対応データあり・取得範囲確定（定点報告系列2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・暦年・RSウイルス小児科定点報告数（2017～2024年）・定点当たり（2018～2024年）・定点数",
+            "registered_period": "2017～2024年8年（報告数8、定点数8、定点当たり7。2017年は公式原表で非掲載）"
+          }
+        ]
+      },
+      "unique_items": [
+        "H06-1",
+        "H06-2"
+      ],
+      "hold_items": []
+    },
+    {
+      "provider_key": "www.gender.go.jp",
+      "hosts": [
+        "www.gender.go.jp"
+      ],
+      "sources": {
+        "https://www.gender.go.jp/policy/no_violence/e-vaw/data/pdf/2024soudan.pdf": [
+          {
+            "id": "C06-1",
+            "variable": "DV相談件数",
+            "status": "対応データあり・取得範囲確定（2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・年度・配偶者暴力相談支援センターの相談件数、来所/電話/その他",
+            "registered_period": "2017～2024年度8年"
+          }
+        ],
+        "https://www.gender.go.jp/policy/no_violence/e-vaw/data/pdf/2020soudan.pdf": [
+          {
+            "id": "C06-1",
+            "variable": "DV相談件数",
+            "status": "対応データあり・取得範囲確定（2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・年度・配偶者暴力相談支援センターの相談件数、来所/電話/その他",
+            "registered_period": "2017～2024年度8年"
+          }
+        ],
+        "https://www.gender.go.jp/policy/no_violence/e-vaw/data/pdf/2023soudan.pdf": [
+          {
+            "id": "C06-1",
+            "variable": "DV相談件数",
+            "status": "対応データあり・取得範囲確定（2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・年度・配偶者暴力相談支援センターの相談件数、来所/電話/その他",
+            "registered_period": "2017～2024年度8年"
+          }
+        ]
+      },
+      "unique_items": [
+        "C06-1"
+      ],
+      "hold_items": []
+    },
+    {
+      "provider_key": "www.cfa.go.jp",
+      "hosts": [
+        "www.cfa.go.jp"
+      ],
+      "sources": {
+        "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/a176de99-390e-4065-a7fb-fe569ab2450c/844e601a/20260130_policies_jidougyakutai_45.pdf": [
+          {
+            "id": "C06-2",
+            "variable": "児童虐待相談対応件数",
+            "status": "対応データあり・取得範囲確定（2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+            "qa": "PASS",
+            "registered_granularity": "全国・年度・児童相談所虐待相談対応件数、虐待4類型、学校/警察経路",
+            "registered_period": "2017～2024年度8年"
+          }
+        ]
+      },
+      "unique_items": [
+        "C06-2"
+      ],
+      "hold_items": []
+    }
+  ],
+  "items_without_parseable_url": [
+    "A05-13",
+    "H01-3",
+    "C02-15",
+    "G01-6"
+  ]
+}

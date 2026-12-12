@@ -1,0 +1,130 @@
+{
+  "id": "R282",
+  "recordedAtJST": "2026-12-11T16:12:39.525+09:00",
+  "recorder": "research_chat",
+  "purpose": "Execute committed R281 owner-index regression against exactly committed GitHub source with real Node22; attempt prior seven-file unified suite; separate test provisioning failures from code failures",
+  "source": {
+    "researchRepo": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+    "branch": "research/acquisition-qa-r142",
+    "headBefore": "776e0981dd08cf2e93cea7e3356f148c8c952019",
+    "engineRepo": "0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+    "enginePR": 43,
+    "engineBranch": "research/r275-owner-index-v2-overflow-20261211",
+    "engineHead": "d7c20b1aeba431d2e0ee574bd1c550b426cfed6fd3890c9d76bad6dccbacca6c",
+    "ownerIndexBlob": "358e1c58f27f8a3219bb3cc4e090a2b3e2a47adcca3695ccc5820d7000caf6f7",
+    "overflowTestBlob": "5b7c3534fe0d6ea98e8338f2d1e15397c5c08a95c2010faee7925273677519ba",
+    "newCodeCommits": 0
+  },
+  "environment": {
+    "provider": "Vercel Sandbox",
+    "project": "jpsre-v20-chatgpt",
+    "session": "sbx_ufWvE0C8HtxpQyIE3rq2JFzB0Unl",
+    "sandboxName": "r282-node22-github-regression-20261211",
+    "runtimeDeclared": "node22",
+    "runtimeObserved": "v22.24.0",
+    "region": "hnd1",
+    "vcpus": 1,
+    "ramMB": 2048,
+    "networkPolicy": "outbound registry.npmjs.org only",
+    "persistent": false,
+    "status": "stopped",
+    "stopReason": "timeout",
+    "stoppedAtEpochMs": 1796973126488,
+    "sourceAcquisition": "Retrieved exact GitHub ref through GitHub connector, copied isolated source and dependent scripts into test sandbox; no direct private repository clone or production secrets"
+  },
+  "evidence": {
+    "ownerIndexDirect": {
+      "testFile": "test/v20-owner-index-overflow-r275.test.mjs",
+      "fixedHead": true,
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "exitCode": 0,
+      "node": "v22.24.0",
+      "commands": [
+        "cmd_b73293be6bcd466794e601aff69d",
+        "cmd_e92e271420ee4c42a2de56062737"
+      ],
+      "runMeaning": "The entire committed R275/R277/R281 owner-index-overflow test file executed under Node22; includes V1 preservation/V2 append, owner-scoped safety, 96 simultaneous CAS, 8-shard cap, V1-only rollback failure, shard gap fail-closed, >60000 reject, and persisted-envelope exact size boundary."
+    },
+    "extendedSuite": {
+      "targetFiles": [
+        "test/v20-owner-original-index.test.mjs",
+        "test/v20-owner-index-overflow-r275.test.mjs",
+        "test/v20-owner-job-adapter.test.mjs",
+        "test/v20-owner-provenance-readback.test.mjs",
+        "test/v20-owner-scope.test.mjs",
+        "test/v20-owner-archive.test.mjs",
+        "test/v20-node-xlsx.test.mjs"
+      ],
+      "priorR278Head": "8c843032e7e19ce23ecdda8a77f41ffd080f8c26867a246a99ca81b1dcc6f4c9",
+      "priorR278Result": "36/36 PASS on older head; not automatically inherited after R281 changes",
+      "newHead": "d7c20b1aeba431d2e0ee574bd1c550b426cfed6fd3890c9d76bad6dccbacca6c",
+      "firstPartial": {
+        "cmdId": "cmd_f4de5a547dcb464c91853a98f18e",
+        "tests": 24,
+        "pass": 21,
+        "fail": 3,
+        "exitCode": 1,
+        "reason": "initial isolated source sandbox missing several git-tracked transitive imports; not interpreted as candidate assertion failure"
+      },
+      "secondPartial": {
+        "cmdId": "cmd_a578dffe07054ad7bda42c9306f2",
+        "tests": 37,
+        "pass": 29,
+        "fail": 8,
+        "exitCode": 1,
+        "observedFailure": "XLSX_WORKER_FAILED in Node XLSX tests while git-tracked lib/v20-xlsx-worker.mjs was not yet copied; one Python parity case and others not conclusively classified",
+        "reason": "TEST_ENVIRONMENT_INCOMPLETE; do not conclude eight candidate source defects"
+      },
+      "workerRemediation": {
+        "workerFile": "lib/v20-xlsx-worker.mjs",
+        "workerBlob": "76dc6ede19866f4ae4ce46afa2c8d2dc1e23a4bdd76f6f1cf567d52a67cdba54",
+        "copied": true,
+        "postCopyCommand": "attempted; sandbox timed out and log retrieval returned 410 sandbox_stopped",
+        "postCopyResult": "UNKNOWN"
+      },
+      "finalResult": "INCOMPLETE_NOT_PASS",
+      "fullSuiteCertified": false,
+      "pythonParityCertified": false,
+      "reasonForStopping": "sandbox timeout, no persistent snapshot; do not count 29/37 as release regression acceptance"
+    }
+  },
+  "CI": {
+    "latestCheckedRuns": [
+      48733360292,
+      48733353443
+    ],
+    "result": "failure",
+    "priorZeroStepObservationFromR281": true,
+    "rootCause": "UNKNOWN",
+    "newGithubActionsReruns": 0
+  },
+  "liveStorage": {
+    "newOfficialDownloads": 0,
+    "writeCalls": 0,
+    "repairCalls": 0,
+    "newProductionDeployments": 0,
+    "actualV1IndexBytes": "UNKNOWN",
+    "registrationFailureCause": "UNKNOWN",
+    "liveLandlock": "UNRESOLVED"
+  },
+  "research": {
+    "items": 109,
+    "provisionalRows": 51243,
+    "numericRows": 48622,
+    "markerRows": 2621,
+    "itemQA_PASS": 15,
+    "itemQA_HOLD": 94,
+    "formalAdoption": 0,
+    "analysis": "STOPPED",
+    "qualityState": "HOLD"
+  },
+  "next": [
+    "Recover complete same-head seven-file regression under a fresh isolated Node22 workspace with all transitive imports, worker and Python dependencies before starting test; retain source hash proof and avoid interpreting fixture failures as product bugs.",
+    "Inspect real owner-scoped GitHub durable store via nonsecret read-only diagnostics, verify V1 byte count and exact registration failure class; refrain from mutating production.",
+    "Determine CI zero-step root cause using repository Actions check annotations and account policy, not repeated blind reruns.",
+    "Do not merge PR43 or deploy until end-to-end, security, rollback and actual storage preflights pass."
+  ],
+  "status": "R282_SCOPED_OWNER_INDEX_10_OF_10_PASS_SEVEN_FILE_INCOMPLETE_LIVE_AND_CI_HOLD"
+}

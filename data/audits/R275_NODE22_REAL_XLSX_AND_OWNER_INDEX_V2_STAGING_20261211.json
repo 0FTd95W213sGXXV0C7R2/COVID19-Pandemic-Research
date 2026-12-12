@@ -1,0 +1,286 @@
+{
+  "auditId": "R275",
+  "recordedAtJST": "2026-12-11T14:09:56.771+09:00",
+  "actor": "research_chat",
+  "scope": "JPSRE v20 owner original XLSX Node22 acceptance plus v1 original-index capacity diagnosis and safe draft v2 overflow fix",
+  "repository": {
+    "name": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+    "branch": "research/acquisition-qa-r142",
+    "initialHead": "6b7a008d1e4dea9e6752384ba610cd7f961f5e54",
+    "beforeAuditWriteHead": "9835a8a198bd13fb01ea0c136093eac91ebb0594",
+    "concurrentDotCommit": "9835a8a198bd13fb01ea0c136093eac91ebb0594",
+    "concurrentIndependentDotAudit": "data/audits/DOT-T03-NODE22-A40-20261211.json",
+    "concurrentDotResult": "a40 4 sheets/5044 cells at Node v22.18.0, independently 2026-12-11T14:01:27.012+09:00; preserved not overwritten"
+  },
+  "engine": {
+    "repo": "0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+    "base": "fix/v20-xlsx-xml-m11-20261207",
+    "baseHead": "46f814700a99dec439d95d31f5b25a23d9593dbf3f8638d78a0c9433ae0d7552",
+    "original_jpsre_v20_head": "57781945592a13a488fe6f66a0ad1f38bd3ada30b858a0e46fb93ea2035b7f2f",
+    "draftBranch": "research/r275-owner-index-v2-overflow-20261211",
+    "draftBranchHead": "4cb459c5574c2c8f77e529d79099d595c8cc7f3e76cf15fed26345f65b86d820",
+    "draftPrNumber": 43,
+    "draftPrUrl": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/43",
+    "draftUnmerged": true,
+    "sourceFiles": [
+      {
+        "path": "lib/v20-owner-original-index.mjs",
+        "blobSha": "0b393d51560254b05bc68303ad2970ab00affb569086078eb448d36d67e3ca27",
+        "commit": "feadec83b105b19e34c6d515d64dc08817b16106b075ba0559528035d4ba14c5"
+      },
+      {
+        "path": "test/v20-owner-index-overflow-r275.test.mjs",
+        "blobSha": "2171f89601661ea61ecebca547d98f87e2cda50c747e3d743d5203dc560409bd",
+        "commit": "4cb459c5574c2c8f77e529d79099d595c8cc7f3e76cf15fed26345f65b86d820"
+      }
+    ],
+    "upstreamIssue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/40",
+    "issueComment": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/40#issuecomment-7610632806"
+  },
+  "runtime": {
+    "provider": "Vercel Sandbox",
+    "sandbox": "r275-jpsre-node22",
+    "session": "sbx_4xnczTEKDY8pGuzzVtzoYE2Gmx48",
+    "projectId": "prj_VrPiHADA9wUyCNAI7iKAP46IxFGt",
+    "region": "hnd1",
+    "persistent": false,
+    "networkPolicy": "CUSTOM allow registry.npmjs.org ONLY",
+    "maxAllocatedTimeoutMs": 660000,
+    "defaultShellNode": "v24.24.0",
+    "explicitExecutedNode": "v22.16.0",
+    "nodeToolRecipe": "npm exec --yes --package=node@22.16.0 -- node",
+    "nodeVersionConfirmationCommand": "cmd_184a2eaf08fc4dd480413a09034a",
+    "npmInstall": "npm ci --ignore-scripts --no-audit --no-fund (pinned GitHub package lockfile)",
+    "sandboxStopped": true,
+    "sandboxStoppedAtJST": "2026-12-11T14:09:04.296+09:00",
+    "credentialsReleased": false,
+    "productionModified": false
+  },
+  "actualNode22ParserTests": {
+    "command": "cmd_bb76be3851794d5f896082bf4ede",
+    "commandInvocation": "npm exec --yes --package=node@22.16.0 -- node --test test/r275-isolated.test.mjs",
+    "topLevelTests": 3,
+    "passed": 3,
+    "failed": 0,
+    "tests": [
+      "Exact 219-byte original customXml Office PI SHA256 matched and 2 optional members left required worksheet raw value unchanged",
+      "Eight explicit malicious XML negative examples rejected by real merged worker",
+      "Legacy single-record-index hard cap reproduced with authentic-shaped job/acquisition records"
+    ],
+    "negativeCases": [
+      "duplicate PI",
+      "PI malicious URL argument",
+      "wrong PI target",
+      "PI in itemProps",
+      "PI in required worksheet",
+      "DTD/ENTITY",
+      "xml:base",
+      "XInclude"
+    ],
+    "rootCauseCapacityFixture": {
+      "originalRegisteredBeforeFailure": 94,
+      "v1RecordJsonBytes": 63463,
+      "configuredHardLimit": 64000,
+      "expectedErrorOnNext": "ORIGINAL_INDEX_CAPACITY",
+      "allRecordsSynthetic": true,
+      "actualLiveCauseEstablished": false
+    },
+    "runStatus": "PASS_ISOLATED_SCOPED_TESTS_NOT_FULL_REPOSITORY_SUITE"
+  },
+  "originalOwnerExcelNode22Tests": [
+    {
+      "name": "lt01-a40.xlsx",
+      "statInfId": "000032061153",
+      "sourceUrl": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032061153&fileKind=0",
+      "originalSha256": "713e80b17e4ec612261c9bad91003eced6e960007ef90fd99a47c92e12afdd03",
+      "provenanceSha256": "0420c060a1f7510cd18fd3b79f7ea448f59b93338e448729328f26ed32d0f3bb",
+      "byteCount": 58924,
+      "ownerAuthenticatedChunks": 3,
+      "chunkDigestsVerified": true,
+      "fullSourceShaVerified": true,
+      "candidateNodeVersion": "v22.16.0",
+      "command": "cmd_1bcc740fcae143c4a7c9504c4fd5",
+      "result": "SUCCESS",
+      "sheets": [
+        {
+          "name": "季節調整値",
+          "cells": 1780
+        },
+        {
+          "name": "原数値",
+          "cells": 1780
+        },
+        {
+          "name": "季節指数",
+          "cells": 1420
+        },
+        {
+          "name": "※注_Notes",
+          "cells": 64
+        }
+      ],
+      "totalRawCells": 5044,
+      "statisticalSemanticsVerified": false
+    },
+    {
+      "name": "lt01-a20.xlsx",
+      "statInfId": "000031831359",
+      "sourceUrl": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031831359&fileKind=0",
+      "originalSha256": "cd6897eab770ed535baee1edbf8559b1690ac4fb1145f40f053f7c7cf53a318a",
+      "provenanceSha256": "65fa6536bdb632d6dfa0fa32cc08c02b72f6b6e61046305c8b6b23f3893a2851",
+      "byteCount": 307065,
+      "ownerAuthenticatedChunks": 6,
+      "chunkDigestsVerified": true,
+      "fullSourceShaVerified": true,
+      "candidateNodeVersion": "v22.16.0",
+      "command": "cmd_ea9a8859841843e89ef68d36d3ea",
+      "result": "SUCCESS",
+      "sheets": [
+        {
+          "name": "季節調整値",
+          "cells": 20120
+        },
+        {
+          "name": "原数値",
+          "cells": 20777
+        },
+        {
+          "name": "原数値 (沖縄県除く1968-1972)",
+          "cells": 2107
+        },
+        {
+          "name": "季節指数",
+          "cells": 3959
+        },
+        {
+          "name": "※注_Notes",
+          "cells": 81
+        }
+      ],
+      "totalRawCells": 47044,
+      "statisticalSemanticsVerified": false
+    }
+  ],
+  "ownerIndexEvidence": {
+    "actualSavedIndexScan": {
+      "tool": "JPSRE_v20 search_saved_files",
+      "filters": {
+        "format": "__r275_nonexistent_format__",
+        "limit": 1
+      },
+      "offsets": [
+        0,
+        32,
+        64,
+        96
+      ],
+      "scannedCounts": [
+        32,
+        32,
+        32,
+        13
+      ],
+      "nextOffsets": [
+        32,
+        64,
+        96,
+        null
+      ],
+      "registeredCount": 109,
+      "indexedScanComplete": true,
+      "coverageComplete": false,
+      "indexCoverage": "REGISTERED_OWNER_ORIGINALS_ONLY",
+      "noClaimAllStoredOriginals": true
+    },
+    "codeInspection": {
+      "path": "lib/v20-owner-original-index.mjs",
+      "reference": "fix/v20-xlsx-xml-m11-20261207",
+      "legacyLimitBytes": 64000,
+      "entryRegistration": "CAS over single original list",
+      "excessError": "ORIGINAL_INDEX_CAPACITY",
+      "liveFileVersionMismatch": "Vercel deployed owner-index UID a3c44167432053a9e00467db6bcb9fd3fd98fdc3 differs from GitHub release manifest b2523b3a56a29e12028358a6532e17986bb6d988",
+      "hypothesis": "CAPACITY_PLAUSIBLE_NOT_CONFIRMED"
+    },
+    "previouslyFailedLiveRepairs": {
+      "items": [
+        "a40 customXml/item3.xml",
+        "a20 customXml/item2.xml"
+      ],
+      "source": "R274 audit and JPSRE verified original-provenance",
+      "indexState": "REPAIR_REQUIRED",
+      "error": "INDEX_REGISTRATION_FAILED",
+      "repeatAttemptAvoidedThisTurn": true
+    },
+    "draftOverflowDesign": {
+      "strategy": "Preserve V1 bytes, write new registrations to sequential V2 owner-scoped atomic bounded shards",
+      "maxV2Shards": 8,
+      "shardMaxJsonBytes": 60000,
+      "legacyUnchanged": true,
+      "legacyPrecedesV2InSearch": true,
+      "ownerScopedViaOwnerJobAdapter": true,
+      "crossIndexIdempotency": true,
+      "acquisitionRecoveryPreserved": true,
+      "qualityState": "HOLD",
+      "coverageComplete": false,
+      "implementationStatus": "DRAFT_PR_UNMERGED"
+    },
+    "draftNode22Tests": {
+      "testFile": "test/v20-owner-index-overflow-r275.test.mjs",
+      "node": "v22.16.0",
+      "finalCommand": "cmd_7405d04977db4e11bf0554faa9e8",
+      "passed": 3,
+      "failed": 0,
+      "syntheticLegacyEntries": 90,
+      "syntheticNewEntries": 150,
+      "totalIndexedAfter": 240,
+      "overflowShardsObserved": 2,
+      "legacyUnchanged": true,
+      "ownerIsolationPassed": true,
+      "idempotencyPassed": true,
+      "provenanceRecoveryPassed": true,
+      "sourceAuthenticated": false,
+      "semanticsVerified": false,
+      "firstFixtureExecution": {
+        "command": "cmd_97cf698a29f2448b87c14b3fa9a6",
+        "failure": "SYNTHETIC_LEGACY_FIXTURE_107_RECORDS_EXCEEDED_64KB",
+        "cause": "Test fixture overfilled legacy object before migration; not production defect",
+        "correctedToLegacyEntries": 90,
+        "subsequentRun": "PASS_3_OF_3"
+      }
+    }
+  },
+  "ci": {
+    "githubActionsPostMergeRuns": [
+      48715941859,
+      48715955121
+    ],
+    "runnersAssigned": 0,
+    "stepsExecuted": 0,
+    "fullRepositoryTestsVerified": false,
+    "realNode22ScopedTestsVerified": true,
+    "actualProductionRouteParseVerified": false
+  },
+  "research": {
+    "itemCount": 109,
+    "provisionalRecords": 51243,
+    "numericRecords": 48622,
+    "originalMarkers": 2621,
+    "qaPass": 15,
+    "qaHold": 94,
+    "formalAdoptions": 0,
+    "analysisState": "STOPPED",
+    "rawExcelCellsExtractedThisTurn": 52088,
+    "rawExcelCellsAddedToResearch": 0,
+    "newOfficialDownloads": 0,
+    "statisticalInterpretationsVerified": 0,
+    "mainBranchChanged": false,
+    "productionDeployments": 0
+  },
+  "releaseGates": [
+    "Inspect exact deployed owner-index file and demonstrate live index error is capacity rather than CAS/backend schema mismatch",
+    "Run complete preexisting repository suite on pinned genuine Node22 with security negatives (GitHub Actions runner still missing)",
+    "Review sharded index concurrency, sequential pagination during writes, V1/V2 owner recovery, per-shard capacity and public index offset<=1000, rollback and mixed-version rollout",
+    "Confirm live originals retain source SHA and original-provenance and all child-index failures are repaired after one consolidated release",
+    "Preserve strict research QA/denominator/definition/vintage gates before any C02-6 formal adoption"
+  ]
+}

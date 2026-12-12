@@ -1,0 +1,399 @@
+{
+  "id": "R269",
+  "recorded_at_jst": "2026-12-11T13:14:29.905+09:00",
+  "actor": "research_chat",
+  "starting_branch_head": "09adf0433a99e9d63c2769623959fa72fc099233",
+  "objective": "Specific source/version matching for C04-9, income year and 2024 provenance boundary for C05-4, original LFS category/time for C02-6",
+  "review_type": "purposeful source-vintage/boundary and matched saved values; NOT pre-registered random sample or entire source audit",
+  "sources": {
+    "income_source_api": "https://www.e-stat.go.jp/dbview?sid=0002137112",
+    "income_saved_api": "data/audits/C05_4_INCOME_API_20261207.json",
+    "income_original_csv": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040473360&fileKind=1",
+    "income_github": "data/processed/C05_4_INCOME_2017_2024_R172.csv",
+    "income_original_blob_sha256": "4d5b81c72ff487ea22ae885dda19957ac6d1581d1073813aee67e012e793901d",
+    "income_original_provenance_sha256": "36207fb4393f47caa2a14df3a3351939a24d25c7e7c527edd6e489a57c24e0c0",
+    "income_original_verification": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED, statistical_semantics HOLD",
+    "restaurant_earlier": "data/provisional/c04/c04_restaurant_sales_estat_20261207.csv",
+    "restaurant_revised": "data/processed/C04_9_RESTAURANT_ADJUSTED_R172.csv",
+    "restaurant_prior_comparison": "data/audits/R168_RESTAURANT_ADJUSTED_COMPARISON.json",
+    "lfs_previous": "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+    "lfs_original_inventory": "data/metadata/C02_CONSOLIDATED_ORIGINAL_LEDGER_V3_20261207.json"
+  },
+  "jpsre": {
+    "source": "official e-Stat API accessed using JPSRE v20",
+    "retrieved_at_jst_range": [
+      "2026-12-11T13:12:14.271+09:00",
+      "2026-12-11T13:13:39.442+09:00"
+    ],
+    "requests": [
+      {
+        "operation": "getStatsData",
+        "id": "0002137112",
+        "selection": "cat01=033,034,035,036,037,038,039; cat02=001; time=17",
+        "page_rows": 7,
+        "page_complete": true,
+        "response_sha256": "080cc731743fd119135fba4e7ae414b2dd29422b7899d5b77aca450650d818ee",
+        "retrieved_at_jst": "2026-12-11T13:12:14.271+09:00"
+      },
+      {
+        "operation": "getMetaInfo",
+        "id": "0004024060",
+        "response_sha256": "198fa000ac901d5c5bad82b4dbff06a926c4ae8bde26f9de5ecb5c5c22f89a48",
+        "title_note": "2024年12月までは調整値",
+        "retrieved_at_jst": "2026-12-11T13:12:15.846+09:00"
+      },
+      {
+        "operation": "getMetaInfo",
+        "id": "0004024069",
+        "response_sha256": "cb7c5cb46851aca9df3abebd6d1ff88993de06ac80b6b670c4880454515dd7e7",
+        "title_note": "2024年までは調整値",
+        "retrieved_at_jst": "2026-12-11T13:12:17.219+09:00"
+      },
+      {
+        "operation": "getMetaInfo",
+        "id": "0003006361",
+        "response_sha256": "16a971d67a465d46015fcae42e34357bdf2b98d771099e026d5501dd54ab779d",
+        "retrieved_at_jst": "2026-12-11T13:12:18.675+09:00"
+      },
+      {
+        "operation": "getStatsData",
+        "id": "0004024060",
+        "filter": "5 selected monthly 76飲食店 coords, national",
+        "page_rows": 5,
+        "page_complete": true,
+        "response_sha256": "6860317b2de166dca27c8c685a13e0c840739cb2078dc566ca48e5aab9123aeb",
+        "retrieved_at_jst": "2026-12-11T13:12:24.245+09:00"
+      },
+      {
+        "operation": "getStatsData",
+        "id": "0004012600",
+        "filter": "same 5 selected monthly 76飲食店 coords, national",
+        "page_rows": 5,
+        "page_complete": true,
+        "response_sha256": "9fdaa1266276c263b17210725c3360f701d2a76f1d000b53ebad314877281bc0",
+        "retrieved_at_jst": "2026-12-11T13:12:26.726+09:00"
+      },
+      {
+        "operation": "getStatsData",
+        "id": "0004024069",
+        "filter": "5 selected annual national 76飲食店 observation values, distinct from monthly totals",
+        "page_rows": 5,
+        "page_complete": true,
+        "response_sha256": "811e76909a6185892d6444bb8938b3034031ccb4dab26bce2870d615ec34244b",
+        "retrieved_at_jst": "2026-12-11T13:12:29.127+09:00"
+      },
+      {
+        "operation": "getStatsData",
+        "id": "0003006361",
+        "filter": "2017/2020/2021/2024 Q1, national, non-regular employees, age/education/sex total",
+        "page_rows": 4,
+        "page_complete": true,
+        "response_sha256": "665c3e7b6ad73f1654406710e3d9fd12fa16a2ade8e5fdbb33675693599363ad",
+        "retrieved_at_jst": "2026-12-11T13:12:31.827+09:00"
+      },
+      {
+        "operation": "getMetaInfo",
+        "id": "0002137112",
+        "note": "survey 2024 time=17; income year categories 1985-2023. No 2024 income-year category in checked API table",
+        "response_sha256": "f46d0570693fcb23add227dcb3c71a831598920f491c68d56e83c6f2b06857e1",
+        "retrieved_at_jst": "2026-12-11T13:09:47.933+09:00"
+      }
+    ],
+    "saved_original_verified_by_jpsre": {
+      "file": "h20001.csv",
+      "bytes": 3804,
+      "originalSha256": "4d5b81c72ff487ea22ae885dda19957ac6d1581d1073813aee67e012e793901d",
+      "original_and_provenance_verified": true,
+      "statistical_semantics_verified": false,
+      "version_metadata_known": false
+    }
+  },
+  "c05": {
+    "id": "C05-4",
+    "metric": "１世帯当たり平均所得金額",
+    "reported_unit": "万円",
+    "income_year_survey_year_independent": true,
+    "matches": [
+      {
+        "income_year": "2017",
+        "cat01": "033",
+        "table": "0002137112",
+        "cat02": "001",
+        "survey_year_code": "17",
+        "unit": "万円",
+        "api_literal": "551.6",
+        "github_r172_literal": "551.6",
+        "match": true,
+        "marker_status": "PUBLISHED_VALUE"
+      },
+      {
+        "income_year": "2018",
+        "cat01": "034",
+        "table": "0002137112",
+        "cat02": "001",
+        "survey_year_code": "17",
+        "unit": "万円",
+        "api_literal": "552.3",
+        "github_r172_literal": "552.3",
+        "match": true,
+        "marker_status": "PUBLISHED_VALUE"
+      },
+      {
+        "income_year": "2019",
+        "cat01": "035",
+        "table": "0002137112",
+        "cat02": "001",
+        "survey_year_code": "17",
+        "unit": "万円",
+        "api_literal": "…",
+        "github_r172_literal": "…",
+        "match": true,
+        "marker_status": "SURVEY_NOT_CONDUCTED_PRESERVE_LITERAL"
+      },
+      {
+        "income_year": "2020",
+        "cat01": "036",
+        "table": "0002137112",
+        "cat02": "001",
+        "survey_year_code": "17",
+        "unit": "万円",
+        "api_literal": "564.3",
+        "github_r172_literal": "564.3",
+        "match": true,
+        "marker_status": "PUBLISHED_VALUE"
+      },
+      {
+        "income_year": "2021",
+        "cat01": "037",
+        "table": "0002137112",
+        "cat02": "001",
+        "survey_year_code": "17",
+        "unit": "万円",
+        "api_literal": "545.7",
+        "github_r172_literal": "545.7",
+        "match": true,
+        "marker_status": "PUBLISHED_VALUE"
+      },
+      {
+        "income_year": "2022",
+        "cat01": "038",
+        "table": "0002137112",
+        "cat02": "001",
+        "survey_year_code": "17",
+        "unit": "万円",
+        "api_literal": "524.2",
+        "github_r172_literal": "524.2",
+        "match": true,
+        "marker_status": "PUBLISHED_VALUE"
+      },
+      {
+        "income_year": "2023",
+        "cat01": "039",
+        "table": "0002137112",
+        "cat02": "001",
+        "survey_year_code": "17",
+        "unit": "万円",
+        "api_literal": "536",
+        "github_r172_literal": "536",
+        "match": true,
+        "marker_status": "PUBLISHED_VALUE"
+      }
+    ],
+    "matched": 7,
+    "all_equal": true,
+    "missing_2019_preserved": true,
+    "issue_2024": {
+      "saved_csv_income_year": "2024",
+      "saved_csv_value": "575.2",
+      "saved_csv_record": "h20001.csv published statInfId=000040473360; 2024 income year in parsed original CSV row 58; source metadata publication date/vintage UNKNOWN",
+      "api_2024_survey_id": "0002137112",
+      "api_latest_income_year_in_checked_table": "2023",
+      "unresolved": "These are different source/vintage axes; exact relation between CSV h20001.csv and the 2024-survey API metadata is not established. Do not treat 575.2 as verified in table 0002137112, nor as contradicted by it.",
+      "need": "Find catalog/publication metadata for 000040473360; match survey year, income year, corrections and official data table ID; maintain original CSV 2024 row without overwrite."
+    },
+    "notes": [
+      "2019 income original symbol '…' retained: 2020 survey of 2019 income was not conducted.",
+      "2018+ change to disposable-income calculation, not necessarily raw average-income series, must be noted.",
+      "No income-year 2024 source attribution inferred from 2024 survey-year table."
+    ]
+  },
+  "c04": {
+    "id": "C04-9",
+    "metric": "76飲食店 月次売上",
+    "area": "全国",
+    "unit": "百万円",
+    "pairs": [
+      {
+        "period": "2017-01",
+        "time": "2017000101",
+        "industry": "06020",
+        "area": "00000",
+        "source_earlier": "0004012600",
+        "earlier_vintage_literal": "2078098",
+        "github_earlier_literal": "2078098",
+        "earlier_equal": true,
+        "source_retro": "0004024060",
+        "revised_vintage_literal": "1760257",
+        "github_revised_literal": "1760257",
+        "revised_equal": true,
+        "series_interchangeable": false,
+        "unit": "百万円"
+      },
+      {
+        "period": "2019-01",
+        "time": "2019000101",
+        "industry": "06020",
+        "area": "00000",
+        "source_earlier": "0004012600",
+        "earlier_vintage_literal": "2020800",
+        "github_earlier_literal": "2020800",
+        "earlier_equal": true,
+        "source_retro": "0004024060",
+        "revised_vintage_literal": "1711723",
+        "github_revised_literal": "1711723",
+        "revised_equal": true,
+        "series_interchangeable": false,
+        "unit": "百万円"
+      },
+      {
+        "period": "2022-12",
+        "time": "2022001212",
+        "industry": "06020",
+        "area": "00000",
+        "source_earlier": "0004012600",
+        "earlier_vintage_literal": "1806201",
+        "github_earlier_literal": "1806201",
+        "earlier_equal": true,
+        "source_retro": "0004024060",
+        "revised_vintage_literal": "1529947",
+        "github_revised_literal": "1529947",
+        "revised_equal": true,
+        "series_interchangeable": false,
+        "unit": "百万円"
+      },
+      {
+        "period": "2023-01",
+        "time": "2023000101",
+        "industry": "06020",
+        "area": "00000",
+        "source_earlier": "0004012600",
+        "earlier_vintage_literal": "1568765",
+        "github_earlier_literal": "1568765",
+        "earlier_equal": true,
+        "source_retro": "0004024060",
+        "revised_vintage_literal": "1328826",
+        "github_revised_literal": "1328826",
+        "revised_equal": true,
+        "series_interchangeable": false,
+        "unit": "百万円"
+      },
+      {
+        "period": "2024-01",
+        "time": "2024000101",
+        "industry": "06020",
+        "area": "00000",
+        "source_earlier": "0004012600",
+        "earlier_vintage_literal": "1667977",
+        "github_earlier_literal": "1667977",
+        "earlier_equal": true,
+        "source_retro": "0004024060",
+        "revised_vintage_literal": "1412864",
+        "github_revised_literal": "1412864",
+        "revised_equal": true,
+        "series_interchangeable": false,
+        "unit": "百万円"
+      }
+    ],
+    "matched_same_source_earlier": 5,
+    "matched_same_source_revised": 5,
+    "source_vintages_not_interchangeable": true,
+    "comparison_detail": "0004012600 title says through 2022-12 adjusted (historical source vintage); 0004024060 title says through 2024-12 adjusted (different revised vintage). An original API row in both tables is not proof of exactly the same underlying statistic/adjustment. 2024 Jan differs 1667977 vs 1412864, but each matches its own GitHub-stored source. Not an error in matching.",
+    "annual_series": "0004024069 has annual observations 2017=1812731, 2019=1775179, 2022=1228193, 2023=1433886, 2024=1502829 (百万円), annual series distinct from single January/December figures; do not sum or compare without period meaning",
+    "period_scope": "Five purposively selected points only, not all monthly cells or full revision history."
+  },
+  "c02": {
+    "id": "C02-6",
+    "metric": "非正規雇用者数",
+    "table": "0003006361",
+    "unit": "万人",
+    "quarterly_source_values": [
+      {
+        "period": "2017Q1",
+        "time": "2017000103",
+        "table": "0003006361",
+        "category": "nonregular employees",
+        "cat01": "00",
+        "cat03": "10",
+        "cat04": "00",
+        "cat05": "0",
+        "area": "00000",
+        "unit": "万人",
+        "api_literal": "2017",
+        "github_value_independent_verified": false
+      },
+      {
+        "period": "2020Q1",
+        "time": "2020000103",
+        "table": "0003006361",
+        "category": "nonregular employees",
+        "cat01": "00",
+        "cat03": "10",
+        "cat04": "00",
+        "cat05": "0",
+        "area": "00000",
+        "unit": "万人",
+        "api_literal": "2153",
+        "github_value_independent_verified": false
+      },
+      {
+        "period": "2021Q1",
+        "time": "2021000103",
+        "table": "0003006361",
+        "category": "nonregular employees",
+        "cat01": "00",
+        "cat03": "10",
+        "cat04": "00",
+        "cat05": "0",
+        "area": "00000",
+        "unit": "万人",
+        "api_literal": "2055",
+        "github_value_independent_verified": false
+      },
+      {
+        "period": "2024Q1",
+        "time": "2024000103",
+        "table": "0003006361",
+        "category": "nonregular employees",
+        "cat01": "00",
+        "cat03": "10",
+        "cat04": "00",
+        "cat05": "0",
+        "area": "00000",
+        "unit": "万人",
+        "api_literal": "2137",
+        "github_value_independent_verified": false
+      }
+    ],
+    "official_page_complete": true,
+    "total_api_cells_checked": 4,
+    "primary_axes": "employment form=10 (nonregular); cat01 age total; cat04 education total; cat05 both sexes; category table cat02 employment status 02; national",
+    "scope_limit": "Values observed in one e-Stat DB table/vintage only; full original workbook vs retro-adjusted long-series comparisons for 2005-2021 NOT completed; no specific discrepancy claimed.",
+    "different_source_files_verified_against_these_4": false
+  },
+  "conclusion": {
+    "new_source_value_checks": "7 income + 10 restaurant + 4 labor first-party API cell reads; of those 17 income/restaurant values are directly matched to the corresponding GitHub saved series, and 4 labor are official witness-only",
+    "source_compatible_saved_value_mismatches": 0,
+    "scope_important": "Purposeful selection and same-source equality, NOT a fresh independent 95-percent random source audit",
+    "new_original_acquisitions": 0,
+    "formal_adoption": 0,
+    "analysis": "STOPPED",
+    "qa_pass": 15,
+    "qa_hold": 94,
+    "provisional_corpus": 51243
+  },
+  "remaining": [
+    "C05 2024 saved CSV vintage/catalog metadata vs e-Stat 2024 survey API (ends income year 2023) unresolved.",
+    "C04 two series are distinct revisions with different adjustment cutoff; no verified chain of per-month version mapping/aggregation and no formal adoption.",
+    "C02 2005-2021 retrospective benchmark versus original DB source still not reconciled, despite exact 4 witness values."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "DOT-AUD-20261211-01",
+  "item": "G01-5",
+  "startJst": "2026-12-11T00:01:31+09:00",
+  "inputHead": "04e5fed59748bc0bd81495a6cd780cd836da896f",
+  "candidateFile": "data/audits/STAGE_2B_POLICY_CRITERIA_20261207.json",
+  "candidateGitBlob": "cb0d427b1b494b87d8f6e8c5692b211e095ef913",
+  "scope": "2021-04-15 proposal, Stage III and IV; fixed original six recorded cells",
+  "rowKeys": [
+    "secured_bed_occupancy/III",
+    "secured_bed_occupancy/IV",
+    "severe_bed_occupancy/III",
+    "severe_bed_occupancy/IV",
+    "hospitalization_rate/III",
+    "hospitalization_rate/IV"
+  ],
+  "n": 6,
+  "k": 6,
+  "whyFull": "Risks: threshold inequality inversion, correct population/unit denominator, and policy use; six cells makes exhaustive independent verification feasible",
+  "sources": [
+    "https://www.mhlw.go.jp/content/10906000/001275844.pdf#page=8",
+    "https://www.mhlw.go.jp/content/000829136.pdf#page=43"
+  ],
+  "checks": [
+    "date/version",
+    "threshold/inequality per stage",
+    "denominator variants and applicability notes",
+    "proposal vs legal trigger",
+    "no population count join"
+  ],
+  "hold": true
+}

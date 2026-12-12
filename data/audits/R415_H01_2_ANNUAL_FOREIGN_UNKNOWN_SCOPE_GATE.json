@@ -1,0 +1,123 @@
+{
+  "recorded_at_jst": "2026-12-12T23:12:00+09:00",
+  "item": "H01-2",
+  "run": "R415",
+  "type": "INDEPENDENT_EVIDENCE_SCOPE_GATE",
+  "source_branch": "research/acquisition-qa-r142",
+  "source_branch_head": "ff7c4f6523529ffc842ebb7fb9d327da8172fe03",
+  "verified_records": [
+    {
+      "path": "data/audits/R414_H01_2_ALLCAUSE_MONTHLY_STRUCTURAL_QA.json",
+      "git_blob_sha": "3e65273903a5e0999983d11da9fc3bb6cabeb69a",
+      "claim": "14,976/14,976 coordinate, 0 missing, 0 duplicates; monthly and sex totals internally consistent",
+      "evidence_type": "PRIOR_AUDIT_REUSED_NOT_NEW_RAW_CHECK"
+    },
+    {
+      "path": "data/audits/R414_H01_2_ALLCAUSE_MONTHLY_ANNUAL_INDEPENDENT_QA.json",
+      "git_blob_sha": "56042fa29c4fd7073743d9551018f15086068396",
+      "claim": "1,128/1,128 annual prefecture-sex values matched; 24 national-to-prefecture difference observations",
+      "evidence_type": "PRIOR_AUDIT_REUSED_NOT_NEW_RAW_CHECK"
+    },
+    {
+      "path": "data/raw/research/r414/H01-2-annual-foreign-unknown-official.json",
+      "git_blob_sha": "919e59135bd42803b710d292fcc9b713e6b4341e",
+      "claim": "16 official-record cells, only all-sex totals for 8 years x 2 foreign/unknown categories",
+      "evidence_type": "SAVED_OFFICIAL_RESPONSE_INSPECTED"
+    }
+  ],
+  "new_checks": {
+    "foreign_unknown_year_total_arithmetic": {
+      "status": "PASS_RECALCULATED_FROM_SAVED_OFFICIAL_16_VALUES_AND_R414_DIFFS",
+      "years": 8,
+      "failures": 0
+    },
+    "male_female_specific_foreign_unknown": {
+      "status": "NOT_CHECKED",
+      "reason": "Stored table 0003411654 has no sex axis; sex-specific official foreign/unknown source has not been independently established"
+    },
+    "monthly_v19_v20_cross_route": {
+      "status": "REUSED_R414_SINGLE_ROUTE_ONLY",
+      "reason": "v20 unfinished; cannot claim separate v19 vs v20 cross-route independent raw-value comparison"
+    },
+    "upstream_original_http_sha256": {
+      "status": "NOT_CHECKED",
+      "reason": "JPSRE-recorded response SHA-256 not independently verified against original HTTP bytes"
+    }
+  },
+  "annual_total_reconciliation": [
+    {
+      "year": 2017,
+      "reported_gap": 1154,
+      "foreign": 122,
+      "unknown": 1032,
+      "computed_sum": 1154,
+      "matches": true
+    },
+    {
+      "year": 2018,
+      "reported_gap": 1013,
+      "foreign": 154,
+      "unknown": 859,
+      "computed_sum": 1013,
+      "matches": true
+    },
+    {
+      "year": 2019,
+      "reported_gap": 1043,
+      "foreign": 135,
+      "unknown": 908,
+      "computed_sum": 1043,
+      "matches": true
+    },
+    {
+      "year": 2020,
+      "reported_gap": 976,
+      "foreign": 120,
+      "unknown": 856,
+      "computed_sum": 976,
+      "matches": true
+    },
+    {
+      "year": 2021,
+      "reported_gap": 874,
+      "foreign": 93,
+      "unknown": 781,
+      "computed_sum": 874,
+      "matches": true
+    },
+    {
+      "year": 2022,
+      "reported_gap": 952,
+      "foreign": 123,
+      "unknown": 829,
+      "computed_sum": 952,
+      "matches": true
+    },
+    {
+      "year": 2023,
+      "reported_gap": 932,
+      "foreign": 145,
+      "unknown": 787,
+      "computed_sum": 932,
+      "matches": true
+    },
+    {
+      "year": 2024,
+      "reported_gap": 977,
+      "foreign": 134,
+      "unknown": 843,
+      "computed_sum": 977,
+      "matches": true
+    }
+  ],
+  "qa_item": "HOLD",
+  "qa_global": "PASS18_HOLD91_REUSED_NO_NEW_QA_PROMOTION",
+  "formal_adoption": "NOT_RUN",
+  "research_analysis": "NOT_RUN",
+  "next_required": [
+    "Determine whether H01-2 requires sex-specific non-prefecture residence decomposition; if yes, find independent primary official table instead of inferring from totals",
+    "Specify and obtain missing cause-by-age monthly scope from authoritative official axis tables; avoid reacquisition of 14,976 verified coordinates",
+    "Verify raw HTTP response bytes independently (not Git blob SHA alone) and complete seven-condition item QA"
+  ],
+  "caution": "This record documents verified prior artifacts and a narrow arithmetic recalculation; it does not certify any new coordinate-wide original-value inspection or sex-specific breakdown."
+}

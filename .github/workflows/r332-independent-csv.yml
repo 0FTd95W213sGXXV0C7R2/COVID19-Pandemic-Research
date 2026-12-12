@@ -1,0 +1,29 @@
+name: R332 independent CSV
+on:
+  push:
+    paths:
+      - data/requests/run_r332.txt
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python scripts/source_first_r332_csv.py
+          sha256sum data/raw/estat/000040166001.csv data/metadata/estat/r332_000040166001_candidate.json > /tmp/r332.sha
+          python scripts/source_first_r332_csv.py
+          sha256sum -c /tmp/r332.sha
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/raw/estat/000040166001.csv
+          git add data/metadata/estat/r332_000040166001_candidate.json data/audits/R332_INDEPENDENT_CSV_QA.json
+          git commit -m "Save independently verified R332 original and candidate"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          git fetch origin "$GITHUB_REF_NAME"
+          while read -r hash path; do
+            actual=$(git show "origin/$GITHUB_REF_NAME:$path" | sha256sum | cut -d' ' -f1)
+            test "$actual" = "$hash"
+          done < /tmp/r332.sha

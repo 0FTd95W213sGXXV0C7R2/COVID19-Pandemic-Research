@@ -1,0 +1,246 @@
+{
+  "run_id": "R207",
+  "recorded_at_jst": "2026-12-08T23:11:00+09:00",
+  "timestamp_precision_note": "Research session started at 23:11 JST; exact record completion time not available from connector runtime. Do not treat this as exact commit time.",
+  "actor": "research ChatGPT",
+  "start_head": "eca193f435a500e2d5cf5f8c38e613b02a122b70",
+  "sources": [
+    {
+      "path": "data/audits/R200_METADATA_BATCH2.json",
+      "dataset": "0003224464",
+      "official_source": "e-Stat getMetaInfo, retrieved 2026-12-08T22:36:43.482+09:00",
+      "official_url": "https://www.e-stat.go.jp/dbview?sid=0003224464"
+    },
+    {
+      "path": "data/audits/R200_METADATA_BATCH3.json",
+      "dataset": "0002042989",
+      "official_source": "e-Stat getMetaInfo, retrieved 2026-12-08T22:37:09.558+09:00",
+      "official_url": "https://www.e-stat.go.jp/dbview?sid=0002042989"
+    },
+    {
+      "path": "data/audits/R205_LABEL_CHECK_PART2_UNIT_DIAGNOSIS.json",
+      "scope": "unit-attribute check"
+    },
+    {
+      "path": "data/audits/R201_NORMALIZATION_MANIFEST.json",
+      "scope": "19 normalized files and 34088 rows"
+    },
+    {
+      "path": "data/audits/R206_ITEM_LINKAGE_SUMMARY.json",
+      "scope": "14 linked research IDs"
+    }
+  ],
+  "unit_semantics": {
+    "0003224464": {
+      "research_item_id": "H03-7",
+      "unannotated_count": 297,
+      "filter": {
+        "@tab": "120"
+      },
+      "indicator": "標準偏差",
+      "tab_unit": null,
+      "raw_unit": null,
+      "normalized_unit": null,
+      "context": "Measured variable is number of steps; standard deviation has the same physical dimension as the measurements, ordinarily 歩, but this is a derived interpretive unit, not explicitly declared by the saved e-Stat tab metadata.",
+      "interpretive_unit_candidate": "歩",
+      "interpretive_basis": "Standard deviation is in the same units as observations; official table labels standard deviation of steps and @tab=110 average as 歩. Requires confirmation in the original table or statistical documentation before treating as explicitly certified unit.",
+      "status": "DERIVED_ONLY_KEEP_RAW_NULL_AND_HOLD",
+      "table_notes": "2012 and 2016 means/SD nationally adjusted; 2014 onward excludes <100 or >=50000 steps; only people answering both the steps and pedometer-wearing questions are aggregated."
+    },
+    "0002042989": {
+      "research_item_id": "C05-8",
+      "unannotated_count": 126,
+      "filter": {
+        "@tab": "213"
+      },
+      "indicator": "貧困率－中央値－貧困線",
+      "tab_unit": null,
+      "raw_unit": null,
+      "normalized_unit": null,
+      "subaxis": "@cat02",
+      "mapping": [
+        {
+          "code": "10",
+          "category": "相対的貧困率",
+          "unit": "％",
+          "rows": 14
+        },
+        {
+          "code": "20",
+          "category": "子どもの貧困率",
+          "unit": "％",
+          "rows": 14
+        },
+        {
+          "code": "30",
+          "category": "子どもがいる現役世帯",
+          "unit": "％",
+          "rows": 14
+        },
+        {
+          "code": "40",
+          "category": "子どもがいる現役世帯_大人が一人",
+          "unit": "％",
+          "rows": 14
+        },
+        {
+          "code": "50",
+          "category": "子どもがいる現役世帯_大人が二人以上",
+          "unit": "％",
+          "rows": 14
+        },
+        {
+          "code": "60",
+          "category": "中央値（名目値）",
+          "unit": "万円",
+          "rows": 14
+        },
+        {
+          "code": "70",
+          "category": "貧困線（名目値）",
+          "unit": "万円",
+          "rows": 14
+        },
+        {
+          "code": "80",
+          "category": "中央値（実質値（昭和60年基準））",
+          "unit": "万円",
+          "rows": 14
+        },
+        {
+          "code": "90",
+          "category": "貧困線（実質値（昭和60年基準））",
+          "unit": "万円",
+          "rows": 14
+        }
+      ],
+      "percent_unit_count": 70,
+      "man_yen_unit_count": 56,
+      "source": "official @cat02 category names contain bracketed units; units are semantically identified there, not @unit; raw and normalized unit remain null",
+      "status": "AXIS_LABEL_SEMANTIC_UNIT_WITH_EXPLICIT_PROVENANCE_HOLD",
+      "comparability": "1985–2018 old standards, 2018 additionally new standards, 2021 new standard. Do not merge old and new as one uninterrupted homogeneous series; source notes geographic exclusions 1994 and 2015."
+    }
+  },
+  "normalized_scan": {
+    "files_scanned": 19,
+    "rows_total": 34088,
+    "target_rows": 423,
+    "counts_by_table": {
+      "0003224464": 891,
+      "0002042989": 126
+    },
+    "0003224464": {
+      "mean_steps": 297,
+      "respondents_people": 297,
+      "sd_null_unit": 297,
+      "years": 9,
+      "ages": 13,
+      "sex_categories": 3
+    },
+    "0002042989": {
+      "category_codes": 9,
+      "year_labels": 14,
+      "rows": 126,
+      "survey_time_axis": "2022年(令和4年)",
+      "observation_year_axis": "@cat01; 1985–2021 with 2018 old/new separate"
+    },
+    "scan_observation": "Selected raw schema+record JSONL lines, reconstructed by header schema; no row mutation or unit imputation."
+  },
+  "meaning_mapping_findings": [
+    {
+      "id": "A02-2",
+      "total": 3432,
+      "acceptable_tab_code": "120",
+      "candidate_rows": 572,
+      "scope": "New inpatients, not all 3432 hospital report cells; four statistical tables each 143 cells; each includes 13 annual/month category points and hospital/bed subtype intersections. Select compatible hospital/bed strata and months before analysis."
+    },
+    {
+      "id": "A03-4",
+      "total": 13572,
+      "table_split": "Four health-promotion screening reports (2040+1360*3=6120 rows) and two household surveys (3726*2=7452 rows)",
+      "health_promotion_rows": 6120,
+      "household_survey_rows": 7452,
+      "scope": "Official health-promotion reports: @tab=400 gives examinee count in 0004044898 (680 rows); @tab=560 gives current-year examinees in 0004044899/4900/4901 (272 each); @tab=630 gives screening rate 680+3*272=1496 rows; household survey @tab=3170 is population by examination status, not a direct screening rate. Keep surveys and denominator definitions separate."
+    },
+    {
+      "id": "C04-9",
+      "total": 1509,
+      "monthly_hospitality_industry_code": "@cat01=06020",
+      "monthly_old_rows": 144,
+      "monthly_new_rows": 165,
+      "annual_source_tables_rows": 1200,
+      "scope": "Old/new survey versions differ; monthly is explicitly '76飲食店'; avoid bridging 2022/2024 adjustment boundaries without validated break handling."
+    },
+    {
+      "id": "H01-1",
+      "total": 1008,
+      "death_count_tab": "10100",
+      "count_rows": 504,
+      "rate_tab": "10110",
+      "rate_rows": 504,
+      "scope": "Absolute death counts should not include rates. Year/month axis structure includes yearly total and months. Monthly rates are annualized per official note; use monthly counts separately."
+    },
+    {
+      "id": "H01-8",
+      "total": 1020,
+      "rate_tab": "10110",
+      "rate_rows": 510,
+      "age_axis_uniques": [
+        "@cat01=00100 (総数)"
+      ],
+      "status": "NOT_AGE_SPECIFIC",
+      "scope": "Despite item name 年齢別・性別死亡率 the normalized extract includes ONLY age total; 510 rate observations are not age-stratified. More original e-Stat pages/age-specific data required. Several cause categories and sex categories; filter cause Hi00 and desired sex only after retrieval."
+    },
+    {
+      "id": "H03-7",
+      "total": 891,
+      "step_average_tab": "110",
+      "average_rows": 297,
+      "sd_tab": "120",
+      "sd_rows": 297,
+      "respondents_tab": "100",
+      "respondents_rows": 297,
+      "scope": "Steps as proxy for physical activity only, not total physical activity; 2012 and 2016 nationally adjusted and 2014+ exclusion criteria. Standard deviation unit not declared; keep as raw null."
+    },
+    {
+      "id": "C05-4",
+      "total": 351,
+      "indicator_axis": "@cat02",
+      "candidate_household_mean_income_code": "001",
+      "candidate_rows": 39,
+      "scope": "@tab absent; 9 different variables including incomes and household persons. Source survey 2024 time axis is NOT the income observation year. Some observations excluded by source notes."
+    },
+    {
+      "id": "C05-8",
+      "total": 126,
+      "poverty_rate_categories": [
+        "10",
+        "20",
+        "30",
+        "40",
+        "50"
+      ],
+      "rate_rows": 70,
+      "monetary_categories": [
+        "60",
+        "70",
+        "80",
+        "90"
+      ],
+      "monetary_rows": 56,
+      "scope": "Select observation year from @cat01, not the 2022 survey date @time; 2018 has old and new method entries; no homogenization."
+    }
+  ],
+  "qa": {
+    "item_pass": 15,
+    "item_hold": 94,
+    "formal_adoption": 0,
+    "changed": false,
+    "independent_source_audit": false
+  },
+  "limitations": [
+    "Saved official metadata plus official e-Stat browser index examined. Source table original downloadable spreadsheet/binary cells were not independently retrieved here. No claim of independent verification of all 423 units.",
+    "This run validates mapping and coverage logic, not individual numerical values or formal adoption.",
+    "No new analysis performed."
+  ]
+}

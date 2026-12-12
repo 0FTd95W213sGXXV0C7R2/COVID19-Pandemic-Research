@@ -1,0 +1,145 @@
+{
+  "audit_id": "R292_C04_9_OFFICIAL_METHOD_PUBLICATION_HISTORY_SOURCE_GATE",
+  "recorded_at_jst": "2026-12-11T17:24:23+09:00",
+  "actor": "research_chat",
+  "starting_branch_head": "75bcc4b4eff3141b5302470db1f9020910628bd8",
+  "scope": "2017/2018 purposive high-risk official source method and release/vintage investigation; no repeated source numeric audit",
+  "governing_policy": "management/POLICY.md",
+  "existing_sample": {
+    "path": "data/audits/R291_C04_9_FOUR_YEAR_OFFICIAL_ANNUAL_SAMPLED_RESULT_20261211.json",
+    "years": [
+      2017,
+      2018,
+      2020,
+      2024
+    ],
+    "annual_original_literals_checked": 8,
+    "mismatches": 0,
+    "probabilistic_sample": false
+  },
+  "official_primary_sources": [
+    {
+      "url": "https://www.stat.go.jp/data/mbss/yougo.html",
+      "type": "publisher current official methodology",
+      "confirmed": [
+        "Calendar annual/quarterly values calculated by rounding arithmetic averages of underlying pre-rounding monthly estimates (given same data vintage).",
+        "Published time-series levels adjusted retrospectively for biennial sample replacement, 2025 population change and consumption-tax handling.",
+        "Industry-specific link coefficients apply to past monthly figures; changes of previous year's monthly growth percentages follow specific publication rules."
+      ],
+      "not_confirmed": [
+        "That archived e-Stat annual and monthly tables reflect identical snapshot/revision versions for 2017-2018.",
+        "Availability of pre-rounded original monthly values used for published 2017-2018 annual entries."
+      ]
+    },
+    {
+      "url": "https://www.stat.go.jp/data/mbss/qa/qa-1.html",
+      "type": "publisher survey transition FAQ",
+      "confirmed": [
+        "Survey starts January 2025 and retrospective linkage to 2013 envisioned."
+      ],
+      "not_confirmed": [
+        "Specific 2017/18 annual table correction history."
+      ]
+    },
+    {
+      "url": "https://www.stat.go.jp/info/kenkyu/si/pdf/si30-3.pdf",
+      "type": "publisher study-group proposal, NOT evidence of final adopted specific computational workflow",
+      "confirmed": [
+        "Proposal contrasts use of tax-included reference series versus mixed-tax main series for link denominator, and explains 2024-Dec to 2025-Jan bridge design."
+      ],
+      "not_confirmed": [
+        "Which proposed computational path adopted and whether it accounts for 2017/18 annual discrepancies."
+      ]
+    },
+    {
+      "url": "https://www.stat.go.jp/data/mbss/kako.html",
+      "type": "official current survey publication updates index",
+      "confirmed": [
+        "Official release update index exists."
+      ],
+      "not_confirmed": [
+        "A unique dated 2017/2018 annual revision note tied to both e-Stat table IDs."
+      ]
+    },
+    {
+      "url": "https://www.stat.go.jp/data/mssi/kako.html",
+      "type": "official former survey update history",
+      "confirmed": [
+        "Old survey update history exists, including revisions/errata announcements."
+      ],
+      "not_confirmed": [
+        "2017/2018 value-specific revision notice explaining these differences."
+      ]
+    }
+  ],
+  "saved_official_annual_source_ids": {
+    "legacy": "0004012604",
+    "revised": "0004024069",
+    "monthly_legacy": "0004012600",
+    "monthly_revised": "0004024060",
+    "dimension": "@tab=001|@cat01=06020|@area=00000|@unit=百万円"
+  },
+  "selected_years": [
+    {
+      "year": 2017,
+      "legacy_annual": 2140045,
+      "revised_annual": 1812731,
+      "old_minus_monthly_mean": 1.1666666665,
+      "revised_minus_monthly_mean": 2.25,
+      "raw_revised_minus_k_times_legacy": 1.174651,
+      "exceeds_two_rounding_bound": true
+    },
+    {
+      "year": 2018,
+      "legacy_annual": 2135450,
+      "revised_annual": 1808839,
+      "old_minus_monthly_mean": 0.8333333335,
+      "revised_minus_monthly_mean": 2.0833333333,
+      "raw_revised_minus_k_times_legacy": 1.37951,
+      "exceeds_two_rounding_bound": true
+    }
+  ],
+  "official_coefficient": {
+    "value": "0.84705220",
+    "source": "https://www.stat.go.jp/data/mbss/zuhyou/link_202501k.xlsx",
+    "cell": "L32",
+    "existing_independent_audit": "data/audits/DOT-AUD-20261211-32_C04_9_LINK_RESULT.json"
+  },
+  "verification_logic": "If each displayed integer monthly point represents the same underlying unrounded current vintage used in the annual release and both are rounded to millions, abs(published annual minus average of twelve monthly displayed points) <= 1 million; 2017 and 2018 revised annual exceed this necessary bound. If old annual and revised annual are independently rounded from the same underlying value linked by k, abs(revised annual - k*old annual) <= (1+k)/2 = 0.9235261 million; both years exceed. Bounds do not prove which version or stage differs.",
+  "conclusion": {
+    "official_method_for_the_same_vintage": "GENERAL_RULE_CONFIRMED",
+    "annual_source_vintage_equivalence": "UNVERIFIED",
+    "specific_2017_2018_revision_notice": "NOT_IDENTIFIED",
+    "pre_rounding_monthly_material": "NOT_ACQUIRED",
+    "causal_origin_of_exception": "UNKNOWN",
+    "risk": "HIGH_SYSTEMATIC_VERSION_OR_ANNUAL_GENERATION_DISCREPANCY",
+    "formal_item_QA": "HOLD",
+    "formal_adoption": "HOLD",
+    "independent_statistical_analysis": "STOPPED"
+  },
+  "no_duplicative_check": {
+    "prior_Dot_months": 144,
+    "prior_R291_random_months": 112,
+    "additional_original_numeric_cells": 0,
+    "additional_derived_research_observations": 0
+  },
+  "remaining_gate": [
+    "Locate dated archived 2017/2018 official annual releases and later revised annual publications, record publication date/series ID/table/units/cell coordinates.",
+    "Find corresponding 2017/18 publication correction, sample exchange or tax adjustment document or obtain publisher explanation.",
+    "If true same-version pre-rounded monthly values are supplied, recompute annual year values for 2017/18 without modifying official literals.",
+    "If evidence indicates systemic issue, separately predeclare expanded targeted or population-wide source audit before claiming closure."
+  ],
+  "research_state": {
+    "items": 109,
+    "qa_pass": 15,
+    "qa_hold": 94,
+    "formal_adoption": 0,
+    "provisional_corpus": 51243,
+    "independent_analysis": "STOPPED"
+  },
+  "notes": [
+    "This is a publisher-methodology and release-history source gate, not a new original-value verification or a resolution of the annual-vintage problem.",
+    "Legacy 2017/2018 annual values reproduced here come from existing R291 archived official records; source values were not independently downloaded again.",
+    "The 2023 study-group PDF contains proposals, not proof of the adopted final formula."
+  ]
+}

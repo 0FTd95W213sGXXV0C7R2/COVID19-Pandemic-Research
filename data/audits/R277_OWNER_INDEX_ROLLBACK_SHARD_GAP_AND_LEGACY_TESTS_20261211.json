@@ -1,0 +1,162 @@
+{
+  "id": "R277",
+  "recordedAtJST": "2026-12-11T15:33:23.511+09:00",
+  "research": {
+    "repo": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+    "branch": "research/acquisition-qa-r142",
+    "headBefore": "841092b1369c8d7512f1b47f5513debf30d4873b",
+    "priorAudit": "data/audits/R276_OWNER_INDEX_CAS_CONCURRENCY_AND_CAPACITY_REGRESSION_20261211.json"
+  },
+  "engine": {
+    "repo": "0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+    "branch": "research/r275-owner-index-v2-overflow-20261211",
+    "head": "8c843032e7e19ce23ecdda8a77f41ffd080f8c26867a246a99ca81b1dcc6f4c9",
+    "base": "fix/v20-xlsx-xml-m11-20261207",
+    "PR43": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/43",
+    "draft": true,
+    "merged": false,
+    "productionDeploymentCount": 0
+  },
+  "testEnvironment": {
+    "provider": "Vercel Sandbox",
+    "node": "v22.16.0",
+    "sessions": [
+      "sbx_aWp73aW5GAzmi04fyrQotHQiGqFe",
+      "sbx_q4R0EIYJ83wFGq6wWJrksL6FXiUE"
+    ],
+    "lastSessionStoppedAtJST": "2026-12-11T15:30:56.955+09:00",
+    "networkRestriction": "registry.npmjs.org only",
+    "persistent": false
+  },
+  "tests": [
+    {
+      "command": "cmd_fe5b52532eea4992b8df5c87fd5d",
+      "outcome": "BLOCKED_MISSING_IMPORT_v20_xlsx_parser",
+      "sourceFailure": false
+    },
+    {
+      "command": "cmd_f80e3dc5233c44b4808ab3579ad4",
+      "outcome": "BLOCKED_MISSING_IMPORT_v20_files",
+      "sourceFailure": false
+    },
+    {
+      "command": "cmd_858552e181aa4a4e9ec58469867d",
+      "outcome": "PASS",
+      "pass": 8,
+      "fail": 0,
+      "scope": "preexisting V1 baseline 2 plus candidate R275 tests 6 BEFORE R277 guard patch"
+    },
+    {
+      "command": "cmd_0389b03d75a443c1b8a2f36c8a12",
+      "outcome": "PASS",
+      "pass": 9,
+      "fail": 0,
+      "scope": "candidate targeted R275/R277 tests AFTER R277 guard patch"
+    }
+  ],
+  "codeChanges": [
+    {
+      "file": "test/fixtures/v20-owner-original-index-v1-r277.mjs",
+      "commit": "06412c69fce23fc25d899ace1ffd31326fa50fc3f3f1e3ca9b979349b4e3ef27",
+      "baselineBlob": "74d42e76dfb45ea41921715094a9a5645b87ba93bd0aa47e5b2dff263b200464",
+      "change": "Exact V1-only reader code used as regression fixture; relative import adjusted."
+    },
+    {
+      "file": "test/v20-owner-index-overflow-r275.test.mjs",
+      "commits": [
+        "9f4d847894b1e27b997928cadfef0a69806e146f99b5f65c614067fb83c62fca",
+        "c42d7918c1f46d8a6bdf6f05a424cb79897d7991bd0f74645951d7009a26b158"
+      ],
+      "change": "V1 rollback visibility loss, V2 missing-middle shard gap, oversize 60,000-byte shard negative cases"
+    },
+    {
+      "file": "lib/v20-owner-original-index.mjs",
+      "commit": "62c58a709f62ec78f9f62622532f4fb5f70c2f5b56effb96008ba351beb5143c",
+      "blob": "ba96735c1c5a675f201d7781bed9562c4f07b309da7e8a6f59e8b89f9520560c",
+      "change": "Read all 8 V2 shard slots, throw ORIGINAL_INDEX_SHARD_GAP after missing middle, ORIGINAL_INDEX_INVALID on oversized shard, never silently skip later original records."
+    },
+    {
+      "file": "docs/v20-owner-index-v2-rollback-r277.md",
+      "commit": "8c843032e7e19ce23ecdda8a77f41ffd080f8c26867a246a99ca81b1dcc6f4c9",
+      "change": "V2-compatible read-only rollback gate, freeze writes, verify owner SHA and snapshots, no V1-only rollback after V2 writes."
+    }
+  ],
+  "verifiedRollbackFailure": {
+    "fixture": "one V1 entry and one V2-only entry",
+    "candidateV2ReaderVisible": 2,
+    "legacyV1ReaderVisible": 1,
+    "legacyV1ReaderVisibleV2": 0,
+    "legacyAcquisitionRecovery": "ACQUISITION_CONFIRMATION_REQUIRED",
+    "physicalV2DataPreserved": true,
+    "conclusion": "V1-only reader rollback after V2 writes causes indexed acquisition invisibility; do not claim safe rollback."
+  },
+  "verifiedShardGap": {
+    "fixture": "shard0 and shard2 populated, shard1 missing",
+    "candidateBehavior": [
+      "search rejected ORIGINAL_INDEX_SHARD_GAP",
+      "acquisition recovery rejected ORIGINAL_INDEX_SHARD_GAP",
+      "registration rejected ORIGINAL_INDEX_SHARD_GAP"
+    ],
+    "dataMutated": false
+  },
+  "verifiedOversize": {
+    "fixture": "V2 shard serialized JSON >60,000 bytes",
+    "candidateBehavior": "reject search and registration with ORIGINAL_INDEX_INVALID",
+    "dataMutated": false
+  },
+  "liveOwnerIndex": {
+    "source": "JPSRE v20 search_saved_files",
+    "readOnly": true,
+    "page1": {
+      "offset": 104,
+      "scanned": 4,
+      "nextOffset": 108
+    },
+    "page2": {
+      "offset": 108,
+      "scanned": 1,
+      "nextOffset": null,
+      "indexedScanComplete": true
+    },
+    "registeredOwnerOriginalCount": 109,
+    "indexCoverage": "REGISTERED_OWNER_ORIGINALS_ONLY",
+    "dataCompletenessCertified": false,
+    "repairSuccessCount": 0,
+    "productionDeploymentId": "dpl_5UU7vNYtShwBez5gwR4dsQebMtXZ",
+    "qualityState": "HOLD",
+    "serviceCheckedAtJST": "2026-12-11T15:32:30.967+09:00"
+  },
+  "CI": {
+    "latestRun": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/48728966972",
+    "result": "failure",
+    "runnerId": 0,
+    "steps": 0,
+    "rootCause": "UNKNOWN"
+  },
+  "githubComments": {
+    "pr43": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/43#issuecomment-7612242836",
+    "issue40": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/40#issuecomment-7612243523"
+  },
+  "limits": [
+    "Baseline 8/8 and final 9/9 were NOT run as one combined suite on the final source revision; do not count as final 11/11.",
+    "Actual production backing-store owner-index size and source of 6/7 child index registration failures remain UNKNOWN.",
+    "Full GitHub CI, real owner backing-store test, live Landlock and production release not verified.",
+    "These are infrastructure records, not official statistical data-row QA."
+  ],
+  "researchCounters": {
+    "items": 109,
+    "provisionalRows": 51243,
+    "numericRows": 48622,
+    "sourceMissingMarkers": 2621,
+    "itemQA_PASS": 15,
+    "itemQA_HOLD": 94,
+    "formalAdoption": 0,
+    "analysisState": "STOPPED"
+  },
+  "next": [
+    "Run original baseline and all new tests on exact final source commit under Node22.",
+    "Verify V2 durable owner scoped readback, old/new mixed versions, V2-compatible rollback on real storage.",
+    "Resolve precise live INDEX_REGISTRATION_FAILED root cause, original Landlock read and CI runner failure before merging or deploying.",
+    "One consolidated deployment after full security/quota/rollback gates; retain source SHA provenance and research QA stop."
+  ]
+}

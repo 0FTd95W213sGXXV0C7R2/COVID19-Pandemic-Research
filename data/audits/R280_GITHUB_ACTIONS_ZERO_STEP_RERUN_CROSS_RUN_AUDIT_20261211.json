@@ -1,0 +1,151 @@
+{
+  "id": "R280",
+  "recordedAtJST": "2026-12-11T16:00:18.892+09:00",
+  "scope": "GitHub Actions cross-run pre-step incident investigation and same-SHA one-job rerun; no source change, no live JPSRE call, no deployment.",
+  "repositories": {
+    "research": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+    "branch": "research/acquisition-qa-r142",
+    "headBefore": "77f64b446d4a9d2b7ed744aeb9360c9e562ae41e",
+    "engine": "0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+    "engineHead": "8c843032e7e19ce23ecdda8a77f41ffd080f8c26867a246a99ca81b1dcc6f4c9",
+    "pr43": {
+      "draft": true,
+      "merged": false,
+      "base": "fix/v20-xlsx-xml-m11-20261207",
+      "mergeable": true
+    }
+  },
+  "confirmedPriorWork": {
+    "R278Node22FiveFiles": "26/26 PASS (previous audit, not rerun in R280)",
+    "R278Node22SevenFiles": "36/36 PASS (previous audit, not rerun in R280)",
+    "fullRepositoryTests": "NOT_CERTIFIED"
+  },
+  "ciInvestigation": {
+    "workflowFile": ".github/workflows/test.yml",
+    "workflowActive": true,
+    "runnerRequested": "ubuntu-latest",
+    "workflowBlobLastSuccess": "13484713bd04826446981ce55224746a53074eae5fa42e752c9ce6d2d2935244",
+    "workflowBlobCurrent": "2ff539b733a6510a20334c03070184af4dab9353ced59926b519675c39e957d7",
+    "workflowDifference": "workflow content differs; it does not prove the cause of zero-step failures",
+    "latestSuccessfulRun": {
+      "id": 47508443582,
+      "createdUTC": "2026-12-05T10:15:36Z",
+      "commit": "6b8f86956809be1d5313afc3ad6d4258c00e9d9188f955024361cbf109d3b7b3",
+      "jobId": 145637962150,
+      "runnerId": 1000005076,
+      "steps": 11,
+      "conclusion": "success"
+    },
+    "newest500Runs": {
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "perPage": 100,
+      "observedFailures": 500,
+      "observedSuccess": 0,
+      "firstCreatedUTC": "2026-12-11T06:45:00Z",
+      "lastCreatedUTC": "2026-12-08T02:38:49Z",
+      "scope": "the five newest pages, not all historical runs"
+    },
+    "differentHeadZeroStepRuns": [
+      {
+        "id": 48728966972,
+        "head": "8c843032e7e19ce23ecdda8a77f41ffd080f8c26867a246a99ca81b1dcc6f4c9",
+        "event": "pull_request",
+        "initialJobId": 149793335660,
+        "runnerId": 0,
+        "steps": 0
+      },
+      {
+        "id": 48730749782,
+        "head": "5dff4764e75873ac18feb75f40ed1bbcfd90aee8cafe9f27f788352e177e2a33",
+        "event": "push",
+        "jobId": 149799213074,
+        "runnerId": 0,
+        "steps": 0
+      }
+    ],
+    "controlledRerun": {
+      "type": "single failed job rerun",
+      "requestedInitialJobId": 149793335660,
+      "workflowRunId": 48728966972,
+      "acceptedByGitHub": true,
+      "attempt": 2,
+      "headUnchanged": "8c843032e7e19ce23ecdda8a77f41ffd080f8c26867a246a99ca81b1dcc6f4c9",
+      "newJobId": 149805462280,
+      "runnerId": 0,
+      "steps": 0,
+      "jobResult": "failure",
+      "runFinalStatus": "completed",
+      "runFinalConclusion": "failure",
+      "runUpdatedUTC": "2026-12-11T06:59:39Z",
+      "actualTestExecutions": 0
+    },
+    "checkRuns": {
+      "headCheckRunCount": 2,
+      "eachFailedWithAnnotationsCount": 1,
+      "annotationBodies": "NOT_AVAILABLE: GitHub connector disallows check-run annotation endpoint",
+      "logs": "previous job log 404 BlobNotFound",
+      "rootCause": "UNKNOWN"
+    },
+    "interpretation": "Repeated zero-step failures across different commits and trigger types, plus a one-job rerun reproducing zero-step failure, strongly localize the observable failure before workflow test execution; do not assert runner provisioning, billing or quota cause without annotation or administrator evidence.",
+    "nextDiagnosis": [
+      "Read check-run annotations in GitHub UI if accessible and inspect Actions/billing/runner service status without exposing secrets.",
+      "Do not rewrite test source or run full test suite merely to treat pre-step failure.",
+      "When runner service restored, rerun exact unchanged SHA and inspect full suite and security negatives."
+    ]
+  },
+  "engineOwnerIndex": {
+    "currentSourceBlob": "ba96735c1c5a675f201d7781bed9562c4f07b309da7e8a6f59e8b89f9520560c",
+    "productionV1SerializedBytes": "UNKNOWN",
+    "liveRegistrationFailureRoot": "UNKNOWN",
+    "originalAndProvenanceReadbackFromR278": "2/2 verified",
+    "registeredOwnerIndexCompleteScanFromR278": "109 registered entries, a20/a40 zero matches",
+    "V1OnlyRollbackAfterV2Writes": "UNSAFE",
+    "liveStorageMutationThisTurn": false
+  },
+  "management": {
+    "formalAdoption": 0,
+    "analysis": "STOPPED",
+    "serviceQA": "HOLD",
+    "researchItems": 109,
+    "provisionalRecords": 51243,
+    "itemQAPass": 15,
+    "itemQAHold": 94,
+    "newOfficialAcquisitions": 0
+  },
+  "links": {
+    "pr": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/43",
+    "issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/40",
+    "rerun": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/48728966972",
+    "lastSuccess": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/47508443582"
+  },
+  "releaseGate": "BLOCK_MERGE_AND_PRODUCTION_DEPLOYMENT",
+  "status": "R280_CI_PRE_STEP_FAILURE_REPRODUCED_ROOT_CAUSE_UNKNOWN",
+  "supplementaryExternalCrossCheck": {
+    "checkedAtJST": "2026-12-11T16:01:16.325+09:00",
+    "sources": [
+      {
+        "url": "https://github.com/orgs/community/discussions/214481",
+        "kind": "GitHub community public-preview announcement",
+        "finding": "Git SHA-256 repositories publicly previewed from December 2026; 64-character object IDs and third-party compatibility risks; other SHA-256 repositories report working GitHub Actions, so SHA-256 is NOT established as root cause."
+      },
+      {
+        "url": "https://github.com/orgs/community/discussions/213474",
+        "kind": "public community discussion, not internal account diagnostic",
+        "finding": "Same symptom runner_id=0, empty steps, ~2 seconds and no logs reported elsewhere; advise inspecting check-run annotation and private billing/usage/restrictions; user-specific root cause remains unknown."
+      },
+      {
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs",
+        "kind": "official GitHub docs",
+        "finding": "A job rerun retains original GITHUB_SHA and GITHUB_REF."
+      }
+    ],
+    "existingCITrackingIssue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/22",
+    "interpretation": "Corroborating public sources motivate account/runner diagnostics; no conclusion of billing restriction, GitHub outage, SHA-256 or runner provisioning root cause."
+  }
+}

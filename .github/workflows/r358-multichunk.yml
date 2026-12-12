@@ -1,0 +1,22 @@
+name: R358 multichunk regression
+on:
+  push:
+    paths:
+      - data/requests/r358_trigger.txt
+permissions:
+  contents: write
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/test_source_first_r358.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/audits/source_first/r358_multichunk_tests.json
+          git commit -m "Save R358 regression evidence"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          git fetch origin "$GITHUB_REF_NAME"
+          git show "origin/$GITHUB_REF_NAME:data/audits/source_first/r358_multichunk_tests.json" | cmp - data/audits/source_first/r358_multichunk_tests.json

@@ -1,0 +1,295 @@
+{
+  "auditId": "R274",
+  "recordedAtJST": "2026-12-11T13:54:34.158+09:00",
+  "sourceProject": "JPSRE v20",
+  "researchBranch": "research/acquisition-qa-r142",
+  "researchHeadBeforeWrite": "1c7e4fcdce26ede37733edb5462cc2b45424a481",
+  "task": "User-requested GitHub PR merge, followed by owner original XLSX parser and security regression validation in an isolated sandbox; no production deployment",
+  "prMerges": [
+    {
+      "repo": "0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+      "pr": 41,
+      "url": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/41",
+      "kind": "Python read-only OOXML security regression",
+      "targetBranch": "jpsre/v20",
+      "headBeforeMerge": "e17aee49a47821e05e2bc179696439800c63ba6ce99626dfceda6702d196b071",
+      "mergeCommit": "57781945592a13a488fe6f66a0ad1f38bd3ada30b858a0e46fb93ea2035b7f2f",
+      "merged": true,
+      "finalPrState": "closed",
+      "postMergeHeadVerified": true,
+      "mergedAtJST": "2026-12-11T13:48:09.769+09:00"
+    },
+    {
+      "repo": "0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+      "pr": 42,
+      "url": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/42",
+      "kind": "Node worker accepts empty Office PI only within preexisting numeric customXml whitelist, with original XML regression",
+      "targetBranch": "fix/v20-xlsx-xml-m11-20261207",
+      "headBeforeMerge": "6eceebdd8c4af02b9864b2a6e5e272679086264029cac46ef8b3441a3e6babc9",
+      "mergeCommit": "46f814700a99dec439d95d31f5b25a23d9593dbf3f8638d78a0c9433ae0d7552",
+      "merged": true,
+      "finalPrState": "closed",
+      "postMergeHeadVerified": true,
+      "mergedAtJST": "2026-12-11T13:48:16.553+09:00"
+    }
+  ],
+  "ci": {
+    "beforeMerge": {
+      "runs": [
+        48713514611,
+        48714639856
+      ],
+      "allFailedWithoutRunner": true
+    },
+    "afterMerge": [
+      {
+        "branch": "jpsre/v20",
+        "run": 48715941859,
+        "commit": "57781945592a13a488fe6f66a0ad1f38bd3ada30b858a0e46fb93ea2035b7f2f",
+        "conclusion": "failure",
+        "jobs": 1,
+        "runner_id": 0,
+        "steps": 0,
+        "elapsedMs": 2000
+      },
+      {
+        "branch": "fix/v20-xlsx-xml-m11-20261207",
+        "run": 48715955121,
+        "commit": "46f814700a99dec439d95d31f5b25a23d9593dbf3f8638d78a0c9433ae0d7552",
+        "conclusion": "failure",
+        "jobs": 1,
+        "runner_id": 0,
+        "steps": 0,
+        "elapsedMs": 2000
+      }
+    ],
+    "conclusion": "CI runner never assigned; cannot claim full repository test suite passed, or that failure was a test assertion; underlying platform cause UNKNOWN."
+  },
+  "isolatedExecution": {
+    "provider": "Vercel Sandbox",
+    "sandbox": "r274-jpsre-xml-tests",
+    "session": "sbx_8uw8jNXFE1bVu8Z0tKZu2QOH7abT",
+    "projectId": "prj_VrPiHADA9wUyCNAI7iKAP46IxFGt",
+    "region": "hnd1",
+    "persistent": false,
+    "access": "outbound allowlisted registry.npmjs.org only",
+    "portsExposed": [],
+    "completedAndStopped": true,
+    "stoppedAtJST": "2026-12-11T13:53:24.489+09:00",
+    "durationMs": 213063,
+    "activeCpuMs": 10795,
+    "sessionRuntimeDeclared": "node22",
+    "actualNodeVersion": "v24.24.0",
+    "actualPythonVersion": "3.14.4",
+    "nodeTargetVersion22Certified": false,
+    "packageInstall": "npm ci --ignore-scripts --no-audit --no-fund from GitHub-pinned package-lock.json",
+    "packageVersions": {
+      "cfb": "1.2.2",
+      "jose": "6.2.19",
+      "pdf-lib": "1.17.1",
+      "saxes": "6.0.0",
+      "yauzl": "3.4.0"
+    },
+    "actualSource": "merged fix/v20-xlsx-xml-m11-20261207 and merged jpsre/v20",
+    "sourceFilesCopied": {
+      "Node worker dependency closure": 9,
+      "Node package manifests": 2,
+      "isolated Node integration test": 1,
+      "Python merged reference files": 3
+    },
+    "sourceReadOnly": true,
+    "originalsNotWrittenToRepo": true,
+    "nodeIntegration": {
+      "commandId": "cmd_35bc0d18b9b34bb88820b8a6a534",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "ranAgainst": "Actual merged Node v20-xlsx-worker.mjs + v20-official-container.mjs with saxes ZIP/SAX and CFB packages (not only a copied regex)",
+      "positiveCases": [
+        "customXml/item2.xml empty inert PI",
+        "customXml/item3.xml empty inert PI",
+        "base worksheet raw numeric 2137 preserved",
+        "219-byte exact original XML SHA matched"
+      ],
+      "negativeCases": [
+        "duplicate mso-contentType PI",
+        "href argument to PI",
+        "wrong PI target",
+        "customXml/itemProps3.xml category",
+        "PI in required xl/worksheets/sheet1.xml",
+        "DTD/ENTITY declaration",
+        "xml:base external URL",
+        "XInclude external URL"
+      ],
+      "negativeCaseCount": 8,
+      "fullRepoTestsExecuted": false,
+      "status": "PASS_ISOLATED_SCOPED_TESTS"
+    },
+    "originals": [
+      {
+        "file": "lt01-a40.xlsx",
+        "source": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032061153&fileKind=0",
+        "originalSha256": "713e80b17e4ec612261c9bad91003eced6e960007ef90fd99a47c92e12afdd03",
+        "bytes": 58924,
+        "authenticatedJPSREChunks": 3,
+        "receivingSha256Verified": true,
+        "command": "cmd_78b9f8b9cc3d4725ad8c0fa06c4c",
+        "candidateParser": "SUCCESS",
+        "parsedSha256Matched": true,
+        "format": "xlsx",
+        "totalCells": 5044,
+        "sheets": [
+          {
+            "name": "季節調整値",
+            "part": "xl/worksheets/sheet1.xml",
+            "cells": 1780
+          },
+          {
+            "name": "原数値",
+            "part": "xl/worksheets/sheet2.xml",
+            "cells": 1780
+          },
+          {
+            "name": "季節指数",
+            "part": "xl/worksheets/sheet3.xml",
+            "cells": 1420
+          },
+          {
+            "name": "※注_Notes",
+            "part": "xl/worksheets/sheet4.xml",
+            "cells": 64
+          }
+        ],
+        "statisticalSemanticsVerified": false
+      },
+      {
+        "file": "lt01-a20.xlsx",
+        "source": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031831359&fileKind=0",
+        "originalSha256": "cd6897eab770ed535baee1edbf8559b1690ac4fb1145f40f053f7c7cf53a318a",
+        "bytes": 307065,
+        "authenticatedJPSREChunks": 6,
+        "receivingSha256Verified": true,
+        "command": "cmd_497ef9c7e8e647c5a20bd5880ee0",
+        "candidateParser": "SUCCESS",
+        "parsedSha256Matched": true,
+        "format": "xlsx",
+        "totalCells": 47044,
+        "sheets": [
+          {
+            "name": "季節調整値",
+            "part": "xl/worksheets/sheet1.xml",
+            "cells": 20120
+          },
+          {
+            "name": "原数値",
+            "part": "xl/worksheets/sheet2.xml",
+            "cells": 20777
+          },
+          {
+            "name": "原数値 (沖縄県除く1968-1972)",
+            "part": "xl/worksheets/sheet3.xml",
+            "cells": 2107
+          },
+          {
+            "name": "季節指数",
+            "part": "xl/worksheets/sheet4.xml",
+            "cells": 3959
+          },
+          {
+            "name": "※注_Notes",
+            "part": "xl/worksheets/sheet5.xml",
+            "cells": 81
+          }
+        ],
+        "statisticalSemanticsVerified": false
+      }
+    ],
+    "pythonReference": {
+      "exactMergedFile": "test/test_r272_optional_customxml.py",
+      "command": "python3 test/test_r272_optional_customxml.py",
+      "commandId": "cmd_25c07e9e253b47ad8a60ce404b97",
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "durationSeconds": 0.01,
+      "firstInvocation": "python3 -m unittest -v test/test_r272_optional_customxml.py",
+      "firstInvocationStatus": "FAILED_IMPORT_ERROR_DUE_TO_PYTHON_STANDARD_LIBRARY_TEST_MODULE_SHADOWING; corrected by executing file directly",
+      "acceptedResult": "3/3 PASS by direct execution",
+      "completePythonSuiteNotExecuted": true
+    }
+  },
+  "ownerArchiveIndex": {
+    "source": "JPSRE v20 owner archive, no new official file download",
+    "rechecks": [
+      {
+        "parent": "lt01-a40.xlsx",
+        "member": "customXml/item3.xml",
+        "memberSha256": "5efcaf9ad70d9c29f406ee438f8f428b021a881d2c5afff0e53b00b1f67ae51e",
+        "memberProvenanceSha256": "a6d18710b2ea0ee9ccd0dbc1cf9a87ebb5c7ad8c8581bd52a60f30ac30fbf0ce",
+        "tool": "verify_official_file(repairIndex=true)",
+        "state": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+        "index": "REPAIR_REQUIRED",
+        "error": "INDEX_REGISTRATION_FAILED",
+        "retryable": false,
+        "atJST": "2026-12-11T13:49:03.585+09:00"
+      },
+      {
+        "parent": "lt01-a20.xlsx",
+        "member": "customXml/item2.xml",
+        "memberSha256": "5efcaf9ad70d9c29f406ee438f8f428b021a881d2c5afff0e53b00b1f67ae51e",
+        "memberProvenanceSha256": "967746e3cb2def917d0a968b4c1f4dc71c047c5cd5716cf18d372f890f11f60e",
+        "tool": "verify_official_file(repairIndex=true)",
+        "state": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+        "index": "REPAIR_REQUIRED",
+        "error": "INDEX_REGISTRATION_FAILED",
+        "retryable": false,
+        "atJST": "2026-12-11T13:49:07.481+09:00"
+      }
+    ],
+    "previousChildIndexFailures": "6/7 from R272",
+    "repairSucceeded": 0,
+    "qualityState": "HOLD"
+  },
+  "liveService": {
+    "checkedAtJST": "2026-12-11T13:53:44.706+09:00",
+    "version": "v20",
+    "deployedId": "dpl_5UU7vNYtShwBez5gwR4dsQebMtXZ",
+    "parserRoute": "NODE_XLSX_WORKER",
+    "qualityState": "HOLD",
+    "productionDeploymentsThisRun": 0,
+    "productionEndpointFullOfficialSuccessfulAfterMerge": "NOT_TESTED; deployment unchanged"
+  },
+  "canonicalSource": {
+    "githubIssue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/40",
+    "updatedIssueComment": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/40#issuecomment-7610291871",
+    "initialAudit": "data/audits/R273_C02_ORIGINAL_SHA_EMPTY_OFFICE_PI_STAGING_20261211.json"
+  },
+  "researchCounters": {
+    "items": 109,
+    "provisionalRecords": 51243,
+    "numeric": 48622,
+    "markers": 2621,
+    "qaPass": 15,
+    "qaHold": 94,
+    "formalAdoption": 0,
+    "statisticalAnalysis": "STOPPED",
+    "statisticalCellsSemanticallyAccepted": 0,
+    "newDownloadsFromOfficialSite": 0,
+    "sourceBytesChanged": false
+  },
+  "unresolved": [
+    "GitHub Actions runner_id=0 with 0 steps on both merged branches; full repository security regression and Python3.14/Node22 matrix not certified.",
+    "Sandbox advertised node22 but node -v reported v24.24.0; must execute in proven Node22 before sign-off.",
+    "Live JPSRE deployment still unchanged; stored XLSX parse still previously failed in production; successful sandbox test not a production fix.",
+    "JPSRE owner archive index 6/7 child entries failed to register; 2 explicit repairIndex attempts now also failed.",
+    "Original a20 LOCAL_LANDLOCK failure may stem from route or isolated worker; candidate direct Node parse successful but not a fix of original route.",
+    "No C02-6 source-vintage denominators and official original numeric coordinate mapping certified for research."
+  ],
+  "next": [
+    "Fix Actions runner provisioning or provide evidenced Node22 isolated runtime; run full existing test suite with malicious source negatives.",
+    "Investigate child owner index registration failure with before/after record and recoveryId; return actionable diagnostics, avoid blind retries.",
+    "Correlate existing live LOCAL_LANDLOCK read path with successful authenticated byte transfer and direct Node parser; test secure fallback while preserving isolation.",
+    "Only after all security/rollback/quota gates, consolidate tested changes and deploy production once; re-run JPSRE owner original parse & research numeric vintage checks.",
+    "Preserve research 109-item register and formal STOPPED until explicit QA acceptance."
+  ]
+}

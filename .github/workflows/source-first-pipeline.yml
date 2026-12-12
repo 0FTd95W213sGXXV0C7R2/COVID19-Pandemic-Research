@@ -1,0 +1,79 @@
+name: Source-first integrated pre-analysis pipeline
+on:
+  workflow_dispatch:
+    inputs:
+      inject_failure:
+        type: boolean
+        description: Exercise persistence after an intentional failure
+        default: false
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - data/requests/run_r340.txt
+permissions:
+  contents: write
+concurrency:
+  group: source-first-pipeline-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  jpsre_catalog_probe:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142' && vars.JPSRE_CATALOG_OIDC_ENABLED == '1'
+    permissions:
+      id-token: write
+    uses: 0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/.github/workflows/jpsre-v20-oidc-probe.yml@14b8d202fb6e14d3df0bf7c4138cbb771d6ce272
+  run:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn libreoffice-calc poppler-utils
+      - run: python -m pip install openpyxl==3.1.5 pymupdf==1.26.7 pypdf==6.4.1 beautifulsoup4==4.14.3 lxml==6.0.2 xlrd==2.0.2 pdfplumber==0.11.8
+      - name: Run and publish checkpoints
+        env:
+          INJECT_FAILURE: ${{ inputs.inject_failure }}
+          SOURCE_FIRST_APPLY: '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --ff-only origin "$GITHUB_REF_NAME"
+          options=()
+          if [[ "$INJECT_FAILURE" == "true" ]] || grep -qx 'r376-failure-test' data/requests/run_r340.txt; then
+            options+=(--inject-failure)
+          fi
+          if grep -qx 'r383-runner-loss' data/requests/run_r340.txt; then
+            options+=(--runner-loss-drill)
+          fi
+          python scripts/source_first_orchestrator.py "${options[@]}"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: source-first-recovery
+          path: |
+            data/raw/source_first_trials/
+            data/audits/source_first/
+            data/provisional/source_first/
+          retention-days: 7
+
+  resume_after_runner_loss:
+    needs: run
+    if: always() && needs.run.result == 'failure' && github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - run: python -m pip install lxml==6.0.2
+      - name: Recover a published extraction checkpoint
+        env:
+          SOURCE_FIRST_APPLY: '1'
+        run: |
+          if ! grep -qx 'r383-runner-loss' data/requests/run_r340.txt; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/source_first_orchestrator.py --resume-extract

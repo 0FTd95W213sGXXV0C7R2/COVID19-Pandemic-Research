@@ -1,0 +1,92 @@
+{
+  "id": "R298",
+  "recorded_at_jst": "2026-12-11T18:04:11.039+09:00",
+  "created_at_jst": "2026-12-11T18:03:27.349+09:00",
+  "start_head": "585736f8aa14cbc7e2e6761a633f5b5ad6e1f311",
+  "source_manifest": {
+    "path": "data/audits/R297_COMBINED_CORPUS_MANIFEST.json",
+    "blob": "112931651233998b25ee69eacf4e19f6e0298287",
+    "base_rows": 52145,
+    "base_numeric": 49524,
+    "base_markers": 2621
+  },
+  "append": {
+    "path": "data/provisional/R298_A02_1_G4_CITY_REPRINT_2017_2018_576_HOLD.jsonl",
+    "blob": "5ca8249b23614394cb9631ea0a9fbc404572a983",
+    "rows": 576,
+    "numeric": 569,
+    "markers": 7,
+    "distinct_geographic_year_units": 144,
+    "unique_coordinates": 576,
+    "readback_verified": true
+  },
+  "source_table": [
+    {
+      "year": 2017,
+      "path": "data/raw/research/r143/G4_2017.csv",
+      "git_blob": "8ff51aa0b454595ff4481a3c9e0ad1c2506b3da5",
+      "prior_official_original_sha256": "31b7594b279410ac18a030adde6cd8a8875fecf7e34f86185bd6ea84fa53a473",
+      "statInfId": "000031781150"
+    },
+    {
+      "year": 2018,
+      "path": "data/raw/research/r143/G4_2018.csv",
+      "git_blob": "7c35309d5d42a73a22488163c9af760d152737dc",
+      "prior_official_original_sha256": "acc77ed2b8eb0afc5e65aaccd56bb4f0e13aa83fca746952b2c63b13106e48e4",
+      "statInfId": "000031865589"
+    }
+  ],
+  "years": {
+    "2017": {
+      "groups": {
+        "designated_special_wards_reprint": 21,
+        "core_city_reprint": 48
+      },
+      "numeric": 272,
+      "markers": 4
+    },
+    "2018": {
+      "groups": {
+        "designated_special_wards_reprint": 21,
+        "core_city_reprint": 54
+      },
+      "numeric": 297,
+      "markers": 3
+    }
+  },
+  "checks": {
+    "full_source_city_cells_parsed": 576,
+    "non_numeric_original_markers": 7,
+    "unexpected_marker": 0,
+    "year_location_category_duplicates": 0,
+    "archived_text_sha_git_blob_matches": 2,
+    "matched_existing_R201_2017_2018_city_coordinates": 0,
+    "post_R201_52_files_A02_1_matches": 0,
+    "source_2017_2018_city_rows_category_sum_when_all_numeric": 140,
+    "source_2017_2018_city_rows_medical_support_subset_checks": 141,
+    "other_new_R296_nationwide_same_geography_overlap": 0,
+    "other_new_R297_prefecture_same_geography_overlap": 0,
+    "new_independent_official_byte_audit": 0
+  },
+  "combined": {
+    "rows": 52721,
+    "numeric": 50093,
+    "markers": 2628
+  },
+  "quality": {
+    "items": 109,
+    "pass": 15,
+    "hold": 94,
+    "formally_adopted": 0,
+    "analysis": "STOPPED"
+  },
+  "limitations": [
+    "The 2017/2018 full official publisher original bytes were not newly retrieved or independently hashed; SHA256 values inherited from R143/R297 prior evidence, Git text compared directly.",
+    "City/ward categories are geographic reprints of prefectural counts; never sum with prefecture or nationwide records.",
+    "Regional medical support hospital category is a non-additive subset of general hospital category.",
+    "Seven published ・ markers retained verbatim; no imputation to zero.",
+    "The 2018 Hiroshima flood nonreporting coverage caveat remains.",
+    "No city code assigned without official code crosswalk. Other years 2019–2024 city rows are not covered.",
+    "No formal adoption, statistical modeling or thesis writing."
+  ]
+}

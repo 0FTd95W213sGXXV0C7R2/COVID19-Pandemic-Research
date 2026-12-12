@@ -1,0 +1,114 @@
+{
+  "id": "R279",
+  "recordedAtJST": "2026-12-11T16:00:00+09:00",
+  "recordedAtPrecision": "minute; session local timestamp not independently refreshed",
+  "scope": "GitHub-only independent readback and audit; no new Node execution, production calls, or deployment",
+  "sourceResearch": {
+    "repo": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+    "branch": "research/acquisition-qa-r142",
+    "headAtCheck": "37ddf65f1a1fdefe96a67ab5102aeaa6114d9cac",
+    "priorAudit": "data/audits/R278_FINAL_HEAD_OWNER_INDEX_XLSX_UNIFIED_TEST_AND_LIVE_GAP_20261211.json"
+  },
+  "sourceEngine": {
+    "repo": "0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+    "branch": "research/r275-owner-index-v2-overflow-20261211",
+    "head": "8c843032e7e19ce23ecdda8a77f41ffd080f8c26867a246a99ca81b1dcc6f4c9",
+    "indexSourceBlob": "ba96735c1c5a675f201d7781bed9562c4f07b309da7e8a6f59e8b89f9520560c",
+    "pr43": {
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "base": "fix/v20-xlsx-xml-m11-20261207",
+      "baseHead": "46f814700a99dec439d95d31f5b25a23d9593dbf3f8638d78a0c9433ae0d7552"
+    }
+  },
+  "revalidatedR278": {
+    "fiveTestFiles": {
+      "passed": 26,
+      "failed": 0
+    },
+    "sevenTestFiles": {
+      "passed": 36,
+      "failed": 0
+    },
+    "node": "22.16.0",
+    "kind": "PRIOR_AUDIT_READBACK_NOT_R279_NEW_TEST",
+    "entireSuiteCertified": false,
+    "githubCICertified": false
+  },
+  "CI": {
+    "workflowState": "active",
+    "workflow": "Test .github/workflows/test.yml",
+    "declaredRunner": "ubuntu-latest",
+    "runs": [
+      {
+        "runId": 48728966972,
+        "head": "8c843032e7e19ce23ecdda8a77f41ffd080f8c26867a246a99ca81b1dcc6f4c9",
+        "jobId": 149793335660,
+        "runnerId": 0,
+        "steps": 0,
+        "status": "completed",
+        "conclusion": "failure",
+        "startedAtUTC": "2026-12-11T06:31:22Z",
+        "endedAtUTC": "2026-12-11T06:31:24Z"
+      },
+      {
+        "runId": 48730749782,
+        "head": "5dff4764e75873ac18feb75f40ed1bbcfd90aee8cafe9f27f788352e177e2a33",
+        "jobId": 149799213074,
+        "runnerId": 0,
+        "steps": 0,
+        "status": "completed",
+        "conclusion": "failure",
+        "startedAtUTC": "2026-12-11T06:45:01Z",
+        "endedAtUTC": "2026-12-11T06:45:03Z"
+      }
+    ],
+    "logFetch": "BlobNotFound (404) for job 149793335660",
+    "rootCause": "UNKNOWN; zero-step runner allocation/provisioning-like failure, not a demonstrated test assertion failure",
+    "evidence": [
+      "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/48728966972",
+      "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/48730749782"
+    ]
+  },
+  "ownerIndex": {
+    "sourceV2": {
+      "v1LimitBytes": 64000,
+      "v2ShardLimitBytes": 60000,
+      "maxV2Shards": 8,
+      "readAllShardsAndGapFailClosed": true,
+      "oversizeFailClosed": true,
+      "legacyV1NoWrites": true,
+      "source": "lib/v20-owner-original-index.mjs"
+    },
+    "production": {
+      "fromPriorR278": "existing originals lt01-a20.xlsx and lt01-a40.xlsx verified as stored with provenance but absent from complete 109-entry registered-owner search",
+      "liveProductionCallThisRound": false,
+      "indexRegistrationRootCause": "UNKNOWN",
+      "actualV1SerializedSize": "UNKNOWN",
+      "productionSourceUID": "a3c44167432053a9e00467db6bcb9fd98fdc3",
+      "deployedOwnerIndexSourceRead": "R277 supplemental DOT truncated 1500-byte prefix; not exact full match with proposed source",
+      "rollbackSafety": "V1-only rollback unsafe after V2 writes; requires V2-compatible read-only gate"
+    }
+  },
+  "researchCounters": {
+    "items": 109,
+    "provisionalRecords": 51243,
+    "numericRows": 48622,
+    "markerRows": 2621,
+    "itemQAPass": 15,
+    "itemQAHold": 94,
+    "formalAdoption": 0,
+    "analysis": "STOPPED"
+  },
+  "newCodeCommits": 0,
+  "productionDeployments": 0,
+  "researchSourceMutations": 0,
+  "recommendations": [
+    "Investigate CI platform check-suite annotation/runner allocation; rerun on unchanged SHA only if separate evidence supports it",
+    "Read full production deployed owner-index source and bounded non-secret actual error classification/serialized size without mutating live records",
+    "Exercise actual durable test adapter mixed V1/V2 and owner-scoped rollback; compare real production owner index UID",
+    "Do not merge PR43 or deploy until live storage, security, full-suite and rollback gates pass"
+  ],
+  "status": "HOLD_GITHUB_CI_ZERO_STEP_AND_LIVE_INDEX_CAUSE_UNRESOLVED"
+}

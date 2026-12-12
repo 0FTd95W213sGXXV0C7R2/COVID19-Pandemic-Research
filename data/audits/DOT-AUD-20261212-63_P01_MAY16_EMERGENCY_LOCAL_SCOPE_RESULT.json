@@ -1,0 +1,72 @@
+{
+  "id": "DOT-AUD-20261212-63",
+  "timeJST": "2026-12-12T08:30:05.762+09:00",
+  "planCommit": "b39a3a2fe806e0315d17398eab041a6b58807b4e",
+  "inputCommit": "aa11b99bed26f8ac53a109595d16125ae6009099",
+  "inputBlob": "2af3c9b2250d423529b4892d55686466c88dcd8a",
+  "scope": "2021-05-16緊急事態の開始群3県中、未照合の岡山・広島2県。国の開始日と全県指定をV7と比較し、地方の初期事業者措置はV7にない補足。",
+  "N": 2,
+  "k": 2,
+  "coverage": 1,
+  "compared": 2,
+  "match": 2,
+  "mismatch": 0,
+  "indeterminate": 0,
+  "cumulative": {
+    "localInitialDirect": 17,
+    "localTransitions": 16,
+    "nationalStart": 177,
+    "nationalEnd": 177
+  },
+  "excluded": {
+    "P055": "DOT-AUD-20261212-60（移行時の北海道緊急措置当初条件を再利用、今回の新規件数にも初版累積にも二重計上しない）"
+  },
+  "result": [
+    {
+      "id": "P067",
+      "name": "岡山県",
+      "governmentDecision": "2021-05-14",
+      "initial": [
+        "2021-05-16",
+        "2021-05-31"
+      ],
+      "geo": "県全域",
+      "rule": "特措法45条2項。酒類（店内持込を含む）又はカラオケ提供を続ける対象店は休業。取りやめた場合を含め、通常20時を超えて営業する店舗は05–20。マスク会食等の要請と業種別ガイドライン遵守（24条9項）を区別。",
+      "scope": "飲食店・喫茶店、飲食店営業許可のある接待を伴う施設、結婚式場。宅配・持帰り除外。夜間長時間滞在のネットカフェ等は時短の対象外だが酒類・カラオケ停止等の対象。",
+      "before": "5/14–15は岡山・倉敷両市全域などの地域別要請。県全域の緊急事態の開始日にはしない。",
+      "sources": [
+        "https://www.mhlw.go.jp/content/10900000/000781668.pdf#page=1",
+        "https://www.pref.okayama.jp/uploaded/attachment/328673.pdf#page=2",
+        "https://www.pref.okayama.jp/uploaded/attachment/363740.pdf#page=77"
+      ]
+    },
+    {
+      "id": "P069",
+      "name": "広島県",
+      "governmentDecision": "2021-05-14",
+      "prefecturalOperationalDecision": "2021-05-15",
+      "geo": "県全域",
+      "initial": [
+        "2021-05-16",
+        "2021-05-31"
+      ],
+      "rule": "酒類（持込を含む）又はカラオケを提供する飲食店等は原則休業、いずれも停止する場合は05–20。その他の対象店も05–20。県決定は施設使用制限を24条9項・45条2項の枠として整理し、大規模施設への要請を24条9項と特記。全事業者への文言を一律に個別45条2項命令と扱わない。",
+      "before": "広島市中心部の酒類提供飲食店は5/12–15に別要請で05–20、酒類11–19。5/16以降の休業・非提供の条件と結合しない。",
+      "revisionBoundary": "5/15版の6/1は短縮要請を予定。後続の県資料では6/1にも5/16以降の休業又は酒類・カラオケ停止＋05–20を継続。協力金第1期の6/1までと準備猶予5/19を国指定期間・開始日と区別する。6/2以降の確認は後続枠。",
+      "sources": [
+        "https://www.mhlw.go.jp/content/10900000/000781668.pdf#page=1",
+        "https://www.pref.hiroshima.lg.jp/site/bousaisaigaijouhou/20210515.html",
+        "https://www.pref.hiroshima.lg.jp/uploaded/attachment/436983.pdf#page=3",
+        "https://www.pref.hiroshima.lg.jp/uploaded/attachment/436983.pdf#page=7",
+        "https://www.pref.hiroshima.lg.jp/uploaded/attachment/438597.pdf#page=7"
+      ]
+    }
+  ],
+  "operations": "H05-5のJPSRE既存索引登録失敗を問題台帳と証拠で確認。公開CSVとの原本ハッシュ一致とは別。関連PR43は同一head d7c20b1のdraftで、今回時点で本番解除の証拠なし。所有者ジョブの新規作成や再取得・配備なし。",
+  "limitations": [
+    "時刻はJST・24時間制。V7の県指定を個別店舗の遵守・適用実績に置き換えない。",
+    "6月の全期間、広島の店舗別の個別45条2項要請や命令の履歴は今回の対象外。",
+    "既存V7・研究HOLD・採用・分析ゲートを変更しない。"
+  ],
+  "next": "5/16開始の重点措置3県（P126熊本、P128石川、P134群馬）の地方区域・時短・酒類・法条を事前固定して照合。その後、岡山・広島の6月延長と終了後を別軸で検証。"
+}

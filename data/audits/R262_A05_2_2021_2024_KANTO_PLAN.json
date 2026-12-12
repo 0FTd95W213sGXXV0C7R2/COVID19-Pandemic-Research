@@ -1,0 +1,56 @@
+{
+  "id": "R262",
+  "recorded_at_jst": "2026-12-10T22:54:27+09:00",
+  "actor": "research_chat",
+  "start_head": "60268c78714c1d20619445bb72bce7e576ed9266",
+  "goal": "A05-2 2021-2024 prefecture age-sex total population four-area official API normalization; no repeat of 2017-2020 Dot audit",
+  "source": "https://www.e-stat.go.jp/dbview?sid=0003448237",
+  "table": "0003448237",
+  "official_series": "2020 Census baseline yearly published October 1 estimates",
+  "areas": {
+    "11000": "埼玉県",
+    "12000": "千葉県",
+    "13000": "東京都",
+    "14000": "神奈川県"
+  },
+  "time_codes": {
+    "1301": 2021,
+    "1701": 2022,
+    "1801": 2023,
+    "1901": 2024
+  },
+  "conditions": {
+    "cdCat03": "001",
+    "cdArea": "one exact prefecture code per request",
+    "cdTime": "1301,1701,1801,1901",
+    "limit": "300"
+  },
+  "axes": {
+    "sex": "cat01: 000/001/002",
+    "age": "cat02: 19 classes including total",
+    "population": "cat03:001 total population",
+    "tab": "001 thousand persons"
+  },
+  "expected": {
+    "regions": 4,
+    "years": 4,
+    "sexes": 3,
+    "age_groups": 19,
+    "coordinates": 912,
+    "per_area": 228
+  },
+  "checks": [
+    "Each area page TOTAL_NUMBER=228 and source status 0",
+    "All 912 distinct keys (area/year/sex/age), numeric, unit 千人, fixed codes; exact 4x4x3x19 Cartesian coverage",
+    "Original API response preserved per area and lineage to all normalized records",
+    "Baseline overlap with already-saved R145 population totals is documented, not double counted",
+    "Research corpus count unchanged until cross-corpus distinct-key verification; all QA/adoption remains HOLD"
+  ],
+  "risk_and_scope": [
+    "R145 existing national/prefecture total values might duplicate by meaning; retain as separate provenance",
+    "DOT-AUD-34 checks structure but has zero numerical checks; do not imply independent audit",
+    "Prior official 2021-2024 XLSX source already stored by Dot; do not redownload",
+    "No population-group mixing, no casual replacement by 2020 adjusted or Japanese-only data"
+  ],
+  "review_gate": "API coherence test only; independent original XLSX check and semantic dedup required prior to acceptance"
+}

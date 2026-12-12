@@ -1,0 +1,95 @@
+{
+  "id": "DOT-AUD-20261211-14",
+  "head": "e48f75d78d670513a72b485b5b84ab2603e8ee60",
+  "startJst": "2026-12-11T06:30:11.717+09:00",
+  "path": "data/metadata/a04/gmis_2023_official_notice_review_20261130.json",
+  "blob": "f02d104cb3ea1f1cdc0aced9b8aecd61ab4a5cfd",
+  "N": 6,
+  "k": 6,
+  "rate": 1,
+  "method": "A04-1/3に影響する2023年秋の文書主張を全数目的監査。施設数、座標値、版履歴と因果は分離。",
+  "claims": [
+    "通知日2023-09-15",
+    "別の日次・週次調査項目変更2023-10-02",
+    "システム改修2023-10-01",
+    "病床見える化は特定の対象施設に月1回継続",
+    "公式掲載一覧上の2023-09-06実績",
+    "公式掲載一覧上の2023-11-01実績"
+  ],
+  "officialSources": [
+    "https://www.mhlw.go.jp/content/001162079.pdf",
+    "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00335.html"
+  ],
+  "planCommit": "1dd88d7ac04f73a2625180ae7973cd45342b6e81",
+  "endedJst": "2026-12-11T06:30:52.874+09:00",
+  "sourceMeasures": [
+    {
+      "status": "MATCH",
+      "source": "https://www.mhlw.go.jp/content/001162079.pdf#page=1",
+      "observed": "令和5年9月15日付",
+      "claim": "通知日2023-09-15"
+    },
+    {
+      "status": "MATCH",
+      "source": "https://www.mhlw.go.jp/content/001162079.pdf#page=1",
+      "observed": "改修後の日次・週次調査を令和5年10月2日から実施",
+      "claim": "別の日次・週次調査項目変更2023-10-02"
+    },
+    {
+      "status": "MATCH",
+      "source": "https://www.mhlw.go.jp/content/001162079.pdf#page=2",
+      "observed": "10月1日21:00～24:00改修予定、同時間帯は見える化画面も更新されないとの記載。実施ログではない。",
+      "claim": "システム改修2023-10-01"
+    },
+    {
+      "status": "MATCH",
+      "source": "https://www.mhlw.go.jp/content/001162079.pdf#page=2",
+      "observed": "都道府県計画上の確保病床を持つ医療機関、確保・即応・入院中の3指標。原則毎月第1水曜日時点、同月中下旬公表、変更可能。",
+      "claim": "病床見える化は特定の対象施設に月1回継続"
+    },
+    {
+      "status": "MATCH",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00335.html",
+      "observed": "9月6日実績日",
+      "csv": "https://www.mhlw.go.jp/content/001170005.csv",
+      "claim": "公式掲載一覧上の2023-09-06実績"
+    },
+    {
+      "status": "LABEL_MISMATCH_DATE_MATCH",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00335.html",
+      "observed": "11月1日実施日（実績日でない）",
+      "csv": "https://www.mhlw.go.jp/content/001183713.csv",
+      "claim": "公式掲載一覧上の2023-11-01実績"
+    }
+  ],
+  "counts": {
+    "dateOrContentMatch": 6,
+    "fullMatch": 5,
+    "terminologyMismatch": 1,
+    "indeterminate": 0,
+    "checked": 6,
+    "rate": 1
+  },
+  "normalizedComparisonMetadata": {
+    "source": "既往記録の施設数、未再集計",
+    "september": 3195,
+    "november": 2215,
+    "common": 2175,
+    "septemberOnly": 1020,
+    "novemberOnly": 40,
+    "net": -980,
+    "netPercent": -30.67,
+    "gapDays": 56
+  },
+  "supplemental": {
+    "noOctoberLink": "閲覧した公表一覧では9/6の次が11/1。10月版の不存在・未報告・ゼロとは判定しない。",
+    "policyRevision": "https://kouseikyoku.mhlw.go.jp/shikoku/iryo_shido/000292580.pdf#page=15",
+    "planInterim": "https://www.mhlw.go.jp/content/001156540.pdf#page=1",
+    "mechanism": "10月から重症・中等症Ⅱ等への重点化と計画書確認が別通知に記載。個別施設の除外・閉院・報告停止や純減の原因は通知から判定不能。",
+    "analyticGate": "確保病床数、即応病床数、入院中患者は別。全国すべての病院・全国実入院患者総数・1日当たり新規入院数はこれらの公表範囲から保証されない。共通施設のみ集計しても指標定義・報告時点の連続性を別途確認する。"
+  },
+  "pdfSha": "未確認。通知本文をWeb照合、画像取得は不可。",
+  "csvRows": "監査外。WebでCSV本文未取得、404とは判定しない。既存原本を次回に優先。",
+  "hold": "unchanged",
+  "next": "通知6主張を再照合せず、索引から特定した2原本の既存保存版を使い、必要なら施設キー・日付・報告フラグを比較。9→11月の未収録施設の原因は直接の母集団リストがある場合のみ特定。"
+}

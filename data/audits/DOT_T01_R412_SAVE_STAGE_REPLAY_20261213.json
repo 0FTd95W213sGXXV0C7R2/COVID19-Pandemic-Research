@@ -1,0 +1,87 @@
+{
+  "recorded_at_jst": "2026-12-13T00:02:02.562+09:00",
+  "initial_research_head": "3122f73925b3356e74175c924ad4a3adbc5443a2",
+  "issue": "T01/R412",
+  "production_deployment_under_review": "dpl_5UU7vNYtShwBez5gwR4dsQebMtXZ",
+  "baseline_archive": {
+    "repository": "0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+    "commit": "b352e8c913fcf62037ef6abfdf632b82e61ec3b7cd5f5b07546376fab52e140f",
+    "path": "release/v20-stat-mcp-production-20261209-source.zip",
+    "bytes": 249837,
+    "sha256": "0a7d8d4a519cc201a4df2863f9ffa8eb66496dce5083beb56e4621284e68eb02",
+    "method": "retrieve binary from Git, verify SHA-256 locally, run its actual archived worker, collector, archive adapter and object-store modules"
+  },
+  "production_record": {
+    "recorded_at_jst": "2026-12-12T23:33:47.543+09:00",
+    "checkpoint_commit": "5e2cdf2c16f5702637c5b3acd79212a87bf68d1e",
+    "checkpoint_path": "data/audits/R412_H01_2_MONTHLY_CHECKPOINT.json",
+    "actual_owner_get": {
+      "state": "PAUSED",
+      "revision": 56,
+      "reason": "save_failed",
+      "rows": 11000,
+      "total": 14976,
+      "next": 11001,
+      "complete": false
+    },
+    "actual_page_11_read_error": "STAT_ARCHIVE_NOT_VERIFIED",
+    "source_diagnosis": "candidate collect-pages.mjs L45–47 separates save_failed (savePage) from checkpoint_failed (persistCheckpoint). persistent-collector.mjs L16–32 makes savePage cover raw validation, immutable write, stored bytes readback and semantics; substage not disclosed.",
+    "next": "No resume/refetch of the fallback-complete scope. Check sanitized stage-specific diagnostics or isolated fault injection before any production change."
+  },
+  "fixture": {
+    "kind": "synthetic e-Stat-compatible responses and isolated in-memory provider transport and checkpoint adapter",
+    "rows": 14976,
+    "full_page_rows": 1000,
+    "expected_pages": 15,
+    "injected_boundary": 11001
+  },
+  "tests": [
+    [
+      "baseline",
+      "COMPLETE"
+    ],
+    [
+      "write-denied",
+      "save_failed"
+    ],
+    [
+      "write-timeout",
+      "save_failed"
+    ],
+    [
+      "first-read-denied",
+      "save_failed"
+    ],
+    [
+      "second-read-corrupt",
+      "save_failed"
+    ],
+    [
+      "checkpoint-conflict",
+      "checkpoint_failed"
+    ]
+  ],
+  "all_checks": {
+    "baseline_complete": true,
+    "prior_cursor_preserved_on_all_failures": 11001,
+    "archived_read_before_complete_refused": true,
+    "resume_requests_only_unchecked_pages": true,
+    "post_complete_page_read_causes_no_upstream_fetch": true,
+    "complete_rows": 14976,
+    "distinct_raw_pages": 15
+  },
+  "result": {
+    "passed": 6,
+    "failed": 0,
+    "node": "24.24.0",
+    "test_path": "scripts/research_management/dot-r412-save-stage.test.mjs",
+    "test_sha256": "65b7a8bff19a3c73b6ae067e6a8cc18df7b9afe31eebd27d11614eb6b55ee534",
+    "command": "JPSRE_RELEASE_DIR=/path/to/extracted-verified-release node --test scripts/research_management/dot-r412-save-stage.test.mjs"
+  },
+  "conclusion": "R412 save_failed is consistent with both write-side and post-write/egress failures. Checkpoint conflict produces checkpoint_failed instead on archived production source. No finding about actual quota or provider root cause. Not a live reproduction of any injected cause.",
+  "next": "Only correlate a sanitized, provider-side operation result already recorded for the incident, or evaluate a bounded diagnostic that emits fixed stage/error codes and does not modify access, quotas or saved objects. No automatic retry on a denied quota/egress, and no refetch of the fallback-complete scope.",
+  "production_changed": false,
+  "billing_changed": false,
+  "new_acquisition": false,
+  "qa": "HOLD_UNCHANGED"
+}
