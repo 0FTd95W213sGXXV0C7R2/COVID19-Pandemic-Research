@@ -25,3 +25,7 @@
 
 ## 追加回帰（2026-12-12T19:36:33.437+09:00 JST）
 Node 24の隔離環境で、公開本番配備ソースと候補を同一条件で比較。基準30件中26 PASS・2 FAIL・2 SKIP、候補49件中45 PASS・2 FAIL・2 SKIP。失敗2件は両版同じテスト・同じ期待値差（XLS/原本経路の DOWNLOADED と PARSED の差、OAuth追加ツール48件と既存期待47件）。新規OIDC受入19件は全件合格。全体合格とみなさず、実環境試験・本番配備は見送り。
+
+
+## クライアントの追加試験（2026-12-12T20:00:59.578+09:00）
+[試験コード](../scripts/test_jpsre_actions_probe_offline.py)、[証拠](../data/audits/DOT_JPSRE_ACTIONS_PROBE_OFFLINE_20261212.json)。固定SHAのプローブYAMLを対象に `python3 scripts/test_jpsre_actions_probe_offline.py PATH_TO_PINNED_WORKFLOW.yml`。11件合格。既存実行の本体success、プローブskippedをActionsで確認済み。実トークンによる接続は未試験。
