@@ -1112,3 +1112,8 @@
 ### 2026-12-13T07:31:05.781+09:00（Dot／DOT-AUD-20261213-104）
 - [事前計画](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/07a28dcd77946b2f27d8e3b18077c611ca0dc125/data/audits/DOT-AUD-20261213-104_P01_JUNE_LOCAL_TRANSITIONS_PLAN.json)／[原典・判断・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/5d3bf03fb2d7f7125c8764017f12ec84df9eba0c/data/audits/DOT-AUD-20261213-104_P01_JUNE_LOCAL_TRANSITIONS_RESULT.json)。地方の4境界を目的全数（100%）で確認。確定4、矛盾0、判定不能0。地方累計68→72、国指定の開始・終了各177は不変。新規原本4点の保存と独立SHA読戻し一致、4点は取得時SHAのみ。既存の知事資料の固定版は別記。
 - 宮崎は5/16・5/30とも医療緊急警報を延長し、6/6から医療警報。卓4人・2時間の緩和は認証店だけ。福島は6/13に子ども重点から基本対策、県民向け一律卓4人を認定店利用推奨へ変更。学校・事業者の条件は別記。HOLD・採否・分析変更なし。
+
+
+### 2026-12-13T08:03:44.517+09:00／DOT-AUD-20261213-105（P01-6/7/10・宮崎県）
+- 高リスク目的全数4/4（100%、無作為集計外）。境界一致4、矛盾0、判定不能0、終期と解除初日の表現差1。地方固有72→76、重複0。国指定開始・終了各177/177、研究QA・採否・HOLDは変更なし。
+- 6/19警報最終日・6/20警報なし初日、6/28の2圏域引上げ、7/7医療警報、7/12医療緊急警報。警報なし→非認証店のみ1卓4人以下・2時間以内へ→一般要件維持と高リスク層等の追加要請を区別。6/28全域色は履歴から復元、同日の全域地図未確認。原本3件＋読戻しSHA-256一致、残6件は直接取得ハッシュのみ（1件は前回と同一）。[原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/ffbd719da02c8e7c21b11cfdac53f17148c1b055/data/audits/DOT-AUD-20261213-105_P01_MIYAZAKI_JUN_JUL_RESULT.json)。事前計画 `567d19dac430045afc9415dfef7469e52a424348`、原本 `b52dba37968a496a63df47007af52c5a944556e9`、結果SHA-256 `cc73c26c129c93b1d5eedfa655303ba35baa4445258ce917daf74bf15dcbc3ab`。

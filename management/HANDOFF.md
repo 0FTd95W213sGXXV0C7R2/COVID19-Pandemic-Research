@@ -2026,3 +2026,8 @@ QA PASS全項目を正式採用扱いとするユーザー指示を[運用規程
 
 ### 2026-12-13T07:31:05.781+09:00（Dot／DOT-AUD-20261213-104）
 - [原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/5d3bf03fb2d7f7125c8764017f12ec84df9eba0c/data/audits/DOT-AUD-20261213-104_P01_JUNE_LOCAL_TRANSITIONS_RESULT.json)。開始HEAD `a86444d6663b592752345c4bd61c3ce1bfd1f08e`。宮崎の二度の延長と6/6切替、福島6/13後継を確認。次回は新規JPSRE障害を優先、P01継続時は宮崎6/19→20・7月再発令と各区域の適用を事前固定。延長の予定日・実施日・認証例外は別欄で保持。研究分析・本番変更なし。
+
+
+### 2026-12-13T08:03:44.517+09:00（Dot／DOT-AUD-20261213-105）
+- 開始HEAD `157c6d3b53c7730b2feb629eb6f720772c096725`。宮崎県の警報・地域切替4/4、地方72→76。6/19最終日と6/20警報なし初日を分け、非認証店数値の再適用と7/12の追加要請を分離。原本3件を保存・別読込SHA照合。[原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/ffbd719da02c8e7c21b11cfdac53f17148c1b055/data/audits/DOT-AUD-20261213-105_P01_MIYAZAKI_JUN_JUL_RESULT.json)。国指定・研究HOLD・本番変更なし。
+- 次回：最新HEADで新規または進展可能なJPSRE P0を確認。安定時は2022/7/13–14の宮崎県の個別圏域変更と7/12からの追加要請を区別し、8/4国BA.5指定と8/11県宣言の境界を監査済みか確認してから次の高リスク範囲を固定。並行班の成果と重複なら未監査の福島7月の政策境界へ。

@@ -894,3 +894,7 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 
 ### 2026-12-13T06:03:30.678+09:00（Dot／DOT-AUD-20261213-101）
 - **DOT-P01-MIE-INDEX-DAY-01（READY_FOR_VALIDATION）**：三重県3/4決定資料の検索抜粋は初回期限2/3。公式同URLの直接取得PDF p.16は文字抽出・描画とも2/13、3/7県教育通知p.1と初回資料も2/13。抽出表示差の原因は未確認。索引値で10日短くなる可能性があるため、2/13を採用候補に固定した。県PDFや現行国境界の誤りではない。研究側の派生資料確認待ち。[原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/7b8894a3dbd14365fa1372bf85481e9bfa160302/data/audits/DOT-AUD-20261213-101_P01_MAR7_REST_RESULT.json)。
+
+
+### 2026-12-13T08:03:44.517+09:00（Dot／DOT-P01-MIYAZAKI-JUNE-END-01、READY_FOR_VALIDATION）
+- 県の確定記録は6/19を医療警報最終日、6/20を終了翌日とする。都城市長7/4説明の6/20「解除」は終了後の切替日として区別し、6/20まで警報継続とは扱わない。発表・終了・新状態初日を分けないと、地方警報と非認証店向け数値要請の該当期間を1日過大にし得る。県議会答弁・県事後報告・市説明・後継会食条件で確認し、派生候補に別欄で固定。公式記録または現行系列の実値誤りと断定せず、研究側派生系列での反映確認待ち。[原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/ffbd719da02c8e7c21b11cfdac53f17148c1b055/data/audits/DOT-AUD-20261213-105_P01_MIYAZAKI_JUN_JUL_RESULT.json)。国指定・採否HOLDは変更なし。
