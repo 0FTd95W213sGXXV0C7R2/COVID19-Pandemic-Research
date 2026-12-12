@@ -1904,3 +1904,8 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 ### R414 地域合計差追補（2026-12-12T23:09:33.792+09:00、研究管理ChatGPT）
 - 原典 e-Stat `0003411654` を追加取得。全国計と47県合計の差8年分は住所地外国＋不詳の死亡数と全8年一致し、R414の男女計の差異を統計上説明できた。[原典](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/8e8a1683688f00e892693eff1e35d6b0b46f6c57/data/raw/research/r414/H01-2-annual-foreign-unknown-official.json)、[8年監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/e5aa095d520fc1f998b3d8a69757de7f1b8ec071/data/audits/R414_H01_2_NATIONAL_PREFECTURE_GAP_RESOLVED.json)。保存後読み戻し一致。
 - この整合確認で死因別・年齢別月次の未取得や原HTTPバイト検証の未完は解消しない。H01-2 QA HOLD、正式採用0、分析なし。次に対象の死因分類・年齢階級・版を検討し必要分のみ取得する。
+
+### R415 H01-2 保存原表の範囲確認・8年差分再計算（2026-12-12T23:12:00+09:00、ChatGPT）
+- R414構造QA 14,976座標の重複0・欠落0・月計/年計整合、および年次独立照合1,128/1,128は固定された既存成果として再利用（新規全件原値再照合ではない）。保存済みe-Stat `0003411654`の16座標（2017～2024年×外国・不詳）の原値とR414全国差を再計算し、8/8年一致、差異0。
+- 重要な範囲制限：当該公式表は男女合計のみで、男女別外国・不詳の一次原表を含まない。R414性別別差24件の個別原典照合は未実施。v19/v20間の独立した原応答横断比較とHTTP実バイト独立SHAも未実施。
+- [R415監査](../data/audits/R415_H01_2_ANNUAL_FOREIGN_UNKNOWN_SCOPE_GATE.json)（固定コミット `8d7aecbd5efcd8ca3b4bb43db900e49c16bc4b78`、blob `01d5229ead07725e1b553945ee059160215094f1`）、保存後読み戻し確認。H01-2項目QA HOLD、全体PASS18/HOLD91、正式採用0、分析未実施。次は要求する死因・年齢別月次の必要軸と既存原本範囲を確定し、欠けた原本だけ取得。性別別外国・不詳については必要性と公的独立表の存在を先に確認。既存14,976座標は再取得しない。
