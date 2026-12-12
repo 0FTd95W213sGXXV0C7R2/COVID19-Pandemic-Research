@@ -1,0 +1,93 @@
+{
+  "recorded_at_jst": "2026-12-12T20:32:07.572+09:00",
+  "reviewed_revision": "58bdbef",
+  "review_type": "independent saved-ledger/proof and GitHub Actions job-status audit; no full raw PDF rendering or SHA rehash",
+  "sources": {
+    "execution": {
+      "path": "data/audits/R388_EXECUTION_ACCEPTANCE.json",
+      "git_blob_sha": "0ecd36735600e57dc120fc7e5e1b9665531cc378"
+    },
+    "ledger": {
+      "path": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+      "git_blob_sha": "6a38b02c9c5703a3fb81e01b0c737867c3b91889"
+    },
+    "c05_9_proof": {
+      "path": "data/audits/R388_C05_9_OFFICIAL_PDF_PROOF.json",
+      "git_blob_sha": "b61f3ff96efd0ae2dd80e6ff737d91abacb38849"
+    },
+    "c05_8_receipt": {
+      "path": "data/audits/R388_C05_8_RECEIPT_READBACK.json",
+      "git_blob_sha": "21e4ce12b407c8f795f7cc6b2258df4530124704"
+    },
+    "five_scope": {
+      "path": "data/audits/R388_REUSED_FIVE_SCOPE_CHECK.json",
+      "git_blob_sha": "9c63e4b8078cd489f5470730b37433dcb8273ede"
+    },
+    "catalogs": {
+      "path": "data/audits/R388_OFFICIAL_CATALOG_LOOKUP.json",
+      "git_blob_sha": "3075cc0f0dc2124e99a131e845559906993a527d"
+    },
+    "ocr": {
+      "path": "data/audits/R388_OCR_RESIDUAL_RECHECK.json",
+      "git_blob_sha": "ad8aa1b646f5cef1535e74a4d682d58bd8fb541a"
+    },
+    "xls": {
+      "path": "data/audits/R388_XLS_FORMULA_FIXTURE.json",
+      "git_blob_sha": "e93e78f8dd9111fb4796d06463a408de47d02855"
+    },
+    "orchestration": {
+      "path": "data/audits/source_first/orchestration.json",
+      "git_blob_sha": "ed6280300df9e1e23bbeb6c949d49b69da0c7ccb"
+    }
+  },
+  "actions": {
+    "run_id": 48968712698,
+    "normal_job_conclusion": "success",
+    "jpsre_catalog_probe": "skipped",
+    "resume_after_runner_loss": "skipped"
+  },
+  "qa": {
+    "PASS": 18,
+    "HOLD": 91
+  },
+  "C05_9": {
+    "proof_cells": 24,
+    "reported_matches": 24,
+    "seven_conditions": "PASS",
+    "formal_adoption": "NOT_ADOPTED",
+    "analysis_permission": false
+  },
+  "C05_8": {
+    "conditions_pass": 6,
+    "hold_condition": 2,
+    "receipt_sha_and_bytes_claim_confirmed_in_record": true
+  },
+  "candidate_processing": {
+    "five_reuse_scopes": {
+      "BOUNDED_SCOPE_CONFIRMED": 1,
+      "SCOPE_GAP_CONFIRMED": 4
+    },
+    "catalog_matches": 22,
+    "remaining_queue_blocker_reported": 193,
+    "note": "catalog matches are not equivalent to scope acceptance or download"
+  },
+  "ocr": {
+    "three_residuals_have_correct_600dpi_outputs": true,
+    "not_unanimous_for_all_renderer_modes": true
+  },
+  "xls": {
+    "synthetic_fixture_only": true
+  },
+  "acceptance": {
+    "technical": "PASS",
+    "full_automation": "HOLD"
+  },
+  "open_issues": [
+    "validate national geographical consistency for C05-8 without altering scope",
+    "move 22 official catalog matches to verified acquisition and scope comparisons",
+    "refresh outstanding candidate metric when individual candidates resolved",
+    "verify real formula-bearing XLS, PDF all-table coverage, and OCR robustness",
+    "JPSRE live OIDC and authentic adoption remain unverified"
+  ],
+  "analysis": "NOT_RUN"
+}
