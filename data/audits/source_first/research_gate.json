@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-12T19:16:30.333632+09:00",
+  "recorded_at_jst": "2026-12-12T19:26:06.712223+09:00",
   "register_sha256": "58b0816e937cbd41a4626450bc355844dc7b991fd1aa673d202d205e404e9fb8",
   "ledger_sha256": "84e595c38be02f5500e8d86e9c4f886f8e7d79ed70ae2636dcaa6421a025f115",
   "items": 109,
@@ -448,6 +448,27 @@
       },
       "decision": "HOLD",
       "reason": "No verified research-item mapping, scope or granularity; technical evidence only"
+    },
+    {
+      "job": "r377_income_components",
+      "item_id": "C05-4",
+      "conditions": {
+        "1": "HOLD",
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "PASS_BOUNDED",
+        "5": "PASS_BOUNDED",
+        "6": "PASS_BOUNDED",
+        "7": "PASS_BOUNDED"
+      },
+      "checks": {
+        "raw_path": true,
+        "output": true,
+        "raw_sha": true,
+        "output_sha": true
+      },
+      "decision": "HOLD",
+      "reason": "No verified research-item mapping, scope or granularity; technical evidence only"
     }
   ],
   "proposals": [
@@ -481,6 +502,65 @@
       "expected_row_sha256": "1c0a7d485819067dbb3847536478e8785ce3dc878e6a54da813c5f339ac111c6",
       "append_evidence": "data/provisional/source_first/r341_xlsx_000040366344.jsonl",
       "source_sha256": "693e7730a78e3c7a8a487747b76baa2949eb5069cff01b0846b388d7f047ff51",
+      "decision": "HOLD",
+      "apply": false
+    },
+    {
+      "item_id": "C05-4",
+      "job": "r377_income_components",
+      "mapping_scope": {
+        "reference_year_cells": {
+          "2017": {
+            "row": 18,
+            "column": 34,
+            "raw": "551.6"
+          },
+          "2018": {
+            "row": 18,
+            "column": 35,
+            "raw": "552.3"
+          },
+          "2019": {
+            "row": 18,
+            "column": 36,
+            "raw": "…"
+          },
+          "2020": {
+            "row": 18,
+            "column": 37,
+            "raw": "564.3"
+          },
+          "2021": {
+            "row": 18,
+            "column": 38,
+            "raw": "545.7"
+          },
+          "2022": {
+            "row": 18,
+            "column": 39,
+            "raw": "524.2"
+          },
+          "2023": {
+            "row": 18,
+            "column": 40,
+            "raw": "536.0"
+          },
+          "2024": {
+            "row": 18,
+            "column": 41,
+            "raw": "575.2"
+          }
+        },
+        "item_id": "C05-4",
+        "definition": "平均所得額（万円）と所得種類別構成割合。既存9指標全体のうち総所得と所得構成の補助証拠。",
+        "geography": "全国",
+        "granularity": "所得年×所得種類、1世帯当たり",
+        "status": "BOUNDED_SUPPORTING_EVIDENCE"
+      },
+      "existing_status": "HOLD",
+      "expected_row_sha256": "734c4bcf7d50a2907238a0c0c6f6903a8e63901300a70dbd9cfe9dab4c8fa707",
+      "append_evidence": "data/provisional/source_first/r377_income_components.jsonl",
+      "source_sha256": "06ce08df47a13ab5c75fd63686bcc00921538a23b8e6b41aca83835422ad40b2",
       "decision": "HOLD",
       "apply": false
     }

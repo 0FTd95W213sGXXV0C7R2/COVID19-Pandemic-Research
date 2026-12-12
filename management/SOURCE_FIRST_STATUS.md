@@ -1,8 +1,9 @@
 # 分析前統合処理の実行状況
 
-記録日時 2026-12-12T19:16:34.752104+09:00（JST）
-基点コミット `35669f824fdea6a50475ce93cb074e16a04f92e4`
-取得・抽出の読戻し `7588066e0e1927b0023d1ed97c87c498b206fa7b`、99ファイル一致
+記録日時 2026-12-12T19:26:11.553591+09:00（JST）
+基点コミット `f564524a44373785f05baec7587f6439b91bd347`
+取得・抽出の読戻し `f743ee98b580a08dfc2fcb6de0b193e3019af5b9`、105ファイル一致
+最終読戻しには、この管理ページも含まれる。実測件数はActionsログに記録。
 研究QA PASS 16件、HOLD 93件
 設定済み取得ジョブの技術HOLD 0
 
@@ -12,6 +13,7 @@
 |---|---:|
 | `test_source_first_r358` | 0 |
 | `test_source_first_orchestrator` | 0 |
+| `source_first_jpsre_live` | 0 |
 | `source_first_pipeline` | 0 |
 | `source_first_xls_r372` | 0 |
 | `source_first_pdf_r373` | 0 |
