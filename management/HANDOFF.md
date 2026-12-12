@@ -1750,3 +1750,7 @@ R369 audit unavailable at start. R370 adds four XLSX physical cell comparisons, 
 
 ### 2026-12-12T19:01:56.710+09:00 R371 handoff recovery
 R369/R370 verified 148061 physical cells, 5 technical PASS, 3 HOLD. R371 persistence change committed 2d397ff; forced failure test outstanding. No research QA promotion.
+
+
+### 2026-12-12T19:02:23.150+09:00 R372
+R371 run 48960831990 in progress at check; handoff recovered. R372 H04-9 BIFF xlrd vs LibreOffice conversion/openpyxl, nonempty typed values and extra coordinates, original SHA verified; formula and blank certification excluded. Triggered, outcome pending. No new download, QA promotion or analysis.
