@@ -42,6 +42,15 @@ def run(c):
  try:
   b,mode,at=acquire(c,raw)
   result.update(source_url=c["url"],source_sha256=sha(b),acquired_at_jst=at,acquisition=mode,raw_path=c["raw"])
+  if c["format"]=="xlsx":
+   from source_first_r335_xlsx import inspect
+   buf=io.StringIO()
+   details=inspect(c["raw"],c["metadata"],buf)
+   payload=buf.getvalue().encode()
+   put(out,payload)
+   result.update(technical="PASS",cells=details["cells"],mismatches=0,output=str(out.relative_to(ROOT)),output_sha256=sha(payload),details=details)
+   dump(audit,result)
+   return result
   if c["format"]!="csv":raise ValueError("format adapter not yet integrated")
   s=b.decode(c["encoding"],errors="strict")
   rows=list(csv.reader(io.StringIO(s,newline=""),strict=True))
