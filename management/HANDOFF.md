@@ -1648,3 +1648,7 @@ ChatGPT担当 A01-1/A04-1/A04-3。公式G-MIS掲載43日と保存manifest43日�
 
 ### 2026-12-12T17:55:02.029+09:00 R339 茨城県欠落調査
 - [調査記録](../data/audits/R339_IBARAKI_SOURCE_GAP.json)。厚労省公表ページと2023年7月改修通知を確認、欠落理由・同一定義同日代替原本未特定。ゼロ補完禁止、A04-1/3 HOLD。主台帳未変更。次は県一次資料探索と他HOLD項目並行処理。
+
+
+### 2026-12-12T17:58:05.599+09:00 R340 分析前統合自動化（ユーザー指示）
+分析は後日一括実行し、今回の自動化対象外。取得・原本保存・抽出・独立QA・GitHub保存・台帳更新を一起動に統合する。初版 scripts/source_first_pipeline.py と .github/workflows/source-first-pipeline.yml を保存、起動コミット8aac872cb9220e5a98458c43b3bca7b6a1b67bc4。CSV既存原本試験のみ設定。JPSRE直接接続、新規原本のGit追跡、Excel/API/PDF/HTMLアダプタ、意味・範囲QAと主台帳更新、永続再開は未完成。技術PASSを研究QAに昇格しない。全自動完成とはしない。
