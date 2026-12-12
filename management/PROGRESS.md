@@ -1017,3 +1017,7 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 
 ### 2026-12-12T22:00:07.960+09:00 R396
 [C05-8 scope stop decision](../data/audits/R396_C05_8_SCOPE_STOP_DECISION.json): official historical publications retain geographic exclusions. Defer repeated search; retain HOLD and existing series. Next independent work H05-5 municipal tables or other viable QA items. No raw acquisition, QA promotion or analysis.
+
+
+### 2026-12-12T22:07:48.125+09:00 R398–R400 H01-2
+[Independent coordinate QA](../data/audits/R400_H01_2_FULL_COORDINATE_QA.json): 79,876-byte original independently SHA verified R399; R400 6,720 coordinates, 0 mismatches, 0 missing. CP932 labels/notes and required scope reconciliation pending. QA HOLD; no analysis.
