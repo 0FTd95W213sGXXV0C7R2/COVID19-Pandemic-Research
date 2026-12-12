@@ -1843,3 +1843,7 @@ R388監査 ../data/audits/R388_EXECUTION_ACCEPTANCE.json。5再利用候補を�
 ### 2026-12-12T21:34:03+09:00（Dot／DOT-AUD-20261212-86）
 
 [固定4境界の監査](../data/audits/DOT-AUD-20261212-86_P01_OCT_LOCAL_END_RESULT.json)。4/4一致。沖縄は索引の10/30ではなく、県決定PDF p.6の10/31を飲食店時短の終期に採用する証拠として保存。公式6点、5点直接SHA一致、東京は検証付き逆変換。次回は沖縄11/24→25、東京・千葉・大阪11/30→12/1を別枠で照合し、催物とは分ける。V7と研究HOLDは不変。
+
+
+### 2026-12-12T21:53:02.766+09:00 R393 / DOT-OIDC-EVIDENCE-01
+[Independent acceptance](../data/audits/R393_AUTOMATION_ACCEPTANCE_BLOCKERS.json): three malformed SHA-256 fields (s/e/r) in Dot fail-closed audit as returned by connector; verify exact Git bytes and correct evidence if confirmed. Caller pin updated; live OIDC and generic automation remain HOLD. No deployment, code change, QA promotion or analysis.
