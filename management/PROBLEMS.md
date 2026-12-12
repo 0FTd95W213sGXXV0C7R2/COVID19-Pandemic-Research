@@ -748,3 +748,8 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 
 ### Issue #20 取得範囲・粒度の照合（2026-12-12T08:04:00.714+09:00／Codex）
 - H05-5のJPSRE索引登録失敗を既存T01/T03に関連付け。公開CSVとJPSRE原本SHA-256は一致。受診実人員は24/24一致、公表率の丸め範囲は13/21不適合。不詳自治体除外を同一母集団で確認するまで分母接続HOLD。 [証拠](../data/audits/CODEX_ISSUE20_H05_5_SCOPE_AND_RATE_BRIDGE.json)
+
+
+### 2026-12-12T11:01:43.837+09:00（Dot／DOT-AUD-20261212-68：P01 沖縄の旧協力金地域図）
+
+- **5/14〜22 大規模施設等の協力金対象市町の誤記（READY_FOR_VALIDATION）**。[6/3改訂版の図](https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/018/361/taishohousin.pdf#page=17)は「16市町」としながら、名護市を2回記載し、固有15市町、石垣市が欠落。画像とテキストで確認。[県第104回対策本部](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/023/403/104.pdf#page=29)と[6/17版](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/360/0617taisyohoshin.pdf#page=17)により、石垣市を含む固有16市町に補正して照合。影響は旧期間の支援地域図を転用した場合に限り、原稿上の原因や実際の支給への影響は未確認。6/17版と対策本部資料を地方別表の出典とする。5/23以降の全県指定・V7・研究HOLDは変更なし。[一次資料と集合差](../data/audits/DOT-AUD-20261212-68_P01_OKINAWA_JUNE_REVISIONS_RESULT.json)。

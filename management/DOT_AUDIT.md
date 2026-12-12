@@ -925,3 +925,10 @@
 
 - [固定計画](../data/audits/DOT-AUD-20261212-67_P01_OKINAWA_MAY23_LOCAL_SCOPE_PLAN.json) `d5cdf2f854d37a249c07cb0ac0505699768936d5`／[照合結果](../data/audits/DOT-AUD-20261212-67_P01_OKINAWA_MAY23_LOCAL_SCOPE_RESULT.json)。N=k=1（100%）。[5/21国資料](https://www.mhlw.go.jp/content/10900000/000785082.pdf#page=1)の県名・決定・5/23開始とV7は1/1一致、不一致・判定不能0。地方当初固有累積21、改訂21、国指定各177とは別。5/22までの重点措置は再計上しない。
 - [当時の県対処方針](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/363/0521taishohoshin.pdf#page=5)は全県、当初6/20まで。法45条2項により、酒類（店内持込を含む）・カラオケ設備を提供する対象店と飲食店営業許可のないカラオケ店は休業。他の対象飲食店は酒類・カラオケ提供を停止し5～20時。宅配・持ち帰りは除外。業種別ガイドライン・巡回協力は24条9項で区別。V7の延長後終期9/30と初版6/20は別。HOLD維持。
+
+
+### 2026-12-12T11:01:43.837+09:00（Dot／DOT-AUD-20261212-68：P01 沖縄の6月改訂・延長）
+
+- [固定計画](../data/audits/DOT-AUD-20261212-68_P01_OKINAWA_JUNE_REVISIONS_PLAN.json) `2e4db647181dfac1b324b7ffbc1b3a672a27cd15`／[原典・結果](../data/audits/DOT-AUD-20261212-68_P01_OKINAWA_JUNE_REVISIONS_RESULT.json)。地方改訂境界N=k=2、100%、2/2確認。V7の国指定連続区間1/1、矛盾・判定不能0。地方改訂固有累積22（当初21、国指定各177は別）。
+- [6/3改訂](https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/018/361/taishohousin.pdf#page=11)では対象大規模商業施設は平日20時まで、土日6日間休業。飲食店の20時・酒類等停止は維持、6/7に宿泊客等のみ利用できる飲食店も対象化。[6/17国決定](https://www.mhlw.go.jp/content/10900000/000796746.pdf#page=1)で全県7/11まで延長したが、[県資料](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/360/0617taisyohoshin.pdf#page=11)で大規模施設の土日休業は6/20まで、その後は時短のみ。協力金の対象・期間は別。
+- [6/3改訂資料の図](https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/018/361/taishohousin.pdf#page=17)で5/14〜22の支援対象16市町のうち名護市重複・石垣市脱落を確認。[県対策本部資料](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/023/403/104.pdf#page=29)と[6/17版](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/360/0617taisyohoshin.pdf#page=17)で石垣市を確認。PROBLEMS登録、V7・HOLD変更なし。
