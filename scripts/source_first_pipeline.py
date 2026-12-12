@@ -1,0 +1,64 @@
+import csv,io,json,hashlib,re,time,urllib.request,urllib.parse
+from pathlib import Path
+from datetime import datetime
+from zoneinfo import ZoneInfo
+from source_first_r334_batch import independent
+ROOT=Path(__file__).resolve().parents[1]
+def now():return datetime.now(ZoneInfo("Asia/Tokyo")).isoformat()
+def sha(b):return hashlib.sha256(b).hexdigest()
+def put(p,b):
+ p.parent.mkdir(parents=True,exist_ok=True)
+ t=p.with_suffix(p.suffix+".tmp");t.write_bytes(b);t.replace(p)
+ assert p.read_bytes()==b
+def dump(p,x):put(p,(json.dumps(x,ensure_ascii=False,indent=2)+"\n").encode())
+def acquire(c,p):
+ if p.exists():
+  b=p.read_bytes()
+  if sha(b)!=c["sha256"]:raise ValueError("cached original hash mismatch")
+  return b,"REUSED",c["acquired_at_jst"]
+ if c.get("route")!="official_direct" or not c.get("jpsre_unavailable_reason"):raise ValueError("JPSRE acquisition required")
+ url=c["url"]; host=urllib.parse.urlparse(url).hostname
+ if urllib.parse.urlparse(url).scheme!="https" or host not in c["allowed_hosts"]:raise ValueError("unapproved URL")
+ class Redirect(urllib.request.HTTPRedirectHandler):
+  def redirect_request(self,req,fp,code,msg,headers,newurl):
+   u=urllib.parse.urlparse(newurl)
+   if u.scheme!="https" or u.hostname not in c["allowed_hosts"]:raise ValueError("unapproved redirect")
+   return super().redirect_request(req,fp,code,msg,headers,newurl)
+ for n in range(3):
+  try:
+   with urllib.request.build_opener(Redirect()).open(urllib.request.Request(url,headers={"User-Agent":"Research source archive/1.0"}),timeout=30) as f:
+    b=f.read(30_000_001)
+   if len(b)>30_000_000 or sha(b)!=c["sha256"]:raise ValueError("source size or version mismatch")
+   put(p,b);return b,"DOWNLOADED",now()
+  except (OSError,TimeoutError):
+   if n==2:raise
+   time.sleep(2**n)
+def run(c):
+ key=c["id"]
+ if not re.fullmatch(r"[A-Za-z0-9_-]+",key):raise ValueError("invalid job id")
+ raw=ROOT/c["raw"]; out=ROOT/"data/provisional/source_first"/(key+".jsonl")
+ audit=ROOT/"data/audits/source_first"/(key+".json")
+ result={"id":key,"recorded_at_jst":now(),"research_qa":"HOLD","analysis":"NOT_RUN","formal_adoption":False}
+ try:
+  b,mode,at=acquire(c,raw)
+  result.update(source_url=c["url"],source_sha256=sha(b),acquired_at_jst=at,acquisition=mode,raw_path=c["raw"])
+  if c["format"]!="csv":raise ValueError("format adapter not yet integrated")
+  s=b.decode(c["encoding"],errors="strict")
+  rows=list(csv.reader(io.StringIO(s,newline=""),strict=True))
+  assert rows==independent(s),"independent CSV mismatch"
+  assert len(rows)==c["expected_rows"] and sum(map(len,rows))==c["expected_cells"],"scope mismatch"
+  records=[{"row":i,"column":j,"raw_value":v,"source_sha256":sha(b)} for i,row in enumerate(rows,1) for j,v in enumerate(row,1)]
+  payload="".join(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n" for x in records).encode()
+  put(out,payload)
+  assert [json.loads(x) for x in out.read_text().splitlines()]==records
+  result.update(technical="PASS",cells=len(records),mismatches=0,output=str(out.relative_to(ROOT)),output_sha256=sha(payload),qa_conditions={"register":"HOLD","required_scope":"HOLD","granularity":"HOLD","source_url":"PASS","acquisition_date":"PASS","evidence":"PENDING_REMOTE","readback":"PENDING_REMOTE"})
+ except Exception as e:
+  result.update(technical="HOLD",error=type(e).__name__+": "+str(e))
+ dump(audit,result)
+ return result
+if __name__=="__main__":
+ import sys
+ cfg=json.loads(Path(sys.argv[1]).read_text())
+ results=[run(c) for c in cfg["jobs"]]
+ dump(ROOT/"data/audits/source_first/batch.json",{"recorded_at_jst":now(),"results":results,"analysis":"NOT_RUN"})
+ print(json.dumps(results,ensure_ascii=False))
