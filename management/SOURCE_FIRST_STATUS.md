@@ -1,8 +1,8 @@
 # 分析前統合処理の実行状況
 
-記録日時 2026-12-12T20:11:50.374855+09:00（JST）
-基点コミット `89ae55126cbfe40a3f95c81d80f576abb20b0efb`
-取得・抽出の読戻し `b523f4ac02c8bdb7e6de246f04149d8d1aa2f11f`、118ファイル一致
+記録日時 2026-12-12T20:15:23.287804+09:00（JST）
+基点コミット `732ef60c8c05fcad8a611c39571ed8a178d6f757`
+取得・抽出の読戻し `2894ca7fa8181dfb52513bee899b31fe2c8ce62b`、118ファイル一致
 最終読戻しの対象コミットと件数は実行記録に保存。
 外部依存の保留 {'jpsre': 'HOLD_CREDENTIAL_NOT_AVAILABLE'}
 研究QA PASS 17件、HOLD 92件
@@ -17,6 +17,7 @@
 | `test_source_first_scope` | 0 |
 | `test_source_first_r381` | 0 |
 | `test_source_first_r383` | 0 |
+| `test_source_first_approval` | 0 |
 | `source_first_jpsre_live` | 0 |
 | `source_first_pipeline` | 0 |
 | `source_first_xls_r372` | 0 |
