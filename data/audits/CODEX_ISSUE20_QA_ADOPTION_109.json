@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-12T20:20:21.263813+09:00",
+  "recorded_at_jst": "2026-12-12T20:23:56.566817+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -8003,7 +8003,7 @@
       "title": "世帯所得",
       "domain": "C05",
       "item_qa": "PASS",
-      "observed_scope": "部分取得（更新済み全国系列・項目HOLD）",
+      "observed_scope": "全国・2017～2024所得年・9指標72座標。2019所得年は調査なしの原記号9件を保持。",
       "period": "2017～2024所得対象年",
       "granularity": "全国・年次・9指標",
       "required_scope": {
@@ -8011,7 +8011,7 @@
         "register": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
       },
       "bounded_new_check": "2024年調査表1では可処分所得の算出が2018年所得分から変更。2020年調査（2019年所得）は未実施。",
-      "series_qa": "BOUNDED_CHECK",
+      "series_qa": "FULL_SCOPE_VERIFIED",
       "conditions": [
         {
           "id": 1,
@@ -8083,21 +8083,39 @@
           "sha256": "4d5b81c72ff487ea22ae885dda19957ac6d1581d1073813aee67e012e793901d"
         }
       ],
-      "remaining": "調査年と所得年、金額と人員、対象世帯及び2025年調査版との定義接続。",
+      "remaining": "研究QA残件なし。正式採用・分析許可は別途承認。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
       "analysis_permission": false,
       "scope_granularity_review": {
-        "reviewed_at_jst": "2026-12-12T08:04:00.714+09:00",
         "reference_scope": "2017～2024所得対象年",
         "reference_granularity": "全国・年次・9指標",
         "requested_scope_reference": "README.md",
-        "observed_scope": "部分取得（更新済み全国系列・項目HOLD）",
-        "source_scope_check": "登録範囲・粒度、初回記録とR301の原典候補を照合。今回の個別原表の範囲・座標の追加確認なし。",
-        "remaining_gap": "調査年と所得年、金額と人員、対象世帯及び2025年調査版との定義接続。",
-        "status": "PRIOR_RECORD_REVIEW",
-        "prior_triage": "SOURCE_VINTAGE_CONFLICT"
+        "observed_scope": "全国・2017～2024所得年・9指標72座標。2019所得年は調査なしの原記号9件を保持。",
+        "source_scope_check": "公式第1表と正規化出力を72座標で照合。一致。",
+        "remaining_gap": "研究QA残件なし。正式採用・分析許可は別途承認。",
+        "status": "FULL_SCOPE_VERIFIED",
+        "definition_treatment": "004～006は2018所得年前後を別区分として保持。無条件接続禁止。",
+        "evidence": {
+          "raw": {
+            "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/aebc01da41f335ddbfdf803a04db5bf7ba691698/data/raw/source_first_trials/estat_000040473360.csv",
+            "commit": "aebc01da41f335ddbfdf803a04db5bf7ba691698",
+            "sha256": "4d5b81c72ff487ea22ae885dda19957ac6d1581d1073813aee67e012e793901d",
+            "path": "data/raw/source_first_trials/estat_000040473360.csv"
+          },
+          "output": {
+            "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/aebc01da41f335ddbfdf803a04db5bf7ba691698/data/provisional/source_first/r383_c05_4_income.jsonl",
+            "commit": "aebc01da41f335ddbfdf803a04db5bf7ba691698",
+            "sha256": "85e8744ac9772dc015cdeb4eff0a18511f87fd82bb7e7ab1f102b5adff2ccb01",
+            "path": "data/provisional/source_first/r383_c05_4_income.jsonl"
+          },
+          "review": {
+            "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/11426c43f3c59593f1d58691dd5bec65f22f0d19/data/audits/R386_C05_4_FULL_SCOPE_REVIEW.json",
+            "sha256": "5a979a355b6b08d214e4a7a9732b966edf82c78e9e73a37732b05ab47ad3db41"
+          }
+        },
+        "reviewed_at_jst": "2026-12-12T20:23:56.556431+09:00"
       },
       "source_first_verified_evidence": {
         "raw": {
@@ -8116,7 +8134,8 @@
           "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/11426c43f3c59593f1d58691dd5bec65f22f0d19/data/audits/R386_C05_4_FULL_SCOPE_REVIEW.json",
           "sha256": "5a979a355b6b08d214e4a7a9732b966edf82c78e9e73a37732b05ab47ad3db41"
         }
-      }
+      },
+      "definition_treatment": "004～006は2018所得年前後を別区分として保持。無条件接続禁止。"
     },
     {
       "id": "C05-8",
