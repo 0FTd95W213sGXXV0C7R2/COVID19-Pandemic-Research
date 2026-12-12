@@ -763,3 +763,8 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 ### 2026-12-12T14:03:05.839+09:00（Dot／DOT-AUD-20261212-74：P01兵庫の概要表）
 
 - **6/21曜日表記の不一致（READY_FOR_VALIDATION）**。[7/8県対策本部資料](https://web.pref.hyogo.lg.jp/kk42/archive/documents/56_20210708.pdf)「まん延防止等重点措置解除後の感染リバウンド防止対策（概要）」の旧期間は抽出テキストで「6/21（日）」、同じ資料の次の詳細比較表は「6月21日（月）」。暦も月曜日で一致。概要の曜日のみ転記に不適、日付期間とV7は影響なし。原因は概要の曜日表記または抽出段階に局限（原画像は未確認）。採録では詳細表・暦を優先、期間を変更しない。[記録](../data/audits/DOT-AUD-20261212-74_P01_JULY12_TRANSITION_RESULT.json)。
+
+
+### 2026-12-12T14:33:03.173+09:00（Dot／DOT-AUD-20261212-75：P01千葉の旧重点区域の重複）
+
+- **市原市の二重記載（READY_FOR_VALIDATION）**。[後年の県第61回資料p.103](https://www.pref.chiba.lg.jp/kenfuku/kansenshou/ncov/documents/coronahonbu61.pdf#page=103)の2021年7月12日からの区域は10市名表記・固有9市。[当時の県第33回資料p.18](https://www.pref.chiba.lg.jp/kenfuku/kansenshou/ncov/documents/33kai-siryou.pdf#page=18)と[第34回資料p.17](https://www.pref.chiba.lg.jp/kenfuku/kansenshou/ncov/documents/34kai-siryou.pdf#page=17)で9市を再検証し、欠落・別市混入なし。原因は市名重複まで特定、原稿の作成経緯は不明。地方別表には第33回資料の固有9市を用い、単純列挙数を採らない。国指定V7・8/2全域指定・研究HOLDへの変更なし。[集合差と処置](../data/audits/DOT-AUD-20261212-75_P01_AUG02_INITIAL_SCOPE_RESULT.json)。
