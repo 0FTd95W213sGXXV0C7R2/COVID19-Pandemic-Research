@@ -42,6 +42,23 @@ def run(c):
  try:
   b,mode,at=acquire(c,raw)
   result.update(source_url=c["url"],source_sha256=sha(b),acquired_at_jst=at,acquisition=mode,raw_path=c["raw"])
+  if c["format"]=="api_wrapper":
+   from source_first_r336_api import canonical_key,typed
+   wrapper=json.loads(b)
+   records=[]; seen=set()
+   for spec in c["receipts"]:
+    item=wrapper[spec["receipt"]]; prov=item["provenance"]; response=item["data"]["GET_STATS_DATA"]; data=response["STATISTICAL_DATA"]; vals=data["DATA_INF"]["VALUE"]
+    if isinstance(vals,dict):vals=[vals]
+    assert int(response["RESULT"]["STATUS"])==int(prov["upstreamStatus"])==0
+    page=prov["pagination"]; assert int(page["FROM_NUMBER"])==1 and int(page["TO_NUMBER"])==int(page["TOTAL_NUMBER"])==len(vals)==spec["rows"]
+    assert item["pageAudit"]["complete"] and item["pageAudit"]["rows"]==len(vals)
+    table=str(data["TABLE_INF"]["@id"]); assert table==spec["table_id"]
+    for i,v in enumerate(vals,1):
+     k=canonical_key(table,v); assert k not in seen; seen.add(k)
+     number,state=typed(v["$"]); records.append(dict(receipt=spec["receipt"],position=i,table_id=table,coordinates={k:z for k,z in v.items() if k.startswith("@")},raw_value=v["$"],numeric_value=number,value_state=state,source_bundle_sha256=sha(b)))
+   payload="".join(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n" for x in records).encode(); put(out,payload)
+   result.update(technical="PASS",verification_scope="WRAPPER_ONLY",upstream_raw_bytes_verified=False,cells=len(records),output=str(out.relative_to(ROOT)),output_sha256=sha(payload))
+   dump(audit,result); return result
   if c["format"]=="xlsx":
    from source_first_r335_xlsx import inspect
    buf=io.StringIO()
