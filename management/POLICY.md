@@ -124,3 +124,7 @@ Firecrawl等の取得手段で利用枠が枯渇した場合、JPSRE v20を代�
 JPSRE等から返された整形済み JSON レスポンス・検索台帳・転記表・provenance内の `apiResponseSha256` は、そのままでは **公式HTTP原応答バイトの保存・独立検証の証拠にならない**。ラッパーについては保存バイトのSHA・ページ範囲・公式表ID・座標・原値の構造検証を実施し、原HTTPバイトSHAの検証可否を別フィールドで記録する。
 
 「原本取得・保存完全性」合格には、JPSREの認証付き原バイト読戻しまたは公式一次レスポンスのバイト保存と、取得直後・保存後・独立計算のSHA一致が必要。公式原バイトが利用不能な旧応答はその範囲の項目QAをHOLDとし、原本入手が必要な場合だけ版・URLを固定して再取得する。CSV・XLSX・APIの技術PASSから研究的な意味・必要範囲・版差・正式採用へ自動昇格しない。参照：[R336実測](../data/audits/R336_SAVED_ESTAT_API_QA.json)。
+
+
+### 2026-12-12T17:58:05.599+09:00 R340 分析前統合自動化（ユーザー指示）
+分析は後日一括実行し、今回の自動化対象外。取得・原本保存・抽出・独立QA・GitHub保存・台帳更新を一起動に統合する。初版 scripts/source_first_pipeline.py と .github/workflows/source-first-pipeline.yml を保存、起動コミット8aac872cb9220e5a98458c43b3bca7b6a1b67bc4。CSV既存原本試験のみ設定。JPSRE直接接続、新規原本のGit追跡、Excel/API/PDF/HTMLアダプタ、意味・範囲QAと主台帳更新、永続再開は未完成。技術PASSを研究QAに昇格しない。全自動完成とはしない。
