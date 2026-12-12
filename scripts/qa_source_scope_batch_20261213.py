@@ -137,6 +137,37 @@ def r414_fullcheck():
  "An observed-scope technical PASS must not promote H01-2 research QA."]}
  return result
 
+def r265_direct_jsonl_check(reg):
+ matrix_path=ROOT/"data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl"
+ witness_path=ROOT/"data/audits/R265_P01_20_POLICY_INTERVAL_POPULATION_177_JOIN_WITNESS.jsonl"
+ with matrix_path.open(encoding="utf-8") as f:matrix=[json.loads(s) for s in f if s.strip()]
+ with witness_path.open(encoding="utf-8") as f:witness=[json.loads(s) for s in f if s.strip()]
+ ids=[r.get("item") for r in matrix]
+ issues=[]
+ if len(matrix)!=109 or len(set(ids))!=109 or set(ids)!=set(reg):issues.append("109_ITEM_MATRIX_ID_MISMATCH")
+ for r in matrix:
+  item=r.get("item")
+  if item not in reg:continue
+  if r.get("registered_granularity")!=reg[item]["粒度"]:issues.append(f"GRANULARITY:{item}")
+  if r.get("registered_period")!=reg[item]["対象期間"]:issues.append(f"PERIOD:{item}")
+ interval_ids=[r.get("interval_id") for r in witness]
+ if len(witness)!=177 or len(set(interval_ids))!=177:issues.append("177_POLICY_INTERVAL_ID_MISMATCH")
+ unverified_checks=0
+ for r in witness:
+  checks=r.get("checks",{})
+  if not checks or not all(v is True for v in checks.values()):unverified_checks+=1
+  if not str(r.get("population_as_of","")).startswith(str(r.get("population_reference_year",""))+"-10-01"):
+   issues.append("REFERENCE_DATE_MISMATCH:"+str(r.get("interval_id")))
+ result={"status":"PASS_SAVED_STRUCTURAL_ONLY" if not (issues or unverified_checks) else "HOLD_SAVED_STRUCTURAL_DISCREPANCY",
+ "matrix_rows":len(matrix),"matrix_unique_items":len(set(ids)),
+ "policy_rows":len(witness),"policy_unique_intervals":len(set(interval_ids)),
+ "policy_saved_checks_not_all_true":unverified_checks,"discrepancy_count":len(issues),"first_issues":issues[:20],
+ "input_sha256":{str(p.relative_to(ROOT)):filehash(p) for p in (matrix_path,witness_path)},
+ "limitations":["Recomputes JSONL item IDs, register scope strings and existing policy/annual-population witness flags, not original official upstream data.",
+ "Annual October-1 reference population is not day-of-policy exposed population; no automatic epidemiological denominator approval.",
+ "The two formerly missing .json references must be corrected to the existing .jsonl paths."] }
+ return result
+
 def main():
  j=json.loads(LEDGER.read_bytes())
  prev=json.loads(PREV.read_bytes())
@@ -200,10 +231,11 @@ def main():
   peritem.append(row)
   all_refs+=checks
  observed=r414_fullcheck()
+ r265=r265_direct_jsonl_check(reg)
  res={"recorded_at_jst":clock(),"base_qa_blob_sha256":filehash(LEDGER),
   "evidence_inventory_blob_sha256":filehash(PREV),
   "items":peritem,"source_receipt_checks":all_refs,
-  "specialized_independent_comparison":{"H01-2-R414-allcause":observed},
+  "specialized_independent_comparison":{"H01-2-R414-allcause":observed,"R265-policy-denominator":r265},
   "summary":{"items":109,"adopted":sum(x["qa"]=="PASS" for x in peritem),
    "hold":sum(x["qa"]=="HOLD" for x in peritem),
    "json_evidence_objects_parsed":len(metadata),
@@ -213,7 +245,7 @@ def main():
    "recovered_mislabelled_references":sum(len(x["reference_repairs"]) for x in peritem),
    "source_url_exact_register_matches":sum(x["source_url_exact_register_matches"] for x in peritem),
    "new_qa_promotions":0,
-   "H01_2_monthly_annual_result":observed["status"]},
+   "H01_2_monthly_annual_result":observed["status"],"R265_saved_denominator_result":r265["status"]},
   "limitations":["This is a complete automated inventory and explicit saved-source SHA/coordinate comparison of the available repository data, not a complete independently certified verification of all 109 scientific research scopes.",
  "A statement of PASS in an audit or its presence is not sufficient for whole-series QA. Seven conditions remain mandatory.",
  "URLs appearing both in the register and QA ledger are cross-references only, not independent proof the source supplies the required indicators.",
