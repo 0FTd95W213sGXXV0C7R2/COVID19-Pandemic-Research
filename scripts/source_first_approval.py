@@ -24,8 +24,19 @@ def verify_approval(envelope, trust, item, evidence_sha256, at):
         signer = trust.get(payload["signer"])
         if not signer or item not in signer["items"]:
             return "HOLD_UNTRUSTED_SIGNER"
+        if "formal_adoption_approver" not in signer.get("roles", []):
+            return "HOLD_UNAUTHORIZED_ROLE"
+        if signer.get("status") != "ACTIVE":
+            return "HOLD_INACTIVE_SIGNER"
+        registered = datetime.fromisoformat(signer["registered_at_jst"])
+        if registered.strftime("%z") != "+0900" or registered > issued:
+            return "HOLD_SIGNER_REGISTRATION"
+        if signer.get("revoked_at_jst"):
+            revocation = datetime.fromisoformat(signer["revoked_at_jst"])
+            if revocation.strftime("%z") != "+0900" or revocation <= at:
+                return "HOLD_REVOKED_SIGNER"
         public_key = signer["public_key_pem"].encode()
-        if sha(public_key) != signer["public_key_sha256"]:
+        if sha(public_key) != signer["public_key_sha256"] or payload.get("public_key_sha256") != sha(public_key):
             return "HOLD_TRUST_HASH"
         signature = base64.b64decode(envelope["signature"], validate=True)
         if len(signature) != 64:

@@ -12,7 +12,7 @@ from unittest.mock import patch
 import source_first_orchestrator as orchestrator
 import source_first_pipeline as pipeline
 from source_first_full_qa import evaluate, scope_digest
-from source_first_register_update import apply, digest
+from source_first_register_update import apply, digest, update_qa_scope
 
 
 class AcceptanceTest(unittest.TestCase):
@@ -52,6 +52,21 @@ class AcceptanceTest(unittest.TestCase):
         with patch("source_first_register_update.verify", return_value={"status": "HOLD_HASH_MISMATCH"}):
             with self.assertRaisesRegex(ValueError, "hash verified"):
                 apply([row], [proposal], ledger)
+
+    def test_current_qa_metadata_replaces_stale_scope_atomically(self):
+        item = {"observed_scope": "HOLD", "remaining": "stale", "series_qa": "BOUNDED_CHECK",
+                "scope_granularity_review": {"prior_triage": "HOLD"}}
+        snapshot = {"observed_scope": "72", "remaining": "none", "series_qa": "FULL_SCOPE_VERIFIED",
+                    "definition_treatment": "segmented", "source_scope_check": "verified"}
+        with self.assertRaises(ValueError):
+            update_qa_scope(item, {}, {})
+        self.assertEqual(item["remaining"], "stale")
+        update_qa_scope(item, snapshot, {})
+        stamp = item["scope_granularity_review"]["reviewed_at_jst"]
+        update_qa_scope(item, snapshot, {})
+        self.assertEqual(item["scope_granularity_review"]["reviewed_at_jst"], stamp)
+        self.assertEqual(item["remaining"], "none")
+        self.assertNotIn("prior_triage", item["scope_granularity_review"])
 
     def test_stale_dependencies_and_semantic_holds(self):
         self.assertEqual(orchestrator.failed_dependencies("source_first_historical_r364",

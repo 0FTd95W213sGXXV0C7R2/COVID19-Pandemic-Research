@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-12T20:13:31.081060+09:00",
+  "recorded_at_jst": "2026-12-12T20:20:21.263813+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -8123,7 +8123,7 @@
       "title": "貧困率",
       "domain": "C05",
       "item_qa": "HOLD",
-      "observed_scope": "部分取得（更新済み全国系列・項目HOLD）",
+      "observed_scope": "第207表の1985～2024所得年・基準別135座標。1994年兵庫県、2015年熊本県を除く公表値を含む。",
       "period": "1985～2024年（3年間隔、2018年新旧基準）",
       "granularity": "全国・所得年・世帯類型別",
       "required_scope": {
@@ -8136,8 +8136,8 @@
         {
           "id": 1,
           "criterion": "all CSV register columns are resolved (no 不明; non-applicable values explicitly marked)",
-          "status": "HOLD",
-          "reason": "主台帳の暫定ID・対象範囲を記載。取得JST未確定。",
+          "status": "PASS",
+          "reason": "主台帳の取得日時を原本取得証跡と照合し、対象範囲・暫定ID・出典を確定。",
           "prior_r192_decision": "HOLD"
         },
         {
@@ -8164,8 +8164,8 @@
         {
           "id": 5,
           "criterion": "acquisition date confirmed",
-          "status": "HOLD",
-          "reason": "既存原本SHAと実取得時刻が結び付いた証跡は未確認。照合基準日とは区別。",
+          "status": "PASS",
+          "reason": "2026-12-12T00:18:38.377851+09:00。HTTP 200の取得証跡と原本1801バイト・SHA-256一致。",
           "prior_r192_decision": "PASS"
         },
         {
@@ -8201,26 +8201,27 @@
           "sha256": "06f266e35f24e4400e2565713bdbb613fc61680832324c004d237e3e9920f63b"
         }
       ],
-      "remaining": "2018年の新旧基準区別、所得年と調査年、子ども・全世帯・現役世帯の適合性。",
+      "remaining": "条件2のみ保留。1994年兵庫県・2015年熊本県を含む全国同定義値を確認できていない。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
       "analysis_permission": false,
       "scope_granularity_review": {
-        "reviewed_at_jst": "2026-12-12T08:04:00.714+09:00",
+        "reviewed_at_jst": "2026-12-12T20:20:21.263798+09:00",
         "reference_scope": "1985～2024年（3年間隔、2018年新旧基準）",
         "reference_granularity": "全国・所得年・世帯類型別",
         "requested_scope_reference": "README.md",
-        "observed_scope": "部分取得（更新済み全国系列・項目HOLD）",
+        "observed_scope": "第207表の1985～2024所得年・基準別135座標。1994年兵庫県、2015年熊本県を除く公表値を含む。",
         "source_scope_check": "登録範囲・粒度、初回記録とR301の原典候補を照合。今回の個別原表の範囲・座標の追加確認なし。",
-        "remaining_gap": "2018年の新旧基準区別、所得年と調査年、子ども・全世帯・現役世帯の適合性。",
-        "status": "PRIOR_RECORD_REVIEW",
+        "remaining_gap": "条件2のみ保留。1994年兵庫県・2015年熊本県を含む全国同定義値を確認できていない。",
+        "status": "HOLD_GEOGRAPHIC_SCOPE",
         "prior_triage": "SOURCE_VINTAGE_CONFLICT"
       },
       "r386_partial_evidence": {
         "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/6997ea0b1d0e0d6dbdef7b25c1160178a1e98d72/data/audits/R386_C05_8_QA_EVIDENCE.json",
         "sha256": "09e2c6f5ad722f0567f2f28a4537fafd707e7304932b33d309c50bd348d5766f"
-      }
+      },
+      "r388_acquisition_evidence": "data/audits/R388_C05_8_RECEIPT_READBACK.json"
     },
     {
       "id": "C06-1",

@@ -15,6 +15,30 @@ def digest(row):
     return sha(json.dumps(row, ensure_ascii=False, sort_keys=True).encode())
 
 
+def update_qa_scope(item, snapshot, evidence):
+    """Update the current state together, including on replay of a prior PASS."""
+    fields = {"observed_scope", "remaining", "series_qa", "definition_treatment", "source_scope_check"}
+    if set(snapshot) != fields or any(not isinstance(snapshot[key], str) for key in fields):
+        raise ValueError("incomplete QA scope snapshot")
+    section = {
+        **item.get("scope_granularity_review", {}),
+        "observed_scope": snapshot["observed_scope"],
+        "remaining_gap": snapshot["remaining"],
+        "source_scope_check": snapshot["source_scope_check"],
+        "definition_treatment": snapshot["definition_treatment"],
+        "evidence": evidence,
+        "status": "FULL_SCOPE_VERIFIED",
+    }
+    section.pop("reviewed_at_jst", None)
+    section.pop("prior_triage", None)
+    if {k: v for k, v in item.get("scope_granularity_review", {}).items() if k != "reviewed_at_jst"} != section:
+        item["scope_granularity_review"] = {**section, "reviewed_at_jst": now()}
+    for key in ("observed_scope", "remaining", "series_qa", "definition_treatment"):
+        item[key] = snapshot[key]
+    item["source_first_verified_evidence"] = evidence
+
+
+
 def apply(rows, proposals, ledger):
     updated = copy.deepcopy(rows)
     new_ledger = copy.deepcopy(ledger)
@@ -53,6 +77,8 @@ def apply(rows, proposals, ledger):
                 for condition in item["conditions"]:
                     condition.update(status="PASS", reason="全範囲の審査証拠、原本、正規化データの固定版と照合済み。")
                 item["source_first_verified_evidence"] = evidence
+            if proposal.get("qa_scope_snapshot"):
+                update_qa_scope(item, proposal["qa_scope_snapshot"], evidence)
     if new_ledger != ledger:
         new_ledger["recorded_at_jst"] = now()
         new_ledger["item_qa_counts"] = dict(Counter(item["item_qa"] for item in items.values()))

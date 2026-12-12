@@ -88,11 +88,20 @@ def main():
             conditions = evaluate(rows[item_id], items[item_id], job, review, checks, proof)
         decision = "PASS" if all(conditions.values()) else "HOLD"
         evidence = {"raw": raw, "output": output, "review": review_ref if review else None}
+        snapshot = None
+        if decision == "PASS" and proof and item_id == "C05-4":
+            snapshot = {
+                "observed_scope": "全国・2017～2024所得年・9指標72座標。2019所得年は調査なしの原記号9件を保持。",
+                "remaining": "研究QA残件なし。正式採用・分析許可は別途承認。",
+                "series_qa": "FULL_SCOPE_VERIFIED",
+                "definition_treatment": "004～006は2018所得年前後を別区分として保持。無条件接続禁止。",
+                "source_scope_check": f"公式第1表と正規化出力を{proof['counts']['match']}座標で照合。一致。"
+            }
         if item_id in items and job.get("technical") == "PASS" and raw and output:
             proposals.append({
                 "item_id": item_id, "job": job["id"], "decision": decision, "apply": True,
                 "expected_row_sha256": sha(json.dumps(rows[item_id], ensure_ascii=False, sort_keys=True).encode()),
-                "conditions": conditions, "evidence": evidence,
+                "conditions": conditions, "evidence": evidence, "qa_scope_snapshot": snapshot,
             })
         results.append({"job": job["id"], "item_id": item_id, "conditions": conditions,
                         "decision": decision, "evidence": evidence})

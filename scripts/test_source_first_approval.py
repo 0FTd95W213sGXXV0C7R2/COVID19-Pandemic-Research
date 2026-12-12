@@ -23,13 +23,19 @@ class ApprovalTest(unittest.TestCase):
             message = base / "message"
             subprocess.run(["openssl", "genpkey", "-algorithm", "Ed25519", "-out", str(private)], check=True)
             pub = subprocess.check_output(["openssl", "pkey", "-in", str(private), "-pubout"])
+            payload["public_key_sha256"] = sha(pub)
             message.write_bytes(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode())
             sig = subprocess.check_output(
                 ["openssl", "pkeyutl", "-sign", "-inkey", str(private), "-rawin", "-in", str(message)])
-        trust = {"fixture": {"items": ["FIXTURE"], "public_key_pem": pub.decode(), "public_key_sha256": sha(pub)}}
+        trust = {"fixture": {"items": ["FIXTURE"], "public_key_pem": pub.decode(), "public_key_sha256": sha(pub),
+                              "roles": ["formal_adoption_approver"], "status": "ACTIVE",
+                              "registered_at_jst": "2026-12-12T18:00:00+09:00"}}
         envelope = {"approval": payload, "signature": base64.b64encode(sig).decode()}
         for record, keys, digest, time, expected in [
             (envelope, trust, "a" * 64, at, "AUTHENTIC_SIGNATURE"),
+            (envelope, {"fixture": {**trust["fixture"], "roles": []}}, "a" * 64, at, "HOLD_UNAUTHORIZED_ROLE"),
+            (envelope, {"fixture": {**trust["fixture"], "registered_at_jst": "2026-12-12T19:30:00+09:00"}}, "a" * 64, at, "HOLD_SIGNER_REGISTRATION"),
+            (envelope, {"fixture": {**trust["fixture"], "revoked_at_jst": "2026-12-12T20:00:00+09:00"}}, "a" * 64, at, "HOLD_REVOKED_SIGNER"),
             (envelope, {}, "a" * 64, at, "HOLD_UNTRUSTED_SIGNER"),
             (envelope, trust, "b" * 64, at, "HOLD_WRONG_SUBJECT"),
             (envelope, trust, "a" * 64, at.replace(hour=22), "HOLD_TIME"),
