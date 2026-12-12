@@ -956,3 +956,9 @@
 
 - [固定計画](../data/audits/DOT-AUD-20261212-72_P01_OKINAWA_SEPTEMBER_RELEASE_PLAN.json) `7746ba46fdb49dd06a4e198fcb7790f303792176`／[原典・結果](../data/audits/DOT-AUD-20261212-72_P01_OKINAWA_SEPTEMBER_RELEASE_RESULT.json)。N=k=2（100%）、版境界2/2、矛盾・判定不能0。地方改訂固有累積22（当初21・国指定各177とは別）。[9/9国決定](https://www.mhlw.go.jp/content/10900000/000833575.pdf#page=1)は9/13適用。[9/28の国決定の記録](https://www.cas.go.jp/jp/seisaku/ful/taisakusuisin/bunkakai/dai21/gijisidai.pdf#page=95)で9/30を国指定の最終日と確認し、V7の非指定初日10/1と整合。
 - [9/14県施設表](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/379/0914yosei.pdf#page=1)は9/18～20・23・25・26等の休業を記載。[10月県独自措置](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/351/1007taishohousin.pdf#page=6)では法24条9項に切替。非認証店20時・酒類19時、認証店21時・酒類20時。国指定の終了を県要請の消滅と扱わない。[県の10/28発表](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/241/1028tijikoment.pdf#page=1)で独自期間は10/31に終了。HOLD維持。
+
+
+### 2026-12-12T13:32:16.140+09:00（Dot／DOT-AUD-20261212-73：P01 6月21日開始の重点措置初版5都道府県）
+
+- [固定計画](../data/audits/DOT-AUD-20261212-73_P01_JUNE21_PRIORITY_LOCAL_SCOPE_PLAN.json) `d2d23bbd35b04106a1d560410f474891faf57dde`／[原典・結果](../data/audits/DOT-AUD-20261212-73_P01_JUNE21_PRIORITY_LOCAL_SCOPE_RESULT.json)。N=k=5（100%）。[6/17国公示](https://www.mhlw.go.jp/content/10900000/000796747.pdf#page=1)とV7の県名・6/21開始5/5一致、矛盾・判定不能0。愛知・福岡はDOT62を再利用。地方当初の新規固有累積26、改訂22、国指定各177は別。
+- [京都](https://www.pref.kyoto.jp/kikikanri/news/corona_210618taiou.html)は京都市20時・酒類19時まで、市外21時・20:30まで。[兵庫](https://web.pref.hyogo.lg.jp/kk42/archive/documents/55_20210617.pdf#page=11)は区域内20時・平日酒類19時、土日祝は停止、区域外21時・酒類20時。[北海道](https://www.pref.hokkaido.lg.jp/ss/tkk/hodo/pressconference/r3/r030618gpc.html)は札幌20時、条件付き酒類19時、経過区域は21時／20時。[大阪](https://www.pref.osaka.lg.jp/documents/62662/covid19-kiroku.pdf#page=154)は33市20時／19時、10町村21時／20時、原則2人以内。[東京](https://www.bousai.metro.tokyo.lg.jp/1009757/1014028/index.html)は区域内20時、酒類条件は19時・2人・90分。区域外の21時は別根拠。HOLD維持。

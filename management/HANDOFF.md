@@ -1540,3 +1540,9 @@ ChatGPT担当 A01-1/A04-1/A04-3。公式G-MIS掲載43日と保存manifest43日�
 - [監査](../data/audits/R327_GMIS_ALL_43_DIRECT_COMPARISON.json) Git blob 6e8d71a4c653f03fe9597d85db3a17c8b3f42cf6 をGitHub Actionsで実行・保存・読み戻し。全43/43時点一致、116,164論理施設レコード、348,492指標座標（確保、即応、入院）、欠落0、余剰0。未報告3,160。R326の11時点だけ同一原本blobの再利用を記録し、他32時点は今回直接照合。旧manifest計数116,214との差50は現時点で物理行起因の可能性があるが未確定。
 - 新規スクリプト `scripts/audit_r327_gmis_direct.py`、ワークフロー `.github/workflows/r327-gmis-direct-full.yml`、起動ファイル `data/requests/run_r327_gmis_full_audit.txt`。実行 https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/48930467318 成功。原本再取得は行わず、候補バイトSHA256・全原本バイトSHA256とGit blobを保存。
 - 次回：原manifestとR327の時点別行数差を確定し、CSV引用符内改行の計上差か別要因かを証明。未報告旧値の使用不可条件と時系列の施設掲載・報告母集団、A04-1/A04-3の研究要求範囲・七条件を検証。QA16/93、採用0、分析STOPPED変更なし。
+
+
+### 2026-12-12T13:32:16.140+09:00（Dot／DOT-AUD-20261212-73）
+
+- [6/21重点措置の未監査5都道府県](../data/audits/DOT-AUD-20261212-73_P01_JUNE21_PRIORITY_LOCAL_SCOPE_RESULT.json)5/5。区域外要請、兵庫の土日祝の酒類、札幌・東京の滞在条件、大阪の初版終期を分離。当初累積26、V7・HOLD維持。R327は別担当の全43時点完了を管理ページで確認し、重複なし。
+- 次回：7/11最終の府県、7/12大阪の重点継続、東京の緊急再追加を固定し、解除後の地方条件を比較。
