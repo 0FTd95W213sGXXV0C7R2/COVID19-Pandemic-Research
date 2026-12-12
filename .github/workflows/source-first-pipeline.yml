@@ -17,10 +17,11 @@ jobs:
         with:
           fetch-depth: 0
       - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn libreoffice-calc
-      - run: python -m pip install openpyxl==3.1.5 pymupdf==1.26.7 pypdf==6.4.1 beautifulsoup4==4.14.3 lxml==6.0.2 xlrd==2.0.2
+      - run: python -m pip install openpyxl==3.1.5 pymupdf==1.26.7 pypdf==6.4.1 beautifulsoup4==4.14.3 lxml==6.0.2 xlrd==2.0.2 pdfplumber==0.11.8
       - run: python scripts/test_source_first_r358.py
       - run: python scripts/source_first_pipeline.py data/requests/r340_pipeline.json
       - run: python scripts/source_first_xls_r372.py
+      - run: python scripts/source_first_pdf_r373.py
       - id: archive370
         run: python scripts/source_first_archive_r370.py
         continue-on-error: true
