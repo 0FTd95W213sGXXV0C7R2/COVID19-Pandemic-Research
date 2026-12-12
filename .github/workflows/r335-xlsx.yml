@@ -27,4 +27,7 @@ jobs:
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
           git fetch origin "$GITHUB_REF_NAME"
-          git show "origin/$GITHUB_REF_NAME:data/provisional/c01/r335_2024_official_xlsx_cells.jsonl" | sha256sum -c /tmp/r335.sha
+          expected=$(cut -d' ' -f1 /tmp/r335.sha)
+          actual=$(git show "origin/$GITHUB_REF_NAME:data/provisional/c01/r335_2024_official_xlsx_cells.jsonl" | sha256sum | cut -d' ' -f1)
+          test "$expected" = "$actual"
+          git show "origin/$GITHUB_REF_NAME:data/audits/R335_XLSX_SOURCE_FIRST_QA.json" | cmp - data/audits/R335_XLSX_SOURCE_FIRST_QA.json
