@@ -841,3 +841,7 @@ R388。600dpiの2レンダラーでOCR残差3センター座標を原画像の�
 
 - [照合証拠](../data/audits/DOT-AUD-20261212-86_P01_OCT_LOCAL_END_RESULT.json)。沖縄県の旧方針索引は10月30日、10月28日決定PDF p.6と県議会資料では飲食店時短は10月31日まで。索引だけで転記すると1日短くなる。該当する飲食店時短境界を詳細原典に固定し、国指定V7には混ぜない。次回は11月の見出しと決定・変更の違いを別件で検証。県ページの記載は変更していない。
 - 既存 DOT-GH-CP932-01 の追加例：東京のShift_JIS宣言HTMLは原本11,515バイト、コネクタbase64復号15,814バイト。今回の版はCP932逆変換でSHA-256・Git blob・完全バイトが一致したが、原本を直接読み戻したとは扱わない。一般修正は未完。
+
+
+### 2026-12-12T21:53:02.766+09:00 R393 / DOT-OIDC-EVIDENCE-01
+[Independent acceptance](../data/audits/R393_AUTOMATION_ACCEPTANCE_BLOCKERS.json): three malformed SHA-256 fields (s/e/r) in Dot fail-closed audit as returned by connector; verify exact Git bytes and correct evidence if confirmed. Caller pin updated; live OIDC and generic automation remain HOLD. No deployment, code change, QA promotion or analysis.
