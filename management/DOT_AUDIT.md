@@ -919,3 +919,9 @@
 
 - [固定計画](../data/audits/DOT-AUD-20261212-66_P01_MAY16_PRIORITY_TRANSITIONS_PLAN.json) `b5fe67f4eefa3ad7e4cdc02ffdf25c36517f257a`／[照合結果](../data/audits/DOT-AUD-20261212-66_P01_MAY16_PRIORITY_TRANSITIONS_RESULT.json)。N=k=3、100%。[6/10国公示](https://www.mhlw.go.jp/content/10900000/000793731.pdf#page=1)の変更適用日は6/14、[内閣府会見](https://www.cao.go.jp/minister/2009_y_nishimura/kaiken/20210611kaiken.html)の指定最終日は6/13。V7 3/3一致、不一致・判定不能0。地方改訂の固有累積21（当初20・国指定各177とは別）。
 - [熊本](https://www.pref.kumamoto.jp/uploaded/attachment/213891.pdf#page=7)は熊本市の酒類提供店のみ21時閉店・酒類20:30まで。6/30予定を6/27へ前倒し。[石川](https://www.pref.ishikawa.lg.jp/kouhou/ayumi/r3ayumi.html)は県の飲食店時短を6/13で終了、次は7/26の金沢市内。6/14の認証制度は別。[群馬](https://www.pref.gunma.jp/site/houdou/27290.html)は6/14～20、全35市町村の対象3業種に24条9項で20時閉店・酒類19時まで。非接待の認定店には通常営業の例外。V7・HOLD変更なし。
+
+
+### 2026-12-12T10:32:25.046+09:00（Dot／DOT-AUD-20261212-67：P01 沖縄の5月23日緊急措置初版）
+
+- [固定計画](../data/audits/DOT-AUD-20261212-67_P01_OKINAWA_MAY23_LOCAL_SCOPE_PLAN.json) `d5cdf2f854d37a249c07cb0ac0505699768936d5`／[照合結果](../data/audits/DOT-AUD-20261212-67_P01_OKINAWA_MAY23_LOCAL_SCOPE_RESULT.json)。N=k=1（100%）。[5/21国資料](https://www.mhlw.go.jp/content/10900000/000785082.pdf#page=1)の県名・決定・5/23開始とV7は1/1一致、不一致・判定不能0。地方当初固有累積21、改訂21、国指定各177とは別。5/22までの重点措置は再計上しない。
+- [当時の県対処方針](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/363/0521taishohoshin.pdf#page=5)は全県、当初6/20まで。法45条2項により、酒類（店内持込を含む）・カラオケ設備を提供する対象店と飲食店営業許可のないカラオケ店は休業。他の対象飲食店は酒類・カラオケ提供を停止し5～20時。宅配・持ち帰りは除外。業種別ガイドライン・巡回協力は24条9項で区別。V7の延長後終期9/30と初版6/20は別。HOLD維持。
