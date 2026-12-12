@@ -898,3 +898,7 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 
 ### 2026-12-13T08:03:44.517+09:00（Dot／DOT-P01-MIYAZAKI-JUNE-END-01、READY_FOR_VALIDATION）
 - 県の確定記録は6/19を医療警報最終日、6/20を終了翌日とする。都城市長7/4説明の6/20「解除」は終了後の切替日として区別し、6/20まで警報継続とは扱わない。発表・終了・新状態初日を分けないと、地方警報と非認証店向け数値要請の該当期間を1日過大にし得る。県議会答弁・県事後報告・市説明・後継会食条件で確認し、派生候補に別欄で固定。公式記録または現行系列の実値誤りと断定せず、研究側派生系列での反映確認待ち。[原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/ffbd719da02c8e7c21b11cfdac53f17148c1b055/data/audits/DOT-AUD-20261213-105_P01_MIYAZAKI_JUN_JUL_RESULT.json)。国指定・採否HOLDは変更なし。
+
+
+### 2026-12-13T08:32:23.256+09:00（Dot／DOT-P01-MIYAZAKI-SEP-YEAR-01、READY_FOR_VALIDATION）
+- 宮崎県の9/22知事説明ページは見出しが「令和3年」、更新日が2021-09-22、掲載開始日が2022-09-22。添付PDF表紙は「令和4年9月県議会定例会」、本文・8/11/8/31資料・県変更履歴は2022年の県医療非常事態宣言と整合。見出し・更新年のみから年を取ると別年の県宣言と誤結合する。編集経緯は不明。HTML/PDFを固定し別読戻しSHA一致、派生候補年を2022とし研究側の照合待ち。国の指定系列の誤りではない。[公式原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/f99cbc61b9fed7e794fb1aa65c8d9dda2712c4c1/data/audits/DOT-AUD-20261213-106_P01_MIYAZAKI_AUG_SCOPE_RESULT.json)。
