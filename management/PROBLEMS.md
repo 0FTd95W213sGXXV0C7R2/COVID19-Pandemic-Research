@@ -768,3 +768,8 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 ### 2026-12-12T14:33:03.173+09:00（Dot／DOT-AUD-20261212-75：P01千葉の旧重点区域の重複）
 
 - **市原市の二重記載（READY_FOR_VALIDATION）**。[後年の県第61回資料p.103](https://www.pref.chiba.lg.jp/kenfuku/kansenshou/ncov/documents/coronahonbu61.pdf#page=103)の2021年7月12日からの区域は10市名表記・固有9市。[当時の県第33回資料p.18](https://www.pref.chiba.lg.jp/kenfuku/kansenshou/ncov/documents/33kai-siryou.pdf#page=18)と[第34回資料p.17](https://www.pref.chiba.lg.jp/kenfuku/kansenshou/ncov/documents/34kai-siryou.pdf#page=17)で9市を再検証し、欠落・別市混入なし。原因は市名重複まで特定、原稿の作成経緯は不明。地方別表には第33回資料の固有9市を用い、単純列挙数を採らない。国指定V7・8/2全域指定・研究HOLDへの変更なし。[集合差と処置](../data/audits/DOT-AUD-20261212-75_P01_AUG02_INITIAL_SCOPE_RESULT.json)。
+
+
+### 2026-12-12T15:02:15.947+09:00（Dot／DOT-AUD-20261212-76：P01静岡・熱海資料の決定日）
+
+- **国決定日の1日差（READY_FOR_VALIDATION）**。[熱海市の8/7メッセージ](https://www.city.atami.lg.jp/mayor/message/1003033/1011461.html)には「国は、8月6日」とあるが、[国公示](https://www.mhlw.go.jp/content/10900000/000818364.pdf#page=1)・[方針の新旧対照表](https://www.mhlw.go.jp/content/10900000/000818365.pdf#page=2)では8/5決定・8/8適用。同じ発表の決定日と適用日を別に照合し、V7は8/5・8/8で一致。市発表の作成経緯は未確認。日付転記は国公示を用い、熱海の飲食時短証拠に限り市発表を使う。開始日・研究品質HOLDは変更なし。[監査](../data/audits/DOT-AUD-20261212-76_P01_AUG08_PRIORITY_RESULT.json)。
