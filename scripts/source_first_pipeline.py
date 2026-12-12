@@ -68,7 +68,9 @@ def run(c):
    links=[dict(kind="link",position=i,raw_value=a.get_text(),href=a["href"],source_sha256=sha(b)) for i,a in enumerate(soup.find_all("a",href=True),1)]
    from collections import Counter
    left=[x["href"] for x in links]; right=tree.xpath("//a[@href]/@href")
-   if left!=right:
+   normalized=lambda v:v.replace("\r\n","\n").replace("\r","\n")
+   result["link_line_ending_differences"]=sum(a!=z for a,z in zip(left,right))
+   if [normalized(v) for v in left]!=[normalized(v) for v in right]:
     result["link_diagnostics"]={"bs4_count":len(left),"lxml_count":len(right),"bs4_only":list((Counter(left)-Counter(right)).items())[:30],"lxml_only":list((Counter(right)-Counter(left)).items())[:30],"first_difference":next((i for i,(a,z) in enumerate(zip(left,right)) if a!=z),None)}
     raise ValueError("HTML link mismatch; diagnostics recorded")
    records+=links
