@@ -1005,3 +1005,7 @@ R388。C05-4旧範囲記述を同期。C05-8原本1801バイト・取得証跡�
 
 ### 2026-12-12T20:36:17.083+09:00 R391 scope review
 [Scope review](../data/audits/R391_BATCH_SCOPE_REVIEW.json): 22 catalog candidates across 9 items mapped to existing ledger scope and remaining conditions. No acquisition or code changes; QA PASS18/HOLD91, analysis none. Resume Codex from R390/R391 after usage limit recovery.
+
+
+### 2026-12-12T21:56:36.581+09:00 R394 research-first fallback policy
+User instruction: automation is a means, not the research goal. [Policy](POLICY.md) now separates technical HOLD from research execution and permits quality-preserving fallback. Resume actual acquisition/QA using existing validated modules and official sources; H05-5 R392 six archived candidates, remaining municipal 2017–2019. No new acquisition, QA promotion or analysis in R394. QA last recorded PASS18/HOLD91.
