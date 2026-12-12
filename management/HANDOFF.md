@@ -1847,3 +1847,7 @@ R388監査 ../data/audits/R388_EXECUTION_ACCEPTANCE.json。5再利用候補を�
 
 ### 2026-12-12T21:53:02.766+09:00 R393 / DOT-OIDC-EVIDENCE-01
 [Independent acceptance](../data/audits/R393_AUTOMATION_ACCEPTANCE_BLOCKERS.json): three malformed SHA-256 fields (s/e/r) in Dot fail-closed audit as returned by connector; verify exact Git bytes and correct evidence if confirmed. Caller pin updated; live OIDC and generic automation remain HOLD. No deployment, code change, QA promotion or analysis.
+
+
+### 2026-12-12T21:56:36.581+09:00 R394 research-first fallback policy
+User instruction: automation is a means, not the research goal. [Policy](POLICY.md) now separates technical HOLD from research execution and permits quality-preserving fallback. Resume actual acquisition/QA using existing validated modules and official sources; H05-5 R392 six archived candidates, remaining municipal 2017–2019. No new acquisition, QA promotion or analysis in R394. QA last recorded PASS18/HOLD91.
