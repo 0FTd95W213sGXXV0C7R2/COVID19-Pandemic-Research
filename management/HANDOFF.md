@@ -1772,3 +1772,8 @@ R372 success 266 nonempty values zero mismatch; R373 pending. R374 table candida
 
 ### 2026-12-12T19:06:31.497+09:00 R375
 R373 saved numeric matches H05-6 20, C01-9 552 and 7 other unmatched. R374 audit not yet available. R375 adds independent Poppler cropped text comparison of R374 matching cell regions, cap 500 per file, explicit geometry dependence and whitespace normalization, HOLD. No independent table discovery yet. Triggered pending, no analysis or new download.
+
+
+### 2026-12-12T19:14:50+09:00 R376（b633bb2ae90a）
+
+R376。再開起動は ../docs/SOURCE_FIRST_OPERATIONS.md。実測証拠は ../data/audits/source_first_r376_e2e.json。対象109項目・763条件。次の実装はActionsからJPSREへの正式認証接続、194出典候補の範囲確定、期待SHA証拠未登録395条件、PDF表構造・スキャン原画像・XLS式/空欄の独立照合、正式採用承認真正性。研究QA昇格・正式採用・分析なし。

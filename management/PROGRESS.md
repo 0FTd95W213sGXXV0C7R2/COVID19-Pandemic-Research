@@ -959,3 +959,8 @@ R372 success 266 nonempty values zero mismatch; R373 pending. R374 table candida
 
 ### 2026-12-12T19:06:31.497+09:00 R375
 R373 saved numeric matches H05-6 20, C01-9 552 and 7 other unmatched. R374 audit not yet available. R375 adds independent Poppler cropped text comparison of R374 matching cell regions, cap 500 per file, explicit geometry dependence and whitespace normalization, HOLD. No independent table discovery yet. Triggered pending, no analysis or new download.
+
+
+### 2026-12-12T19:14:50+09:00 R376（b633bb2ae90a）
+
+R376。実取得した神奈川県公式索引HTMLと令和7年度調査対象PDFは、指定リンク一意性、独立読取による指定語句と1ページ、原本・候補・監査の遠隔読戻しを確認。障害注入 run 48961718431 は計画どおり失敗、先行保存成功。再開 run 48961879408 は成功、原本再取得なし、取得JST・原本・抽出バイト一致。研究QA PASS16/HOLD93。分析実行なし。

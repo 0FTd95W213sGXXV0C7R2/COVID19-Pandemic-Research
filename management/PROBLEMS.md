@@ -789,3 +789,8 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 ### 2026-12-12T17:32:12.462+09:00（Dot／DOT-GMIS-01追記）
 
 - **欠落復元の技術成果 READY_FOR_VALIDATION、研究項目HOLD**。[R330別版監査](../data/audits/R330_SOURCE_FIRST_GMIS.json)と[実行成功](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/48951650373)を確認。候補の43保存原本・116,214施設時点・348,642座標、Dot受入表150/150をR330が記録。旧候補維持。Dotは今回、受入条件との記録照合であり、新別版96MBを独立に全件再計算したものではない。研究側で旧候補から維持すべき内容・定義・分析分離・採用条件を確認するまでRESOLVEDにはしない。
+
+
+### 2026-12-12T19:14:50+09:00 R376（b633bb2ae90a）
+
+T01 / T05 R376。R374の競合要因を確認し、起動時fast-forwardとプッシュ後のコミット固定読戻しへ変更。R371意図的障害試験は完了。JPSREコネクタのローカル統計公開経路を確認したが、研究Actionsへの正式認証の権限を確認できず、既存の実取得証跡再利用を継続。詳細は ../docs/SOURCE_FIRST_OPERATIONS.md。

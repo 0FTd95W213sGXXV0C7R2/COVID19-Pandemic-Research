@@ -4,12 +4,26 @@ import json
 import subprocess
 import sys
 
-from source_first_pipeline import ROOT, dump, now, sha
+from source_first_pipeline import ROOT, dump, now, put, sha
 
 BRANCH = "research/acquisition-qa-r142"
 AUDITS = "data/audits/source_first"
 OUTPUT = "data/provisional/source_first"
 REGISTER = "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+STATUS = "management/SOURCE_FIRST_STATUS.md"
+DEPENDENCIES = {
+    "source_first_poppler_r375": ("source_first_tables_r374",),
+    "source_first_research_gate": ("source_first_pipeline",),
+    "source_first_register_update": ("source_first_research_gate",),
+    "source_first_adoption_gate": ("source_first_register_update",),
+    "source_first_condition_r362": ("source_first_evidence_r360",),
+    "source_first_manifest_r361": ("source_first_evidence_r360", "source_first_condition_r362"),
+    "source_first_schema_r363": ("source_first_manifest_r361",),
+    "source_first_hash_r365": ("source_first_historical_r364",),
+    "source_first_matrix_r366": ("source_first_manifest_r361", "source_first_hash_r365"),
+    "source_first_jobs_r367": ("source_first_matrix_r366",),
+    "source_first_candidates_r368": ("source_first_matrix_r366",),
+}
 STAGES = {
     "extract": (
         ("test_source_first_r358", ()),
@@ -40,7 +54,7 @@ def git(*args):
 
 
 def tracked_paths():
-    return set(git("ls-files", "-z", "--", AUDITS, OUTPUT, REGISTER).decode().split("\0")) - {""}
+    return set(git("ls-files", "-z", "--", AUDITS, OUTPUT, REGISTER, STATUS).decode().split("\0")) - {""}
 
 
 def raw_paths():
@@ -63,6 +77,8 @@ def raw_paths():
 
 def publish(phase, include_raw=True):
     git("add", "--", AUDITS, OUTPUT, REGISTER)
+    if (ROOT / STATUS).exists():
+        git("add", "--", STATUS)
     paths = tracked_paths() | (raw_paths() if include_raw else set())
     if paths:
         git("add", "-f", "--", *sorted(paths))
@@ -94,6 +110,29 @@ def run_stage(name, args):
         return 124
 
 
+def write_management_status(report):
+    ledger = json.loads((ROOT / "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json").read_bytes())
+    counts = ledger["item_qa_counts"]
+    readback = report["extraction_readback"]
+    rows = [
+        "# 分析前統合処理の実行状況",
+        "",
+        f'記録日時 {now()}（JST）',
+        f'基点コミット `{report["source_head"]}`',
+        f'取得・抽出の読戻し `{readback["revision"]}`、{readback["files"]}ファイル一致',
+        f'研究QA PASS {counts["PASS"]}件、HOLD {counts["HOLD"]}件',
+        f'設定済み取得ジョブの技術HOLD {report.get("technical_holds", "集計不能")}',
+        "",
+        "[実行記録](../data/audits/source_first/orchestration.json)と"
+        "[条件台帳](../data/audits/source_first/r366_condition_matrix.json)に処理状況を記録。",
+        "",
+        "| 工程 | 終了コード |",
+        "|---|---:|",
+    ]
+    rows.extend(f"| `{stage}` | {code} |" for stage, code in report["stages"].items())
+    put(ROOT / STATUS, ("\n".join(rows) + "\n").encode())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inject-failure", action="store_true",
@@ -109,7 +148,12 @@ def main():
     report_path = ROOT / AUDITS / "orchestration.json"
     for phase, stages in STAGES.items():
         for stage, stage_args in stages:
-            report["stages"][stage] = run_stage(stage, stage_args)
+            failed = [name for name in DEPENDENCIES.get(stage, ()) if report["stages"].get(name) != 0]
+            if failed:
+                report["stages"][stage] = 125
+                report.setdefault("blocked_stages", {})[stage] = failed
+            else:
+                report["stages"][stage] = run_stage(stage, stage_args)
             dump(report_path, report)
         if phase == "extract" and report["stages"]["source_first_pipeline"] == 0:
             batch = json.loads((ROOT / AUDITS / "batch.json").read_bytes())
@@ -117,6 +161,8 @@ def main():
         if phase == "extract" and args.inject_failure:
             report["stages"]["intentional_failure"] = 97
         dump(report_path, report)
+        if phase == "assess":
+            write_management_status(report)
         revision, count = publish(phase, include_raw=(report["stages"]["source_first_pipeline"] == 0))
         print(f"{phase}: remote verified {count} files at {revision}", flush=True)
         if phase == "extract":
