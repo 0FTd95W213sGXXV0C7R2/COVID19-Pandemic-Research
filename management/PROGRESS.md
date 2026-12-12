@@ -981,3 +981,8 @@ JPSRE検索で全国・所得年×所得種類別の第3表CSV（000040473362）
 
 ### 2026-12-12T19:42:55.143+09:00 R381 independent static acceptance
 [Audit](../data/audits/R381_ORCHESTRATOR_STATIC_ACCEPTANCE.json): five static findings including unconditional research HOLD, incomplete dependency graph, mutable evidence links, final readback receipt and failure injection semantics. Codex to resolve and test; no implementation change, QA promotion or analysis.
+
+
+### 2026-12-12T19:51:17.478652+09:00 R382（f7e54d26bf45）
+
+R381の5指摘に対応。Actions run 48965096097成功。固定コミットと期待SHA付き証拠を主台帳へ反映し、抽出・最終とも108ファイル読戻し。強制終了・実TCP切断・保存先I/O障害から再開。研究QA PASS16/HOLD93。

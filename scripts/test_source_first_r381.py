@@ -65,6 +65,34 @@ class AcceptanceTest(unittest.TestCase):
                 pipeline.dump(path, {"status": status})
                 self.assertEqual(orchestrator.semantic_holds({"source_first_jpsre_live": 0}), expected)
 
+    def test_final_readback_checks_published_revision_and_rejects_mismatch(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "work"
+            root.mkdir()
+            remote = Path(d) / "remote.git"
+            subprocess.run(["git", "init", "--bare", "-q", str(remote)], check=True)
+            with patch.object(orchestrator, "ROOT", root):
+                git = orchestrator.git
+                git("init", "-q")
+                git("config", "user.name", "R381 fixture")
+                git("config", "user.email", "r381@example.invalid")
+                git("remote", "add", "origin", str(remote))
+                for path in (f"{orchestrator.AUDITS}/fixture.json", f"{orchestrator.OUTPUT}/fixture.jsonl",
+                             orchestrator.REGISTER, orchestrator.LEDGER):
+                    pipeline.put(root / path, b"fixture")
+                revision, count = orchestrator.publish("test", include_raw=False)
+                self.assertEqual(count, 4)
+                self.assertEqual(revision, git("rev-parse", "FETCH_HEAD").decode().strip())
+
+                def mismatched(*args):
+                    if args[0] == "show":
+                        return b"altered"
+                    return git(*args)
+
+                with patch.object(orchestrator, "git", side_effect=mismatched):
+                    with self.assertRaisesRegex(ValueError, "remote readback mismatch"):
+                        orchestrator.publish("test", include_raw=False)
+
     def test_sigkill_before_original_rename_resumes_from_verified_stage(self):
         with tempfile.TemporaryDirectory() as d:
             target = Path(d) / "original.csv"

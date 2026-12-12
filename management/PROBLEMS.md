@@ -812,3 +812,8 @@ T01/T03/T05。JPSREコネクタで第3表の原本転送に成功。JPSRE側の�
 
 ### 2026-12-12T19:41:15.248+09:00 R379/R380 DOT-GH-CP932-01
 [Reproduction](../data/audits/R379_CONNECTOR_BINARY_READBACK.json): fixed revision base64 connector response differs from receipt (10594 vs 9156 bytes). Connector raw readback HOLD; no original replacement. Use existing Git Actions binary readback; CP932/UTF-8 connector fix remains Dot/provider task. No new QA promotion or analysis.
+
+
+### 2026-12-12T19:51:17.478890+09:00 R382（f7e54d26bf45）
+
+R381-1～5に対し審査証拠付きQA評価、失敗依存の遮断、固定リンク、最終受領記録、実障害回帰試験を実装。JPSREはHOLD_CREDENTIAL_NOT_AVAILABLE。強制終了試験は隔離プロセスで行い、Actionsランナー消失を伴う試験とは区別。

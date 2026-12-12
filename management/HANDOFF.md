@@ -1803,3 +1803,8 @@ R377の再開地点は出典プロファイルの追加、194候補の範囲確�
 
 ### 2026-12-12T19:42:55.143+09:00 R381 independent static acceptance
 [Audit](../data/audits/R381_ORCHESTRATOR_STATIC_ACCEPTANCE.json): five static findings including unconditional research HOLD, incomplete dependency graph, mutable evidence links, final readback receipt and failure injection semantics. Codex to resolve and test; no implementation change, QA promotion or analysis.
+
+
+### 2026-12-12T19:51:17.478695+09:00 R382（f7e54d26bf45）
+
+R382。監査は ../data/audits/R382_R381_FIX_VERIFICATION.json。全7条件の合格経路は合成審査データで試験済み。実データに全範囲の新規審査登録なし。JPSRE認証HOLDを永続化。以前の出典候補・原典照合・正式採用の残件は継続。
