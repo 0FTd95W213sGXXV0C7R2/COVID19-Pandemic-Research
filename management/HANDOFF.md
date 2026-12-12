@@ -1760,3 +1760,7 @@ R371 run 48960831990 in progress at check; handoff recovered. R372 H04-9 BIFF xl
 
 - [9月末の国指定解除](../data/audits/DOT-AUD-20261212-84_P01_SEPT30_RELEASE_RESULT.json)：緊急19・重点8の **27/27一致、差異・判定不能0、N=n=27（100%）**。決定9/28、指定最終9/30、最初の非指定全日10/1を分離。既存の固有開始・終期各177に加算なし。
 - 通知の原本保存・SHA検証済み。JPSRE本番応答確認、再取得・配備なし。統計API上流原バイトと月間無料枠は未確認。次は地方単独措置（10/24–25、10/31–11/1）を別枠で確認。V7・HOLD維持。
+
+
+### 2026-12-12T19:04:00.401+09:00 R373
+R371 normal regression 48960831990 success; forced failure outstanding. R372 48960945802 in progress. R373 compares numeric words and overlapping bounding boxes via MuPDF/pdfplumber on two archived PDFs; not table-cell certification, HOLD retained. Triggered, results pending. No new downloads or analysis.
