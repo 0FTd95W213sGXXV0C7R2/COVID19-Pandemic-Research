@@ -1613,3 +1613,7 @@ ChatGPT担当 A01-1/A04-1/A04-3。公式G-MIS掲載43日と保存manifest43日�
 
 ### 2026-12-12T17:24:17.327+09:00 R331 新規取得実証
 - e-Stat 000040166001 表11-7-2 2023年11月概数をJPSRE v20で取得（17:23:17 JST、658 bytes）、原本永続保存・認証付き全バイト読戻し・CSV 10行80セル構造化完了。索引登録はREPAIR_REQUIRED、既知PR43関連候補、再取得禁止。証拠 data/audits/R331_NEW_SOURCE_TRIAL.json（47298f502cad0809e182020a9bb19e1406c5f935）。独立SHA計算・原本バイトGitHub保存・意味QA・一回起動統合は未完了。研究QA変更なし。次回は保存済みbase64から独立検証・原本復元・一括処理試験、Dot/Codex索引修正と連携。
+
+
+### 2026-12-12T17:26:00.202+09:00 R332 独立原本検証起動
+- scripts/source_first_r332_csv.py、.github/workflows/r332-independent-csv.yml を作成。Actions 48952161837 起動、結果未確定。R331保存済みバイトから原本復元・80セル照合・6数値抽出・再実行・GitHub読戻しを試験。新規取得なし、索引障害・項目QA HOLD維持。
