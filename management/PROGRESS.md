@@ -1043,3 +1043,9 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 - **全国計と47県集計には全8年で差がある**（2017～2024年男女計の差は874～1,154人）。原因・地域定義は未解読。強制一致や欠落として補正しない。
 - [正規化データ](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/f6c2e28aa2431a80ae5a17e4879b19196bbe1b0b/data/provisional/source_first/r414_h01_2_allcause_monthly_2017_2024.csv) / [全件構造監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/59f48e046a1fef52e915cf2d73ad0ef919b35264/data/audits/R414_H01_2_ALLCAUSE_MONTHLY_STRUCTURAL_QA.json) / [既存年次原表との独立比較](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/3c93c9952f1d607478dbef1362a5d221a9b46c14/data/audits/R414_H01_2_ALLCAUSE_MONTHLY_ANNUAL_INDEPENDENT_QA.json)。すべて保存後読み戻し一致。
 - H01-2項目QA HOLD、正式採用0、分析未実施。残件は統計上の全国対県差定義、死因別・年齢別月次範囲、原HTTP原本バイトの独立ハッシュ照合、年度分類差。全死因・全年齢月次について再取得不要。
+
+
+### R414 全国と都道府県合計差の原典照合による解消（2026-12-12T23:09:33.792+09:00）
+- e-Stat 上巻5-9表、統計表 `0003411654`（[公式](https://www.e-stat.go.jp/dbview?sid=0003411654)）の住所地「外国」51000・「不詳」52000、2017～2024年各年の年間死亡数16座標を取得・保存・読戻し。国計－47県合計の差8年分と「外国＋不詳」は**8/8年一致**（2017:1154、2018:1013、2019:1043、2020:976、2021:874、2022:952、2023:932、2024:977）。先の『定義未解読』はこの対象範囲（男女計年次）で解消。性別別内訳は未照合。
+- [原典応答保存](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/8e8a1683688f00e892693eff1e35d6b0b46f6c57/data/raw/research/r414/H01-2-annual-foreign-unknown-official.json) / [8年全件照合監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/e5aa095d520fc1f998b3d8a69757de7f1b8ec071/data/audits/R414_H01_2_NATIONAL_PREFECTURE_GAP_RESOLVED.json)。原典生HTTP応答の独立SHA-256検証は未完。
+- H01-2 QA HOLD・正式採用0・分析未実施を維持。残件は死因別・年齢別月次の要求範囲、分類年度差、原HTTPバイトの独立証明、全研究QA七条件。
