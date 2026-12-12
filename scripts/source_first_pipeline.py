@@ -42,6 +42,24 @@ def run(c):
  try:
   b,mode,at=acquire(c,raw)
   result.update(source_url=c["url"],source_sha256=sha(b),acquired_at_jst=at,acquisition=mode,raw_path=c["raw"])
+  if c["format"]=="pdf":
+   import pymupdf
+   from pypdf import PdfReader
+   doc=pymupdf.open(stream=b,filetype="pdf"); other=PdfReader(io.BytesIO(b))
+   assert len(doc)==len(other.pages)==c["expected_pages"]
+   records=[]; text1=[]; text2=[]
+   for i,page in enumerate(doc):
+    t=page.get_text(); u=other.pages[i].extract_text() or ""
+    if not t.strip() or not u.strip():raise ValueError("OCR or manual review required")
+    text1.append(t);text2.append(u)
+    for block in page.get_text("blocks"):
+     if block[6]==0:records.append(dict(page=i+1,bbox=list(block[:4]),raw_value=block[4],source_sha256=sha(b)))
+   norm=lambda s:re.sub(r"\s+","",s)
+   for term,expected in c["expected_terms"].items():
+    assert (term in norm("".join(text1)))==expected and (term in norm("".join(text2)))==expected,"PDF term mismatch: "+term
+   payload="".join(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n" for x in records).encode();put(out,payload)
+   result.update(technical="PASS",verification_scope="PAGE_COUNT_AND_PREDECLARED_TERMS_ONLY",full_cell_comparison=False,pages=len(doc),blocks=len(records),output=str(out.relative_to(ROOT)),output_sha256=sha(payload))
+   doc.close();dump(audit,result);return result
   if c["format"]=="api_wrapper":
    from source_first_r336_api import canonical_key,typed
    wrapper=json.loads(b)
