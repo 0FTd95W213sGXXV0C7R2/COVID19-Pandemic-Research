@@ -58,6 +58,8 @@ jobs:
               query.append(('audience', AUD))
               oidc_url = urllib.parse.urlunsplit(url._replace(query=urllib.parse.urlencode(query)))
               token = read(oidc_url, os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN'])['value']
+              if not isinstance(token, str) or not token or len(token) > 12000 or any(c.isspace() for c in token):
+                  raise ValueError('invalid token shape')
               status = 'HOLD_PROBE_RESPONSE'
               response = rpc(token, 1, 'initialize', {'protocolVersion':'2025-03-26','capabilities':{},
                     'clientInfo':{'name':'covid-research-catalog-probe','version':'1'}})
@@ -75,9 +77,11 @@ jobs:
           except urllib.error.HTTPError as exc:
               if status != 'HOLD_OIDC_UNAVAILABLE':
                   status = 'HOLD_HTTP_' + str(exc.code)
-          except (KeyError, ValueError, TypeError, OSError):
+          except (AttributeError, KeyError, IndexError, ValueError, TypeError, OSError, RecursionError):
               pass
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
               out.write('status=' + status + '\n')
           print(status)
+          if status != 'AUTHENTICATED_CATALOG_READ':
+              raise SystemExit(1)
           PY

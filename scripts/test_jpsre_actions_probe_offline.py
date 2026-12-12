@@ -38,7 +38,12 @@ def run(case, want, calls_expected):
                 assert auth == "Bearer " + credentials[0]
                 assert urllib.parse.parse_qs(u.query)["audience"] == [target + "#covid-research-catalog"]
                 assert urllib.parse.parse_qs(u.query)["api-version"] == ["2.0"]
-                return Response(json.dumps({"value": credentials[1]}).encode(), "application/json")
+                token = {
+                    "issuer_missing_value": None, "issuer_wrong_type": 123,
+                    "issuer_bad_token": "mock access",
+                }.get(case,credentials[1])
+                doc = {} if case == "issuer_missing_value" else {"value":token}
+                return Response(json.dumps(doc).encode(), "application/json")
             assert req.full_url == target and auth == "Bearer " + credentials[1]
             post = json.loads(req.data)
             method = ["", "initialize", "tools/list", "tools/call"][idx]
@@ -46,6 +51,10 @@ def run(case, want, calls_expected):
             if case in ("redirect", "unauthorized", "quota") and idx == 1:
                 code = {"redirect":302,"unauthorized":401,"quota":429}[case]
                 raise urllib.error.HTTPError(req.full_url,code,"response",{"Location":"https://invalid.example"},None)
+            if case == "non_object" and idx == 1:
+                return Response(b"[]","application/json")
+            if case == "empty_content" and idx == 3:
+                return Response(b'{"jsonrpc":"2.0","id":3,"result":{"isError":false,"content":[]}}',"application/json")
             if case == "html" and idx == 1:
                 return Response(b"<html>test</html>","text/html")
             if case == "oversize" and idx == 1:
@@ -74,16 +83,27 @@ def run(case, want, calls_expected):
             del creds["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]
         log=io.StringIO()
         with patch.dict(os.environ,creds,clear=True), patch.object(urllib.request,"build_opener",mock_builder), contextlib.redirect_stdout(log):
-            exec(compile(body,"pinned-workflow","exec"),{})
+            try:
+                exec(compile(body,"pinned-workflow","exec"),{})
+            except SystemExit as exc:
+                exit_code = exc.code
+            else:
+                exit_code = 0
+        assert exit_code == (0 if want == "AUTHENTICATED_CATALOG_READ" else 1), (case,exit_code)
         assert calls == calls_expected, (case,calls)
         assert log.getvalue() == want + "\n", (case,log.getvalue())
         assert output.read_text() == "status=" + want + "\n"
         assert not any(x in log.getvalue() or x in output.read_text() for x in credentials)
-    return {"case":case,"status":want,"httpCalls":len(calls),"outputsContainCredentials":False}
+    return {"case":case,"status":want,"httpCalls":len(calls),"exitCode":exit_code,"outputsContainCredentials":False}
 cases=[
     ("ok","AUTHENTICATED_CATALOG_READ",4),
     ("issuer_spoof","HOLD_OIDC_UNAVAILABLE",0),
     ("missing_env","HOLD_OIDC_UNAVAILABLE",0),
+    ("issuer_missing_value","HOLD_OIDC_UNAVAILABLE",1),
+    ("issuer_wrong_type","HOLD_OIDC_UNAVAILABLE",1),
+    ("issuer_bad_token","HOLD_OIDC_UNAVAILABLE",1),
+    ("non_object","HOLD_PROBE_RESPONSE",2),
+    ("empty_content","HOLD_PROBE_RESPONSE",4),
     ("redirect","HOLD_HTTP_302",2),
     ("unauthorized","HOLD_HTTP_401",2),
     ("quota","HOLD_HTTP_429",2),
