@@ -977,3 +977,7 @@ JPSRE検索で全国・所得年×所得種類別の第3表CSV（000040473362）
 
 ### 2026-12-12T19:41:15.248+09:00 R379/R380 DOT-GH-CP932-01
 [Reproduction](../data/audits/R379_CONNECTOR_BINARY_READBACK.json): fixed revision base64 connector response differs from receipt (10594 vs 9156 bytes). Connector raw readback HOLD; no original replacement. Use existing Git Actions binary readback; CP932/UTF-8 connector fix remains Dot/provider task. No new QA promotion or analysis.
+
+
+### 2026-12-12T19:42:55.143+09:00 R381 independent static acceptance
+[Audit](../data/audits/R381_ORCHESTRATOR_STATIC_ACCEPTANCE.json): five static findings including unconditional research HOLD, incomplete dependency graph, mutable evidence links, final readback receipt and failure injection semantics. Codex to resolve and test; no implementation change, QA promotion or analysis.
