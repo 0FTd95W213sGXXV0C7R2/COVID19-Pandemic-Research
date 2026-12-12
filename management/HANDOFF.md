@@ -1851,3 +1851,7 @@ R388監査 ../data/audits/R388_EXECUTION_ACCEPTANCE.json。5再利用候補を�
 
 ### 2026-12-12T21:56:36.581+09:00 R394 research-first fallback policy
 User instruction: automation is a means, not the research goal. [Policy](POLICY.md) now separates technical HOLD from research execution and permits quality-preserving fallback. Resume actual acquisition/QA using existing validated modules and official sources; H05-5 R392 six archived candidates, remaining municipal 2017–2019. No new acquisition, QA promotion or analysis in R394. QA last recorded PASS18/HOLD91.
+
+
+### 2026-12-12T21:58:24.941+09:00 R395
+[JPSRE poverty catalog search](../data/audits/R395_C05_8_CATALOG_SCOPE_SEARCH.json): six catalogs across two pages, no proof of excluded prefecture inclusion. Check older archived editions and original notes; if no viable same-definition source, move to other items. No raw acquisition or QA change, analysis none.
