@@ -68,7 +68,7 @@ def main():
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     proposal, updated, ledger, columns, register_bytes, ledger_bytes = run(args.revision)
-    dump(ROOT / "data/audits/R388_C05_9_QA_DECISION.json",
+    dump(ROOT / "data/audits/source_first/r388_gini_qa.json",
          {"recorded_at_jst": now(), "source_head": args.revision, "proposal": proposal, "analysis": "NOT_RUN"})
     if args.apply and proposal["decision"] == "PASS":
         if (ROOT / REGISTER).read_bytes() != register_bytes or (ROOT / LEDGER).read_bytes() != ledger_bytes:

@@ -25,6 +25,7 @@ DEPENDENCIES = {
     "source_first_historical_r364": ("source_first_manifest_r361",),
     "source_first_poppler_r375": ("source_first_tables_r374",),
     "source_first_research_gate": ("source_first_pipeline",),
+    "source_first_gini_qa": ("source_first_pipeline",),
     "source_first_register_update": ("source_first_research_gate", "source_first_matrix_r366"),
     "source_first_adoption_gate": ("source_first_register_update",),
     "source_first_condition_r362": ("source_first_manifest_r361",),
@@ -48,7 +49,7 @@ STAGES = {
         ("source_first_archive_r370", ()),
         ("source_first_archive_r369", ()),
     ),
-    "assess": tuple(
+    "assess": (("source_first_gini_qa", ("HEAD",)),) + tuple(
         (stage, ()) for stage in (
             "source_first_research_gate", "source_first_evidence_r360",
             "source_first_manifest_r361", "source_first_condition_r362",
