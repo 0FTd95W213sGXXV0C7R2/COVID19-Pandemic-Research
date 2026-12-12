@@ -45,6 +45,9 @@ jobs:
           if [[ "$INJECT_FAILURE" == "true" ]] || grep -qx 'r376-failure-test' data/requests/run_r340.txt; then
             options+=(--inject-failure)
           fi
+          if grep -qx 'r383-runner-loss' data/requests/run_r340.txt; then
+            options+=(--runner-loss-drill)
+          fi
           python scripts/source_first_orchestrator.py "${options[@]}"
       - uses: actions/upload-artifact@v4
         if: failure()
@@ -55,3 +58,21 @@ jobs:
             data/audits/source_first/
             data/provisional/source_first/
           retention-days: 7
+
+  resume_after_runner_loss:
+    needs: run
+    if: always() && needs.run.result == 'failure' && github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - name: Recover a published extraction checkpoint
+        env:
+          SOURCE_FIRST_APPLY: '1'
+        run: |
+          if ! grep -qx 'r383-runner-loss' data/requests/run_r340.txt; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/source_first_orchestrator.py --resume-extract

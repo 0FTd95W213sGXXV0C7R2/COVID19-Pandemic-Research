@@ -33,7 +33,10 @@ class AcceptanceTest(unittest.TestCase):
             "independent_comparison": True,
         }
         checks = dict.fromkeys(("raw_path", "output", "raw_sha", "output_sha", "review"), True)
-        passed = evaluate(row, item, job, review, checks)
+        proof = {"required_count": 1, "counts": {"match": 1, "mismatch": 0, "missing": 0, "extra": 0,
+                                                 "indeterminate": 0},
+                 "headers_match": True, "definition_resolved": True, "official": True, "extraction_matches": True}
+        passed = evaluate(row, item, job, review, checks, proof)
         self.assertTrue(all(passed.values()))
         self.assertFalse(all(evaluate(row, item, job, {**review, "verified_coordinates": []}, checks).values()))
         ref = {"url": "https://example.org/pinned", "sha256": "a"*64, "path": "data/output.jsonl"}

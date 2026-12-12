@@ -2,6 +2,8 @@
 import argparse
 import json
 import os
+import signal
+import socket
 import subprocess
 import sys
 
@@ -13,7 +15,7 @@ AUDITS = "data/audits/source_first"
 OUTPUT = "data/provisional/source_first"
 REGISTER = "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
 STATUS = "management/SOURCE_FIRST_STATUS.md"
-TESTS = ("test_source_first_r358", "test_source_first_orchestrator", "test_source_first_scope", "test_source_first_r381")
+TESTS = ("test_source_first_r358", "test_source_first_orchestrator", "test_source_first_scope", "test_source_first_r381", "test_source_first_r383")
 DEPENDENCIES = {
     **{stage: TESTS for stage in (
         "source_first_pipeline", "source_first_jpsre_live", "source_first_xls_r372",
@@ -160,16 +162,38 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inject-failure", action="store_true",
                         help="Exercise checkpoint persistence after extraction.")
+    parser.add_argument("--runner-loss-drill", action="store_true")
+    parser.add_argument("--resume-extract", action="store_true")
     args = parser.parse_args()
     if git("status", "--porcelain"):
         parser.error("start with a clean checkout")
     git("fetch", "origin", BRANCH)
     if git("rev-parse", "HEAD") != git("rev-parse", "FETCH_HEAD"):
         parser.error("check out the latest research branch")
-    report = {"source_head": git("rev-parse", "HEAD").decode().strip(),
-              "recorded_at_jst": now(), "stages": {}, "analysis": "NOT_RUN"}
+    head = git("rev-parse", "HEAD").decode().strip()
+    runner = {"host": socket.gethostname(), "run_id": os.getenv("GITHUB_RUN_ID"),
+              "attempt": os.getenv("GITHUB_RUN_ATTEMPT"), "job": os.getenv("GITHUB_JOB")}
+    report = {"source_head": head, "recorded_at_jst": now(), "stages": {},
+              "producer": runner, "analysis": "NOT_RUN"}
     report_path = ROOT / AUDITS / "orchestration.json"
+    if args.resume_extract:
+        report = json.loads(report_path.read_bytes())
+        producer = report["producer"]
+        if not (report.get("runner_loss_drill") and report["checkpoint_phase"] == "extract"
+                and runner["run_id"] and producer["run_id"] == runner["run_id"]
+                and producer["attempt"] == runner["attempt"] and producer["job"] != runner["job"]
+                and producer["host"] != runner["host"]):
+            parser.error("no eligible extraction checkpoint from a separate runner")
+        paths = tracked_paths() | raw_paths()
+        for path in paths:
+            if git("show", f"{head}:{path}") != (ROOT / path).read_bytes():
+                raise ValueError(f"recovery checkout differs at {path}")
+        report["extraction_readback"] = {"revision": head, "files": len(paths)}
+        report["runner_recovery"] = {"consumer": runner, "resumed_from": head, "verified_files": len(paths)}
+        os.environ["SOURCE_FIRST_EXTRACT_REV"] = head
     for phase, stages in STAGES.items():
+        if args.resume_extract and phase == "extract":
+            continue
         for stage, stage_args in stages:
             failed = failed_dependencies(stage, report["stages"])
             if failed:
@@ -181,6 +205,9 @@ def main():
         if phase == "extract" and report["stages"]["source_first_pipeline"] == 0:
             batch = json.loads((ROOT / AUDITS / "batch.json").read_bytes())
             report["technical_holds"] = sum(job["technical"] != "PASS" for job in batch["results"])
+        report["checkpoint_phase"] = phase
+        if phase == "extract" and args.runner_loss_drill:
+            report["runner_loss_drill"] = True
         if phase == "extract" and args.inject_failure:
             report["stages"]["intentional_failure"] = 97
         dump(report_path, report)
@@ -193,10 +220,25 @@ def main():
         if phase == "extract":
             report["extraction_readback"] = {"revision": revision, "files": count}
             os.environ["SOURCE_FIRST_EXTRACT_REV"] = revision
+            if args.runner_loss_drill:
+                os.kill(os.getpid(), signal.SIGKILL)
             if args.inject_failure:
                 return 97
         else:
             report["final_readback"] = {"revision": revision, "files": count}
+            technical = not any(report["stages"].values()) and report.get("technical_holds", 0) == 0
+            ledger = json.loads((ROOT / LEDGER).read_bytes())
+            queue = json.loads((ROOT / AUDITS / "r368_acquisition_candidates.json").read_bytes()) if report["stages"].get("source_first_candidates_r368") == 0 else None
+            report["acceptance"] = {
+                "technical": "PASS" if technical else "FAIL",
+                "full_automation": "HOLD",
+                "blockers": {
+                    "official_candidate_scope": queue["counts"].get("HOLD_SOURCE_SCOPE_CONFIRMATION") if queue else "UNVERIFIED",
+                    "research_qa_holds": ledger["item_qa_counts"]["HOLD"],
+                    "external": report["semantic_holds"],
+                    "unverified_capabilities": ["cross-format completeness", "adoption authorization authenticity"],
+                },
+            }
             dump(report_path, report)
             publish("readback receipt", include_raw=False)
     return int(any(report["stages"].values()) or report.get("technical_holds", 0) > 0)

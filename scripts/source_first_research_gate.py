@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 
+from source_first_c05_4_proof import build
 from source_first_evidence_r360 import PREFIX, verify
 from source_first_full_qa import evaluate
 from source_first_pipeline import ROOT, dump, now, sha
@@ -63,9 +64,18 @@ def main():
                   "output_sha": bool(output), "review": review is not None}
         if review and item_id is None:
             item_id = review["item_id"]
+        proof = None
+        if job["id"] == "r383_c05_4_income" and raw and output:
+            detail = next(j for j in batch["results"] if j["id"] == "r383_c05_4_catalog")
+            if detail["technical"] == "PASS":
+                proof = build(items["C05-4"], job, detail, lambda path: git("show", f"{revision}:{path}"))
+                item_id = "C05-4"
+                dump(ROOT / AUDITS / "r383_c05_4_full_range.json", {
+                    **proof, "revision": revision, "recorded_at_jst": now(), "analysis": "NOT_RUN",
+                })
         conditions = {i: False for i in range(1, 8)}
         if item_id in items:
-            conditions = evaluate(rows[item_id], items[item_id], job, review, checks)
+            conditions = evaluate(rows[item_id], items[item_id], job, review, checks, proof)
         decision = "PASS" if all(conditions.values()) else "HOLD"
         evidence = {"raw": raw, "output": output, "review": review_ref if review else None}
         if item_id in items and job.get("technical") == "PASS" and raw and output:
