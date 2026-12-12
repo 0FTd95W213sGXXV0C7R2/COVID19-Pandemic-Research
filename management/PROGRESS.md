@@ -895,3 +895,7 @@ R357 Actions 48958784263 success、実3チャンク原本658 bytesの独立SHA�
 
 ### 2026-12-12T18:41:00.195+09:00 R358成功・R359必須回帰試験
 R358 48958873776 success、18/18。通常統合ワークフローの前段に必須回帰試験を追加し起動。JPSRE v20 live capability確認、直接接続は本番所有者認証契約・Actions資格情報未確認につきHOLD。旧main試作を本番契約とみなさない。監査 data/audits/R359_JPSRE_DIRECT_CONNECTION_READINESS.json。研究QA変更なし、分析なし。
+
+
+### 2026-12-12T18:42:43.843+09:00 R360
+R359 Actions 48959027344 success。R360 immutable Git blob evidence audit integrated; six checks and 109-item scan triggered. Expected per-item evidence hash manifest and authenticated approval absent; all evidence decisions HOLD, no formal adoption or analysis. Next: verify run and build condition-specific evidence manifest. Research QA unchanged.
