@@ -938,3 +938,9 @@
 
 - [固定計画](../data/audits/DOT-AUD-20261212-69_P01_OKINAWA_JULY12_REVISION_PLAN.json) `ac7c25602008c4e6da2c7371f28ba46b2b397e14`／[原典・結果](../data/audits/DOT-AUD-20261212-69_P01_OKINAWA_JULY12_REVISION_RESULT.json)。N=k=1（100%）、V7 P079の連続区間1/1一致、矛盾・判定不能0。[7/8国決定](https://www.mhlw.go.jp/content/10900000/000806495.pdf#page=1)の適用は7/12、当時の終期8/22。地方改訂固有累積は同じP079のため22のまま（当初21、国指定各177とは別）。
 - [県の事業者要請](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/359/0708taisyo.pdf#page=5)は法45条2項で飲食店20時・酒類等停止を維持、認証店の例外は記載なし。[大規模商業施設](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/359/0708taisyo.pdf#page=11)も20時まで、土日休業は再開せず。一方[催物](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/359/0708taisyo.pdf#page=6)は原則延期・中止だった[6/17版](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/360/0617taisyohoshin.pdf#page=6)から、対象を全国的な移動を伴うもの・1,000人超へ絞り、1,000人以下は収容率50％以内。周知・支援期間は各要請と分離。HOLD維持。
+
+
+### 2026-12-12T12:00:15.856+09:00（Dot／DOT-AUD-20261212-70：P01 沖縄の7月末～8月初の改訂）
+
+- [固定計画](../data/audits/DOT-AUD-20261212-70_P01_OKINAWA_EARLY_AUGUST_REVISIONS_PLAN.json) `af07def1fdf8816e4e97062b1a978174d1056ac6`／[原典・結果](../data/audits/DOT-AUD-20261212-70_P01_OKINAWA_EARLY_AUGUST_REVISIONS_RESULT.json)。N=k=3、100%、地方・国の版境界3/3確認。V7 P079の連続区間1/1、不一致・判定不能0。同じP079のため地方改訂固有累積22（当初21、国指定各177は別）。
+- [7/29県版](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/357/0729.pdf#page=13)は対象施設の8/7～9・14・15の休業を指定。[7/30国決定](https://www.mhlw.go.jp/content/10900000/000816633.pdf#page=1)は8/2適用で終期を8/31へ延長。[8/4県版](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/356/0804taisyohoshin.pdf#page=13)も同じ5日を休業対象とし、通常施設20時・催物等21時を区別。飲食店20時・酒類とカラオケ停止、催物の1,000人／50%原則を維持。要請と協力金の区分は別。研究HOLD維持。
