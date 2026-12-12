@@ -891,3 +891,7 @@ R355 Actions 48958387527 success（109 HOLD_QA、承認なし）。R356 認証�
 
 ### 2026-12-12T18:39:44.210+09:00 R357成功・R358異常系試験
 R357 Actions 48958784263 success、実3チャンク原本658 bytesの独立SHA・原本一致・CSV80セル照合。R358 正常2・異常16の回帰試験を追加、起動5942fb9。結果未確定。Actions直接JPSRE認証・API原HTTPバイト・採用証拠実体検証未完。研究QA変更なし、分析なし。
+
+
+### 2026-12-12T18:41:00.195+09:00 R358成功・R359必須回帰試験
+R358 48958873776 success、18/18。通常統合ワークフローの前段に必須回帰試験を追加し起動。JPSRE v20 live capability確認、直接接続は本番所有者認証契約・Actions資格情報未確認につきHOLD。旧main試作を本番契約とみなさない。監査 data/audits/R359_JPSRE_DIRECT_CONNECTION_READINESS.json。研究QA変更なし、分析なし。
