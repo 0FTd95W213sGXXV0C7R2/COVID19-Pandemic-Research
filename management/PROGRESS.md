@@ -943,3 +943,7 @@ R369 audit unavailable at start. R370 adds four XLSX physical cell comparisons, 
 
 ### 2026-12-12T19:01:10.432+09:00 R371
 R369 48960526908 and R370 48960612714 success; saved CSV 53753 and XLSX 49045+43851+534+878 cells =148061, zero mismatch within technical scope; XLS and two PDF HOLD. R371 saves successful archive outputs before checking step outcomes, includes JPSRE receipt raw in staging and checks all final audit bytes remotely. Triggered, regression pending; forced failure not yet tested. No QA promotion or analysis.
+
+
+### 2026-12-12T19:02:23.150+09:00 R372
+R371 run 48960831990 in progress at check; handoff recovered. R372 H04-9 BIFF xlrd vs LibreOffice conversion/openpyxl, nonempty typed values and extra coordinates, original SHA verified; formula and blank certification excluded. Triggered, outcome pending. No new download, QA promotion or analysis.
