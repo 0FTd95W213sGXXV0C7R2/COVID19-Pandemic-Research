@@ -31,3 +31,11 @@ jobs:
           done
           python -c 'import json,subprocess; j=json.load(open("data/audits/source_first/batch.json")); [subprocess.run(["git","diff","--exit-code","origin/"+__import__("os").environ["GITHUB_REF_NAME"],"--",x["raw_path"],x["raw_path"]+".acquisition.json"],check=True) for x in j["results"] if x.get("acquisition") in ("DOWNLOADED","RESUMED")]'
           python -c 'import json; j=json.load(open("data/audits/source_first/batch.json")); assert all(x["technical"]=="PASS" for x in j["results"])'
+      - run: |
+          python scripts/source_first_research_gate.py
+          git add data/audits/source_first/research_gate.json
+          git commit -m "Save conservative research QA gate"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          git fetch origin "$GITHUB_REF_NAME"
+          git show "origin/$GITHUB_REF_NAME:data/audits/source_first/research_gate.json" | cmp - data/audits/source_first/research_gate.json
