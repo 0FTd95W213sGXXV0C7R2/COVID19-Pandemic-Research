@@ -1001,3 +1001,7 @@ R386。C05-4は実データの7条件が全成立しPASS。定義000040473360の
 ### 2026-12-12T20:29:35.491232+09:00 R388（3f6e52159242）
 
 R388。C05-4旧範囲記述を同期。C05-8原本1801バイト・取得証跡照合、条件1・5 PASS、条件2 HOLD。C05-9の24座標を公式2表から独立読取照合し、7条件を満たしてPASS。研究QA PASS18/HOLD91。
+
+
+### 2026-12-12T20:36:17.083+09:00 R391 scope review
+[Scope review](../data/audits/R391_BATCH_SCOPE_REVIEW.json): 22 catalog candidates across 9 items mapped to existing ledger scope and remaining conditions. No acquisition or code changes; QA PASS18/HOLD91, analysis none. Resume Codex from R390/R391 after usage limit recovery.
