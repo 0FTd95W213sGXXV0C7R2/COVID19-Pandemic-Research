@@ -1,0 +1,77 @@
+{
+  "recordedAtJST": "2026-12-12T20:33:22+09:00",
+  "researchHeadReviewed": "58bdbefb2f607ef0621c13a2282e748af3db51bd",
+  "disposition": "BLOCKED_PROTECTED_PREVIEW_AND_LIVE_OIDC_NOT_VERIFIED",
+  "baseline": {
+    "releaseArchiveCommit": "b352e8c913fcf62037ef6abfdf632b82e61ec3b7cd5f5b07546376fab52e140f",
+    "archiveSha256": "0a7d8d4a519cc201a4df2863f9ffa8eb66496dce5083beb56e4621284e68eb02",
+    "handlerSha256": "be70cf2637ef2b8a46fd1a9269f3da611866b2455d6fdab3cba7ecc9afd972f4",
+    "existingTestFixtureCommit": "7500455dded529e5465c504bf6194b61c7d9cca15da11b5846e26a87037502f1",
+    "total": 30,
+    "pass": 26,
+    "fail": 2,
+    "skip": 2
+  },
+  "candidate": {
+    "commit": "d3ea1e30469ddd4233e68907df27d62a64257d255deb66492c243104969f1c78",
+    "handlerSha256": "9dfbe1afabb9962fe85112f961e7ccae7c2a9cfaaa73427fd0f58c9bc9eb1e93",
+    "verifierSha256": "01ef308c66181faaa0770a42ed39fd772ab287eb60cfc8e5465e64e4a4647f07",
+    "testSha256": "b3d7aef4036f4671a5d9e62d61470ddca6b85f21fb222892413b29d6727b2837",
+    "total": 49,
+    "pass": 45,
+    "fail": 2,
+    "skip": 2,
+    "newOidcPass": 19
+  },
+  "runtime": {
+    "tested": "v22.24.0",
+    "packageEngine": "22.x",
+    "distributionSha256": "d97f6cf3dcda8aac8401ffc168b0e6b6debb387a10816752e40e4bc88de33fa2",
+    "vercelProjectDefaultReported": "26.x",
+    "deploymentActualRuntimeReported": null,
+    "directDependencyVersionsMatchReleaseLock": true
+  },
+  "sameFailures": [
+    {
+      "test": "original, parsed and event evidence are separately verified and raw symbols are retained",
+      "expected": "PARSED",
+      "actual": "DOWNLOADED",
+      "separateFixtureErrorCode": "PARSER_ISOLATION_UNAVAILABLE",
+      "meaning": "Runtime cannot establish guarded parser isolation. No relaxation; rerun with isolation available."
+    },
+    {
+      "test": "CSV diagnostics, search jobs and indexes are opt-in and retain signed owner isolation",
+      "expected": 47,
+      "actual": 48,
+      "localDiagnostic": "When only the literal count was changed to 48 in a throwaway copy, the remaining assertions in that test passed. No source or baseline assertions changed in GitHub."
+    }
+  ],
+  "vercel": {
+    "currentDeployment": "dpl_5UU7vNYtShwBez5gwR4dsQebMtXZ",
+    "state": "READY",
+    "ssoProtection": "prod_deployment_urls_and_all_previews",
+    "trustedSourcesFieldPresentInConnectorResponse": false,
+    "existingTrustedSourcesRules": "UNVERIFIED",
+    "officialDocs": "https://vercel.com/docs/deployment-protection/methods-to-bypass-deployment-protection/trusted-sources",
+    "alternative": "Official external GitHub OIDC Trusted Sources exists on all plans, but rules operate at environment level and replace maps on update. Do not change project access from incomplete settings."
+  },
+  "liveActions": {
+    "runId": 48965096097,
+    "regularJob": "success",
+    "catalogProbe": "skipped",
+    "liveToken": "NOT_TESTED"
+  },
+  "mutations": {
+    "deployed": false,
+    "actionsStarted": false,
+    "accessRulesChanged": false,
+    "credentialsCopied": false,
+    "researchQaChanged": false
+  },
+  "resumeGate": [
+    "Verify protected preview and quotas with existing access; keep home-user OAuth unchanged.",
+    "Use a distinct immutable preview host and audience with exact GitHub workflow/ref/repository claims. No credential forwarding to an input URL or unprotected host.",
+    "Test without enabling parser outside mandatory isolation; review robust tool-list assertions.",
+    "Record real GitHub-issued token result from a single read-only job, negative checks without using privileged credentials, deploy/rollback evidence, prior authenticated regressions; do not enable collection/archive access by implication."
+  ]
+}

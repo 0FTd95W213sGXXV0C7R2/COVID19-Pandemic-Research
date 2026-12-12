@@ -29,3 +29,9 @@ Node 24の隔離環境で、公開本番配備ソースと候補を同一条件�
 
 ## クライアントの追加試験（2026-12-12T20:00:59.578+09:00）
 [試験コード](../scripts/test_jpsre_actions_probe_offline.py)、[証拠](../data/audits/DOT_JPSRE_ACTIONS_PROBE_OFFLINE_20261212.json)。固定SHAのプローブYAMLを対象に `python3 scripts/test_jpsre_actions_probe_offline.py PATH_TO_PINNED_WORKFLOW.yml`。11件合格。既存実行の本体success、プローブskippedをActionsで確認済み。実トークンによる接続は未試験。
+
+## Node 22比較・保護プレビューの受入条件（2026-12-12T20:33:22+09:00 JST）
+
+- [比較試験証拠](../data/audits/DOT_JPSRE_ACTIONS_NODE22_PREVIEW_GATE_20261212.json)（SHA-256 `e904f91ec65733f7ed7ca3d5448478963228ab7581944f75c54bd9d1656b6266`）。配備アーカイブが指定する Node 22.x で基準26 PASS / 2 FAIL / 2 SKIP、候補45 PASS / 2 FAIL / 2 SKIP。OIDC固有19/19。既存失敗の一つは隔離パーサーが動かない環境での `PARSER_ISOLATION_UNAVAILABLE`。隔離を緩めず再試験する。もう一つは一覧件数47対48。別コピーで件数だけ調整した診断では同テストの残りの検証は通過したが、正式試験は失敗のまま。プロジェクト設定の既定26.xと配備アーカイブの22.xは別で、本番の実行バージョンは未確認。
+- [Vercel公式 Trusted Sources](https://vercel.com/docs/deployment-protection/methods-to-bypass-deployment-protection/trusted-sources) は GitHub Actions の短命 OIDC をエッジで検証する正式機能。ただし承認は環境単位で、更新時は既存の設定マップを置換する。接続先の設定応答には既存ルールが含まれず、有無は未確認。今回の接続整備では設定変更・配備・Actions起動なし。
+- 次回の実環境受入は、既存の保護と許可範囲を確認した上で、固定したプレビューのホスト、専用の `aud`、数値リポジトリ／所有者ID、呼出元・SHA固定再利用ワークフロー・refで照合する。エッジ認証とアプリ認証は別に判定する。接続後も既存OAuth、他ホスト／別ワークフローの拒否、読取以外の拒否、ロールバックを検証する。実行済みのR382ではプローブがSKIPのため、実トークンの受入・取得権限は未確認。既存の保護・費用・研究HOLDは変更しない。
