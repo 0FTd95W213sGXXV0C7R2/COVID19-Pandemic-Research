@@ -902,3 +902,8 @@
 - [固定計画](../data/audits/DOT-AUD-20261212-63_P01_MAY16_EMERGENCY_LOCAL_SCOPE_PLAN.json) `b39a3a2fe806e0315d17398eab041a6b58807b4e`／[照合結果](../data/audits/DOT-AUD-20261212-63_P01_MAY16_EMERGENCY_LOCAL_SCOPE_RESULT.json)。新規照合 N=k=2、100%、V7の県指定・開始日2/2一致、不一致・判定不能0。北海道はDOT60の検証再利用（重複計上なし）。地方の新規当初固有累積17、改訂16、国指定開始・終了各177とは別。
 - [岡山](https://www.pref.okayama.jp/uploaded/attachment/328673.pdf#page=2)：5/16から県全域で、法45条2項の休業又は酒類・カラオケをやめて20時閉店。夜間滞在型施設の時短除外と酒類等の停止を分離。岡山・倉敷の5/14～15は別の地方要請。
 - [広島](https://www.pref.hiroshima.lg.jp/uploaded/attachment/436983.pdf#page=7)：5/16から県全域で、対象店は原則休業又は酒類・カラオケ停止＋20時閉店。広島市中心部5/12～15の酒類19時の別要請と区別。5/15版では6/1時短予定だったが[後続版](https://www.pref.hiroshima.lg.jp/uploaded/attachment/438597.pdf#page=7)は同日も休業又は酒類等停止の条件を継続。協力金期間と国指定は別。HOLD維持。
+
+### 2026-12-12T09:01:55.038+09:00（Dot／DOT-AUD-20261212-64：P01 5月16日開始の重点措置3県）
+
+- [固定計画](../data/audits/DOT-AUD-20261212-64_P01_MAY16_PRIORITY_LOCAL_SCOPE_PLAN.json) `d279c78456168ca6e30ba654e739e77b6a08fa1b`／[原典・結果](../data/audits/DOT-AUD-20261212-64_P01_MAY16_PRIORITY_LOCAL_SCOPE_RESULT.json)。固定V7の該当3県を全数照合、N=k=3（100%）。[5/14国公示](https://www.mhlw.go.jp/content/10900000/000781669.pdf#page=1)の県名・期間3/3一致、不一致・判定不能0。地方の当初固有累積20、改訂16。国指定の開始・終了各177とは別。
+- [熊本](https://www.pref.kumamoto.jp/uploaded/attachment/140439.pdf#page=18)は熊本市20時閉店・酒類終日自粛、県内他地域21時・酒類20:30。国の適用日と当日夜の店舗要請開始時刻を区別。[石川](https://www.pref.ishikawa.lg.jp/kouhou/covid19/documents/jitan210514.pdf#page=1)は金沢20時・酒類終日自粛、その他21時。カラオケ自粛は両区域。[群馬](https://www.pref.gunma.jp/uploaded/attachment/7098.pdf#page=4)は10市町も他25市町村も20時、酒類は区域内終日自粛、区域外11～19時。国の県指定と県内措置を混同しない。HOLD維持。
