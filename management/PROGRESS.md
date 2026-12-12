@@ -1092,3 +1092,7 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 
 ### R436（2026-12-13T00:49:23.256+09:00）医療倫理全文照合
 [監査](../data/audits/R436_CHATGPT_ETHICS_FULLTEXT_CORRECTION.json)：J-STAGE直接経路で3原著の本文取得。立野論文の抄録24/20施設は本文では面会方法別件数であり、実施率として使用禁止。109施設の実施区分40/42/27、死亡時28/39/42を採用候補として記録。緩和ケア面会制限169/173・257/260、同意説明45/72等を抽出。原表内分母差を保持。B02-1/4/6/12 HOLD、原本独立SHA未検証、新規PASS0、累積18、分析未実施。
+
+
+### R437（2026-12-13T00:50:28.523+09:00）医療アクセス・権利制限
+[監査](../data/audits/R437_CHATGPT_ACCESS_RIGHTS_CHECK.json)：JACSIS 7747人の受診回避等4割合・疾患別OR5組を原著抄録確認。厚労省2020-05-29版FAQの就業制限・入院勧告根拠を確認。差別論文CAPTCHA。B03-9/A02-14/X01-13/B02-11/B02-9 HOLD。原本保存・独立SHA未完了、新規PASS0、分析未実施。
