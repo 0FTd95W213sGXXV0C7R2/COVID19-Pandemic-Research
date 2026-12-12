@@ -1859,3 +1859,7 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 
 ### 2026-12-12T22:00:07.960+09:00 R396
 [C05-8 scope stop decision](../data/audits/R396_C05_8_SCOPE_STOP_DECISION.json): official historical publications retain geographic exclusions. Defer repeated search; retain HOLD and existing series. Next independent work H05-5 municipal tables or other viable QA items. No raw acquisition, QA promotion or analysis.
+
+### 2026-12-12T22:00:15+09:00 JST Dot／DOT-OIDC-EVIDENCE-01（READY_FOR_VALIDATION）
+
+[訂正記録](../data/audits/DOT_JPSRE_OIDC_PROBE_FAIL_CLOSED_20261212.json)・[模擬試験の実出力](../data/audits/DOT_JPSRE_OIDC_PROBE_MOCK_SUMMARY_20261212.json)。Git固定版の実バイトで不正な3欄を再現し、正しいSHA-256を再計算。誤りは証拠組立時の文字位置参照で、コネクタ変換ではない。旧版はコミットSHA固定で保存、16件の再実行結果は全ケース一致。実トークン認証、研究QA、正式採用は変更なし。

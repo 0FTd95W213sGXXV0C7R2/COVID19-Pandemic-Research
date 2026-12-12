@@ -38,5 +38,7 @@ Node 24の隔離環境で、公開本番配備ソースと候補を同一条件�
 
 ## 認証不成立を成功にしない（2026-12-12T21:00:20+09:00 JST）
 
-- [再現・回帰試験](../data/audits/DOT_JPSRE_OIDC_PROBE_FAIL_CLOSED_20261212.json)（SHA-256 `7ceda8d607857d8c31f10dba2afce7f6a37fd6ef96ce2c7d95b06b684325d851`）。旧プローブはHOLD文字列を出しても終了コード0だった。新プローブは `AUTHENTICATED_CATALOG_READ` のみ0、HOLDはステータスを保存して1。GitHub Actionsの通常処理・回復系はこのプローブに依存させず、既定OFFを維持。
+- [再現・回帰試験](../data/audits/DOT_JPSRE_OIDC_PROBE_FAIL_CLOSED_20261212.json)（SHA-256 `e52c2d6849af22e69b7e6d3577c59a7309b4f88e64a8d3852db36ab2cd79c406`）。旧プローブはHOLD文字列を出しても終了コード0だった。新プローブは `AUTHENTICATED_CATALOG_READ` のみ0、HOLDはステータスを保存して1。GitHub Actionsの通常処理・回復系はこのプローブに依存させず、既定OFFを維持。
 - 実環境では、同一実行の **プローブジョブの成功と `AUTHENTICATED_CATALOG_READ` の両方** を確認する。親ワークフローの成功、プローブSKIP、HOLDは受入不可。新しい固定SHAを使用し、JPSRE側に古いSHAを設定しない。16件の合成試験は実トークン・原本権限・研究PASSの証明ではない。
+
+2026-12-12T22:00:15+09:00 JST追記：試験証拠のSHA-256欄3件を訂正。固定したGitバイトと模擬16件再実行で検証した。旧版は固定コミットに保存し、[得られた試験出力の原バイト](../data/audits/DOT_JPSRE_OIDC_PROBE_MOCK_SUMMARY_20261212.json)を追加。接続・配備・研究HOLDの判定は不変。
