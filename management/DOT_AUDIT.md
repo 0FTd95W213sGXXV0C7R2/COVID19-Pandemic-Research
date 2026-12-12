@@ -1096,3 +1096,7 @@
 ### 2026-12-13T05:30:56.754+09:00（Dot／DOT-AUD-20261213-100）
 - [事前計画](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/3e02bc7a7dd0f174990d03578d8dd9624839241a/data/audits/DOT-AUD-20261213-100_P01_MAR7_WEST_EAST_PLAN.json)／[原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/07a5e8e67c61c38f32a80d867faf21f5e6b5a12a/data/audits/DOT-AUD-20261213-100_P01_MAR7_WEST_EAST_RESULT.json)。2022年3/7地方4件全数（100%）。開始・切替4件確認、境界の矛盾・判定不能0。地方累計52→56、国開始・終了は各177のまま。公式原本7点を保存し、SHA-256読戻し一致。大容量2点は公式直接取得時のSHAのみ、保存なし。
 - 長崎は住民向け卓4人の目安。宮崎は卓4人・2時間の行動要請、店舗時短と酒類停止は終了。岡山は特措法24条9項に基づく店舗の卓4人と住民の会食2時間を区別。長野は医療警報継続と佐久圏域レベル5を3/7当日資料で確認、全圏域の当日条件は未確定。HOLD・採否・分析変更なし。
+
+### 2026-12-13T06:03:30.678+09:00（Dot／DOT-AUD-20261213-101）
+- [事前計画](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/0f44db035f80632936919f902aa18e58e48990db/data/audits/DOT-AUD-20261213-101_P01_MAR7_REST_PLAN.json)／[原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/7b8894a3dbd14365fa1372bf85481e9bfa160302/data/audits/DOT-AUD-20261213-101_P01_MAR7_REST_RESULT.json)。2022/3/7地方5県全数（100%）、境界確認5、矛盾・判定不能0。別項目の索引日付差1。地方累計56→61、国開始・終了各177のまま。公式12点保存・SHA-256読戻し一致、大容量2点は取得時SHAのみ。
+- 三重と高知は人数例外と営業時短を分離。和歌山・新潟では新規の一律卓人数は確認されず。福島は地方対策3/7と前期時短協力金の3/7午前5時を別欄で保持。三重PDFの初回期限は2/13、検索抽出の2/3は不採用。HOLD・採否・分析変更なし。
