@@ -20,6 +20,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/audits/source_first data/provisional/source_first
+          python -c 'import json,subprocess,pathlib; j=json.load(open("data/audits/source_first/batch.json")); paths=[p for x in j["results"] if x.get("acquisition") in ("DOWNLOADED","RESUMED") for p in (x["raw_path"],x["raw_path"]+".acquisition.json") if pathlib.Path(p).is_file()]; subprocess.run(["git","add","-f","--",*paths],check=True) if paths else None'
           git commit -m "Save integrated pre-analysis pipeline outputs"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
@@ -27,4 +28,5 @@ jobs:
           for p in $(git ls-files data/audits/source_first data/provisional/source_first); do
             git show "origin/$GITHUB_REF_NAME:$p" | cmp - "$p"
           done
+          python -c 'import json,subprocess; j=json.load(open("data/audits/source_first/batch.json")); [subprocess.run(["git","diff","--exit-code","origin/"+__import__("os").environ["GITHUB_REF_NAME"],"--",x["raw_path"],x["raw_path"]+".acquisition.json"],check=True) for x in j["results"] if x.get("acquisition") in ("DOWNLOADED","RESUMED")]'
           python -c 'import json; j=json.load(open("data/audits/source_first/batch.json")); assert all(x["technical"]=="PASS" for x in j["results"])'
