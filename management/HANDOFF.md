@@ -1742,3 +1742,7 @@ R367 artifact not available at start. R368 generates deduplicated HTTPS source c
 
 ### 2026-12-12T18:57:55.552+09:00 R369
 R367 artifact 62 verified, 395 blocked; R368 artifact 195 URLs (1 configured,194 scope HOLD), 3 items no HTTPS. R369 reuses E00-8 archived official CSV with acquisition SHA and two independent CSV parsers, all archived cells and remote readback via main workflow; triggered, result pending. UTF-8 strict assumption subject to test. No new download or QA promotion, analysis none. Next verify and expand XLSX archive adapters.
+
+
+### 2026-12-12T18:58:55.981+09:00 R370
+R369 audit unavailable at start. R370 adds four XLSX physical cell comparisons, two PDF dual text extractions with page count only HOLD, one XLS explicit HOLD. Historical SHA checked, no new download. Triggered, result pending; R369 failure may block persistence. No QA promotion or analysis.
