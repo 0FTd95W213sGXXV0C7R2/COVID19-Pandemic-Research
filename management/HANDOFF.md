@@ -2023,3 +2023,6 @@ QA PASS全項目を正式採用扱いとするユーザー指示を[運用規程
 
 ### 2026-12-13T07:01:22.488+09:00（Dot／DOT-AUD-20261213-103）
 - [公式原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/a4723ce04494250e9da953b901508de70bc31315/data/audits/DOT-AUD-20261213-103_P01_SPRING_SUCCESSORS_RESULT.json)。開始HEAD `81eae6ce3873ebf5ac01b2e1ee0b0c012b7180d1`。宮崎4/25、福島5/16を確定。福岡の4/25警報継続と6/1解除後の飲食文言を確認したが、非認証店の初回切替日は未確定。福岡は4/8～5/31の店舗向け改廃文書が見つかった場合のみ再開。次回は新規JPSRE案件を優先、P01継続なら宮崎5月の延長・6月頭の認証店要請、又は福島6/12後継を先に固定。研究分析・本番変更なし。
+
+### 2026-12-13T07:31:05.781+09:00（Dot／DOT-AUD-20261213-104）
+- [原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/5d3bf03fb2d7f7125c8764017f12ec84df9eba0c/data/audits/DOT-AUD-20261213-104_P01_JUNE_LOCAL_TRANSITIONS_RESULT.json)。開始HEAD `a86444d6663b592752345c4bd61c3ce1bfd1f08e`。宮崎の二度の延長と6/6切替、福島6/13後継を確認。次回は新規JPSRE障害を優先、P01継続時は宮崎6/19→20・7月再発令と各区域の適用を事前固定。延長の予定日・実施日・認証例外は別欄で保持。研究分析・本番変更なし。

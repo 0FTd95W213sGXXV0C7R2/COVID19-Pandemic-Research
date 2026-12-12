@@ -1108,3 +1108,7 @@
 ### 2026-12-13T07:01:22.488+09:00（Dot／DOT-AUD-20261213-103）
 - [事前計画](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/2eddfe785bd80140c0dcd192f46e036f62dcdb13/data/audits/DOT-AUD-20261213-103_P01_SPRING_SUCCESSORS_PLAN.json)／[公式原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/a4723ce04494250e9da953b901508de70bc31315/data/audits/DOT-AUD-20261213-103_P01_SPRING_SUCCESSORS_RESULT.json)。地方3区間の目的全数（100%）で、確定2、矛盾0、判定不能1。固有地方累計66→68、国開始・終了各177のまま。原本9点保存・独立SHA-256一致。大容量5点は直取得のSHAのみ、福岡5/31県直PDF 1点は404で県著作の医師会保存版を参照。
 - 宮崎は4/25医療緊急警報（赤圏域と一卓4人・2時間は継続）。福島は5/16子ども重点へ切替後も県民一般の卓4人の呼びかけが別に残り、子ども重点の予定5/31と実績6/12を区別。福岡の警報終了は5/31、6/1の飲食後継に数値なし。4月下旬～5月上旬の非認証店要請の初回切替日は未確定。研究HOLD・採否・分析変更なし。
+
+### 2026-12-13T07:31:05.781+09:00（Dot／DOT-AUD-20261213-104）
+- [事前計画](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/07a28dcd77946b2f27d8e3b18077c611ca0dc125/data/audits/DOT-AUD-20261213-104_P01_JUNE_LOCAL_TRANSITIONS_PLAN.json)／[原典・判断・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/5d3bf03fb2d7f7125c8764017f12ec84df9eba0c/data/audits/DOT-AUD-20261213-104_P01_JUNE_LOCAL_TRANSITIONS_RESULT.json)。地方の4境界を目的全数（100%）で確認。確定4、矛盾0、判定不能0。地方累計68→72、国指定の開始・終了各177は不変。新規原本4点の保存と独立SHA読戻し一致、4点は取得時SHAのみ。既存の知事資料の固定版は別記。
+- 宮崎は5/16・5/30とも医療緊急警報を延長し、6/6から医療警報。卓4人・2時間の緩和は認証店だけ。福島は6/13に子ども重点から基本対策、県民向け一律卓4人を認定店利用推奨へ変更。学校・事業者の条件は別記。HOLD・採否・分析変更なし。
