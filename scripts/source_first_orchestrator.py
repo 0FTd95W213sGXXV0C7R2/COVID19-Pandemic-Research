@@ -3,7 +3,6 @@ import argparse
 import json
 import subprocess
 import sys
-from pathlib import Path
 
 from source_first_pipeline import ROOT, dump, now, sha
 
@@ -14,6 +13,7 @@ REGISTER = "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
 STAGES = {
     "extract": (
         ("test_source_first_r358", ()),
+        ("test_source_first_orchestrator", ()),
         ("source_first_pipeline", ("data/requests/r340_pipeline.json",)),
         ("source_first_xls_r372", ()),
         ("source_first_pdf_r373", ()),
@@ -111,6 +111,9 @@ def main():
         for stage, stage_args in stages:
             report["stages"][stage] = run_stage(stage, stage_args)
             dump(report_path, report)
+        if phase == "extract" and report["stages"]["source_first_pipeline"] == 0:
+            batch = json.loads((ROOT / AUDITS / "batch.json").read_bytes())
+            report["technical_holds"] = sum(job["technical"] != "PASS" for job in batch["results"])
         if phase == "extract" and args.inject_failure:
             report["stages"]["intentional_failure"] = 97
         dump(report_path, report)
@@ -118,7 +121,7 @@ def main():
         print(f"{phase}: remote verified {count} files at {revision}", flush=True)
         if phase == "extract":
             report["extraction_readback"] = {"revision": revision, "files": count}
-    return int(any(report["stages"].values()))
+    return int(any(report["stages"].values()) or report.get("technical_holds", 0) > 0)
 
 
 if __name__ == "__main__":
