@@ -799,3 +799,8 @@ T01 / T05 R376。R374の競合要因を確認し、起動時fast-forwardとプ�
 ### 2026-12-12T19:27:11+09:00 R377（a8aff58）
 
 T01/T03/T05。JPSREコネクタで第3表の原本転送に成功。JPSRE側の索引登録はREPAIR_REQUIRED。研究Actions側の正式接続診断はHOLD_CREDENTIAL_NOT_AVAILABLEで、秘密の一覧取得もGitHub 403。R376の取得・抽出段階99件と最終100件の差分1件は管理ページ SOURCE_FIRST_STATUS.md。R374/R375の規模制約を確認し、Poppler 500セル上限を削除した。
+
+
+### 2026-12-12T19:35:33.199+09:00（Dot／T01・T05：ActionsからJPSREへの機械認証）
+
+- [正式接続仕様・Codex受入手順](../docs/JPSRE_V20_ACTIONS_CONNECTION.md)。本番公開MCPのOAuthメタデータと匿名拒否を確認。旧内部共用キー・保護バイパスのActions注入を廃止し、短命OIDCの読み取り限定候補を別ブランチと既定OFFのジョブに保存。合成受入19/19。本番認証、取得ジョブ・原本への機械権限、接続の実運用は未解決。保護・配備変更なし、研究HOLD維持。

@@ -17,6 +17,11 @@ concurrency:
   group: source-first-pipeline-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  jpsre_catalog_probe:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142' && vars.JPSRE_CATALOG_OIDC_ENABLED == '1'
+    permissions:
+      id-token: write
+    uses: 0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/.github/workflows/jpsre-v20-oidc-probe.yml@1b5357f453be12609e30761a2d7317f3061dce36
   run:
     if: github.ref == 'refs/heads/research/acquisition-qa-r142'
     runs-on: ubuntu-latest
@@ -32,8 +37,6 @@ jobs:
         env:
           INJECT_FAILURE: ${{ inputs.inject_failure }}
           SOURCE_FIRST_APPLY: '1'
-          JPSRE_V20_API_KEY: ${{ secrets.JPSRE_V20_API_KEY }}
-          JPSRE_V20_BYPASS: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
