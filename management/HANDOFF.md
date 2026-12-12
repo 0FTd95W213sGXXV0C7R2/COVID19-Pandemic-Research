@@ -1893,3 +1893,9 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 
 ### 2026-12-12T23:01:28.095+09:00（Dot／DOT-AUD-20261212-89）
 [結果](../data/audits/DOT-AUD-20261212-89_P01_LOCAL_PRIORITY_TRANSITION_RESULT.json)。沖縄は1/7初版と1/12一部修正版の認証店条件が異なる。修正版を1/9当初の条件とみなさない。千葉2/14は解除ではなく延長で店舗時短は継続。次回は沖縄1/12版・1/27延長、東京2/14延長、千葉3/7延長を別座標で固定し、既監査の国指定日を二重計上しない。
+
+
+## R414（2026-12-12T23:08:20.645+09:00、研究管理ChatGPT）
+- 既存R413の3,976座標に先頭11,000座標をJPSRE v19で独立に再取得し、e-Stat 0003412077の全死因・全年齢月別／年計データ15ページ・14,976座標をGitHubに保存。v20ジョブの `STAT_ARCHIVE_NOT_VERIFIED` のため既存v20ページは直接読戻しできず、v19完結経路を採用。
+- 座標欠落・重複・対象外・12か月合計/年計・男女計/男性+女性の差は全件0。2017～2024年の既存県別年間原表と1,128/1,128原値一致。[構造監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/59f48e046a1fef52e915cf2d73ad0ef919b35264/data/audits/R414_H01_2_ALLCAUSE_MONTHLY_STRUCTURAL_QA.json)、[年次照合](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/3c93c9952f1d607478dbef1362a5d221a9b46c14/data/audits/R414_H01_2_ALLCAUSE_MONTHLY_ANNUAL_INDEPENDENT_QA.json)、[正規化](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/f6c2e28aa2431a80ae5a17e4879b19196bbe1b0b/data/provisional/source_first/r414_h01_2_allcause_monthly_2017_2024.csv)。各GitHub更新後の読み戻し一致。
+- 未解決：全国計と47県合計に8年連続の差（原典定義確認が必要）、原HTTPバイト再検証、死因別・年齢別月次、分類改訂。H01-2 QA HOLD、正式採用0、分析未実施。次回は原典の地域定義を確認し、追加必要範囲の死因・年齢別を取得する。既存14,976座標の重複再取得をしない。
