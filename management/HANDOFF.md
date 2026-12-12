@@ -1605,3 +1605,7 @@ ChatGPT担当 A01-1/A04-1/A04-3。公式G-MIS掲載43日と保存manifest43日�
 
 ### 2026-12-12T17:20:15.625+09:00 R330 自動化実証起動
 - scripts/source_first_r330_gmis.py と .github/workflows/r330-source-first.yml を作成し、起動コミット 8401a9fb2e40ca6afdd3f5377d9eb65edd96260d を登録。実行結果は未確認。旧候補を保持し別版を生成する。新規取得試験は未実施、QA・採用変更なし。次はActions結果を確認し失敗なら修正再実行。
+
+
+### 2026-12-12T17:21:31.716+09:00 R330実証完了
+- Actions 48951650373 success、保存コミット bd0e4dd、監査 data/audits/R330_SOURCE_FIRST_GMIS.json。43原本、116214行、348642座標、空コード150復元、欠落余剰0、再実行とGitHub読戻しSHA c5a9ab3f5fc6ee349dcdf777fddb5e7a8de2e7612b25015dcf26eb0c7e73739c 一致。候補91.88MBのため今後は分割保存を検討。技術PASSのみ、項目QA16/109・分析STOPPED維持。次は新規公式資料の一括取得試験。
