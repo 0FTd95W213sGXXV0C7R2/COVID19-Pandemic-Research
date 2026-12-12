@@ -54,7 +54,7 @@ def check_receipt(obj,ref,audit_path):
       expected_blob=node.get("blob")
       if state=="MISMATCH" and isinstance(expected_blob,str) and len(expected_blob)==40:
        raw=qp.read_bytes()
-       git_blob=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\\0"+raw).hexdigest()
+       git_blob=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
        try:wrapper=json.loads(raw)
        except (ValueError,UnicodeError):wrapper={}
        provenance=wrapper.get("provenance",{}) if isinstance(wrapper,dict) else {}
