@@ -17,7 +17,8 @@ jobs:
           sha256sum -c /tmp/r332.sha
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/raw/estat/000040166001.csv data/metadata/estat/r332_000040166001_candidate.json data/audits/R332_INDEPENDENT_CSV_QA.json
+          git add -f data/raw/estat/000040166001.csv
+          git add data/metadata/estat/r332_000040166001_candidate.json data/audits/R332_INDEPENDENT_CSV_QA.json
           git commit -m "Save independently verified R332 original and candidate"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
