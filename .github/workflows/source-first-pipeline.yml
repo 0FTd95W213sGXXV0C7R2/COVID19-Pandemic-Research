@@ -35,6 +35,8 @@ jobs:
           python scripts/source_first_research_gate.py
           git fetch origin "$GITHUB_REF_NAME"
           SOURCE_FIRST_APPLY=1 python scripts/source_first_register_update.py
+          python scripts/source_first_adoption_gate.py
+          git add data/audits/source_first/adoption_gate.json
           git add data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv
           git add data/audits/source_first/research_gate.json data/audits/source_first/register_update_preview.csv data/audits/source_first/register_update_test.json
           git commit -m "Save conservative research QA gate"
@@ -43,3 +45,4 @@ jobs:
           git fetch origin "$GITHUB_REF_NAME"
           git show "origin/$GITHUB_REF_NAME:data/audits/source_first/research_gate.json" | cmp - data/audits/source_first/research_gate.json
           git show "origin/$GITHUB_REF_NAME:data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv" | cmp - data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv
+          git show "origin/$GITHUB_REF_NAME:data/audits/source_first/adoption_gate.json" | cmp - data/audits/source_first/adoption_gate.json
