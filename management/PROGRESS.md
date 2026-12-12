@@ -955,3 +955,7 @@ R371 normal regression 48960831990 success; forced failure outstanding. R372 489
 
 ### 2026-12-12T19:05:12.436+09:00 R374
 R372 success 266 nonempty values zero mismatch; R373 pending. R374 table candidates compare cell text and geometry, 3pt tolerance, no full independence (PyMuPDF table algorithm ported from pdfplumber; https://pymupdf.readthedocs.io/en/latest/faq/index.html). HOLD retained, triggered pending. No new download or analysis.
+
+
+### 2026-12-12T19:06:31.497+09:00 R375
+R373 saved numeric matches H05-6 20, C01-9 552 and 7 other unmatched. R374 audit not yet available. R375 adds independent Poppler cropped text comparison of R374 matching cell regions, cap 500 per file, explicit geometry dependence and whitespace normalization, HOLD. No independent table discovery yet. Triggered pending, no analysis or new download.
