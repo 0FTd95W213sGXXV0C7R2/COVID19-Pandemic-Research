@@ -1889,3 +1889,7 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 
 ## R410（2026-12-12T22:46:36.975+09:00）
 - R409の年間地域死亡数8年155,382座標の正規化・保存・原値照合完了を反映。[固定監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/9f38c1c2f6f278292d942937ea0f14232cf2bac2/data/audits/R409_H01_2_REGIONAL_ANNUAL_COMPLETION.json)。H01-2 HOLD維持、正式採用・分析なし。残件：月次・年齢別範囲、分類年度差、原典記号の意味。年間データ再取得不要。
+
+
+### 2026-12-12T23:01:28.095+09:00（Dot／DOT-AUD-20261212-89）
+[結果](../data/audits/DOT-AUD-20261212-89_P01_LOCAL_PRIORITY_TRANSITION_RESULT.json)。沖縄は1/7初版と1/12一部修正版の認証店条件が異なる。修正版を1/9当初の条件とみなさない。千葉2/14は解除ではなく延長で店舗時短は継続。次回は沖縄1/12版・1/27延長、東京2/14延長、千葉3/7延長を別座標で固定し、既監査の国指定日を二重計上しない。
