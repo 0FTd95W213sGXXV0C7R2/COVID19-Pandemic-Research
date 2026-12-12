@@ -1632,3 +1632,10 @@ ChatGPT担当 A01-1/A04-1/A04-3。公式G-MIS掲載43日と保存manifest43日�
 
 ### 2026-12-12T17:40:01.228+09:00 R333完了・R334一括CSV検証
 - R333 Actions 48953302716 success、80セル一致、監査 R333_COMMON_CSV_QA.json（17:38:32 JST）。R334はG-MIS43原本とe-Stat1原本の計44を共通の独立字句解析器と標準CSV読取で全セル比較する試験。起動コミット54378858d32b34466525b011e222af380202a0ad。結果未確定。新規取得・研究QA変更なし。取得統合と意味抽出は未実証。
+
+
+### 2026-12-12T17:50:57.829+09:00 R334–R336 一括処理実証・独立監査（GitHub接続）
+- **R334 CSV全件検証**：[監査](../data/audits/R334_BATCH_CSV_QA.json)、[Actions 48953451103](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/48953451103) success。保存済み公式CSV44件（G-MIS43・e-Stat1）、120,881論理行・1,584,922セルをSHA-256、Python csv.reader と独立字句解析器の比較で照合、不一致0。既存データの再利用、新規ダウンロード0。元の統計意味・研究採用は対象外。
+- **R335 Excel独立検証**：[監査](../data/audits/R335_XLSX_SOURCE_FIRST_QA.json)、[Actions 48954253950](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/48954253950) success（2026-12-12T17:49:03 JST）。保存済み文科省e-Stat原本XLSX3件（000040366333/338/344）、OOXML原値座標とopenpyxl独立読取、既存取得メタデータのハッシュ・サイズ・シート名・形状・先頭セルを突合。XML物理セル534+503+1212=2,249件、不一致0、数式0。初回はふりがな<rPh>を表示文字列へ誤連結したため失敗し、解析器で除外する修正を実施。再実行の出力SHA一致・GitHub読戻し一致。原本新規取得なし。原値転記成果は data/provisional/c01/r335_2024_official_xlsx_cells.jsonl。2026年1月の文科省公表修正版との版差・意味・分母は未照合、C01研究QA HOLD。
+- **R336 保存API応答検証**：[監査](../data/audits/R336_SAVED_ESTAT_API_QA.json)、[Actions 48954386060](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/48954386060) success（2026-12-12T17:50:32 JST）。既存JPSRE/e-Stat応答ラッパー2ファイルの5ページ・1,643座標を全件抽出、ページ完全性・座標重複0、数値1,141、非数値/秘匿等502を区別。候補 data/provisional/estat/r336_five_saved_api_responses.jsonl。保存ラッパーのSHAとGitHub読戻しは検証。ただし上流HTTP原応答バイトが保存ラッパー内に無いため、**上流原本の独立SHA検証は未達**。研究QA HOLD・分析停止を維持。
+- R334–R336は技術実証であり、109項目のQA七条件や正式採用は自動昇格しない。次はAPIの原応答バイトからの取得一体化・完全性、Excel版差と統計意味の検証を最優先。既存の有効証拠を再利用し、再取得を行わない。
