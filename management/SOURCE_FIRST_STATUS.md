@@ -1,8 +1,8 @@
 # 分析前統合処理の実行状況
 
-記録日時 2026-12-12T19:49:53.319930+09:00（JST）
-基点コミット `cddf1344c8734d8011e282c1bba7a8dff1711afa`
-取得・抽出の読戻し `4792b56fd9d6d877def35120baa0af53687b5f77`、108ファイル一致
+記録日時 2026-12-12T19:59:58.421457+09:00（JST）
+基点コミット `29f63d8375cac97c46a392a5485d63f33d66fddb`
+取得・抽出の読戻し `aebc01da41f335ddbfdf803a04db5bf7ba691698`、115ファイル一致
 最終読戻しの対象コミットと件数は実行記録に保存。
 外部依存の保留 {'jpsre': 'HOLD_CREDENTIAL_NOT_AVAILABLE'}
 研究QA PASS 16件、HOLD 93件
@@ -16,6 +16,7 @@
 | `test_source_first_orchestrator` | 0 |
 | `test_source_first_scope` | 0 |
 | `test_source_first_r381` | 0 |
+| `test_source_first_r383` | 0 |
 | `source_first_jpsre_live` | 0 |
 | `source_first_pipeline` | 0 |
 | `source_first_xls_r372` | 0 |
@@ -24,7 +25,7 @@
 | `source_first_poppler_r375` | 0 |
 | `source_first_archive_r370` | 0 |
 | `source_first_archive_r369` | 0 |
-| `source_first_research_gate` | 0 |
+| `source_first_research_gate` | 1 |
 | `source_first_evidence_r360` | 0 |
 | `source_first_manifest_r361` | 0 |
 | `source_first_condition_r362` | 0 |
@@ -35,5 +36,5 @@
 | `source_first_jobs_r367` | 0 |
 | `source_first_candidates_r368` | 0 |
 | `source_first_bounded_evidence` | 0 |
-| `source_first_register_update` | 0 |
-| `source_first_adoption_gate` | 0 |
+| `source_first_register_update` | 125 |
+| `source_first_adoption_gate` | 125 |
