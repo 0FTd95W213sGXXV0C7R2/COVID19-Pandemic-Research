@@ -808,3 +808,7 @@ T01/T03/T05。JPSREコネクタで第3表の原本転送に成功。JPSRE側の�
 
 ### 2026-12-12T19:36:07.052+09:00（Dot／DOT-GH-CP932-01・T03、INVESTIGATING）
 - [CP932 CSVのGitHub読戻しの事例](../data/audits/DOT_R377_C05_4_CP932_INDEPENDENT_20261212.json)。base64指定の返却を復号するとUTF-8の10,594Bで、原本9,156BとSHA不一致。保存receiptの独立復号で原本SHAとGit blobは一致し、この版だけはCP932再符号化でも完全一致。全ファイルには一般化せず、原本を置換しない。解除条件：保存時と同じバイトをCP932・UTF-8両方で返し、元のSHAと照合。R377の索引エラーは既存R293と同じ表示だが、個別原因未確定。追加取得・修復・本番変更なし。
+
+
+### 2026-12-12T19:41:15.248+09:00 R379/R380 DOT-GH-CP932-01
+[Reproduction](../data/audits/R379_CONNECTOR_BINARY_READBACK.json): fixed revision base64 connector response differs from receipt (10594 vs 9156 bytes). Connector raw readback HOLD; no original replacement. Use existing Git Actions binary readback; CP932/UTF-8 connector fix remains Dot/provider task. No new QA promotion or analysis.
