@@ -25,6 +25,20 @@ P = "http://schemas.openxmlformats.org/package/2006/relationships"
 Q = lambda x: "{%s}%s" % (M, x)
 
 
+def display_text(node):
+    """OOXML rich-text display value; exclude ruby/phonetic <rPh> annotations."""
+    if node is None:
+        return ""
+    parts=[]
+    for child in node:
+        if child.tag == Q("t"):
+            parts.append(child.text or "")
+        elif child.tag == Q("r"):
+            t=child.find(Q("t"))
+            parts.append("" if t is None else (t.text or ""))
+    return "".join(parts)
+
+
 def cell_text(c, shared):
     t = c.attrib.get("t", "n")
     raw = c.findtext(Q("v"))
@@ -37,7 +51,7 @@ def cell_text(c, shared):
         return t, raw, shared[idx]
     if t == "inlineStr":
         ins = c.find(Q("is"))
-        val = "" if ins is None else "".join(n.text or "" for n in ins.iter(Q("t")))
+        val = display_text(ins)
         return t, raw, val
     if t in ("str", "e"):
         return t, raw, raw
@@ -76,7 +90,7 @@ def inspect(path, meta, provisional):
         if "xl/sharedStrings.xml" in files:
             root = ET.fromstring(z.read("xl/sharedStrings.xml"))
             for si in root.findall(Q("si")):
-                sst.append("".join(n.text or "" for n in si.iter(Q("t"))))
+                sst.append(display_text(si))
         w = ET.fromstring(z.read("xl/workbook.xml"))
         rel = ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))
         relationships = {x.attrib["Id"]:x.attrib.get("Target","") for x in rel.findall("{%s}Relationship" % P)}
