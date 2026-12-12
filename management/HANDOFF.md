@@ -1871,3 +1871,7 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 
 ### 2026-12-12T22:07:48.125+09:00 R398–R400 H01-2
 [Independent coordinate QA](../data/audits/R400_H01_2_FULL_COORDINATE_QA.json): 79,876-byte original independently SHA verified R399; R400 6,720 coordinates, 0 mismatches, 0 missing. CP932 labels/notes and required scope reconciliation pending. QA HOLD; no analysis.
+
+
+### 2026-12-12T22:20:26.109+09:00 R401–R405 H01-2
+全国年次既存6,672座標一致、重複加算なし（R401）。地域年次下巻4表2017–2024の8年分原本保存確認（2019–22既存Dot、2017/18/23/24新規Base64転送・読戻し一致、446,877B）。[R405取得証拠](../data/audits/R405_H01_2_REGIONAL_COMPLETION.json)。独立SHA再計算・正規化・月次年齢範囲は未完、QA HOLD、分析未実施。
