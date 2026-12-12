@@ -7,6 +7,7 @@ from collections import Counter
 from urllib.parse import urljoin, urlsplit
 
 from source_first_pipeline import sha
+from source_first_income_definitions import CANDIDATE, DEFINITION, segments_verified
 from source_first_scope import file_identity
 
 SPEC = "data/requests/r383_c05_4_spec.json"
@@ -109,6 +110,7 @@ def build(item, job, detail_job, read):
               if (v["row"], v["column"]) in csv_coords}
     official = (detail_job["source_url"] == "https://www.e-stat.go.jp/stat-search/files?stat_infid=" + spec["download_id"]
                 and authenticate(job["source_url"], official_detail, json.loads(catalog), spec))
+    resolved = segments_verified(read)
     return {
         "required_count": len(required), "counts": counts, "cells": cells,
         "headers_match": headers == spec["indicator_headers"], "headers": headers,
@@ -117,7 +119,7 @@ def build(item, job, detail_job, read):
                                          and provenance["originalFileSha256"] == sha(raw)
                                          and provenance["retrievedAtJST"] == job["acquired_at_jst"]),
  "extraction_matches": linked == csv_coords,
-        "definition_boundary": spec["definition_boundary"], "definition_resolved": False,
+        "definition_boundary": spec["definition_boundary"], "definition_resolved": resolved, "cross_definition_splice": "PROHIBITED",
         "input_sha256": {SPEC: sha(read(SPEC)), job["raw_path"]: sha(raw), job["output"]: sha(extracted),
-                         detail_job["raw_path"]: sha(official_detail), CATALOG: sha(catalog), NORMALIZED: sha(normalized), RECEIPT: sha(receipt_raw)},
+                         detail_job["raw_path"]: sha(official_detail), CATALOG: sha(catalog), NORMALIZED: sha(normalized), RECEIPT: sha(receipt_raw), DEFINITION: sha(read(DEFINITION)), CANDIDATE: sha(read(CANDIDATE))},
     }
