@@ -1964,3 +1964,7 @@ QA PASS全項目を正式採用扱いとするユーザー指示を[運用規程
 
 ### Codex一括依頼・担当分担（2026-12-13T00:41:07.081+09:00）
 [固定版一括仕様書](CODEX_BATCH_REQUEST_20261213.md)・[Issue #21](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/issues/21)。HOLD91をCodex49、ChatGPT42に排他的に割当、PASS18維持。障害時代替、全件受入条件、専用ブランチとPR、JST記録を指定。Issue作成済み、Codex実行開始は未確認。分析未実施。
+
+
+### R433（2026-12-13T00:44:49.466+09:00）ChatGPT担当原著照合
+ユーザーはCodexへIssue21指示を送信済み。実行状況は未確認。[原著照合](../data/audits/R433_CHATGPT_POLICY_ORIGINAL_CHECK.json)：Iwata 2020 Table 1の10行40数値、モデル・推定期間・再開評価不能を確認。Watanabe/Yabu 2021の抄録・序論の行動変容推定値と対象を確認。Fukumoto PMCはCAPTCHA。C05-8は既存打切り規程を尊重。P03-1/12/13/9、P02-13、C05-8 HOLD維持。原本バイト独立SHA未確認、新規採用0、累積18、分析未実施。
