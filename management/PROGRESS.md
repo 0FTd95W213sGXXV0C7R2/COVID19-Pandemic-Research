@@ -927,3 +927,7 @@ R365 saved audit confirms 62/62 hash pairs and 585/585 references. R366 maps his
 
 ### 2026-12-12T18:54:44.186+09:00 R367
 R366 saved matrix 368 hash-backed conditions, 395 without historical reference, zero orphan. R367 executes deduplicated saved evidence verification queue; no new acquisition jobs yet, missing reference conditions blocked. Triggered, result pending. No QA promotion or analysis.
+
+
+### 2026-12-12T18:56:23.629+09:00 R368
+R367 artifact not available at start. R368 generates deduplicated HTTPS source candidates for missing historical references, matches configured jobs by exact URL, holds unknown scope; no new downloads. Triggered, result pending. Next verify runs and select executable new acquisition with explicit scope. QA/adoption unchanged; analysis none.
