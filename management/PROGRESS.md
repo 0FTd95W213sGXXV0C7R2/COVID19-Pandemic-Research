@@ -1059,3 +1059,12 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 - GitHub Actions [実行48990881515](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/48990881515) SUCCESS、チェックアウト・一括検査・GitHub保存・固定リモート読戻しすべて合格。
 - [一括監査報告](../data/audits/QA_EVIDENCE_BULK_RECONCILIATION_20261213.json)：109 ID全件、重複排除後435証拠パス、実在433、JSON解析411、欠落2（R265分母互換行列、P01-20区間人口結合witness）。原本ファイルのSHA-256・サイズ・項目別存在一覧・七条件の残件を保存。
 - これはファイルの存在・JSON構文の一括監査であり、公式出典の原値/範囲/版/意味の独立認証ではない。PASS18（正式採用18）/HOLD91、今回新規QA PASS0。研究分析未実施。欠落2は根拠の参照先調査、他残件は出典と研究要求範囲の照合が必要。取得済み原本再取得をしない。
+
+
+## R432：109項目の既存証拠・範囲・原値横断再照合（2026-12-13T00:31:42.795+09:00）
+- [R431証拠インベントリ](../data/audits/QA_EVIDENCE_BULK_RECONCILIATION_20261213.json)：109項目・435固有パス全件実在、JSON411件・JSONL2件解析成功、その他22件実在。R265の誤拡張子15参照（8項目）を主QA台帳で実在JSONLへ修正。欠落参照0。
+- [R432原本・範囲再照合](../data/audits/QA_SOURCE_SCOPE_RECONCILIATION_20261213.json)：411 JSON証拠から3,581のパス＋SHA-256照合（項目・証拠間の重複を含む）。3,567記録バイト一致。残る12件はA05-2のJPSRE上流原応答ハッシュと保存ラッパーのSHAが別物で、Git blob SHAと当該ラッパー内の上流ハッシュ記録自体は一致するが上流HTTP原バイト未検証。2件は現在の主CSVと監査時点の記録SHAの相違（同一ファイルの重複参照）。原本破損と断定しない。
+- H01-2 保存済み月別・年間死亡数14,976座標を独立計算し、月合計対年計1,152件、男女別対総数4,992件、独立保存の年間県別原表1,128件で数値差異0。これは保存済み全死因・全年齢の8年の技術QAに限り、公的HTTP原バイト・死因コード年次対応・原典記号定義の完全検証ではない。
+- R265 109項目分母行列・177政策区間のJSONL行数と固有キー、保存済み照合フラグを再検証。177行の保存照合フラグはすべて真。R265作成時点と現行主CSVのA02-1粒度記述が異なる（現行版の都市・病院区分の拡張）ため、版差1件をHOLDとして記録。年次10月人口を実際の政策対象人口と混同しない。
+- 正式採用18/109、QA PASS18/HOLD91、新規QA昇格0、分析NOT_RUN。全91項目の原典意味・要求期間/地域/属性・版・独立原バイト検証は残存するため、全109項目研究QA完了を宣言しない。GitHub Actions [R432実行](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/48991809307) SUCCESS、結果の遠隔読戻し一致。
+- 上記109項目別照合根拠は[正式QA・採用台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)の integrated_crosscheck に紐付け済み（コミット 3a543c06300ae2c32f4bbe710e215aea8a605d17）。出典実在・記録済み技術照合を研究全範囲PASSへ自動昇格しない。
