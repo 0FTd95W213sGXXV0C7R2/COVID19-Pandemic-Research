@@ -1917,3 +1917,11 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 
 ### 2026-12-12T23:33:47.543+09:00（Dot／T01 R412実環境追試、INVESTIGATING）
 [追試記録](../data/audits/DOT_JPSRE_R414_STAT_ARCHIVE_READBACK_TRIAGE_20261212.json)。R412元ジョブは本番所有者照会で `PAUSED / save_failed`、rev.56、11,000/14,976、次位置11,001。第11頁の限定読戻しで `STAT_ARCHIVE_NOT_VERIFIED` を再現。失敗の保存サブ工程は未確定。既存v19全件を再利用し、同範囲の再取得・再実行なし。次は保存段階の個別切り分け。
+
+
+### R427 — 2026-12-12T23:37:55.199+09:00
+- R417–R424: 65,130 monthly coordinates across all-cause geography, foreign/unknown, national age and cause series (provisional).
+- R425/R427: 2,946 exact-code annual matches plus 336 label/value candidate matches; cross-year ICD equivalence remains unverified.
+- R426: 17,504 aggregation checks, 16,107 numeric matches, 1,397 symbol-bearing checks, no numeric mismatch.
+- H01-2 HOLD; independent HTTP SHA-256, official symbol definitions and research-scope completion remain. Do not reacquire saved coordinates.
+- Audit: `data/audits/R427_H01_2_CLASSIFICATION_LABEL_QA.json` (038a489e857df1a2857b76d39f6cf59b64fd7012).
