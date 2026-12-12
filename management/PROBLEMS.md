@@ -753,3 +753,8 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 ### 2026-12-12T11:01:43.837+09:00（Dot／DOT-AUD-20261212-68：P01 沖縄の旧協力金地域図）
 
 - **5/14〜22 大規模施設等の協力金対象市町の誤記（READY_FOR_VALIDATION）**。[6/3改訂版の図](https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/018/361/taishohousin.pdf#page=17)は「16市町」としながら、名護市を2回記載し、固有15市町、石垣市が欠落。画像とテキストで確認。[県第104回対策本部](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/023/403/104.pdf#page=29)と[6/17版](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/360/0617taisyohoshin.pdf#page=17)により、石垣市を含む固有16市町に補正して照合。影響は旧期間の支援地域図を転用した場合に限り、原稿上の原因や実際の支給への影響は未確認。6/17版と対策本部資料を地方別表の出典とする。5/23以降の全県指定・V7・研究HOLDは変更なし。[一次資料と集合差](../data/audits/DOT-AUD-20261212-68_P01_OKINAWA_JUNE_REVISIONS_RESULT.json)。
+
+
+### 2026-12-12T12:29:51.975+09:00（Dot／DOT-AUD-20261212-71：P01 沖縄8/25県概要の延長決定日）
+
+- **国延長決定日の誤記（READY_FOR_VALIDATION）**。[8/25県概要](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/353/0825jishinaiyo.pdf#page=1)は「8月25日には9月12日まで延長することを決定」とするが、[8/17国資料](https://www.mhlw.go.jp/content/10900000/000820161.pdf#page=1)は8/17決定・8/20適用。[8/25国資料](https://www.mhlw.go.jp/content/10900000/000826607.pdf#page=1)では沖縄の終期を動かさず8/27から他地域を追加。[後日の県検証](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/023/403/furikaeri.pdf#page=19)も8/17の国決定を受けた8/25県変更と区別。影響は国決定日の中間イベントを概要から転記する場合。原稿の作成経緯は未確認。再利用時は上記の国原典へ差し替え、県改訂日と分離する。V7・HOLD変更なし。[証拠](../data/audits/DOT-AUD-20261212-71_P01_OKINAWA_LATE_AUGUST_REVISIONS_RESULT.json)。
