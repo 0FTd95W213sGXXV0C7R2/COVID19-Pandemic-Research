@@ -43,11 +43,19 @@ def main():
     except (ValueError,UnicodeDecodeError) as exc:
      res["status"]="INVALID_JSON"
      res["error"]=type(exc).__name__
+   if target.suffix==".jsonl":
+    try:
+     records=[json.loads(line) for line in b.splitlines() if line.strip()]
+     res["status"]="VALID_JSONL"
+     res["parsed_records"]=len(records)
+    except (ValueError,UnicodeDecodeError) as exc:
+     res["status"]="INVALID_JSONL"
+     res["error"]=type(exc).__name__
    path_status[p]=res
  for item in items:
   paths=list(dict.fromkeys(item.get("integrated_candidate_evidence",item.get("evidence",[]))))
-  available=[p for p in paths if path_status[p]["status"] in ("EXISTS","VALID_JSON")]
-  missing=[p for p in paths if path_status[p]["status"] not in ("EXISTS","VALID_JSON")]
+  available=[p for p in paths if path_status[p]["status"] in ("EXISTS","VALID_JSON","VALID_JSONL")]
+  missing=[p for p in paths if path_status[p]["status"] not in ("EXISTS","VALID_JSON","VALID_JSONL")]
   qa=item["item_qa"]
   gaps=[{"condition":c["id"],"status":c["status"],"reason":c.get("reason","")} for c in item["conditions"] if c["status"] not in ("PASS","PASS_INHERITED")]
   assert len(item["conditions"])==7
@@ -64,9 +72,10 @@ def main():
   "register_sha256":digest(register.read_bytes()),"items":ledger,
   "summary":{"items":len(items),"qa":counts,"formal_adopted":counts["PASS"],
    "unique_evidence_paths":len(path_status),
-   "present":sum(x["status"] in ("EXISTS","VALID_JSON") for x in path_status.values()),
-   "missing_or_invalid":{k:v for k,v in path_status.items() if v["status"] not in ("EXISTS","VALID_JSON")},
-   "verified_json":sum(x["status"]=="VALID_JSON" for x in path_status.values())},
+   "present":sum(x["status"] in ("EXISTS","VALID_JSON","VALID_JSONL") for x in path_status.values()),
+   "missing_or_invalid":{k:v for k,v in path_status.items() if v["status"] not in ("EXISTS","VALID_JSON","VALID_JSONL")},
+   "verified_json":sum(x["status"]=="VALID_JSON" for x in path_status.values()),
+   "verified_jsonl":sum(x["status"]=="VALID_JSONL" for x in path_status.values())},
   "files":path_status,
   "limitations":["Content validation establishes file presence, JSON parseability and cryptographic hashes; does NOT verify stated source values, dates, unit, scope or provenance.",
                  "No QA promotion for HOLD; existing QA PASS retained and user-authorized adoption applied.",
