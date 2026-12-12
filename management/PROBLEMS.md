@@ -758,3 +758,8 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 ### 2026-12-12T12:29:51.975+09:00（Dot／DOT-AUD-20261212-71：P01 沖縄8/25県概要の延長決定日）
 
 - **国延長決定日の誤記（READY_FOR_VALIDATION）**。[8/25県概要](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/353/0825jishinaiyo.pdf#page=1)は「8月25日には9月12日まで延長することを決定」とするが、[8/17国資料](https://www.mhlw.go.jp/content/10900000/000820161.pdf#page=1)は8/17決定・8/20適用。[8/25国資料](https://www.mhlw.go.jp/content/10900000/000826607.pdf#page=1)では沖縄の終期を動かさず8/27から他地域を追加。[後日の県検証](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/023/403/furikaeri.pdf#page=19)も8/17の国決定を受けた8/25県変更と区別。影響は国決定日の中間イベントを概要から転記する場合。原稿の作成経緯は未確認。再利用時は上記の国原典へ差し替え、県改訂日と分離する。V7・HOLD変更なし。[証拠](../data/audits/DOT-AUD-20261212-71_P01_OKINAWA_LATE_AUGUST_REVISIONS_RESULT.json)。
+
+
+### 2026-12-12T14:03:05.839+09:00（Dot／DOT-AUD-20261212-74：P01兵庫の概要表）
+
+- **6/21曜日表記の不一致（READY_FOR_VALIDATION）**。[7/8県対策本部資料](https://web.pref.hyogo.lg.jp/kk42/archive/documents/56_20210708.pdf)「まん延防止等重点措置解除後の感染リバウンド防止対策（概要）」の旧期間は抽出テキストで「6/21（日）」、同じ資料の次の詳細比較表は「6月21日（月）」。暦も月曜日で一致。概要の曜日のみ転記に不適、日付期間とV7は影響なし。原因は概要の曜日表記または抽出段階に局限（原画像は未確認）。採録では詳細表・暦を優先、期間を変更しない。[記録](../data/audits/DOT-AUD-20261212-74_P01_JULY12_TRANSITION_RESULT.json)。

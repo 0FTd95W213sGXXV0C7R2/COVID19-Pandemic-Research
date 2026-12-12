@@ -962,3 +962,9 @@
 
 - [固定計画](../data/audits/DOT-AUD-20261212-73_P01_JUNE21_PRIORITY_LOCAL_SCOPE_PLAN.json) `d2d23bbd35b04106a1d560410f474891faf57dde`／[原典・結果](../data/audits/DOT-AUD-20261212-73_P01_JUNE21_PRIORITY_LOCAL_SCOPE_RESULT.json)。N=k=5（100%）。[6/17国公示](https://www.mhlw.go.jp/content/10900000/000796747.pdf#page=1)とV7の県名・6/21開始5/5一致、矛盾・判定不能0。愛知・福岡はDOT62を再利用。地方当初の新規固有累積26、改訂22、国指定各177は別。
 - [京都](https://www.pref.kyoto.jp/kikikanri/news/corona_210618taiou.html)は京都市20時・酒類19時まで、市外21時・20:30まで。[兵庫](https://web.pref.hyogo.lg.jp/kk42/archive/documents/55_20210617.pdf#page=11)は区域内20時・平日酒類19時、土日祝は停止、区域外21時・酒類20時。[北海道](https://www.pref.hokkaido.lg.jp/ss/tkk/hodo/pressconference/r3/r030618gpc.html)は札幌20時、条件付き酒類19時、経過区域は21時／20時。[大阪](https://www.pref.osaka.lg.jp/documents/62662/covid19-kiroku.pdf#page=154)は33市20時／19時、10町村21時／20時、原則2人以内。[東京](https://www.bousai.metro.tokyo.lg.jp/1009757/1014028/index.html)は区域内20時、酒類条件は19時・2人・90分。区域外の21時は別根拠。HOLD維持。
+
+
+### 2026-12-12T14:03:05.839+09:00（Dot／DOT-AUD-20261212-74：P01 7月11・12日の切替）
+
+- [固定計画](../data/audits/DOT-AUD-20261212-74_P01_JULY12_TRANSITION_PLAN.json)・[区間別照合](../data/audits/DOT-AUD-20261212-74_P01_JULY12_TRANSITION_RESULT.json)。N=n=8（100%）。[7/8重点公示](https://www.mhlw.go.jp/content/10900000/000806496.pdf#page=1)・[緊急報告](https://www.mhlw.go.jp/content/10900000/000806495.pdf#page=1)・[7/30国の方針](https://www.caicm.go.jp/expert-meeting/pdf/kihon_h_20210730.pdf#page=8)でV7の国指定境界8/8一致、矛盾・判定不能0。重点終了6件、東京の緊急への切替1件、大阪の重点継続1件。大阪の8/22は7/8時点の予定で、実際の重点最終日は8/1。既存累積の国開始・終了各177、地方当初26・改訂22に8を単純加算しない。
+- 地方資料の別層では京都市外の終期延長、兵庫の2区分と酒類条件、北海道の札幌重点地域（道独自）、大阪の酒類提供可能店の同一グループ原則2人→4人、愛知の注文締切と閉店21時の区別、福岡の基本対策継続と8/1飲食時短再開及び東京の都全域の休業・時短条件を記録。兵庫概要の曜日表記差を問題台帳に付記。V7変更なし、HOLD維持。
