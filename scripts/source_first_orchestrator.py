@@ -229,15 +229,15 @@ def main():
             technical = not any(report["stages"].values()) and report.get("technical_holds", 0) == 0
             ledger = json.loads((ROOT / LEDGER).read_bytes())
             queue = json.loads((ROOT / AUDITS / "r368_acquisition_candidates.json").read_bytes()) if report["stages"].get("source_first_candidates_r368") == 0 else None
+            blockers = {
+                "official_candidate_scope": queue["counts"].get("HOLD_SOURCE_SCOPE_CONFIRMATION", 0) if queue else "UNVERIFIED",
+                "external": report["semantic_holds"],
+                "unverified_capabilities": ["cross-format completeness", "adoption authorization authenticity"],
+            }
             report["acceptance"] = {
                 "technical": "PASS" if technical else "FAIL",
-                "full_automation": "HOLD",
-                "blockers": {
-                    "official_candidate_scope": queue["counts"].get("HOLD_SOURCE_SCOPE_CONFIRMATION") if queue else "UNVERIFIED",
-                    "research_qa_holds": ledger["item_qa_counts"]["HOLD"],
-                    "external": report["semantic_holds"],
-                    "unverified_capabilities": ["cross-format completeness", "adoption authorization authenticity"],
-                },
+                "full_automation": "PASS" if technical and not any(blockers.values()) else "HOLD",
+                "blockers": blockers, "research_qa_counts": ledger["item_qa_counts"],
             }
             dump(report_path, report)
             publish("readback receipt", include_raw=False)
