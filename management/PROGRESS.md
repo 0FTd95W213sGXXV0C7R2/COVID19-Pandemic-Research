@@ -1013,3 +1013,7 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 
 ### 2026-12-12T21:58:24.941+09:00 R395
 [JPSRE poverty catalog search](../data/audits/R395_C05_8_CATALOG_SCOPE_SEARCH.json): six catalogs across two pages, no proof of excluded prefecture inclusion. Check older archived editions and original notes; if no viable same-definition source, move to other items. No raw acquisition or QA change, analysis none.
+
+
+### 2026-12-12T22:00:07.960+09:00 R396
+[C05-8 scope stop decision](../data/audits/R396_C05_8_SCOPE_STOP_DECISION.json): official historical publications retain geographic exclusions. Defer repeated search; retain HOLD and existing series. Next independent work H05-5 municipal tables or other viable QA items. No raw acquisition, QA promotion or analysis.
