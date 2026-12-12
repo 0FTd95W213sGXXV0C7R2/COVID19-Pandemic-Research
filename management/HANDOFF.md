@@ -1913,3 +1913,7 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 
 ### 2026-12-12T23:31:56.626+09:00（Dot／T01・R414読戻し切り分け）
 [技術監査](../data/audits/DOT_JPSRE_R414_STAT_ARCHIVE_READBACK_TRIAGE_20261212.json)。R414のv20元ジョブIDと同一所有者の権限が確認できた時だけ状態・停止理由・次位置を照会する。既存完了ジョブで読戻しは確認したが、生HTTPバイトの外部再計算ではない。R414のv19保存全14,976座標を再利用し、研究作業を止めない。独立P01監査はDOT89の次の固定座標から再開。
+
+
+### 2026-12-12T23:33:47.543+09:00（Dot／T01 R412実環境追試、INVESTIGATING）
+[追試記録](../data/audits/DOT_JPSRE_R414_STAT_ARCHIVE_READBACK_TRIAGE_20261212.json)。R412元ジョブは本番所有者照会で `PAUSED / save_failed`、rev.56、11,000/14,976、次位置11,001。第11頁の限定読戻しで `STAT_ARCHIVE_NOT_VERIFIED` を再現。失敗の保存サブ工程は未確定。既存v19全件を再利用し、同範囲の再取得・再実行なし。次は保存段階の個別切り分け。
