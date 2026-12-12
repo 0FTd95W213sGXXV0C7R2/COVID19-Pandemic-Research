@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-12T20:11:50.165568+09:00",
+  "recorded_at_jst": "2026-12-12T20:13:31.081060+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -8137,49 +8137,49 @@
           "id": 1,
           "criterion": "all CSV register columns are resolved (no 不明; non-applicable values explicitly marked)",
           "status": "HOLD",
-          "reason": "主台帳の取得範囲、統合ID、単位と来歴欄を対象系列で確定。",
+          "reason": "主台帳の暫定ID・対象範囲を記載。取得JST未確定。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 2,
           "criterion": "acquisition scope confirmed",
           "status": "HOLD",
-          "reason": "研究要求期間・地域・属性と原本の観測範囲を比較して不足を確定。 2018年の新旧基準区別、所得年と調査年、子ども・全世帯・現役世帯の適合性。",
+          "reason": "全国要求に対し1994所得年は兵庫県、2015所得年は熊本県が公表値から除外。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 3,
           "criterion": "granularity confirmed",
-          "status": "HOLD",
-          "reason": "期間単位・地域単位・集計対象・原単位を原表と照合。 2018年の新旧基準区別、所得年と調査年、子ども・全世帯・現役世帯の適合性。",
+          "status": "PASS",
+          "reason": "第207表の所得年、年次・世帯類型・単位・分母定義を確認。2018年新旧基準および地域区分は別系列扱い。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 4,
           "criterion": "official source URL confirmed",
-          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "2022年調査表207の貧困率はOECD基準。等価可処分所得不詳を除外。2018年は新旧基準、2021年以降は新基準。",
+          "status": "PASS",
+          "reason": "公式e-Stat詳細ページの担当機関、統計コードおよび第207表配布リンクを確認。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 5,
           "criterion": "acquisition date confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "該当版の実取得JSTを原本記録と照合。",
+          "status": "HOLD",
+          "reason": "既存原本SHAと実取得時刻が結び付いた証跡は未確認。照合基準日とは区別。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 6,
           "criterion": "GitHub evidence link confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "項目別のGitHub証拠と保存版を固定。",
+          "status": "PASS",
+          "reason": "固定コミットの監査証拠とSHA-256を照合。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 7,
           "criterion": "GitHub stored data readback confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "対象範囲の自動構造検査と規程に沿う原値照合・読戻しを完了。 2018年の新旧基準区別、所得年と調査年、子ども・全世帯・現役世帯の適合性。",
+          "status": "PASS",
+          "reason": "公式原本と既存候補135座標の原値照合および原本・候補・再照合監査のSHA-256を確認。",
           "prior_r192_decision": "PASS"
         }
       ],
@@ -8216,6 +8216,10 @@
         "remaining_gap": "2018年の新旧基準区別、所得年と調査年、子ども・全世帯・現役世帯の適合性。",
         "status": "PRIOR_RECORD_REVIEW",
         "prior_triage": "SOURCE_VINTAGE_CONFLICT"
+      },
+      "r386_partial_evidence": {
+        "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/6997ea0b1d0e0d6dbdef7b25c1160178a1e98d72/data/audits/R386_C05_8_QA_EVIDENCE.json",
+        "sha256": "09e2c6f5ad722f0567f2f28a4537fafd707e7304932b33d309c50bd348d5766f"
       }
     },
     {

@@ -3,6 +3,7 @@ import csv
 import io
 import json
 import os
+import re
 import subprocess
 
 from source_first_c05_4_proof import build
@@ -59,7 +60,16 @@ def main():
             commit, path = review_ref["url"].split(PREFIX, 1)[1].split("/", 1)
             if subprocess.run(["git", "merge-base", "--is-ancestor", commit, revision],
                               cwd=ROOT, check=False).returncode == 0:
-                review = json.loads(git("show", f"{commit}:{path}"))
+                candidate_review = json.loads(git("show", f"{commit}:{path}"))
+                evidence_commit = candidate_review.get("evidence_commit")
+                components = candidate_review.get("evidence_sha256", {})
+                if evidence_commit and components and re.fullmatch(r"[0-9a-f]{40}", evidence_commit):
+                    if subprocess.run(["git", "merge-base", "--is-ancestor", evidence_commit, revision],
+                                      cwd=ROOT, check=False).returncode == 0 and all(
+                        verify("https://github.com" + PREFIX + evidence_commit + "/" + name, digest)["status"]
+                        == "VERIFIED_BYTES" for name, digest in components.items()
+                    ):
+                        review = candidate_review
         checks = {"raw_path": bool(raw), "raw_sha": bool(raw), "output": bool(output),
                   "output_sha": bool(output), "review": review is not None}
         if review and item_id is None:
