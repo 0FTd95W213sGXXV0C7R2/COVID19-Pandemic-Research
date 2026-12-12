@@ -155,7 +155,7 @@ def main():
   for c in mismatches:discrepancy[c["result"]]+=1
   gaps=[dict(id=c["id"],status=c["status"],reason=c.get("reason","")) for c in i["conditions"] if c["status"] not in PASSED]
   assert len(i["conditions"])==7
-  assert (i["item_qa"]=="PASS")==not bool(gaps),id
+  assert (i["item_qa"]=="PASS") == (not bool(gaps)), id
   # Reconcile mislabelled ".json" references without changing raw source or inventing a new file.
   recovery=[]
   for p in itempaths:
