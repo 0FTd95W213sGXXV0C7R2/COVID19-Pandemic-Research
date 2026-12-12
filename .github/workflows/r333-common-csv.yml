@@ -1,0 +1,25 @@
+name: R333 common CSV
+on:
+  push:
+    paths:
+      - data/requests/run_r333.txt
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python scripts/source_first_csv_common.py data/requests/r333_csv_config.json
+          sha256sum data/metadata/estat/r333_all_cells.json > /tmp/r333.sha
+          python scripts/source_first_csv_common.py data/requests/r333_csv_config.json
+          sha256sum -c /tmp/r333.sha
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/metadata/estat/r333_all_cells.json data/audits/R333_COMMON_CSV_QA.json
+          git commit -m "Save R333 common CSV acceptance results"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          git fetch origin "$GITHUB_REF_NAME"
+          git show "origin/$GITHUB_REF_NAME:data/metadata/estat/r333_all_cells.json" | sha256sum
