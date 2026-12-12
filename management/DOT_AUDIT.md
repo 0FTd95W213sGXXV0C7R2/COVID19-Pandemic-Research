@@ -950,3 +950,9 @@
 
 - [固定計画](../data/audits/DOT-AUD-20261212-71_P01_OKINAWA_LATE_AUGUST_REVISIONS_PLAN.json) `c160093fe3e331f9762eb413090f43b725b872ac`／[照合結果](../data/audits/DOT-AUD-20261212-71_P01_OKINAWA_LATE_AUGUST_REVISIONS_RESULT.json)。N=k=2、100%、県の改訂境界2/2確認。V7 P079の連続指定は1/1整合、矛盾・判定不能0。地方改訂固有累積22。[8/17県版](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/354/0817taisyohoshin.pdf#page=13)は対象大規模施設に8/21・22・28・29の休業を追加、[8/25県版](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/353/0825yosei.pdf#page=3)は9/4・5・11・12も追加。20時・酒類等停止の飲食店要請は継続。
 - [県の概要](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/353/0825jishinaiyo.pdf#page=1)の国延長決定日8/25は誤記。[国8/17資料](https://www.mhlw.go.jp/content/10900000/000820161.pdf#page=1)で9/12まで延長（8/20適用）、[国8/25資料](https://www.mhlw.go.jp/content/10900000/000826607.pdf#page=1)は8/27からの区域追加。問題台帳に訂正根拠を登録。HOLD維持。
+
+
+### 2026-12-12T13:00:33.108+09:00（Dot／DOT-AUD-20261212-72：P01 沖縄の9月延長・国指定終了後）
+
+- [固定計画](../data/audits/DOT-AUD-20261212-72_P01_OKINAWA_SEPTEMBER_RELEASE_PLAN.json) `7746ba46fdb49dd06a4e198fcb7790f303792176`／[原典・結果](../data/audits/DOT-AUD-20261212-72_P01_OKINAWA_SEPTEMBER_RELEASE_RESULT.json)。N=k=2（100%）、版境界2/2、矛盾・判定不能0。地方改訂固有累積22（当初21・国指定各177とは別）。[9/9国決定](https://www.mhlw.go.jp/content/10900000/000833575.pdf#page=1)は9/13適用。[9/28の国決定の記録](https://www.cas.go.jp/jp/seisaku/ful/taisakusuisin/bunkakai/dai21/gijisidai.pdf#page=95)で9/30を国指定の最終日と確認し、V7の非指定初日10/1と整合。
+- [9/14県施設表](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/379/0914yosei.pdf#page=1)は9/18～20・23・25・26等の休業を記載。[10月県独自措置](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/351/1007taishohousin.pdf#page=6)では法24条9項に切替。非認証店20時・酒類19時、認証店21時・酒類20時。国指定の終了を県要請の消滅と扱わない。[県の10/28発表](https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/241/1028tijikoment.pdf#page=1)で独自期間は10/31に終了。HOLD維持。
