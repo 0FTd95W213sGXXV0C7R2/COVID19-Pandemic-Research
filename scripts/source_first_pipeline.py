@@ -14,7 +14,11 @@ def dump(p,x):put(p,(json.dumps(x,ensure_ascii=False,indent=2)+"\n").encode())
 def acquire(c,p):
  if p.exists():
   b=p.read_bytes()
-  if sha(b)!=c["sha256"]:raise ValueError("cached original hash mismatch")
+  if c.get("sha256"):
+   if sha(b)!=c["sha256"]:raise ValueError("cached original hash mismatch")
+  elif c.get("git_blob_sha"):
+   if hashlib.sha1(("blob "+str(len(b))+"\0").encode()+b).hexdigest()!=c["git_blob_sha"]:raise ValueError("Git blob mismatch")
+  else:raise ValueError("missing original identity")
   return b,"REUSED",c["acquired_at_jst"]
  if c.get("route")!="official_direct" or not c.get("jpsre_unavailable_reason"):raise ValueError("JPSRE acquisition required")
  url=c["url"]; host=urllib.parse.urlparse(url).hostname
@@ -42,6 +46,24 @@ def run(c):
  try:
   b,mode,at=acquire(c,raw)
   result.update(source_url=c["url"],source_sha256=sha(b),acquired_at_jst=at,acquisition=mode,raw_path=c["raw"])
+  if c["format"]=="html":
+   from bs4 import BeautifulSoup
+   from lxml import html
+   s=b.decode(c["encoding"],errors="strict")
+   soup=BeautifulSoup(s,"html.parser"); tree=html.fromstring(s)
+   for term in c["expected_terms"]:
+    assert term in soup.get_text() and term in tree.text_content(),"HTML term mismatch"
+   records=[]
+   for i,table in enumerate(soup.find_all("table"),1):
+    for j,row in enumerate(table.find_all("tr"),1):
+     for k,cell in enumerate(row.find_all(["th","td"],recursive=False),1):
+      records.append(dict(table=i,row=j,column=k,raw_value=cell.get_text(),rowspan=cell.get("rowspan","1"),colspan=cell.get("colspan","1"),source_sha256=sha(b)))
+   links=[dict(kind="link",position=i,raw_value=a.get_text(),href=a["href"],source_sha256=sha(b)) for i,a in enumerate(soup.find_all("a",href=True),1)]
+   assert [x["href"] for x in links]==tree.xpath("//a[@href]/@href"),"HTML link mismatch"
+   records+=links
+   payload="".join(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n" for x in records).encode();put(out,payload)
+   result.update(technical="PASS",verification_scope="TERMS_AND_LINKS",full_cell_comparison=False,links=len(links),records=len(records),output=str(out.relative_to(ROOT)),output_sha256=sha(payload))
+   dump(audit,result);return result
   if c["format"]=="pdf":
    import pymupdf
    from pypdf import PdfReader
