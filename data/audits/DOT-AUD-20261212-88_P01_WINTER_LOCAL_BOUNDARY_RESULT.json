@@ -1,0 +1,125 @@
+{
+  "audit_id": "DOT-AUD-20261212-88",
+  "started_at_jst": "2026-12-12T22:29:47.082+09:00",
+  "checked_at_jst": "2026-12-12T22:31:18.627+09:00",
+  "plan_commit": "ddc819dc74a14e33e9cd970d6f3397ec61c4c838",
+  "plan_path": "data/audits/DOT-AUD-20261212-88_P01_WINTER_LOCAL_BOUNDARY_PLAN.json",
+  "archive_commit": "0684d270d7c19b596cfebad249865e64947ea7da",
+  "N": 4,
+  "n": 4,
+  "coverage_pct": 100,
+  "matched": 4,
+  "mismatch": 0,
+  "indeterminate": 0,
+  "unit": "one locale-specific date boundary (prior last effective date, successor first date), calendar day JST; not a normalized panel audit",
+  "checks": [
+    {
+      "area": "Osaka",
+      "last": "2021-12-23",
+      "first": "2021-12-24",
+      "result": "MATCH",
+      "evidence": [
+        "Osaka predecessor official page https://www.pref.osaka.lg.jp/o020090/kikaku/corona-kinkyuzitai/yousei20211201-.html",
+        "osaka: title, area, §§ residents and establishments, 63rd meeting",
+        "original announcement https://www.pref.osaka.lg.jp/documents/4527/yousei20211223.pdf"
+      ],
+      "meaning": "All Osaka. Article 24(9) cooperation request; separate residents’ four-person/two-hour guidance and venue rules. The original 1/31 planned end does not override archive’s 1/26 effective end before 1/27 priority measures. No general closing-time rule inferred."
+    },
+    {
+      "area": "Tokyo",
+      "last": "2022-01-10",
+      "first": "2022-01-11",
+      "result": "MATCH",
+      "evidence": [
+        "tokyo",
+        "tokyo_pdf pp.2,4",
+        "Tokyo retrospective p.55 https://www.spt.metro.tokyo.lg.jp/seisakukikaku/corona_torikumi_2306a/book.pdf#page=55"
+      ],
+      "meaning": "All Tokyo. Physical display of certification matters, four per same group/table; vaccination/test proof strongly encouraged if certified store seats five or more; noncertified/non-displaying stores request alcohol and bring-in only 11:00–21:00, not a 21:00 closing rule. These are cooperation requests, distinct from Article 24(9) sector guidelines. Planned 1/31 versus effective 1/20 distinct."
+    },
+    {
+      "area": "Okinawa",
+      "last": "2022-01-03",
+      "first": "2022-01-04",
+      "result": "MATCH",
+      "evidence": [
+        "Okinawa previous archive https://www.pref.okinawa.jp/iryokenko/covid19/1018295/1018316/1018317/index.html",
+        "okinawa",
+        "okinawa_pdf pp.1,4,6"
+      ],
+      "meaning": "Policy applies prefecture-wide from 1/4; level 2 and Article 24(9) cooperation request, not national priority designation. Residents’ dining guidance and establishment same-group/table four-person principle are separate; certified stores applying vaccine/test package have exceptions. The prior 11/25 phase’s advisory-area scope does not carry over."
+    },
+    {
+      "area": "Chiba",
+      "last": "2022-01-20",
+      "first": "2022-01-21",
+      "result": "MATCH",
+      "evidence": [
+        "chiba",
+        "chiba_pdf p.17",
+        "Chiba official retrospective printed pp.91–92 https://www.pref.chiba.lg.jp/kenfuku/kansenshou/ncov/documents/coronahonbu61.pdf#page=133"
+      ],
+      "meaning": "Countywide prior 11/25 revision of general cooperation then countywide priority measures. In initial 1/21 phase restaurant closing 21:00 for certified or confirmed, 20:00 and no alcohol for other stores; same-table four with wedding testing exception. Prior dining guidance was distance-based rather than same fixed cap. Event constraints tracked separately."
+    }
+  ],
+  "sources": {
+    "tokyo_pdf": {
+      "url": "https://www.bousai.metro.tokyo.lg.jp/_res/projects/default_project/_page_/001/020/813/20210928/20220107.pdf",
+      "bytes": 605966,
+      "sha256": "13bfac65e70fe1035d4b2b70e4c40f69e2fc89fde8ebee32de7a6cf109c16ee5",
+      "git_blob_sha": "1dfa66dd2f2d1178c0b65b045b90876955f89017"
+    },
+    "chiba_pdf": {
+      "url": "https://www.pref.chiba.lg.jp/kenfuku/kansenshou/ncov/documents/46kai-siryou.pdf",
+      "bytes": 4137173,
+      "sha256": "3fa908217703bc620dd89efe983b860b340aa8683e2c8763eac19242737a018b",
+      "git_blob_sha": "8f80fa684af4efbb2bb1368400706e1c7687a7a0"
+    },
+    "okinawa": {
+      "url": "https://www.pref.okinawa.jp/iryokenko/covid19/1018295/1018316/1018317/1018345.html",
+      "bytes": 52504,
+      "sha256": "e01a32e772b53f335726157ec91b4e944d0062d723d78386ff660897181cf918",
+      "git_blob_sha": "8f497d5d55b3cc78d45b20d94c8810f2353f2b0e",
+      "path": "data/raw/p01/prefectural_winter_2021_22/okinawa.html",
+      "readback_verified": true
+    },
+    "osaka": {
+      "url": "https://www.pref.osaka.lg.jp/o020090/kikaku/corona-kinkyuzitai/yousei20220101-.html",
+      "bytes": 24370,
+      "sha256": "e46e9b8b8ce6fc89fd3c00e40a4856bf98944ffe9bd336d9f2db9b42b8f5ce50",
+      "git_blob_sha": "07d0ed437cfa07912e7374d159532f715f4bb8a1",
+      "path": "data/raw/p01/prefectural_winter_2021_22/osaka.html",
+      "readback_verified": true
+    },
+    "chiba": {
+      "url": "https://www.pref.chiba.lg.jp/kouhou/chijishitsu/teirei/r3/220119.html",
+      "bytes": 60099,
+      "sha256": "e1c9064a59b974218603161d3466583017ba6667e8c6a7a575e0ada2b748e275",
+      "git_blob_sha": "fe65da017c15379c091705cfe56239760c64b81e",
+      "path": "data/raw/p01/prefectural_winter_2021_22/chiba.html",
+      "readback_verified": true
+    },
+    "tokyo": {
+      "url": "https://www.bousai.metro.tokyo.lg.jp/1009757/1020813.html",
+      "bytes": 35734,
+      "sha256": "35c7210754c7d78293ecbf694dfa8c54ebff2124d1a21704ad37bb07d47651af",
+      "git_blob_sha": "38b14e6a1eedfcedbf47b84d5501237aedcd86a9",
+      "path": "data/raw/p01/prefectural_winter_2021_22/tokyo.html",
+      "readback_verified": true
+    },
+    "okinawa_pdf": {
+      "url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/345/220104taisyohoshin.pdf",
+      "bytes": 795185,
+      "sha256": "1cb42a3e8632d86bf0b3bacec3f43719a0fabbd6362bfe256d85883ffd250320",
+      "git_blob_sha": "9dd086d2e1d53885822e2115fe266ab459f12477"
+    }
+  },
+  "cumulative": {
+    "local_high_risk_unique_in_DOT86_87_88": 12,
+    "national_confirmed_start": 177,
+    "national_confirmed_end": 177
+  },
+  "remaining": "Three decision PDFs downloaded and hashed locally; contents checked by page, not persisted with this report. No audit of all local versions, nor crosswalk with normalized data. Next unverified local boundaries: Okinawa 1/8→1/9, Tokyo 1/20→1/21, Osaka 1/26→1/27, Chiba transition following initial announced 2/13 endpoint. Do not recount national dates.",
+  "qa": "HOLD_UNCHANGED",
+  "analysis": "NOT_RUN"
+}
