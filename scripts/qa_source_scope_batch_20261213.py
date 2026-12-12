@@ -95,14 +95,14 @@ def r414_fullcheck():
   seen=set()
   with p.open(encoding="utf-8",newline="") as f:
    for row in csv.DictReader(f):
-    if row["cause_code"]!="TOTAL":continue
+    if (row.get("cause_code") or row.get("cause")) not in ("TOTAL","ALL"):continue
     sx=sxmap.get(row["sex"])
     if not sx:continue
-    area=row["prefecture_code"].zfill(2)+"000"
+    area=(row.get("prefecture_code") or row.get("prefecture")).zfill(2)+"000"
     k=(y,area,sx,"00100","00000","00100")
     if k in seen:duplicates_annual+=1
     seen.add(k)
-    try:raw=int(row["numeric_value"])
+    try:raw=int(row.get("numeric_value") or row.get("raw_value"))
     except (ValueError,TypeError):missing.append(str(k));continue
     v=month_values.get(k)
     if v is None:missing.append(str(k))
