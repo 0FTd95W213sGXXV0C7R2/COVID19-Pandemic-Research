@@ -1,50 +1,88 @@
-import csv,json,hashlib,subprocess,os
-from pathlib import Path
-from datetime import datetime
-from zoneinfo import ZoneInfo
-ROOT=Path(__file__).resolve().parents[1]
-os.chdir(ROOT)
-def sha(b):return hashlib.sha256(b).hexdigest()
-def remote(path):
- return subprocess.check_output(["git","show","origin/"+os.environ["GITHUB_REF_NAME"]+":"+path])
-register="data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
-ledger="data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
-rb=Path(register).read_bytes(); lb=Path(ledger).read_bytes()
+"""Evaluate full research QA and prepare reviewable, pinned register updates."""
+import csv
 import io
-rows=list(csv.DictReader(io.StringIO(rb.decode("utf-8-sig"),newline="")))
-items=json.loads(lb)["items"]
-assert len(items)==109 and len({x["id"] for x in items})==109
-assert len(rows)==109 and len({x["変数ID"] for x in rows})==109
-assert {x["変数ID"] for x in rows}=={x["id"] for x in items}
-batch=json.loads(Path("data/audits/source_first/batch.json").read_text())
-results=[]
-by_id={x["変数ID"]:x for x in rows}
-ledger_by_id={x["id"]:x for x in items}
-mapping=json.loads(Path("data/requests/r351_item_mapping.json").read_text())
-proposals=[]
-for x in batch["results"]:
- checks={}
- for field in ("raw_path","output"):
-  p=x.get(field)
-  checks[field]=bool(p and Path(p).is_file() and Path(p).read_bytes()==remote(p))
- if checks["raw_path"]:checks["raw_sha"]=sha(Path(x["raw_path"]).read_bytes())==x["source_sha256"]
- if checks["output"]:checks["output_sha"]=sha(Path(x["output"]).read_bytes())==x["output_sha256"]
- conditions={str(i):"HOLD" for i in range(1,8)}
- conditions["4"]="PASS_BOUNDED" if x.get("source_url","") and x["source_url"].startswith("https://") else "HOLD"
- conditions["5"]="PASS_BOUNDED" if x.get("acquired_at_jst") else "HOLD"
- conditions["6"]="PASS_BOUNDED" if checks["output"] else "HOLD"
- conditions["7"]="PASS_BOUNDED" if all(checks.values()) else "HOLD"
- item=mapping.get(x["id"])
- scope=x.get("bounded_scope")
- if scope and x["technical"]=="PASS" and all(checks.get(k,False) for k in ("raw_path","output","raw_sha","output_sha")):
-  item={"id":scope["item_id"],"source_sha256":x["source_sha256"],"source_url":x["source_url"],"scope":scope}
- if item:
-  assert item["id"] in by_id and item["source_sha256"]==x["source_sha256"]
-  assert item["source_url"]==x["source_url"]
-  assert x["technical"]=="PASS" and all(checks.values())
-  row=by_id[item["id"]]
-  proposals.append({"item_id":item["id"],"job":x["id"],"mapping_scope":item["scope"],"existing_status":ledger_by_id[item["id"]]["item_qa"],"expected_row_sha256":sha(json.dumps(row,ensure_ascii=False,sort_keys=True).encode()),"append_evidence":x["output"],"source_sha256":x["source_sha256"],"decision":"HOLD","apply":False})
- results.append({"job":x["id"],"item_id":item["id"] if item else None,"conditions":conditions,"checks":checks,"decision":"HOLD","reason":"No verified research-item mapping, scope or granularity; technical evidence only"})
-out={"recorded_at_jst":datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(),"register_sha256":sha(rb),"ledger_sha256":sha(lb),"items":len(items),"existing_counts":json.loads(lb)["item_qa_counts"],"results":results,"proposals":proposals,"main_register_mutated":False,"analysis":"NOT_RUN"}
-Path("data/audits/source_first/research_gate.json").write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n")
-assert all(x["decision"]=="HOLD" for x in results)
+import json
+import os
+import subprocess
+
+from source_first_evidence_r360 import PREFIX, verify
+from source_first_full_qa import evaluate
+from source_first_pipeline import ROOT, dump, now, sha
+
+REGISTER = "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+LEDGER = "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+AUDITS = "data/audits/source_first"
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT)
+
+
+def pin(revision, path, digest):
+    if not path or not digest:
+        return None
+    commit = git("log", "-1", "--format=%H", revision, "--", path).decode().strip()
+    if not commit:
+        return None
+    url = "https://github.com" + PREFIX + commit + "/" + path
+    if verify(url, digest)["status"] != "VERIFIED_BYTES":
+        return None
+    return {"url": url, "commit": commit, "sha256": digest, "path": path}
+
+
+def main():
+    revision = os.environ["SOURCE_FIRST_EXTRACT_REV"]
+    register_bytes = (ROOT / REGISTER).read_bytes()
+    ledger_bytes = (ROOT / LEDGER).read_bytes()
+    ledger = json.loads(ledger_bytes)
+    rows = {r["変数ID"]: r for r in csv.DictReader(io.StringIO(register_bytes.decode("utf-8-sig")))}
+    items = {item["id"]: item for item in ledger["items"]}
+    assert len(rows) == len(items) == 109 and rows.keys() == items.keys()
+    batch = json.loads(git("show", f"{revision}:{AUDITS}/batch.json"))
+    mapping = json.loads((ROOT / "data/requests/r351_item_mapping.json").read_bytes())
+    config = ROOT / "data/requests/source_first_full_reviews.json"
+    reviews = json.loads(config.read_bytes()) if config.is_file() else {}
+    results, proposals = [], []
+    for job in batch["results"]:
+        scope = job.get("bounded_scope")
+        mapped = mapping.get(job["id"])
+        item_id = scope["item_id"] if scope else (
+            mapped["id"] if mapped and mapped["source_sha256"] == job.get("source_sha256")
+            and mapped["source_url"] == job.get("source_url") else None
+        )
+        raw = pin(revision, job.get("raw_path"), job.get("source_sha256"))
+        output = pin(revision, job.get("output"), job.get("output_sha256"))
+        review_ref = reviews.get(job["id"])
+        review = None
+        if review_ref and verify(review_ref["url"], review_ref["sha256"])["status"] == "VERIFIED_BYTES":
+            commit, path = review_ref["url"].split(PREFIX, 1)[1].split("/", 1)
+            if subprocess.run(["git", "merge-base", "--is-ancestor", commit, revision],
+                              cwd=ROOT, check=False).returncode == 0:
+                review = json.loads(git("show", f"{commit}:{path}"))
+        checks = {"raw_path": bool(raw), "raw_sha": bool(raw), "output": bool(output),
+                  "output_sha": bool(output), "review": review is not None}
+        if review and item_id is None:
+            item_id = review["item_id"]
+        conditions = {i: False for i in range(1, 8)}
+        if item_id in items:
+            conditions = evaluate(rows[item_id], items[item_id], job, review, checks)
+        decision = "PASS" if all(conditions.values()) else "HOLD"
+        evidence = {"raw": raw, "output": output, "review": review_ref if review else None}
+        if item_id in items and job.get("technical") == "PASS" and raw and output:
+            proposals.append({
+                "item_id": item_id, "job": job["id"], "decision": decision, "apply": True,
+                "expected_row_sha256": sha(json.dumps(rows[item_id], ensure_ascii=False, sort_keys=True).encode()),
+                "conditions": conditions, "evidence": evidence,
+            })
+        results.append({"job": job["id"], "item_id": item_id, "conditions": conditions,
+                        "decision": decision, "evidence": evidence})
+    dump(ROOT / AUDITS / "research_gate.json", {
+        "recorded_at_jst": now(), "extraction_revision": revision,
+        "register_sha256": sha(register_bytes), "ledger_sha256": sha(ledger_bytes),
+        "existing_counts": ledger["item_qa_counts"], "results": results, "proposals": proposals,
+        "analysis": "NOT_RUN",
+    })
+
+
+if __name__ == "__main__":
+    main()

@@ -64,7 +64,6 @@ def prepare():
     catalog_path = "data/requests/r377_estat_catalog.json"
     catalog = read(catalog_path)
     profiles = read("data/requests/r377_source_profiles.json")["profiles"]
-    queue = read("data/audits/source_first/r368_acquisition_candidates.json")
     jobs, decisions = [], []
     for profile in profiles:
         try:
@@ -86,14 +85,9 @@ def prepare():
             decisions.append({"profile": profile, "match": match, "decision": "QUEUE_BOUNDED_SCOPE"})
         except (KeyError, ValueError) as exc:
             decisions.append({"profile": profile, "decision": "HOLD", "reason": str(exc)})
-    legacy = [
-        {"url": candidate["url"], "targets": candidate["targets"],
-         "decision": "REUSE_CONFIGURED_JOB" if candidate["existing_job_ids"] else "HOLD_SCOPE_UNPROVEN"}
-        for candidate in queue["jobs"]
-    ]
     dump(ROOT / "data/audits/source_first/r377_scope.json", {
         "recorded_at_jst": now(), "catalog_sha256": sha((ROOT / catalog_path).read_bytes()),
-        "catalog_coverage": catalog["response"]["coverage"], "candidates": legacy,
+        "catalog_coverage": catalog["response"]["coverage"],
         "profile_decisions": decisions, "generated_jobs": [job["id"] for job in jobs],
         "analysis": "NOT_RUN",
     })

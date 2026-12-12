@@ -1,35 +1,42 @@
 """Run source-first stages and publish verifiable checkpoints on the research branch."""
 import argparse
 import json
+import os
 import subprocess
 import sys
 
 from source_first_pipeline import ROOT, dump, now, put, sha
+from source_first_research_gate import LEDGER
 
 BRANCH = "research/acquisition-qa-r142"
 AUDITS = "data/audits/source_first"
 OUTPUT = "data/provisional/source_first"
 REGISTER = "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
 STATUS = "management/SOURCE_FIRST_STATUS.md"
+TESTS = ("test_source_first_r358", "test_source_first_orchestrator", "test_source_first_scope", "test_source_first_r381")
 DEPENDENCIES = {
+    **{stage: TESTS for stage in (
+        "source_first_pipeline", "source_first_jpsre_live", "source_first_xls_r372",
+        "source_first_pdf_r373", "source_first_tables_r374", "source_first_archive_r370",
+        "source_first_archive_r369", "source_first_evidence_r360",
+    )},
+    "source_first_historical_r364": ("source_first_manifest_r361",),
     "source_first_poppler_r375": ("source_first_tables_r374",),
     "source_first_research_gate": ("source_first_pipeline",),
-    "source_first_register_update": ("source_first_research_gate",),
+    "source_first_register_update": ("source_first_research_gate", "source_first_matrix_r366"),
     "source_first_adoption_gate": ("source_first_register_update",),
-    "source_first_condition_r362": ("source_first_evidence_r360",),
-    "source_first_manifest_r361": ("source_first_evidence_r360", "source_first_condition_r362"),
+    "source_first_condition_r362": ("source_first_manifest_r361",),
+    "source_first_manifest_r361": ("source_first_evidence_r360",),
     "source_first_schema_r363": ("source_first_manifest_r361",),
     "source_first_hash_r365": ("source_first_historical_r364",),
-    "source_first_matrix_r366": ("source_first_manifest_r361", "source_first_hash_r365"),
+    "source_first_matrix_r366": ("source_first_manifest_r361", "source_first_hash_r365", "source_first_condition_r362", "source_first_schema_r363"),
     "source_first_bounded_evidence": ("source_first_matrix_r366", "source_first_pipeline"),
     "source_first_jobs_r367": ("source_first_matrix_r366",),
     "source_first_candidates_r368": ("source_first_matrix_r366",),
 }
 STAGES = {
     "extract": (
-        ("test_source_first_r358", ()),
-        ("test_source_first_orchestrator", ()),
-        ("test_source_first_scope", ()),
+        *((test, ()) for test in TESTS),
         ("source_first_jpsre_live", ()),
         ("source_first_pipeline", ("data/requests/r340_pipeline.json",)),
         ("source_first_xls_r372", ()),
@@ -41,12 +48,12 @@ STAGES = {
     ),
     "assess": tuple(
         (stage, ()) for stage in (
-            "source_first_research_gate", "source_first_register_update",
-            "source_first_adoption_gate", "source_first_evidence_r360",
-            "source_first_condition_r362", "source_first_manifest_r361",
+            "source_first_research_gate", "source_first_evidence_r360",
+            "source_first_manifest_r361", "source_first_condition_r362",
             "source_first_schema_r363", "source_first_historical_r364",
             "source_first_hash_r365", "source_first_matrix_r366",
             "source_first_jobs_r367", "source_first_candidates_r368", "source_first_bounded_evidence",
+            "source_first_register_update", "source_first_adoption_gate",
         )
     ),
 }
@@ -57,7 +64,7 @@ def git(*args):
 
 
 def tracked_paths():
-    return set(git("ls-files", "-z", "--", AUDITS, OUTPUT, REGISTER, STATUS).decode().split("\0")) - {""}
+    return set(git("ls-files", "-z", "--", AUDITS, OUTPUT, REGISTER, LEDGER, STATUS).decode().split("\0")) - {""}
 
 
 def raw_paths():
@@ -79,7 +86,7 @@ def raw_paths():
 
 
 def publish(phase, include_raw=True):
-    git("add", "--", AUDITS, OUTPUT, REGISTER)
+    git("add", "--", AUDITS, OUTPUT, REGISTER, LEDGER)
     if (ROOT / STATUS).exists():
         git("add", "--", STATUS)
     paths = tracked_paths() | (raw_paths() if include_raw else set())
@@ -123,7 +130,8 @@ def write_management_status(report):
         f'記録日時 {now()}（JST）',
         f'基点コミット `{report["source_head"]}`',
         f'取得・抽出の読戻し `{readback["revision"]}`、{readback["files"]}ファイル一致',
-        "最終読戻しには、この管理ページも含まれる。実測件数はActionsログに記録。",
+        "最終読戻しの対象コミットと件数は実行記録に保存。",
+        f'外部依存の保留 {report.get("semantic_holds") or "なし"}',
         f'研究QA PASS {counts["PASS"]}件、HOLD {counts["HOLD"]}件',
         f'設定済み取得ジョブの技術HOLD {report.get("technical_holds", "集計不能")}',
         "",
@@ -135,6 +143,17 @@ def write_management_status(report):
     ]
     rows.extend(f"| `{stage}` | {code} |" for stage, code in report["stages"].items())
     put(ROOT / STATUS, ("\n".join(rows) + "\n").encode())
+
+
+def failed_dependencies(stage, completed):
+    return [name for name in DEPENDENCIES.get(stage, ()) if completed.get(name) != 0]
+
+
+def semantic_holds(stages):
+    if stages.get("source_first_jpsre_live") != 0:
+        return {"jpsre": "HOLD_PROBE_NOT_COMPLETED"}
+    probe = json.loads((ROOT / AUDITS / "r377_jpsre_actions.json").read_bytes())
+    return {"jpsre": probe["status"]} if probe["status"].startswith("HOLD") else {}
 
 
 def main():
@@ -152,7 +171,7 @@ def main():
     report_path = ROOT / AUDITS / "orchestration.json"
     for phase, stages in STAGES.items():
         for stage, stage_args in stages:
-            failed = [name for name in DEPENDENCIES.get(stage, ()) if report["stages"].get(name) != 0]
+            failed = failed_dependencies(stage, report["stages"])
             if failed:
                 report["stages"][stage] = 125
                 report.setdefault("blocked_stages", {})[stage] = failed
@@ -166,11 +185,20 @@ def main():
             report["stages"]["intentional_failure"] = 97
         dump(report_path, report)
         if phase == "assess":
+            report["semantic_holds"] = semantic_holds(report["stages"])
+            dump(report_path, report)
             write_management_status(report)
         revision, count = publish(phase, include_raw=(report["stages"]["source_first_pipeline"] == 0))
         print(f"{phase}: remote verified {count} files at {revision}", flush=True)
         if phase == "extract":
             report["extraction_readback"] = {"revision": revision, "files": count}
+            os.environ["SOURCE_FIRST_EXTRACT_REV"] = revision
+            if args.inject_failure:
+                return 97
+        else:
+            report["final_readback"] = {"revision": revision, "files": count}
+            dump(report_path, report)
+            publish("readback receipt", include_raw=False)
     return int(any(report["stages"].values()) or report.get("technical_holds", 0) > 0)
 
 

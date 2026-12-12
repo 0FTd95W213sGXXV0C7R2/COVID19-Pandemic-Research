@@ -1,58 +1,103 @@
-import csv,io,json,hashlib,copy,os,subprocess
-from pathlib import Path
-from datetime import datetime
-from zoneinfo import ZoneInfo
-ROOT=Path(__file__).resolve().parents[1]
-def digest(row):return hashlib.sha256(json.dumps(row,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
-def apply(rows,proposals):
- result=copy.deepcopy(rows)
- by_id={r["変数ID"]:r for r in result}
- by_id_original={r["変数ID"]:r for r in rows}
- groups={}
- for p in proposals:groups.setdefault(p["item_id"],[]).append(p)
- for key,ps in groups.items():
-  row=by_id[key]
-  if any(digest(row)!=p["expected_row_sha256"] for p in ps):raise ValueError("concurrent row modification: "+key)
-  for p in ps:
-   assert p["decision"]=="HOLD" and p["existing_status"]=="HOLD"
-   assert p["append_evidence"].startswith("data/provisional/source_first/")
-   link="https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/"+p["append_evidence"]
-   links=row["GitHub証拠リンク"].split("；")
-   if link not in links:row["GitHub証拠リンク"]="；".join([*links,link])
-  if row["GitHub証拠リンク"]!=by_id_original[key]["GitHub証拠リンク"]:row["台帳更新日時（JST）"]=datetime.now(ZoneInfo("Asia/Tokyo")).isoformat()
- return result
+"""Apply pinned evidence proposals and promote only complete research QA."""
+import copy
+import csv
+import io
+import json
+import os
+from collections import Counter
+
+from source_first_evidence_r360 import PREFIX, verify
+from source_first_pipeline import ROOT, dump, now, put, sha
+from source_first_research_gate import AUDITS, LEDGER, REGISTER, git
+
+
+def digest(row):
+    return sha(json.dumps(row, ensure_ascii=False, sort_keys=True).encode())
+
+
+def apply(rows, proposals, ledger):
+    updated = copy.deepcopy(rows)
+    new_ledger = copy.deepcopy(ledger)
+    originals = {r["変数ID"]: r for r in rows}
+    by_id = {r["変数ID"]: r for r in updated}
+    items = {item["id"]: item for item in new_ledger["items"]}
+    for proposal in proposals:
+        if proposal.get("apply") is not True:
+            continue
+        item_id = proposal["item_id"]
+        if digest(originals[item_id]) != proposal["expected_row_sha256"]:
+            raise ValueError("concurrent row modification: " + item_id)
+        evidence = proposal["evidence"]
+        for key in ("raw", "output", "review"):
+            ref = evidence.get(key)
+            if ref is None and key == "review" and proposal["decision"] == "HOLD":
+                continue
+            if not ref or verify(ref["url"], ref["sha256"])["status"] != "VERIFIED_BYTES":
+                raise ValueError("evidence must be pinned and hash verified")
+        row = by_id[item_id]
+        output = evidence["output"]["url"]
+        links = row["GitHub証拠リンク"].split("；")
+        branch_link = "https://github.com" + PREFIX + "research/acquisition-qa-r142/" + evidence["output"]["path"]
+        if branch_link in links or output not in links:
+            row["GitHub証拠リンク"] = "；".join(dict.fromkeys(
+                [output if link == branch_link else link for link in links if link] + [output]
+            ))
+            row["台帳更新日時（JST）"] = now()
+        if proposal["decision"] == "PASS":
+            conditions = proposal["conditions"]
+            if set(map(str, conditions)) != set("1234567") or not all(v is True for v in conditions.values()):
+                raise ValueError("all seven research conditions are required")
+            item = items[item_id]
+            if item["item_qa"] != "PASS":
+                item["item_qa"] = "PASS"
+                for condition in item["conditions"]:
+                    condition.update(status="PASS", reason="全範囲の審査証拠、原本、正規化データの固定版と照合済み。")
+                item["source_first_verified_evidence"] = evidence
+    if new_ledger != ledger:
+        new_ledger["recorded_at_jst"] = now()
+        new_ledger["item_qa_counts"] = dict(Counter(item["item_qa"] for item in items.values()))
+        for status in ("PASS", "HOLD"):
+            new_ledger["item_qa_counts"].setdefault(status, 0)
+    return updated, new_ledger
+
+
 def main():
- path=ROOT/"data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
- raw=path.read_bytes()
- reader=csv.DictReader(io.StringIO(raw.decode("utf-8-sig"),newline=""));rows=list(reader)
- gate=json.loads((ROOT/"data/audits/source_first/research_gate.json").read_text())
- assert hashlib.sha256(raw).hexdigest()==gate["register_sha256"]
- ps=gate["proposals"];assert ps
- updated=apply(rows,ps)
- updated_by_id={row["変数ID"]:row for row in updated}
- repeated=[{**p,"expected_row_sha256":digest(updated_by_id[p["item_id"]])} for p in ps]
- assert apply(updated,repeated)==updated,"evidence links must be idempotent"
- changed=[a["変数ID"] for a,b in zip(rows,updated) if a!=b]
- assert set(changed)<={p["item_id"] for p in ps}
- for a,b in zip(rows,updated):
-  assert all(a[k]==b[k] for k in a if k not in ("GitHub証拠リンク","台帳更新日時（JST）"))
- conflict=copy.deepcopy(rows)
- next(x for x in conflict if x["変数ID"]==ps[0]["item_id"])["備考"]+=" concurrent test"
- try:apply(conflict,ps)
- except ValueError:blocked=True
- else:blocked=False
- assert blocked
- out=ROOT/"data/audits/source_first/register_update_preview.csv"
- with out.open("w",encoding="utf-8",newline="") as f:
-  writer=csv.DictWriter(f,fieldnames=reader.fieldnames,quoting=csv.QUOTE_ALL);writer.writeheader();writer.writerows(updated)
- assert path.read_bytes()==raw
- commit_mode=os.environ.get("SOURCE_FIRST_APPLY")=="1"
- if commit_mode:
-  rel=str(path.relative_to(ROOT))
-  remote=subprocess.check_output(["git","show","origin/"+os.environ["GITHUB_REF_NAME"]+":"+rel],cwd=ROOT)
-  assert remote==raw,"remote register changed"
-  if changed:
-   temp=path.with_suffix(".tmp");temp.write_bytes(out.read_bytes());os.replace(temp,path)
-   assert path.read_bytes()==out.read_bytes()
- (out.parent/"register_update_test.json").write_text(json.dumps({"recorded_at_jst":datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(),"repeat_idempotent":True,"changed_ids":changed,"proposals":len(ps),"conflict_rejected":blocked,"main_register_mutated":bool(commit_mode and changed),"analysis":"NOT_RUN"},ensure_ascii=False,indent=2))
-if __name__=="__main__":main()
+    raw = (ROOT / REGISTER).read_bytes()
+    ledger_raw = (ROOT / LEDGER).read_bytes()
+    gate = json.loads((ROOT / AUDITS / "research_gate.json").read_bytes())
+    if sha(raw) != gate["register_sha256"] or sha(ledger_raw) != gate["ledger_sha256"]:
+        raise ValueError("register or ledger changed after QA")
+    reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline=""))
+    rows, ledger = list(reader), json.loads(ledger_raw)
+    proposals = gate["proposals"]
+    updated, new_ledger = apply(rows, proposals, ledger)
+    by_id = {row["変数ID"]: row for row in updated}
+    repeated = [{**p, "expected_row_sha256": digest(by_id[p["item_id"]])} for p in proposals]
+    if apply(updated, repeated, new_ledger) != (updated, new_ledger):
+        raise ValueError("register replay is not idempotent")
+    preview = io.StringIO(newline="")
+    writer = csv.DictWriter(preview, fieldnames=reader.fieldnames, quoting=csv.QUOTE_ALL)
+    writer.writeheader()
+    writer.writerows(updated)
+    content = preview.getvalue().encode()
+    put(ROOT / AUDITS / "register_update_preview.csv", content)
+    commit_mode = os.environ.get("SOURCE_FIRST_APPLY") == "1"
+    if commit_mode:
+        revision = gate["extraction_revision"]
+        for path, expected in ((REGISTER, raw), (LEDGER, ledger_raw)):
+            if git("show", f"{revision}:{path}") != expected:
+                raise ValueError("register changed since extraction readback")
+        if updated != rows:
+            put(ROOT / REGISTER, content)
+        if new_ledger != ledger:
+            dump(ROOT / LEDGER, new_ledger)
+    dump(ROOT / AUDITS / "register_update_test.json", {
+        "recorded_at_jst": now(), "repeat_idempotent": True,
+        "changed_ids": [a["変数ID"] for a, b in zip(rows, updated) if a != b],
+        "proposals": len(proposals), "main_register_mutated": commit_mode and updated != rows,
+        "qa_ledger_mutated": commit_mode and new_ledger != ledger, "analysis": "NOT_RUN",
+    })
+
+
+if __name__ == "__main__":
+    main()

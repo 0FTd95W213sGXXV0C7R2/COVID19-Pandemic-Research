@@ -1,4 +1,6 @@
 import csv,io,json,hashlib,re,time,urllib.request,urllib.parse
+import http.client
+import os
 from tempfile import NamedTemporaryFile
 from pathlib import Path
 from datetime import datetime
@@ -12,7 +14,7 @@ def put(p,b):
  with NamedTemporaryFile(dir=p.parent,delete=False) as f:
   t=Path(f.name)
   try:
-   f.write(b);f.close();t.replace(p)
+   f.write(b);f.flush();os.fsync(f.fileno());f.close();t.replace(p)
   finally:
    t.unlink(missing_ok=True)
  assert p.read_bytes()==b
@@ -37,10 +39,13 @@ def acquire(c,p):
   else:put(p,b)
   return b,"JPSRE_RECEIPT_VERIFIED",c["acquired_at_jst"]
  receipt=p.with_suffix(p.suffix+".acquisition.json")
+ staged=p.with_suffix(p.suffix+".pending")
  if receipt.exists():
   meta=json.loads(receipt.read_text())
-  if meta["url"]!=c["url"] or not p.exists() or sha(p.read_bytes())!=meta["sha256"]:raise ValueError("checkpoint integrity failure")
+  saved=p if p.exists() else staged
+  if meta["url"]!=c["url"] or not saved.exists() or sha(saved.read_bytes())!=meta["sha256"] or saved.stat().st_size!=meta["bytes"]:raise ValueError("checkpoint integrity failure")
   if c.get("sha256") and c["sha256"]!=meta["sha256"]:raise ValueError("checkpoint version mismatch")
+  if saved==staged:staged.replace(p)
   return p.read_bytes(),"RESUMED",meta["acquired_at_jst"]
  if p.exists():
   b=p.read_bytes()
@@ -62,9 +67,15 @@ def acquire(c,p):
   try:
    with urllib.request.build_opener(Redirect()).open(urllib.request.Request(url,headers={"User-Agent":"Research source archive/1.0"}),timeout=30) as f:
     b=f.read(30_000_001)
+    length=f.headers.get("Content-Length")
+    if isinstance(length,str) and len(b)!=int(length):raise http.client.IncompleteRead(b)
    if not b or len(b)>30_000_000 or (c.get("sha256") and sha(b)!=c["sha256"]):raise ValueError("source size or version mismatch")
-   at=now();put(p,b);dump(receipt,{"url":url,"sha256":sha(b),"acquired_at_jst":at,"bytes":len(b),"route":"official_direct"});return b,"DOWNLOADED",at
-  except (OSError,TimeoutError):
+   at=now()
+   put(staged,b)
+   dump(receipt,{"url":url,"sha256":sha(b),"acquired_at_jst":at,"bytes":len(b),"route":"official_direct"})
+   staged.replace(p)
+   return b,"DOWNLOADED",at
+  except (OSError,http.client.IncompleteRead):
    if n==2:raise
    time.sleep(2**n)
 def run(c):
