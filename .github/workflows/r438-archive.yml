@@ -15,7 +15,8 @@ jobs:
       - run: |
           git config user.name research-audit
           git config user.email research-audit@users.noreply.github.com
-          git add data/raw/research/r438 data/audits/R438_ORIGINAL_ARCHIVE.json
+          git add data/audits/R438_ORIGINAL_ARCHIVE.json
+          if find data/raw/research/r438 -type f | grep -q .; then git add -f data/raw/research/r438; fi
           git commit -m "R438 source archive results"
           git pull --rebase
           git push
