@@ -1096,3 +1096,7 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 
 ### R437（2026-12-13T00:50:28.523+09:00）医療アクセス・権利制限
 [監査](../data/audits/R437_CHATGPT_ACCESS_RIGHTS_CHECK.json)：JACSIS 7747人の受診回避等4割合・疾患別OR5組を原著抄録確認。厚労省2020-05-29版FAQの就業制限・入院勧告根拠を確認。差別論文CAPTCHA。B03-9/A02-14/X01-13/B02-11/B02-9 HOLD。原本保存・独立SHA未完了、新規PASS0、分析未実施。
+
+### Issue #21 Codex 研究QA中間結果（2026-12-13 01:35 JST）
+
+比較元 `6a530acac7988d2d6172ed1d657223b9328211a5`。新規公式原本4件を取得して独立HTTP SHA-256照合。6項目で部分QA、43項目の追加取得・照合は未実行。49件のHOLD提案と既存PASS18を維持。[中間結果・再現手順・残件](CODEX_BATCH_RESULTS_20261213.md)。
