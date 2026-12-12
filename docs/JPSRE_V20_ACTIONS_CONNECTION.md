@@ -10,7 +10,7 @@
 
 ## 採用候補：GitHub OIDC短命トークン
 - [サーバー候補](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/tree/d3ea1e30469ddd4233e68907df27d62a64257d255deb66492c243104969f1c78) は保存済み本番配備ソースのハッシュに一致する 7500455dded529e5465c504bf6194b61c7d9cca15da11b5846e26a87037502f1 を基点とする。既存OAuth・内部キーを置換しない。既定OFF。操作用資格情報、利用者ジョブ、所有者原本にはアクセスなし。
-- [再利用ワークフロー](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/1b5357f453be12609e30761a2d7317f3061dce36/.github/workflows/jpsre-v20-oidc-probe.yml) は完全SHA 1b5357f453be12609e30761a2d7317f3061dce36 に固定。入力・外部Action・checkoutなし。トークンを出力、成果物、ログ、Gitコミットに保存しない。到達先は固定HTTPS、リダイレクト拒否、サイズとタイムアウトに上限。親のジョブは id-token: write のみ、既存処理ジョブへは渡さない。
+- [再利用ワークフロー](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/14b8d202fb6e14d3df0bf7c4138cbb771d6ce272/.github/workflows/jpsre-v20-oidc-probe.yml) は完全SHA 14b8d202fb6e14d3df0bf7c4138cbb771d6ce272 に固定。入力・外部Action・checkoutなし。トークンを出力、成果物、ログ、Gitコミットに保存しない。到達先は固定HTTPS、リダイレクト拒否、サイズとタイムアウトに上限。親のジョブは id-token: write のみ、既存処理ジョブへは渡さない。
 - issuer https://token.actions.githubusercontent.com、専用aud https://jpsre-v20-chatgpt.vercel.app/api/mcp-v20#covid-research-catalog。サーバーで署名、有効期間、正確なaud、リポジトリ／所有者数値ID、研究ブランチ、呼出元ファイル、再利用ファイルのSHA、イベント、GitHub-hosted runner を照合。GitHub ActionsのOIDC IDトークンであり、Clerkユーザーではない。根拠：[GitHub OIDC claims](https://docs.github.com/en/actions/reference/security/oidc)、[Clerk machine authentication](https://clerk.com/docs/guides/development/machine-auth/overview)。
 - 初回の権限は initialize / tools/list と、search_official_files の statsCode=00450061、surveyYears=2025、limit=1 の固定1要求のみ。データ保存・回収・他の統計表・ジョブ登録／再開・読み戻しは拒否。カタログが通っても全自動取得は合格ではない。
 
@@ -35,3 +35,8 @@ Node 24の隔離環境で、公開本番配備ソースと候補を同一条件�
 - [比較試験証拠](../data/audits/DOT_JPSRE_ACTIONS_NODE22_PREVIEW_GATE_20261212.json)（SHA-256 `e904f91ec65733f7ed7ca3d5448478963228ab7581944f75c54bd9d1656b6266`）。配備アーカイブが指定する Node 22.x で基準26 PASS / 2 FAIL / 2 SKIP、候補45 PASS / 2 FAIL / 2 SKIP。OIDC固有19/19。既存失敗の一つは隔離パーサーが動かない環境での `PARSER_ISOLATION_UNAVAILABLE`。隔離を緩めず再試験する。もう一つは一覧件数47対48。別コピーで件数だけ調整した診断では同テストの残りの検証は通過したが、正式試験は失敗のまま。プロジェクト設定の既定26.xと配備アーカイブの22.xは別で、本番の実行バージョンは未確認。
 - [Vercel公式 Trusted Sources](https://vercel.com/docs/deployment-protection/methods-to-bypass-deployment-protection/trusted-sources) は GitHub Actions の短命 OIDC をエッジで検証する正式機能。ただし承認は環境単位で、更新時は既存の設定マップを置換する。接続先の設定応答には既存ルールが含まれず、有無は未確認。今回の接続整備では設定変更・配備・Actions起動なし。
 - 次回の実環境受入は、既存の保護と許可範囲を確認した上で、固定したプレビューのホスト、専用の `aud`、数値リポジトリ／所有者ID、呼出元・SHA固定再利用ワークフロー・refで照合する。エッジ認証とアプリ認証は別に判定する。接続後も既存OAuth、他ホスト／別ワークフローの拒否、読取以外の拒否、ロールバックを検証する。実行済みのR382ではプローブがSKIPのため、実トークンの受入・取得権限は未確認。既存の保護・費用・研究HOLDは変更しない。
+
+## 認証不成立を成功にしない（2026-12-12T21:00:20+09:00 JST）
+
+- [再現・回帰試験](../data/audits/DOT_JPSRE_OIDC_PROBE_FAIL_CLOSED_20261212.json)（SHA-256 `7ceda8d607857d8c31f10dba2afce7f6a37fd6ef96ce2c7d95b06b684325d851`）。旧プローブはHOLD文字列を出しても終了コード0だった。新プローブは `AUTHENTICATED_CATALOG_READ` のみ0、HOLDはステータスを保存して1。GitHub Actionsの通常処理・回復系はこのプローブに依存させず、既定OFFを維持。
+- 実環境では、同一実行の **プローブジョブの成功と `AUTHENTICATED_CATALOG_READ` の両方** を確認する。親ワークフローの成功、プローブSKIP、HOLDは受入不可。新しい固定SHAを使用し、JPSRE側に古いSHAを設定しない。16件の合成試験は実トークン・原本権限・研究PASSの証明ではない。

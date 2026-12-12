@@ -1,0 +1,144 @@
+{
+  "recordedAtJST": "2026-12-12T21:00:20+09:00",
+  "base": "bb76036e72852af239eee0acdea7c1fe04e8e0f5",
+  "oldWorkflowPin": "1b5357f453be12609e30761a2d7317f3061dce36",
+  "newWorkflowPin": "14b8d202fb6e14d3df0bf7c4138cbb771d6ce272",
+  "workflowSha256": "s",
+  "testSha256": "e",
+  "rawMockTestSummarySha256": "r",
+  "callerSha256": "dac1a651c4d2c033dcda08ce1cc36748dcb95877fa7dfb2375b6618ea99ee483",
+  "before": {
+    "reproducedCase": "issuer_spoof",
+    "exitCode": 0,
+    "status": "HOLD_OIDC_UNAVAILABLE"
+  },
+  "after": {
+    "mode": "offline mock transport, synthetic credentials only",
+    "passed": 16,
+    "cases": [
+      {
+        "case": "ok",
+        "status": "AUTHENTICATED_CATALOG_READ",
+        "httpCalls": 4,
+        "exitCode": 0,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "issuer_spoof",
+        "status": "HOLD_OIDC_UNAVAILABLE",
+        "httpCalls": 0,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "missing_env",
+        "status": "HOLD_OIDC_UNAVAILABLE",
+        "httpCalls": 0,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "issuer_missing_value",
+        "status": "HOLD_OIDC_UNAVAILABLE",
+        "httpCalls": 1,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "issuer_wrong_type",
+        "status": "HOLD_OIDC_UNAVAILABLE",
+        "httpCalls": 1,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "issuer_bad_token",
+        "status": "HOLD_OIDC_UNAVAILABLE",
+        "httpCalls": 1,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "non_object",
+        "status": "HOLD_PROBE_RESPONSE",
+        "httpCalls": 2,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "empty_content",
+        "status": "HOLD_PROBE_RESPONSE",
+        "httpCalls": 4,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "redirect",
+        "status": "HOLD_HTTP_302",
+        "httpCalls": 2,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "unauthorized",
+        "status": "HOLD_HTTP_401",
+        "httpCalls": 2,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "quota",
+        "status": "HOLD_HTTP_429",
+        "httpCalls": 2,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "html",
+        "status": "HOLD_PROBE_RESPONSE",
+        "httpCalls": 2,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "oversize",
+        "status": "HOLD_PROBE_RESPONSE",
+        "httpCalls": 2,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "wrong_id",
+        "status": "HOLD_PROBE_RESPONSE",
+        "httpCalls": 2,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "overprivilege",
+        "status": "HOLD_PROBE_RESPONSE",
+        "httpCalls": 3,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "no_catalog",
+        "status": "HOLD_PROBE_RESPONSE",
+        "httpCalls": 4,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      }
+    ]
+  },
+  "callerChecks": {
+    "sameTriggers": true,
+    "stillDefaultOff": true,
+    "probeJobTokenOnly": true,
+    "unrelatedRunIndependent": true
+  },
+  "liveActionsProbe": "NOT_STARTED",
+  "productionOrPermissionChanges": false,
+  "credentialUse": "none",
+  "researchEvaluationChanged": false,
+  "resume": "Use the new immutable pin for both acceptance gates; verify existing protected preview path and available budget before a single live read-only probe."
+}

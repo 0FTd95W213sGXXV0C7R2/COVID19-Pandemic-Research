@@ -1835,3 +1835,7 @@ R388監査 ../data/audits/R388_EXECUTION_ACCEPTANCE.json。5再利用候補を�
 
 ### 2026-12-12T20:36:17.083+09:00 R391 scope review
 [Scope review](../data/audits/R391_BATCH_SCOPE_REVIEW.json): 22 catalog candidates across 9 items mapped to existing ledger scope and remaining conditions. No acquisition or code changes; QA PASS18/HOLD91, analysis none. Resume Codex from R390/R391 after usage limit recovery.
+
+### 2026-12-12T21:00:20+09:00 JST Dot：JPSRE接続診断の誤成功を修正
+
+[回帰証拠](../data/audits/DOT_JPSRE_OIDC_PROBE_FAIL_CLOSED_20261212.json)。旧候補は認証HOLDでも終了コード0だった。読み取り成功のみ0、HOLDは1に変更し、合成16件を検証。既定OFF・通常研究処理は変更なし。新しい固定SHA `14b8d202fb6e14d3df0bf7c4138cbb771d6ce272` を両側で揃え、既存保護・枠を確認後に実トークン1回で受入。未配備、未起動、研究判定不変。
