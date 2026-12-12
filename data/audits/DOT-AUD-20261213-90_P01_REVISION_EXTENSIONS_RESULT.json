@@ -1,0 +1,142 @@
+{
+  "id": "DOT-AUD-20261213-90",
+  "started_jst": "2026-12-13T00:31:13.616+09:00",
+  "finished_jst": "2026-12-13T00:32:56.906+09:00",
+  "plan_commit": "9d5a5c43c58200723631eb148adf6b96b64871ac",
+  "archive_commit": "fa5cb70e16b6f53a4b82871d73f9e22d000a0e77",
+  "N": 4,
+  "n": 4,
+  "percent": 100,
+  "matched": 3,
+  "discrepancy": 1,
+  "indeterminate": 0,
+  "unit": "fixed local policy version or extension dates, JST calendar. The discrepancy is date type in the hypothesis, not an established V7 series error.",
+  "checks": [
+    {
+      "target": "Okinawa 2022-01-12 revision",
+      "result": "MATCH",
+      "sources": [
+        "okinawa_0112",
+        "okinawa_0112_decision p.6",
+        "initial PDF archived by DOT89 at a8b8cc7788f9f7394e05a96091dcaa3d6707a452"
+      ],
+      "finding": "1/12 revised version adds certified venue option of 05:00–20:00, no alcohol including bring-in, alongside 05:00–21:00 with alcohol 11:00–20:00; first version had only the latter specified for certified venues. Non-certified 05:00–20:00 with no alcohol. Revised document labels 1/9–1/31 as policy period. Publication/version date is not proof of retroactive enforcement or earlier use of the new option."
+    },
+    {
+      "target": "Okinawa 2022-01-27 extension decision",
+      "result": "DATE_TYPE_DISCREPANCY",
+      "sources": [
+        "okinawa_governor p.1",
+        "okinawa_0127",
+        "okinawa_0127_decision pp.1,6"
+      ],
+      "finding": "National decision 1/25; Okinawa plan revision 1/27; 1/9–1/31 rolls onward without interruption through 2/20 (new covered days 2/1 onward). Do not use 1/27 as national decision date or a fresh intervention. Restaurant hour/alcohol options continued. Page 6 locates four-per-table under Article 24(9) in 1/27 version, whereas 1/12 described it in Article 31-6(1) block. 1/27 wording rules out both vaccination/test package and universal-test relaxation; care assistance exception remains."
+    },
+    {
+      "target": "Tokyo 2022-02-14 first extension",
+      "result": "MATCH",
+      "sources": [
+        "tokyo FAQ §2 Q1–Q3",
+        "https://www.bousai.metro.tokyo.lg.jp/1009757/1021009.html",
+        "https://www.bousai.metro.tokyo.lg.jp/_res/projects/default_project/_page_/001/021/007/70/20220210.pdf#page=5"
+      ],
+      "finding": "2/10 decision; 2/14 00:00–3/6 24:00, all Tokyo. Continued certified display 21:00 with alcohol 11:00–20:00 or 20:00 and no alcohol; other venues 20:00 and no alcohol. Table rule and certified all-negative-test exception separate from operating hours; events separate."
+    },
+    {
+      "target": "Chiba 2022-03-07 second extension",
+      "result": "MATCH",
+      "sources": [
+        "chiba governor remarks and Q&A",
+        "https://www.pref.chiba.lg.jp/kouhou/net-tv/kfk/kenfuku/040304mes-chiji.html",
+        "https://www.pref.chiba.lg.jp/zaisei/zaisei-gaiyou/documents/r4rinnjikouhukin.pdf#page=2"
+      ],
+      "finding": "3/4 extension decision, 3/7–3/21 statewide, no break; governor explicitly states restaurant requests unchanged. Continue prior certified/confirmed 21:00 vs other 20:00 and alcohol cessation for others; consumer four-person/table appeal separate. Fiscal document tranche 17 independently anchors effective interval."
+    }
+  ],
+  "sources": {
+    "tokyo": {
+      "url": "https://www.bousai.metro.tokyo.lg.jp/1009757/1021011.html",
+      "bytes": 47224,
+      "sha256": "f9761cabc55ef54a358dd30e6041b489516fa1545c01d6768de9f3c449be62eb",
+      "git_blob_sha": "e8234168587c828f9cf9c1e29e8e86b67053bd33",
+      "path": "data/raw/p01/prefectural_priority_revisions_2022/tokyo.html",
+      "readback_verified": true
+    },
+    "chiba": {
+      "url": "https://www.pref.chiba.lg.jp/kouhou/chijishitsu/teirei/r3/220304.html",
+      "bytes": 45766,
+      "sha256": "ce5bda85280f6db5ad24d8531396d9133acd05dad3d3043e83d3183a42392cd2",
+      "git_blob_sha": "bcfd48f4f189d7c828593bfe7a6ac8607bddfe6c",
+      "path": "data/raw/p01/prefectural_priority_revisions_2022/chiba.html",
+      "readback_verified": true
+    },
+    "okinawa_0127": {
+      "url": "https://www.pref.okinawa.jp/iryokenko/covid19/1018295/1018316/1018317/1018342.html",
+      "bytes": 53867,
+      "sha256": "2a2c7f8488449d53970f2aeebf31bc088cadf762882ecba008c31512232fb8db",
+      "git_blob_sha": "89be815a5a58b204dde9c8c0841ab9f12ba48115",
+      "path": "data/raw/p01/prefectural_priority_revisions_2022/okinawa_0127.html",
+      "readback_verified": true
+    },
+    "okinawa_governor": {
+      "url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/241/0127tijikoment.pdf",
+      "bytes": 115368,
+      "sha256": "804eb49b48dfd1db7a951ba70769b04d5fb75e1f4d0729d601f1eac31f95d3e4",
+      "git_blob_sha": "c3066b04ca5acb3b637822b1747ec7268997ea8e",
+      "path": "data/raw/p01/prefectural_priority_revisions_2022/okinawa_governor.pdf",
+      "readback_verified": true
+    },
+    "okinawa_0112": {
+      "url": "https://www.pref.okinawa.jp/iryokenko/covid19/1018295/1018316/1018317/1018343.html",
+      "bytes": 53243,
+      "sha256": "e7c9fd68afa1ae661b2e9c485a120d72cd1767641548c340995fb7a1a8060fe6",
+      "git_blob_sha": "8ba13fba3af03475e5f9bc118d841eb60756725a",
+      "path": "data/raw/p01/prefectural_priority_revisions_2022/okinawa_0112.html",
+      "readback_verified": true
+    }
+  },
+  "locally_examined_not_archived": {
+    "okinawa_0112_decision": {
+      "url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/343/220112taishohoshin.pdf",
+      "bytes": 622523,
+      "sha256": "cb3f5a183f0aad0d39724c52c16373ae1654d1bef95fce624daa63f562241ed3"
+    },
+    "okinawa_0127_decision": {
+      "url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/342/220127taisyohoshin.pdf",
+      "bytes": 624329,
+      "sha256": "4c7f860ba30bf34fef7acc0dffa7e9539b87be5d3a61bbc632d865f127fd0842"
+    }
+  },
+  "r428_independent_followup": {
+    "final_r428_commit": "71986a4e6c2a7bc6cd0003d5b868b8e71a9b1ea8",
+    "earlier_commit": "b134c8bda2dac433bd0c27a010ca207a290068a3",
+    "r265_jsonl": {
+      "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl": {
+        "sha256": "2235818aeda9ab75e948f87c26251bf74014735fbf4ef50bf34ab90704e99217",
+        "bytes": 86422,
+        "records": 109,
+        "git_blob": "8ede873aca1a124ffde6db667370760f2dfe0c98",
+        "blob_matches_connector": true,
+        "matches_r428_final": true
+      },
+      "data/audits/R265_P01_20_POLICY_INTERVAL_POPULATION_177_JOIN_WITNESS.jsonl": {
+        "sha256": "2dec0e3d418d2c0bc954d47f08e91417177d71ebb8c9ddcb62fba4d20e0504bc",
+        "bytes": 98518,
+        "records": 177,
+        "git_blob": "d1fb8598e80929d54712d3e76e32384206c5789b",
+        "blob_matches_connector": true,
+        "matches_r428_final": true
+      }
+    },
+    "scope": "GitHub bytes, hashes and JSONL record counts only. Both paths exist; final R428 says 435/435. Earlier progress note 433/435 should not drive reacquisition. Not independent value or population-denominator QA."
+  },
+  "cumulative": {
+    "local": 20,
+    "national_start": 177,
+    "national_end": 177
+  },
+  "next": "Audit local unwind without duplicating national: Okinawa 2/3 revision and 2/20→21; Tokyo and Chiba 3/21→22 successors. Okinawa exact retroactive admin treatment after 1/12 remains unproven.",
+  "qa": "UNCHANGED",
+  "adoption": "UNCHANGED",
+  "analysis": "NOT_RUN"
+}
