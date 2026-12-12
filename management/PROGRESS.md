@@ -947,3 +947,7 @@ R369 48960526908 and R370 48960612714 success; saved CSV 53753 and XLSX 49045+43
 
 ### 2026-12-12T19:02:23.150+09:00 R372
 R371 run 48960831990 in progress at check; handoff recovered. R372 H04-9 BIFF xlrd vs LibreOffice conversion/openpyxl, nonempty typed values and extra coordinates, original SHA verified; formula and blank certification excluded. Triggered, outcome pending. No new download, QA promotion or analysis.
+
+
+### 2026-12-12T19:04:00.401+09:00 R373
+R371 normal regression 48960831990 success; forced failure outstanding. R372 48960945802 in progress. R373 compares numeric words and overlapping bounding boxes via MuPDF/pdfplumber on two archived PDFs; not table-cell certification, HOLD retained. Triggered, results pending. No new downloads or analysis.
