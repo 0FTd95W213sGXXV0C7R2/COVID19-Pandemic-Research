@@ -40,7 +40,8 @@ jobs:
           SOURCE_FIRST_APPLY=1 python scripts/source_first_register_update.py
           python scripts/source_first_adoption_gate.py
           python scripts/source_first_evidence_r360.py
-          git add data/audits/source_first/r360_evidence.json
+          python scripts/source_first_manifest_r361.py
+          git add data/audits/source_first/r360_evidence.json data/audits/source_first/r361_evidence_manifest.json
           git add data/audits/source_first/adoption_gate.json
           git add data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv
           git add data/audits/source_first/research_gate.json data/audits/source_first/register_update_preview.csv data/audits/source_first/register_update_test.json
