@@ -899,3 +899,7 @@ R358 48958873776 success、18/18。通常統合ワークフローの前段に必
 
 ### 2026-12-12T18:42:43.843+09:00 R360
 R359 Actions 48959027344 success。R360 immutable Git blob evidence audit integrated; six checks and 109-item scan triggered. Expected per-item evidence hash manifest and authenticated approval absent; all evidence decisions HOLD, no formal adoption or analysis. Next: verify run and build condition-specific evidence manifest. Research QA unchanged.
+
+
+### 2026-12-12T18:44:02.759+09:00 R361
+R360 Actions 48959181416 success, six checks and 109-item scan saved. R361 763 condition candidate manifest from ledger evidence, immutable snapshot and observed SHA; no condition-specific validated mapping or independent expected hash yet. Integrated run triggered. Next verify result, bind actual condition-specific evidence and independent hash. QA/adoption unchanged, analysis none.
