@@ -1,4 +1,5 @@
-import json,csv,io,hashlib
+import json
+from source_first_approval import item_approval
 from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -15,10 +16,11 @@ def main():
  for x in ledger["items"]:
   conditions={c["id"]:c["status"] for c in x["conditions"]}
   # Inherited and bounded statuses are not newly certified by this program.
-  d=decision(conditions,False,False)
-  results.append({"id":x["id"],"existing_qa":x["item_qa"],"decision":d,"formal_adoption":x["formal_adoption"],"analysis_permission":False})
+  authenticity=item_approval(ROOT,x,datetime.now(ZoneInfo("Asia/Tokyo")))
+  d=decision(conditions,bool(x.get("source_first_verified_evidence")),authenticity=="AUTHENTIC_SIGNATURE")
+  results.append({"id":x["id"],"existing_qa":x["item_qa"],"approval_authenticity":authenticity,"decision":d,"formal_adoption":x["formal_adoption"],"analysis_permission":False})
  assert len(results)==109 and len({x["id"] for x in results})==109
- assert all(x["decision"]!="ELIGIBLE_FOR_ADOPTION" for x in results)
+ assert all(not x["analysis_permission"] for x in results)
  good={i:"PASS" for i in range(1,8)}
  assert decision(good,True,True)=="ELIGIBLE_FOR_ADOPTION"
  assert decision(good,True,False)=="HOLD_AUTHORIZATION"

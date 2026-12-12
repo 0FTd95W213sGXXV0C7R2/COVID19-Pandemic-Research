@@ -15,7 +15,7 @@ AUDITS = "data/audits/source_first"
 OUTPUT = "data/provisional/source_first"
 REGISTER = "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
 STATUS = "management/SOURCE_FIRST_STATUS.md"
-TESTS = ("test_source_first_r358", "test_source_first_orchestrator", "test_source_first_scope", "test_source_first_r381", "test_source_first_r383")
+TESTS = ("test_source_first_r358", "test_source_first_orchestrator", "test_source_first_scope", "test_source_first_r381", "test_source_first_r383", "test_source_first_approval")
 DEPENDENCIES = {
     **{stage: TESTS for stage in (
         "source_first_pipeline", "source_first_jpsre_live", "source_first_xls_r372",
