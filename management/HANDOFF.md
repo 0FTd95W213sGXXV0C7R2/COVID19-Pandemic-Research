@@ -1764,3 +1764,7 @@ R371 run 48960831990 in progress at check; handoff recovered. R372 H04-9 BIFF xl
 
 ### 2026-12-12T19:04:00.401+09:00 R373
 R371 normal regression 48960831990 success; forced failure outstanding. R372 48960945802 in progress. R373 compares numeric words and overlapping bounding boxes via MuPDF/pdfplumber on two archived PDFs; not table-cell certification, HOLD retained. Triggered, results pending. No new downloads or analysis.
+
+
+### 2026-12-12T19:05:12.436+09:00 R374
+R372 success 266 nonempty values zero mismatch; R373 pending. R374 table candidates compare cell text and geometry, 3pt tolerance, no full independence (PyMuPDF table algorithm ported from pdfplumber; https://pymupdf.readthedocs.io/en/latest/faq/index.html). HOLD retained, triggered pending. No new download or analysis.
