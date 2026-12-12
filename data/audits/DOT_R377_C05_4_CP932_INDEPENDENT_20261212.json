@@ -1,0 +1,32 @@
+{
+  "id": "DOT-AUD-20261212-85",
+  "checkedAtJST": "2026-12-12T19:36:07.052+09:00",
+  "pinnedCommit": "49262887aa95aa31966fb158c765fa694ff48b41",
+  "scope": "公式CSV 58論理行、1,702物理セル全数。既存R377の範囲に加算なし",
+  "N": 1702,
+  "n": 1702,
+  "rate": 1,
+  "matches": 1702,
+  "mismatches": 0,
+  "duplicates": 0,
+  "indeterminate": 0,
+  "raw": "data/raw/source_first_trials/estat_000040473362.csv",
+  "rawGitBlob": "9cde23486a8bd88e31190c456bb7f7926c0b8e22",
+  "source": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040473362&fileKind=1",
+  "receiptPath": "data/requests/r377_estat_transfer.json",
+  "bytes": 9156,
+  "sha256": "06ce08df47a13ab5c75fd63686bcc00921538a23b8e6b41aca83835422ad40b2",
+  "out": "data/provisional/source_first/r377_income_components.jsonl",
+  "outSha256": "388d25ce3fa4f704d1185d5f8b3abb3dddf1352d14a0df3860ccb5e0b06b73b8",
+  "method": "取得時のJPSRE receiptを独立復号しCP932をPython論理CSVで比較。Git blob IDも原本から再計算。",
+  "semantics": "2025調査の第003表。1世帯当たりの平均万円と構成割合は別。2019所得年の…は2020年調査が中止、2020所得年は564.3万円で別。注13の2020年その他の所得には特別定額給付金。",
+  "githubReadback": {
+    "connectorBase64DecodedBytes": 10594,
+    "sha256": "b47ff6d6b68f08dbbb3176871737beb0171875f4d046f146fb746982c1eabff9",
+    "gitBlob": "37c681b014a240ed9373b3d1692a871ddc1978aa",
+    "status": "UTF-8変換があり原バイト不一致。厳密なCP932再符号化は、この版についてのみ、保存receiptの原バイトと一致。GitHubから変換なしで受信したとみなさない。"
+  },
+  "jpsreIndex": "REPAIR_REQUIRED / INDEX_REGISTRATION_FAILED；同じ表示のR293に関連付け、個別原因未確定。統計APIの上流HTTP原本とは別。",
+  "next": "現行JPSRE修復候補の条件が揃うまで既存保存証拠を用い再取得しない。別のCP932とUTF8で変換なしの読戻しを検証。P01再開はDOT84。",
+  "research": "HOLD"
+}
