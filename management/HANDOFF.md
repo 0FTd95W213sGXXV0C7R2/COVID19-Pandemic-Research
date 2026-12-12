@@ -1795,3 +1795,7 @@ R377の再開地点は出典プロファイルの追加、194候補の範囲確�
 
 ### 2026-12-12T19:38:36.517+09:00 R378 independent acceptance review
 [Review](../data/audits/R378_INDEPENDENT_ACCEPTANCE_REVIEW.json): existing DOT85 1702/1702, connector transcodes CP932 (9156 to 10594 bytes), not raw readback. R375 C01-9 802 matches/181 excluded, H05-6 no tables. OIDC offline only, 194 scope candidates HOLD. Codex/Dot implementation unchanged; no new original comparison, QA promotion or analysis.
+
+
+### 2026-12-12T19:41:15.248+09:00 R379/R380 DOT-GH-CP932-01
+[Reproduction](../data/audits/R379_CONNECTOR_BINARY_READBACK.json): fixed revision base64 connector response differs from receipt (10594 vs 9156 bytes). Connector raw readback HOLD; no original replacement. Use existing Git Actions binary readback; CP932/UTF-8 connector fix remains Dot/provider task. No new QA promotion or analysis.
