@@ -1867,3 +1867,7 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 ### 2026-12-12T22:03:37+09:00（Dot／DOT-AUD-20261212-87）
 
 [監査結果](../data/audits/DOT-AUD-20261212-87_P01_NOV_LOCAL_END_RESULT.json)。千葉のみ当初計画の12/1と実際の11/25切替に差。県年次整理・当時会見・配布案で確認し、旧版の予定終期は残した。次回は大阪12/23→24、東京1/10→11、沖縄1/3→4、千葉1/20→21の境界を固定。独立して実トークン認証は未確認、代替取得・原典監査は継続。
+
+
+### 2026-12-12T22:07:48.125+09:00 R398–R400 H01-2
+[Independent coordinate QA](../data/audits/R400_H01_2_FULL_COORDINATE_QA.json): 79,876-byte original independently SHA verified R399; R400 6,720 coordinates, 0 mismatches, 0 missing. CP932 labels/notes and required scope reconciliation pending. QA HOLD; no analysis.
