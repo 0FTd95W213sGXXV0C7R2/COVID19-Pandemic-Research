@@ -911,3 +911,7 @@ R361 48959296207 success: 763 conditions, 73 unique evidence files observed. R36
 
 ### 2026-12-12T18:48:48.751+09:00 R363
 Generic count schema validator across 109 items, four synthetic checks, unsupported schemas and scope mapping HOLD. R363 triggered. Next verify R362/R363 results and actual schema counts; add adapters for unsupported evidence. No new original comparison or QA/adoption promotion, no analysis.
+
+
+### 2026-12-12T18:50:11.984+09:00 R364
+R362 artifact confirms 73 rechecks, 4 bounded mappings. R363 48959726942 success, 7 supported/66 unsupported. R364 historical R192 condition hashes and official response receipt hashes compared against fixed current snapshot; match alias schema supported. Triggered, counts pending. Historical hash is not necessarily original acquisition hash; no promotion or analysis. Next verify results and investigate mismatches using historical versions.
