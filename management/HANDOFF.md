@@ -1885,3 +1885,7 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 
 ### 2026-12-12T22:31:18.627+09:00（Dot／DOT-AUD-20261212-88）
 [冬季4境界の独立照合](../data/audits/DOT-AUD-20261212-88_P01_WINTER_LOCAL_BOUNDARY_RESULT.json)。大阪・東京は当初1/31までの予定と、その後の実効終期を分離。千葉の時短は認証・確認店21時、その他20時・酒類停止で、東京の非認証店の酒類21時とは異なる。次回は未監査の沖縄1/8→9、東京1/20→21、大阪1/26→27、千葉の当初2/13終期以降の変更を固定し、国指定の既監査座標には加算しない。研究QA・分析状態を維持。
+
+
+## R410（2026-12-12T22:46:36.975+09:00）
+- R409の年間地域死亡数8年155,382座標の正規化・保存・原値照合完了を反映。[固定監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/9f38c1c2f6f278292d942937ea0f14232cf2bac2/data/audits/R409_H01_2_REGIONAL_ANNUAL_COMPLETION.json)。H01-2 HOLD維持、正式採用・分析なし。残件：月次・年齢別範囲、分類年度差、原典記号の意味。年間データ再取得不要。
