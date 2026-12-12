@@ -836,3 +836,6 @@ ChatGPT担当 A01-1/A04-1/A04-3。公式G-MIS掲載43日と保存manifest43日�
 
 ### 2026-12-12T17:58:05.599+09:00 R340 分析前統合自動化（ユーザー指示）
 分析は後日一括実行し、今回の自動化対象外。取得・原本保存・抽出・独立QA・GitHub保存・台帳更新を一起動に統合する。初版 scripts/source_first_pipeline.py と .github/workflows/source-first-pipeline.yml を保存、起動コミット8aac872cb9220e5a98458c43b3bca7b6a1b67bc4。CSV既存原本試験のみ設定。JPSRE直接接続、新規原本のGit追跡、Excel/API/PDF/HTMLアダプタ、意味・範囲QAと主台帳更新、永続再開は未完成。技術PASSを研究QAに昇格しない。全自動完成とはしない。
+
+### 2026-12-12T18:00:07.001+09:00 R340成功・R341統合拡張
+R340 Actions 48955067576 success、保存CSV80セルの一起動処理とGitHub読戻し成功。R341はR335検証済みXLSX3原本のアダプタを共通実行基盤に統合、CSV1＋XLSX3の試験を起動（6e18e819996001f18e8c11d43b06d705f46663d8）。結果未確定。Excel個別取得日時、JPSRE直接取得、API/PDF/HTML統合、主台帳更新未完。分析なし、研究QA変更なし。
