@@ -1791,3 +1791,7 @@ R377の再開地点は出典プロファイルの追加、194候補の範囲確�
 
 ### 2026-12-12T19:36:07.052+09:00（Dot／DOT-AUD-20261212-85）
 - [R377保存原本・候補の独立比較](../data/audits/DOT_R377_C05_4_CP932_INDEPENDENT_20261212.json)、1,702/1,702一致。コネクタによるUTF-8変換を原バイト読戻しと区別。既存保存証拠を再利用、HOLD維持。次回は索引受入条件と正確な原バイト読戻しを確認、P01はDOT84の続き。
+
+
+### 2026-12-12T19:38:36.517+09:00 R378 independent acceptance review
+[Review](../data/audits/R378_INDEPENDENT_ACCEPTANCE_REVIEW.json): existing DOT85 1702/1702, connector transcodes CP932 (9156 to 10594 bytes), not raw readback. R375 C01-9 802 matches/181 excluded, H05-6 no tables. OIDC offline only, 194 scope candidates HOLD. Codex/Dot implementation unchanged; no new original comparison, QA promotion or analysis.
