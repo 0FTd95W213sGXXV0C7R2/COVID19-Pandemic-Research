@@ -1035,3 +1035,11 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 
 ## R410（2026-12-12T22:46:36.975+09:00）
 - R409の年間地域死亡数8年155,382座標の正規化・保存・原値照合完了を反映。[固定監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/9f38c1c2f6f278292d942937ea0f14232cf2bac2/data/audits/R409_H01_2_REGIONAL_ANNUAL_COMPLETION.json)。H01-2 HOLD維持、正式採用・分析なし。残件：月次・年齢別範囲、分類年度差、原典記号の意味。年間データ再取得不要。
+
+
+## R414 H01-2全死因月次原表の全件検証（2026-12-12T23:08:20.645+09:00）
+- 2017～2024年、全国＋47都道府県、全死因・全年齢、男女計/男性/女性、12か月＋年計の**14,976座標**について、e-Stat統計表0003412077をJPSRE v19経由で15ページ取得・GitHub保存。v20未完了ジョブに依存しない原表転記候補を固定。
+- 全件検査：座標欠落0、重複0、対象外0、月合計と年計の差0、男女別合計差0。既存R407/R409の独立取得済み県別年次原表と**1,128/1,128原値一致**。原典記号0（本対象範囲）。
+- **全国計と47県集計には全8年で差がある**（2017～2024年男女計の差は874～1,154人）。原因・地域定義は未解読。強制一致や欠落として補正しない。
+- [正規化データ](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/f6c2e28aa2431a80ae5a17e4879b19196bbe1b0b/data/provisional/source_first/r414_h01_2_allcause_monthly_2017_2024.csv) / [全件構造監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/59f48e046a1fef52e915cf2d73ad0ef919b35264/data/audits/R414_H01_2_ALLCAUSE_MONTHLY_STRUCTURAL_QA.json) / [既存年次原表との独立比較](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/3c93c9952f1d607478dbef1362a5d221a9b46c14/data/audits/R414_H01_2_ALLCAUSE_MONTHLY_ANNUAL_INDEPENDENT_QA.json)。すべて保存後読み戻し一致。
+- H01-2項目QA HOLD、正式採用0、分析未実施。残件は統計上の全国対県差定義、死因別・年齢別月次範囲、原HTTP原本バイトの独立ハッシュ照合、年度分類差。全死因・全年齢月次について再取得不要。
