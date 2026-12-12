@@ -919,3 +919,7 @@ R362 artifact confirms 73 rechecks, 4 bounded mappings. R363 48959726942 success
 
 ### 2026-12-12T18:51:40.945+09:00 R365
 R364 48959849985 success: 61/62 unique hash pairs, 584/585 references; sole HOLD docs path H02-11, not mismatch. R365 allows pinned docs paths, four security checks, rechecks all pairs; triggered, outcome pending. No new QA promotion or analysis. Next verify saved result and condition scope mapping.
+
+
+### 2026-12-12T18:53:08.189+09:00 R366
+R365 saved audit confirms 62/62 hash pairs and 585/585 references. R366 maps historical references to 763 conditions, preserves orphan references and reconciles counts; hash verified is scope HOLD, no promotion. Triggered, result pending. Next verify matrix and prioritize missing scope evidence. Analysis none.
