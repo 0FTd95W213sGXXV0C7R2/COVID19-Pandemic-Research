@@ -21,6 +21,7 @@ DEPENDENCIES = {
     "source_first_schema_r363": ("source_first_manifest_r361",),
     "source_first_hash_r365": ("source_first_historical_r364",),
     "source_first_matrix_r366": ("source_first_manifest_r361", "source_first_hash_r365"),
+    "source_first_bounded_evidence": ("source_first_matrix_r366", "source_first_pipeline"),
     "source_first_jobs_r367": ("source_first_matrix_r366",),
     "source_first_candidates_r368": ("source_first_matrix_r366",),
 }
@@ -28,6 +29,7 @@ STAGES = {
     "extract": (
         ("test_source_first_r358", ()),
         ("test_source_first_orchestrator", ()),
+        ("test_source_first_scope", ()),
         ("source_first_jpsre_live", ()),
         ("source_first_pipeline", ("data/requests/r340_pipeline.json",)),
         ("source_first_xls_r372", ()),
@@ -44,7 +46,7 @@ STAGES = {
             "source_first_condition_r362", "source_first_manifest_r361",
             "source_first_schema_r363", "source_first_historical_r364",
             "source_first_hash_r365", "source_first_matrix_r366",
-            "source_first_jobs_r367", "source_first_candidates_r368",
+            "source_first_jobs_r367", "source_first_candidates_r368", "source_first_bounded_evidence",
         )
     ),
 }

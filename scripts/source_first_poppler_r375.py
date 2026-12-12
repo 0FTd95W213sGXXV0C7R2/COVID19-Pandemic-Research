@@ -24,8 +24,6 @@ def main():
      x,y=math.ceil(x0),math.ceil(y0);w,h=math.floor(x1)-x,math.floor(y1)-y
      if w<=0 or h<=0 or p.rotation:
       counts["UNSUPPORTED_GEOMETRY"]+=1;continue
-     if counts["MATCH"]+counts["MISMATCH"]>=500:
-      counts["BUDGET_HOLD"]+=1;continue
      cmd=["pdftotext","-f",str(c["page"]),"-l",str(c["page"]),"-r","72","-x",str(x),"-y",str(y),"-W",str(w),"-H",str(h),"-layout",str(ROOT/a["archive"]["path"]),"-"]
      v=subprocess.check_output(cmd,timeout=15).decode("utf-8")
      status="MATCH" if norm(v)==norm(c["left"]) else "MISMATCH"

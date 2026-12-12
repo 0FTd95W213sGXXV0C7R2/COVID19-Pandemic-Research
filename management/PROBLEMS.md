@@ -794,3 +794,8 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 ### 2026-12-12T19:14:50+09:00 R376（b633bb2ae90a）
 
 T01 / T05 R376。R374の競合要因を確認し、起動時fast-forwardとプッシュ後のコミット固定読戻しへ変更。R371意図的障害試験は完了。JPSREコネクタのローカル統計公開経路を確認したが、研究Actionsへの正式認証の権限を確認できず、既存の実取得証跡再利用を継続。詳細は ../docs/SOURCE_FIRST_OPERATIONS.md。
+
+
+### 2026-12-12T19:27:11+09:00 R377（a8aff58）
+
+T01/T03/T05。JPSREコネクタで第3表の原本転送に成功。JPSRE側の索引登録はREPAIR_REQUIRED。研究Actions側の正式接続診断はHOLD_CREDENTIAL_NOT_AVAILABLEで、秘密の一覧取得もGitHub 403。R376の取得・抽出段階99件と最終100件の差分1件は管理ページ SOURCE_FIRST_STATUS.md。R374/R375の規模制約を確認し、Poppler 500セル上限を削除した。
