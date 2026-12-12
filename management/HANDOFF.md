@@ -1925,3 +1925,7 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 - R426: 17,504 aggregation checks, 16,107 numeric matches, 1,397 symbol-bearing checks, no numeric mismatch.
 - H01-2 HOLD; independent HTTP SHA-256, official symbol definitions and research-scope completion remain. Do not reacquire saved coordinates.
 - Audit: `data/audits/R427_H01_2_CLASSIFICATION_LABEL_QA.json` (038a489e857df1a2857b76d39f6cf59b64fd7012).
+
+
+### 2026-12-13T00:02:02.562+09:00（Dot／T01・R412保存段階の隔離試験、INVESTIGATING）
+[試験結果](../data/audits/DOT_T01_R412_SAVE_STAGE_REPLAY_20261213.json)。配備の保存済みソースをSHA-256で検証し、1,000件/頁・全14,976件の合成データで正常1・障害5の試験が全合格。書込拒否・タイムアウト・保存直後の読出し拒否・再読出し破損は同じ `save_failed`、チェックポイント競合のみ `checkpoint_failed`。停止時は11,000件と次位置11,001を維持し、隔離試験では障害除去後に残りのみ再開し完了。本番の保存失敗原因・無料枠利用量は未確定。既存のv19成果を再利用。本番再実行・配備・課金変更なし。
