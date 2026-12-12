@@ -33,7 +33,8 @@ jobs:
           python -c 'import json; j=json.load(open("data/audits/source_first/batch.json")); assert all(x["technical"]=="PASS" for x in j["results"])'
       - run: |
           python scripts/source_first_research_gate.py
-          git add data/audits/source_first/research_gate.json
+          python scripts/source_first_register_update.py
+          git add data/audits/source_first/research_gate.json data/audits/source_first/register_update_preview.csv data/audits/source_first/register_update_test.json
           git commit -m "Save conservative research QA gate"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
