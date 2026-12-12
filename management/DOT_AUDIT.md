@@ -1092,3 +1092,7 @@
 ### 2026-12-13T05:03:21.871+09:00（Dot／DOT-AUD-20261213-99）
 - [事前計画](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/b5853fce7a6dad9cbbda8fff75742af89cef4052/data/audits/DOT-AUD-20261213-99_P01_LOCAL_END_PLAN.json)／[原典・判断・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/7c7570744469c50b79e65423661ba8b06958d866/data/audits/DOT-AUD-20261213-99_P01_LOCAL_END_RESULT.json)。地方後継3件全数（100%）、確認2・判定不能1・矛盾0。地方累計50→52、国開始・終了は各177のまま。公式原本4点と福岡県資料の別組織掲載版1点の保存・独立読戻しSHA一致。福岡県直リンクは404、県版とのバイト同一性は未確認。
 - 福岡4/7期間終了・4/8後継、非認証店の卓4人は継続。鹿児島6/29の人数要請解除は第三者認証店のみ、警戒基準レベル2は継続。広島は3/13の予定末日を再確認、実際の卓人数要請終期は未確定。HOLD・採否・分析変更なし。
+
+### 2026-12-13T05:30:56.754+09:00（Dot／DOT-AUD-20261213-100）
+- [事前計画](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/3e02bc7a7dd0f174990d03578d8dd9624839241a/data/audits/DOT-AUD-20261213-100_P01_MAR7_WEST_EAST_PLAN.json)／[原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/07a5e8e67c61c38f32a80d867faf21f5e6b5a12a/data/audits/DOT-AUD-20261213-100_P01_MAR7_WEST_EAST_RESULT.json)。2022年3/7地方4件全数（100%）。開始・切替4件確認、境界の矛盾・判定不能0。地方累計52→56、国開始・終了は各177のまま。公式原本7点を保存し、SHA-256読戻し一致。大容量2点は公式直接取得時のSHAのみ、保存なし。
+- 長崎は住民向け卓4人の目安。宮崎は卓4人・2時間の行動要請、店舗時短と酒類停止は終了。岡山は特措法24条9項に基づく店舗の卓4人と住民の会食2時間を区別。長野は医療警報継続と佐久圏域レベル5を3/7当日資料で確認、全圏域の当日条件は未確定。HOLD・採否・分析変更なし。
