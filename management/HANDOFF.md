@@ -1706,3 +1706,7 @@ R353 48957939238 success、C01-12主台帳実反映3証拠、競合拒否・遠�
 
 - [国緊急延長19件の照合](../data/audits/DOT-AUD-20261212-83_P01_SEPT13_EMERGENCY_CONT_RESULT.json)、19/19一致。9/9原本2件をGitHub保存後独立SHA-256一致、地方4都府県を別層で確認。既存の国各177とHOLDを維持。JPSRE v20 本番配備ID・4ツール可視性を確認。新規ジョブ・再取得・配備なし。統計API原HTTPバイト（公表ファイル転送と別）と月間無料枠は未確認。
 - 次回：9/28決定、9/30終期／10/1初日の緊急19・重点8の解除境界、県独自の継続要請を別層で確認。
+
+
+### 2026-12-12T18:42:43.843+09:00 R360
+R359 Actions 48959027344 success。R360 immutable Git blob evidence audit integrated; six checks and 109-item scan triggered. Expected per-item evidence hash manifest and authenticated approval absent; all evidence decisions HOLD, no formal adoption or analysis. Next: verify run and build condition-specific evidence manifest. Research QA unchanged.
