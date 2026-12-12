@@ -45,11 +45,27 @@ def check_receipt(obj,ref,audit_path):
    if isinstance(p,str) and isinstance(val,str) and HASH.fullmatch(val):
     qp=validpath(p)
     if qp is not None and p.startswith("data/"):
+     git_blob_state=None
      if qp.is_file():
       actual=ref.setdefault(p,filehash(qp))
       state="MATCH" if actual.lower()==val.lower() else "MISMATCH"
+      # Prior audits of JPSRE responses record an upstream response hash beside the
+      # Git blob of the wrapper file. Those are different byte streams.
+      expected_blob=node.get("blob")
+      if state=="MISMATCH" and isinstance(expected_blob,str) and len(expected_blob)==40:
+       raw=qp.read_bytes()
+       git_blob=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\\0"+raw).hexdigest()
+       try:wrapper=json.loads(raw)
+       except (ValueError,UnicodeError):wrapper={}
+       provenance=wrapper.get("provenance",{}) if isinstance(wrapper,dict) else {}
+       marker=provenance.get("apiResponseSha256") or provenance.get("sha256")
+       if git_blob==expected_blob and marker==val:
+        state="GIT_WRAPPER_BLOB_MATCH_UPSTREAM_HASH_UNVERIFIED"
+        git_blob_state="MATCH"
+      if state=="MISMATCH" and p.endswith("/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"):
+       state="REGISTER_RECORDED_SHA_DIFFERS_FROM_CURRENT_VERSION"
      else:actual=None;state="MISSING"
-     found.append({"path":p,"expected":val,"actual":actual,"result":state,"evidence":audit_path})
+     found.append({"path":p,"expected":val,"actual":actual,"result":state,"evidence":audit_path,"git_blob_verification":git_blob_state})
    for v in node.values():
     if isinstance(v,(dict,list)):stack.append((v,depth+1))
   elif isinstance(node,list):
