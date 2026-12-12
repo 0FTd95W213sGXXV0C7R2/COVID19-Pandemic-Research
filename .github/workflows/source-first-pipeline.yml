@@ -20,13 +20,17 @@ jobs:
       - run: python -m pip install openpyxl==3.1.5 pymupdf==1.26.7 pypdf==6.4.1 beautifulsoup4==4.14.3 lxml==6.0.2
       - run: python scripts/test_source_first_r358.py
       - run: python scripts/source_first_pipeline.py data/requests/r340_pipeline.json
-      - run: python scripts/source_first_archive_r370.py
-      - run: python scripts/source_first_archive_r369.py
+      - id: archive370
+        run: python scripts/source_first_archive_r370.py
+        continue-on-error: true
+      - id: archive369
+        run: python scripts/source_first_archive_r369.py
+        continue-on-error: true
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/audits/source_first data/provisional/source_first
-          python -c 'import json,subprocess,pathlib; j=json.load(open("data/audits/source_first/batch.json")); paths=[p for x in j["results"] if x.get("acquisition") in ("DOWNLOADED","RESUMED") for p in (x["raw_path"],x["raw_path"]+".acquisition.json") if pathlib.Path(p).is_file()]; subprocess.run(["git","add","-f","--",*paths],check=True) if paths else None'
+          python -c 'import json,subprocess,pathlib; j=json.load(open("data/audits/source_first/batch.json")); paths=[p for x in j["results"] if x.get("acquisition") in ("DOWNLOADED","RESUMED","JPSRE_RECEIPT_VERIFIED") for p in (x["raw_path"],x["raw_path"]+".acquisition.json") if pathlib.Path(p).is_file()]; subprocess.run(["git","add","-f","--",*paths],check=True) if paths else None'
           git commit -m "Save integrated pre-analysis pipeline outputs"
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"
@@ -34,8 +38,10 @@ jobs:
           for p in $(git ls-files data/audits/source_first data/provisional/source_first); do
             git show "origin/$GITHUB_REF_NAME:$p" | cmp - "$p"
           done
-          python -c 'import json,subprocess; j=json.load(open("data/audits/source_first/batch.json")); [subprocess.run(["git","diff","--exit-code","origin/"+__import__("os").environ["GITHUB_REF_NAME"],"--",x["raw_path"],x["raw_path"]+".acquisition.json"],check=True) for x in j["results"] if x.get("acquisition") in ("DOWNLOADED","RESUMED")]'
+          python -c 'import json,subprocess; j=json.load(open("data/audits/source_first/batch.json")); [subprocess.run(["git","diff","--exit-code","origin/"+__import__("os").environ["GITHUB_REF_NAME"],"--",x["raw_path"],x["raw_path"]+".acquisition.json"],check=True) for x in j["results"] if x.get("acquisition") in ("DOWNLOADED","RESUMED","JPSRE_RECEIPT_VERIFIED")]'
           python -c 'import json; j=json.load(open("data/audits/source_first/batch.json")); assert all(x["technical"]=="PASS" for x in j["results"])'
+          test "${{ steps.archive369.outcome }}" = success
+          test "${{ steps.archive370.outcome }}" = success
       - run: |
           python scripts/source_first_research_gate.py
           git fetch origin "$GITHUB_REF_NAME"
@@ -61,3 +67,7 @@ jobs:
           git show "origin/$GITHUB_REF_NAME:data/audits/source_first/research_gate.json" | cmp - data/audits/source_first/research_gate.json
           git show "origin/$GITHUB_REF_NAME:data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv" | cmp - data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv
           git show "origin/$GITHUB_REF_NAME:data/audits/source_first/adoption_gate.json" | cmp - data/audits/source_first/adoption_gate.json
+
+          for p in $(git ls-files data/audits/source_first); do
+            git show "origin/$GITHUB_REF_NAME:$p" | cmp - "$p"
+          done
