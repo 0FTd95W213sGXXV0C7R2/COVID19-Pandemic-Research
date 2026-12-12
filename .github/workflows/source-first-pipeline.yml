@@ -32,6 +32,8 @@ jobs:
         env:
           INJECT_FAILURE: ${{ inputs.inject_failure }}
           SOURCE_FIRST_APPLY: '1'
+          JPSRE_V20_API_KEY: ${{ secrets.JPSRE_V20_API_KEY }}
+          JPSRE_V20_BYPASS: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

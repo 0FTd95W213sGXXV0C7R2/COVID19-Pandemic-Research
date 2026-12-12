@@ -35,6 +35,9 @@ for x in batch["results"]:
  conditions["6"]="PASS_BOUNDED" if checks["output"] else "HOLD"
  conditions["7"]="PASS_BOUNDED" if all(checks.values()) else "HOLD"
  item=mapping.get(x["id"])
+ scope=x.get("bounded_scope")
+ if scope and x["technical"]=="PASS" and all(checks.get(k,False) for k in ("raw_path","output","raw_sha","output_sha")):
+  item={"id":scope["item_id"],"source_sha256":x["source_sha256"],"source_url":x["source_url"],"scope":scope}
  if item:
   assert item["id"] in by_id and item["source_sha256"]==x["source_sha256"]
   assert item["source_url"]==x["source_url"]

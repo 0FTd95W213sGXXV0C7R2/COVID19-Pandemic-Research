@@ -169,6 +169,9 @@ def run(c):
   rows=list(csv.reader(io.StringIO(s,newline=""),strict=True))
   assert rows==independent(s),"independent CSV mismatch"
   assert len(rows)==c["expected_rows"] and sum(map(len,rows))==c["expected_cells"],"scope mismatch"
+  if c.get("scope_profile"):
+   from source_first_scope import scope_check
+   result["bounded_scope"]=scope_check(rows,c["scope_profile"])
   records=[{"row":i,"column":j,"raw_value":v,"source_sha256":sha(b)} for i,row in enumerate(rows,1) for j,v in enumerate(row,1)]
   payload="".join(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n" for x in records).encode()
   put(out,payload)
@@ -213,4 +216,7 @@ def run_batch(config):
 
 if __name__=="__main__":
  import sys
- run_batch(json.loads(Path(sys.argv[1]).read_text()))
+ from source_first_scope import prepare
+ config=json.loads(Path(sys.argv[1]).read_text())
+ config["jobs"].extend(prepare())
+ run_batch(config)

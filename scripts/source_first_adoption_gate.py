@@ -28,7 +28,7 @@ def main():
    assert decision({**good,i:status},True,True)=="HOLD_QA"
  assert decision({i:"PASS" for i in range(1,7)},True,True)=="HOLD_QA"
  test=json.loads((ROOT/"data/audits/source_first/register_update_test.json").read_text())
- assert not test["main_register_mutated"] and not test["changed_ids"],"expected idempotent repeat"
+ assert test["repeat_idempotent"],"expected idempotent repeat"
  out={"recorded_at_jst":datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(),"results":results,"synthetic_tests":25,"register_repeat_idempotent":True,"formal_adoption_mutated":False,"analysis":"NOT_RUN"}
  (ROOT/"data/audits/source_first/adoption_gate.json").write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n")
 if __name__=="__main__":main()

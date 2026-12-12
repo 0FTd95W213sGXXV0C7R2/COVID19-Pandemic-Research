@@ -28,6 +28,7 @@ STAGES = {
     "extract": (
         ("test_source_first_r358", ()),
         ("test_source_first_orchestrator", ()),
+        ("source_first_jpsre_live", ()),
         ("source_first_pipeline", ("data/requests/r340_pipeline.json",)),
         ("source_first_xls_r372", ()),
         ("source_first_pdf_r373", ()),
@@ -120,6 +121,7 @@ def write_management_status(report):
         f'記録日時 {now()}（JST）',
         f'基点コミット `{report["source_head"]}`',
         f'取得・抽出の読戻し `{readback["revision"]}`、{readback["files"]}ファイル一致',
+        "最終読戻しには、この管理ページも含まれる。実測件数はActionsログに記録。",
         f'研究QA PASS {counts["PASS"]}件、HOLD {counts["HOLD"]}件',
         f'設定済み取得ジョブの技術HOLD {report.get("technical_holds", "集計不能")}',
         "",

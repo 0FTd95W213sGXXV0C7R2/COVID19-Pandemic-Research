@@ -29,6 +29,9 @@ def main():
  assert hashlib.sha256(raw).hexdigest()==gate["register_sha256"]
  ps=gate["proposals"];assert ps
  updated=apply(rows,ps)
+ updated_by_id={row["変数ID"]:row for row in updated}
+ repeated=[{**p,"expected_row_sha256":digest(updated_by_id[p["item_id"]])} for p in ps]
+ assert apply(updated,repeated)==updated,"evidence links must be idempotent"
  changed=[a["変数ID"] for a,b in zip(rows,updated) if a!=b]
  assert set(changed)<={p["item_id"] for p in ps}
  for a,b in zip(rows,updated):
@@ -51,5 +54,5 @@ def main():
   if changed:
    temp=path.with_suffix(".tmp");temp.write_bytes(out.read_bytes());os.replace(temp,path)
    assert path.read_bytes()==out.read_bytes()
- (out.parent/"register_update_test.json").write_text(json.dumps({"recorded_at_jst":datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(),"changed_ids":changed,"proposals":len(ps),"conflict_rejected":blocked,"main_register_mutated":bool(commit_mode and changed),"analysis":"NOT_RUN"},ensure_ascii=False,indent=2))
+ (out.parent/"register_update_test.json").write_text(json.dumps({"recorded_at_jst":datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(),"repeat_idempotent":True,"changed_ids":changed,"proposals":len(ps),"conflict_rejected":blocked,"main_register_mutated":bool(commit_mode and changed),"analysis":"NOT_RUN"},ensure_ascii=False,indent=2))
 if __name__=="__main__":main()
