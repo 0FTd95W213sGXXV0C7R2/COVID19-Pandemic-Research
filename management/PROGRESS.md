@@ -969,3 +969,7 @@ R376。実取得した神奈川県公式索引HTMLと令和7年度調査対象PD
 ### 2026-12-12T19:27:11+09:00 R377（a8aff58）
 
 JPSRE検索で全国・所得年×所得種類別の第3表CSV（000040473362）を特定。認証付き転送原本9,156バイト、58行、1,702セル独立照合一致。Actions run 48962986783でC05-4に補助証拠を追記し、再適用で重複なし。第1表との2017～2024年の原記号・総所得8/8一致。研究QA PASS16/HOLD93。
+
+
+### 2026-12-12T19:38:36.517+09:00 R378 independent acceptance review
+[Review](../data/audits/R378_INDEPENDENT_ACCEPTANCE_REVIEW.json): existing DOT85 1702/1702, connector transcodes CP932 (9156 to 10594 bytes), not raw readback. R375 C01-9 802 matches/181 excluded, H05-6 no tables. OIDC offline only, 194 scope candidates HOLD. Codex/Dot implementation unchanged; no new original comparison, QA promotion or analysis.
