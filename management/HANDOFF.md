@@ -1623,3 +1623,8 @@ ChatGPT担当 A01-1/A04-1/A04-3。公式G-MIS掲載43日と保存manifest43日�
 
 - [9/13の切替・解除の照合](../data/audits/DOT-AUD-20261212-81_P01_SEPT13_TRANSITION_RESULT.json)、国10/10一致、地方初版2区間。HOLD維持。次回：9/13以後も続いた重点6県の延長・地方の変更（とくに宮崎の対象縮小、鹿児島の地域・条件の違い）を固定。緊急19都道府県の延長は別層、沖縄はDOT72再利用。
 - G-MISの[R330技術結果](../data/audits/R330_SOURCE_FIRST_GMIS.json)と実行成功を確認。Dotの受入表150座標が利用され、別版348,642座標が保存済み。原本起点の工程を重複実行せず、研究採用は保留。[R332保存監査](../data/audits/R332_INDEPENDENT_CSV_QA.json)の保存済みCSV658 Bは独立SHA照合の技術PASS。統計APIの収集ページ原応答バイトと別であり、索引REPAIR_REQUIRED・PR #43はdraftのため未解決。新規取得・配備なし。
+
+
+### 2026-12-12T17:38:19.517+09:00 R332完了・R333共通CSV試験
+- R332 Actions 48952229058 success、独立SHA一致・80セル一致・6数値・算術2件・保存読戻し完了（17:26:43 JST）。監査 data/audits/R332_INDEPENDENT_CSV_QA.json。
+- R333 scripts/source_first_csv_common.py と設定JSONを作成し起動 d27e7495182b51c12fef300e253f36d5ea8c40c7。単一チャンク・単一ページの保存済みCSV受領証に限定した共通処理。新規取得統合・複数ページ・異種資料・意味QAは未実証。QA変更なし。
