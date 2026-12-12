@@ -43,5 +43,22 @@
   },
   "next": "Only when the original v20 job identifier is available to the same authenticated owner, read get_statistical_collection once and record state, reason, verifiedRows, nextPosition. No new or resumed job for the already backed-up 14,976 rows. If COMPLETE but the archive gate persists, investigate missing receipt/checkpoint; this observed case alone does not establish that. Avoid changing production, archive access or quotas.",
   "status": "INVESTIGATING",
-  "cost_or_deployment_change": false
+  "cost_or_deployment_change": false,
+  "followup": {
+    "recorded_at_jst": "2026-12-12T23:33:47.543+09:00",
+    "checkpoint_commit": "5e2cdf2c16f5702637c5b3acd79212a87bf68d1e",
+    "checkpoint_path": "data/audits/R412_H01_2_MONTHLY_CHECKPOINT.json",
+    "actual_owner_get": {
+      "state": "PAUSED",
+      "revision": 56,
+      "reason": "save_failed",
+      "rows": 11000,
+      "total": 14976,
+      "next": 11001,
+      "complete": false
+    },
+    "actual_page_11_read_error": "STAT_ARCHIVE_NOT_VERIFIED",
+    "source_diagnosis": "candidate collect-pages.mjs L45–47 separates save_failed (savePage) from checkpoint_failed (persistCheckpoint). persistent-collector.mjs L16–32 makes savePage cover raw validation, immutable write, stored bytes readback and semantics; substage not disclosed.",
+    "next": "No resume/refetch of the fallback-complete scope. Check sanitized stage-specific diagnostics or isolated fault injection before any production change."
+  }
 }
