@@ -1049,3 +1049,7 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 - e-Stat 上巻5-9表、統計表 `0003411654`（[公式](https://www.e-stat.go.jp/dbview?sid=0003411654)）の住所地「外国」51000・「不詳」52000、2017～2024年各年の年間死亡数16座標を取得・保存・読戻し。国計－47県合計の差8年分と「外国＋不詳」は**8/8年一致**（2017:1154、2018:1013、2019:1043、2020:976、2021:874、2022:952、2023:932、2024:977）。先の『定義未解読』はこの対象範囲（男女計年次）で解消。性別別内訳は未照合。
 - [原典応答保存](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/8e8a1683688f00e892693eff1e35d6b0b46f6c57/data/raw/research/r414/H01-2-annual-foreign-unknown-official.json) / [8年全件照合監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/e5aa095d520fc1f998b3d8a69757de7f1b8ec071/data/audits/R414_H01_2_NATIONAL_PREFECTURE_GAP_RESOLVED.json)。原典生HTTP応答の独立SHA-256検証は未完。
 - H01-2 QA HOLD・正式採用0・分析未実施を維持。残件は死因別・年齢別月次の要求範囲、分類年度差、原HTTPバイトの独立証明、全研究QA七条件。
+
+
+## 2026-12-13T00:16:34.505+09:00 — 109項目横断証拠統合・正式採用
+[統合QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) 固定コミット `ea0f5ebf1d2ca4bf3a0a30407a840b7625e911a8`。主CSV109 IDとQA109 IDを完全結合、重複0、全項目の七条件残件を抽出。PROGRESS/HANDOFF/DOT_AUDITの記録から529件の項目別追加証拠リンク候補を統合（リンク先個別検証未完、同一リンクの複数項目対応を含む）。ユーザー包括承認に基づきPASS18件の正式採用フラグをADOPTEDに更新、読戻し完全一致。QA PASS18/HOLD91、新規QA昇格0、正式採用0→18、分析未実施。次は候補リンクの実内容・要求範囲・原本版の検証と七条件の更新。候補索引統合を全証拠の検証完了と呼ばない。
