@@ -51,12 +51,13 @@ def run(c):
  result={"id":key,"recorded_at_jst":now(),"research_qa":"HOLD","analysis":"NOT_RUN","formal_adoption":False}
  try:
   b,mode,at=acquire(c,raw)
+  if c.get("require_resume"):assert mode=="RESUMED","expected persisted checkpoint"
   result.update(source_url=c["url"],source_sha256=sha(b),acquired_at_jst=at,acquisition=mode,raw_path=c["raw"])
   if c["format"]=="html":
    from bs4 import BeautifulSoup
    from lxml import html
    s=b.decode(c["encoding"],errors="strict")
-   soup=BeautifulSoup(s,"html.parser"); tree=html.fromstring(s)
+   soup=BeautifulSoup(s,"html.parser"); tree=html.fromstring(s,parser=html.HTMLParser(encoding=c["encoding"]))
    for term in c["expected_terms"]:
     assert term in soup.get_text() and term in tree.text_content(),"HTML term mismatch"
    records=[]
@@ -65,7 +66,11 @@ def run(c):
      for k,cell in enumerate(row.find_all(["th","td"],recursive=False),1):
       records.append(dict(table=i,row=j,column=k,raw_value=cell.get_text(),rowspan=cell.get("rowspan","1"),colspan=cell.get("colspan","1"),source_sha256=sha(b)))
    links=[dict(kind="link",position=i,raw_value=a.get_text(),href=a["href"],source_sha256=sha(b)) for i,a in enumerate(soup.find_all("a",href=True),1)]
-   assert [x["href"] for x in links]==tree.xpath("//a[@href]/@href"),"HTML link mismatch"
+   from collections import Counter
+   left=[x["href"] for x in links]; right=tree.xpath("//a[@href]/@href")
+   if left!=right:
+    result["link_diagnostics"]={"bs4_count":len(left),"lxml_count":len(right),"bs4_only":list((Counter(left)-Counter(right)).items())[:30],"lxml_only":list((Counter(right)-Counter(left)).items())[:30],"first_difference":next((i for i,(a,z) in enumerate(zip(left,right)) if a!=z),None)}
+    raise ValueError("HTML link mismatch; diagnostics recorded")
    records+=links
    payload="".join(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n" for x in records).encode();put(out,payload)
    result.update(technical="PASS",verification_scope="TERMS_AND_LINKS",full_cell_comparison=False,links=len(links),records=len(records),output=str(out.relative_to(ROOT)),output_sha256=sha(payload))
