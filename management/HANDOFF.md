@@ -1831,3 +1831,7 @@ R388監査 ../data/audits/R388_EXECUTION_ACCEPTANCE.json。5再利用候補を�
 ### 2026-12-12T20:33:22+09:00 JST Dot：JPSRE Actions認証のNode 22比較
 
 [証拠](../data/audits/DOT_JPSRE_ACTIONS_NODE22_PREVIEW_GATE_20261212.json)・[Codex引継ぎ／受入条件](../docs/JPSRE_V20_ACTIONS_CONNECTION.md)。OIDC固有19/19、元からある隔離パーサーと件数の失敗2件は両版同じ。公式 Trusted Sources を確認したが接続先の既存ルールは未確認。保護プレビュー・実トークン未試験のため本番反映は保留、既存Dot取得と研究判定は変更なし。再開時は、既存の保護・費用・権限のまま試せる隔離プレビューとNode実行条件を確認する。
+
+
+### 2026-12-12T20:36:17.083+09:00 R391 scope review
+[Scope review](../data/audits/R391_BATCH_SCOPE_REVIEW.json): 22 catalog candidates across 9 items mapped to existing ledger scope and remaining conditions. No acquisition or code changes; QA PASS18/HOLD91, analysis none. Resume Codex from R390/R391 after usage limit recovery.
