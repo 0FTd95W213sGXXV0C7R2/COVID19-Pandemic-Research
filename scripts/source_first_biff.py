@@ -41,3 +41,30 @@ def physical_cells(source):
                     cells[row + 1, column + 1] = ("EXPLICIT_BLANK", value)
         result.append(cells)
     return result
+
+
+def formula_expressions(source):
+    """Return BIFF token-derived expressions, preserving unsupported-formula failures."""
+    import xlrd
+    from xlrd.formula import FMLA_TYPE_CELL, decompile_formula
+
+    book = xlrd.open_workbook(file_contents=source)
+    physical = physical_cells(source)
+    if len(physical) != book.nsheets:
+        raise ValueError("BIFF worksheet index differs from workbook parser")
+    expressions = {}
+    for sheet, cells in zip(book.sheet_names(), physical):
+        for (row, column), (kind, record) in cells.items():
+            if kind != "FORMULA":
+                continue
+            if len(record) < 22:
+                raise ValueError("truncated BIFF formula")
+            length = unpack_from("<H", record, 20)[0]
+            if not length or len(record) < 22 + length:
+                raise ValueError("invalid BIFF token length")
+            expression = decompile_formula(book, record[22:22 + length], length, FMLA_TYPE_CELL,
+                                           browx=row - 1, bcolx=column - 1)
+            if not expression:
+                raise ValueError("formula expression unavailable")
+            expressions[sheet, row, column] = expression
+    return expressions
