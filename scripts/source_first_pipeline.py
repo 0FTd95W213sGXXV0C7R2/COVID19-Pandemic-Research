@@ -12,6 +12,12 @@ def put(p,b):
  assert p.read_bytes()==b
 def dump(p,x):put(p,(json.dumps(x,ensure_ascii=False,indent=2)+"\n").encode())
 def acquire(c,p):
+ receipt=p.with_suffix(p.suffix+".acquisition.json")
+ if receipt.exists():
+  meta=json.loads(receipt.read_text())
+  if meta["url"]!=c["url"] or not p.exists() or sha(p.read_bytes())!=meta["sha256"]:raise ValueError("checkpoint integrity failure")
+  if c.get("sha256") and c["sha256"]!=meta["sha256"]:raise ValueError("checkpoint version mismatch")
+  return p.read_bytes(),"RESUMED",meta["acquired_at_jst"]
  if p.exists():
   b=p.read_bytes()
   if c.get("sha256"):
@@ -32,15 +38,15 @@ def acquire(c,p):
   try:
    with urllib.request.build_opener(Redirect()).open(urllib.request.Request(url,headers={"User-Agent":"Research source archive/1.0"}),timeout=30) as f:
     b=f.read(30_000_001)
-   if len(b)>30_000_000 or sha(b)!=c["sha256"]:raise ValueError("source size or version mismatch")
-   put(p,b);return b,"DOWNLOADED",now()
+   if len(b)>30_000_000 or (c.get("sha256") and sha(b)!=c["sha256"]):raise ValueError("source size or version mismatch")
+   at=now();put(p,b);dump(receipt,{"url":url,"sha256":sha(b),"acquired_at_jst":at,"bytes":len(b),"route":"official_direct"});return b,"DOWNLOADED",at
   except (OSError,TimeoutError):
    if n==2:raise
    time.sleep(2**n)
 def run(c):
  key=c["id"]
  if not re.fullmatch(r"[A-Za-z0-9_-]+",key):raise ValueError("invalid job id")
- raw=ROOT/c["raw"]; out=ROOT/"data/provisional/source_first"/(key+".jsonl")
+ raw=(ROOT/c["raw"]).resolve(); assert raw.is_relative_to(ROOT/"data/raw"),"invalid raw path"; out=ROOT/"data/provisional/source_first"/(key+".jsonl")
  audit=ROOT/"data/audits/source_first"/(key+".json")
  result={"id":key,"recorded_at_jst":now(),"research_qa":"HOLD","analysis":"NOT_RUN","formal_adoption":False}
  try:
