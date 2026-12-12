@@ -12,6 +12,18 @@ def put(p,b):
  assert p.read_bytes()==b
 def dump(p,x):put(p,(json.dumps(x,ensure_ascii=False,indent=2)+"\n").encode())
 def acquire(c,p):
+ if c.get("jpsre_receipt"):
+  import base64
+  envelope=json.loads((ROOT/c["jpsre_receipt"]).read_text())
+  chunk=json.loads(envelope["readback"]["content"])
+  b=base64.b64decode(chunk["base64"],validate=True)
+  assert chunk["complete"] and chunk["chunkOffset"]==0 and chunk["nextOffset"] is None
+  assert len(b)==chunk["originalBytes"]==chunk["chunkBytes"]
+  assert sha(b)==chunk["chunkSha256"]==chunk["originalSha256"]==c["sha256"]
+  assert chunk["provenanceSha256"]==c["provenance_sha256"]
+  if p.exists():assert p.read_bytes()==b,"JPSRE original differs from archive"
+  else:put(p,b)
+  return b,"JPSRE_RECEIPT_VERIFIED",c["acquired_at_jst"]
  receipt=p.with_suffix(p.suffix+".acquisition.json")
  if receipt.exists():
   meta=json.loads(receipt.read_text())
