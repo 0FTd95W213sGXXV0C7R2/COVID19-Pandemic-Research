@@ -784,3 +784,8 @@ Resolution: official annual 2017/2018 publication snapshots, corrections, and un
 ### 2026-12-12T17:01:26.139+09:00（Dot／DOT-AUD-20261212-80：P01角田市回顧表の新規重点県名）
 
 - **佐賀・滋賀の表記差（READY_FOR_VALIDATION）**。[角田市の回顧PDF p.29](https://www.city.kakuda.lg.jp/uploaded/life/21705_68895_misc.pdf#page=29)抽出テキストは8/27新規重点を「高知県、滋賀県、長崎県、宮崎県」とするが、[国公示](https://www.mhlw.go.jp/content/10900000/000826608.pdf#page=1)と[対照表](https://www.mhlw.go.jp/content/10900000/000826609.pdf#page=3)は佐賀県。佐賀県の議会説明も旧唐津市の重点を確認。滋賀県は同日緊急へ移行。回顧表の原画像は未確認のため原稿／抽出の区別は未確定。採録時は国公示と県資料を用い、対象4県のV7に誤りなし。[8/27新規重点4県の監査](../data/audits/DOT-AUD-20261212-80_P01_AUG27_NEW_PRIORITY_RESULT.json)。
+
+
+### 2026-12-12T17:32:12.462+09:00（Dot／DOT-GMIS-01追記）
+
+- **欠落復元の技術成果 READY_FOR_VALIDATION、研究項目HOLD**。[R330別版監査](../data/audits/R330_SOURCE_FIRST_GMIS.json)と[実行成功](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/48951650373)を確認。候補の43保存原本・116,214施設時点・348,642座標、Dot受入表150/150をR330が記録。旧候補維持。Dotは今回、受入条件との記録照合であり、新別版96MBを独立に全件再計算したものではない。研究側で旧候補から維持すべき内容・定義・分析分離・採用条件を確認するまでRESOLVEDにはしない。
