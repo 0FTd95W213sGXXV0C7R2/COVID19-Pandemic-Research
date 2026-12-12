@@ -65,6 +65,24 @@ def run(c):
   b,mode,at=acquire(c,raw)
   if c.get("require_resume"):assert mode=="RESUMED","expected persisted checkpoint"
   result.update(source_url=c["url"],source_sha256=sha(b),acquired_at_jst=at,acquisition=mode,raw_path=c["raw"])
+  if c["format"]=="ocr":
+   import pymupdf,subprocess,tempfile
+   doc=pymupdf.open(stream=b,filetype="pdf"); records=[]
+   assert len(doc)==c["expected_pages"]
+   with tempfile.TemporaryDirectory() as d:
+    for i,page in enumerate(doc):
+     outputs=[]
+     for dpi in (250,350):
+      path=Path(d)/("page-"+str(i)+"-"+str(dpi)+".png")
+      page.get_pixmap(dpi=dpi).save(path)
+      t=subprocess.run(["tesseract",str(path),"stdout","-l","jpn+eng","--psm","6"],capture_output=True,check=True,timeout=90).stdout.decode("utf-8")
+      outputs.append(t)
+     norm=lambda s:re.sub(r"\s+","",s)
+     checks={term:[term in norm(t) for t in outputs] for term in c["expected_terms"]}
+     records.append(dict(page=i+1,text_250=outputs[0],text_350=outputs[1],term_checks=checks,source_sha256=sha(b)))
+   payload="".join(json.dumps(x,ensure_ascii=False,separators=(",",":"))+"\n" for x in records).encode();put(out,payload)
+   result.update(technical="PASS" if all(all(v) for x in records for v in x["term_checks"].values()) else "HOLD",verification_scope="OCR_TWO_RESOLUTIONS_TERM_CHECK_ONLY",independent_engine=False,full_cell_comparison=False,pages=len(records),output=str(out.relative_to(ROOT)),output_sha256=sha(payload))
+   dump(audit,result);return result
   if c["format"]=="html":
    from bs4 import BeautifulSoup
    from lxml import html
