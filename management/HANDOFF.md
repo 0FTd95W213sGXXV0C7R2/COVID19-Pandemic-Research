@@ -1726,3 +1726,7 @@ Generic count schema validator across 109 items, four synthetic checks, unsuppor
 
 ### 2026-12-12T18:50:11.984+09:00 R364
 R362 artifact confirms 73 rechecks, 4 bounded mappings. R363 48959726942 success, 7 supported/66 unsupported. R364 historical R192 condition hashes and official response receipt hashes compared against fixed current snapshot; match alias schema supported. Triggered, counts pending. Historical hash is not necessarily original acquisition hash; no promotion or analysis. Next verify results and investigate mismatches using historical versions.
+
+
+### 2026-12-12T18:51:40.945+09:00 R365
+R364 48959849985 success: 61/62 unique hash pairs, 584/585 references; sole HOLD docs path H02-11, not mismatch. R365 allows pinned docs paths, four security checks, rechecks all pairs; triggered, outcome pending. No new QA promotion or analysis. Next verify saved result and condition scope mapping.
