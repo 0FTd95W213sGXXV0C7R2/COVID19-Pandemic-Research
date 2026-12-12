@@ -1754,3 +1754,9 @@ R369/R370 verified 148061 physical cells, 5 technical PASS, 3 HOLD. R371 persist
 
 ### 2026-12-12T19:02:23.150+09:00 R372
 R371 run 48960831990 in progress at check; handoff recovered. R372 H04-9 BIFF xlrd vs LibreOffice conversion/openpyxl, nonempty typed values and extra coordinates, original SHA verified; formula and blank certification excluded. Triggered, outcome pending. No new download, QA promotion or analysis.
+
+
+### 2026-12-12T19:03:21.059+09:00（Dot／DOT-AUD-20261212-84）
+
+- [9月末の国指定解除](../data/audits/DOT-AUD-20261212-84_P01_SEPT30_RELEASE_RESULT.json)：緊急19・重点8の **27/27一致、差異・判定不能0、N=n=27（100%）**。決定9/28、指定最終9/30、最初の非指定全日10/1を分離。既存の固有開始・終期各177に加算なし。
+- 通知の原本保存・SHA検証済み。JPSRE本番応答確認、再取得・配備なし。統計API上流原バイトと月間無料枠は未確認。次は地方単独措置（10/24–25、10/31–11/1）を別枠で確認。V7・HOLD維持。
