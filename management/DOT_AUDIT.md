@@ -913,3 +913,9 @@
 - [固定計画](../data/audits/DOT-AUD-20261212-65_P01_OKAYAMA_HIROSHIMA_TRANSITIONS_PLAN.json) `37197403e57a465a0a6bdba7c52081fcadb88f4e`／[原典・結果](../data/audits/DOT-AUD-20261212-65_P01_OKAYAMA_HIROSHIMA_TRANSITIONS_RESULT.json)。N=k=2（100%）、県指定の終期6/20・境界6/21は2/2一致、不一致・判定不能0。地方改訂の固有累積18（当初20・国指定各177とは別）。
 - [岡山](https://www.pref.okayama.jp/uploaded/attachment/328677.pdf#page=3)：全県の緊急措置は6/20まで。6/21から岡山市の対象店のみ6/30まで21時閉店・酒類20時まで。県全体のリバウンド防止強化期間は7/20までで、飲食店の時短期間とは別。
 - [広島](https://www.pref.hiroshima.lg.jp/uploaded/attachment/440897.pdf#page=5)：全県の緊急措置は6/20まで、協力支援金の第2期は6/2開始。6/21～7/11は広島・東広島・廿日市の酒類提供店を20時閉店・酒類19時までとした県独自措置。両県とも国の重点措置への移行ではない。HOLD維持。
+
+
+### 2026-12-12T10:00:59.852+09:00（Dot／DOT-AUD-20261212-66：P01 熊本・石川・群馬の6月解除後）
+
+- [固定計画](../data/audits/DOT-AUD-20261212-66_P01_MAY16_PRIORITY_TRANSITIONS_PLAN.json) `b5fe67f4eefa3ad7e4cdc02ffdf25c36517f257a`／[照合結果](../data/audits/DOT-AUD-20261212-66_P01_MAY16_PRIORITY_TRANSITIONS_RESULT.json)。N=k=3、100%。[6/10国公示](https://www.mhlw.go.jp/content/10900000/000793731.pdf#page=1)の変更適用日は6/14、[内閣府会見](https://www.cao.go.jp/minister/2009_y_nishimura/kaiken/20210611kaiken.html)の指定最終日は6/13。V7 3/3一致、不一致・判定不能0。地方改訂の固有累積21（当初20・国指定各177とは別）。
+- [熊本](https://www.pref.kumamoto.jp/uploaded/attachment/213891.pdf#page=7)は熊本市の酒類提供店のみ21時閉店・酒類20:30まで。6/30予定を6/27へ前倒し。[石川](https://www.pref.ishikawa.lg.jp/kouhou/ayumi/r3ayumi.html)は県の飲食店時短を6/13で終了、次は7/26の金沢市内。6/14の認証制度は別。[群馬](https://www.pref.gunma.jp/site/houdou/27290.html)は6/14～20、全35市町村の対象3業種に24条9項で20時閉店・酒類19時まで。非接待の認定店には通常営業の例外。V7・HOLD変更なし。
