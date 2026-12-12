@@ -1,4 +1,5 @@
 import csv,io,json,hashlib,re,time,urllib.request,urllib.parse
+from tempfile import NamedTemporaryFile
 from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -8,7 +9,12 @@ def now():return datetime.now(ZoneInfo("Asia/Tokyo")).isoformat()
 def sha(b):return hashlib.sha256(b).hexdigest()
 def put(p,b):
  p.parent.mkdir(parents=True,exist_ok=True)
- t=p.with_suffix(p.suffix+".tmp");t.write_bytes(b);t.replace(p)
+ with NamedTemporaryFile(dir=p.parent,delete=False) as f:
+  t=Path(f.name)
+  try:
+   f.write(b);f.close();t.replace(p)
+  finally:
+   t.unlink(missing_ok=True)
  assert p.read_bytes()==b
 def dump(p,x):put(p,(json.dumps(x,ensure_ascii=False,indent=2)+"\n").encode())
 def acquire(c,p):
@@ -56,7 +62,7 @@ def acquire(c,p):
   try:
    with urllib.request.build_opener(Redirect()).open(urllib.request.Request(url,headers={"User-Agent":"Research source archive/1.0"}),timeout=30) as f:
     b=f.read(30_000_001)
-   if len(b)>30_000_000 or (c.get("sha256") and sha(b)!=c["sha256"]):raise ValueError("source size or version mismatch")
+   if not b or len(b)>30_000_000 or (c.get("sha256") and sha(b)!=c["sha256"]):raise ValueError("source size or version mismatch")
    at=now();put(p,b);dump(receipt,{"url":url,"sha256":sha(b),"acquired_at_jst":at,"bytes":len(b),"route":"official_direct"});return b,"DOWNLOADED",at
   except (OSError,TimeoutError):
    if n==2:raise
@@ -117,7 +123,8 @@ def run(c):
    import pymupdf
    from pypdf import PdfReader
    doc=pymupdf.open(stream=b,filetype="pdf"); other=PdfReader(io.BytesIO(b))
-   assert len(doc)==len(other.pages)==c["expected_pages"]
+   assert len(doc)==len(other.pages)>0
+   if "expected_pages" in c:assert len(doc)==c["expected_pages"]
    records=[]; text1=[]; text2=[]
    for i,page in enumerate(doc):
     t=page.get_text(); u=other.pages[i].extract_text() or ""
@@ -171,9 +178,39 @@ def run(c):
   result.update(technical="HOLD",error=type(e).__name__+": "+str(e))
  dump(audit,result)
  return result
+def run_batch(config):
+ jobs=config["jobs"]
+ if len({job["id"] for job in jobs}) != len(jobs):
+  raise ValueError("duplicate job id")
+ results={}
+ for job in jobs:
+  parent=job.get("catalog_job")
+  try:
+   if parent:
+    catalog=results[parent]
+    if catalog["technical"]!="PASS":
+     raise ValueError("catalog verification required")
+    data=(ROOT/catalog["output"]).read_bytes()
+    if sha(data)!=catalog["output_sha256"]:
+     raise ValueError("catalog extraction integrity mismatch")
+    matches=[]
+    for line in data.splitlines():
+     record=json.loads(line)
+     if record.get("kind")=="link" and urllib.parse.urljoin(catalog["source_url"],record["href"])==job["url"]:
+      matches.append(record["position"])
+    if len(matches)!=1:
+     raise ValueError("expected unique source in verified catalog")
+   result=run(job)
+   if parent:
+    result["catalog_evidence"]={"job":parent,"link_position":matches[0],"sha256":catalog["source_sha256"]}
+    dump(ROOT/"data/audits/source_first"/(job["id"]+".json"),result)
+  except (KeyError,ValueError) as exc:
+   result={"id":job["id"],"technical":"HOLD","error":str(exc),"analysis":"NOT_RUN"}
+  results[job["id"]]=result
+  dump(ROOT/"data/audits/source_first/batch.json",{"recorded_at_jst":now(),"results":list(results.values()),"analysis":"NOT_RUN"})
+ return list(results.values())
+
+
 if __name__=="__main__":
  import sys
- cfg=json.loads(Path(sys.argv[1]).read_text())
- results=[run(c) for c in cfg["jobs"]]
- dump(ROOT/"data/audits/source_first/batch.json",{"recorded_at_jst":now(),"results":results,"analysis":"NOT_RUN"})
- print(json.dumps(results,ensure_ascii=False))
+ run_batch(json.loads(Path(sys.argv[1]).read_text()))

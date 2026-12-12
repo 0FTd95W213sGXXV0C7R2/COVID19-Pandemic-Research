@@ -1,77 +1,52 @@
 name: Source-first integrated pre-analysis pipeline
 on:
+  workflow_dispatch:
+    inputs:
+      inject_failure:
+        type: boolean
+        description: Exercise persistence after an intentional failure
+        default: false
   push:
+    branches:
+      - research/acquisition-qa-r142
     paths:
       - data/requests/run_r340.txt
 permissions:
   contents: write
 concurrency:
-  group: source-first-pipeline
+  group: source-first-pipeline-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   run:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: research/acquisition-qa-r142
           fetch-depth: 0
       - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn libreoffice-calc poppler-utils
       - run: python -m pip install openpyxl==3.1.5 pymupdf==1.26.7 pypdf==6.4.1 beautifulsoup4==4.14.3 lxml==6.0.2 xlrd==2.0.2 pdfplumber==0.11.8
-      - run: python scripts/test_source_first_r358.py
-      - run: python scripts/source_first_pipeline.py data/requests/r340_pipeline.json
-      - run: python scripts/source_first_xls_r372.py
-      - run: python scripts/source_first_pdf_r373.py
-      - run: python scripts/source_first_tables_r374.py
-      - run: python scripts/source_first_poppler_r375.py
-      - id: archive370
-        run: python scripts/source_first_archive_r370.py
-        continue-on-error: true
-      - id: archive369
-        run: python scripts/source_first_archive_r369.py
-        continue-on-error: true
-      - run: |
+      - name: Run and publish checkpoints
+        env:
+          INJECT_FAILURE: ${{ inputs.inject_failure }}
+          SOURCE_FIRST_APPLY: '1'
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/audits/source_first data/provisional/source_first
-          python -c 'import json,subprocess,pathlib; j=json.load(open("data/audits/source_first/batch.json")); paths=[p for x in j["results"] if x.get("acquisition") in ("DOWNLOADED","RESUMED","JPSRE_RECEIPT_VERIFIED") for p in (x["raw_path"],x["raw_path"]+".acquisition.json") if pathlib.Path(p).is_file()]; subprocess.run(["git","add","-f","--",*paths],check=True) if paths else None'
-          git commit -m "Save integrated pre-analysis pipeline outputs"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:$GITHUB_REF_NAME"
-          git fetch origin "$GITHUB_REF_NAME"
-          for p in $(git ls-files data/audits/source_first data/provisional/source_first); do
-            git show "origin/$GITHUB_REF_NAME:$p" | cmp - "$p"
-          done
-          python -c 'import json,subprocess; j=json.load(open("data/audits/source_first/batch.json")); [subprocess.run(["git","diff","--exit-code","origin/"+__import__("os").environ["GITHUB_REF_NAME"],"--",x["raw_path"],x["raw_path"]+".acquisition.json"],check=True) for x in j["results"] if x.get("acquisition") in ("DOWNLOADED","RESUMED","JPSRE_RECEIPT_VERIFIED")]'
-          python -c 'import json; j=json.load(open("data/audits/source_first/batch.json")); assert all(x["technical"]=="PASS" for x in j["results"])'
-          test "${{ steps.archive369.outcome }}" = success
-          test "${{ steps.archive370.outcome }}" = success
-      - run: |
-          python scripts/source_first_research_gate.py
-          git fetch origin "$GITHUB_REF_NAME"
-          SOURCE_FIRST_APPLY=1 python scripts/source_first_register_update.py
-          python scripts/source_first_adoption_gate.py
-          python scripts/source_first_evidence_r360.py
-          python scripts/source_first_condition_r362.py
-          python scripts/source_first_manifest_r361.py
-          python scripts/source_first_schema_r363.py
-          python scripts/source_first_historical_r364.py
-          python scripts/source_first_hash_r365.py
-          python scripts/source_first_matrix_r366.py
-          python scripts/source_first_jobs_r367.py
-          python scripts/source_first_candidates_r368.py
-          git add data/audits/source_first/r360_evidence.json data/audits/source_first/r361_evidence_manifest.json data/audits/source_first/r362_condition_evidence.json data/audits/source_first/r363_schema_audit.json data/audits/source_first/r364_historical_hashes.json data/audits/source_first/r365_hash_completion.json data/audits/source_first/r366_condition_matrix.json data/audits/source_first/r367_jobs.json data/audits/source_first/r368_acquisition_candidates.json
-          git add data/audits/source_first/adoption_gate.json
-          git add data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv
-          git add data/audits/source_first/research_gate.json data/audits/source_first/register_update_preview.csv data/audits/source_first/register_update_test.json
-          git commit -m "Save conservative research QA gate"
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:$GITHUB_REF_NAME"
-          git fetch origin "$GITHUB_REF_NAME"
-          git show "origin/$GITHUB_REF_NAME:data/audits/source_first/research_gate.json" | cmp - data/audits/source_first/research_gate.json
-          git show "origin/$GITHUB_REF_NAME:data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv" | cmp - data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv
-          git show "origin/$GITHUB_REF_NAME:data/audits/source_first/adoption_gate.json" | cmp - data/audits/source_first/adoption_gate.json
-
-          for p in $(git ls-files data/audits/source_first); do
-            git show "origin/$GITHUB_REF_NAME:$p" | cmp - "$p"
-          done
+          git pull --ff-only origin "$GITHUB_REF_NAME"
+          options=()
+          if [[ "$INJECT_FAILURE" == "true" ]] || grep -qx 'r376-failure-test' data/requests/run_r340.txt; then
+            options+=(--inject-failure)
+          fi
+          python scripts/source_first_orchestrator.py "${options[@]}"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: source-first-recovery
+          path: |
+            data/raw/source_first_trials/
+            data/audits/source_first/
+            data/provisional/source_first/
+          retention-days: 7

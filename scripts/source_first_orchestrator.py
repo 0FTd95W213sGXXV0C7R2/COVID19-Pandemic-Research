@@ -1,0 +1,125 @@
+"""Run source-first stages and publish verifiable checkpoints on the research branch."""
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+from source_first_pipeline import ROOT, dump, now, sha
+
+BRANCH = "research/acquisition-qa-r142"
+AUDITS = "data/audits/source_first"
+OUTPUT = "data/provisional/source_first"
+REGISTER = "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+STAGES = {
+    "extract": (
+        ("test_source_first_r358", ()),
+        ("source_first_pipeline", ("data/requests/r340_pipeline.json",)),
+        ("source_first_xls_r372", ()),
+        ("source_first_pdf_r373", ()),
+        ("source_first_tables_r374", ()),
+        ("source_first_poppler_r375", ()),
+        ("source_first_archive_r370", ()),
+        ("source_first_archive_r369", ()),
+    ),
+    "assess": tuple(
+        (stage, ()) for stage in (
+            "source_first_research_gate", "source_first_register_update",
+            "source_first_adoption_gate", "source_first_evidence_r360",
+            "source_first_condition_r362", "source_first_manifest_r361",
+            "source_first_schema_r363", "source_first_historical_r364",
+            "source_first_hash_r365", "source_first_matrix_r366",
+            "source_first_jobs_r367", "source_first_candidates_r368",
+        )
+    ),
+}
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT)
+
+
+def tracked_paths():
+    return set(git("ls-files", "-z", "--", AUDITS, OUTPUT, REGISTER).decode().split("\0")) - {""}
+
+
+def raw_paths():
+    batch = json.loads((ROOT / AUDITS / "batch.json").read_bytes())
+    paths = set()
+    for job in batch["results"]:
+        if "raw_path" not in job:
+            continue
+        path = ROOT / job["raw_path"]
+        if not path.resolve().is_relative_to(ROOT / "data/raw"):
+            raise ValueError("raw path is outside archive")
+        if sha(path.read_bytes()) != job["source_sha256"]:
+            raise ValueError("local archive hash differs from extraction")
+        paths.add(job["raw_path"])
+        receipt = job["raw_path"] + ".acquisition.json"
+        if (ROOT / receipt).is_file():
+            paths.add(receipt)
+    return paths
+
+
+def publish(phase, include_raw=True):
+    git("add", "--", AUDITS, OUTPUT, REGISTER)
+    paths = tracked_paths() | (raw_paths() if include_raw else set())
+    if paths:
+        git("add", "-f", "--", *sorted(paths))
+    changed = git("diff", "--cached", "--name-only", "-z").decode().split("\0")
+    if not (set(changed) - {""}) <= paths:
+        raise ValueError("staged files outside pipeline")
+    if any(changed):
+        git("commit", "-m", f"Save source-first {phase} checkpoint")
+    git("push", "origin", f"HEAD:refs/heads/{BRANCH}")
+    revision = git("rev-parse", "HEAD").decode().strip()
+    git("fetch", "origin", BRANCH)
+    if git("rev-parse", "FETCH_HEAD").decode().strip() != revision:
+        raise ValueError("branch changed during remote readback")
+    for path in sorted(paths):
+        if git("show", f"FETCH_HEAD:{path}") != (ROOT / path).read_bytes():
+            raise ValueError(f"remote readback mismatch for {path}")
+    return revision, len(paths)
+
+
+def run_stage(name, args):
+    try:
+        return subprocess.run(
+            [sys.executable, f"scripts/{name}.py", *args],
+            cwd=ROOT,
+            timeout=360,
+            check=False,
+        ).returncode
+    except subprocess.TimeoutExpired:
+        return 124
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inject-failure", action="store_true",
+                        help="Exercise checkpoint persistence after extraction.")
+    args = parser.parse_args()
+    if git("status", "--porcelain"):
+        parser.error("start with a clean checkout")
+    git("fetch", "origin", BRANCH)
+    if git("rev-parse", "HEAD") != git("rev-parse", "FETCH_HEAD"):
+        parser.error("check out the latest research branch")
+    report = {"source_head": git("rev-parse", "HEAD").decode().strip(),
+              "recorded_at_jst": now(), "stages": {}, "analysis": "NOT_RUN"}
+    report_path = ROOT / AUDITS / "orchestration.json"
+    for phase, stages in STAGES.items():
+        for stage, stage_args in stages:
+            report["stages"][stage] = run_stage(stage, stage_args)
+            dump(report_path, report)
+        if phase == "extract" and args.inject_failure:
+            report["stages"]["intentional_failure"] = 97
+        dump(report_path, report)
+        revision, count = publish(phase, include_raw=(report["stages"]["source_first_pipeline"] == 0))
+        print(f"{phase}: remote verified {count} files at {revision}", flush=True)
+        if phase == "extract":
+            report["extraction_readback"] = {"revision": revision, "files": count}
+    return int(any(report["stages"].values()))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
