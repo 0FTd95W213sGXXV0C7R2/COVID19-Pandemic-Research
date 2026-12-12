@@ -1,0 +1,44 @@
+name: 109-item source and scope cross-check
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - data/requests/qa_source_scope_trigger.txt
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: qa-source-scope-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - name: Recalculate source SHA and independent annual/monthly QA
+        run: python scripts/qa_source_scope_batch_20261213.py
+      - name: Assert scope-specific comparison success and save with readback
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('data/audits/QA_SOURCE_SCOPE_RECONCILIATION_20261213.json')
+          j=json.loads(p.read_text())
+          assert len(j['items'])==109
+          assert j['summary']['adopted']+j['summary']['hold']==109
+          assert j['specialized_independent_comparison']['H01-2-R414-allcause']['status']=='PASS_TECHNICAL_OBSERVED_SCOPE'
+          print(j['summary'])
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/audits/QA_SOURCE_SCOPE_RECONCILIATION_20261213.json
+          git commit -m "Record independently recomputed source and scope verification"
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
+          git fetch origin research/acquisition-qa-r142
+          git show origin/research/acquisition-qa-r142:data/audits/QA_SOURCE_SCOPE_RECONCILIATION_20261213.json | cmp - data/audits/QA_SOURCE_SCOPE_RECONCILIATION_20261213.json
