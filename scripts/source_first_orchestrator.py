@@ -171,7 +171,8 @@ def main():
     if git("rev-parse", "HEAD") != git("rev-parse", "FETCH_HEAD"):
         parser.error("check out the latest research branch")
     head = git("rev-parse", "HEAD").decode().strip()
-    runner = {"host": socket.gethostname(), "run_id": os.getenv("GITHUB_RUN_ID"),
+    runner = {"host": socket.gethostname(), "name": os.getenv("RUNNER_NAME"),
+              "run_id": os.getenv("GITHUB_RUN_ID"),
               "attempt": os.getenv("GITHUB_RUN_ATTEMPT"), "job": os.getenv("GITHUB_JOB")}
     report = {"source_head": head, "recorded_at_jst": now(), "stages": {},
               "producer": runner, "analysis": "NOT_RUN"}
@@ -182,7 +183,7 @@ def main():
         if not (report.get("runner_loss_drill") and report["checkpoint_phase"] == "extract"
                 and runner["run_id"] and producer["run_id"] == runner["run_id"]
                 and producer["attempt"] == runner["attempt"] and producer["job"] != runner["job"]
-                and producer["host"] != runner["host"]):
+                and runner["name"] and producer.get("name") != runner["name"]):
             parser.error("no eligible extraction checkpoint from a separate runner")
         paths = tracked_paths() | raw_paths()
         for path in paths:
