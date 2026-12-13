@@ -40,8 +40,15 @@ jobs:
             git add -f data/raw/research/r466_c02_15_2023aug_2024dec_as_issued_estat/*.pdf
           fi
           git commit -m 'R466 archive official 2023-24 Labour Force Survey release PDFs and direct value checks'
-          git pull --rebase origin research/acquisition-qa-r142
-          git push origin HEAD:research/acquisition-qa-r142
+          pushed=0
+          for attempt in $(seq 1 20); do
+            git fetch origin research/acquisition-qa-r142
+            git rebase origin/research/acquisition-qa-r142
+            if git push origin HEAD:research/acquisition-qa-r142; then pushed=1; break; fi
+            echo "R466 concurrent branch move during push, attempt=$attempt, retry preserving all changes"
+            sleep 2
+          done
+          test "$pushed" -eq 1
           git fetch origin research/acquisition-qa-r142
           python - <<'PY'
           import hashlib,json,subprocess
