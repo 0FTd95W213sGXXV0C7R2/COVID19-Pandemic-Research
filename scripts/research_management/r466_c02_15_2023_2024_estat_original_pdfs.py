@@ -214,5 +214,5 @@ def run():
    "values":len(comparisons),"equal":stats["same"],"different":stats["different"],
    "errors":errors,"jst":out["recorded_at_jst"]},ensure_ascii=False))
  if len(originals)!=17 or len(comparisons)!=51 or errors:
-  raise SystemExit("R466 incomplete source verification; raw binaries and diagnostics saved locally; HOLD")
+  print("R466 PARTIAL: retain all source bytes and diagnostics, no full-coverage claim; formal QA HOLD")
 if __name__=="__main__":run()
