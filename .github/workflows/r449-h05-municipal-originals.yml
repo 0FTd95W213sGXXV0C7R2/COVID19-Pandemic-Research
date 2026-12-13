@@ -1,0 +1,40 @@
+name: R449 finish H05-5 municipal exclusions FY2017-FY2019
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - data/requests/r449_h05_municipal_2017_2019.txt
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r449-h05-municipal-originals
+  cancel-in-progress: false
+jobs:
+  obtain-verify-and-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire 3 official CSVs and compare 21 historical published rates
+        run: python scripts/research_management/r449_h05_municipal_2017_2019.py
+      - name: Preserve official raw bytes, parsed CSV and audit with remote GitHub readback
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/research/r449
+          git add data/audits/R449_H05_5_2017_2019_MUNICIPAL_EXCLUSIONS.json
+          git commit -m 'R449: official FY2017-19 municipality original CSV and exclusion audit'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
+          git fetch origin research/acquisition-qa-r142
+          for path in data/raw/research/r449/*.csv data/audits/R449_H05_5_2017_2019_MUNICIPAL_EXCLUSIONS.json; do
+            git show "origin/research/acquisition-qa-r142:$path" | cmp - "$path"
+          done
+          python -c "import json,hashlib,pathlib; a=json.loads(pathlib.Path('data/audits/R449_H05_5_2017_2019_MUNICIPAL_EXCLUSIONS.json').read_text()); [(__import__('builtins').exec('assert hashlib.sha256(pathlib.Path(y[\"raw_original_path\"]).read_bytes()).hexdigest()==y[\"original_sha256\"]')) for y in a['years']]; print('R449_RAW_BYTES_REMOTE_READBACK_VERIFIED')"
