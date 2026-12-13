@@ -2103,3 +2103,8 @@ QA PASS全項目を正式採用扱いとするユーザー指示を[運用規程
 - R451で2017～24公式市区町村原本8件のSHAを再確認、全国公式率56/56、派生47県×7年齢×8年=2632行、県原表との直接比較2491/2491一致。不詳自治体を含む141組は既知自治体のみで派生率を計算し自治体不詳数を保存。8番目年齢群の公式受診率は非公表NA（原人数は保持）。[原表全数監査](../data/audits/R451_H05_5_8YEAR_47PREF_RATE_COVERAGE.json)、[派生CSV](../data/processed/H05_5_PREFECTURE_RATES_FROM_OFFICIAL_MUNICIPAL_2017_2024_R451.csv)。[Actions成功ログ](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49052880363)。
 - R452の7条件独立確認後、[正式QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)をH05-5 HOLD→PASS・ADOPTEDに更新。[独立監査](../data/audits/R452_H05_5_INDEPENDENT_SEVEN_CONDITION_ADOPTION_GATE.json)、[正式判定コミット](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/commit/60c0656d8ae16abff3e98b8f0472cb59c7d9f1e0)。[109件主CSV](../data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv)もH05-5のみ更新。[次回作業](NEXT_ACTIONS_109.md)からH05-5のHOLD解除済み。
 - 再開：**正式PASS19/HOLD90、採用19/109**。C02-15は条件1のみHOLDでも残り6が部分照合で、版差/事業所分類不明ならPASSにしない。C05-8は兵庫1994年・熊本2015年の公式除外問題、無断研究範囲縮小は不可。残90項目は七条件を実際に満たすものだけ昇格。Codex PR22未変更、分析NOT_RUN。記録日時JST=2026-12-13T10:50:15.482+09:00。
+
+
+### 2026-12-13T11:01:17.571+09:00（Dot／DOT-AUD-20261213-111）
+- 開始HEAD `7028ad31cdb5aed5a4364c270bbfdb8a37b0e4f5`。宮崎2/21・3/3、福島3/13の3/3を公式資料で確認、地方92→95。H05-5正式PASSを含むR452の並行成果を保持。国境界・HOLD・分析・本番を変更せず。[原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/8cbfe1f8d9903c18eb225aec7cc01235c869ae12/data/audits/DOT-AUD-20261213-111_P01_SPRING_EXIT_RESULT.json)。
+- 次回：新規・進展可能なJPSRE P0を優先。安定時は既監査範囲を照合後、福島3/23会食の再要請を3/13文書と比較、または別県のHOLDに直接関係する未監査境界を事前固定。宮崎の確認済み警報境界は再取得しない。
