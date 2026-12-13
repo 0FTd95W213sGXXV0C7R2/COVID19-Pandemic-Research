@@ -3,11 +3,13 @@ on:
   push:
     branches:
       - chatgpt/qa-alternative-20261213
+      - research/acquisition-qa-r142
     paths:
       - data/requests/qa-alternative-batch-20261213.txt
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: research-qa-alternative-20261213
   cancel-in-progress: false
@@ -42,11 +44,11 @@ jobs:
           git add data/audits/qa_alternative_20261213/
           if ! git diff --cached --quiet; then
             git commit -m 'Persist bounded 49-ID QA execution receipts (no automatic PASS)'
-            git pull --rebase origin chatgpt/qa-alternative-20261213
-            git push origin HEAD:chatgpt/qa-alternative-20261213
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
           fi
-          git fetch origin chatgpt/qa-alternative-20261213
-          git show origin/chatgpt/qa-alternative-20261213:data/audits/qa_alternative_20261213/summary.json | cmp - data/audits/qa_alternative_20261213/summary.json
+          git fetch origin "$GITHUB_REF_NAME"
+          git show "origin/$GITHUB_REF_NAME:data/audits/qa_alternative_20261213/summary.json" | cmp - data/audits/qa_alternative_20261213/summary.json
       - name: Preserve all resumable source checkpoints
         if: always()
         uses: actions/upload-artifact@v4
