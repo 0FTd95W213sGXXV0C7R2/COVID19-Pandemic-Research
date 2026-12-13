@@ -27,7 +27,8 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/processed/H05_5_PREFECTURE_RATES_FROM_OFFICIAL_MUNICIPAL_2017_2024_R451.csv data/audits/R451_H05_5_8YEAR_47PREF_RATE_COVERAGE.json
+          git add -f data/processed/H05_5_PREFECTURE_RATES_FROM_OFFICIAL_MUNICIPAL_2017_2024_R451.csv
+          git add data/audits/R451_H05_5_8YEAR_47PREF_RATE_COVERAGE.json
           git commit -m 'R451 validate 56 national rates and 2632 prefecture age-year records'
           git pull --rebase origin research/acquisition-qa-r142
           git push origin HEAD:research/acquisition-qa-r142
