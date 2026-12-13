@@ -104,10 +104,14 @@ def compute(rows,header_row,mapped,year,published):
     municipalities=[]
     for index,row in enumerate(rows[header_row+1:],header_row+1):
         raw=row[0].strip() if row else ""
-        code=raw.zfill(5) if re.fullmatch(r"\d{4,5}",raw) else None
+        # 2017–2019 official files use "01100札幌市" in one column;
+        # later official files use "1100,札幌市" in separate columns.
+        m=re.match(r"^(\d{5})(?!\d)\s*(.*)$",raw)
+        code=m.group(1) if m else (raw.zfill(5) if re.fullmatch(r"\d{4,5}",raw) else None)
         if code is None or code.endswith("000"):
             continue
-        municipalities.append((code,row,index))
+        municipality_name=(m.group(2).strip() if m and m.group(2).strip() else (row[1] if len(row)>1 else ""))
+        municipalities.append((code,row,index,municipality_name))
     if len(municipalities)<1200:
         raise ValueError(f"Municipality observations unexpectedly low: {year}={len(municipalities)}, header_row={header_row}, first_rows={[(r[:3]) for r in rows[header_row+1:header_row+15]]}, last_rows={[(r[:2]) for r in rows[-5:]]}")
     result=[]
@@ -119,11 +123,11 @@ def compute(rows,header_row,mapped,year,published):
         total_den=total_num=0
         excl=[]
         symbols=Counter()
-        for code,row,index in municipalities:
+        for code,row,index,municipality_name in municipalities:
             d,ds=parse_number(row[den_col] if len(row)>den_col else "")
             n,ns=parse_number(row[num_col] if len(row)>num_col else "")
             if d is None or n is None:
-                excl.append({"municipality_code":code,"municipality_name":row[1] if len(row)>1 else "","raw_denominator":row[den_col] if len(row)>den_col else "","raw_numerator":row[num_col] if len(row)>num_col else "","reason_codes":[ds,ns]})
+                excl.append({"municipality_code":code,"municipality_name":municipality_name,"raw_denominator":row[den_col] if len(row)>den_col else "","raw_numerator":row[num_col] if len(row)>num_col else "","reason_codes":[ds,ns]})
                 symbols[ds]+=1;symbols[ns]+=1
             else:
                 total_den+=d;total_num+=n
