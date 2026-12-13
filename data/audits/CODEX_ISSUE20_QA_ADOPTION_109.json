@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-13T14:16:06.649+09:00",
+  "recorded_at_jst": "2026-12-13T14:18:55.588+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -5532,14 +5532,14 @@
         "plan": "README.md",
         "register": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
       },
-      "bounded_new_check": "R457+R475+R478: official Table10 complete source-first 48 regions (national+47 prefectures) x 8 annual October 1 dates (2017–24) x total/Japanese populations x 3 sex groups x 19 directly published age categories = 43,776/43,776 original cells. 47-pref total 21,432, 47-pref Japanese 21,432, national 912; 5 immutable XLSX source SHA reverified, remote GitHub SHA readback. R478 national total Table10 vs saved direct first-party retrospective PDF R477 8/8; R478 all-age national Table10 vs direct R476 Table11 12/12; R476 2021/2024 direct Table11 total/Japanese 3456 originals, 1692/1692 Table11 total-vs-R264 API and 282/282 Japanese allage vs Table10. R477 first-party 2024 retrospective PDF actual bytes SHA saved, 2017-24 national total 8/8. No full research QA/adoption elevation. R479: 2017–20 and 2022–23 direct first-party Table11 10,368 cells from three newly acquired original XLSX (real HTTP/sha/sheet/year/sex-age verified), with 1,728/1,728 all-age direct matches against original Table10. Together with R476 2021/24 Table11 source 3,456: 2017–24 Table11 13,824/13,824 source direct cells (48 areas x 8 years x 2 population categories x 3 sex x 6 age groups). No missing Table11 source year. Formal QA still HOLD pending longitudinal vintage/denominator/independent sampling assessment.",
+      "bounded_new_check": "R457/R475/R478 all national+47 prefectural Table10 published source cells 2017–2024 total/Japanese/3 sex/19 age 43,776/43,776 from 5 official SHA-pinned originals. R476/R479 first-party Table11 direct broad age 13,824/13,824 8-year national+47pref total/Japanese/3 sex/6 ages from 5 official SHA-pinned originals. R477 first-party official retrospective national PDF 8/8 national total values. R480 and R481 independent stratified random original-source-cell checks 2,802/2,802 Table10 and 2,518/2,518 Table11, 5,320/5,320 overall zero mismatches (95% probability of detecting 1% corruption IN EACH workbook x population stratum; not proof of no error). All audited original/derived/plan byte SHA GitHub remote verified. Item QA HOLD for longitudinal publisher vintage and denominator suitability, NOT_RUN analysis.",
       "series_qa": "BOUNDED_CHECK",
       "conditions": [
         {
           "id": 1,
           "criterion": "all CSV register columns are resolved (no 不明; non-applicable values explicitly marked)",
-          "status": "HOLD",
-          "reason": "主台帳の取得範囲、統合ID、単位と来歴欄を対象系列で確定。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "A05-2 principal register (CSV) updated 2026-12-13 JST with first-party Table10 43776 and Table11 13824 observations, 2021/2024 original and remaining-years publication sources, original SHA/receipt links and independent sampling. Other downstream denominator applicability and harmonized vintage fields not certified, so item HOLD.",
           "prior_r192_decision": "HOLD"
         },
         {
@@ -5581,7 +5581,7 @@
           "id": 7,
           "criterion": "GitHub stored data readback confirmed",
           "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "R479 archived original official XLSX three source SHA plus candidate+audit remote GitHub SHA verified, matched all 1,728/1,728 Table11 all-age values to original Table10; R457/R475–R478 SHA/remote provenance inherited. Formal interpretation and independent sample gate remains HOLD.",
+          "reason": "R457/R475–R479 all official original publisher XLSX/PDF hashes and GitHub remote byte SHA checked. R480 independent Table10 2802/2802 and R481 Table11 2518/2518 original-cell stratified random source checks passed, 10 per-table separate strata and 1%-error 95%-detect design. Full cross-variable denominator eligibility is not proved by source-cell audit; item HOLD.",
           "prior_r192_decision": "PASS"
         }
       ],
@@ -5603,7 +5603,11 @@
         "data/provisional/R479_A05_2_2017_2020_2022_2023_T11_DIRECT_ORIGINAL_CELLS.csv",
         "data/raw/a05/estat/000032166849_fileKind0.xlsx",
         "data/raw/a05/estat/000040045497_fileKind0.xlsx",
-        "data/raw/a05/estat/000040166083_fileKind0.xlsx"
+        "data/raw/a05/estat/000040166083_fileKind0.xlsx",
+        "data/audits/R480_A05_2_43776_STRATIFIED_SOURCE_SAMPLE_PLAN.json",
+        "data/audits/R480_A05_2_43776_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
+        "data/audits/R481_A05_2_13824_STRATIFIED_SOURCE_SAMPLE_PLAN.json",
+        "data/audits/R481_A05_2_13824_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json"
       ],
       "source_urls": [
         "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/18740403.pdf#page=13",
@@ -5628,7 +5632,7 @@
           "first_page": "人口問題研究（J.ofPopul ati onPr obl ems ）74－4 （2018.12）pp.320～335 統 計 全国人口の再生産に関する主要指標：2017年 研究所では，わが国における再生産の水準を明らかにし，その時系列変化を示すため，これまでも 標準化などの加工を行った再生産に関する諸指標を公表している． 本稿では2017年における日本の人口再生産率に関する主要指標について，2017年 1月から12月まで の出生・死亡統計１）（確定数），2017年10月 1日現在の日本人人口２）および2017年簡易生命表３）の数値 に基づき算出した．その内容は，1930年全国人口を標準人口とする標準化人口動態率，女性の人口再 生産"
         }
       ],
-      "remaining": "Table10 2017–24 43,776/43,776 and Table11 2017–24 13,824/13,824 direct first-party original cells are complete across national and 47 prefectures, total/Japanese populations, sex and published age axes. Remaining: independent per-source stratified original-cell sampling (R480), the statistical vintage of 2017–2019 interpolated revisions vs 2020 census pivot and 2021–2024 estimates, cross-item denominator/temporal eligibility and faithful primary research register updates. Do not infer non-published exact persons from rounded thousand values. Formal QA HOLD until seven-condition closure, no analysis.",
+      "remaining": "No remaining 2017-2024 published Table10/Table11 source coordinates in the fixed requested panel; 57,600/57,600 source cells and 5,320/5,320 original source random checks complete. The remaining formal 7-gate scope concerns statistical meaning: explicitly validate 2017-2019 interpolated revised census vintages, 2020 census pivot, 2021-24 estimates, retrospective 2024 publication vs as-issued annual series, and allowable exposure/denominator usage across other research outcomes. Harmonization must preserve population concept (Japanese vs total), direct broad-age published rounding, annual Oct 1 not day-specific denominator. No automatic PASS until independent seven-condition review and evidence of research variable applicability.",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
@@ -5944,6 +5948,24 @@
           "data/audits/R477_A05_2_2017_2024_NATIONAL_8_DIRECT_OFFICIAL_PDF_TABLE1.json",
           "data/audits/R478_A05_2_2017_2024_NATIONAL_912_ORIGINAL_T10_QA.json"
         ]
+      },
+      "r480_r481_independent_source_sample": {
+        "recorded_at_jst": "2026-12-13T14:18:55.588+09:00",
+        "population_original_cells": 57600,
+        "table10_original_cells": 43776,
+        "table11_original_cells": 13824,
+        "table10_sampled": 2802,
+        "table10_sampled_original_matches": 2802,
+        "table11_sampled": 2518,
+        "table11_sampled_original_matches": 2518,
+        "full_source_original_sample_total": 5320,
+        "mismatches": 0,
+        "each_stratum_error_detection": "95% or more probability of discovering a 1% erroneous-cell population",
+        "strata_per_table": 10,
+        "r480": "data/audits/R480_A05_2_43776_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
+        "r481": "data/audits/R481_A05_2_13824_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
+        "formal_qa": "HOLD",
+        "analysis": "NOT_RUN"
       }
     },
     {
@@ -17962,5 +17984,14 @@
     "formal_item_qa": "HOLD",
     "analysis": "NOT_RUN",
     "audit_path": "data/audits/R479_A05_2_SIX_REMAINING_YEARS_T11_OFFICIAL_SOURCE_QA.json"
+  },
+  "r480_r481_latest_evidence": {
+    "recorded_at_jst": "2026-12-13T14:18:55.588+09:00",
+    "table10_independent": "2802/2802",
+    "table11_independent": "2518/2518",
+    "combined_independent": "5320/5320",
+    "item": "A05-2",
+    "qa": "HOLD",
+    "analysis": "NOT_RUN"
   }
 }
