@@ -1,0 +1,51 @@
+name: R478 A05-2 national 912 first-party Table10 total and Japanese original cells
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - scripts/research_management/r478_a05_2_national_912_table10_original.py
+      - .github/workflows/r478-a05-2-national-912-original.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r478-a05-national-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  national-original:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - name: Independently extract national total and Japanese original Table10 cells from existing five XLSX workbooks
+        run: |
+          set -euo pipefail
+          python scripts/research_management/r478_a05_2_national_912_table10_original.py
+      - name: Commit national source coordinates and independently verify remote SHA
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/provisional/R478_A05_2_NATIONAL_TOTAL_JAPANESE_2017_2024_T10_SOURCE_CELLS.csv
+          git add data/audits/R478_A05_2_2017_2024_NATIONAL_912_ORIGINAL_T10_QA.json
+          git commit -m 'R478: preserve 912 national total/Japanese 2017-2024 Table10 original cells'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
+          git fetch origin research/acquisition-qa-r142
+          for f in \
+            data/provisional/R478_A05_2_NATIONAL_TOTAL_JAPANESE_2017_2024_T10_SOURCE_CELLS.csv \
+            data/audits/R478_A05_2_2017_2024_NATIONAL_912_ORIGINAL_T10_QA.json; do
+            local_sha="$(sha256sum "$f" | cut -d' ' -f1)"
+            remote_sha="$(git show "origin/research/acquisition-qa-r142:$f" | sha256sum | cut -d' ' -f1)"
+            test "$local_sha" = "$remote_sha"
+            echo "REMOTE_SHA256_PASS $f $local_sha"
+          done
