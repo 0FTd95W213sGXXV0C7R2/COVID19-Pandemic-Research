@@ -39,7 +39,7 @@ def get(url):
  raise RuntimeError(f"{type(err).__name__}: {err}")
 def parse_sheet(blob,year,month,size):
  from io import BytesIO
- if blob.startswith(b"PK\\x03\\x04"):
+ if blob.startswith(b"PK\x03\x04"):
   wb=load_workbook(BytesIO(blob),read_only=True,data_only=True)
   try:
    ws=wb.worksheets[0]
@@ -106,7 +106,7 @@ def one(item):
   filepath=ORIG/(base+"_table"+str(size)+(".xls" if info["url"].lower().split("?")[0].endswith(".xls") else ".xlsx"))
   if filepath.exists():raw=filepath.read_bytes();method_xlsx="REUSED"
   else:raw,actual=get(info["url"]);method_xlsx="HTTP_200"
-  assert raw.startswith(b"PK\x03\x04"), ("NOT_XLSX",info["url"],raw[:40])
+  assert raw.startswith(b"PK\x03\x04") or raw.startswith(bytes.fromhex("d0cf11e0a1b11ae1")), ("NOT_XLS_OR_XLSX",info["url"],raw[:40])
   parse=parse_sheet(raw,y,m,size)
   info={**info,"path":str(filepath.relative_to(ROOT)),"bytes":len(raw),
    "sha256":sha(raw),"retrieved_at_jst":jst(),"method":method_xlsx,
