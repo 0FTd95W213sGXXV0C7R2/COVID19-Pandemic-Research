@@ -1,0 +1,2957 @@
+{
+  "checked_at_jst": "2026-12-13T10:00:11.233108+09:00",
+  "selected_ids": [
+    "P01-6",
+    "P01-7",
+    "P01-10",
+    "P01-20",
+    "P01-22",
+    "P01-23",
+    "P02-1",
+    "E00-4",
+    "E00-7",
+    "E00-8",
+    "E00-12",
+    "E00-13",
+    "A01-1",
+    "A02-1",
+    "A03-4",
+    "A03-6",
+    "A04-1",
+    "A04-3",
+    "A05-2",
+    "A05-13",
+    "H01-2",
+    "H01-12",
+    "H02-11",
+    "H03-1",
+    "H03-7",
+    "H04-5",
+    "H04-9",
+    "H05-5",
+    "H05-6",
+    "B01-5",
+    "C01-1",
+    "C01-9",
+    "C01-12",
+    "C01-16",
+    "C02-4",
+    "C02-6",
+    "C02-15",
+    "C03-1",
+    "C03-6",
+    "C04-1",
+    "C04-9",
+    "C07-9",
+    "P01-18",
+    "NEW-SUPPLY-01",
+    "X01-1",
+    "X01-3",
+    "X01-4",
+    "X01-19",
+    "X01-20"
+  ],
+  "registered_variables": 109,
+  "automated_items": 25,
+  "manual_only_items": 84,
+  "pass_count": 15,
+  "hold_count": 94,
+  "formal_adoption": "HOLD",
+  "tasks": [
+    {
+      "task_id": "P01-6-coordinate",
+      "handler": "coordinate_recheck",
+      "route": "offline",
+      "expected_scope": "R147の既存照合契約内",
+      "expected_keys": 65,
+      "expected_numeric_matches": 65,
+      "dependencies": [
+        "scripts/research_management/recheck_r147.py"
+      ],
+      "input_parameters": {
+        "variable_id": "P01-6"
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/P01-6-coordinate/comparison.json"
+      ],
+      "checkpoint": "compared",
+      "verification_state": "COORDINATES_MATCHED",
+      "numeric_matches": 65,
+      "checked_at_jst": "2026-12-13T09:59:55.459170+09:00"
+    },
+    {
+      "task_id": "P01-6-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "照合台帳の47件の解除決定・最終適用日を個別の公示原本で確認する。法的境界が違う場合は別欄に残す。",
+      "dependencies": [],
+      "expected_scope": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "緊急宣言88区間を現行版で確認。2020年47区間の解除決定境界は最終適用日と同義にできない。"
+          },
+          {
+            "id": 3,
+            "reason": "緊急宣言88区間を現行版で確認。2020年47区間の解除決定境界は最終適用日と同義にできない。"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.451243+09:00"
+    },
+    {
+      "task_id": "P01-7-coordinate",
+      "handler": "coordinate_recheck",
+      "route": "offline",
+      "expected_scope": "R147の既存照合契約内",
+      "expected_keys": 65,
+      "expected_numeric_matches": 65,
+      "dependencies": [
+        "scripts/research_management/recheck_r147.py"
+      ],
+      "input_parameters": {
+        "variable_id": "P01-7"
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/P01-7-coordinate/comparison.json"
+      ],
+      "checkpoint": "compared",
+      "verification_state": "COORDINATES_MATCHED",
+      "numeric_matches": 65,
+      "checked_at_jst": "2026-12-13T09:59:55.458843+09:00"
+    },
+    {
+      "task_id": "P01-7-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "V7の89区間の終了日と公示の効力を確認する。確認済みの開始日・公示日は再転記しない。",
+      "dependencies": [],
+      "expected_scope": "2021-04-05～2022-03-21（89区間、既存監査範囲）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "重点措置89区間。第129回の元記録65件は地域・開始日・公示日が一致。終了の法的境界と全期間は未確定。"
+          },
+          {
+            "id": 3,
+            "reason": "重点措置89区間。第129回の元記録65件は地域・開始日・公示日が一致。終了の法的境界と全期間は未確定。"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.452719+09:00"
+    },
+    {
+      "task_id": "P01-10-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "「営業時間短縮要請」について保存資料の該当表を確認し、期間・行列・単位・脚注を記録して関連指標との定義差を判定。",
+      "dependencies": [],
+      "expected_scope": "2021～2022年の一部措置期間",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 3,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.453059+09:00"
+    },
+    {
+      "task_id": "P01-20-coordinate",
+      "handler": "coordinate_recheck",
+      "route": "offline",
+      "expected_scope": "R147の既存照合契約内",
+      "expected_keys": 3,
+      "expected_numeric_matches": 3,
+      "dependencies": [
+        "scripts/research_management/recheck_r147.py"
+      ],
+      "input_parameters": {
+        "variable_id": "P01-20"
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/P01-20-coordinate/comparison.json"
+      ],
+      "checkpoint": "compared",
+      "verification_state": "COORDINATES_MATCHED",
+      "numeric_matches": 3,
+      "checked_at_jst": "2026-12-13T09:59:55.459920+09:00"
+    },
+    {
+      "task_id": "P01-20-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "各年都道府県47行を開始年人口の既存結合と照合し、当日人口・対象者累計との差を明記する。",
+      "dependencies": [],
+      "expected_scope": "2020～2022年；人口母数2020～2022年",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "全列の記載と統合判断の根拠を要確認"
+          },
+          {
+            "id": 2,
+            "reason": "2020～2022年の全国母数3値を再照合。10月1日母数と政策当日の人口を区別し、P01-6・P01-7・A05-1の既存結合を保持。"
+          },
+          {
+            "id": 3,
+            "reason": "2020～2022年の全国母数3値を再照合。10月1日母数と政策当日の人口を区別し、P01-6・P01-7・A05-1の既存結合を保持。"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.459482+09:00"
+    },
+    {
+      "task_id": "P01-22-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "「政策の法的拘束力」について保存資料の該当表を確認し、期間・行列・単位・脚注を記録して関連指標との定義差を判定。",
+      "dependencies": [],
+      "expected_scope": "2021～2022年の一部措置期間",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 3,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.459579+09:00"
+    },
+    {
+      "task_id": "P01-23-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "「政策の例外規定」について保存資料の該当表を確認し、期間・行列・単位・脚注を記録して関連指標との定義差を判定。",
+      "dependencies": [],
+      "expected_scope": "2022-01-21～02-13",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 3,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.460144+09:00"
+    },
+    {
+      "task_id": "P02-1-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "「人流」の登録URLまたは最後の監査リンクから、研究期間・粒度に合う原表を特定して取得来歴を記録。",
+      "dependencies": [],
+      "expected_scope": "2020年（全期間未確認）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 取得年月日、統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 3,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.460335+09:00"
+    },
+    {
+      "task_id": "E00-4-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "「検査陽性率」について保存資料の該当表を確認し、期間・行列・単位・脚注を記録して関連指標との定義差を判定。",
+      "dependencies": [],
+      "expected_scope": "2022-06-06～2022-08-22週（2週判読保留）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 取得年月日、統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 3,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.460506+09:00"
+    },
+    {
+      "task_id": "E00-7-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "研究者判断が必要",
+      "next_action": "定義の違う期間を別系列に保つ方針と研究上の扱いを確定。",
+      "dependencies": [],
+      "expected_scope": "全国公表CSV照合済み2020-05-09～2023-05-08（1,095日）；補助系列・公表末日はHOLD",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 2,
+            "reason": "補助系列の定義と未確定の公表末日は接合しない。"
+          },
+          {
+            "id": 3,
+            "reason": "補助系列の定義と未確定の公表末日は接合しない。"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.460679+09:00"
+    },
+    {
+      "task_id": "E00-8-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "研究者判断が必要",
+      "next_action": "補助系列を別管理した上で研究対象日と欠測の扱いを確定。",
+      "dependencies": [],
+      "expected_scope": "2020-05-09～2023-05-08（保存1,095日。初日増分は計算対象外）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 2,
+            "reason": "公表末日の減少・地域欠損と補助系列の時点差が残る。先頭日の差分は非該当。"
+          },
+          {
+            "id": 3,
+            "reason": "公表末日の減少・地域欠損と補助系列の時点差が残る。先頭日の差分は非該当。"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.461067+09:00"
+    },
+    {
+      "task_id": "E00-12-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "404の発行元移転先に同一ファイルがあるか確認し、標本母集団と変異株割合の確定対象を照合する。",
+      "dependencies": [],
+      "expected_scope": "2024年第26～29週",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 取得年月日、統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "登録された2つの旧PDFは前回404。原典更新先と母集団・標本の対応は未解決。"
+          },
+          {
+            "id": 3,
+            "reason": "登録された2つの旧PDFは前回404。原典更新先と母集団・標本の対応は未解決。"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.461216+09:00"
+    },
+    {
+      "task_id": "E00-13-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "研究者判断が必要",
+      "next_action": "「ワクチン接種回数及び接種率」について直接観測の必須条件と関連指標を別系列として扱う範囲を確定。",
+      "dependencies": [],
+      "expected_scope": "2024-03-31累積",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "累計表の対象年齢群・接種回数は確認済み。時系列・地域別の研究範囲は未確定。"
+          },
+          {
+            "id": 3,
+            "reason": "累計表の回数と率を区別。分母変更後との長期比較に残件。"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.461429+09:00"
+    },
+    {
+      "task_id": "A01-1-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "既存消防庁XLSXと週次PDFの版・期間を照合し、未対応週と様式変更前後の必須欄を特定する。",
+      "dependencies": [],
+      "expected_scope": "先頭2020-03-30、最後に確認した非コロナ疑い系列2024-03-31（全指標の最終観測日未確定）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "消防庁保存XLSXとPDF前年同期の座標照合2,652値を再利用。全期間・様式差の確認が残る。"
+          },
+          {
+            "id": 3,
+            "reason": "消防庁保存XLSXとPDF前年同期の座標照合2,652値を再利用。全期間・様式差の確認が残る。"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.461733+09:00"
+    },
+    {
+      "task_id": "A02-1-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "研究者判断が必要",
+      "next_action": "外来延数を独立指標として使うか、実人数の別原典を求めるかを決定。",
+      "dependencies": [],
+      "expected_scope": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "延数の系列と重複除去済み実患者数は別定義。実人数の原典・範囲が未確定。"
+          },
+          {
+            "id": 3,
+            "reason": "延数の系列と重複除去済み実患者数は別定義。実人数の原典・範囲が未確定。"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.461855+09:00"
+    },
+    {
+      "task_id": "A03-4-estat-screening_other",
+      "handler": "resume_estat",
+      "route": "api",
+      "input_parameters": {
+        "statsDataId": "0002041074",
+        "cdArea": "13000"
+      },
+      "dependencies": [
+        "data/audits/R147_API_screening_other.json",
+        "data/audits/r148_api/screening_other_101.json"
+      ],
+      "expected_scope": "第147回と同じ絞り込み。取得完了と項目QAを別に判定",
+      "expected_keys": 1083,
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/A03-4-estat-screening_other/checkpoint.json"
+      ],
+      "checkpoint": 1084,
+      "verification_state": "ACQUISITION_COMPLETE",
+      "checked_at_jst": "2026-12-13T09:59:55.484062+09:00"
+    },
+    {
+      "task_id": "A03-4-estat-screening_count",
+      "handler": "resume_estat",
+      "route": "api",
+      "input_parameters": {
+        "statsDataId": "0003442407"
+      },
+      "dependencies": [
+        "data/audits/R147_API_screening_count.json",
+        "data/audits/r148_api/screening_count_101.json",
+        "data/audits/r148_api/screening_count_201.json",
+        "data/audits/r148_api/screening_count_301.json",
+        "data/audits/r150_api/screening_count_1301.json",
+        "data/audits/r150_api/screening_count_2301.json",
+        "data/audits/r151_api/screening_count_3301.json"
+      ],
+      "expected_scope": "第147回と同じ絞り込み。取得完了と項目QAを別に判定",
+      "expected_keys": 74727,
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/A03-4-estat-screening_count/checkpoint.json"
+      ],
+      "checkpoint": 7301,
+      "verification_state": "ACQUISITION_PARTIAL",
+      "checked_at_jst": "2026-12-13T10:00:09.702900+09:00"
+    },
+    {
+      "task_id": "A03-4-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "2表を対象調査年・検診種別・受診あり・総数・地域・年齢で絞り込み、人数と分母を別々に出す。確認前の割合算出は行わない。",
+      "dependencies": [],
+      "expected_scope": "2019、2022年（保存表）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "コードと数値の公式API2ページ取得済み。千人の受診者数と受診率の分母が異なるため、検診の定義・年齢・調査年で絞り込む。"
+          },
+          {
+            "id": 3,
+            "reason": "コードと数値の公式API2ページ取得済み。千人の受診者数と受診率の分母が異なるため、検診の定義・年齢・調査年で絞り込む。"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.464572+09:00"
+    },
+    {
+      "task_id": "A03-6-cache-e5c14d371ae9",
+      "handler": "verify_cache",
+      "route": "cache",
+      "expected_scope": "バイト・形式の確認",
+      "expected_keys": null,
+      "input_parameters": {
+        "url": "https://ganjoho.jp/public/qa_links/report/hosp_c/pdf/2023_report.pdf",
+        "final_url": "https://ganjoho.jp/public/qa_links/report/hosp_c/pdf/2023_report.pdf",
+        "retrieved_at_jst": "2026-12-08T12:30:44.469891+09:00",
+        "sha256": "e5c14d371ae9ecc8a458b614178b860c691942ac8fd7fe9ffaf2e7a555380146",
+        "bytes": 4329879,
+        "kind": "pdf",
+        "file": "e5c14d371ae9ecc8a458b614178b860c691942ac8fd7fe9ffaf2e7a555380146.pdf",
+        "github_path": "data/raw/research/r144/e5c14d371ae9ecc8a458b614178b860c691942ac8fd7fe9ffaf2e7a555380146.pdf",
+        "resume_policy": "read_and_hash_github_blob"
+      },
+      "dependencies": [
+        "data/raw/research/r144/e5c14d371ae9ecc8a458b614178b860c691942ac8fd7fe9ffaf2e7a555380146.pdf"
+      ],
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/A03-6-cache-e5c14d371ae9/original.json"
+      ],
+      "checkpoint": "original_checked",
+      "verification_state": "ORIGINAL_HASH_VERIFIED",
+      "checked_at_jst": "2026-12-13T09:59:55.479436+09:00"
+    },
+    {
+      "task_id": "A03-6-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "「がん診断時の進行度」について保存資料の該当表を確認し、期間・行列・単位・脚注を記録して関連指標との定義差を判定。 最初の候補はPDF 1ページ。",
+      "dependencies": [],
+      "expected_scope": "2018～2022年（749施設）、2018～2023年（738施設）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 3,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.479955+09:00"
+    },
+    {
+      "task_id": "A04-1-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "研究者判断が必要",
+      "next_action": "全国実人数の要件と施設報告の扱いを確定。",
+      "dependencies": [],
+      "expected_scope": "2021-12-01～2024-03-06（43公表時点の候補セル）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "実入院患者の対象施設と定義の一致"
+          },
+          {
+            "id": 3,
+            "reason": "実入院患者の対象施設と定義の一致"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.483329+09:00"
+    },
+    {
+      "task_id": "A04-3-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "研究者判断が必要",
+      "next_action": "即応病床と日別稼働可能病床の定義を明示。",
+      "dependencies": [],
+      "expected_scope": "2021-12-01～2024-03-06（43公表時点の候補セル）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "即応病床の時点境界・定義"
+          },
+          {
+            "id": 3,
+            "reason": "即応病床の時点境界・定義"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.484222+09:00"
+    },
+    {
+      "task_id": "A05-2-coordinate",
+      "handler": "coordinate_recheck",
+      "route": "offline",
+      "expected_scope": "R147の既存照合契約内",
+      "expected_keys": 228,
+      "expected_numeric_matches": 228,
+      "dependencies": [
+        "scripts/research_management/recheck_r147.py"
+      ],
+      "input_parameters": {
+        "variable_id": "A05-2"
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/A05-2-coordinate/comparison.json"
+      ],
+      "checkpoint": "compared",
+      "verification_state": "COORDINATES_MATCHED",
+      "numeric_matches": 228,
+      "checked_at_jst": "2026-12-13T09:59:55.633785+09:00"
+    },
+    {
+      "task_id": "A05-2-cache-05953b9ba9f8",
+      "handler": "verify_cache",
+      "route": "cache",
+      "expected_scope": "バイト・形式の確認",
+      "expected_keys": null,
+      "input_parameters": {
+        "url": "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/25810407.pdf",
+        "final_url": "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/25810407.pdf",
+        "retrieved_at_jst": "2026-12-08T12:33:35.175666+09:00",
+        "sha256": "05953b9ba9f85d47a57561db02ff1fa405c8a34c3e894129180f8e920f8d7029",
+        "bytes": 1150404,
+        "kind": "pdf",
+        "file": "05953b9ba9f85d47a57561db02ff1fa405c8a34c3e894129180f8e920f8d7029.pdf",
+        "github_path": "data/raw/research/r144/05953b9ba9f85d47a57561db02ff1fa405c8a34c3e894129180f8e920f8d7029.pdf",
+        "resume_policy": "read_and_hash_github_blob"
+      },
+      "dependencies": [
+        "data/raw/research/r144/05953b9ba9f85d47a57561db02ff1fa405c8a34c3e894129180f8e920f8d7029.pdf"
+      ],
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/A05-2-cache-05953b9ba9f8/original.json"
+      ],
+      "checkpoint": "original_checked",
+      "verification_state": "ORIGINAL_HASH_VERIFIED",
+      "checked_at_jst": "2026-12-13T09:59:55.540237+09:00"
+    },
+    {
+      "task_id": "A05-2-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "原保存CSVのraw_cellから5表の座標を抽出し、地域×年の単位で比較。千人と人は元単位を保持する。",
+      "dependencies": [],
+      "expected_scope": "2017～2024年",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "2017～2020年の三重県の年齢・性別228値を照合。残る県・2021年以降・単位と版の接続は未確定。"
+          },
+          {
+            "id": 3,
+            "reason": "2017～2020年の三重県の年齢・性別228値を照合。残る県・2021年以降・単位と版の接続は未確定。"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.579237+09:00"
+    },
+    {
+      "task_id": "A05-13-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "研究者判断が必要",
+      "next_action": "「実際に稼働可能な医療資源」について直接観測の必須条件と関連指標を別系列として扱う範囲を確定。",
+      "dependencies": [],
+      "expected_scope": "2024-03-27（ファイル名記載）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: ソースURL、取得年月日、統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "要求指標と公表系列の定義・範囲の対応判断が必要"
+          },
+          {
+            "id": 3,
+            "reason": "要求指標と公表系列の定義・範囲の対応判断が必要"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.633314+09:00"
+    },
+    {
+      "task_id": "H01-2-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "研究者判断が必要",
+      "next_action": "各粒度を必須とする範囲及び死因階層を確定。",
+      "dependencies": [],
+      "expected_scope": "2017～2024暦年（年次8観測×男女計・男性・女性、死因ごと）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "月次・地域別・年齢別の要求範囲"
+          },
+          {
+            "id": 3,
+            "reason": "月次・地域別・年齢別の要求範囲"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.634123+09:00"
+    },
+    {
+      "task_id": "H01-12-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "「疾病負担」について保存資料の該当表を確認し、期間・行列・単位・脚注を記録して関連指標との定義差を判定。",
+      "dependencies": [],
+      "expected_scope": "2019–2023",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 3,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.634347+09:00"
+    },
+    {
+      "task_id": "H02-11-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "「自殺死亡数及び死亡率の公的集計」の登録URLまたは最後の監査リンクから、研究期間・粒度に合う原表を特定して取得来歴を記録。",
+      "dependencies": [],
+      "expected_scope": "2017、2018、2019、2020、2021、2022、2023、2024年（保存CSV）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 取得年月日、統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 3,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 4,
+            "reason": "死亡数の公式資料を確認。死亡率の資料は未確定。"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.634581+09:00"
+    },
+    {
+      "task_id": "H03-1-cache-d9c4f95134f7",
+      "handler": "verify_cache",
+      "route": "cache",
+      "expected_scope": "バイト・形式の確認",
+      "expected_keys": null,
+      "input_parameters": {
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000040409506",
+        "final_url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000040409506",
+        "retrieved_at_jst": "2026-12-08T12:33:31.669241+09:00",
+        "sha256": "d9c4f95134f7db4e290653956feedefb085c561a2b32909aa256adc58e961684",
+        "bytes": 267574,
+        "kind": "xlsx",
+        "file": "d9c4f95134f7db4e290653956feedefb085c561a2b32909aa256adc58e961684.xlsx",
+        "github_path": "data/raw/research/r144/d9c4f95134f7db4e290653956feedefb085c561a2b32909aa256adc58e961684.xlsx",
+        "resume_policy": "read_and_hash_github_blob"
+      },
+      "dependencies": [
+        "data/raw/research/r144/d9c4f95134f7db4e290653956feedefb085c561a2b32909aa256adc58e961684.xlsx"
+      ],
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/H03-1-cache-d9c4f95134f7/original.json"
+      ],
+      "checkpoint": "original_checked",
+      "verification_state": "ORIGINAL_HASH_VERIFIED",
+      "checked_at_jst": "2026-12-13T09:59:55.676769+09:00"
+    },
+    {
+      "task_id": "H03-1-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "研究者判断が必要",
+      "next_action": "学年別・時点別の必須条件を確定。",
+      "dependencies": [],
+      "expected_scope": "2017～2024年度（小学生312公表候補セル、共通4校種1,248セル）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 2,
+            "reason": "学年別の全要求範囲及び調査時点・分母を確定できない。H03-2との保持関係を維持。"
+          },
+          {
+            "id": 3,
+            "reason": "学年別の全要求範囲及び調査時点・分母を確定できない。H03-2との保持関係を維持。"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.635061+09:00"
+    },
+    {
+      "task_id": "H03-7-coordinate",
+      "handler": "coordinate_recheck",
+      "route": "offline",
+      "expected_scope": "R147の既存照合契約内",
+      "expected_keys": 270,
+      "expected_numeric_matches": 270,
+      "dependencies": [
+        "scripts/research_management/recheck_r147.py"
+      ],
+      "input_parameters": {
+        "variable_id": "H03-7"
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/H03-7-coordinate/comparison.json"
+      ],
+      "checkpoint": "compared",
+      "verification_state": "COORDINATES_MATCHED",
+      "numeric_matches": 270,
+      "checked_at_jst": "2026-12-13T09:59:55.657036+09:00"
+    },
+    {
+      "task_id": "H03-7-estat-activity",
+      "handler": "resume_estat",
+      "route": "api",
+      "input_parameters": {
+        "statsDataId": "0003224464"
+      },
+      "dependencies": [
+        "data/audits/R147_API_activity.json",
+        "data/audits/r148_api/activity_351.json"
+      ],
+      "expected_scope": "第147回と同じ絞り込み。取得完了と項目QAを別に判定",
+      "expected_keys": 891,
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/H03-7-estat-activity/checkpoint.json"
+      ],
+      "checkpoint": 892,
+      "verification_state": "ACQUISITION_COMPLETE",
+      "checked_at_jst": "2026-12-13T09:59:55.676373+09:00"
+    },
+    {
+      "task_id": "H03-7-cache-46fc7eeca5b7",
+      "handler": "verify_cache",
+      "route": "cache",
+      "expected_scope": "バイト・形式の確認",
+      "expected_keys": null,
+      "input_parameters": {
+        "url": "https://www.mhlw.go.jp/content/001435372.pdf",
+        "final_url": "https://www.mhlw.go.jp/content/001435372.pdf",
+        "retrieved_at_jst": "2026-12-08T12:33:47.662545+09:00",
+        "sha256": "46fc7eeca5b77ba18399b61676f8432e2f9ae78c4bbfda98f778901794edc249",
+        "bytes": 491626,
+        "kind": "pdf",
+        "file": "46fc7eeca5b77ba18399b61676f8432e2f9ae78c4bbfda98f778901794edc249.pdf",
+        "github_path": "data/raw/research/r144/46fc7eeca5b77ba18399b61676f8432e2f9ae78c4bbfda98f778901794edc249.pdf",
+        "resume_policy": "read_and_hash_github_blob"
+      },
+      "dependencies": [
+        "data/raw/research/r144/46fc7eeca5b77ba18399b61676f8432e2f9ae78c4bbfda98f778901794edc249.pdf"
+      ],
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/H03-7-cache-46fc7eeca5b7/original.json"
+      ],
+      "checkpoint": "original_checked",
+      "verification_state": "ORIGINAL_HASH_VERIFIED",
+      "checked_at_jst": "2026-12-13T09:59:55.677993+09:00"
+    },
+    {
+      "task_id": "H03-7-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "2022年以後の同定可能な年次を公式PDF図25-1/25-2及び新しいAPI表で比較し、2020/2021年の非調査を明示する。",
+      "dependencies": [],
+      "expected_scope": "2017～2019、2022～2023年（2020・2021調査中止）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "2017～2019年公表表の重複270値が一致。2020・2021年は調査中止。2022年以降の同定、歩数以外の活動量は未確定。"
+          },
+          {
+            "id": 3,
+            "reason": "2017～2019年公表表の重複270値が一致。2020・2021年は調査中止。2022年以降の同定、歩数以外の活動量は未確定。"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.677033+09:00"
+    },
+    {
+      "task_id": "H04-5-cache-e0dc6a90874e",
+      "handler": "verify_cache",
+      "route": "cache",
+      "expected_scope": "バイト・形式の確認",
+      "expected_keys": null,
+      "input_parameters": {
+        "url": "https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/kyufu/2024/dl/202412_gaiyou.pdf",
+        "final_url": "https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/kyufu/2024/dl/202412_gaiyou.pdf",
+        "retrieved_at_jst": "2026-12-08T12:33:52.735441+09:00",
+        "sha256": "e0dc6a90874e5ca6a806dbb6ceb12104cdefb117775296aae8cc13f644eabcd9",
+        "bytes": 87028,
+        "kind": "pdf",
+        "file": "e0dc6a90874e5ca6a806dbb6ceb12104cdefb117775296aae8cc13f644eabcd9.pdf",
+        "github_path": "data/raw/research/r144/e0dc6a90874e5ca6a806dbb6ceb12104cdefb117775296aae8cc13f644eabcd9.pdf",
+        "resume_policy": "read_and_hash_github_blob"
+      },
+      "dependencies": [
+        "data/raw/research/r144/e0dc6a90874e5ca6a806dbb6ceb12104cdefb117775296aae8cc13f644eabcd9.pdf"
+      ],
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/H04-5-cache-e0dc6a90874e/original.json"
+      ],
+      "checkpoint": "original_checked",
+      "verification_state": "ORIGINAL_HASH_VERIFIED",
+      "checked_at_jst": "2026-12-13T09:59:55.677760+09:00"
+    },
+    {
+      "task_id": "H04-5-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "取得済み介護給付PDFから受給者数表の分母単位を確認し、介護/予防及び利用回数の重複を分ける。",
+      "dependencies": [],
+      "expected_scope": "2021～2024年度",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "介護給付費等実態統計のPDFを再読。受給者の計数単位・全国地域別・各年度の表対応は未確定。"
+          },
+          {
+            "id": 3,
+            "reason": "介護給付費等実態統計のPDFを再読。受給者の計数単位・全国地域別・各年度の表対応は未確定。"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.678173+09:00"
+    },
+    {
+      "task_id": "H04-9-coordinate",
+      "handler": "coordinate_recheck",
+      "route": "offline",
+      "expected_scope": "R147の既存照合契約内",
+      "expected_keys": 266,
+      "expected_numeric_matches": 190,
+      "dependencies": [
+        "scripts/research_management/recheck_r147.py"
+      ],
+      "input_parameters": {
+        "variable_id": "H04-9"
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/H04-9-coordinate/comparison.json"
+      ],
+      "checkpoint": "compared",
+      "verification_state": "COORDINATES_MATCHED",
+      "numeric_matches": 190,
+      "checked_at_jst": "2026-12-13T09:59:55.684935+09:00"
+    },
+    {
+      "task_id": "H04-9-cache-9e8cff790f75",
+      "handler": "verify_cache",
+      "route": "cache",
+      "expected_scope": "バイト・形式の確認",
+      "expected_keys": null,
+      "input_parameters": {
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000031747673",
+        "final_url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000031747673",
+        "retrieved_at_jst": "2026-12-08T12:33:29.272009+09:00",
+        "sha256": "9e8cff790f753175d6a7a53718309f3e2ef8cfa6aaf80a428a2c7c40741394d1",
+        "bytes": 45056,
+        "kind": "xls",
+        "file": "9e8cff790f753175d6a7a53718309f3e2ef8cfa6aaf80a428a2c7c40741394d1.xls",
+        "github_path": "data/raw/research/r147/9e8cff790f753175d6a7a53718309f3e2ef8cfa6aaf80a428a2c7c40741394d1.xls",
+        "resume_policy": "read_and_hash_github_blob"
+      },
+      "dependencies": [
+        "data/raw/research/r147/9e8cff790f753175d6a7a53718309f3e2ef8cfa6aaf80a428a2c7c40741394d1.xls"
+      ],
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/H04-9-cache-9e8cff790f75/original.json"
+      ],
+      "checkpoint": "original_checked",
+      "verification_state": "ORIGINAL_HASH_VERIFIED",
+      "checked_at_jst": "2026-12-13T09:59:55.684482+09:00"
+    },
+    {
+      "task_id": "H04-9-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "旧全国XLS原表は再照合済み。2018～2024年地域別のサービス別公表範囲と記号・回収率を照合する。",
+      "dependencies": [],
+      "expected_scope": "2011～2024年各9月",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "保存した原XLSの266座標を照合。190数値及び非数値76欄が一致。全国9月利用実人員は後年地域別系列と混ぜず、全サービス範囲未確定。"
+          },
+          {
+            "id": 3,
+            "reason": "保存した原XLSの266座標を照合。190数値及び非数値76欄が一致。全国9月利用実人員は後年地域別系列と混ぜず、全サービス範囲未確定。"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.684792+09:00"
+    },
+    {
+      "task_id": "H05-5-cache-f90c55405d39",
+      "handler": "verify_cache",
+      "route": "cache",
+      "expected_scope": "バイト・形式の確認",
+      "expected_keys": null,
+      "input_parameters": {
+        "url": "https://www.mhlw.go.jp/toukei/saikin/hw/c-hoken/19/dl/R01gaikyo.pdf",
+        "final_url": "https://www.mhlw.go.jp/toukei/saikin/hw/c-hoken/19/dl/R01gaikyo.pdf",
+        "retrieved_at_jst": "2026-12-08T12:33:52.278292+09:00",
+        "sha256": "f90c55405d392d225d03d097d6c191ee68d580e88a257a25c5ffd4f52bdf99a6",
+        "bytes": 576520,
+        "kind": "pdf",
+        "file": "f90c55405d392d225d03d097d6c191ee68d580e88a257a25c5ffd4f52bdf99a6.pdf",
+        "github_path": "data/raw/research/r144/f90c55405d392d225d03d097d6c191ee68d580e88a257a25c5ffd4f52bdf99a6.pdf",
+        "resume_policy": "read_and_hash_github_blob"
+      },
+      "dependencies": [
+        "data/raw/research/r144/f90c55405d392d225d03d097d6c191ee68d580e88a257a25c5ffd4f52bdf99a6.pdf"
+      ],
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/H05-5-cache-f90c55405d39/original.json"
+      ],
+      "checkpoint": "original_checked",
+      "verification_state": "ORIGINAL_HASH_VERIFIED",
+      "checked_at_jst": "2026-12-13T09:59:55.686326+09:00"
+    },
+    {
+      "task_id": "H05-5-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "H05の260セル転記を原本の該当年度表1-4へ対応付け、対象児と受診した児の欄を区別する。",
+      "dependencies": [],
+      "expected_scope": "2017～2024年度（公表受診率候補56件、健診関連保存全260セル）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "取得済み公式PDFの表・脚注候補を抽出。既存260セル転記と該当ページ・分母の照合が残る。"
+          },
+          {
+            "id": 3,
+            "reason": "取得済み公式PDFの表・脚注候補を抽出。既存260セル転記と該当ページ・分母の照合が残る。"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.685207+09:00"
+    },
+    {
+      "task_id": "H05-6-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "PDFの接種区分・年齢・年度ラベルを確認し、必要な時系列の公表と欠損記号を記録する。",
+      "dependencies": [],
+      "expected_scope": "2020～2025年度",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "公式PDFの資料を再確認。ワクチン別に対象年齢・分母・時期が異なり接種率の全対象を未確定。"
+          },
+          {
+            "id": 3,
+            "reason": "公式PDFの資料を再確認。ワクチン別に対象年齢・分母・時期が異なり接種率の全対象を未確定。"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.685464+09:00"
+    },
+    {
+      "task_id": "B01-5-cache-a527066e01c1",
+      "handler": "verify_cache",
+      "route": "cache",
+      "expected_scope": "バイト・形式の確認",
+      "expected_keys": null,
+      "input_parameters": {
+        "url": "https://www.mhlw.go.jp/content/10800000/000653217.pdf",
+        "final_url": "https://www.mhlw.go.jp/content/10800000/000653217.pdf",
+        "retrieved_at_jst": "2026-12-08T12:33:48.367147+09:00",
+        "sha256": "a527066e01c180438679d48c6c7d263de22bf623c806d0801fdb240ee6e73081",
+        "bytes": 351445,
+        "kind": "pdf",
+        "file": "a527066e01c180438679d48c6c7d263de22bf623c806d0801fdb240ee6e73081.pdf",
+        "github_path": "data/raw/research/r144/a527066e01c180438679d48c6c7d263de22bf623c806d0801fdb240ee6e73081.pdf",
+        "resume_policy": "read_and_hash_github_blob"
+      },
+      "dependencies": [
+        "data/raw/research/r144/a527066e01c180438679d48c6c7d263de22bf623c806d0801fdb240ee6e73081.pdf"
+      ],
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/B01-5-cache-a527066e01c1/original.json"
+      ],
+      "checkpoint": "original_checked",
+      "verification_state": "ORIGINAL_HASH_VERIFIED",
+      "checked_at_jst": "2026-12-13T09:59:55.686430+09:00"
+    },
+    {
+      "task_id": "B01-5-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "「時間外労働」について保存資料の該当表を確認し、期間・行列・単位・脚注を記録して関連指標との定義差を判定。 最初の候補はPDF 1ページ。",
+      "dependencies": [],
+      "expected_scope": "2019年9月（調査週）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 3,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.686612+09:00"
+    },
+    {
+      "task_id": "C01-1-cache-5d5dcb1b7dd2",
+      "handler": "verify_cache",
+      "route": "cache",
+      "expected_scope": "バイト・形式の確認",
+      "expected_keys": null,
+      "input_parameters": {
+        "url": "https://www.mext.go.jp/content/20210929-mxt_kyoiku01-000017645_s4-1.pdf",
+        "final_url": "https://www.mext.go.jp/content/20210929-mxt_kyoiku01-000017645_s4-1.pdf",
+        "retrieved_at_jst": "2026-12-08T12:33:43.417128+09:00",
+        "sha256": "5d5dcb1b7dd2928850594ae65cf6cc56fb2a8bf8f342e00830d41967493b1378",
+        "bytes": 5294837,
+        "kind": "pdf",
+        "file": "5d5dcb1b7dd2928850594ae65cf6cc56fb2a8bf8f342e00830d41967493b1378.pdf",
+        "github_path": "data/raw/research/r144/5d5dcb1b7dd2928850594ae65cf6cc56fb2a8bf8f342e00830d41967493b1378.pdf",
+        "resume_policy": "read_and_hash_github_blob"
+      },
+      "dependencies": [
+        "data/raw/research/r144/5d5dcb1b7dd2928850594ae65cf6cc56fb2a8bf8f342e00830d41967493b1378.pdf"
+      ],
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/C01-1-cache-5d5dcb1b7dd2/original.json"
+      ],
+      "checkpoint": "original_checked",
+      "verification_state": "ORIGINAL_HASH_VERIFIED",
+      "checked_at_jst": "2026-12-13T09:59:55.700459+09:00"
+    },
+    {
+      "task_id": "C01-1-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "「全国学力・学習状況調査得点」について保存資料の該当表を確認し、期間・行列・単位・脚注を記録して関連指標との定義差を判定。",
+      "dependencies": [],
+      "expected_scope": "2019・2021年度",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 3,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.686956+09:00"
+    },
+    {
+      "task_id": "C01-9-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "「休校日数」について保存資料の該当表を確認し、期間・行列・単位・脚注を記録して関連指標との定義差を判定。 最初の候補はPDF 1ページ。",
+      "dependencies": [],
+      "expected_scope": "2020-04-01～06-23、2022-01-01～01-31",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 3,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.687108+09:00"
+    },
+    {
+      "task_id": "C01-12-coordinate",
+      "handler": "coordinate_recheck",
+      "route": "offline",
+      "expected_scope": "R147の既存照合契約内",
+      "expected_keys": 18,
+      "expected_numeric_matches": 18,
+      "dependencies": [
+        "scripts/research_management/recheck_r147.py"
+      ],
+      "input_parameters": {
+        "variable_id": "C01-12"
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/C01-12-coordinate/comparison.json"
+      ],
+      "checkpoint": "compared",
+      "verification_state": "COORDINATES_MATCHED",
+      "numeric_matches": 18,
+      "checked_at_jst": "2026-12-13T09:59:55.713440+09:00"
+    },
+    {
+      "task_id": "C01-12-cache-821800f83e6f",
+      "handler": "verify_cache",
+      "route": "cache",
+      "expected_scope": "バイト・形式の確認",
+      "expected_keys": null,
+      "input_parameters": {
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000040366333",
+        "final_url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000040366333",
+        "retrieved_at_jst": "2026-12-08T12:33:30.230742+09:00",
+        "sha256": "821800f83e6f4eb7c02a26dfd2263bcac35ba31e761e32a911198c4937a9be67",
+        "bytes": 37417,
+        "kind": "xlsx",
+        "file": "821800f83e6f4eb7c02a26dfd2263bcac35ba31e761e32a911198c4937a9be67.xlsx",
+        "github_path": "data/raw/education/c01/estat_fy2024/mext_c01_fy2024_statInfId_000040366333.xlsx",
+        "resume_policy": "read_and_hash_github_blob"
+      },
+      "dependencies": [
+        "data/raw/education/c01/estat_fy2024/mext_c01_fy2024_statInfId_000040366333.xlsx"
+      ],
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/C01-12-cache-821800f83e6f/original.json"
+      ],
+      "checkpoint": "original_checked",
+      "verification_state": "ORIGINAL_HASH_VERIFIED",
+      "checked_at_jst": "2026-12-13T09:59:55.718118+09:00"
+    },
+    {
+      "task_id": "C01-12-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "訂正公表の新旧PDFを取得し、2024年小中18セルの訂正対象有無と他年度の分類範囲を確認する。",
+      "dependencies": [],
+      "expected_scope": "高校2017～2024年度；小中2017・2018・2024年度（不登校）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "2024年度公式XLSXの全国小中18原座標を独立照合。前年度、訂正後の版、学年・地域・非該当条件は未確定。"
+          },
+          {
+            "id": 3,
+            "reason": "2024年度公式XLSXの全国小中18原座標を独立照合。前年度、訂正後の版、学年・地域・非該当条件は未確定。"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.713650+09:00"
+    },
+    {
+      "task_id": "C01-16-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "「家庭環境及び所得別学力格差」について保存資料の該当表を確認し、期間・行列・単位・脚注を記録して関連指標との定義差を判定。 最初の候補はPDF 1ページ。",
+      "dependencies": [],
+      "expected_scope": "2013・2017・2021年度",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 3,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.717186+09:00"
+    },
+    {
+      "task_id": "C02-4-coordinate",
+      "handler": "coordinate_recheck",
+      "route": "offline",
+      "expected_scope": "R147の既存照合契約内",
+      "expected_keys": 9,
+      "expected_numeric_matches": 9,
+      "dependencies": [
+        "scripts/research_management/recheck_r147.py"
+      ],
+      "input_parameters": {
+        "variable_id": "C02-4"
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/C02-4-coordinate/comparison.json"
+      ],
+      "checkpoint": "compared",
+      "verification_state": "REVIEW_REQUIRED",
+      "numeric_matches": 6,
+      "checked_at_jst": "2026-12-13T09:59:55.719496+09:00"
+    },
+    {
+      "task_id": "C02-4-estat-absence",
+      "handler": "resume_estat",
+      "route": "api",
+      "input_parameters": {
+        "statsDataId": "0003024374"
+      },
+      "dependencies": [
+        "data/audits/R147_API_absence.json",
+        "data/audits/r148_api/absence_51.json",
+        "data/audits/r148_api/absence_101.json",
+        "data/audits/r148_api/absence_151.json",
+        "data/audits/r150_api/absence_1151.json",
+        "data/audits/r150_api/absence_2151.json",
+        "data/audits/r151_api/absence_3151.json"
+      ],
+      "expected_scope": "第147回と同じ絞り込み。取得完了と項目QAを別に判定",
+      "expected_keys": 21028,
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/C02-4-estat-absence/checkpoint.json"
+      ],
+      "checkpoint": 7151,
+      "verification_state": "ACQUISITION_PARTIAL",
+      "checked_at_jst": "2026-12-13T10:00:11.210880+09:00"
+    },
+    {
+      "task_id": "C02-4-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "2021年3期の旧参考表と現行APIの差を公式改訂注記で確認。比較が確定するまで版を別々に保持。",
+      "dependencies": [],
+      "expected_scope": "2021Q2～2023Q2",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "2017～2024年四半期32値の公式API本体取得。旧資料の9重複期中3期に差。公表版の差を保持し原因確認。"
+          },
+          {
+            "id": 3,
+            "reason": "2017～2024年四半期32値の公式API本体取得。旧資料の9重複期中3期に差。公表版の差を保持し原因確認。"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.719839+09:00"
+    },
+    {
+      "task_id": "C02-6-cache-b17ba37f6bbf",
+      "handler": "verify_cache",
+      "route": "cache",
+      "expected_scope": "バイト・形式の確認",
+      "expected_keys": null,
+      "input_parameters": {
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040248465",
+        "final_url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040248465",
+        "retrieved_at_jst": "2026-12-08T12:33:28.481597+09:00",
+        "sha256": "b17ba37f6bbfd9b4441bd02b92490e104c36f40c73362193adfb069dd064550b",
+        "bytes": 127839,
+        "kind": "pdf",
+        "file": "b17ba37f6bbfd9b4441bd02b92490e104c36f40c73362193adfb069dd064550b.pdf",
+        "github_path": "data/raw/research/r144/b17ba37f6bbfd9b4441bd02b92490e104c36f40c73362193adfb069dd064550b.pdf",
+        "resume_policy": "read_and_hash_github_blob"
+      },
+      "dependencies": [
+        "data/raw/research/r144/b17ba37f6bbfd9b4441bd02b92490e104c36f40c73362193adfb069dd064550b.pdf"
+      ],
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/C02-6-cache-b17ba37f6bbf/original.json"
+      ],
+      "checkpoint": "original_checked",
+      "verification_state": "ORIGINAL_HASH_VERIFIED",
+      "checked_at_jst": "2026-12-13T09:59:55.721734+09:00"
+    },
+    {
+      "task_id": "C02-6-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "労働力調査詳細集計の雇用形態別年次表を表題・性別・分母で再同定。2017～2019年原表の非公表と未取得を区別。",
+      "dependencies": [],
+      "expected_scope": "2020～2024年",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "公式PDFのページを確認。e-Stat検索語で表IDは特定できず。雇用形態と男女の2017～2019欠測を原表で確認。"
+          },
+          {
+            "id": 3,
+            "reason": "公式PDFのページを確認。e-Stat検索語で表IDは特定できず。雇用形態と男女の2017～2019欠測を原表で確認。"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.722054+09:00"
+    },
+    {
+      "task_id": "C02-15-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "既存原本の列契約から本月末労働者数列・産業定義・改訂境界を特定し、対応する公式表の年・産業単位で照合。",
+      "dependencies": [],
+      "expected_scope": "2017～2024年（既存監査による候補55,279行・数値751,425・空欄22,481）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: ソースURL、取得年月日、統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "毎月勤労統計の産業分類別本月末労働者数の保存監査を確認。API検索の一致表なし。分類・賃金列と雇用者数の切り分けが残る。"
+          },
+          {
+            "id": 3,
+            "reason": "毎月勤労統計の産業分類別本月末労働者数の保存監査を確認。API検索の一致表なし。分類・賃金列と雇用者数の切り分けが残る。"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.722256+09:00"
+    },
+    {
+      "task_id": "C03-1-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "議事録の添付資料と厚労省の支給実績公表表を特定し、申請、決定、支給済の件数と金額を別欄に揃える。",
+      "dependencies": [],
+      "expected_scope": "2023-09-22公表（累計終期不明）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 取得年月日、統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "登録されている労働政策審議会議事録は数表を含まない。支給件数・金額の公式添付の同定が残る。"
+          },
+          {
+            "id": 3,
+            "reason": "登録されている労働政策審議会議事録は数表を含まない。支給件数・金額の公式添付の同定が残る。"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.729105+09:00"
+    },
+    {
+      "task_id": "C03-6-coordinate",
+      "handler": "coordinate_recheck",
+      "route": "offline",
+      "expected_scope": "R147の既存照合契約内",
+      "expected_keys": 859,
+      "expected_numeric_matches": 678,
+      "dependencies": [
+        "scripts/research_management/recheck_r147.py"
+      ],
+      "input_parameters": {
+        "variable_id": "C03-6"
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/C03-6-coordinate/comparison.json"
+      ],
+      "checkpoint": "compared",
+      "verification_state": "COORDINATES_MATCHED",
+      "numeric_matches": 678,
+      "checked_at_jst": "2026-12-13T09:59:55.764513+09:00"
+    },
+    {
+      "task_id": "C03-6-cache-1360f378e391",
+      "handler": "verify_cache",
+      "route": "cache",
+      "expected_scope": "バイト・形式の確認",
+      "expected_keys": null,
+      "input_parameters": {
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000040255748",
+        "final_url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000040255748",
+        "retrieved_at_jst": "2026-12-08T12:33:30.082938+09:00",
+        "sha256": "1360f378e391c31401dc591168d69b4cdd5d296d73b0a138cbf3936157b2f609",
+        "bytes": 26135,
+        "kind": "xlsx",
+        "file": "1360f378e391c31401dc591168d69b4cdd5d296d73b0a138cbf3936157b2f609.xlsx",
+        "github_path": "data/raw/research/r147/1360f378e391c31401dc591168d69b4cdd5d296d73b0a138cbf3936157b2f609.xlsx",
+        "resume_policy": "read_and_hash_github_blob"
+      },
+      "dependencies": [
+        "data/raw/research/r147/1360f378e391c31401dc591168d69b4cdd5d296d73b0a138cbf3936157b2f609.xlsx"
+      ],
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/C03-6-cache-1360f378e391/original.json"
+      ],
+      "checkpoint": "original_checked",
+      "verification_state": "ORIGINAL_HASH_VERIFIED",
+      "checked_at_jst": "2026-12-13T09:59:55.778523+09:00"
+    },
+    {
+      "task_id": "C03-6-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "全国歴年表の申請欄は照合済み。2024年度以降と月次×地域の公表別表を照合する。",
+      "dependencies": [],
+      "expected_scope": "1956～2023年度（申請1956欠測、1957部分年度）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "公的原XLSXの859座標を照合。数値678、非数値181。全国年報と研究要求の地域月別を区別。2024年以降未照合。"
+          },
+          {
+            "id": 3,
+            "reason": "公的原XLSXの859座標を照合。数値678、非数値181。全国年報と研究要求の地域月別を区別。2024年以降未照合。"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.778724+09:00"
+    },
+    {
+      "task_id": "C04-1-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "403の白書XLSXには反復アクセスせず、公式白書別版または同定された公表者の原表で8年件数を照合する。",
+      "dependencies": [],
+      "expected_scope": "2017～2024年の年次8値（別概念の休廃業8値は含めない）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "公式白書XLSXは前回403。既存の取得来歴と全国年次8値を参照したが、同じ原本による独立照合は未完。"
+          },
+          {
+            "id": 3,
+            "reason": "公式白書XLSXは前回403。既存の取得来歴と全国年次8値を参照したが、同じ原本による独立照合は未完。"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.778904+09:00"
+    },
+    {
+      "task_id": "C04-9-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "全国の月次144・年次12は保存済み。都道府県別公表の有無と2025年切替を公式メタデータで点検する。",
+      "dependencies": [],
+      "expected_scope": "2013～2024年（2017～2024年を含む）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "第146回の公式API月次144・年次12値の一致を再利用。全国と都道府県、2025年調査切替を別に確認。"
+          },
+          {
+            "id": 3,
+            "reason": "第146回の公式API月次144・年次12値の一致を再利用。全国と都道府県、2025年調査切替を別に確認。"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.779060+09:00"
+    },
+    {
+      "task_id": "C07-9-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "研究者判断が必要",
+      "next_action": "行動率を別の結果変数として扱うかを決定。",
+      "dependencies": [],
+      "expected_scope": "文化2019～2024年度；スポーツ2016・2021年；阻害要因2020・2021年度；暫定候補2021・2022年度",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "行動者率から文化・スポーツ参加機会全体を確定できない。"
+          },
+          {
+            "id": 3,
+            "reason": "行動者率から文化・スポーツ参加機会全体を確定できない。"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.779202+09:00"
+    },
+    {
+      "task_id": "P01-18-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "「隔離政策」について保存資料の該当表を確認し、期間・行列・単位・脚注を記録して関連指標との定義差を判定。",
+      "dependencies": [],
+      "expected_scope": "2023-05-08前後（旧制度開始日未確定）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 取得年月日、統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 3,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.779333+09:00"
+    },
+    {
+      "task_id": "NEW-SUPPLY-01-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "研究者判断が必要",
+      "next_action": "「一般感染対策用品の需給バランス及び配分格差」について直接観測の必須条件と関連指標を別系列として扱う範囲を確定。",
+      "dependencies": [],
+      "expected_scope": "2019Q1～2020Q3；2020年6～12月の配布",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 領域ID、項目番号、統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "要求指標と公表系列の定義・範囲の対応判断が必要"
+          },
+          {
+            "id": 3,
+            "reason": "要求指標と公表系列の定義・範囲の対応判断が必要"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.779477+09:00"
+    },
+    {
+      "task_id": "X01-1-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "「全国・都道府県・市区町村」について保存資料の該当表を確認し、期間・行列・単位・脚注を記録して関連指標との定義差を判定。",
+      "dependencies": [],
+      "expected_scope": "2020-01-06～2020-06-28（定義台帳記載）",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 取得年月日、統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 3,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.779616+09:00"
+    },
+    {
+      "task_id": "X01-3-cache-65614eb13e78",
+      "handler": "verify_cache",
+      "route": "cache",
+      "expected_scope": "バイト・形式の確認",
+      "expected_keys": null,
+      "input_parameters": {
+        "url": "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/22780409.pdf",
+        "final_url": "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/22780409.pdf",
+        "retrieved_at_jst": "2026-12-08T12:33:35.882402+09:00",
+        "sha256": "65614eb13e788f0810dd71e2105a3441db8230fb6045997ed15a4b75f320c7cb",
+        "bytes": 1045838,
+        "kind": "pdf",
+        "file": "65614eb13e788f0810dd71e2105a3441db8230fb6045997ed15a4b75f320c7cb.pdf",
+        "github_path": "data/raw/research/r144/65614eb13e788f0810dd71e2105a3441db8230fb6045997ed15a4b75f320c7cb.pdf",
+        "resume_policy": "read_and_hash_github_blob"
+      },
+      "dependencies": [
+        "data/raw/research/r144/65614eb13e788f0810dd71e2105a3441db8230fb6045997ed15a4b75f320c7cb.pdf"
+      ],
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/X01-3-cache-65614eb13e78/original.json"
+      ],
+      "checkpoint": "original_checked",
+      "verification_state": "ORIGINAL_HASH_VERIFIED",
+      "checked_at_jst": "2026-12-13T09:59:55.781376+09:00"
+    },
+    {
+      "task_id": "X01-3-cache-05953b9ba9f8",
+      "handler": "verify_cache",
+      "route": "cache",
+      "expected_scope": "バイト・形式の確認",
+      "expected_keys": null,
+      "input_parameters": {
+        "url": "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/25810407.pdf",
+        "final_url": "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/25810407.pdf",
+        "retrieved_at_jst": "2026-12-08T12:33:35.175666+09:00",
+        "sha256": "05953b9ba9f85d47a57561db02ff1fa405c8a34c3e894129180f8e920f8d7029",
+        "bytes": 1150404,
+        "kind": "pdf",
+        "file": "05953b9ba9f85d47a57561db02ff1fa405c8a34c3e894129180f8e920f8d7029.pdf",
+        "github_path": "data/raw/research/r144/05953b9ba9f85d47a57561db02ff1fa405c8a34c3e894129180f8e920f8d7029.pdf",
+        "resume_policy": "read_and_hash_github_blob"
+      },
+      "dependencies": [
+        "data/raw/research/r144/05953b9ba9f85d47a57561db02ff1fa405c8a34c3e894129180f8e920f8d7029.pdf"
+      ],
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/X01-3-cache-05953b9ba9f8/original.json"
+      ],
+      "checkpoint": "original_checked",
+      "verification_state": "ORIGINAL_HASH_VERIFIED",
+      "checked_at_jst": "2026-12-13T09:59:55.782976+09:00"
+    },
+    {
+      "task_id": "X01-3-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "「年齢」について保存資料の該当表を確認し、期間・行列・単位・脚注を記録して関連指標との定義差を判定。 最初の候補はPDF 13ページ。",
+      "dependencies": [],
+      "expected_scope": "2017～2024年",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 3,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.783104+09:00"
+    },
+    {
+      "task_id": "X01-4-cache-65614eb13e78",
+      "handler": "verify_cache",
+      "route": "cache",
+      "expected_scope": "バイト・形式の確認",
+      "expected_keys": null,
+      "input_parameters": {
+        "url": "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/22780409.pdf",
+        "final_url": "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/22780409.pdf",
+        "retrieved_at_jst": "2026-12-08T12:33:35.882402+09:00",
+        "sha256": "65614eb13e788f0810dd71e2105a3441db8230fb6045997ed15a4b75f320c7cb",
+        "bytes": 1045838,
+        "kind": "pdf",
+        "file": "65614eb13e788f0810dd71e2105a3441db8230fb6045997ed15a4b75f320c7cb.pdf",
+        "github_path": "data/raw/research/r144/65614eb13e788f0810dd71e2105a3441db8230fb6045997ed15a4b75f320c7cb.pdf",
+        "resume_policy": "read_and_hash_github_blob"
+      },
+      "dependencies": [
+        "data/raw/research/r144/65614eb13e788f0810dd71e2105a3441db8230fb6045997ed15a4b75f320c7cb.pdf"
+      ],
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/X01-4-cache-65614eb13e78/original.json"
+      ],
+      "checkpoint": "original_checked",
+      "verification_state": "ORIGINAL_HASH_VERIFIED",
+      "checked_at_jst": "2026-12-13T09:59:55.784557+09:00"
+    },
+    {
+      "task_id": "X01-4-cache-05953b9ba9f8",
+      "handler": "verify_cache",
+      "route": "cache",
+      "expected_scope": "バイト・形式の確認",
+      "expected_keys": null,
+      "input_parameters": {
+        "url": "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/25810407.pdf",
+        "final_url": "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/25810407.pdf",
+        "retrieved_at_jst": "2026-12-08T12:33:35.175666+09:00",
+        "sha256": "05953b9ba9f85d47a57561db02ff1fa405c8a34c3e894129180f8e920f8d7029",
+        "bytes": 1150404,
+        "kind": "pdf",
+        "file": "05953b9ba9f85d47a57561db02ff1fa405c8a34c3e894129180f8e920f8d7029.pdf",
+        "github_path": "data/raw/research/r144/05953b9ba9f85d47a57561db02ff1fa405c8a34c3e894129180f8e920f8d7029.pdf",
+        "resume_policy": "read_and_hash_github_blob"
+      },
+      "dependencies": [
+        "data/raw/research/r144/05953b9ba9f85d47a57561db02ff1fa405c8a34c3e894129180f8e920f8d7029.pdf"
+      ],
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/X01-4-cache-05953b9ba9f8/original.json"
+      ],
+      "checkpoint": "original_checked",
+      "verification_state": "ORIGINAL_HASH_VERIFIED",
+      "checked_at_jst": "2026-12-13T09:59:55.786088+09:00"
+    },
+    {
+      "task_id": "X01-4-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "「性別」について保存資料の該当表を確認し、期間・行列・単位・脚注を記録して関連指標との定義差を判定。 最初の候補はPDF 13ページ。",
+      "dependencies": [],
+      "expected_scope": "2017～2024年",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 3,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.786207+09:00"
+    },
+    {
+      "task_id": "X01-19-cache-91fd4d0b4625",
+      "handler": "verify_cache",
+      "route": "cache",
+      "expected_scope": "バイト・形式の確認",
+      "expected_keys": null,
+      "input_parameters": {
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000032103846",
+        "final_url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000032103846",
+        "retrieved_at_jst": "2026-12-08T12:33:29.253311+09:00",
+        "sha256": "91fd4d0b4625f678c051609d75c9425324478d2312cc1309a50a2045494de07d",
+        "bytes": 7587,
+        "kind": "csv",
+        "file": "91fd4d0b4625f678c051609d75c9425324478d2312cc1309a50a2045494de07d.csv",
+        "github_path": "data/raw/research/r144/91fd4d0b4625f678c051609d75c9425324478d2312cc1309a50a2045494de07d.csv",
+        "resume_policy": "read_and_hash_github_blob"
+      },
+      "dependencies": [
+        "data/raw/research/r144/91fd4d0b4625f678c051609d75c9425324478d2312cc1309a50a2045494de07d.csv"
+      ],
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [
+        "tasks/X01-19-cache-91fd4d0b4625/original.json"
+      ],
+      "checkpoint": "original_checked",
+      "verification_state": "ORIGINAL_HASH_VERIFIED",
+      "checked_at_jst": "2026-12-13T09:59:55.800262+09:00"
+    },
+    {
+      "task_id": "X01-19-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "国内GDPの出典時点と名目・実質を固定し、国内CPIと海外経済を別系列へ分類する。",
+      "dependencies": [],
+      "expected_scope": "GDP 2017～2024年度；CPI 2010年1月～2026年10月",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "保存の公的CSVのSHA-256を確認。国内景気・海外経済を単一公表系列で代表できず、GDP等の照合は未確定。"
+          },
+          {
+            "id": 3,
+            "reason": "保存の公的CSVのSHA-256を確認。国内景気・海外経済を単一公表系列で代表できず、GDP等の照合は未確定。"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.800411+09:00"
+    },
+    {
+      "task_id": "X01-20-review",
+      "handler": "manual",
+      "route": "manual",
+      "reason": "項目全体の証拠確認を自動化していない",
+      "next_action": "「パンデミック以前からの長期的傾向」について保存資料の該当表を確認し、期間・行列・単位・脚注を記録して関連指標との定義差を判定。 最初の候補はPDF 1ページ。",
+      "dependencies": [],
+      "expected_scope": "2017～2024年",
+      "expected_keys": null,
+      "input_parameters": {
+        "pending_conditions": [
+          {
+            "id": 1,
+            "reason": "未確定列: 取得年月日、統合対象ID、統合対象範囲"
+          },
+          {
+            "id": 2,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 3,
+            "reason": "PDF・HTMLの表、座標又は文書範囲の確認が必要"
+          },
+          {
+            "id": 4,
+            "reason": "公式原典と研究変数の対応を要確認"
+          },
+          {
+            "id": 5,
+            "reason": "対象系列の入手記録を要確認"
+          },
+          {
+            "id": 6,
+            "reason": "項目別証拠リンクと指標との対応を要確認"
+          },
+          {
+            "id": 7,
+            "reason": "保存した指標データと原典との対応の読戻しを要確認"
+          }
+        ]
+      },
+      "last_error": null,
+      "retry_count": 0,
+      "output_paths": [],
+      "checkpoint": "waiting_for_review",
+      "verification_state": "MANUAL_REQUIRED",
+      "checked_at_jst": "2026-12-13T09:59:55.800569+09:00"
+    }
+  ]
+}
