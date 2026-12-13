@@ -902,3 +902,7 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 
 ### 2026-12-13T08:32:23.256+09:00（Dot／DOT-P01-MIYAZAKI-SEP-YEAR-01、READY_FOR_VALIDATION）
 - 宮崎県の9/22知事説明ページは見出しが「令和3年」、更新日が2021-09-22、掲載開始日が2022-09-22。添付PDF表紙は「令和4年9月県議会定例会」、本文・8/11/8/31資料・県変更履歴は2022年の県医療非常事態宣言と整合。見出し・更新年のみから年を取ると別年の県宣言と誤結合する。編集経緯は不明。HTML/PDFを固定し別読戻しSHA一致、派生候補年を2022とし研究側の照合待ち。国の指定系列の誤りではない。[公式原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/f99cbc61b9fed7e794fb1aa65c8d9dda2712c4c1/data/audits/DOT-AUD-20261213-106_P01_MIYAZAKI_AUG_SCOPE_RESULT.json)。
+
+
+### 2026-12-13T09:01:16.665+09:00（Dot／DOT-P01-MIYAZAKI-SEP-PDF-LAYER-01、READY_FOR_VALIDATION）
+- 県第52回資料2 PDF p.1はレイアウト抽出に「へ移行」と「を延長！」が併存するが、描画・本文・会議日時を突合すると9/21に旧宣言終了、9/22に医療緊急警報へ移行。「延長」として符号化すると政策段階を誤結合する。原本読戻しSHA一致。抽出層に語が残る編集経緯は不明、描画・本文で区別し研究側の派生系列確認待ち。既存の年次表記問題とは別。[公式原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/555285dce2b90774f3c511c31c22fd2e7dfa3216/data/audits/DOT-AUD-20261213-107_P01_AUTUMN_LOCAL_RESULT.json)。
