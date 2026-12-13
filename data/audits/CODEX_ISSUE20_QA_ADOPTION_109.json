@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-13T12:35:56.732+09:00",
+  "recorded_at_jst": "2026-12-13T13:29:18.724+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -11860,14 +11860,14 @@
       "title": "業種別雇用変化",
       "domain": "C02",
       "item_qa": "HOLD",
-      "observed_scope": "産業別候補データ2017～2024年保存範囲既存監査確認・単位/定義HOLD／労働力調査の全国月次288座標を別系列で暫定統合（全産業・製造業・宿泊業，飲食サービス業）。／2017年月次・3産業区分の公表時データベース版と長期時系列接続用版36座標を照合。一致12、差24。／R460 2017年の公式月報12原本・3系列×12月を36/36直接照合。",
+      "observed_scope": "保存労働力調査e-Stat 2017–2024年月次全国3区分288原値：公式当時PDF96月288/288独立比較（146一致・142版差）。毎月勤労統計の事業所本月末労働者数は保存公式CSVから2017–2024年の月次51,027行抽出・構造照合、地域別情報なし、版・公表対象全範囲未証明。",
       "period": "2017～2024年（既存監査による候補55,279行・数値751,425・空欄22,481）",
       "granularity": "産業分類×暦年/月次×規模×就業形態候補。採用時の系列分類は未確定",
       "required_scope": {
         "plan": "README.md",
         "register": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
       },
-      "bounded_new_check": "R459–R462: 2017 original PDF 12 months/36 cells exact archived source; R461–R462 issued 2018-2022 and 2023 Jan-Jul 67 original PDFs, SHA/Git readbacks verified; 201 independent PDF comparisons with archived e-Stat, 59 same and 142 distinct original-publication vintages. Publication-vintage mismatch is not a transcription failure. C02-15 remains HOLD because 2023 Aug-Dec/2024 as-issued and Monthly Labour Survey establishment/region/size/employment-type full research scope unverified.",
+      "bounded_new_check": "R460-R466: official as-issued LFS 2017-2024 monthly 96 original PDFs/288 compared coordinates (146 literal matches, 142 different vintages). R464: source-preserving establishment Monthly Labour Survey 51,027 monthly workers original rows, 96 months, numeric 51,027, no duplicate; distinct survey, no regional axis or complete original-vintage/full-scope proof. Formal HOLD.",
       "series_qa": "BOUNDED_CHECK",
       "conditions": [
         {
@@ -11935,7 +11935,12 @@
         "data/audits/R459_C02_15_FULL_288_ARCHIVED_LFS_AND_2017_XLSX_VINTAGE_GATE.json",
         "data/audits/R460_C02_15_2017_12_AS_ISSUED_PDF_ORIGINAL_COMPARE.json",
         "data/audits/R461_C02_15_2018_2023_ISSUED_ORIGINALS_VINTAGE.json",
-        "data/audits/R462_C02_15_2018_2019_EMPLOYED_INDUSTRY_BALANCE_DIRECT_QA.json"
+        "data/audits/R462_C02_15_2018_2019_EMPLOYED_INDUSTRY_BALANCE_DIRECT_QA.json",
+        "data/audits/R463_C02_15_ESTAT_2023_2024_MONTHLY_SOURCE_DISCOVERY.json",
+        "data/audits/R464_C02_15_MLS_END_MONTH_ARCHIVED_ORIGINAL_SCOPE_QA.json",
+        "data/audits/R465_C02_15_ESTAT_MONTH_QUERY_CODE_PROBES.json",
+        "data/audits/R466_C02_15_2023AUG_2024DEC_17_OFFICIAL_MONTHLY_PDF_VINTAGE_QA.json",
+        "data/audits/R467_C02_15_ARCHIVED_CONNECTED_WORKBOOK_AXIS_PROBE.json"
       ],
       "source_urls": [
         "https://www.e-stat.go.jp/dbview?sid=0003005880",
@@ -11956,7 +11961,7 @@
         "https://www.stat.go.jp/data/roudou/rireki/tsuki/pdf/201712.pdf"
       ],
       "current_official_probes": [],
-      "remaining": "R460 2017 issued 36/36; R461-R462 2018-2022 and 2023 Jan-Jul issued 67 PDFs/201 source values compared to stored API: 59 same/142 vintage differences. Next: original as-issued monthly 2023 Aug-Dec and 2024, source revision/connected comparison, separate establishment Monthly Labour Survey and industry/region/size/employment-type full scope. No series substitution.",
+      "remaining": "労働力調査当時PDF2017-2024全国3系列288座標と保存e-Statの直接照合は全件実行済み（142版差、値保存）。毎月勤労統計の事業所原本2017-2024年全国月次51,027行を抽出・構造QA済み。残る必要条件：公式公表版・改訂前後を跨ぐ統一定義と原本独立全範囲QA、地域×業種×事業所規模×就業形態・必要な性別年齢等の公表可能座標の取得・確認、非公表軸と適用条件の証明。異なる調査の合算禁止。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
@@ -12065,6 +12070,47 @@
         "original_audit": "data/audits/R461_C02_15_2018_2023_ISSUED_ORIGINALS_VINTAGE.json",
         "industry_audit": "data/audits/R462_C02_15_2018_2019_EMPLOYED_INDUSTRY_BALANCE_DIRECT_QA.json",
         "formal_qa": "HOLD",
+        "analysis": "NOT_RUN"
+      },
+      "r463_r467_evidence": {
+        "recorded_at_jst": "2026-12-13T13:29:18.724+09:00",
+        "official_e_stat_month_index_discovery": {
+          "r463": "data/audits/R463_C02_15_ESTAT_2023_2024_MONTHLY_SOURCE_DISCOVERY.json",
+          "r465": "data/audits/R465_C02_15_ESTAT_MONTH_QUERY_CODE_PROBES.json"
+        },
+        "as_issued_lfs": {
+          "r466": "data/audits/R466_C02_15_2023AUG_2024DEC_17_OFFICIAL_MONTHLY_PDF_VINTAGE_QA.json",
+          "official_pdf_count": 17,
+          "original_vs_saved_api_cells": 51,
+          "equal": 51,
+          "different": 0,
+          "remote_original_bytes_verified": 17
+        },
+        "full_as_issued_2017_2024": {
+          "months": 96,
+          "industry_series": 3,
+          "coordinates": 288,
+          "archived_api_equal": 146,
+          "vintage_difference": 142,
+          "originals_pdf_count": 96
+        },
+        "archived_establishment_mls": {
+          "r464": "data/audits/R464_C02_15_MLS_END_MONTH_ARCHIVED_ORIGINAL_SCOPE_QA.json",
+          "source": "data/raw/c02/recovery/20261207/000032189776.csv",
+          "rows": 51027,
+          "distinct_months": 96,
+          "industry_codes": 84,
+          "establishment_size_codes": 6,
+          "employment_type_codes": 3,
+          "duplicates": 0,
+          "original_marker_or_blank": 0,
+          "source_000032189777_excluded": "no end-month-worker variable",
+          "regional_axis_observed": false,
+          "not_all_independent_publisher_version_qa": true
+        },
+        "r467_connected_workbook_axis": "data/audits/R467_C02_15_ARCHIVED_CONNECTED_WORKBOOK_AXIS_PROBE.json",
+        "formal_qa": "HOLD",
+        "adoption": "NOT_ADOPTED",
         "analysis": "NOT_RUN"
       }
     },
@@ -17736,5 +17782,16 @@
     "verified_original_github_readbacks": 67,
     "formal_qa_unchanged": true,
     "formal_counts": "PASS20/HOLD89"
+  },
+  "r467_latest_bounded_evidence": {
+    "item": "C02-15",
+    "recorded_at_jst": "2026-12-13T13:29:18.724+09:00",
+    "as_issued_monthly_pdfs": 96,
+    "as_issued_to_saved_source_coordinates": 288,
+    "same": 146,
+    "vintage_differences": 142,
+    "establishment_mls_monthly_rows": 51027,
+    "full_scope_holds": true,
+    "formal_qa_counts_unchanged": true
   }
 }
