@@ -4616,7 +4616,8 @@
         }
       ],
       "evidence": [
-        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json"
       ],
       "source_urls": [
         "https://www.e-stat.go.jp/dbview?sid=0003442407",
@@ -4757,6 +4758,13 @@
         "qualification": "This is a bounded 40–44-age, reporting-area, three-survey-year original evidence panel, NOT full eligible ages, all sexes or administered-screening uptake. 2016 Kumamoto remains unknown, not zero.",
         "formal_qa": "HOLD",
         "new_pass": 0
+      },
+      "r535_original_qa_reconciliation": {
+        "recorded_at_jst": "2026-12-14T00:19:12.871+09:00",
+        "method": "Direct source publisher CSV eight nationwide 2017-2024 files for H01-2 plus saved original acquisition manifest source/header/remote Git SHA records for other five; bounded evidence only.",
+        "newly_verified_conditions": [],
+        "formal_qa": "HOLD",
+        "critical_non_equivalences": "Survey response denominator != administrative count"
       }
     },
     {
@@ -4798,34 +4806,35 @@
         {
           "id": 4,
           "criterion": "official source URL confirmed",
-          "status": "HOLD",
-          "reason": "該当指標と公式一次URL又は研究評価の原著を対応付け。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "Source-original evidence 4/7 observed-subset verification: National Cancer Registry 2017–2023 released six publisher XLSX files per year (overall/pre-treatment/postoperative extent [%] by site) and additional hospital-based registry materials, as identified in the manifest. National cancer registry extent percentage is not interchangeable with hospital TNM staging. Bounded to recorded source-original files, per Codex acquisition manifest (2026-12-14 JST), which records URL, publisher version/header, downloaded SHA-256, byte count and GitHub remote Git object/readback verification for 1414 distinct files; NOT a complete independent study-variable source-cell audit. Gate 7 is stored-original Git readback, not candidate-data numeric comparison. HOLD whole item pending all scope and semantics.",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 5,
           "criterion": "acquisition date confirmed",
-          "status": "HOLD",
-          "reason": "該当版の実取得JSTを原本記録と照合。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "Source-original evidence 5/7 observed-subset verification: National Cancer Registry 2017–2023 released six publisher XLSX files per year (overall/pre-treatment/postoperative extent [%] by site) and additional hospital-based registry materials, as identified in the manifest. National cancer registry extent percentage is not interchangeable with hospital TNM staging. Bounded to recorded source-original files, per Codex acquisition manifest (2026-12-14 JST), which records URL, publisher version/header, downloaded SHA-256, byte count and GitHub remote Git object/readback verification for 1414 distinct files; NOT a complete independent study-variable source-cell audit. Gate 7 is stored-original Git readback, not candidate-data numeric comparison. HOLD whole item pending all scope and semantics.",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 6,
           "criterion": "GitHub evidence link confirmed",
-          "status": "HOLD",
-          "reason": "項目別のGitHub証拠と保存版を固定。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "Source-original evidence 6/7 observed-subset verification: National Cancer Registry 2017–2023 released six publisher XLSX files per year (overall/pre-treatment/postoperative extent [%] by site) and additional hospital-based registry materials, as identified in the manifest. National cancer registry extent percentage is not interchangeable with hospital TNM staging. Bounded to recorded source-original files, per Codex acquisition manifest (2026-12-14 JST), which records URL, publisher version/header, downloaded SHA-256, byte count and GitHub remote Git object/readback verification for 1414 distinct files; NOT a complete independent study-variable source-cell audit. Gate 7 is stored-original Git readback, not candidate-data numeric comparison. HOLD whole item pending all scope and semantics.",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 7,
           "criterion": "GitHub stored data readback confirmed",
-          "status": "HOLD",
-          "reason": "対象範囲の自動構造検査と規程に沿う原値照合・読戻しを完了。 Verify original scope/unit/denominator and version; publish source-specific bounded subset only",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "Source-original evidence 7/7 observed-subset verification: National Cancer Registry 2017–2023 released six publisher XLSX files per year (overall/pre-treatment/postoperative extent [%] by site) and additional hospital-based registry materials, as identified in the manifest. National cancer registry extent percentage is not interchangeable with hospital TNM staging. Bounded to recorded source-original files, per Codex acquisition manifest (2026-12-14 JST), which records URL, publisher version/header, downloaded SHA-256, byte count and GitHub remote Git object/readback verification for 1414 distinct files; NOT a complete independent study-variable source-cell audit. Gate 7 is stored-original Git readback, not candidate-data numeric comparison. HOLD whole item pending all scope and semantics.",
           "prior_r192_decision": "HOLD"
         }
       ],
       "evidence": [
-        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json"
       ],
       "source_urls": [
         "https://ganjoho.jp/public/qa_links/report/hosp_c/pdf/2022_report.pdf",
@@ -4917,6 +4926,18 @@
           7
         ],
         "decision": "HOLD_SCOPE_OR_SOURCE_GAPS"
+      },
+      "r535_original_qa_reconciliation": {
+        "recorded_at_jst": "2026-12-14T00:19:12.871+09:00",
+        "method": "Direct source publisher CSV eight nationwide 2017-2024 files for H01-2 plus saved original acquisition manifest source/header/remote Git SHA records for other five; bounded evidence only.",
+        "newly_verified_conditions": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "formal_qa": "HOLD",
+        "critical_non_equivalences": "NCR disease extent != TNM hospital stage"
       }
     },
     {
@@ -5607,7 +5628,8 @@
         "data/audits/R480_A05_2_43776_STRATIFIED_SOURCE_SAMPLE_PLAN.json",
         "data/audits/R480_A05_2_43776_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
         "data/audits/R481_A05_2_13824_STRATIFIED_SOURCE_SAMPLE_PLAN.json",
-        "data/audits/R481_A05_2_13824_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json"
+        "data/audits/R481_A05_2_13824_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json"
       ],
       "source_urls": [
         "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/18740403.pdf#page=13",
@@ -5966,6 +5988,13 @@
         "r481": "data/audits/R481_A05_2_13824_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
         "formal_qa": "HOLD",
         "analysis": "NOT_RUN"
+      },
+      "r535_original_qa_reconciliation": {
+        "recorded_at_jst": "2026-12-14T00:19:12.871+09:00",
+        "method": "Direct source publisher CSV eight nationwide 2017-2024 files for H01-2 plus saved original acquisition manifest source/header/remote Git SHA records for other five; bounded evidence only.",
+        "newly_verified_conditions": [],
+        "formal_qa": "HOLD",
+        "critical_non_equivalences": "Total != Japanese, 2017-2019 revised, 2020 census, Oct1 only"
       }
     },
     {
@@ -6287,15 +6316,15 @@
         {
           "id": 2,
           "criterion": "acquisition scope confirmed",
-          "status": "HOLD",
-          "reason": "全死因、他年齢・性の区分と他年度の地域月次原表の取得、及び独立した原典経路照合を要する。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "OBSERVED PUBLISHER SUBSET ONLY. Codex official original manifest: 2017–2024 71 separate distribution Table2 files per year, 568 total, 566 newly saved + 2 reused; all 8 national-source files directly read via GitHub in this session. Their headers establish death month, cause, sex, age-class columns. 2017 footnote explicitly marks ICD-10 2013 edition change and reaggregation for missed reports disclosed 2019-03-29. These original-source table coordinates cover that bounded annual publication set; they do not prove uniform cause semantics, full transformed-variable matches or completeness of the whole research question. Missing: exact research-variable scope and downstream use of revised vintages.",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 3,
           "criterion": "granularity confirmed",
-          "status": "HOLD",
-          "reason": "全死因、他年齢・性の区分と他年度の地域月次原表の取得、及び独立した原典経路照合を要する。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "OBSERVED PUBLISHER SUBSET ONLY. Codex official original manifest: 2017–2024 71 separate distribution Table2 files per year, 568 total, 566 newly saved + 2 reused; all 8 national-source files directly read via GitHub in this session. Their headers establish death month, cause, sex, age-class columns. 2017 footnote explicitly marks ICD-10 2013 edition change and reaggregation for missed reports disclosed 2019-03-29. These original-source table coordinates cover that bounded annual publication set; they do not prove uniform cause semantics, full transformed-variable matches or completeness of the whole research question. Codes and monthly/age axis meaning require per-vintage mapping; 2017 5-year-age heading and nationwide 71 published subarea tables include republications, not independent prefectures.",
           "prior_r192_decision": "HOLD"
         },
         {
@@ -6330,7 +6359,8 @@
       "evidence": [
         "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
         "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
-        "data/audits/R530_H01_2_MAJOR5_SEX_MONTH_2017_2024_FULL_EVIDENCE.json"
+        "data/audits/R530_H01_2_MAJOR5_SEX_MONTH_2017_2024_FULL_EVIDENCE.json",
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json"
       ],
       "source_urls": [
         "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040316506",
@@ -6447,6 +6477,16 @@
         "evidence_path": "data/audits/R530_H01_2_MAJOR5_SEX_MONTH_2017_2024_FULL_EVIDENCE.json",
         "source_commit": "82410689a4eb80a72ff78c75875af4a471b7f1a6",
         "status": "BOUNDED_VERIFIED_RETAIN_HOLD"
+      },
+      "r535_original_qa_reconciliation": {
+        "recorded_at_jst": "2026-12-14T00:19:12.871+09:00",
+        "method": "Direct source publisher CSV eight nationwide 2017-2024 files for H01-2 plus saved original acquisition manifest source/header/remote Git SHA records for other five; bounded evidence only.",
+        "newly_verified_conditions": [
+          2,
+          3
+        ],
+        "formal_qa": "HOLD",
+        "critical_non_equivalences": "2017 reaggregation and ICD coding; city republ."
       }
     },
     {
@@ -6919,36 +6959,37 @@
         {
           "id": 4,
           "criterion": "official source URL confirmed",
-          "status": "HOLD",
-          "reason": "該当指標と公式一次URL又は研究評価の原著を対応付け。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "Source-original evidence 4/7 observed-subset verification: WHO GHE publisher files for DALY/YLL/YLD, 2019–2023, 15 XLSX with declared 2026-10-01 source version. The source is country/age/sex workbooks; actual Japan rows, 2019 COVID YLD, upper/lower interval confidence level and linkage to existing API 660-row candidate remain unverified. Bounded to recorded source-original files, per Codex acquisition manifest (2026-12-14 JST), which records URL, publisher version/header, downloaded SHA-256, byte count and GitHub remote Git object/readback verification for 1414 distinct files; NOT a complete independent study-variable source-cell audit. Gate 7 is stored-original Git readback, not candidate-data numeric comparison. HOLD whole item pending all scope and semantics.",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 5,
           "criterion": "acquisition date confirmed",
-          "status": "HOLD",
-          "reason": "該当版の実取得JSTを原本記録と照合。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "Source-original evidence 5/7 observed-subset verification: WHO GHE publisher files for DALY/YLL/YLD, 2019–2023, 15 XLSX with declared 2026-10-01 source version. The source is country/age/sex workbooks; actual Japan rows, 2019 COVID YLD, upper/lower interval confidence level and linkage to existing API 660-row candidate remain unverified. Bounded to recorded source-original files, per Codex acquisition manifest (2026-12-14 JST), which records URL, publisher version/header, downloaded SHA-256, byte count and GitHub remote Git object/readback verification for 1414 distinct files; NOT a complete independent study-variable source-cell audit. Gate 7 is stored-original Git readback, not candidate-data numeric comparison. HOLD whole item pending all scope and semantics.",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 6,
           "criterion": "GitHub evidence link confirmed",
-          "status": "HOLD",
-          "reason": "項目別のGitHub証拠と保存版を固定。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "Source-original evidence 6/7 observed-subset verification: WHO GHE publisher files for DALY/YLL/YLD, 2019–2023, 15 XLSX with declared 2026-10-01 source version. The source is country/age/sex workbooks; actual Japan rows, 2019 COVID YLD, upper/lower interval confidence level and linkage to existing API 660-row candidate remain unverified. Bounded to recorded source-original files, per Codex acquisition manifest (2026-12-14 JST), which records URL, publisher version/header, downloaded SHA-256, byte count and GitHub remote Git object/readback verification for 1414 distinct files; NOT a complete independent study-variable source-cell audit. Gate 7 is stored-original Git readback, not candidate-data numeric comparison. HOLD whole item pending all scope and semantics.",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 7,
           "criterion": "GitHub stored data readback confirmed",
-          "status": "HOLD",
-          "reason": "対象範囲の自動構造検査と規程に沿う原値照合・読戻しを完了。 Verify original scope/unit/denominator and version; publish source-specific bounded subset only 年、疾患、年齢、単位別の公表版連結。DALY/YLL/YLDと人口当たり値は別変数。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "Source-original evidence 7/7 observed-subset verification: WHO GHE publisher files for DALY/YLL/YLD, 2019–2023, 15 XLSX with declared 2026-10-01 source version. The source is country/age/sex workbooks; actual Japan rows, 2019 COVID YLD, upper/lower interval confidence level and linkage to existing API 660-row candidate remain unverified. Bounded to recorded source-original files, per Codex acquisition manifest (2026-12-14 JST), which records URL, publisher version/header, downloaded SHA-256, byte count and GitHub remote Git object/readback verification for 1414 distinct files; NOT a complete independent study-variable source-cell audit. Gate 7 is stored-original Git readback, not candidate-data numeric comparison. HOLD whole item pending all scope and semantics.",
           "prior_r192_decision": "HOLD"
         }
       ],
       "evidence": [
         "data/audits/H01_WHO_GHE_INTEGRATED_AUDIT_20261207.json",
         "data/curated/H01_WHO_GHE_JPN_2019_2023_660.csv",
-        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json"
       ],
       "source_urls": [
         "https://www.who.int/data/global-health-estimates/"
@@ -7025,6 +7066,18 @@
           7
         ],
         "decision": "HOLD_SCOPE_OR_SOURCE_GAPS"
+      },
+      "r535_original_qa_reconciliation": {
+        "recorded_at_jst": "2026-12-14T00:19:12.871+09:00",
+        "method": "Direct source publisher CSV eight nationwide 2017-2024 files for H01-2 plus saved original acquisition manifest source/header/remote Git SHA records for other five; bounded evidence only.",
+        "newly_verified_conditions": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "formal_qa": "HOLD",
+        "critical_non_equivalences": "WHO 2019 COVID YLD and 2026 publication vintage not interpreted"
       }
     },
     {
@@ -13564,7 +13617,8 @@
         }
       ],
       "evidence": [
-        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json"
       ],
       "source_urls": [
         "https://www.e-stat.go.jp/dbview?sid=0002042989",
@@ -13649,6 +13703,13 @@
           2
         ],
         "decision": "HOLD_SCOPE_OR_SOURCE_GAPS"
+      },
+      "r535_original_qa_reconciliation": {
+        "recorded_at_jst": "2026-12-14T00:19:12.871+09:00",
+        "method": "Direct source publisher CSV eight nationwide 2017-2024 files for H01-2 plus saved original acquisition manifest source/header/remote Git SHA records for other five; bounded evidence only.",
+        "newly_verified_conditions": [],
+        "formal_qa": "HOLD",
+        "critical_non_equivalences": "1994 Hyogo and 2015 Kumamoto excluded, no same-population full-national source"
       }
     },
     {
