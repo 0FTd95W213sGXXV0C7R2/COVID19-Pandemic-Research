@@ -2062,3 +2062,10 @@ QA PASS全項目を正式採用扱いとするユーザー指示を[運用規程
 ### 2026-12-13T10:02:46.422+09:00（Dot／DOT-AUD-20261213-109）
 - 開始HEAD `63b5dbd77d71cb8055b03cb193f8b9a14903de0b`、保存前にR439/R440の並行更新を読戻し保持。宮崎12/9・12/27、福島12/16の3/3、地方86→89。PDF抽出層の見出し誤読再現2件を既存問題へ追記。[原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/68aae30e704b27f7f4cbfe7b1627cc34643bbe7f/data/audits/DOT-AUD-20261213-109_P01_WINTER_ALERTS_RESULT.json)。分析・HOLD・JPSRE本番変更なし。
 - 次回：JPSREの新規または対応可能なP0を優先。安定時は宮崎の1月の延長決定・2/8後継、又は福島2/6基本対策と3/13切替の未監査要請。既確認の終期自体は二重に加算しない。
+
+
+### 2026-12-13T10:06:04.257+09:00（ChatGPT／R441成功・PR23マージ・12,000座標を正式研究ブランチ保存）
+- [取得run 49048628215](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49048628215)、[初回原本保存run 49048815031](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49048815031)、[再開run 49049060493](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49049060493)、いずれもSUCCESS。49-ID実行20件自動・29件手動のみ。R440新規原表6,000座標＋R441新規6,000座標＝12,000座標をGitHubへハッシュ確認付き保存。研究範囲の全件取得や原HTTPバイト独立照合の完了とは区別する。
+- [PR #23統合コミット34c6520](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/commit/34c6520112983370b09ca57bb05e6fa6bd7f4e46)。資料：data/raw/research/r440/ と data/raw/research/qa_alternative_20261213/、R440_NEW_ORIGINAL_PAGE_ARCHIVE.json、qa_alternative_20261213/summary.json。コード：run_acquisition_qa.py／qa_alt_checkpoint_20261213.py、GitHub Actions qa-alternative-batch-20261213.yml。保存済みページを追試時に再利用。Codex PR #22は未変更。
+- [NEXT_ACTIONS_109](NEXT_ACTIONS_109.md)のA03-4/C02-4/C05-8行を公式メタデータとR441結果で修正済み。A03-4既存2019年表以外の対象年を公式表単位で特定する。C02-4は既存研究範囲288座標と旧参考表差3期・採用版の解消が主眼であり、無関係なe-Stat全軸の機械取得は優先しない。C05-8の1994兵庫/2015熊本欠外全国定義は未解決、HOLD。
+- 結果：QA PASS18/HOLD91、新規PASS0、正式採用18/109。分析・論文本文NOT_RUN。次は既存証拠の限定照合と不足原本に集中する。記録日時JST=2026-12-13T10:06:04.257+09:00。
