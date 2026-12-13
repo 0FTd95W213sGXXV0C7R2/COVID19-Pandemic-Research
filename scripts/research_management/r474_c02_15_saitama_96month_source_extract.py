@@ -39,34 +39,47 @@ def get(url):
  raise RuntimeError(f"{type(err).__name__}: {err}")
 def parse_sheet(blob,year,month,size):
  from io import BytesIO
- w=load_workbook(BytesIO(blob),read_only=True,data_only=True)
- try:
-  assert len(w.worksheets)>=1
-  ws=w.worksheets[0]
-  header=" ".join(str(ws.cell(r,1).value or "") for r in (1,2,3,4))
-  if str(year) not in header and str(year-2018) not in header and year!=2017:
-   # Japanese era may label a different numeral; preserve uncertainty.
-   pass
-  # Identify the exact column from original multi-row heading, not presumed values:
-  cols=[c for c in range(2,min(ws.max_column,45)+1) if HEADER in str(ws.cell(5,c).value or "")]
-  if len(cols)!=1:raise ValueError(f"AMBIGUOUS_EMPLOYMENT_HEADER:{cols}")
-  col=cols[0]
-  values=[]
-  for row in range(9,min(ws.max_row,95)+1):
-   name=ws.cell(row,1).value
-   if name is None or not str(name).strip():continue
-   raw=ws.cell(row,col).value
-   if raw is None:state="BLANK"
-   elif isinstance(raw,(int,float)):state="NUMERIC"
-   else:state="ORIGINAL_MARKER" if not re.fullmatch(r"[0-9,]+",str(raw).strip()) else "NUMERIC_TEXT"
-   values.append({"year":year,"month":month,"prefecture":"Saitama","size_ge":size,
-    "original_industry":str(name).strip(),"source_sheet":ws.title,
-    "industry_cell":f"A{row}","employment_cell":ws.cell(row,col).coordinate,
-    "original_value":raw,"original_value_state":state})
-  if not values:raise ValueError("no industry source cells")
-  return {"sheet":ws.title,"employment_column":col,"employment_header_coordinate":ws.cell(5,col).coordinate,
-   "row_count":len(values),"values":values}
- finally:w.close()
+ if blob.startswith(b"PK\\x03\\x04"):
+  wb=load_workbook(BytesIO(blob),read_only=True,data_only=True)
+  try:
+   ws=wb.worksheets[0]
+   values=[[ws.cell(r,c).value for c in range(1,min(ws.max_column,45)+1)] for r in range(1,min(ws.max_row,95)+1)]
+   sheet_name=ws.title
+  finally:wb.close()
+ elif blob.startswith(bytes.fromhex("d0cf11e0a1b11ae1")):
+  import xlrd
+  wb=xlrd.open_workbook(file_contents=blob)
+  ws=wb.sheet_by_index(0)
+  values=[[ws.cell_value(r,c) for c in range(min(ws.ncols,45))] for r in range(min(ws.nrows,95))]
+  sheet_name=ws.name
+ else:
+  raise ValueError("Unknown XLS/XLSX binary signature")
+ def val(r,c):
+  if r<1 or c<1 or r>len(values) or c>len(values[r-1]):return None
+  return values[r-1][c-1]
+ col_candidates=[]
+ for r in range(4,min(11,len(values)+1)):
+  for c in range(2,46):
+   if HEADER in str(val(r,c) or ""):col_candidates.append((r,c))
+ if not col_candidates:raise ValueError("Missing source workers heading in old workbook")
+ first=col_candidates[0];col=first[1]
+ vals=[]
+ for r in range(max(9,first[0]+2),len(values)+1):
+  industry=val(r,1)
+  if industry is None or not str(industry).strip():continue
+  raw=val(r,col)
+  if raw is None or raw=="":state="BLANK"
+  elif isinstance(raw,(int,float)):state="NUMERIC"
+  else:state="ORIGINAL_MARKER" if not re.fullmatch(r"[0-9,]+",str(raw).strip()) else "NUMERIC_TEXT"
+  vals.append({"year":year,"month":month,"prefecture":"Saitama","size_ge":size,
+   "original_industry":str(industry).strip(),"source_sheet":sheet_name,
+   "industry_cell":f"A{r}","employment_cell":f"{chr(64+col) if col<=26 else 'AA'}{r}",
+   "original_value":raw,"original_value_state":state})
+ if not vals:raise ValueError("No original industry-value cells")
+ return {"sheet":sheet_name,"employment_column":col,
+  "employment_header_coordinate":f"{chr(64+col) if col<=26 else 'AA'}{first[0]}",
+  "row_count":len(vals),"values":vals}
+
 def one(item):
  y,m=item["year"],item["month"]
  base=f"{y}{m:02d}"
@@ -90,7 +103,7 @@ def one(item):
  records=[]
  for size in (5,30):
   info=uniq[size]
-  filepath=ORIG/(base+"_table"+str(size)+".xlsx")
+  filepath=ORIG/(base+"_table"+str(size)+(".xls" if info["url"].lower().split("?")[0].endswith(".xls") else ".xlsx"))
   if filepath.exists():raw=filepath.read_bytes();method_xlsx="REUSED"
   else:raw,actual=get(info["url"]);method_xlsx="HTTP_200"
   assert raw.startswith(b"PK\x03\x04"), ("NOT_XLSX",info["url"],raw[:40])
