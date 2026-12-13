@@ -44,7 +44,7 @@
     "X01-4"
   ],
   "confirmed_full_original_gap_closures": [],
-  "resume": "Skip verified URL/version/SHA triples in files. Continue official publisher catalogs for unresolved item IDs; blocked URLs require an alternate publisher route.",
+  "resume": "Read this manifest from the latest research branch. Use unresolved_items for scope and files for exact prior URLs. Skip matching official URLs/versions/SHA-256 and focus on alternative publisher locations and unlocated missing originals.",
   "pending_job": {
     "statsDataId": "0002041074",
     "job_id": "c418d6b441ee8dc67916f3658a914a919198c27257750ac3516c07245c16d106",
@@ -29524,5 +29524,51 @@
       "status": "catalog_checked_no_new_direct_link",
       "reason": null
     }
+  ],
+  "github_readback": {
+    "commit": "570e785b2cc4a6a19fd9e746447a119da40312ff",
+    "verified_files": 1414,
+    "errors": [],
+    "method": "GitHub commit tree with remote blob identity and local Git blob SHA-256 / length recheck.",
+    "verified_at_jst": "2026-12-14T00:13:36.968142+09:00"
+  },
+  "confirmed_source_subgaps": [
+    {
+      "item": "H01-2",
+      "coverage": "2017–2024 official prefectural vital-statistics Table 2 direct publication sets, 71 labeled areas per year including republications and total, 568 CSVs. 566 saved in this run and two reused from Dot. Publication editions kept separate from API revisions.",
+      "files_by_calendar_year": {
+        "2017": 71,
+        "2018": 71,
+        "2019": 71,
+        "2020": 71,
+        "2021": 71,
+        "2022": 71,
+        "2023": 71,
+        "2024": 71
+      },
+      "reused_paths": [
+        "data/raw/research/h01/H01-2_2018_TABLE2_PREF03_ESTAT_000031884354_original.csv",
+        "data/raw/research/h01/H01-2_2018_TABLE2_PREF04_ESTAT_000031884355_original.csv"
+      ]
+    },
+    {
+      "item": "H01-12",
+      "coverage": "WHO GHE publisher XLSX release dated 2026-10-01 for calendar years 2019–2023, DALY/YLL/YLD by country, age, sex, 15 original workbooks. Separately preserved from the public API extracts."
+    }
+  ],
+  "counts": {
+    "fresh_direct_downloads": 1336,
+    "previously_captured_added": 78,
+    "reused_existing_distinct_paths": 107,
+    "hold_items_with_originals_added": 34,
+    "hold_items_without_originals_added": 55,
+    "confirmed_full_item_original_gap_closures": 0
+  },
+  "resume_scope_notes": [
+    "H01-2: the 2017–2024 distribution Table 2 original set is complete per official catalogs. API revision equivalence and broader study scopes are unclassified here.",
+    "C03-6: 2024 annual definitive workbooks matched existing bytes. Publisher 2025/2026 monthly provisional catalogs checked; a matching prefecture-by-month original was not located in those catalogs.",
+    "H05-5: the FY2017–2019 official age/checkup files matched the stored, coarser publications. Municipality-level inclusion/exclusion and rate sources remained unresolved.",
+    "P01-6/P01-7/G01-4: the former official pandemic response URLs and alternate official indexes listed in the manifest returned 404.",
+    "Items without a positively identified missing public original are listed as unresolved. Absence in the checked catalogs does not prove nonpublication."
   ]
 }
