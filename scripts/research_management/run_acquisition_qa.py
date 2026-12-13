@@ -82,6 +82,17 @@ def task_manifest(queue, cache):
                         raise ValueError(f"Duplicate committed seed position: {name}/{position}")
                     later[position] = candidate
             paths.extend(later[p] for p in sorted(later))
+            # R440 archived original response pages are immutable continuation seeds.
+            # Reuse the verified 6,000 cells before requesting a later e-Stat position.
+            archived_dir = ROOT / "data/raw/research/r440" / ident / (ident + "-estat-" + name)
+            archived = sorted(archived_dir.glob("*.json"))
+            known_positions = {int(p.stem.rsplit("_", 1)[-1]) for p in paths[1:] if p.stem.rsplit("_", 1)[-1].isdigit()}
+            for original in archived:
+                position = int(original.stem)
+                if position in known_positions:
+                    raise ValueError(f"Duplicate archived e-Stat page seed: {ident}/{name}/{position}")
+                known_positions.add(position)
+                paths.append(original)
             tasks.append({"task_id": ident + "-estat-" + name, "handler": "resume_estat", "route": "api",
                           "input_parameters": filters(entry["provenance"]["parameters"]),
                           "dependencies": [str(p.relative_to(ROOT)) for p in paths],
