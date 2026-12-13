@@ -1,0 +1,180 @@
+{
+  "id": "DOT-AUD-20261214-139",
+  "started_jst": "2026-12-14T02:00:20.713+09:00",
+  "finished_jst": "2026-12-14T02:02:40.713+09:00",
+  "plan_commit": "c1a6687353b05580741001302ab1bf36c53e5dfc",
+  "plan_path": "data/audits/DOT-AUD-20261214-139_H01_2_CAUSE_DEFINITION_PLAN.json",
+  "base": "f8c9223322d38126f7f80c8b9d52a68fda9b57d3",
+  "question": "H01-2: 同一名称・5桁コードが同じ統計上の分類範囲を指すか。原値の再監査ではない。",
+  "sampling": {
+    "method": "予定した5大分類と紛らわしい下位分類の全数、非無作為",
+    "N": 10,
+    "k": 10,
+    "rate": 1,
+    "unique_cumulative_for_this_classification_frame": 10
+  },
+  "official_vital_comparison": {
+    "match": 10,
+    "mismatch": 0,
+    "indeterminate": 0
+  },
+  "reference_use_check": {
+    "match": 7,
+    "mismatch": 3,
+    "indeterminate": 0,
+    "not_double_counted": true
+  },
+  "sources": {
+    "vital2017": {
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/houkoku17/dl/08.pdf",
+      "location": "第VIII部5・表1 新旧対照の左欄（平成29年）。PDF内pp.8–10周辺。",
+      "readback": "検索側の公式PDF表示を直接読解。直リンク全体版・分割版のシェルHTTPは404。PDF原バイトのSHA-256は未確認。",
+      "backup_publication": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/houkoku17/dl/all.pdf#page=80"
+    },
+    "vital2024": {
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/houkoku24/dl/08.pdf",
+      "location": "第VIII部5・表1、PDF内pp.8–9（印刷85–86）",
+      "readback": "公式PDF全バイト受領。ローカルレンダリングとテキストで照合。",
+      "bytes": 798425,
+      "sha256": "d12008eac8f075724a6635dd9905774eb790913cbdcafeedb0030eedde28133e"
+    },
+    "archived_general": {
+      "url": "https://www.mhlw.go.jp/toukei/sippei/dl/shiin2013.pdf",
+      "repo_path": "data/raw/research/issue21/h01-icd10-2013-cause-list.pdf",
+      "source_commit": "86d398d401ccc383b87213c2b89360945f61c737",
+      "git_blob": "fe851ca3a9dc9efb63bd918ad16996b72b7e47d6",
+      "bytes": 200335,
+      "sha256": "63065679d045358489c69515843617c3f67fd9838525b6410a2245426810e36f",
+      "provenance": "CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
+      "location": "（3）死因分類表、pp.1–4"
+    }
+  },
+  "checks": [
+    {
+      "code": "02000",
+      "label_summary": "新生物＜腫瘍＞",
+      "mhlw_vital_2017_range": "C00–D48",
+      "mhlw_vital_2024_range": "C00～D48",
+      "archived_general_range": "C00－D48",
+      "vital_endpoint_label_status": "MATCH_TYPES_AND_LABELS",
+      "vital_endpoint_range_match": true,
+      "archived_general_range_match": true,
+      "mhlw_vital_2024_pdf_page": 8,
+      "archived_general_pdf_page": 1
+    },
+    {
+      "code": "02100",
+      "label_summary": "悪性新生物＜腫瘍＞",
+      "mhlw_vital_2017_range": "C00–C96",
+      "mhlw_vital_2024_range": "C00～C96",
+      "archived_general_range": "C00－C97",
+      "vital_endpoint_label_status": "MATCH_TYPES_AND_LABELS",
+      "vital_endpoint_range_match": true,
+      "archived_general_range_match": false,
+      "mhlw_vital_2024_pdf_page": 8,
+      "archived_general_pdf_page": 1
+    },
+    {
+      "code": "09000",
+      "label_summary": "循環器系の疾患",
+      "mhlw_vital_2017_range": "I00–I99",
+      "mhlw_vital_2024_range": "I00～I99",
+      "archived_general_range": "I00－I99",
+      "vital_endpoint_label_status": "MATCH_TYPES_AND_LABELS",
+      "vital_endpoint_range_match": true,
+      "archived_general_range_match": true,
+      "mhlw_vital_2024_pdf_page": 8,
+      "archived_general_pdf_page": 2
+    },
+    {
+      "code": "09200",
+      "label_summary": "心疾患（高血圧性を除く）",
+      "mhlw_vital_2017_range": "I01–I02.0,I05–I09,I20–I25,I27,I30–I51",
+      "mhlw_vital_2024_range": "I01～I02 . 0，I05～I09，I20～I25，I27，I30～I51",
+      "archived_general_range": "I01－I02.0，I05－I09，I20－I25，I27，I30－I52",
+      "vital_endpoint_label_status": "MATCH_TYPES_AND_LABELS",
+      "vital_endpoint_range_match": true,
+      "archived_general_range_match": false,
+      "mhlw_vital_2024_pdf_page": 8,
+      "archived_general_pdf_page": 2
+    },
+    {
+      "code": "10000",
+      "label_summary": "呼吸器系の疾患",
+      "mhlw_vital_2017_range": "J00–J98",
+      "mhlw_vital_2024_range": "J00～J98",
+      "archived_general_range": "J00－J99",
+      "vital_endpoint_label_status": "MATCH_TYPES_AND_LABELS",
+      "vital_endpoint_range_match": true,
+      "archived_general_range_match": false,
+      "mhlw_vital_2024_pdf_page": 9,
+      "archived_general_pdf_page": 2
+    },
+    {
+      "code": "10200",
+      "label_summary": "肺炎",
+      "mhlw_vital_2017_range": "J12–J18",
+      "mhlw_vital_2024_range": "J12～J18",
+      "archived_general_range": "J12－J18",
+      "vital_endpoint_label_status": "MATCH_TYPES_AND_LABELS",
+      "vital_endpoint_range_match": true,
+      "archived_general_range_match": true,
+      "mhlw_vital_2024_pdf_page": 9,
+      "archived_general_pdf_page": 3
+    },
+    {
+      "code": "18000",
+      "label_summary": "症状・徴候・他に分類されない異常所見",
+      "mhlw_vital_2017_range": "R00–R99",
+      "mhlw_vital_2024_range": "R00～R99",
+      "archived_general_range": "R00－R99",
+      "vital_endpoint_label_status": "MATCH_TYPES_AND_LABELS",
+      "vital_endpoint_range_match": true,
+      "archived_general_range_match": true,
+      "mhlw_vital_2024_pdf_page": 9,
+      "archived_general_pdf_page": 3
+    },
+    {
+      "code": "18100",
+      "label_summary": "老衰",
+      "mhlw_vital_2017_range": "R54",
+      "mhlw_vital_2024_range": "R54",
+      "archived_general_range": "R54",
+      "vital_endpoint_label_status": "MATCH_TYPES_AND_LABELS",
+      "vital_endpoint_range_match": true,
+      "archived_general_range_match": true,
+      "mhlw_vital_2024_pdf_page": 9,
+      "archived_general_pdf_page": 3
+    },
+    {
+      "code": "20000",
+      "label_summary": "傷病及び死亡の外因",
+      "mhlw_vital_2017_range": "V01–Y89",
+      "mhlw_vital_2024_range": "V01～Y89",
+      "archived_general_range": "V01－Y89",
+      "vital_endpoint_label_status": "MATCH_TYPES_AND_LABELS",
+      "vital_endpoint_range_match": true,
+      "archived_general_range_match": true,
+      "mhlw_vital_2024_pdf_page": 9,
+      "archived_general_pdf_page": 3
+    },
+    {
+      "code": "20100",
+      "label_summary": "不慮の事故",
+      "mhlw_vital_2017_range": "V01–X59",
+      "mhlw_vital_2024_range": "V01～X59",
+      "archived_general_range": "V01－X59",
+      "vital_endpoint_label_status": "MATCH_TYPES_AND_LABELS",
+      "vital_endpoint_range_match": true,
+      "archived_general_range_match": true,
+      "mhlw_vital_2024_pdf_page": 9,
+      "archived_general_pdf_page": 4
+    }
+  ],
+  "interpretation": [
+    "両年の人口動態統計・対照表の範囲表示を比較。一般版は同じコードでも範囲が異なる。公式資料そのものの誤りではない。",
+    "特定の版の公式死亡件数、地域、対象集団、分母、欠測記号は検査対象外。ここでの観測単位は分類定義1件。",
+    "基本分類範囲の記号・空白のみ正規化。期間は2017年及び2024年の対象年で、それぞれの掲載値の発表日とは別。中間年及び原死因選択規則、個別除外、死亡数への影響は別検証。",
+    "02100、09200、10000に一般版を使わず、対象年の人口動態統計の対照表を優先する。既存集計に一般版が実際に適用されたかは未確認。データ・採否・HOLD・分析・本番は変更なし。"
+  ]
+}
