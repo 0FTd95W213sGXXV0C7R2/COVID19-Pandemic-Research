@@ -113,10 +113,11 @@ def main():
         wb=load_workbook(p,read_only=True,data_only=True)
         # Explicitly reject competing sheets to prevent accidental double count.
         headers=[]
+        header_errors=[]
         for s in wb.worksheets:
             try:headers.append((s,find_header(s)))
-            except ValueError:continue
-        assert len(headers)==1,(p.name,wb.sheetnames,len(headers))
+            except ValueError as err:header_errors.append(str(err))
+        assert len(headers)==1,(p.name,wb.sheetnames,len(headers),header_errors)
         sheet,(header,cols,groups)=headers[0]
         header_info[year]={"sheet":sheet.title,"row":header,
                            "groups":{c:get_column_letter(n+1) for c,n in groups.items()}}
