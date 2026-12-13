@@ -2095,3 +2095,11 @@ QA PASS全項目を正式採用扱いとするユーザー指示を[運用規程
 ### 2026-12-13T10:33:40.105+09:00（Dot／DOT-AUD-20261213-110）
 - 開始HEAD `805854339791d03b9235da3cea3e0332783d8859`。R448等の非重複更新を保持。宮崎1/24・2/8、福島2/6の3/3。2/8の後継種別を医療緊急警報と訂正、福島3/13版は遡及せず。地方89→92、分析・本番・HOLD変更なし。[原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/439680f1a3af174c528409cc20e0a454fbe9060b/data/audits/DOT-AUD-20261213-110_P01_WINTER_SUCCESSORS_RESULT.json)。
 - 次回：新規のJPSRE障害を優先。安定時は宮崎2/21医療警報・3/2終了翌日、福島3/13マスクと会食の実適用を候補確定後に扱い、今回確認済みの2/5・2/7終期は再取得しない。
+
+
+### 2026-12-13T10:50:15.482+09:00（ChatGPT／R448原本保存・R449～R452 H05-5正式QA PASS）
+- 初期QA PASS18/HOLD91。R448公式5検診×3年×69地域の15原本1035行をすべてGitHub本ブランチへ保存、各Blob SHA一致、A03-4は限定範囲HOLD。
+- H05-5の未照合2017～19年市区町村原本3件を初取得、HTTP原本SHAと取得JST保存。旧年度のCSVは01100札幌市のように行政コードと自治体名が一列で、修正後各年1737市区町村・全国7公表率を実原本から21/21再現。[R450](../data/audits/R450_H05_5_MUNICIPAL_EXCLUSION_RATE_21_OF_21.json)。2017～19県の原表計数935/935一致。
+- R451で2017～24公式市区町村原本8件のSHAを再確認、全国公式率56/56、派生47県×7年齢×8年=2632行、県原表との直接比較2491/2491一致。不詳自治体を含む141組は既知自治体のみで派生率を計算し自治体不詳数を保存。8番目年齢群の公式受診率は非公表NA（原人数は保持）。[原表全数監査](../data/audits/R451_H05_5_8YEAR_47PREF_RATE_COVERAGE.json)、[派生CSV](../data/processed/H05_5_PREFECTURE_RATES_FROM_OFFICIAL_MUNICIPAL_2017_2024_R451.csv)。[Actions成功ログ](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49052880363)。
+- R452の7条件独立確認後、[正式QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)をH05-5 HOLD→PASS・ADOPTEDに更新。[独立監査](../data/audits/R452_H05_5_INDEPENDENT_SEVEN_CONDITION_ADOPTION_GATE.json)、[正式判定コミット](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/commit/60c0656d8ae16abff3e98b8f0472cb59c7d9f1e0)。[109件主CSV](../data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv)もH05-5のみ更新。[次回作業](NEXT_ACTIONS_109.md)からH05-5のHOLD解除済み。
+- 再開：**正式PASS19/HOLD90、採用19/109**。C02-15は条件1のみHOLDでも残り6が部分照合で、版差/事業所分類不明ならPASSにしない。C05-8は兵庫1994年・熊本2015年の公式除外問題、無断研究範囲縮小は不可。残90項目は七条件を実際に満たすものだけ昇格。Codex PR22未変更、分析NOT_RUN。記録日時JST=2026-12-13T10:50:15.482+09:00。
