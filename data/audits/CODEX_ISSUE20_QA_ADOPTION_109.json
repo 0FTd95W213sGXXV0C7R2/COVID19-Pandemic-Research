@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-13T13:30:33.307+09:00",
+  "recorded_at_jst": "2026-12-13T13:38:40.370+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -11941,7 +11941,12 @@
         "data/audits/R465_C02_15_ESTAT_MONTH_QUERY_CODE_PROBES.json",
         "data/audits/R466_C02_15_2023AUG_2024DEC_17_OFFICIAL_MONTHLY_PDF_VINTAGE_QA.json",
         "data/audits/R467_C02_15_ARCHIVED_CONNECTED_WORKBOOK_AXIS_PROBE.json",
-        "data/audits/R468_C02_15_FULL_288_CONNECTED_WORKBOOK_TO_ARCHIVED_API_VINTAGE_GATE.json"
+        "data/audits/R468_C02_15_FULL_288_CONNECTED_WORKBOOK_TO_ARCHIVED_API_VINTAGE_GATE.json",
+        "data/audits/R469_C02_15_NATIONAL_REGIONAL_MLS_PUBLICATION_SCOPE_GATE.json",
+        "data/audits/R470_C02_15_2020_2024_PREFECTURAL_MLS_MONTHLY_PUBLICATION_INDEX.json",
+        "data/audits/R471_C02_15_2017_2024_REGIONAL_96_MONTH_PUBLICATION_COVERAGE.json",
+        "data/audits/R472_C02_15_SAITAMA_PREFECTURAL_2017_2024_96_MONTH_OFFICIAL_INDEX.json",
+        "data/audits/R473_C02_15_SAITAMA_2024DEC_INDEPENDENT_PREF_MLS_XLSX_TABLE_QA.json"
       ],
       "source_urls": [
         "https://www.e-stat.go.jp/dbview?sid=0003005880",
@@ -11962,7 +11967,7 @@
         "https://www.stat.go.jp/data/roudou/rireki/tsuki/pdf/201712.pdf"
       ],
       "current_official_probes": [],
-      "remaining": "R460-R466全国労働力調査当時原PDF96月288/288源値一致照合済（現在e-Statとの違い142版差）、R468公式長期接続Excel対保存API 288/288全件・264一致24差（全24は2017年）。R464事業所毎月勤労統計全国96月、本月末労働者数51,027行の原本からの抽出・構造QA完了。残る正式研究HOLD: 地域×業種×規模×就業形態・性別年齢等の要求軸の原典公表可否と未取得原表、母集団/産業分類改訂、同一項目全範囲の独立原値・欠測意味・正式7条件。異種調査を統合しない。",
+      "remaining": "全国労働力調査2017～2024年96公表当時PDF×3系列288/288独立照合完了（現保存APIと146一致・142版差）。公式長期接続Excel288/288は264一致・24差（すべて2017年）。別母集団の毎月勤労統計全国月次労働者数51,027行原表抽出・SHA/構造検査完了。地域別は埼玉県2017～2024月報96/96公式リンクを独立確認、2024年12月の事業所規模5人以上/30人以上公式原本XLSX2件取得・SHA/Git読戻し成功。ただし埼玉県以外の46都道府県、各月/産業/規模/就業形態/男女年齢の必要交差表と非公表例外、調査母集団/産業分類改訂/原値独立QAが未解決のためC02-15正式HOLD。旧R470/R471地方URLの抽出0件はHTMLパーサー制約であり非公表証明ではない。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
@@ -12127,6 +12132,23 @@
         "audit": "data/audits/R468_C02_15_FULL_288_CONNECTED_WORKBOOK_TO_ARCHIVED_API_VINTAGE_GATE.json",
         "github_actions": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49066789897",
         "formal_qa": "HOLD"
+      },
+      "r469_r473_regional_evidence": {
+        "recorded_at_jst": "2026-12-13T13:38:40.370+09:00",
+        "methodology_original": "data/audits/R469_C02_15_NATIONAL_REGIONAL_MLS_PUBLICATION_SCOPE_GATE.json",
+        "r470_failed_legacy_html_parser_not_missing_source": "data/audits/R470_C02_15_2020_2024_PREFECTURAL_MLS_MONTHLY_PUBLICATION_INDEX.json",
+        "r471_failed_legacy_html_parser_not_missing_source": "data/audits/R471_C02_15_2017_2024_REGIONAL_96_MONTH_PUBLICATION_COVERAGE.json",
+        "saitama_2017_2024_monthly_official_index": "data/audits/R472_C02_15_SAITAMA_PREFECTURAL_2017_2024_96_MONTH_OFFICIAL_INDEX.json",
+        "saitama_months_discovered": 96,
+        "saitama_months_missing": 0,
+        "saitama_2024_dec_original_primary_workbooks": "data/audits/R473_C02_15_SAITAMA_2024DEC_INDEPENDENT_PREF_MLS_XLSX_TABLE_QA.json",
+        "source_workbooks_dec2024": 2,
+        "source_size_bands": [
+          5,
+          30
+        ],
+        "regional_scope": "Only Saitama one prefecture of 47, not full prefectural QA; all 47 other national research requirements remain unresolved",
+        "full_scope_qa": "HOLD"
       }
     },
     {
@@ -17822,5 +17844,22 @@
     "audit": "data/audits/R468_C02_15_FULL_288_CONNECTED_WORKBOOK_TO_ARCHIVED_API_VINTAGE_GATE.json",
     "github_actions": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49066789897",
     "formal_qa": "HOLD"
+  },
+  "r473_latest_bounded_evidence": {
+    "recorded_at_jst": "2026-12-13T13:38:40.370+09:00",
+    "methodology_original": "data/audits/R469_C02_15_NATIONAL_REGIONAL_MLS_PUBLICATION_SCOPE_GATE.json",
+    "r470_failed_legacy_html_parser_not_missing_source": "data/audits/R470_C02_15_2020_2024_PREFECTURAL_MLS_MONTHLY_PUBLICATION_INDEX.json",
+    "r471_failed_legacy_html_parser_not_missing_source": "data/audits/R471_C02_15_2017_2024_REGIONAL_96_MONTH_PUBLICATION_COVERAGE.json",
+    "saitama_2017_2024_monthly_official_index": "data/audits/R472_C02_15_SAITAMA_PREFECTURAL_2017_2024_96_MONTH_OFFICIAL_INDEX.json",
+    "saitama_months_discovered": 96,
+    "saitama_months_missing": 0,
+    "saitama_2024_dec_original_primary_workbooks": "data/audits/R473_C02_15_SAITAMA_2024DEC_INDEPENDENT_PREF_MLS_XLSX_TABLE_QA.json",
+    "source_workbooks_dec2024": 2,
+    "source_size_bands": [
+      5,
+      30
+    ],
+    "regional_scope": "Only Saitama one prefecture of 47, not full prefectural QA; all 47 other national research requirements remain unresolved",
+    "full_scope_qa": "HOLD"
   }
 }
