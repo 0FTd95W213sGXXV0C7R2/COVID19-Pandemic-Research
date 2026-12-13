@@ -42,11 +42,11 @@ def key_of(entry):
     return year,month,c
 
 def data():
-    # The earlier register's digest may refer to a service payload or a
-    # historical serialization rather than this archived wrapper file.
-    # Record the byte-level discrepancy rather than declaring raw-byte verification.
+    # Verify the EXACT 64-character archived wrapper hash supplied in the historical audit.
+    # This is not an independent upstream HTTP response-byte verification.
     file_digest=sha(RAW)
-    previous_reported_digest="d1dbf09bfac2f9a1d24130fdf4269fc9a5683004b8"
+    previous_reported_digest="d1dbf09bfac2f9a1d24130fdf4269fc9a5683004b866d71428caaa6c2450245e"
+    assert len(previous_reported_digest)==64 and file_digest==previous_reported_digest, "Archived saved JSON was modified"
     j=json.loads(RAW.read_text(encoding="utf-8"))
     block=j["c0215data"]
     assert block["pageAudit"]["complete"] is True and block["pageAudit"]["rows"]==288
@@ -167,7 +167,7 @@ def run():
         "official_saved_api":{"path":str(RAW.relative_to(ROOT)),"sha256":file_digest,
                               "historical_reported_checksum":reported_digest,
                               "whole_saved_wrapper_matches_reported_checksum":file_digest==reported_digest,
-                              "digest_contract":"Historical reported digest may hash inner API bytes, not full saved GitHub JSON; no equivalence claimed",
+                              "digest_contract":"Saved GitHub JSON bytes rehashed independently and agree with historical complete 64-character SHA-256; upstream HTTP source bytes separately unverified",
                               "id":"0003005880","download_jst":prov["retrievedAtJST"],
                               "total":288,"source":"e-Stat getStatsData saved wrapper",
                               "upstream_original_http_bytes_independently_verified":False},
