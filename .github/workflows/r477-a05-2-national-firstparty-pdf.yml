@@ -1,0 +1,53 @@
+name: R477 A05-2 official national 2017-2024 PDF Table1 independent original QA
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - scripts/research_management/r477_a05_2_national_8_firstparty_pdf.py
+      - .github/workflows/r477-a05-2-national-firstparty-pdf.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r477-a05-natpdf-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  national-original:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check PDF first-party extraction binary
+        run: |
+          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+      - name: Fetch official PDF once, preserve original, compare 8 original national values
+        run: |
+          set -euo pipefail
+          python scripts/research_management/r477_a05_2_national_8_firstparty_pdf.py
+      - name: Commit original PDF and audit and independently check remote bytes
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/research/r477_a05_2_2024_population_annual_firstparty.pdf
+          git add data/audits/R477_A05_2_2017_2024_NATIONAL_8_DIRECT_OFFICIAL_PDF_TABLE1.json
+          git commit -m 'R477: store official retrospective PDF source and eight verified national population values'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
+          git fetch origin research/acquisition-qa-r142
+          for f in \
+            data/raw/research/r477_a05_2_2024_population_annual_firstparty.pdf \
+            data/audits/R477_A05_2_2017_2024_NATIONAL_8_DIRECT_OFFICIAL_PDF_TABLE1.json; do
+            local_sha="$(sha256sum "$f" | cut -d' ' -f1)"
+            remote_sha="$(git show "origin/research/acquisition-qa-r142:$f" | sha256sum | cut -d' ' -f1)"
+            test "$local_sha" = "$remote_sha"
+            echo "REMOTE_SHA256_PASS $f $local_sha"
+          done
