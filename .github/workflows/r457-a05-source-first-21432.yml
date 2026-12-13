@@ -35,7 +35,8 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/processed/R457_A05_2_47PREF_2017_2024_T10_ORIGINAL_21432.csv data/audits/R457_A05_2_21432_DIRECT_XLSX_SOURCE_BRIDGE.json
+          git add -f data/processed/R457_A05_2_47PREF_2017_2024_T10_ORIGINAL_21432.csv
+          git add data/audits/R457_A05_2_21432_DIRECT_XLSX_SOURCE_BRIDGE.json
           git commit -m 'R457: store official 47-prefecture eight-year 21432-cell original panel'
           git pull --rebase origin research/acquisition-qa-r142
           git push origin HEAD:research/acquisition-qa-r142
