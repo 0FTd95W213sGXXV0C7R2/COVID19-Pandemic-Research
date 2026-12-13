@@ -1248,3 +1248,10 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 ### 2026-12-13T16:24:45.400+09:00 R530成果の正本台帳反映
 - [主取得CSV](../data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv)のH01-2行にR530取得範囲・48,880保存セル・3,760年次原値一致・3,760月次合計一致・24,440男女合計一致・GitHub監査URL・JSTを追加（commit `c6b468d266404fdc4f6d8f6559497cc5001a1025`）。CSVは109項目×18列を保持しH01-2以外の108行は解析値不変、読戻し成功。
 - [正式QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)に同じR530限定証拠を追加（commit `877e3242586c352ff4a34a224fd051abef779c07`）。109件・PASS20/HOLD89は変更なし、H01-2 HOLD、既存七条件判定・他108項目に変更なし。正式採用の変更なし、分析NOT_RUN。保存読戻し一致。
+
+
+## 2026-12-13 16:44 JST — R531 H01-2 regional age source reuse inventory
+- Latest baseline HEAD `f565542f34b1a0eef187ba3441e762f83868a2d8`, verified official e-Stat metadata `0003412077` at 16:43:25 JST.
+- Archived 2017 prefecture age/month all-cause original-response inventory: 47 files × 858 stated coordinates = 40,326 candidate coordinates; one stored response inspected. This is **not** yet a validated 40,326-row count and not new data acquisition. Source: [`R432_H01_2_REGIONAL_AGE_2017_ACQUISITION.json`](../data/audits/R432_H01_2_REGIONAL_AGE_2017_ACQUISITION.json).
+- Reuse-first, gap-specific record: [`R531_H01_2_2017_REGIONAL_AGE_ARCHIVE_REUSE_GAP_20261213.json`](../data/audits/R531_H01_2_2017_REGIONAL_AGE_ARCHIVE_REUSE_GAP_20261213.json) (saved and read back). Preserve R530 forty-group validation; no overlap double counting.
+- Next execution: independently validate and normalize these 47 existing sources; only then request missing age/cause/year-region partitions; preserve symbol types and year/month/sex checks, official bytes SHA256 and classification vintage. H01-2 HOLD; project PASS20/HOLD89 unchanged, no analysis.
