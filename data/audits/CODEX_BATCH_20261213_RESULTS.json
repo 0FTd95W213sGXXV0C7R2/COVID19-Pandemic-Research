@@ -3695,7 +3695,7 @@
     {
       "id": "A04-1",
       "title": "COVID-19実入院患者数",
-      "execution_status": "PARTIAL_NEW_QA",
+      "execution_status": "ATTEMPTED_HOLD",
       "required_scope": {
         "task": "G-MIS43時点の既存照合を再利用し未照合座標だけ原表比較。実入院ラベル・未報告・施設範囲を確定。",
         "research_plan": "README.md",
@@ -3705,17 +3705,66 @@
       },
       "observed_scope": {
         "inherited": "GMIS保存候補43公表時点確認済・原典・定義HOLD",
-        "new": "43時点の既存証拠を継承し、医療機関コード欠落の原表行だけ照合。"
+        "new": "43時点の既存証拠を継承し、医療機関コード欠落の原表行だけ照合。",
+        "revision2": "公式43時点のうち空コードが出る24時点。inpatient"
       },
       "missing_coordinates": {
         "unresolved": "医療機関コード欠落50行の施設キーと候補採録条件、刊行43時点の外側の施設・期間。未報告の5行は欠測保持。",
         "complete_key_set": false
       },
       "source_urls": [
+        "https://www.mhlw.go.jp/content/001112445.csv",
+        "https://www.mhlw.go.jp/content/10900000/000952604.csv",
+        "https://www.mhlw.go.jp/content/10900000/000959825.csv",
+        "https://www.mhlw.go.jp/content/10900000/000967847.csv",
+        "https://www.mhlw.go.jp/content/10900000/000973749.csv",
+        "https://www.mhlw.go.jp/content/10900000/000977716.csv",
+        "https://www.mhlw.go.jp/content/10900000/000984922.csv",
+        "https://www.mhlw.go.jp/content/10900000/000993405.csv",
+        "https://www.mhlw.go.jp/content/10900000/000998858.csv",
+        "https://www.mhlw.go.jp/content/10900000/001003943.csv",
+        "https://www.mhlw.go.jp/content/10900000/001009900.csv",
+        "https://www.mhlw.go.jp/content/10900000/001014221.csv",
+        "https://www.mhlw.go.jp/content/10900000/001019412.csv",
+        "https://www.mhlw.go.jp/content/10900000/001029743.csv",
+        "https://www.mhlw.go.jp/content/10900000/001037117.csv",
+        "https://www.mhlw.go.jp/content/10900000/001041258.csv",
+        "https://www.mhlw.go.jp/content/10900000/001051701.csv",
+        "https://www.mhlw.go.jp/content/10900000/001060234.csv",
+        "https://www.mhlw.go.jp/content/10900000/001066111.csv",
+        "https://www.mhlw.go.jp/content/10900000/001074367.csv",
+        "https://www.mhlw.go.jp/content/10900000/001082468.csv",
+        "https://www.mhlw.go.jp/content/10900000/001089773.csv",
+        "https://www.mhlw.go.jp/content/10900000/001094393.csv",
+        "https://www.mhlw.go.jp/content/10900000/001100934.csv",
         "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00327.html",
         "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00335.html"
       ],
       "raw_paths": [
+        "data/raw/mhlw/gmis_all_snapshots/2022-05-18_000952604.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-06-01_000959825.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-06-15_000967847.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-07-06_000973749.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-07-20_000977716.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-08-03_000984922.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-08-17_000993405.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-09-07_000998858.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-09-21_001003943.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-10-05_001009900.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-10-19_001014221.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-11-02_001019412.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-11-16_001029743.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-12-07_001037117.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-12-21_001041258.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2023-01-04_001051701.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2023-01-18_001060234.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2023-02-01_001066111.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2023-02-15_001074367.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2023-03-01_001082468.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2023-03-15_001089773.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2023-04-05_001094393.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2023-04-19_001100934.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2023-05-03_001112445.csv",
         "data/raw/research/issue20-followup/A01-1.xlsx",
         "data/raw/research/issue20-followup/C01-12.xlsx",
         "data/raw/research/issue20-followup/C01-9.pdf",
@@ -3735,7 +3784,31 @@
         "data/raw/research/issue20-followup/H05-6.pdf": "12e4baa1f22af57c4dd1df54d0b5ccb897f57b7dcfe9b19540d91aed471b1933",
         "data/raw/research/issue20-followup/H04-9.xls": "9e8cff790f753175d6a7a53718309f3e2ef8cfa6aaf80a428a2c7c40741394d1",
         "data/raw/research/issue20-followup/H03-1.xlsx": "d9c4f95134f7db4e290653956feedefb085c561a2b32909aa256adc58e961684",
-        "data/raw/research/r143/E00-8.csv": "4dc69ea34da6bc6ba7874568b7f95560d06d63a4e012d8261f84bdaff00dc7f0"
+        "data/raw/research/r143/E00-8.csv": "4dc69ea34da6bc6ba7874568b7f95560d06d63a4e012d8261f84bdaff00dc7f0",
+        "data/raw/mhlw/gmis_all_snapshots/2022-05-18_000952604.csv": "4ac8a39a71e85d10dae4481efa04a2d94d48a3494726e9443930cd3b961967cf",
+        "data/raw/mhlw/gmis_all_snapshots/2022-06-01_000959825.csv": "00829d40cb6d9df5a41b11cf3844680a3ef207ae20d5e2990a83a53c77485ba2",
+        "data/raw/mhlw/gmis_all_snapshots/2022-06-15_000967847.csv": "29b6f08ea85cda4fb614ca47ff9e0a74b02bc886e9871430a0cf87f0cd347316",
+        "data/raw/mhlw/gmis_all_snapshots/2022-07-06_000973749.csv": "540af0b4b2794801fb81f0079ce23f7694c6c1e478e37abd15bce4a9941f661b",
+        "data/raw/mhlw/gmis_all_snapshots/2022-07-20_000977716.csv": "22146b87d45448e392ee4261f00dce290cc3e063192d0a61d0cb77291d2ec890",
+        "data/raw/mhlw/gmis_all_snapshots/2022-08-03_000984922.csv": "08d9cf58497f1b9b506610b44d166bbb1c6283f235bdd5b09fa44be4aea541c1",
+        "data/raw/mhlw/gmis_all_snapshots/2022-08-17_000993405.csv": "1d814ef9027f4728b6a5b724717f6b82c36216fce143b74ebeb4ffb98cbe293b",
+        "data/raw/mhlw/gmis_all_snapshots/2022-09-07_000998858.csv": "f1b9996ece21162ae3905e967d8ec8c5d3388a85eb83d16a7a47315b3b461b20",
+        "data/raw/mhlw/gmis_all_snapshots/2022-09-21_001003943.csv": "4313b7da958283efc8a4b5af7ced43b6817137118c10ae01eb9dedb100b57dc7",
+        "data/raw/mhlw/gmis_all_snapshots/2022-10-05_001009900.csv": "436608510dee8e1187fc9e1abe552b83eb7f6ddf10ea411a8397a4717871ca21",
+        "data/raw/mhlw/gmis_all_snapshots/2022-10-19_001014221.csv": "c3a3006e162c6caad2895feae135fe47dd52d6e93b3473187a200043fb3c3efa",
+        "data/raw/mhlw/gmis_all_snapshots/2022-11-02_001019412.csv": "bdacd0eab1d607cc381e3ec1022669192c64681f867119acf0ed3ac56cc607b1",
+        "data/raw/mhlw/gmis_all_snapshots/2022-11-16_001029743.csv": "d4fddc0043881eb3fd83467de9e0c1b612c920b9010a986d0b6c888c64eb072e",
+        "data/raw/mhlw/gmis_all_snapshots/2022-12-07_001037117.csv": "356396b71a291d46af51f6353b8ee618922c90374e706df5149b7714434de0c4",
+        "data/raw/mhlw/gmis_all_snapshots/2022-12-21_001041258.csv": "0146228f2bed6bf37fde196f778424b0ec44d9ba508fd25cd8383a9bb9489e7d",
+        "data/raw/mhlw/gmis_all_snapshots/2023-01-04_001051701.csv": "6c4e9b752dc1f3e0eaac913fb763533a03e5fea2a5c024df26b60fd1d66d6f3a",
+        "data/raw/mhlw/gmis_all_snapshots/2023-01-18_001060234.csv": "0d11fa01763366719b699f99e2dca23c7e8a67730900dac35f37cfa6f06aaac0",
+        "data/raw/mhlw/gmis_all_snapshots/2023-02-01_001066111.csv": "605383a7dd919ae152264273365f84b83c5417f95dd0c8cb1eefa5262ffe9a18",
+        "data/raw/mhlw/gmis_all_snapshots/2023-02-15_001074367.csv": "72cb63b4e6fc5f677207d63e89c554a9d83bcc883baeb55444d1c4d0fa9d2036",
+        "data/raw/mhlw/gmis_all_snapshots/2023-03-01_001082468.csv": "8b793d6c16d679b8668ab4b94fcf7c39e473ef3edc836e46dce2c30fb45925fb",
+        "data/raw/mhlw/gmis_all_snapshots/2023-03-15_001089773.csv": "20030e2fe88023a73a7bad2246e33c74fda7738f600f1ee81ad32ca0756cb4ba",
+        "data/raw/mhlw/gmis_all_snapshots/2023-04-05_001094393.csv": "962f8e56bf745cae018f16e9aa0cfcfbcc401b539f4e5de4d76c12d79a8b839b",
+        "data/raw/mhlw/gmis_all_snapshots/2023-04-19_001100934.csv": "4c20b97fd681bd1470c5aed11c6476a9ccce005b9824f6f9875b0c6b85b7661c",
+        "data/raw/mhlw/gmis_all_snapshots/2023-05-03_001112445.csv": "f10f4dcba6bce35b6519f8c3c1dce553cfe027c334894154229ddc6a05dc69b8"
       },
       "independent_verification": {
         "new_http_receipts": [],
@@ -3904,16 +3977,159 @@
       ],
       "proposed_qa": "HOLD",
       "remaining": [
+        "全施設・要求期間の充足、茨城の未掲載時点、代替キーに対応する縦断ID。",
         "医療機関コード欠落50行の施設キーと候補採録条件、刊行43時点の外側の施設・期間。未報告の5行は欠測保持。",
         "G-MISの対象・未報告・地域掲載差を区別し、実入院の原ラベルを照合。"
       ],
-      "next_command": "python scripts/issue21_priority_original_qa.py",
-      "recorded_at_jst": "2026-12-13T01:35:07.532526+09:00"
+      "next_command": "python scripts/issue21_gmis_missing_key_qa.py",
+      "recorded_at_jst": "2026-12-13T09:36:39.092643+09:00",
+      "revision2_executions": [
+        {
+          "recorded_at_jst": "2026-12-13T09:36:39.092643+09:00",
+          "status": "ATTEMPTED_HOLD",
+          "summary": "欠落50行をR330原値に独立照合し、時点内限定の代替キー50件を生成。旧348,492セルの変更0件。",
+          "scope": "公式43時点のうち空コードが出る24時点。inpatient",
+          "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json",
+          "command": "python scripts/issue21_gmis_missing_key_qa.py",
+          "expected": 50,
+          "observed": 50,
+          "differences": 0,
+          "official_urls": [
+            "https://www.mhlw.go.jp/content/001112445.csv",
+            "https://www.mhlw.go.jp/content/10900000/000952604.csv",
+            "https://www.mhlw.go.jp/content/10900000/000959825.csv",
+            "https://www.mhlw.go.jp/content/10900000/000967847.csv",
+            "https://www.mhlw.go.jp/content/10900000/000973749.csv",
+            "https://www.mhlw.go.jp/content/10900000/000977716.csv",
+            "https://www.mhlw.go.jp/content/10900000/000984922.csv",
+            "https://www.mhlw.go.jp/content/10900000/000993405.csv",
+            "https://www.mhlw.go.jp/content/10900000/000998858.csv",
+            "https://www.mhlw.go.jp/content/10900000/001003943.csv",
+            "https://www.mhlw.go.jp/content/10900000/001009900.csv",
+            "https://www.mhlw.go.jp/content/10900000/001014221.csv",
+            "https://www.mhlw.go.jp/content/10900000/001019412.csv",
+            "https://www.mhlw.go.jp/content/10900000/001029743.csv",
+            "https://www.mhlw.go.jp/content/10900000/001037117.csv",
+            "https://www.mhlw.go.jp/content/10900000/001041258.csv",
+            "https://www.mhlw.go.jp/content/10900000/001051701.csv",
+            "https://www.mhlw.go.jp/content/10900000/001060234.csv",
+            "https://www.mhlw.go.jp/content/10900000/001066111.csv",
+            "https://www.mhlw.go.jp/content/10900000/001074367.csv",
+            "https://www.mhlw.go.jp/content/10900000/001082468.csv",
+            "https://www.mhlw.go.jp/content/10900000/001089773.csv",
+            "https://www.mhlw.go.jp/content/10900000/001094393.csv",
+            "https://www.mhlw.go.jp/content/10900000/001100934.csv"
+          ],
+          "raw_sha256": {
+            "data/raw/mhlw/gmis_all_snapshots/2022-05-18_000952604.csv": "4ac8a39a71e85d10dae4481efa04a2d94d48a3494726e9443930cd3b961967cf",
+            "data/raw/mhlw/gmis_all_snapshots/2022-06-01_000959825.csv": "00829d40cb6d9df5a41b11cf3844680a3ef207ae20d5e2990a83a53c77485ba2",
+            "data/raw/mhlw/gmis_all_snapshots/2022-06-15_000967847.csv": "29b6f08ea85cda4fb614ca47ff9e0a74b02bc886e9871430a0cf87f0cd347316",
+            "data/raw/mhlw/gmis_all_snapshots/2022-07-06_000973749.csv": "540af0b4b2794801fb81f0079ce23f7694c6c1e478e37abd15bce4a9941f661b",
+            "data/raw/mhlw/gmis_all_snapshots/2022-07-20_000977716.csv": "22146b87d45448e392ee4261f00dce290cc3e063192d0a61d0cb77291d2ec890",
+            "data/raw/mhlw/gmis_all_snapshots/2022-08-03_000984922.csv": "08d9cf58497f1b9b506610b44d166bbb1c6283f235bdd5b09fa44be4aea541c1",
+            "data/raw/mhlw/gmis_all_snapshots/2022-08-17_000993405.csv": "1d814ef9027f4728b6a5b724717f6b82c36216fce143b74ebeb4ffb98cbe293b",
+            "data/raw/mhlw/gmis_all_snapshots/2022-09-07_000998858.csv": "f1b9996ece21162ae3905e967d8ec8c5d3388a85eb83d16a7a47315b3b461b20",
+            "data/raw/mhlw/gmis_all_snapshots/2022-09-21_001003943.csv": "4313b7da958283efc8a4b5af7ced43b6817137118c10ae01eb9dedb100b57dc7",
+            "data/raw/mhlw/gmis_all_snapshots/2022-10-05_001009900.csv": "436608510dee8e1187fc9e1abe552b83eb7f6ddf10ea411a8397a4717871ca21",
+            "data/raw/mhlw/gmis_all_snapshots/2022-10-19_001014221.csv": "c3a3006e162c6caad2895feae135fe47dd52d6e93b3473187a200043fb3c3efa",
+            "data/raw/mhlw/gmis_all_snapshots/2022-11-02_001019412.csv": "bdacd0eab1d607cc381e3ec1022669192c64681f867119acf0ed3ac56cc607b1",
+            "data/raw/mhlw/gmis_all_snapshots/2022-11-16_001029743.csv": "d4fddc0043881eb3fd83467de9e0c1b612c920b9010a986d0b6c888c64eb072e",
+            "data/raw/mhlw/gmis_all_snapshots/2022-12-07_001037117.csv": "356396b71a291d46af51f6353b8ee618922c90374e706df5149b7714434de0c4",
+            "data/raw/mhlw/gmis_all_snapshots/2022-12-21_001041258.csv": "0146228f2bed6bf37fde196f778424b0ec44d9ba508fd25cd8383a9bb9489e7d",
+            "data/raw/mhlw/gmis_all_snapshots/2023-01-04_001051701.csv": "6c4e9b752dc1f3e0eaac913fb763533a03e5fea2a5c024df26b60fd1d66d6f3a",
+            "data/raw/mhlw/gmis_all_snapshots/2023-01-18_001060234.csv": "0d11fa01763366719b699f99e2dca23c7e8a67730900dac35f37cfa6f06aaac0",
+            "data/raw/mhlw/gmis_all_snapshots/2023-02-01_001066111.csv": "605383a7dd919ae152264273365f84b83c5417f95dd0c8cb1eefa5262ffe9a18",
+            "data/raw/mhlw/gmis_all_snapshots/2023-02-15_001074367.csv": "72cb63b4e6fc5f677207d63e89c554a9d83bcc883baeb55444d1c4d0fa9d2036",
+            "data/raw/mhlw/gmis_all_snapshots/2023-03-01_001082468.csv": "8b793d6c16d679b8668ab4b94fcf7c39e473ef3edc836e46dce2c30fb45925fb",
+            "data/raw/mhlw/gmis_all_snapshots/2023-03-15_001089773.csv": "20030e2fe88023a73a7bad2246e33c74fda7738f600f1ee81ad32ca0756cb4ba",
+            "data/raw/mhlw/gmis_all_snapshots/2023-04-05_001094393.csv": "962f8e56bf745cae018f16e9aa0cfcfbcc401b539f4e5de4d76c12d79a8b839b",
+            "data/raw/mhlw/gmis_all_snapshots/2023-04-19_001100934.csv": "4c20b97fd681bd1470c5aed11c6476a9ccce005b9824f6f9875b0c6b85b7661c",
+            "data/raw/mhlw/gmis_all_snapshots/2023-05-03_001112445.csv": "f10f4dcba6bce35b6519f8c3c1dce553cfe027c334894154229ddc6a05dc69b8"
+          },
+          "remaining": [
+            "全施設・要求期間の充足、茨城の未掲載時点、代替キーに対応する縦断ID。"
+          ],
+          "seven_conditions": [
+            {
+              "condition": 1,
+              "decision": "HOLD_REGISTER",
+              "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+            },
+            {
+              "condition": 2,
+              "decision": "HOLD_COVERAGE",
+              "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+            },
+            {
+              "condition": 3,
+              "decision": "PASS_WITHIN_SOURCE",
+              "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+            },
+            {
+              "condition": 4,
+              "decision": "PASS_WITHIN_SOURCE",
+              "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+            },
+            {
+              "condition": 5,
+              "decision": "PASS_WITHIN_SOURCE_PRIOR_RECEIPTS",
+              "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+            },
+            {
+              "condition": 6,
+              "decision": "PASS_WITHIN_SOURCE",
+              "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+            },
+            {
+              "condition": 7,
+              "decision": "PASS_WITHIN_SOURCE_GIT_READBACK_PENDING",
+              "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+            }
+          ]
+        }
+      ],
+      "revision2_seven_conditions": [
+        {
+          "condition": 1,
+          "decision": "HOLD_REGISTER",
+          "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+        },
+        {
+          "condition": 2,
+          "decision": "HOLD_COVERAGE",
+          "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+        },
+        {
+          "condition": 3,
+          "decision": "PASS_WITHIN_SOURCE",
+          "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+        },
+        {
+          "condition": 4,
+          "decision": "PASS_WITHIN_SOURCE",
+          "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+        },
+        {
+          "condition": 5,
+          "decision": "PASS_WITHIN_SOURCE_PRIOR_RECEIPTS",
+          "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+        },
+        {
+          "condition": 6,
+          "decision": "PASS_WITHIN_SOURCE",
+          "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+        },
+        {
+          "condition": 7,
+          "decision": "PASS_WITHIN_SOURCE_GIT_READBACK_PENDING",
+          "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+        }
+      ]
     },
     {
       "id": "A04-3",
       "title": "即応病床数",
-      "execution_status": "PARTIAL_NEW_QA",
+      "execution_status": "ATTEMPTED_HOLD",
       "required_scope": {
         "task": "G-MIS43時点の既存照合を再利用し即応と確保病床を分離、未照合座標・施設範囲・版を検証。",
         "research_plan": "README.md",
@@ -3923,17 +4139,66 @@
       },
       "observed_scope": {
         "inherited": "GMIS保存候補43公表時点確認済・原典・定義HOLD",
-        "new": "43時点の既存証拠を継承し、医療機関コード欠落の原表行だけ照合。"
+        "new": "43時点の既存証拠を継承し、医療機関コード欠落の原表行だけ照合。",
+        "revision2": "公式43時点のうち空コードが出る24時点。immediate"
       },
       "missing_coordinates": {
         "unresolved": "医療機関コード欠落50行の施設キーと候補採録条件、刊行43時点の外側の施設・期間。未報告の5行は欠測保持。",
         "complete_key_set": false
       },
       "source_urls": [
+        "https://www.mhlw.go.jp/content/001112445.csv",
+        "https://www.mhlw.go.jp/content/10900000/000952604.csv",
+        "https://www.mhlw.go.jp/content/10900000/000959825.csv",
+        "https://www.mhlw.go.jp/content/10900000/000967847.csv",
+        "https://www.mhlw.go.jp/content/10900000/000973749.csv",
+        "https://www.mhlw.go.jp/content/10900000/000977716.csv",
+        "https://www.mhlw.go.jp/content/10900000/000984922.csv",
+        "https://www.mhlw.go.jp/content/10900000/000993405.csv",
+        "https://www.mhlw.go.jp/content/10900000/000998858.csv",
+        "https://www.mhlw.go.jp/content/10900000/001003943.csv",
+        "https://www.mhlw.go.jp/content/10900000/001009900.csv",
+        "https://www.mhlw.go.jp/content/10900000/001014221.csv",
+        "https://www.mhlw.go.jp/content/10900000/001019412.csv",
+        "https://www.mhlw.go.jp/content/10900000/001029743.csv",
+        "https://www.mhlw.go.jp/content/10900000/001037117.csv",
+        "https://www.mhlw.go.jp/content/10900000/001041258.csv",
+        "https://www.mhlw.go.jp/content/10900000/001051701.csv",
+        "https://www.mhlw.go.jp/content/10900000/001060234.csv",
+        "https://www.mhlw.go.jp/content/10900000/001066111.csv",
+        "https://www.mhlw.go.jp/content/10900000/001074367.csv",
+        "https://www.mhlw.go.jp/content/10900000/001082468.csv",
+        "https://www.mhlw.go.jp/content/10900000/001089773.csv",
+        "https://www.mhlw.go.jp/content/10900000/001094393.csv",
+        "https://www.mhlw.go.jp/content/10900000/001100934.csv",
         "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00327.html",
         "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00335.html"
       ],
       "raw_paths": [
+        "data/raw/mhlw/gmis_all_snapshots/2022-05-18_000952604.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-06-01_000959825.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-06-15_000967847.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-07-06_000973749.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-07-20_000977716.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-08-03_000984922.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-08-17_000993405.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-09-07_000998858.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-09-21_001003943.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-10-05_001009900.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-10-19_001014221.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-11-02_001019412.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-11-16_001029743.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-12-07_001037117.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2022-12-21_001041258.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2023-01-04_001051701.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2023-01-18_001060234.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2023-02-01_001066111.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2023-02-15_001074367.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2023-03-01_001082468.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2023-03-15_001089773.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2023-04-05_001094393.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2023-04-19_001100934.csv",
+        "data/raw/mhlw/gmis_all_snapshots/2023-05-03_001112445.csv",
         "data/raw/research/issue20-followup/A01-1.xlsx",
         "data/raw/research/issue20-followup/C01-12.xlsx",
         "data/raw/research/issue20-followup/C01-9.pdf",
@@ -3953,7 +4218,31 @@
         "data/raw/research/issue20-followup/H05-6.pdf": "12e4baa1f22af57c4dd1df54d0b5ccb897f57b7dcfe9b19540d91aed471b1933",
         "data/raw/research/issue20-followup/H04-9.xls": "9e8cff790f753175d6a7a53718309f3e2ef8cfa6aaf80a428a2c7c40741394d1",
         "data/raw/research/issue20-followup/H03-1.xlsx": "d9c4f95134f7db4e290653956feedefb085c561a2b32909aa256adc58e961684",
-        "data/raw/research/r143/E00-8.csv": "4dc69ea34da6bc6ba7874568b7f95560d06d63a4e012d8261f84bdaff00dc7f0"
+        "data/raw/research/r143/E00-8.csv": "4dc69ea34da6bc6ba7874568b7f95560d06d63a4e012d8261f84bdaff00dc7f0",
+        "data/raw/mhlw/gmis_all_snapshots/2022-05-18_000952604.csv": "4ac8a39a71e85d10dae4481efa04a2d94d48a3494726e9443930cd3b961967cf",
+        "data/raw/mhlw/gmis_all_snapshots/2022-06-01_000959825.csv": "00829d40cb6d9df5a41b11cf3844680a3ef207ae20d5e2990a83a53c77485ba2",
+        "data/raw/mhlw/gmis_all_snapshots/2022-06-15_000967847.csv": "29b6f08ea85cda4fb614ca47ff9e0a74b02bc886e9871430a0cf87f0cd347316",
+        "data/raw/mhlw/gmis_all_snapshots/2022-07-06_000973749.csv": "540af0b4b2794801fb81f0079ce23f7694c6c1e478e37abd15bce4a9941f661b",
+        "data/raw/mhlw/gmis_all_snapshots/2022-07-20_000977716.csv": "22146b87d45448e392ee4261f00dce290cc3e063192d0a61d0cb77291d2ec890",
+        "data/raw/mhlw/gmis_all_snapshots/2022-08-03_000984922.csv": "08d9cf58497f1b9b506610b44d166bbb1c6283f235bdd5b09fa44be4aea541c1",
+        "data/raw/mhlw/gmis_all_snapshots/2022-08-17_000993405.csv": "1d814ef9027f4728b6a5b724717f6b82c36216fce143b74ebeb4ffb98cbe293b",
+        "data/raw/mhlw/gmis_all_snapshots/2022-09-07_000998858.csv": "f1b9996ece21162ae3905e967d8ec8c5d3388a85eb83d16a7a47315b3b461b20",
+        "data/raw/mhlw/gmis_all_snapshots/2022-09-21_001003943.csv": "4313b7da958283efc8a4b5af7ced43b6817137118c10ae01eb9dedb100b57dc7",
+        "data/raw/mhlw/gmis_all_snapshots/2022-10-05_001009900.csv": "436608510dee8e1187fc9e1abe552b83eb7f6ddf10ea411a8397a4717871ca21",
+        "data/raw/mhlw/gmis_all_snapshots/2022-10-19_001014221.csv": "c3a3006e162c6caad2895feae135fe47dd52d6e93b3473187a200043fb3c3efa",
+        "data/raw/mhlw/gmis_all_snapshots/2022-11-02_001019412.csv": "bdacd0eab1d607cc381e3ec1022669192c64681f867119acf0ed3ac56cc607b1",
+        "data/raw/mhlw/gmis_all_snapshots/2022-11-16_001029743.csv": "d4fddc0043881eb3fd83467de9e0c1b612c920b9010a986d0b6c888c64eb072e",
+        "data/raw/mhlw/gmis_all_snapshots/2022-12-07_001037117.csv": "356396b71a291d46af51f6353b8ee618922c90374e706df5149b7714434de0c4",
+        "data/raw/mhlw/gmis_all_snapshots/2022-12-21_001041258.csv": "0146228f2bed6bf37fde196f778424b0ec44d9ba508fd25cd8383a9bb9489e7d",
+        "data/raw/mhlw/gmis_all_snapshots/2023-01-04_001051701.csv": "6c4e9b752dc1f3e0eaac913fb763533a03e5fea2a5c024df26b60fd1d66d6f3a",
+        "data/raw/mhlw/gmis_all_snapshots/2023-01-18_001060234.csv": "0d11fa01763366719b699f99e2dca23c7e8a67730900dac35f37cfa6f06aaac0",
+        "data/raw/mhlw/gmis_all_snapshots/2023-02-01_001066111.csv": "605383a7dd919ae152264273365f84b83c5417f95dd0c8cb1eefa5262ffe9a18",
+        "data/raw/mhlw/gmis_all_snapshots/2023-02-15_001074367.csv": "72cb63b4e6fc5f677207d63e89c554a9d83bcc883baeb55444d1c4d0fa9d2036",
+        "data/raw/mhlw/gmis_all_snapshots/2023-03-01_001082468.csv": "8b793d6c16d679b8668ab4b94fcf7c39e473ef3edc836e46dce2c30fb45925fb",
+        "data/raw/mhlw/gmis_all_snapshots/2023-03-15_001089773.csv": "20030e2fe88023a73a7bad2246e33c74fda7738f600f1ee81ad32ca0756cb4ba",
+        "data/raw/mhlw/gmis_all_snapshots/2023-04-05_001094393.csv": "962f8e56bf745cae018f16e9aa0cfcfbcc401b539f4e5de4d76c12d79a8b839b",
+        "data/raw/mhlw/gmis_all_snapshots/2023-04-19_001100934.csv": "4c20b97fd681bd1470c5aed11c6476a9ccce005b9824f6f9875b0c6b85b7661c",
+        "data/raw/mhlw/gmis_all_snapshots/2023-05-03_001112445.csv": "f10f4dcba6bce35b6519f8c3c1dce553cfe027c334894154229ddc6a05dc69b8"
       },
       "independent_verification": {
         "new_http_receipts": [],
@@ -4066,11 +4355,154 @@
       ],
       "proposed_qa": "HOLD",
       "remaining": [
+        "全施設・要求期間の充足、茨城の未掲載時点、代替キーに対応する縦断ID。",
         "医療機関コード欠落50行の施設キーと候補採録条件、刊行43時点の外側の施設・期間。未報告の5行は欠測保持。",
         "即応病床と確保病床を分離し、施設範囲・公表版を確認。"
       ],
-      "next_command": "python scripts/issue21_priority_original_qa.py",
-      "recorded_at_jst": "2026-12-13T01:35:07.532526+09:00"
+      "next_command": "python scripts/issue21_gmis_missing_key_qa.py",
+      "recorded_at_jst": "2026-12-13T09:36:39.092643+09:00",
+      "revision2_executions": [
+        {
+          "recorded_at_jst": "2026-12-13T09:36:39.092643+09:00",
+          "status": "ATTEMPTED_HOLD",
+          "summary": "欠落50行をR330原値に独立照合し、時点内限定の代替キー50件を生成。旧348,492セルの変更0件。",
+          "scope": "公式43時点のうち空コードが出る24時点。immediate",
+          "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json",
+          "command": "python scripts/issue21_gmis_missing_key_qa.py",
+          "expected": 50,
+          "observed": 50,
+          "differences": 0,
+          "official_urls": [
+            "https://www.mhlw.go.jp/content/001112445.csv",
+            "https://www.mhlw.go.jp/content/10900000/000952604.csv",
+            "https://www.mhlw.go.jp/content/10900000/000959825.csv",
+            "https://www.mhlw.go.jp/content/10900000/000967847.csv",
+            "https://www.mhlw.go.jp/content/10900000/000973749.csv",
+            "https://www.mhlw.go.jp/content/10900000/000977716.csv",
+            "https://www.mhlw.go.jp/content/10900000/000984922.csv",
+            "https://www.mhlw.go.jp/content/10900000/000993405.csv",
+            "https://www.mhlw.go.jp/content/10900000/000998858.csv",
+            "https://www.mhlw.go.jp/content/10900000/001003943.csv",
+            "https://www.mhlw.go.jp/content/10900000/001009900.csv",
+            "https://www.mhlw.go.jp/content/10900000/001014221.csv",
+            "https://www.mhlw.go.jp/content/10900000/001019412.csv",
+            "https://www.mhlw.go.jp/content/10900000/001029743.csv",
+            "https://www.mhlw.go.jp/content/10900000/001037117.csv",
+            "https://www.mhlw.go.jp/content/10900000/001041258.csv",
+            "https://www.mhlw.go.jp/content/10900000/001051701.csv",
+            "https://www.mhlw.go.jp/content/10900000/001060234.csv",
+            "https://www.mhlw.go.jp/content/10900000/001066111.csv",
+            "https://www.mhlw.go.jp/content/10900000/001074367.csv",
+            "https://www.mhlw.go.jp/content/10900000/001082468.csv",
+            "https://www.mhlw.go.jp/content/10900000/001089773.csv",
+            "https://www.mhlw.go.jp/content/10900000/001094393.csv",
+            "https://www.mhlw.go.jp/content/10900000/001100934.csv"
+          ],
+          "raw_sha256": {
+            "data/raw/mhlw/gmis_all_snapshots/2022-05-18_000952604.csv": "4ac8a39a71e85d10dae4481efa04a2d94d48a3494726e9443930cd3b961967cf",
+            "data/raw/mhlw/gmis_all_snapshots/2022-06-01_000959825.csv": "00829d40cb6d9df5a41b11cf3844680a3ef207ae20d5e2990a83a53c77485ba2",
+            "data/raw/mhlw/gmis_all_snapshots/2022-06-15_000967847.csv": "29b6f08ea85cda4fb614ca47ff9e0a74b02bc886e9871430a0cf87f0cd347316",
+            "data/raw/mhlw/gmis_all_snapshots/2022-07-06_000973749.csv": "540af0b4b2794801fb81f0079ce23f7694c6c1e478e37abd15bce4a9941f661b",
+            "data/raw/mhlw/gmis_all_snapshots/2022-07-20_000977716.csv": "22146b87d45448e392ee4261f00dce290cc3e063192d0a61d0cb77291d2ec890",
+            "data/raw/mhlw/gmis_all_snapshots/2022-08-03_000984922.csv": "08d9cf58497f1b9b506610b44d166bbb1c6283f235bdd5b09fa44be4aea541c1",
+            "data/raw/mhlw/gmis_all_snapshots/2022-08-17_000993405.csv": "1d814ef9027f4728b6a5b724717f6b82c36216fce143b74ebeb4ffb98cbe293b",
+            "data/raw/mhlw/gmis_all_snapshots/2022-09-07_000998858.csv": "f1b9996ece21162ae3905e967d8ec8c5d3388a85eb83d16a7a47315b3b461b20",
+            "data/raw/mhlw/gmis_all_snapshots/2022-09-21_001003943.csv": "4313b7da958283efc8a4b5af7ced43b6817137118c10ae01eb9dedb100b57dc7",
+            "data/raw/mhlw/gmis_all_snapshots/2022-10-05_001009900.csv": "436608510dee8e1187fc9e1abe552b83eb7f6ddf10ea411a8397a4717871ca21",
+            "data/raw/mhlw/gmis_all_snapshots/2022-10-19_001014221.csv": "c3a3006e162c6caad2895feae135fe47dd52d6e93b3473187a200043fb3c3efa",
+            "data/raw/mhlw/gmis_all_snapshots/2022-11-02_001019412.csv": "bdacd0eab1d607cc381e3ec1022669192c64681f867119acf0ed3ac56cc607b1",
+            "data/raw/mhlw/gmis_all_snapshots/2022-11-16_001029743.csv": "d4fddc0043881eb3fd83467de9e0c1b612c920b9010a986d0b6c888c64eb072e",
+            "data/raw/mhlw/gmis_all_snapshots/2022-12-07_001037117.csv": "356396b71a291d46af51f6353b8ee618922c90374e706df5149b7714434de0c4",
+            "data/raw/mhlw/gmis_all_snapshots/2022-12-21_001041258.csv": "0146228f2bed6bf37fde196f778424b0ec44d9ba508fd25cd8383a9bb9489e7d",
+            "data/raw/mhlw/gmis_all_snapshots/2023-01-04_001051701.csv": "6c4e9b752dc1f3e0eaac913fb763533a03e5fea2a5c024df26b60fd1d66d6f3a",
+            "data/raw/mhlw/gmis_all_snapshots/2023-01-18_001060234.csv": "0d11fa01763366719b699f99e2dca23c7e8a67730900dac35f37cfa6f06aaac0",
+            "data/raw/mhlw/gmis_all_snapshots/2023-02-01_001066111.csv": "605383a7dd919ae152264273365f84b83c5417f95dd0c8cb1eefa5262ffe9a18",
+            "data/raw/mhlw/gmis_all_snapshots/2023-02-15_001074367.csv": "72cb63b4e6fc5f677207d63e89c554a9d83bcc883baeb55444d1c4d0fa9d2036",
+            "data/raw/mhlw/gmis_all_snapshots/2023-03-01_001082468.csv": "8b793d6c16d679b8668ab4b94fcf7c39e473ef3edc836e46dce2c30fb45925fb",
+            "data/raw/mhlw/gmis_all_snapshots/2023-03-15_001089773.csv": "20030e2fe88023a73a7bad2246e33c74fda7738f600f1ee81ad32ca0756cb4ba",
+            "data/raw/mhlw/gmis_all_snapshots/2023-04-05_001094393.csv": "962f8e56bf745cae018f16e9aa0cfcfbcc401b539f4e5de4d76c12d79a8b839b",
+            "data/raw/mhlw/gmis_all_snapshots/2023-04-19_001100934.csv": "4c20b97fd681bd1470c5aed11c6476a9ccce005b9824f6f9875b0c6b85b7661c",
+            "data/raw/mhlw/gmis_all_snapshots/2023-05-03_001112445.csv": "f10f4dcba6bce35b6519f8c3c1dce553cfe027c334894154229ddc6a05dc69b8"
+          },
+          "remaining": [
+            "全施設・要求期間の充足、茨城の未掲載時点、代替キーに対応する縦断ID。"
+          ],
+          "seven_conditions": [
+            {
+              "condition": 1,
+              "decision": "HOLD_REGISTER",
+              "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+            },
+            {
+              "condition": 2,
+              "decision": "HOLD_COVERAGE",
+              "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+            },
+            {
+              "condition": 3,
+              "decision": "PASS_WITHIN_SOURCE",
+              "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+            },
+            {
+              "condition": 4,
+              "decision": "PASS_WITHIN_SOURCE",
+              "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+            },
+            {
+              "condition": 5,
+              "decision": "PASS_WITHIN_SOURCE_PRIOR_RECEIPTS",
+              "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+            },
+            {
+              "condition": 6,
+              "decision": "PASS_WITHIN_SOURCE",
+              "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+            },
+            {
+              "condition": 7,
+              "decision": "PASS_WITHIN_SOURCE_GIT_READBACK_PENDING",
+              "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+            }
+          ]
+        }
+      ],
+      "revision2_seven_conditions": [
+        {
+          "condition": 1,
+          "decision": "HOLD_REGISTER",
+          "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+        },
+        {
+          "condition": 2,
+          "decision": "HOLD_COVERAGE",
+          "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+        },
+        {
+          "condition": 3,
+          "decision": "PASS_WITHIN_SOURCE",
+          "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+        },
+        {
+          "condition": 4,
+          "decision": "PASS_WITHIN_SOURCE",
+          "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+        },
+        {
+          "condition": 5,
+          "decision": "PASS_WITHIN_SOURCE_PRIOR_RECEIPTS",
+          "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+        },
+        {
+          "condition": 6,
+          "decision": "PASS_WITHIN_SOURCE",
+          "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+        },
+        {
+          "condition": 7,
+          "decision": "PASS_WITHIN_SOURCE_GIT_READBACK_PENDING",
+          "evidence": "data/audits/ISSUE21_R2_GMIS_MISSING_KEYS.json"
+        }
+      ]
     },
     {
       "id": "A05-2",
@@ -11534,5 +11966,13 @@
       "next_command": "rg -n -F \"| X01-20 |\" management/NEXT_ACTIONS_109.md management/CODEX_BATCH_REQUEST_20261213.md",
       "recorded_at_jst": "2026-12-13T01:35:07.532526+09:00"
     }
-  ]
+  ],
+  "revision2_specification_commit": "8c743a08ccd830e512d2730c65b79d0968c1a09f",
+  "last_revision2_update_jst": "2026-12-13T09:36:39.092643+09:00",
+  "revision2_counts": {
+    "PASS": 0,
+    "ATTEMPTED_HOLD": 2,
+    "BLOCKED": 0,
+    "NOT_RUN": 47
+  }
 }
