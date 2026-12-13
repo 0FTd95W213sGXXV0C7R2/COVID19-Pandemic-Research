@@ -64,7 +64,7 @@ def original_file(year):
     raw=path.read_bytes()
     if hashlib.sha256(raw).hexdigest()!=meta["sha256"]:
         raise ValueError(f"2020–24 municipality source hash mismatch {year}")
-    return path,raw,meta["sha256"],"utf-8-sig"
+    return path,raw,meta["sha256"],"cp932"
 
 def get_regions(rows):
     municipality=[]
