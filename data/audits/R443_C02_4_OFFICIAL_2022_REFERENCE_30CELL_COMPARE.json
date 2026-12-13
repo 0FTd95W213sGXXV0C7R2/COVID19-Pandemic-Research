@@ -8,11 +8,22 @@
     "primary_original_pdf": "https://www.stat.go.jp/data/roudou/sokuhou/4hanki/dt/pdf/2022_3sankou.pdf",
     "page": 1,
     "table": "表１ 休業の理由別休業者数（実数、男女計、万人）",
-    "source_pdf_direct_http_sha_verified": false,
-    "source_pdf_github_original_bytes_saved": false,
+    "source_pdf_direct_http_sha_verified": true,
+    "source_pdf_github_original_bytes_saved": true,
     "reading_method": "official PDF rendered page image and independent selectable-text table; 2021Q2–2021Q4 values verified visually",
     "declared_revision": "2019–2021 observations reprocessed or adjusted to the 2020 census benchmark population",
-    "publication_issued_date": "2022-11-08"
+    "publication_issued_date": "2022-11-08",
+    "source_pdf_sha256": "8f583e403853b070b71468bfb19b14ca8eb3a4c66b913f4db6cd1ee5e36414c8",
+    "source_pdf_bytes": 157503,
+    "source_pdf_pages": 2,
+    "source_pdf_acquired_at_jst": "2026-12-13T10:13:55.100129+09:00",
+    "github_original_path": "data/raw/research/r443/stat_go_jp_2022_3sankou.pdf",
+    "source_pdf_remote_readback_verified": true,
+    "source_receipt_path": "data/audits/R443_OFFICIAL_PDF_SOURCE_RECEIPT.json",
+    "source_receipt_blob_sha": "cb34be42bca83c9753fa2a87327c9010c80705f3",
+    "workflows_verified": [
+      49049926706
+    ]
   },
   "saved_evidence": {
     "legacy_excerpt_path": "data/provisional/employment/lfs_absence_reference_20230808_excerpt.csv",
@@ -306,9 +317,10 @@
   "qa_interpretation": {
     "item_id": "C02-4",
     "status": "HOLD",
-    "evidence_strength": "Publisher 2022 revised reference table directly confirms all 27 historical comparison cells and all 12 differences from unadjusted e-Stat original table. The stored excerpt has identical values but its direct file-level lineage is not yet certified.",
-    "not_claimed": "The official PDF raw bytes and hash are not yet archived, and verification covers the 2021Q2–Q4 subgroup only; no 109-item QA promotion.",
+    "evidence_strength": "Official PDF actual bytes independently downloaded, SHA256 checked and remotely read back. All 30 2021Q2–Q4 values match archived excerpt; 27 values are comparable to original publication e-Stat, of which 12 differ exactly as documented; source explicitly labels historic 2019–2021 values as 2020-census-benchmark retrospective/adjusted.",
+    "not_claimed": "The archived excerpt has exact values of this official publication but its historic copy lineage is not proven. The full item scope, all 7 condition checks and analysis remain unfinished.",
     "next_action": "Archive actual official PDF bytes with independent SHA/GitHub readback; for 2017–24 cross-year trend, select official uniform-vintage series or mark 2022 benchmark transition instead of merging retrospective and original published values; complete remaining item-level seven conditions."
   },
-  "analysis": "NOT_RUN"
+  "analysis": "NOT_RUN",
+  "updated_at_jst": "2026-12-13T10:14:19.737+09:00"
 }
