@@ -88,6 +88,57 @@ def main():
         shutil.copy2(state_file, dest)
         if sha256(dest) != sha256(state_file):
             raise ValueError("Task receipt copy mismatch")
+    # Keep newly acquired API response snapshots as durable repository originals.
+    # This is separate from a transport-byte hash of the upstream HTTP body.
+    baseline_archive = ROOT / "data/audits/R440_NEW_ORIGINAL_PAGE_ARCHIVE.json"
+    prior_page_shas = set()
+    if baseline_archive.is_file():
+        prior_page_shas.update(x["saved_sha256"] for x in read_json(baseline_archive)["new_originals"])
+    raw_destination = ROOT / "data/raw/research/qa_alternative_20261213"
+    for prior in raw_destination.glob("*/*/*.json"):
+        prior_page_shas.add(sha256(prior))
+    new_source_pages = []
+    today_jst = datetime.now(ZoneInfo("Asia/Tokyo")).date().isoformat()
+    for state in results:
+        if state.get("handler") != "resume_estat":
+            continue
+        task_id = state["task_id"]
+        ident = task_id.split("-estat-", 1)[0]
+        folder = args.input / "tasks" / task_id
+        checkpoint = read_json(folder / "checkpoint.json")
+        for page in checkpoint["pages"]:
+            if not str(page["retrieved_at_jst"]).startswith(today_jst):
+                continue
+            if page["sha256"] in prior_page_shas:
+                continue
+            source = folder / "pages" / page["file"]
+            raw = source.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != page["sha256"]:
+                raise ValueError("Unverified new original page: " + task_id)
+            obj = json.loads(raw)
+            details = obj["data"]["GET_STATS_DATA"]["STATISTICAL_DATA"]["RESULT_INF"]
+            if (int(details["FROM_NUMBER"]), int(details["TO_NUMBER"])) != (
+                int(page["start"]), int(page["end"])
+            ):
+                raise ValueError("Source page range mismatch: " + task_id)
+            dest = raw_destination / ident / task_id / page["file"]
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            if dest.exists() and sha256(dest) != page["sha256"]:
+                raise ValueError("Existing archived original differs")
+            shutil.copyfile(source, dest)
+            if sha256(dest) != page["sha256"]:
+                raise ValueError("New original copy hash mismatch")
+            prior_page_shas.add(page["sha256"])
+            new_source_pages.append({
+                "item_id": ident, "task_id": task_id,
+                "official_table": checkpoint["filters"]["statsDataId"],
+                "start": page["start"], "end": page["end"],
+                "original_retrieved_at_jst": page["retrieved_at_jst"],
+                "saved_path": dest.relative_to(ROOT).as_posix(),
+                "saved_sha256": page["sha256"],
+                "api_response_sha256_reported": page["response_sha256"],
+                "independent_upstream_transport_hash_verified": False,
+            })
     statuses = []
     for key in sorted(ASSIGNED):
         tasks = by_id[key]
@@ -110,6 +161,8 @@ def main():
                "items_with_manual_only_tasks": sum(not any(t.get("handler") != "manual" for t in by_id[k]) for k in ASSIGNED),
                "run_state_counts": dict(counts),
                "captured_artifacts": artifact_receipts,
+               "new_originals_persisted": new_source_pages,
+               "new_original_source_cells": sum(p["end"] - p["start"] + 1 for p in new_source_pages),
                "items": statuses,
                "formal_QA_PASS_before": 18,
                "formal_QA_PASS_after": 18,
