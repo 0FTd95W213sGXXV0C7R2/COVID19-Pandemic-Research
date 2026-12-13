@@ -1,0 +1,64 @@
+name: R479 A05-2 missing six-year Table11 first-party original source QA
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - scripts/research_management/r479_a05_2_six_missing_table11_originals.py
+      - .github/workflows/r479-a05-2-sixyear-t11-source.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r479-a05-t11-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  firstparty-table11:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - name: Validate official XLSX bytes and six-year Table11 source against source-first Table10 all-age values
+        run: |
+          set -euo pipefail
+          python scripts/research_management/r479_a05_2_six_missing_table11_originals.py
+      - name: Preserve verified original workbooks, partial audit on failures, and independently verify Git remote source bytes
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for id in 000032166849 000040045497 000040166083; do
+            f="data/raw/a05/estat/$id""_fileKind0.xlsx"
+            if [ -f "$f" ]; then git add -f "$f"; fi
+          done
+          git add -f data/provisional/R479_A05_2_2017_2020_2022_2023_T11_DIRECT_ORIGINAL_CELLS.csv
+          git add data/audits/R479_A05_2_SIX_REMAINING_YEARS_T11_OFFICIAL_SOURCE_QA.json
+          git commit -m 'R479: archive validated original six-year Table11 source cells or explicit unresolved-source audit'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
+          git fetch origin research/acquisition-qa-r142
+          for f in \
+            data/audits/R479_A05_2_SIX_REMAINING_YEARS_T11_OFFICIAL_SOURCE_QA.json \
+            data/provisional/R479_A05_2_2017_2020_2022_2023_T11_DIRECT_ORIGINAL_CELLS.csv; do
+            local_sha="$(sha256sum "$f" | cut -d' ' -f1)"
+            remote_sha="$(git show "origin/research/acquisition-qa-r142:$f" | sha256sum | cut -d' ' -f1)"
+            test "$local_sha" = "$remote_sha"
+            echo "REMOTE_SHA256_PASS $f $local_sha"
+          done
+          for id in 000032166849 000040045497 000040166083; do
+            f="data/raw/a05/estat/$id""_fileKind0.xlsx"
+            if [ -f "$f" ]; then
+              local_sha="$(sha256sum "$f" | cut -d' ' -f1)"
+              remote_sha="$(git show "origin/research/acquisition-qa-r142:$f" | sha256sum | cut -d' ' -f1)"
+              test "$local_sha" = "$remote_sha"
+              echo "REMOTE_SHA256_PASS $f $local_sha"
+            fi
+          done
