@@ -1,0 +1,48 @@
+{
+  "task_id": "X01-19-review",
+  "handler": "manual",
+  "route": "manual",
+  "reason": "項目全体の証拠確認を自動化していない",
+  "next_action": "国内GDPの出典時点と名目・実質を固定し、国内CPIと海外経済を別系列へ分類する。",
+  "dependencies": [],
+  "expected_scope": "GDP 2017～2024年度；CPI 2010年1月～2026年10月",
+  "expected_keys": null,
+  "input_parameters": {
+    "pending_conditions": [
+      {
+        "id": 1,
+        "reason": "未確定列: 統合対象ID、統合対象範囲"
+      },
+      {
+        "id": 2,
+        "reason": "保存の公的CSVのSHA-256を確認。国内景気・海外経済を単一公表系列で代表できず、GDP等の照合は未確定。"
+      },
+      {
+        "id": 3,
+        "reason": "保存の公的CSVのSHA-256を確認。国内景気・海外経済を単一公表系列で代表できず、GDP等の照合は未確定。"
+      },
+      {
+        "id": 4,
+        "reason": "公式原典と研究変数の対応を要確認"
+      },
+      {
+        "id": 5,
+        "reason": "対象系列の入手記録を要確認"
+      },
+      {
+        "id": 6,
+        "reason": "項目別証拠リンクと指標との対応を要確認"
+      },
+      {
+        "id": 7,
+        "reason": "保存した指標データと原典との対応の読戻しを要確認"
+      }
+    ]
+  },
+  "last_error": null,
+  "retry_count": 0,
+  "output_paths": [],
+  "checkpoint": "waiting_for_review",
+  "verification_state": "MANUAL_REQUIRED",
+  "checked_at_jst": "2026-12-13T10:04:28.238203+09:00"
+}
