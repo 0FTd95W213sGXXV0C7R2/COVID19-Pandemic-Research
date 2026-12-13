@@ -2226,3 +2226,8 @@ QA PASS全項目を正式採用扱いとするユーザー指示を[運用規程
 
 ### R501–R504 (2026-12-13T14:46:04.134+09:00)
 H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection classification coordinates; R503 2444 bridge coordinates and 1222/1222 monthly/annual matches; R504 846 ICD annual sex-specific coordinates, 141/141 annual matches 2020–22. All audit readbacks verified. Monthly independent comparison for 2020–22 remains unverified; no raw upstream byte independent hash. No formal QA promotion or analysis. Evidence: [R504](../data/audits/R504_H01_2_ICD_ANNUAL_BRIDGE.json), [R503](../data/audits/R503_H01_2_INFECTION_ICD_BRIDGE.json).
+
+
+### 2026-12-13T15:02:33.212+09:00（Dot／T01・R500）
+- 本番v20の表5-9は100/784件で保存停止。R493の既存v19保存8ページは784/784固有・連続を独立再集計済み。大阪の既往完了ジョブも現在のページ読戻しでは引数エラー、取得状態表示とは別。再取得・再開をせず、研究HOLDは維持。[診断・再集計の証拠](../data/audits/DOT_T01_R500_SAVE_AND_READBACK_TRIAGE_20261213.json)。記録SHA-256 `05efb6c7c008d298201b5d01830e93fed72fb1ab3efc4be0cb410984800705e8`。
+- 次回は具体的な保存段階ログまたは読戻しの非機密中継診断が新たに利用可能な時に再開。同一プローブを繰り返さない。安定・代替維持中は独立監査へ戻る（長崎7/28以降が未監査候補）。
