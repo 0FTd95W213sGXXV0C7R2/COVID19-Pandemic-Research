@@ -1142,3 +1142,8 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 - [R451](../data/audits/R451_H05_5_8YEAR_47PREF_RATE_COVERAGE.json)：8年間の公式原本8ファイルを全てSHA-256再照合し、公表全国率56/56件を独立再現。47県×7年齢×8年度の**2632県別派生率**を[CSV](../data/processed/H05_5_PREFECTURE_RATES_FROM_OFFICIAL_MUNICIPAL_2017_2024_R451.csv)へ保存。完全に数値公表された県別の原表数との直接比較可能2491/2491一致、原典不詳自治体を含む141地域年齢組は除外して派生計算・欠測数を記録し公的公表率とは主張しない。公式率非公表の8番目年齢群は人数のみ記録・率NA。GitHub Actions [#49052880363](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49052880363)成功し保存後遠隔読み戻し一致。
 - [R452独立7条件証拠](../data/audits/R452_H05_5_INDEPENDENT_SEVEN_CONDITION_ADOPTION_GATE.json)を固定し、[正式QA](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) H05-5全7条件PASS・項目正式ADOPTED。判定コミット[60c0656](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/commit/60c0656d8ae16abff3e98b8f0472cb59c7d9f1e0)。109項目主CSVはH05-5のみ更新、次回作業台帳にも完了反映。
 - **QA PASS19/HOLD90、正式採用19/109、今回の新規PASS+1、分析NOT_RUN。** R449初期監査の0率はCSV旧レイアウトで列同定失敗した記録なので、正式根拠は成功したR450–R452のみ。研究範囲・標準7条件は変更しない。
+
+
+### R453：C04-1 全国企業倒産件数の一次公表元8年値独立照合（2026-12-13T11:48:59+09:00 JST）
+- 東京商工リサーチ公式[年次倒産推移](https://www.tsr-net.co.jp/news/status/transition/)の2017–2024年の暦年値を直接読取り、既保存の[8原値CSV](../data/metadata/c04/c04_2017_2024_annual_source_cell_transcriptions_20261201.csv)と年×全国×企業倒産で**8/8件一致（原値差0、欠落0）**。2017=8,405、2018=8,235、2019=8,383、2020=7,773、2021=6,030、2022=6,428、2023=8,690、2024=10,006。休廃業・解散系列は比較対象外。
+- [R453原表対候補座標監査](../data/audits/R453_C04_1_TSR_OFFICIAL_8YEAR_DIRECT_COMPARE_20261213.json)を保存。白書元XLSXは過去HTTP403、今回のWeb閲覧は原本HTTP実バイト・SHA-256保存ではないため原本バイトの独立保存・版固定は**未完**。全国年次8値の一次発表元との照合のみ新規確定し、全7条件充足と断定しない。**C04-1 HOLD／正式QA全体PASS19・HOLD90／分析NOT_RUN**。取得・監査記録日時JST=2026-12-13T11:48:59+09:00。
