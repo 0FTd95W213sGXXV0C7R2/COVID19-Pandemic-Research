@@ -1,0 +1,57 @@
+name: R464 preserve 2017-2024 MLS end-month workers from archived original CSV
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - scripts/research_management/r464_c02_15_mls_end_month_original_source_normalize.py
+      - .github/workflows/r464-c02-15-mls-endmonth-source.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r464-mls-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  normalize-end-month:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Normalize actual saved source bytes for monthly end-month workers
+        run: |
+          set -euo pipefail
+          python scripts/research_management/r464_c02_15_mls_end_month_original_source_normalize.py
+      - name: Commit only bounded MLS candidate and audit; remote raw and candidate SHA proof
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/audits/R464_C02_15_MLS_END_MONTH_ARCHIVED_ORIGINAL_SCOPE_QA.json
+          git add data/provisional/R464_C02_15_MLS_END_MONTH_2017_2024_SOURCE_ROWS.csv
+          git commit -m 'R464 source-row-preserving MLS end-month monthly employment candidate and scope audit'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
+          git fetch origin research/acquisition-qa-r142
+          python - <<'PY'
+          from pathlib import Path
+          import json,hashlib,subprocess
+          p="data/audits/R464_C02_15_MLS_END_MONTH_ARCHIVED_ORIGINAL_SCOPE_QA.json"
+          a=json.loads(Path(p).read_text(encoding="utf-8"))
+          paths=[p,a["candidate"]["path"]]+[s["path"] for s in a["source_originals"]]
+          recorded={s["path"]:s["sha256"] for s in a["source_originals"]}
+          recorded[a["candidate"]["path"]]=a["candidate"]["sha256"]
+          for path in paths:
+              source=subprocess.check_output(["git","show","origin/research/acquisition-qa-r142:"+path])
+              digest=hashlib.sha256(source).hexdigest()
+              expected=recorded.get(path,hashlib.sha256(Path(path).read_bytes()).hexdigest())
+              assert digest==expected,path
+          print("R464 source/candidate/audit GitHub remote SHA checks:",len(paths))
+          PY
