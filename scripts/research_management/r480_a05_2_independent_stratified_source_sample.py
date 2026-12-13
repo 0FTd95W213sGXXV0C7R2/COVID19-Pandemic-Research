@@ -80,8 +80,7 @@ def main():
   N=len(ordered);k,miss,D=sample_n(N)
   sample=sorted(rng.sample(range(N),k))
   chosen=[ordered[i] for i in sample]
-  key=f"{src}|{pop}"
-  selected[key]=chosen
+  selected[(src,pop)]=chosen
   strata.append({"source_xlsx":src,"population":pop,"N":N,
    "D_error_rate_1pct":D,"sample_k":k,"sampling_fraction_percent":100*k/N,
    "hypergeometric_miss_probability":miss,
