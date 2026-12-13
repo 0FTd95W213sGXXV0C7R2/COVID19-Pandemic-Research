@@ -910,3 +910,7 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 
 ### 2026-12-13T10:02:46.422+09:00（Dot／DOT-P01-MIYAZAKI-SEP-PDF-LAYER-01 続報、READY_FOR_VALIDATION）
 - 第54回12/9と第55回12/27資料2の各p.1でも「を発令！」と「を延長！」が抽出結果に併存。両PDFの描画は発令のみ、本文・同日会議でも新段階の発令を確認。派生候補では発令に固定し、文字層のみを根拠に延長と扱わない。PDFは直接取得のSHA、会議HTMLは読戻し確認済み。編集経緯不明、研究派生系列の受入確認待ち。[原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/68aae30e704b27f7f4cbfe7b1627cc34643bbe7f/data/audits/DOT-AUD-20261213-109_P01_WINTER_ALERTS_RESULT.json)。
+
+
+### 2026-12-13T10:33:40.105+09:00（Dot／DOT-P01-MIYAZAKI-SEP-PDF-LAYER-01 続報、READY_FOR_VALIDATION）
+- 1/24第56回資料p.1は取消線付き1/26と改訂2/16目途があり、抽出では取消線が消える。2/7第57回資料p.1は文字抽出に「へ移行」「を延長！」が併存するが、描画と本文は2/8医療緊急警報へ移行。2/16を実績として入れると旧宣言最大9日を過大帰属する。原本は直接SHA、会議HTMLは保存・読戻し済み。派生候補を実績2/7・後継2/8に分離し、研究側の適用確認待ち。正本国指定の誤りとは扱わない。[原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/439680f1a3af174c528409cc20e0a454fbe9060b/data/audits/DOT-AUD-20261213-110_P01_WINTER_SUCCESSORS_RESULT.json)。
