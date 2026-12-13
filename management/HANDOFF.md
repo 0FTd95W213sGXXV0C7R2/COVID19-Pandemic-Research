@@ -2307,3 +2307,7 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - e-Stat CSVの`statInfId=000040038121/124/130`は3件ともJPSREでダウンロード後の原本永続保存に失敗、復旧機能でも保存不可。未保存CSVを取得済みに計上しない。[問題台帳](PROBLEMS.md)に復旧ID・原本サイズ・SHAと失敗段階を追記済み。研究側は動作する公式API取得経路に切替。
 - 正式QA 20 PASS / 89 HOLD、A03-4 HOLD、分析未実施。**再開地点は不足原本の新規取得のみ**：同研究の2022表残59地域、2021行政表に対応する別年度原本を追加取得する。自己申告と行政受診は別母集団で統合しない。既存取得地域の再取得や分析用整形、監査台帳増殖を行わない。
 - 主要GitHub証拠：2021完全表commit `90026f0ab4caffee6b199839fb0a0fe7f9dde9ed`、2022全国commit `e382d6f442909dc43a8cbbc87a5a662e0aaeebd4`、管理進捗commit `ecb81118298af7533fe8566fbb3d84c93142dada`、障害記録commit `fc5a14e1e17c3bd7209d66c5844c3458fc278cd4`。
+
+
+### 2026-12-13T19:33:54.115+09:00／R533 Dot追補
+- 未保存だった公式CSV3原本をGitHubに保存・SHA読戻し済み `8035c8b3e3b67d040dafe83b57eee17f2e7a1bc1`。同一ファイルは再取得不要。[R533独立保存・障害証拠](../data/audits/DOT_T01_R533_OFFICIAL_CSV_STORAGE_TRIAGE_20261213.json)。JPSRE内部保存は未復旧。新たに安全なストレージ診断が可能になれば、条件付きPUTと読戻しを分離して検証。保護・料金・研究QAのHOLD不変。
