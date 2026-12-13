@@ -1,0 +1,50 @@
+{
+  "audit_id": "R532",
+  "recorded_at_jst": "2026-12-13T18:51:11.893+09:00",
+  "item_id": "H01-2",
+  "scope": "2017, 47 prefectures, 22 disjoint 5-year age groups including unknown, all-cause category, 3 sex classes, 13 months/year aggregate",
+  "source_manifest": "data/audits/R432_H01_2_REGIONAL_AGE_2017_ACQUISITION.json",
+  "batch_evidence": [
+    {
+      "path": "data/audits/R532_H01_2_2017_PREF_AGE_BATCH_1_16.json",
+      "blob": "689fd316a9ddaf476f0615e2e38cc3092cc9ac80",
+      "count": 16
+    },
+    {
+      "path": "data/audits/R532_H01_2_2017_PREF_AGE_BATCH_17_32.json",
+      "blob": "55b8cd22e8a13aee41d78dd0b8f8b3ae45012d45",
+      "count": 16
+    },
+    {
+      "path": "data/audits/R532_H01_2_2017_PREF_AGE_BATCH_33_47.json",
+      "blob": "9fca46b8b436da04d98b1454881e3c58dd67650b",
+      "count": 15
+    }
+  ],
+  "summary": {
+    "files": 47,
+    "actual_rows": 40326,
+    "unique_keys": 40326,
+    "monthly_checks": 3102,
+    "sex_checks": 13442,
+    "issues": 0,
+    "gaps": 0,
+    "failed_reads": 0,
+    "source_blob_disagreements": 0,
+    "non_numeric_symbols": {
+      "-": 6602
+    },
+    "skipped_comparisons": 0,
+    "unexpected_rowcounts": 0
+  },
+  "method": "Fetched each of 47 archived JPSRE/e-Stat response JSON files from GitHub and compared blob SHA to original manifest; parsed all VALUE records; checked unique keys, expected axes, e-Stat page audit, annual vs sum of twelve months, male+female vs sex total. Numeric and dash-as-zero only for arithmetic; symbols preserved.",
+  "all_47_fetched": true,
+  "integrity_pass": true,
+  "limitations": [
+    "The 2017 all-cause age/month panel only; no independent official raw HTTP byte SHA-256 re-acquisition or independent parser/reader.",
+    "Within-source additive integrity and GitHub readback do not prove original external numeric accuracy.",
+    "No 2018-2024 all-age regional-age month panel completed here and no full 139-cause age×sex×region monthly scope.",
+    "2017 age-class total aggregation not yet independently reconciled against all-age official table.",
+    "H01-2 and official overall QA remain HOLD, no analysis."
+  ]
+}
