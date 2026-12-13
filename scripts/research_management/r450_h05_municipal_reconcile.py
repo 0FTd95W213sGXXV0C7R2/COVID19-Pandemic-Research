@@ -44,7 +44,7 @@ def check_year(year,ref,published):
     if hashlib.sha256(b).hexdigest()!=ref["original_sha256"] or len(b)!=ref["original_bytes"]:
         raise ValueError(f"Raw source original SHA/bytes mismatch for {year}")
     decoded=b.decode(ref["original_encoding"])
-    if decoded!=utf8.read_text(encoding="utf-8"):
+    if decoded.encode("utf-8")!=utf8.read_bytes():
         raise ValueError(f"Previously archived UTF-8 transcription differs for {year}")
     rows=list(csv.reader(io.StringIO(decoded)))
     if len(rows)<1750: raise ValueError("Unexpected source row count")
