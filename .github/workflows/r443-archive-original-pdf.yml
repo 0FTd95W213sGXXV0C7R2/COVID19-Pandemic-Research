@@ -1,0 +1,38 @@
+name: R443 archive official labor retrospective PDF
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: [data/requests/r443_pdf_archive.txt]
+permissions:
+  contents: write
+concurrency:
+  group: r443-source-original-archive
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pymupdf==1.26.7
+      - name: Acquire and independently hash the exact official PDF bytes
+        run: python scripts/r443_archive_official_pdf.py
+      - name: Publish PDF original, receipt and remote readback
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/research/r443/stat_go_jp_2022_3sankou.pdf
+          git add data/audits/R443_OFFICIAL_PDF_SOURCE_RECEIPT.json
+          git commit -m 'R443 archive official 2022-11-08 retro survey original with HTTP SHA256'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
+          git fetch origin research/acquisition-qa-r142
+          git show origin/research/acquisition-qa-r142:data/raw/research/r443/stat_go_jp_2022_3sankou.pdf | cmp - data/raw/research/r443/stat_go_jp_2022_3sankou.pdf
+          git show origin/research/acquisition-qa-r142:data/audits/R443_OFFICIAL_PDF_SOURCE_RECEIPT.json | cmp - data/audits/R443_OFFICIAL_PDF_SOURCE_RECEIPT.json
+          python -c "import hashlib,json,pathlib; j=json.loads(pathlib.Path('data/audits/R443_OFFICIAL_PDF_SOURCE_RECEIPT.json').read_text()); b=pathlib.Path('data/raw/research/r443/stat_go_jp_2022_3sankou.pdf').read_bytes(); assert hashlib.sha256(b).hexdigest()==j['original_sha256']; print('SOURCE_PDF_REMOTE_READBACK_VERIFIED',j['original_sha256'])"
