@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-13T14:18:55.588+09:00",
+  "recorded_at_jst": "2026-12-13T16:24:26.303+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -6274,7 +6274,7 @@
         "plan": "README.md",
         "register": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
       },
-      "bounded_new_check": "2024年の死因01000（感染症及び寄生虫症）、男女計、総年齢と0～4歳、全国・47県×12月と年計の1,248座標を取得。座標と原値を応答から全件読戻し。原典記号を保持。",
+      "bounded_new_check": "2024年の死因01000（感染症及び寄生虫症）、男女計、総年齢と0～4歳、全国・47県×12月と年計の1,248座標を取得。座標と原値を応答から全件読戻し。原典記号を保持。；R530：主要5死因（02000/09000/10000/18000/20000）、2017～2024年、47都道府県、全年齢総数、男・女の月別および年計48,880座標を保存。独立年次原値3,760/3,760、月別合計3,760/3,760、男女合計24,440/24,440一致。全139死因・他年齢別と分類版・原典記号等はなお未完。",
       "series_qa": "BOUNDED_CHECK",
       "conditions": [
         {
@@ -6329,7 +6329,8 @@
       ],
       "evidence": [
         "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
-        "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json"
+        "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
+        "data/audits/R530_H01_2_MAJOR5_SEX_MONTH_2017_2024_FULL_EVIDENCE.json"
       ],
       "source_urls": [
         "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040316506",
@@ -6405,7 +6406,8 @@
         "data/audits/DOT-AUD-20261210-18_H01_2_OSAKA_CAUSE_RESULT.json",
         "data/audits/DOT-AUD-20261210-19_H01_2_OSAKA_C11_RECHECK.json",
         "data/audits/R415_H01_2_ANNUAL_FOREIGN_UNKNOWN_SCOPE_GATE.json",
-        "data/audits/DOT-AUD-20261210-18_H01_2_OSAKA_CAUSE_PLAN.json"
+        "data/audits/DOT-AUD-20261210-18_H01_2_OSAKA_CAUSE_PLAN.json",
+        "data/audits/R530_H01_2_MAJOR5_SEX_MONTH_2017_2024_FULL_EVIDENCE.json"
       ],
       "remaining_condition_ids": [
         1,
@@ -6433,6 +6435,18 @@
           7
         ],
         "decision": "HOLD_SCOPE_OR_SOURCE_GAPS"
+      },
+      "r530_bounded_verified": {
+        "recorded_at_jst": "2026-12-13T16:24:26.303+09:00",
+        "scope": "2017-2024 x 5 major causes x 47 prefectures x all age x male/female x annual+12 months",
+        "sex_cells": 48880,
+        "annual_direct_primary_matches": 3760,
+        "annual_month_sum_matches": 3760,
+        "sex_to_total_matches": 24440,
+        "issues": 0,
+        "evidence_path": "data/audits/R530_H01_2_MAJOR5_SEX_MONTH_2017_2024_FULL_EVIDENCE.json",
+        "source_commit": "82410689a4eb80a72ff78c75875af4a471b7f1a6",
+        "status": "BOUNDED_VERIFIED_RETAIN_HOLD"
       }
     },
     {
@@ -17992,6 +18006,22 @@
     "combined_independent": "5320/5320",
     "item": "A05-2",
     "qa": "HOLD",
+    "analysis": "NOT_RUN"
+  },
+  "r530_latest_bounded_evidence": {
+    "recorded_at_jst": "2026-12-13T16:24:26.303+09:00",
+    "item_id": "H01-2",
+    "source_commit": "82410689a4eb80a72ff78c75875af4a471b7f1a6",
+    "audit_path": "data/audits/R530_H01_2_MAJOR5_SEX_MONTH_2017_2024_FULL_EVIDENCE.json",
+    "scope": "five-major-cause subset, ages total, 47 prefectures, 2017-2024, sex and month",
+    "annual_matched": 3760,
+    "monthly_matched": 3760,
+    "sex_sum_matched": 24440,
+    "qa_before": "HOLD",
+    "qa_after": "HOLD",
+    "items_before": 109,
+    "items_after": 109,
+    "formal_adoption": "NOT_ADOPTED",
     "analysis": "NOT_RUN"
   }
 }
