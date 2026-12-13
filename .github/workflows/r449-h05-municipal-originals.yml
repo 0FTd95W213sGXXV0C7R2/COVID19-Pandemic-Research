@@ -22,24 +22,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Acquire 3 official CSVs and compare 21 historical published rates
-        run: python scripts/research_management/r449_h05_municipal_2017_2019.py
+      - name: Reconcile previously archived originals without redownload against all 21 published rates
+        run: python scripts/research_management/r450_h05_municipal_reconcile.py
       - name: Preserve official raw bytes, parsed CSV and audit with remote GitHub readback
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -f data/raw/research/r449
-          git add data/audits/R449_H05_5_2017_2019_MUNICIPAL_EXCLUSIONS.json
-          git commit -m 'R449: official FY2017-19 municipality original CSV and exclusion audit'
+          git add data/audits/R450_H05_5_MUNICIPAL_EXCLUSION_RATE_21_OF_21.json
+          git commit -m 'R450: reconcile 21 published municipality-excluded rates using verified originals'
           git pull --rebase origin research/acquisition-qa-r142
           git push origin HEAD:research/acquisition-qa-r142
           git fetch origin research/acquisition-qa-r142
-          for path in data/raw/research/r449/*.csv data/audits/R449_H05_5_2017_2019_MUNICIPAL_EXCLUSIONS.json; do
+          for path in data/raw/research/r449/*.csv data/audits/R450_H05_5_MUNICIPAL_EXCLUSION_RATE_21_OF_21.json; do
             git show "origin/research/acquisition-qa-r142:$path" | cmp - "$path"
           done
           python - <<'PY'
           import json, hashlib, pathlib
-          audit = json.loads(pathlib.Path('data/audits/R449_H05_5_2017_2019_MUNICIPAL_EXCLUSIONS.json').read_text())
+          audit = json.loads(pathlib.Path('data/audits/R450_H05_5_MUNICIPAL_EXCLUSION_RATE_21_OF_21.json').read_text())
           for year in audit['years']:
               original = pathlib.Path(year['raw_original_path']).read_bytes()
               assert hashlib.sha256(original).hexdigest() == year['original_sha256']
