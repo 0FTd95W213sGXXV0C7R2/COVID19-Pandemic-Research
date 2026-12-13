@@ -1117,3 +1117,10 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 - 総務省統計局の[ベンチマーク人口切替え公表](https://www.stat.go.jp/data/roudou/benchpop/change.html)は2022年から詳細集計に2020国勢調査基準を適用、2020Q4–2021Q4遡及集計を別公表と説明。公表当時の結果原表と遡及補正値を混同しない。
 - A03-4ではJPSRE v20公式メタデータと狭いgetStatsDataで2016年表0003201670、2019年表0003442407、2022年表0002041074の同一座標（全国・40～44歳・男女計・胃がん検診・過去1年・受診あり）を各1件直接取得：3435、3364、2655千人。数値は原表値、ここでは率や因果を計算していない。厚労省[調査公式説明](https://www.mhlw.go.jp/stf/toukei/kokuminseikatsu2.html)により健康票は3年に1度の大規模調査のみ。非調査年を欠落APIやゼロと混同しない。3件は限定した原値検証であり、全範囲の完了ではない。
 - R442を[109件正式QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)のC02-4・A03-4限定証拠にリンクし読戻し。未通過条件と正式判定は変更せず**PASS18/HOLD91、正式採用18、新規PASS0、分析NOT_RUN**。次は採用版・対象地域／属性／率の分母など未確定の項目QAを残存範囲のみ解決する。[次回作業台帳](NEXT_ACTIONS_109.md)も更新。
+
+
+### R443 C02-4旧版差の一次原典照合確定（2026-12-13T10:15:03.138+09:00）
+- 総務省統計局2022年11月8日公表[労働力調査「追加参考表」PDF](https://www.stat.go.jp/data/roudou/sokuhou/4hanki/dt/pdf/2022_3sankou.pdf)、p.1表1を別経路のレンダリングと本文で直接照合。2021年4～6、7～9、10～12月の各10列、計30原表値は保存旧抜粋と**30/30一致**。9分類×3期の現行e-Stat比較可能27件について、同値15件・版差12件。非対応「その他」3件はe-Statの現行理由分類に機械結合しない。
+- PDF注記は2019～2021年の数値について**2020年国勢調査基準（新基準）への切替えに伴う遡及または補正の時系列接続用数値**を掲載したと明記。R153の12差は偶発的な転記不一致ではなく、遡及系列と公表当時の結果原表という異なる公表版を比較した差として整理。R442の288/288公表当時値独立原値照合は保持し、異なる版を混在させない。
+- 公式PDF実バイト157,503、独立HTTP SHA-256 `8f583e403853b070b71468bfb19b14ca8eb3a4c66b913f4db6cd1ee5e36414c8`。[取得・GitHub遠隔読戻し実行 #49049926706](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49049926706) SUCCESS。[原本PDF](../data/raw/research/r443/stat_go_jp_2022_3sankou.pdf)、[原本取得・SHA台帳](../data/audits/R443_OFFICIAL_PDF_SOURCE_RECEIPT.json)、[30座標の新旧対照表](../data/audits/R443_C02_4_OFFICIAL_2022_REFERENCE_30CELL_COMPARE.json)。取得JST：2026-12-13T10:13:55.100129+09:00。保存後の原本・監査双方の遠隔読み戻し一致。
+- [正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)のC02-4にR443証拠と原本SHAを直接紐付け、[NEXT_ACTIONS](NEXT_ACTIONS_109.md)も更新。原本の版差は説明できたが研究全範囲の地域・性別・属性、台帳統合、7条件は未完、C02-4はHOLD、正式採用は更新せず。研究全体**PASS18/HOLD91、新規PASS0、正式採用18、分析NOT_RUN**。
