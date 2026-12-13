@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-13T13:29:18.724+09:00",
+  "recorded_at_jst": "2026-12-13T13:30:33.307+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -11940,7 +11940,8 @@
         "data/audits/R464_C02_15_MLS_END_MONTH_ARCHIVED_ORIGINAL_SCOPE_QA.json",
         "data/audits/R465_C02_15_ESTAT_MONTH_QUERY_CODE_PROBES.json",
         "data/audits/R466_C02_15_2023AUG_2024DEC_17_OFFICIAL_MONTHLY_PDF_VINTAGE_QA.json",
-        "data/audits/R467_C02_15_ARCHIVED_CONNECTED_WORKBOOK_AXIS_PROBE.json"
+        "data/audits/R467_C02_15_ARCHIVED_CONNECTED_WORKBOOK_AXIS_PROBE.json",
+        "data/audits/R468_C02_15_FULL_288_CONNECTED_WORKBOOK_TO_ARCHIVED_API_VINTAGE_GATE.json"
       ],
       "source_urls": [
         "https://www.e-stat.go.jp/dbview?sid=0003005880",
@@ -11961,7 +11962,7 @@
         "https://www.stat.go.jp/data/roudou/rireki/tsuki/pdf/201712.pdf"
       ],
       "current_official_probes": [],
-      "remaining": "労働力調査当時PDF2017-2024全国3系列288座標と保存e-Statの直接照合は全件実行済み（142版差、値保存）。毎月勤労統計の事業所原本2017-2024年全国月次51,027行を抽出・構造QA済み。残る必要条件：公式公表版・改訂前後を跨ぐ統一定義と原本独立全範囲QA、地域×業種×事業所規模×就業形態・必要な性別年齢等の公表可能座標の取得・確認、非公表軸と適用条件の証明。異なる調査の合算禁止。",
+      "remaining": "R460-R466全国労働力調査当時原PDF96月288/288源値一致照合済（現在e-Statとの違い142版差）、R468公式長期接続Excel対保存API 288/288全件・264一致24差（全24は2017年）。R464事業所毎月勤労統計全国96月、本月末労働者数51,027行の原本からの抽出・構造QA完了。残る正式研究HOLD: 地域×業種×規模×就業形態・性別年齢等の要求軸の原典公表可否と未取得原表、母集団/産業分類改訂、同一項目全範囲の独立原値・欠測意味・正式7条件。異種調査を統合しない。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
@@ -12112,6 +12113,20 @@
         "formal_qa": "HOLD",
         "adoption": "NOT_ADOPTED",
         "analysis": "NOT_RUN"
+      },
+      "r468_evidence": {
+        "recorded_at_jst": "2026-12-13T13:30:33.307+09:00",
+        "official_connected_workbook_2017_2024_source_cells": 288,
+        "saved_api_source_cells": 288,
+        "equal": 264,
+        "different": 24,
+        "all_differences_year": 2017,
+        "by_year": "2017 12/36 matched; 2018-2024 252/252 matched",
+        "date_axes_verified": true,
+        "first_party_files_remote_sha_verified": true,
+        "audit": "data/audits/R468_C02_15_FULL_288_CONNECTED_WORKBOOK_TO_ARCHIVED_API_VINTAGE_GATE.json",
+        "github_actions": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49066789897",
+        "formal_qa": "HOLD"
       }
     },
     {
@@ -17793,5 +17808,19 @@
     "establishment_mls_monthly_rows": 51027,
     "full_scope_holds": true,
     "formal_qa_counts_unchanged": true
+  },
+  "r468_latest_bounded_evidence": {
+    "recorded_at_jst": "2026-12-13T13:30:33.307+09:00",
+    "official_connected_workbook_2017_2024_source_cells": 288,
+    "saved_api_source_cells": 288,
+    "equal": 264,
+    "different": 24,
+    "all_differences_year": 2017,
+    "by_year": "2017 12/36 matched; 2018-2024 252/252 matched",
+    "date_axes_verified": true,
+    "first_party_files_remote_sha_verified": true,
+    "audit": "data/audits/R468_C02_15_FULL_288_CONNECTED_WORKBOOK_TO_ARCHIVED_API_VINTAGE_GATE.json",
+    "github_actions": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49066789897",
+    "formal_qa": "HOLD"
   }
 }
