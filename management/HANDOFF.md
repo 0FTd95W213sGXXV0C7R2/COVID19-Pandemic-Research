@@ -2261,3 +2261,10 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 ### 2026-12-13T16:32:50.962+09:00（Dot／DOT-AUD-20261213-121）
 - 9/29の2-Ⅱ→2-Ⅰ、10/7と11/24の中間移行、12/15の旧2-Ⅰ→統合2を公式県資料で区別。9/28会見録の質問に日付差1（DOT-P01-NAGASAKI-SEP29-01）。地方106、研究HOLD・採否・分析・本番変更なし。[原典・判定・SHA-256](../data/audits/DOT-AUD-20261213-121_P01_NAGASAKI_AUTUMN_RESULT.json) 計画 `5fe24c7ba5aa1f635baa7dfba78be22fe3abe26f`、原本 `e02ecd0f15f28c93ad63fc1e3ddf03d5352f954a`、結果SHA-256 `3020f1866bbf283b5c684329f4ff2397ba866b1b054a74548a91e8a5ec369430`。
 - 新規JPSRE P0が先。安定時は長崎2023年1/17の県独自医療ひっ迫警報と2/10の解除・レベル1を固定し、12月改定表のレベル3宣言と分けて確認する。今回範囲は反復しない。
+
+
+## 2026-12-13 16:44 JST — R531 H01-2 regional age source reuse inventory
+- Latest baseline HEAD `f565542f34b1a0eef187ba3441e762f83868a2d8`, verified official e-Stat metadata `0003412077` at 16:43:25 JST.
+- Archived 2017 prefecture age/month all-cause original-response inventory: 47 files × 858 stated coordinates = 40,326 candidate coordinates; one stored response inspected. This is **not** yet a validated 40,326-row count and not new data acquisition. Source: [`R432_H01_2_REGIONAL_AGE_2017_ACQUISITION.json`](../data/audits/R432_H01_2_REGIONAL_AGE_2017_ACQUISITION.json).
+- Reuse-first, gap-specific record: [`R531_H01_2_2017_REGIONAL_AGE_ARCHIVE_REUSE_GAP_20261213.json`](../data/audits/R531_H01_2_2017_REGIONAL_AGE_ARCHIVE_REUSE_GAP_20261213.json) (saved and read back). Preserve R530 forty-group validation; no overlap double counting.
+- Next execution: independently validate and normalize these 47 existing sources; only then request missing age/cause/year-region partitions; preserve symbol types and year/month/sex checks, official bytes SHA256 and classification vintage. H01-2 HOLD; project PASS20/HOLD89 unchanged, no analysis.
