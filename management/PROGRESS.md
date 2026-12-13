@@ -1096,3 +1096,10 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 
 ### R437（2026-12-13T00:50:28.523+09:00）医療アクセス・権利制限
 [監査](../data/audits/R437_CHATGPT_ACCESS_RIGHTS_CHECK.json)：JACSIS 7747人の受診回避等4割合・疾患別OR5組を原著抄録確認。厚労省2020-05-29版FAQの就業制限・入院勧告根拠を確認。差別論文CAPTCHA。B03-9/A02-14/X01-13/B02-11/B02-9 HOLD。原本保存・独立SHA未完了、新規PASS0、分析未実施。
+
+
+### R439–R440 GitHub Actions + Python代替実行（2026-12-13T10:02:13.120+09:00）
+- R439 C05-8：JPSRE v20経由でe-Stat公式表0002042989のメタデータを新規直接取得（2026-12-13T09:58:31.608+09:00）。公式注4は1994年兵庫県除外、注5は2015年熊本県除外。2018年新旧基準と2021年以降新基準を再検証。[GitHub固定原典監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/63b5dbd77d71cb8055b03cb193f8b9a14903de0b/data/audits/R439_C05_8_OFFICIAL_METADATA_SCOPE_20261213.json)。既存135座標は再取得不要、同定義・全国全県包含原値は未確認、条件2 HOLD維持。
+- R440：Codex PR #22を書き換えず、専用[PR #23](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/pull/23)でGitHub Actions＋既存Python取得器を実行。[本実行 #49048628215](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49048628215) SUCCESS。固定49 IDのうち自動タスクが存在した20 IDを処理、29 IDは手動／原典意味照合が必要。計49件の手動レビュー必要フラグを実処理完了と数えない。8座標比較タスク一致、17キャッシュ原本ハッシュ一致、e-Stat取得タスク2完了・2部分、1比較レビュー要。[49件個別実行・読戻し記録](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/chatgpt/qa-alternative-20261213/data/audits/qa_alternative_20261213/summary.json)。
+- 追加実取得：A03-4表0003442407の位置4301–7300（3,000座標）、C02-4表0003024374の位置4151–7150（3,000座標）。[原本恒久保存 #49048815031](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49048815031) SUCCESS、6公式応答ページを旧実行Artifactから再ダウンロードなしにGitHubへ保存し、各ページSHA-256と遠隔読戻し一致。[原本マニフェスト](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/chatgpt/qa-alternative-20261213/data/audits/R440_NEW_ORIGINAL_PAGE_ARCHIVE.json)。原HTTP転送バイトの独立SHAではなく、保存した公式API JSONスナップショットバイトの検証であると区別する。
+- **正式QA PASS18/HOLD91、増分PASS0、正式採用18、分析NOT_RUN。** PR #23は統合確認前のdraft、Codex PR #22とは未統合。49/42の排他的担当、109件と七条件は不変。次はPR #23の差分・原本範囲を審査して研究ブランチへ統合し、A03-4/C02-4は研究要求の年度・地域・属性に絞った不足取得と版差解消、他の手動専用29件は資料内容の実照合へ進む。証拠数だけを項目PASSに変換しない。
