@@ -4507,7 +4507,7 @@
     {
       "id": "A05-2",
       "title": "年齢階級別人口",
-      "execution_status": "PARTIAL_NEW_QA",
+      "execution_status": "ATTEMPTED_HOLD",
       "required_scope": {
         "task": "47都道府県既存座標を再利用し2021–24年表10/11の版・年齢階級を照合。R247–249の12上流原応答SHAを独立検証。",
         "research_plan": "README.md",
@@ -4517,7 +4517,8 @@
       },
       "observed_scope": {
         "inherited": "部分取得（R246～R259 北海道・青森・岩手・宮城・秋田・山形・福島・茨城・栃木・群馬・埼玉・千葉・東京・神奈川・大阪・兵庫・奈良・和歌山・鳥取・島根・岡山・広島・山口・徳島・香川・愛媛・高知・福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島・沖縄の2017～2020年総人口7,980数値を追加暫定統合／他地域・他年・独立監査HOLD）；R261：R147保存済み三重県（24000）2017～2020年総人口228件を再取得なしで正規化して統合。R237～259既存46府県＋三重＝全47都道府県の当該同表・期間を正規化（同表10,716座標、独立原典監査・版接続はHOLD）",
-        "new": "2022/2023年10月1日、全国・47都道府県、総人口・日本人人口、男女計・男女別、表11の6表示列。千人。"
+        "new": "2022/2023年10月1日、全国・47都道府県、総人口・日本人人口、男女計・男女別、表11の6表示列。千人。",
+        "revision2": "岩手・宮城・秋田・山形・福島・茨城、2017–2020年10月1日、男女3区分、総人口19階級、千人。"
       },
       "missing_coordinates": {
         "unresolved": "R247–249の12件は保存ラッパー確認済み、取得時HTTP原バイトの独立照合未完。",
@@ -4525,6 +4526,7 @@
       },
       "source_urls": [
         "https://www.e-stat.go.jp/dbview?sid=0004021109",
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032166848&fileKind=0",
         "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040045497&fileKind=0",
         "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040166083&fileKind=0",
         "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/18740403.pdf#page=13",
@@ -5380,11 +5382,78 @@
       ],
       "proposed_qa": "HOLD",
       "remaining": [
+        "12件の保存ラッパー取得時HTTP原バイトが保存されておらず、独立SHAは未検証。",
         "R247–249の12件は保存ラッパー確認済み、取得時HTTP原バイトの独立照合未完。",
         "2021～2024年の表11・表10・公表版を区別。日次曝露の同時点分母として転用しない。"
       ],
-      "next_command": "python scripts/issue21_priority_original_qa.py",
-      "recorded_at_jst": "2026-12-13T01:35:07.532526+09:00"
+      "next_command": "python scripts/issue21_population_historical_qa.py",
+      "recorded_at_jst": "2026-12-13T09:38:42.987017+09:00",
+      "revision2_executions": [
+        {
+          "recorded_at_jst": "2026-12-13T09:38:42.987017+09:00",
+          "status": "ATTEMPTED_HOLD",
+          "summary": "R247–249の12頁すべてを別の公式表10の1,368座標と直接照合し、差異0件。",
+          "scope": "岩手・宮城・秋田・山形・福島・茨城、2017–2020年10月1日、男女3区分、総人口19階級、千人。",
+          "evidence": "data/audits/ISSUE21_R2_A05_2_HISTORICAL_TABLE10_QA.json",
+          "command": "python scripts/issue21_population_historical_qa.py",
+          "expected": 1368,
+          "observed": 1368,
+          "differences": 0,
+          "official_urls": [
+            "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032166848&fileKind=0"
+          ],
+          "raw_sha256": {
+            "data/raw/a05/estat/000032166848_fileKind0.xlsx": "be2b2d1ff329794a6b8ff2ed3e3f6484b5acaaf47472ec3e68c52a11c9ba0c54"
+          },
+          "remaining": [
+            "12件の保存ラッパー取得時HTTP原バイトが保存されておらず、独立SHAは未検証。"
+          ]
+        }
+      ],
+      "revision2_seven_conditions": [
+        {
+          "condition": 1,
+          "decision": "HOLD",
+          "reason": "主台帳の取得範囲、統合ID、単位と来歴欄を対象系列で確定。",
+          "evidence": "data/audits/ISSUE21_R2_A05_2_HISTORICAL_TABLE10_QA.json"
+        },
+        {
+          "condition": 2,
+          "decision": "HOLD",
+          "reason": "研究要求期間・地域・属性と原本の観測範囲を比較して不足を確定。 2021～2024年の表11・表10・公表版を区別。日次曝露の同時点分母として転用しない。",
+          "evidence": "data/audits/ISSUE21_R2_A05_2_HISTORICAL_TABLE10_QA.json"
+        },
+        {
+          "condition": 3,
+          "decision": "HOLD",
+          "reason": "期間単位・地域単位・集計対象・原単位を原表と照合。 2021～2024年の表11・表10・公表版を区別。日次曝露の同時点分母として転用しない。",
+          "evidence": "data/audits/ISSUE21_R2_A05_2_HISTORICAL_TABLE10_QA.json"
+        },
+        {
+          "condition": 4,
+          "decision": "HOLD",
+          "reason": "表010は2015～2020年国勢調査による補間補正人口、毎年10月1日、5歳階級、総人口と日本人人口、千人。",
+          "evidence": "data/audits/ISSUE21_R2_A05_2_HISTORICAL_TABLE10_QA.json"
+        },
+        {
+          "condition": 5,
+          "decision": "HOLD",
+          "reason": "該当版の実取得JSTを原本記録と照合。",
+          "evidence": "data/audits/ISSUE21_R2_A05_2_HISTORICAL_TABLE10_QA.json"
+        },
+        {
+          "condition": 6,
+          "decision": "HOLD",
+          "reason": "項目別のGitHub証拠と保存版を固定。",
+          "evidence": "data/audits/ISSUE21_R2_A05_2_HISTORICAL_TABLE10_QA.json"
+        },
+        {
+          "condition": 7,
+          "decision": "HOLD",
+          "reason": "対象範囲の自動構造検査と規程に沿う原値照合・読戻しを完了。 2021～2024年の表11・表10・公表版を区別。日次曝露の同時点分母として転用しない。",
+          "evidence": "data/audits/ISSUE21_R2_A05_2_HISTORICAL_TABLE10_QA.json"
+        }
+      ]
     },
     {
       "id": "A05-13",
@@ -11968,11 +12037,11 @@
     }
   ],
   "revision2_specification_commit": "8c743a08ccd830e512d2730c65b79d0968c1a09f",
-  "last_revision2_update_jst": "2026-12-13T09:36:39.092643+09:00",
+  "last_revision2_update_jst": "2026-12-13T09:38:42.987017+09:00",
   "revision2_counts": {
     "PASS": 0,
-    "ATTEMPTED_HOLD": 2,
+    "ATTEMPTED_HOLD": 3,
     "BLOCKED": 0,
-    "NOT_RUN": 47
+    "NOT_RUN": 46
   }
 }
