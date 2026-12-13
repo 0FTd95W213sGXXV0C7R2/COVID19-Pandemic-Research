@@ -1,0 +1,57 @@
+name: Research QA alternative batch (49 IDs, evidence only)
+on:
+  push:
+    branches:
+      - chatgpt/qa-alternative-20261213
+    paths:
+      - data/requests/qa-alternative-batch-20261213.txt
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: research-qa-alternative-20261213
+  cancel-in-progress: false
+jobs:
+  acquire-and-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing research dependencies
+        run: python -m pip install openpyxl xlrd lxml
+      - name: Run existing bounded acquisition and original-data comparators
+        env:
+          ESTAT_APP_ID: ${{ secrets.ESTAT_APP_ID }}
+        run: |
+          python scripts/research_management/run_acquisition_qa.py \
+            --ids 'P01-6,P01-7,P01-10,P01-18,P01-20,P01-22,P01-23,P02-1,E00-4,E00-7,E00-8,E00-12,E00-13,A01-1,A03-4,A03-6,A05-13,H01-12,H02-11,H03-1,H03-7,H04-5,H04-9,H05-6,B01-5,C01-1,C01-9,C01-12,C01-16,C02-4,C02-6,C02-15,C03-1,C03-6,C04-1,C04-9,C07-9,NEW-SUPPLY-01,X01-1,X01-3,X01-4,X01-19,X01-20,A02-1,A04-1,A04-3,A05-2,H01-2,H05-5' \
+            --route all --max-items 49 --max-pages 3 --budget-seconds 900 \
+            --output work/qa-alternative-20261213
+      - name: Check assignment and persist verified execution receipts
+        run: |
+          python scripts/research_management/qa_alt_checkpoint_20261213.py \
+            --input work/qa-alternative-20261213 \
+            --output data/audits/qa_alternative_20261213
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/audits/qa_alternative_20261213/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Persist bounded 49-ID QA execution receipts (no automatic PASS)'
+            git pull --rebase origin chatgpt/qa-alternative-20261213
+            git push origin HEAD:chatgpt/qa-alternative-20261213
+          fi
+          git fetch origin chatgpt/qa-alternative-20261213
+          git show origin/chatgpt/qa-alternative-20261213:data/audits/qa_alternative_20261213/summary.json | cmp - data/audits/qa_alternative_20261213/summary.json
+      - name: Preserve all resumable source checkpoints
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-alternative-49-checkpoint
+          path: work/qa-alternative-20261213/
+          if-no-files-found: warn
+          retention-days: 30
