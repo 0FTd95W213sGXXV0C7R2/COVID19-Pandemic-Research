@@ -1,0 +1,44 @@
+name: R465 inspect e-Stat monthly source index query codes
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - scripts/research_management/r465_c02_15_estat_month_query_probes.py
+      - .github/workflows/r465-c02-estat-month-probes.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe-month-index:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install beautifulsoup4
+      - name: Compare published target-month titles to official index filter codes
+        run: python scripts/research_management/r465_c02_15_estat_month_query_probes.py
+      - name: Commit reproducible source locator and verify remote readback
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/audits/R465_C02_15_ESTAT_MONTH_QUERY_CODE_PROBES.json
+          git commit -m 'R465 archive e-Stat official month-filter source discovery'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
+          git fetch origin research/acquisition-qa-r142
+          python - <<'PY'
+          import hashlib,subprocess
+          from pathlib import Path
+          p='data/audits/R465_C02_15_ESTAT_MONTH_QUERY_CODE_PROBES.json'
+          assert hashlib.sha256(subprocess.check_output(['git','show','origin/research/acquisition-qa-r142:'+p])).digest()==hashlib.sha256(Path(p).read_bytes()).digest()
+          print('R465 source locator remotely read-back')
+          PY
