@@ -109,7 +109,7 @@ def compute(rows,header_row,mapped,year,published):
             continue
         municipalities.append((code,row,index))
     if len(municipalities)<1200:
-        raise ValueError(f"Municipality observations unexpectedly low: {year}={len(municipalities)}")
+        raise ValueError(f"Municipality observations unexpectedly low: {year}={len(municipalities)}, header_row={header_row}, first_rows={[(r[:3]) for r in rows[header_row+1:header_row+15]]}, last_rows={[(r[:2]) for r in rows[-5:]]}")
     result=[]
     for key in AGE_MAP:
         den_col,num_col=mapped.get(key,(None,None))
