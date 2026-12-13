@@ -2192,3 +2192,8 @@ QA PASS全項目を正式採用扱いとするユーザー指示を[運用規程
 - C02-15：[R474](../data/audits/R474_C02_15_SAITAMA_96MONTH_2SIZE_SOURCE_CELL_ARCHIVE.json)で埼玉県96/96月、192公式原Excel、原表3,954行（数値3,166、空欄690、記号98）を原バイト保全しGit SHA遠隔検証。[Actions成功](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49067868252)。残り46県、期間と改訂、就業形態等の研究全軸、全国標本との母集団接続は未解決。
 - A05-2：[R475](../data/audits/R475_A05_2_JAPANESE_21432_DIRECT_XLSX_SOURCE_QA.json)で原本Excel5件を再使用、SHA一致。47県×8年×3性×19年齢の**日本人人口21,432件**を[CSV](../data/provisional/R475_A05_2_JAPANESE_47PREF_2017_2024_T10_21432.csv)に新規保存。同一原本の総人口21,432セルとR457の元値・位置**全件一致**、Git遠隔CSV/監査SHA一致。[Actions成功](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49069347713)。次は全国総人口/日本人人口原表・表11日本人広年齢・改訂版定義と研究分母を独立検証。公式公表丸め差を補間しない。
 - **QA20 PASS／89 HOLD、両項目HOLD、分析NOT_RUN。** 他担当PR・主CSV・正式QA判定は変更なし。
+
+
+### 2026-12-13T14:03:30.919+09:00（Dot／DOT-AUD-20261213-117）
+- 開始HEAD `4307b0383ba72bf3a695d0fc5145b2eb51ebd16d`。長崎6/9レベル1への移行と会食案内の文言を固定。4/20の警報表記を県4/20配布表・5/30知事・6/6議会説明で訂正、全国V7には対象日行なし。[原典・判定](../data/audits/DOT-AUD-20261213-117_P01_NAGASAKI_JUNE_RESULT.json)、計画 `b293a4441466e2283f5ddc4886baa6037a6c9104`、原本 `1f72195877fe5e34cc04081ba020a5865673525f`、結果SHA-256 `ff90f0e903e7f6f6d1d066efe54db135919ce058ea9782d670a74410a257e8ad`。
+- 次回はJPSRE P0優先。安定時は別範囲の独立監査。長崎の卓人数文言の初回変更日は比較可能な中間版が見つかった時のみ再開。今回の警報ラベルは研究側受入確認待ち。採否・分析・本番変更なし。
