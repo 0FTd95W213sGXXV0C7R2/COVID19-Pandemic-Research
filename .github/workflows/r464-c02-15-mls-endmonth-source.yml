@@ -10,7 +10,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: r464-mls-${{ github.ref }}
+  group: r464-mls-optimized-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   normalize-end-month:
@@ -37,8 +37,14 @@ jobs:
           git add data/audits/R464_C02_15_MLS_END_MONTH_ARCHIVED_ORIGINAL_SCOPE_QA.json
           git add data/provisional/R464_C02_15_MLS_END_MONTH_2017_2024_SOURCE_ROWS.csv
           git commit -m 'R464 source-row-preserving MLS end-month monthly employment candidate and scope audit'
-          git pull --rebase origin research/acquisition-qa-r142
-          git push origin HEAD:research/acquisition-qa-r142
+          pushed=0
+          for attempt in $(seq 1 20); do
+            git fetch origin research/acquisition-qa-r142
+            git rebase origin/research/acquisition-qa-r142
+            if git push origin HEAD:research/acquisition-qa-r142; then pushed=1; break; fi
+            sleep 2
+          done
+          test "$pushed" -eq 1
           git fetch origin research/acquisition-qa-r142
           python - <<'PY'
           from pathlib import Path
