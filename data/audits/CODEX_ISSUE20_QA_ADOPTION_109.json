@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-13T12:23:00.091+09:00",
+  "recorded_at_jst": "2026-12-13T12:35:56.732+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -11867,7 +11867,7 @@
         "plan": "README.md",
         "register": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
       },
-      "bounded_new_check": "R459 direct archived API 288/288 and SHA match; R460 12 first-party 2017 original PDFs downloaded, raw bytes and Git readback verified, 36/36 source values match. Connected workbook 2017 differs 24/36 and must remain separate. Research full item HOLD.",
+      "bounded_new_check": "R459–R462: 2017 original PDF 12 months/36 cells exact archived source; R461–R462 issued 2018-2022 and 2023 Jan-Jul 67 original PDFs, SHA/Git readbacks verified; 201 independent PDF comparisons with archived e-Stat, 59 same and 142 distinct original-publication vintages. Publication-vintage mismatch is not a transcription failure. C02-15 remains HOLD because 2023 Aug-Dec/2024 as-issued and Monthly Labour Survey establishment/region/size/employment-type full research scope unverified.",
       "series_qa": "BOUNDED_CHECK",
       "conditions": [
         {
@@ -11933,7 +11933,9 @@
         "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
         "data/audits/CODEX_ISSUE20_C02_15_2017_VINTAGE_COMPARE.json",
         "data/audits/R459_C02_15_FULL_288_ARCHIVED_LFS_AND_2017_XLSX_VINTAGE_GATE.json",
-        "data/audits/R460_C02_15_2017_12_AS_ISSUED_PDF_ORIGINAL_COMPARE.json"
+        "data/audits/R460_C02_15_2017_12_AS_ISSUED_PDF_ORIGINAL_COMPARE.json",
+        "data/audits/R461_C02_15_2018_2023_ISSUED_ORIGINALS_VINTAGE.json",
+        "data/audits/R462_C02_15_2018_2019_EMPLOYED_INDUSTRY_BALANCE_DIRECT_QA.json"
       ],
       "source_urls": [
         "https://www.e-stat.go.jp/dbview?sid=0003005880",
@@ -11954,7 +11956,7 @@
         "https://www.stat.go.jp/data/roudou/rireki/tsuki/pdf/201712.pdf"
       ],
       "current_official_probes": [],
-      "remaining": "R460で2017年当時の公式月報PDF12原本を保存し全産業・製造業・宿泊飲食各月計36/36原値一致。R459で保存API288/288一致・原ファイルSHA一致。2017年の旧未照合条件は該当36座標に限定して解消。残る2018～2024の公表版/接続版、別の毎月勤労統計の事業所単位、本月末労働者・地域・規模・就業形態の研究要求全範囲は未確定。",
+      "remaining": "R460 2017 issued 36/36; R461-R462 2018-2022 and 2023 Jan-Jul issued 67 PDFs/201 source values compared to stored API: 59 same/142 vintage differences. Next: original as-issued monthly 2023 Aug-Dec and 2024, source revision/connected comparison, separate establishment Monthly Labour Survey and industry/region/size/employment-type full scope. No series substitution.",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
@@ -12050,7 +12052,21 @@
         "formal_qa": "HOLD",
         "remaining": "2018–24 vintage and full industry/establishment/region/size/employment type scope"
       },
-      "r459_prior_bounded_new_check": "2017年の全国月次・3産業区分36座標を照合。長期接続用表に対し宿泊・飲食12/12一致、全産業12/12・製造業12/12に差。2017年は補間補正区間内だが、保存DBの接続値置換は2018年1月以降。"
+      "r459_prior_bounded_new_check": "2017年の全国月次・3産業区分36座標を照合。長期接続用表に対し宿泊・飲食12/12一致、全産業12/12・製造業12/12に差。2017年は補間補正区間内だが、保存DBの接続値置換は2018年1月以降。",
+      "r461_r462_evidence": {
+        "recorded_at_jst": "2026-12-13T12:35:56.732+09:00",
+        "source_pdf_count": 67,
+        "source_first_party_remote_readback": true,
+        "original_pdf_months": "2018-01 through 2023-07",
+        "new_direct_comparisons": 201,
+        "same": 59,
+        "different": 142,
+        "extra_original_downloads_r462": 0,
+        "original_audit": "data/audits/R461_C02_15_2018_2023_ISSUED_ORIGINALS_VINTAGE.json",
+        "industry_audit": "data/audits/R462_C02_15_2018_2019_EMPLOYED_INDUSTRY_BALANCE_DIRECT_QA.json",
+        "formal_qa": "HOLD",
+        "analysis": "NOT_RUN"
+      }
     },
     {
       "id": "C03-1",
@@ -17708,5 +17724,17 @@
     "original_pdfs": 12,
     "verified_2017": 36,
     "formal_qa_unchanged": true
+  },
+  "r462_latest_bounded_evidence": {
+    "item": "C02-15",
+    "recorded_at_jst": "2026-12-13T12:35:56.732+09:00",
+    "issued_original_pdfs": 67,
+    "matched_years": "2018-2022; 2023 Jan-Jul",
+    "direct_original_coordinates": 201,
+    "same": 59,
+    "different": 142,
+    "verified_original_github_readbacks": 67,
+    "formal_qa_unchanged": true,
+    "formal_counts": "PASS20/HOLD89"
   }
 }
