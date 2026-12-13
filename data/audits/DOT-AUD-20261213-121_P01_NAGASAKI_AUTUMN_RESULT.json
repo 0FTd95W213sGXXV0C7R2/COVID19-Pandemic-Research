@@ -1,0 +1,150 @@
+{
+  "id": "DOT-AUD-20261213-121",
+  "recorded_at_jst": "2026-12-13T16:32:50.962+09:00",
+  "base_head": "5898fea772c21d8d3e560acd243a3185dd5fec47",
+  "plan_commit": "5fe24c7ba5aa1f635baa7dfba78be22fe3abe26f",
+  "archive_commit": "e02ecd0f15f28c93ad63fc1e3ddf03d5352f954a",
+  "scope": "P01-6/7 長崎県、県独自警報。対象2エピソードのみ",
+  "sampling": {
+    "type": "PURPOSIVE_HIGH_RISK_CENSUS",
+    "population": 2,
+    "checked": 2,
+    "rate": 1,
+    "random_sample": false
+  },
+  "findings": [
+    {
+      "id": "NAGASAKI_LEVEL_2II_FIRST_SUCCESSOR_2022_AUTUMN",
+      "confirmed": true,
+      "decision": "2022-09-28",
+      "old_last_day": "2022-09-28",
+      "effective": "2022-09-29",
+      "region": "長崎県全域",
+      "old": "レベル2-Ⅱ 特別警戒警報",
+      "new": "レベル2-Ⅰ 警戒警報",
+      "source_disagreement": {
+        "id": "DOT-P01-NAGASAKI-SEP29-01",
+        "source": "9/28会見録のNHK質問に「明日9月28日」",
+        "correct": "会見本文・総務部長の別回答・当日通知・当日PDF p.6・10/6資料は9/29",
+        "impact": "質問文を単独転記すると県警報切替を1日早め得る。V7国指定の誤りではない",
+        "cause": "採録・発言の起源未確認"
+      },
+      "measure": "高リスク者向け前倒しの外出要請等は一旦終了と知事説明。PDF p.14では認証店・マスク会食・密回避を継続。新たな一般人数上限・時短なし（当該告知範囲）。個別措置の終了時刻は未確定",
+      "indicator": "35%は当時の県2-Ⅱの病床使用率目安。県南医療圏の指標は県一律の警報適用を左右する市町境界ではない。8日連続閾値未満と適用日を分離",
+      "bridge": [
+        {
+          "announcement": "2022-10-06",
+          "effective": "2022-10-07",
+          "to": "レベル1 注意報",
+          "evidence": "10/6記者発表。9/29の県20%割れから自動即日格下げではない"
+        },
+        {
+          "announcement": "2022-11-24",
+          "effective": "2022-11-24",
+          "to": "レベル2-Ⅰ 警戒警報",
+          "evidence": "11/24記者発表。11/22からの病床率20%超と別"
+        }
+      ]
+    },
+    {
+      "id": "NAGASAKI_LEVEL_CRITERIA_REVISION_2022_DEC",
+      "confirmed": true,
+      "decision_and_revision": "2022-12-15",
+      "effective": "2022-12-15",
+      "region": "長崎県全域",
+      "old": "レベル2-Ⅰ 警戒警報",
+      "new": "統合レベル2 警戒警報",
+      "verified_visual": "12/15 PDF p.4 の旧2-Ⅰ→新2の矢印",
+      "indicator": "旧2-Ⅰ20%、旧2-Ⅱ35%→統合2は30%。3は50%維持、4は100%→80%。病床使用率は判断の目安、医療負荷や社会機能も総合判断。12/14の観測34.2%は切替日・閾値と別",
+      "measure": "PDF p.10は認証店・マスク会食・密回避を継続。新設されたレベル3/4の宣言は基準の規定であり当日発令でない。飲食キャンペーンは利用促進で規制ではない"
+    }
+  ],
+  "counts": {
+    "confirmed_after_reconciliation": 2,
+    "source_date_discrepancy": 1,
+    "unresolved_planned_cases": 0,
+    "v7_mismatch": 0,
+    "duplicate": 0,
+    "local_episodes_before": 104,
+    "local_episodes_after": 106,
+    "national_start_verified": 177,
+    "national_end_verified": 177
+  },
+  "sources": [
+    {
+      "name": "0928-transcript.html",
+      "url": "https://www.pref.nagasaki.jp/governor/kaiken/20220928.html",
+      "path": "data/raw/policy/p01/nagasaki/2022-autumn-dot121/0928-transcript.html",
+      "bytes": 79288,
+      "sha256": "5de1046d7cdb58fbd37ee6a9743ef8dac064b743b93b2594ee51c15c3cd3f4f5",
+      "git_blob": "12d6f8364a34011503dd9cb98a476eadb5f8659c",
+      "archive_commit": "e02ecd0f15f28c93ad63fc1e3ddf03d5352f954a",
+      "independent_readback_sha256": "5de1046d7cdb58fbd37ee6a9743ef8dac064b743b93b2594ee51c15c3cd3f4f5"
+    },
+    {
+      "name": "0928-notice.html",
+      "url": "https://www.pref.nagasaki.jp/bunrui/hukushi-hoken/hoken-iryo/kansensho/corona_kaiken/corona_onegai59-corona_kaiken/",
+      "path": "data/raw/policy/p01/nagasaki/2022-autumn-dot121/0928-notice.html",
+      "bytes": 66740,
+      "sha256": "623f16ee3dd9a11f73944cfcc0c5e41e9fb9c77223c9632c8c65843b3349f821",
+      "git_blob": "f129afd88e5f106b40c9e03ba890c158d0d2f782",
+      "archive_commit": "e02ecd0f15f28c93ad63fc1e3ddf03d5352f954a",
+      "independent_readback_sha256": "623f16ee3dd9a11f73944cfcc0c5e41e9fb9c77223c9632c8c65843b3349f821"
+    },
+    {
+      "name": "1006.html",
+      "url": "https://www.pref.nagasaki.jp/bunrui/hukushi-hoken/hoken-iryo/kansensho/corona_kaiken/corona_onegai60-corona_kaiken/",
+      "path": "data/raw/policy/p01/nagasaki/2022-autumn-dot121/1006.html",
+      "bytes": 59939,
+      "sha256": "bcfabf0867c883ccddc2c93c60af8df50961b76fedee08ef9c01a1c231043b43",
+      "git_blob": "5d5b5202187d56fe5243baac702ed47ce96c4d7e",
+      "archive_commit": "e02ecd0f15f28c93ad63fc1e3ddf03d5352f954a",
+      "independent_readback_sha256": "bcfabf0867c883ccddc2c93c60af8df50961b76fedee08ef9c01a1c231043b43"
+    },
+    {
+      "name": "1124.html",
+      "url": "https://www.pref.nagasaki.jp/bunrui/hukushi-hoken/hoken-iryo/kansensho/corona_kaiken/corona_onegai61-corona_kaiken/",
+      "path": "data/raw/policy/p01/nagasaki/2022-autumn-dot121/1124.html",
+      "bytes": 60824,
+      "sha256": "b11bdfc69c25d762ddf4837cb64a2913473f0ee9695d41c6d92af14b9e59f686",
+      "git_blob": "a96c83029628f67e7b552cd73332100e0e4e22b8",
+      "archive_commit": "e02ecd0f15f28c93ad63fc1e3ddf03d5352f954a",
+      "independent_readback_sha256": "b11bdfc69c25d762ddf4837cb64a2913473f0ee9695d41c6d92af14b9e59f686"
+    },
+    {
+      "name": "1215.html",
+      "url": "https://www.pref.nagasaki.jp/bunrui/hukushi-hoken/hoken-iryo/kansensho/corona_kaiken/corona_onegai62-corona_kaiken/",
+      "path": "data/raw/policy/p01/nagasaki/2022-autumn-dot121/1215.html",
+      "bytes": 67181,
+      "sha256": "37ab2c3935524ad1f1780fd313fec84a21eb0fc965e8bd2a45e07000ebee58ff",
+      "git_blob": "3a8d0f75b3704f786fd4c92d81b4049860a6fad5",
+      "archive_commit": "e02ecd0f15f28c93ad63fc1e3ddf03d5352f954a",
+      "independent_readback_sha256": "37ab2c3935524ad1f1780fd313fec84a21eb0fc965e8bd2a45e07000ebee58ff"
+    },
+    {
+      "url": "https://www.pref.nagasaki.jp/uploads/2022/09/1664355830.pdf",
+      "pages": [
+        6,
+        14
+      ],
+      "bytes": 1025053,
+      "sha256": "f6756aaa4a91c024a66e9750832bd282b851bff5c865deada599fddfab63a905",
+      "archived": false
+    },
+    {
+      "url": "https://www.pref.nagasaki.jp/uploads/2022/12/1671092287.pdf",
+      "pages": [
+        3,
+        4,
+        5,
+        10
+      ],
+      "bytes": 1080808,
+      "sha256": "4b36bb4d0c92238fbe19a5be8d04835fd9e64c7fbcba8cc6e5f0bcd62c9c6da8",
+      "archived": false
+    }
+  ],
+  "qa": "HOLD_UNCHANGED",
+  "analysis": "NOT_RUN",
+  "next": "新規JPSRE P0を先行。なければ長崎2023年1月17日県独自医療ひっ迫警報と2月10日解除・レベル1降格を事前固定して独立照合。12月基準のレベル3宣言と名称で同一視しない。今回範囲は再照合しない。"
+}
