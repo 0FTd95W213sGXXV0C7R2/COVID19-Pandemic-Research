@@ -1,0 +1,207 @@
+{
+  "audit_id": "DOT-GMIS-R339-20261213",
+  "jst": "2026-12-13T16:46:17.285+09:00",
+  "base_head": "4ea5e4280bd0af3283c5047822b6f20028650693",
+  "plan_commit": "5e5503f97bb8df5b4d1a673aaddf8cdb7e855398",
+  "archive_commit": "291e1565a8803093091eb00a3459b4a87e88ebfe",
+  "existing": [
+    {
+      "id": "R339",
+      "sha": "3f39d7f5af5890278a003dd5cd6bdd8e36102d27"
+    },
+    {
+      "id": "R456",
+      "sha": "a972a0ffce2f7b3a9b721e316c5560408198f842",
+      "reused_not_retested": true
+    }
+  ],
+  "items": [
+    "A04-1",
+    "A04-3"
+  ],
+  "method": {
+    "sample_type": "目的全数",
+    "N": 5,
+    "k": 5,
+    "rate": 1,
+    "cell_count": 25,
+    "checks": [
+      "PDF p.1表題、県コード08、在院者数・病床列見出し、レイアウト抽出対原本描画",
+      "2月の同一資料XLSXで5セルおよび観測日時確認",
+      "保存原本バイトとGitHub読戻しSHA-256"
+    ]
+  },
+  "source_series": "厚生労働省 療養状況等及び入院患者受入病床数等に関する調査（都道府県集計）",
+  "column_order": [
+    "在院者数（人）",
+    "確保病床内（人）",
+    "確保病床外（人）",
+    "即応病床数（床）",
+    "確保病床数（床）"
+  ],
+  "rows": [
+    {
+      "observed_at": "2023-11-01T00:00:00+09:00",
+      "prefecture_code": "08",
+      "pdf": "001164508.pdf",
+      "facility_csv": "001183713.csv",
+      "values": [
+        "43",
+        "－",
+        "－",
+        "－",
+        "－"
+      ]
+    },
+    {
+      "observed_at": "2023-12-06T00:00:00+09:00",
+      "prefecture_code": "08",
+      "pdf": "001176944.pdf",
+      "facility_csv": "001195318.csv",
+      "values": [
+        "91",
+        "－",
+        "－",
+        "－",
+        "－"
+      ]
+    },
+    {
+      "observed_at": "2024-01-03T00:00:00+09:00",
+      "prefecture_code": "08",
+      "pdf": "001187778.pdf",
+      "facility_csv": "001215011.csv",
+      "values": [
+        "108",
+        "－",
+        "－",
+        "－",
+        "－"
+      ]
+    },
+    {
+      "observed_at": "2024-02-07T00:00:00+09:00",
+      "prefecture_code": "08",
+      "pdf": "001208041.pdf",
+      "facility_csv": "001234485.csv",
+      "values": [
+        "288",
+        "0",
+        "288",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "observed_at": "2024-03-06T00:00:00+09:00",
+      "prefecture_code": "08",
+      "pdf": "001221869.pdf",
+      "facility_csv": "001234488.csv",
+      "values": [
+        "293",
+        "0",
+        "293",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "checks": {
+    "dates_confirmed": 5,
+    "dates_uncertain": 0,
+    "visual_to_text_match": 25,
+    "cell_mismatches": 0,
+    "source_date_label_mismatches": 1,
+    "source_dash": 12,
+    "explicit_zero": 6,
+    "facility_same_definition_replacements": 0,
+    "additional_facility_rows": 0
+  },
+  "sources": [
+    {
+      "name": "001164508.pdf",
+      "url": "https://www.mhlw.go.jp/content/001164508.pdf",
+      "path": "data/raw/mhlw/ibaraki_r339_separate_prefecture_survey_20261213/001164508.pdf",
+      "bytes": 179400,
+      "sha256": "6e1ea5098746f4b2f68e12e34a85e66250bb905341af770abac5d7ff8c5de803",
+      "git_blob": "b30a53fc10caabc81bf070a81aed5f4318e942a1",
+      "archive_commit": "291e1565a8803093091eb00a3459b4a87e88ebfe",
+      "readback_sha256": "6e1ea5098746f4b2f68e12e34a85e66250bb905341af770abac5d7ff8c5de803"
+    },
+    {
+      "name": "001176944.pdf",
+      "url": "https://www.mhlw.go.jp/content/001176944.pdf",
+      "path": "data/raw/mhlw/ibaraki_r339_separate_prefecture_survey_20261213/001176944.pdf",
+      "bytes": 188757,
+      "sha256": "8b8050267ff5727989085613e675854ada1f2eca8af8ef2566130c137fcf96be",
+      "git_blob": "cb428b3f349d314ff80c9642f12d86bb2cac13ac",
+      "archive_commit": "291e1565a8803093091eb00a3459b4a87e88ebfe",
+      "readback_sha256": "8b8050267ff5727989085613e675854ada1f2eca8af8ef2566130c137fcf96be"
+    },
+    {
+      "name": "001187778.pdf",
+      "url": "https://www.mhlw.go.jp/content/001187778.pdf",
+      "path": "data/raw/mhlw/ibaraki_r339_separate_prefecture_survey_20261213/001187778.pdf",
+      "bytes": 189618,
+      "sha256": "1ae294fa4a35f34f923edd9d82db0cb3a8caa6b2f9aa07bc352770a90c011c5c",
+      "git_blob": "647c6263bfd0f1440c0d21b87458cc3fc38a3173",
+      "archive_commit": "291e1565a8803093091eb00a3459b4a87e88ebfe",
+      "readback_sha256": "1ae294fa4a35f34f923edd9d82db0cb3a8caa6b2f9aa07bc352770a90c011c5c"
+    },
+    {
+      "name": "001208041.pdf",
+      "url": "https://www.mhlw.go.jp/content/001208041.pdf",
+      "path": "data/raw/mhlw/ibaraki_r339_separate_prefecture_survey_20261213/001208041.pdf",
+      "bytes": 190805,
+      "sha256": "f43fa4f75cc514a22cd32e9c8bc816e318b4fa1f271915fc5ea6db3c6f23197c",
+      "git_blob": "1627c0720d82586849a089017359f09543812369",
+      "archive_commit": "291e1565a8803093091eb00a3459b4a87e88ebfe",
+      "readback_sha256": "f43fa4f75cc514a22cd32e9c8bc816e318b4fa1f271915fc5ea6db3c6f23197c"
+    },
+    {
+      "name": "001221869.pdf",
+      "url": "https://www.mhlw.go.jp/content/001221869.pdf",
+      "path": "data/raw/mhlw/ibaraki_r339_separate_prefecture_survey_20261213/001221869.pdf",
+      "bytes": 191718,
+      "sha256": "c4a5fa2dd48fa8ff5240411f12465946c1f62584c70c47b5503216ac0da3d5d4",
+      "git_blob": "788990ac7b91c554bbc29c5954024658b758a621",
+      "archive_commit": "291e1565a8803093091eb00a3459b4a87e88ebfe",
+      "readback_sha256": "c4a5fa2dd48fa8ff5240411f12465946c1f62584c70c47b5503216ac0da3d5d4"
+    },
+    {
+      "name": "index.html",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/newpage_00023.html",
+      "path": "data/raw/mhlw/ibaraki_r339_separate_prefecture_survey_20261213/index.html",
+      "bytes": 129882,
+      "sha256": "216a8c09578705f6ecc6edbdc69bc12f84e530232280f0480dba30f2ae244a45",
+      "git_blob": "93353ed619c6fefe1832e8e0e56870b65d2d881d",
+      "archive_commit": "291e1565a8803093091eb00a3459b4a87e88ebfe",
+      "readback_sha256": "216a8c09578705f6ecc6edbdc69bc12f84e530232280f0480dba30f2ae244a45"
+    }
+  ],
+  "same_survey_workbook": {
+    "url": "https://www.mhlw.go.jp/content/001208042.xlsx",
+    "path": "data/raw/mhlw/ibaraki_r339_separate_prefecture_survey_20261213/001208042.xlsx",
+    "sha256": "26319fae88d889d5e2d85fbede1ed0653a0077536111a15c750ecef41f5561b1",
+    "cells": "公表資料 C1, A16:G16",
+    "role": "同一調査の別形式による照合。独立調査ではない。",
+    "git_blob": "b8c0ed9e6432650459437fbb134ad293955b3e9e"
+  },
+  "source_issues": [
+    {
+      "id": "DOT-GMIS-R339-MHLW-INDEX-DATE-01",
+      "index_label": "2024-02-02 00:00 JST",
+      "pdf_and_xlsx_observed": "2024-02-07 00:00 JST",
+      "fix": "資料内表題を採る。原因未確認。原本・索引の双方を保持。"
+    }
+  ],
+  "revisions": "3/6資料の3/28訂正注は新潟県の即応病床数（重症・中等症Ⅱ）に限定。茨城の訂正を意味しない。訂正前版は未比較。",
+  "limits": "原本の「－」は意味を決め打ちせず保持。県集計の値は施設別G-MISや将来計画値と別。床数0を県内全病床0と解釈せず、月間・日次補完、欠落原因の推定、施設配賦をしない。",
+  "qa": {
+    "A04_1": "HOLD",
+    "A04_3": "HOLD",
+    "formal_adoption": "UNCHANGED",
+    "analysis": "NOT_RUN"
+  },
+  "next": "同一施設定義の新原本または茨城の収録範囲を示す一次資料が得られた場合のみ、R339残件を再開。R456・今回5日を原本更新なしに繰り返さない。"
+}

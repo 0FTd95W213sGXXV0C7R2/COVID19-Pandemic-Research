@@ -2268,3 +2268,6 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - Archived 2017 prefecture age/month all-cause original-response inventory: 47 files × 858 stated coordinates = 40,326 candidate coordinates; one stored response inspected. This is **not** yet a validated 40,326-row count and not new data acquisition. Source: [`R432_H01_2_REGIONAL_AGE_2017_ACQUISITION.json`](../data/audits/R432_H01_2_REGIONAL_AGE_2017_ACQUISITION.json).
 - Reuse-first, gap-specific record: [`R531_H01_2_2017_REGIONAL_AGE_ARCHIVE_REUSE_GAP_20261213.json`](../data/audits/R531_H01_2_2017_REGIONAL_AGE_ARCHIVE_REUSE_GAP_20261213.json) (saved and read back). Preserve R530 forty-group validation; no overlap double counting.
 - Next execution: independently validate and normalize these 47 existing sources; only then request missing age/cause/year-region partitions; preserve symbol types and year/month/sex checks, official bytes SHA256 and classification vintage. H01-2 HOLD; project PASS20/HOLD89 unchanged, no analysis.
+
+### 2026-12-13T16:46:17.285+09:00／R339追補（Dot）
+- 茨城県の欠落5日について別調査の同日県集計を全件確認したが、同一定義の施設原本でも欠落理由の証拠でもない。HOLD維持。[R339追補・原典と判定](../data/audits/DOT_GMIS_R339_IBARAKI_AGGREGATE_RESULT_20261213.json)。次は同一施設定義の新原本か収録範囲を示す公式説明が得られたときのみ再開。R456と今回の5日は反復しない。
