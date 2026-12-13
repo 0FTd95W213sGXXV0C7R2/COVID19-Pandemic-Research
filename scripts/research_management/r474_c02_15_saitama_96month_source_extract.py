@@ -93,7 +93,7 @@ def one(item):
   filepath=ORIG/(base+"_table"+str(size)+".xlsx")
   if filepath.exists():raw=filepath.read_bytes();method_xlsx="REUSED"
   else:raw,actual=get(info["url"]);method_xlsx="HTTP_200"
-  assert raw.startswith(b"PK\x03\x04")
+  assert raw.startswith(b"PK\x03\x04"), ("NOT_XLSX",info["url"],raw[:40])
   parse=parse_sheet(raw,y,m,size)
   info={**info,"path":str(filepath.relative_to(ROOT)),"bytes":len(raw),
    "sha256":sha(raw),"retrieved_at_jst":jst(),"method":method_xlsx,
