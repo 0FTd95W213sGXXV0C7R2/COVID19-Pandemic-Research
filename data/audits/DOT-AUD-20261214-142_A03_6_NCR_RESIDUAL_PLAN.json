@@ -1,0 +1,111 @@
+{
+  "id": "DOT-AUD-20261214-142",
+  "started_jst": "2026-12-14T03:30:37.049+09:00",
+  "base": "6d6f314103effbd46393de61b233dec36b98e871",
+  "prior": "data/audits/DOT-AUD-20261214-141_A03_6_NCR_SEMANTICS_RESULT.json",
+  "official_dictionary": "https://ganjoho.jp/med_pro/cancer_control/can_reg/national/datause/pdf/ncc_teikyojoho_teigi_shindannen2016-2023.pdf",
+  "target": "全国がん登録5-1-A 2019～2023年の125適用行。非適用の2行/年を区別。数値は既存XLSXを用いる。事前固定し、過去の表示残差再計算ではなく未確認のコード定義とD列に対する整数人数成立性を検証する。",
+  "method": "部位×年の全数。Excel内部の保存精度を使い、各割合×D/100の最寄り整数との差を絶対1e-6症例以下とする。5区分の整数和との差を確認。公開コード定義上、本文5区分と除外された777以外に残るコードを同定する。個票/コード別公表実数がなければ残差人数は計算上の候補と明記。",
+  "source_sets": [
+    {
+      "year": 2019,
+      "table_page": 55,
+      "inputs": [
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2019-5-1-A.xlsx",
+          "blob": "cca44fe341bec0545db1f4b46583945a0aaf0e90",
+          "bytes": 11527,
+          "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032202449&fileKind=0",
+          "sha256": "57b50c0dbcfca272ddb7e90775c74b802018ef442fc06e1f6ca64ea6ccd90650"
+        },
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2019-report.pdf",
+          "blob": "c25ad3bd05e8abc5404c7780acc751612e3f0d4b",
+          "bytes": 2639529,
+          "url": "https://www.mhlw.go.jp/content/001727978.pdf",
+          "sha256": "d817851072361fcceeb96db4a126ef4f8afcfb750dfd68421aacfd01694838fb"
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "table_page": 53,
+      "inputs": [
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2020-5-1-A.xlsx",
+          "blob": "8276da6a5bf16f14323a5b70d162712cc114de9c",
+          "bytes": 11531,
+          "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040162834&fileKind=0",
+          "sha256": "d229ab74bd148513c5831898e92c9f250f833317385ca35c0931500c9c0fb89b"
+        },
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2020-report.pdf",
+          "blob": "a7c512d51a09ddcc50f2e5b898856f4976169d0f",
+          "bytes": 3688338,
+          "url": "https://www.mhlw.go.jp/content/001727979.pdf",
+          "sha256": "35be43a7e439f9e04402d68a63eb8ec463e82dd664899723a48c396e179fec8b"
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "table_page": 53,
+      "inputs": [
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2021-5-1-A.xlsx",
+          "blob": "1723ad487e87f22e091cd44c85f49334d24e2e2d",
+          "bytes": 11536,
+          "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040265893&fileKind=0",
+          "sha256": "4f1e54eaecd412d02c9694829bc91d52696c92c6bda88becefd2e4b8478ad256"
+        },
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2021-report.pdf",
+          "blob": "a7542aabc0bdb95b5ccdb23302ab0d1273c429bc",
+          "bytes": 2176590,
+          "url": "https://www.mhlw.go.jp/content/001727980.pdf",
+          "sha256": "bbd44502b1cae700ac27c6adeab71e6fe94eab1881a44d03a16250a5c98c284d"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "table_page": 53,
+      "inputs": [
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2022-5-1-A.xlsx",
+          "blob": "d0fde864061fae226572810a162d6bd674631e4d",
+          "bytes": 19021,
+          "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040398948&fileKind=0",
+          "sha256": "90bb2f9b29bd763554f2f48cb796b4d864456c3d567f87427c60a254b1aebb83"
+        },
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2022-report.pdf",
+          "blob": "4efec27b0099a670676f77a21e0a394dcde995a9",
+          "bytes": 2704912,
+          "url": "https://www.mhlw.go.jp/content/001727984.pdf",
+          "sha256": "60833d6ac334a6ad085eb06e274e53aa4abb8fca5a7d17b39f9ed055b452e892"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "table_page": 53,
+      "inputs": [
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2023-5-1-A.xlsx",
+          "blob": "6005a1c1adb2b8885de928de375d77fcd03e1cb4",
+          "bytes": 19024,
+          "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040399538&fileKind=0",
+          "sha256": "6ed1272ff68a40c35ccfcec3579de06d75eaefe063e09d9db8461918475816a5"
+        },
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2023-report.pdf",
+          "blob": "a733ed027c4ac34fe131c1af7e6920f1eb1ff3b1",
+          "bytes": 2877173,
+          "url": "https://www.mhlw.go.jp/content/001727987.pdf",
+          "sha256": "19afa920dc56782f66cc017f7b82cf8cb05154f4b4697f456209443a0562ebb2"
+        }
+      ]
+    }
+  ]
+}
