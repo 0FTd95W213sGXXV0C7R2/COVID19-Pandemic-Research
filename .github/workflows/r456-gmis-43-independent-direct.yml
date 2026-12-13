@@ -1,0 +1,48 @@
+name: R456 43 G-MIS official sources 348642-cell independent comparison
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - scripts/research_management/r456_gmis_independent_43_full.py
+      - .github/workflows/r456-gmis-43-independent-direct.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r456-gmis-43-original-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  independent-original-qa:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independent 43-source all-coordinate, SHA, and missingness validation
+        run: |
+          set -euo pipefail
+          python scripts/research_management/r456_gmis_independent_43_full.py --phase audit
+      - name: Save independently checked R456 evidence
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/audits/R456_GMIS_43_SNAPSHOT_348642_INDEPENDENT_DIRECT_COMPARE.json
+          git commit -m 'R456: compare all 348642 G-MIS cells against 43 raw source files'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
+      - name: Remote independent-audit readback, then update item-specific HOLD evidence
+        run: |
+          set -euo pipefail
+          python scripts/research_management/r456_gmis_independent_43_full.py --phase integrate
+          git add data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv management/NEXT_ACTIONS_109.md management/PROGRESS.md management/HANDOFF.md
+          git commit -m 'R456: integrate G-MIS source complete technical QA; retain A04 research HOLD'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
