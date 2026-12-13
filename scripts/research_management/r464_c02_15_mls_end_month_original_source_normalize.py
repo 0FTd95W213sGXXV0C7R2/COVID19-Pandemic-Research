@@ -53,7 +53,14 @@ def main():
   if len(heads)!=1:raise ValueError(f"Header not unambiguous in {p.name}: {heads[:10]}")
   head_idx=heads[0]
   columns=[x.strip() for x in allrows[head_idx]]
-  if INDICATOR not in columns:raise ValueError(f"MLS indicator absent from {p.name}")
+  if INDICATOR not in columns:
+   sources.append({"path":str(p.relative_to(ROOT)),"sha256":original_sha,"bytes":len(blob),"encoding":enc,
+    "header_source_row":head_idx+1,"source_data_rows":len(allrows)-head_idx-1,
+    "target_2017_2024_rows":0,"target_monthly_rows":0,"target_numeric":0,
+    "row_width_exceptions":0,"source_month_labels":{},"original_marker_examples":{},
+    "excluded_reason":"TARGET_END_MONTH_WORKERS_COLUMN_NOT_PRESENT",
+    "column_names":columns})
+   continue
   pos={name:columns.index(name) for name in HEAD+[INDICATOR]}
   info={"path":str(p.relative_to(ROOT)),"sha256":original_sha,"bytes":len(blob),
     "encoding":enc,"header_source_row":head_idx+1,"source_data_rows":0,
