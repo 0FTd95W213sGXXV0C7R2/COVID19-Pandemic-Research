@@ -2050,3 +2050,7 @@ QA PASS全項目を正式採用扱いとするユーザー指示を[運用規程
 
 ### 2026-12-13T09:33:09.082+09:00 Codex execution contract revision 2
 49件中43未実行・6部分照合・新規PASS0の報告を受け、[英語実行契約](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/8c743a08ccd830e512d2730c65b79d0968c1a09f/management/CODEX_BATCH_REQUEST_20261213.md)へ変更。旧版の項目別要求は維持。公表元別パケット、実作業証拠を受入条件とし、NOT_RUNを成果に計上しない。PR #22継続、逐次保存、障害時は他項目へ進む。分析なし。
+
+### Issue #21 Codex 研究QA中間結果（2026-12-13 01:35 JST）
+
+比較元 `6a530acac7988d2d6172ed1d657223b9328211a5`。新規公式原本4件を取得して独立HTTP SHA-256照合。6項目で部分QA、43項目の追加取得・照合は未実行。49件のHOLD提案と既存PASS18を維持。[中間結果・再現手順・残件](CODEX_BATCH_RESULTS_20261213.md)。
