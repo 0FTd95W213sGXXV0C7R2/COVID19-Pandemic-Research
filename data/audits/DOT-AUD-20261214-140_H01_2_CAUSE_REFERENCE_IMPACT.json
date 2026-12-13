@@ -1,0 +1,400 @@
+{
+  "id": "DOT-AUD-20261214-140",
+  "started_jst": "2026-12-14T02:30:00+09:00",
+  "finished_jst": "2026-12-14T02:31:37.784+09:00",
+  "checked_commit": "716fa5f67e42159100d66dd438da2580c2f83020",
+  "issue": "DOT-H01-2-CAUSE-REF-01",
+  "prior_definition_audit": "data/audits/DOT-AUD-20261214-139_H01_2_CAUSE_DEFINITION_RESULT.json",
+  "scope": "DOT139で差が確認された3分類について、保存候補が公式の公表済み簡単分類を転記したのか、汎用ICD範囲の再分類で作られたのかを調べた影響範囲確認。値の再監査や時系列の同義性判定ではない。",
+  "controls": {
+    "national": {
+      "status": "EXACT_REPLAY_WITHOUT_GENERAL_CLASSIFIER",
+      "source_url": "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040316506",
+      "extractor": {
+        "path": "scripts/h01_extract_cause_513_original_20261207.py",
+        "blob": "6727f106901348c35f0cfcf83d40c9a67d2e5f33",
+        "sha256": "f7a24fa09e8dd893777ecc27b47227cc33dbcb44dbf08829818ee08904c97390"
+      },
+      "raw": {
+        "path": "data/raw/mortality/h01/h01_estat_513_2024_statInfId_000040316506_original.csv",
+        "blob": "3221dae721e8d5082b2a02fde88c60bbc3a3e030",
+        "sha256": "a0185a550d27e9e170d33b8acd1c81f6c27a10f5800217b9b03d72567739ebf2"
+      },
+      "output": {
+        "path": "data/curated/public_source_transcriptions/h01_estat_2024_table_5_13_cause_sex_2017_2024_source_cells_20261207.csv",
+        "blob": "5eb89edb17a8f850fec80dac45a68437686610b3",
+        "sha256": "d1fc54efe1b5b70d27cda1bf1deaf8ed082d1ec1cc37bc19b5ad9f8bebe6cb38"
+      },
+      "method": "固定されたソースと抽出器を一時ディレクトリに置き、Python標準ライブラリのみで再演。保存済み候補CSVとcmpでバイト一致、独立SHA-256一致。一般分類のPDFは入力しない。死因コードとラベルは公式CSVから読み、死亡数（人）と公表粗死亡率（人口10万対）を維持。",
+      "archive_observations_unchanged": 3336,
+      "focused_rows": {
+        "10000": 24,
+        "02100": 24,
+        "09200": 24
+      },
+      "labels": {
+        "10000": "呼吸器系の疾患",
+        "02100": "悪性新生物＜腫瘍＞",
+        "09200": "心疾患（高血圧性を除く）"
+      },
+      "coverage": {
+        "unit": "候補行の生成経路",
+        "N": 72,
+        "k": 72,
+        "sampling": "固定3分類×2017–2024暦年×男女計・男性・女性（対象内全数）",
+        "match": 72,
+        "mismatch": 0,
+        "indeterminate": 0
+      },
+      "not_new_official_value_matches": true
+    },
+    "prefectural_monthly": {
+      "source_url": "https://www.e-stat.go.jp/dbview?sid=0003412077",
+      "status": "PUBLISHED_CAUSE_CODE_FILTER",
+      "code": "10000",
+      "definition": "全年齢・男女別、全国ではなく47都道府県、年計と1–12月の公表死亡数（人）。版2026-11-30、観測2017–2024とは別。",
+      "coverage": {
+        "unit": "APIメタデータの応答",
+        "N": 16,
+        "k": 16,
+        "sampling": "保存済み該当8年×男女の全応答",
+        "match": 16,
+        "mismatch": 0,
+        "indeterminate": 0
+      },
+      "readbacks": [
+        {
+          "year": 2017,
+          "path": "data/raw/research/R523_H01_2_2017_10000_SEX.json",
+          "blob": "7802b87de2db1649b54090e99fba2b4b71adba80",
+          "records": [
+            {
+              "id": "0003412077",
+              "publication": "2026-11-30",
+              "code": "10000",
+              "label": "10000_呼吸器系の疾患",
+              "unit": "人",
+              "request": 10000,
+              "year": "2017"
+            },
+            {
+              "id": "0003412077",
+              "publication": "2026-11-30",
+              "code": "10000",
+              "label": "10000_呼吸器系の疾患",
+              "unit": "人",
+              "request": 10000,
+              "year": "2017"
+            }
+          ]
+        },
+        {
+          "year": 2018,
+          "path": "data/raw/research/R524_H01_2_2018_10000_SEX.json",
+          "blob": "a3e981b1fb4407d95003a062815568cd405023f1",
+          "records": [
+            {
+              "id": "0003412077",
+              "publication": "2026-11-30",
+              "code": "10000",
+              "label": "10000_呼吸器系の疾患",
+              "unit": "人",
+              "request": 10000,
+              "year": "2018"
+            },
+            {
+              "id": "0003412077",
+              "publication": "2026-11-30",
+              "code": "10000",
+              "label": "10000_呼吸器系の疾患",
+              "unit": "人",
+              "request": 10000,
+              "year": "2018"
+            }
+          ]
+        },
+        {
+          "year": 2019,
+          "path": "data/raw/research/R521_H01_2_2019_10000_SEX.json",
+          "blob": "ae756d138ac09a9fc82e285c6b61452b604ac84b",
+          "records": [
+            {
+              "id": "0003412077",
+              "publication": "2026-11-30",
+              "code": "10000",
+              "label": "10000_呼吸器系の疾患",
+              "unit": "人",
+              "request": 10000,
+              "year": "2019"
+            },
+            {
+              "id": "0003412077",
+              "publication": "2026-11-30",
+              "code": "10000",
+              "label": "10000_呼吸器系の疾患",
+              "unit": "人",
+              "request": 10000,
+              "year": "2019"
+            }
+          ]
+        },
+        {
+          "year": 2020,
+          "path": "data/raw/research/R520_H01_2_2020_10000_SEX.json",
+          "blob": "e7e6696d8c1cb01fcc1cfbf1aded941f3595a84d",
+          "records": [
+            {
+              "id": "0003412077",
+              "publication": "2026-11-30",
+              "code": "10000",
+              "label": "10000_呼吸器系の疾患",
+              "unit": "人",
+              "request": 10000,
+              "year": "2020"
+            },
+            {
+              "id": "0003412077",
+              "publication": "2026-11-30",
+              "code": "10000",
+              "label": "10000_呼吸器系の疾患",
+              "unit": "人",
+              "request": 10000,
+              "year": "2020"
+            }
+          ]
+        },
+        {
+          "year": 2021,
+          "path": "data/raw/research/R519_H01_2_2021_10000_SEX.json",
+          "blob": "b64a6092fc8a4a6e8b6ff523e13d7f4f897e2cb0",
+          "records": [
+            {
+              "id": "0003412077",
+              "publication": "2026-11-30",
+              "code": "10000",
+              "label": "10000_呼吸器系の疾患",
+              "unit": "人",
+              "request": 10000,
+              "year": "2021"
+            },
+            {
+              "id": "0003412077",
+              "publication": "2026-11-30",
+              "code": "10000",
+              "label": "10000_呼吸器系の疾患",
+              "unit": "人",
+              "request": 10000,
+              "year": "2021"
+            }
+          ]
+        },
+        {
+          "year": 2022,
+          "path": "data/raw/research/R517_H01_2_2022_10000_SEX.json",
+          "blob": "3ea972c8aa2f1cd37d1b546f911b3bffad784d58",
+          "records": [
+            {
+              "id": "0003412077",
+              "publication": "2026-11-30",
+              "code": "10000",
+              "label": "10000_呼吸器系の疾患",
+              "unit": "人",
+              "request": 10000,
+              "year": "2022"
+            },
+            {
+              "id": "0003412077",
+              "publication": "2026-11-30",
+              "code": "10000",
+              "label": "10000_呼吸器系の疾患",
+              "unit": "人",
+              "request": 10000,
+              "year": "2022"
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "path": "data/raw/research/R516_H01_2_2023_10000_SEX.json",
+          "blob": "a821559740383e55250328cfbc0f099a148fd03a",
+          "records": [
+            {
+              "id": "0003412077",
+              "publication": "2026-11-30",
+              "code": "10000",
+              "label": "10000_呼吸器系の疾患",
+              "unit": "人",
+              "request": 10000,
+              "year": "2023"
+            },
+            {
+              "id": "0003412077",
+              "publication": "2026-11-30",
+              "code": "10000",
+              "label": "10000_呼吸器系の疾患",
+              "unit": "人",
+              "request": 10000,
+              "year": "2023"
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "path": "data/raw/research/R515_H01_2_2024_10000_SEX.json",
+          "blob": "5248723917b9518060dab12094c9470fd1305186",
+          "records": [
+            {
+              "id": "0003412077",
+              "publication": "2026-11-30",
+              "code": "10000",
+              "label": "10000_呼吸器系の疾患",
+              "unit": "人",
+              "request": 10000,
+              "year": "2024"
+            },
+            {
+              "id": "0003412077",
+              "publication": "2026-11-30",
+              "code": "10000",
+              "label": "10000_呼吸器系の疾患",
+              "unit": "人",
+              "request": 10000,
+              "year": "2024"
+            }
+          ]
+        }
+      ],
+      "excluded_codes": [
+        "02100",
+        "09200"
+      ],
+      "not_raw_api_byte_validation": true
+    },
+    "prefectural_annual": {
+      "status": "SOURCE_LINEAGE_READBACK_NOT_REPLAYED",
+      "outputs": [
+        {
+          "path": "data/provisional/source_first/r407_h01_2_2017.csv",
+          "blob": "3e0e19c94f3a38913d2d38697f3eaca6fbff5d27",
+          "header": "year,prefecture_code,cause_code,sex,numeric_value,raw_cp932_hex,source_row,source_column"
+        },
+        {
+          "path": "data/provisional/source_first/r407_h01_2_2018.csv",
+          "blob": "79f80bd9619e51030cf6827082518de765667c3b",
+          "header": "year,prefecture_code,cause_code,sex,numeric_value,raw_cp932_hex,source_row,source_column"
+        },
+        {
+          "path": "data/provisional/source_first/r407_h01_2_2023.csv",
+          "blob": "f2206f431ddff601506192a7c56985a294d93e8b",
+          "header": "year,prefecture_code,cause_code,sex,numeric_value,raw_cp932_hex,source_row,source_column"
+        },
+        {
+          "path": "data/provisional/source_first/r407_h01_2_2024.csv",
+          "blob": "9257926f85475dd945638f9ecd0830f283fdcf16",
+          "header": "year,prefecture_code,cause_code,sex,numeric_value,raw_cp932_hex,source_row,source_column"
+        },
+        {
+          "path": "data/provisional/source_first/r409_h01_2_2019.csv",
+          "blob": "bce20f6089ef9792c4bb711ae07fc1fc47189886",
+          "header": "year,prefecture,cause,sex,source_row,source_column,raw_value,source_blob"
+        },
+        {
+          "path": "data/provisional/source_first/r409_h01_2_2020.csv",
+          "blob": "16361c45599201f6d89bde9901fa90ebd22b7f5c",
+          "header": "year,prefecture,cause,sex,source_row,source_column,raw_value,source_blob"
+        },
+        {
+          "path": "data/provisional/source_first/r409_h01_2_2021.csv",
+          "blob": "5945f13d2880369454c9be3c05c5c6cb5ff853b2",
+          "header": "year,prefecture,cause,sex,source_row,source_column,raw_value,source_blob"
+        },
+        {
+          "path": "data/provisional/source_first/r409_h01_2_2022.csv",
+          "blob": "6b92ca59f2971c55f6a8dddb2578e18a317ecbb5",
+          "header": "year,prefecture,cause,sex,source_row,source_column,raw_value,source_blob"
+        }
+      ],
+      "evidence": [
+        "data/audits/R407_H01_2_REGIONAL_NORMALIZATION.json",
+        "data/audits/R407_H01_2_REGIONAL_FULL_CELL_QA.json",
+        "data/audits/R409_H01_2_REGIONAL_ANNUAL_COMPLETION.json"
+      ],
+      "limit": "8出力のヘッダーと公式原表の行列を保持する記録を確認。当該変換の実装・他の候補・分析側の再実行はしておらず、別経路での使用は否定できない。"
+    }
+  },
+  "static_paths": [
+    {
+      "path": "scripts/acquire_h01_cause_of_death_table513_20261207.py",
+      "blob": "c44e8160201bdc4e7b3ce22a382142ae26301763"
+    },
+    {
+      "path": "scripts/acquire_h01_healthy_life_expectancy_20261207.py",
+      "blob": "f8c53f543fbbfb62da373fcd6ae8b6ce57e30d17"
+    },
+    {
+      "path": "scripts/audit_h01_12_who_ghe.py",
+      "blob": "83cc74d6093ae1b1b3c39109c03a285875282951"
+    },
+    {
+      "path": "scripts/h01_estat_confirmed_allcause_96month_source_audit.py",
+      "blob": "2ae33a2cf9996cabdb2942ed31b8571aea9f61c7"
+    },
+    {
+      "path": "scripts/h01_estat_official_csv_probe.py",
+      "blob": "a3d80979cc452934997d44d2b385d7ed486d3c15"
+    },
+    {
+      "path": "scripts/h01_extract_cause_513_original_20261207.py",
+      "blob": "6727f106901348c35f0cfcf83d40c9a67d2e5f33"
+    },
+    {
+      "path": "scripts/h01_healthy_life_prefecture_280_independent_check_20261207.py",
+      "blob": "fd3b5ec4912dcc1cde290e3b191ff0eb24dda80f"
+    },
+    {
+      "path": "scripts/h01_healthy_life_prefecture_layout_probe_20261207.py",
+      "blob": "f14f33d939841f3547eb702132afec04075dc137"
+    },
+    {
+      "path": "scripts/research_management/check_h01_2_osaka_c11_2019_2022.py",
+      "blob": "f49e8eaca4635dd323b56c12a4caeee4832210e2"
+    },
+    {
+      "path": "scripts/research_management/dot133_h01_2_age_to_all_age.py",
+      "blob": "1a2e50e82ef71698c002ef0b2f0828040c0faebb"
+    },
+    {
+      "path": "scripts/research_management/dot136_h01_2_2018_hokkaido_csv_api.py",
+      "blob": "990b236f447c474c740f5594cc4914c51b8206a1"
+    },
+    {
+      "path": "scripts/research_management/dot137_h01_2_2017_cause_revision.py",
+      "blob": "ff1801b8ae7092eee2ad04b5000adb928dd100f4"
+    },
+    {
+      "path": "scripts/research_management/dot138_h01_2_2017_mie_cause_month.py",
+      "blob": "bed1e964e6b74954d231ce4fd545ff47b6bd56ee"
+    },
+    {
+      "path": "scripts/research_management/verify_h01_2_2021_all_cause.py",
+      "blob": "3ad942401e597eb0f5fccb1a0e965f14393c4722"
+    },
+    {
+      "path": "scripts/research_management/verify_h01_2_2022_all_cause.py",
+      "blob": "aa78b2c0e9cd0031301f1b495c4a2be868362038"
+    },
+    {
+      "path": "scripts/research_management/verify_h01_2_osaka_2019_2020_cause_pdf.py",
+      "blob": "82d102e0151cbc7fb0ee40294ff2b610885bc07f"
+    },
+    {
+      "path": "scripts/research_management/verify_h01_2_osaka_2021_2022_cause_pdf.py",
+      "blob": "3caebb8abd1e8a9e781533754b5f804aeb125a0b"
+    }
+  ],
+  "limits": [
+    "問題の一般分類ファイル名・C97・I52・J99の直参照は確認した16本の関連パスに見当たらなかった。間接利用・別ブランチ・別環境・全候補の不存在の証明ではない。",
+    "DOT139の10分類比較や従来の原値照合とは累積合算しない。研究HOLD・採用・分析・本番は変更しない。",
+    "一般分類表を使う再分類や詳細ICDグループ化を追加するときは対象年の人口動態統計対照表で検証。新たな実使用が特定されるまでは同一候補の再演は不要。"
+  ]
+}
