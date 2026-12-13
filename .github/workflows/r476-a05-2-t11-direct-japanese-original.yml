@@ -1,0 +1,52 @@
+name: R476 A05-2 official 2021 2024 Table11 Japanese and total source QA
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - scripts/research_management/r476_a05_2_table11_japanese_original_audit.py
+      - .github/workflows/r476-a05-2-t11-direct-japanese-original.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r476-a05-t11-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source-original-table11:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original XLSX reader
+        run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - name: Parse archived Table11 original worksheets; independently compare R264 and R475
+        run: |
+          set -euo pipefail
+          python scripts/research_management/r476_a05_2_table11_japanese_original_audit.py
+      - name: Commit original-cell results and check remote bytes independently
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/provisional/R476_A05_2_2021_2024_T11_TOTAL_JAPANESE_SOURCE_CELLS.csv
+          git add data/audits/R476_A05_2_2021_2024_T11_DIRECT_XLSX_JAPANESE_TOTAL_QA.json
+          git commit -m 'R476: preserve 2021 and 2024 first-party Table11 Japanese and total original cells'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
+          git fetch origin research/acquisition-qa-r142
+          for f in \
+            data/provisional/R476_A05_2_2021_2024_T11_TOTAL_JAPANESE_SOURCE_CELLS.csv \
+            data/audits/R476_A05_2_2021_2024_T11_DIRECT_XLSX_JAPANESE_TOTAL_QA.json; do
+            local_sha="$(sha256sum "$f" | cut -d' ' -f1)"
+            remote_sha="$(git show "origin/research/acquisition-qa-r142:$f" | sha256sum | cut -d' ' -f1)"
+            test "$local_sha" = "$remote_sha"
+            echo "REMOTE_SHA256_PASS $f $local_sha"
+          done
