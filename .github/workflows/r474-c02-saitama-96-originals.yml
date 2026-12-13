@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install --disable-pip-version-check beautifulsoup4 openpyxl
+      - run: python -m pip install --disable-pip-version-check beautifulsoup4 openpyxl xlrd==2.0.2
       - name: Acquire 96 first-party prefectural publication pages and 192 monthly original XLSX tables
         run: python scripts/research_management/r474_c02_15_saitama_96month_source_extract.py
       - name: Save actual source bytes, bounded cells, SHA and failures; GitHub independent remote byte audit
