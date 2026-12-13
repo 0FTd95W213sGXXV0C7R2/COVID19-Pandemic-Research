@@ -2046,3 +2046,7 @@ QA PASS全項目を正式採用扱いとするユーザー指示を[運用規程
 ### 2026-12-13T09:31:13.084+09:00（Dot／DOT-AUD-20261213-108）
 - 開始HEAD `8cddd93ecba72491481ceb44eca82e7cd17c5367`。福島の8/12発出・8/26延長・9/20後継3/3を公式記録で確認、地方83→86。国指定原本の別日付や個別施設の運用を推定せず、検査枠別の期限を分離。[公式原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/475985567b6774d5406999b988850348a20ea677/data/audits/DOT-AUD-20261213-108_P01_FUKUSHIMA_AUG_RESULT.json)。研究指標・本番・課金に変更なし。
 - 次回：新規JPSRE障害を優先。安定時は、すでに確認した福島9/20移行を反復せず、福島12/16医療ひっ迫警報と宮崎12/9後継などを既監査範囲と突合後に事前固定。
+
+
+### 2026-12-13T09:33:09.082+09:00 Codex execution contract revision 2
+49件中43未実行・6部分照合・新規PASS0の報告を受け、[英語実行契約](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/8c743a08ccd830e512d2730c65b79d0968c1a09f/management/CODEX_BATCH_REQUEST_20261213.md)へ変更。旧版の項目別要求は維持。公表元別パケット、実作業証拠を受入条件とし、NOT_RUNを成果に計上しない。PR #22継続、逐次保存、障害時は他項目へ進む。分析なし。
