@@ -6,7 +6,7 @@ formal QA PASS from a bounded monthly subset. Exact first-party binary bytes,
 source coordinates, independent text extraction and full Git readback required.
 """
 from __future__ import annotations
-import hashlib, json, re, time, urllib.request
+import hashlib, json, re, time, urllib.request, unicodedata
 from collections import Counter, defaultdict
 from datetime import datetime
 from html.parser import HTMLParser
@@ -98,7 +98,7 @@ def inspect(data,year,month):
     doc=fitz.open(stream=data,filetype="pdf")
     try:
         assert not doc.is_encrypted
-        first=doc[0].get_text("text")
+        first=unicodedata.normalize("NFKC",doc[0].get_text("text"))
         # Detect both year and publication month before interpreting values.
         year_ok=(str(year) in first)
         month_ok=bool(re.search(rf"(?<!\d)0?{month}\s*月分",first))
