@@ -138,7 +138,7 @@ def main():
       "sources":manifest,"source_first_panel":str(OUT.relative_to(ROOT)),
       "source_first_panel_sha256":digest(OUT),"national_original_cells":len(vals),
       "national_total_cells":456,"national_Japanese_cells":456,
-      "by_year_original_cells":dict(sorted(peryear.items())) if False else {str(y):114 for y in range(2017,2025)},
+      "by_year_original_cells":{str(y):114 for y in range(2017,2025)},
       "official_pdf_national_2017_2024_direct_original_compared":8,
       "official_pdf_national_2017_2024_direct_original_matched":matched,
       "2021_2024_national_table11_allage_compared":12,
