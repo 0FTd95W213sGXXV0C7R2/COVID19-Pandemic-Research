@@ -1,0 +1,56 @@
+name: R462 original 2018-2019 LFS industry-table balance comparison
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - scripts/research_management/r462_c02_15_2018_2019_industry_balance.py
+      - .github/workflows/r462-c02-15-industry-balance.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r462-lfs-originals-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check-source-values:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check pymupdf==1.26.7
+      - name: Disambiguate original 就業者 vs 雇用者 industry tables using published totals
+        run: |
+          set -euo pipefail
+          python scripts/research_management/r462_c02_15_2018_2019_industry_balance.py
+      - name: Commit independent source comparison and verify GitHub remote bytes
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/audits/R462_C02_15_2018_2019_EMPLOYED_INDUSTRY_BALANCE_DIRECT_QA.json
+          git commit -m 'R462 2018-2019 employment industries independently verified against retained as-issued original PDFs'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
+          git fetch origin research/acquisition-qa-r142
+          python - <<'PY'
+          import json,hashlib,subprocess
+          from pathlib import Path
+          p="data/audits/R462_C02_15_2018_2019_EMPLOYED_INDUSTRY_BALANCE_DIRECT_QA.json"
+          a=json.loads(Path(p).read_text(encoding="utf-8"))
+          for s in a["originals"]:
+              raw=subprocess.check_output(["git","show","origin/research/acquisition-qa-r142:"+s["original_path"]])
+              assert hashlib.sha256(raw).hexdigest()==s["original_sha256"]
+          remote=subprocess.check_output(["git","show","origin/research/acquisition-qa-r142:"+p])
+          assert hashlib.sha256(remote).digest()==hashlib.sha256(Path(p).read_bytes()).digest()
+          assert a["new_comparison_count"]==48 and not a["errors"]
+          print("R462 remote originals SHA verified:",len(a["originals"]))
+          print("R462 new independent original-value coordinates:",a["new_comparison_count"])
+          PY
