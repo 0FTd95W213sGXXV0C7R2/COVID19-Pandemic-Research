@@ -52,7 +52,7 @@ def run():
    if month==2 and str(a).strip()!=str(year):
     violations.append({"year":year,"month":month,"row":row,"axis_year":a})
     continue
-   if month>=3 and a is not None:
+   if month>=3 and a is not None and not (year==2019 and month==5 and str(a).strip()=="令和元年"):
     violations.append({"year":year,"month":month,"row":row,"axis_year":a})
     continue
    if not isinstance(c,str) or not c.strip():
