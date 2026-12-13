@@ -2083,3 +2083,10 @@ QA PASS全項目を正式採用扱いとするユーザー指示を[運用規程
 - PDF取得はGitHub Actions [#49049926706](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49049926706)成功。HTTP実原本157503 bytes、SHA-256 8f583e403853b070b71468bfb19b14ca8eb3a4c66b913f4db6cd1ee5e36414c8。GitHub保存・独立リモート読戻し成功。証拠：data/raw/research/r443/stat_go_jp_2022_3sankou.pdf／data/audits/R443_OFFICIAL_PDF_SOURCE_RECEIPT.json／data/audits/R443_C02_4_OFFICIAL_2022_REFERENCE_30CELL_COMPARE.json。
 - QA台帳C02-4にR443原本SHAと30件照合を紐付け、109項目HOLD判定に変更なし。[次回作業](NEXT_ACTIONS_109.md)更新：C02-4は新旧原表値を混同せず、残る実際の研究要求範囲の地域・性別・属性・正規化／版統一および七条件へ移る。既存288座標の再取得・既解明12差の反復は禁止。A03-4は引き続き2016・2019・2022年3年ごとの対象と分母QAを進める。分析・論文執筆なし。
 - 記録JST=2026-12-13T10:15:03.138+09:00。正式PASS18/HOLD91、正式採用18、増分PASS0。Codex PR #22は変更していない。
+
+
+### 2026-12-13T10:22:53.126+09:00（ChatGPT／R444–R447・公式原表男女×年齢／検診地域原本の追加QA）
+- **取得成果**：C02-4公式表0003024374、全国2017Q1–2024Q4×男女3×休業理由9＝861原表行を保存（R152既存男女計288/288一致、新規男女別573、未収録3は未補完）。R446で男女合算285/285と理由階層189/189がいずれも公表単位±1万人以内。さらに別表0003024373の全国×男女3×年齢8区分の768原表行を取得し、原表総数96/96一致、年齢内訳672行を追加（「うち在学中」は15–24歳の内数）。原典：[R444](../data/audits/R444_C02_4_SEX_CLASSIFICATION_MISSING_CELL_AUDIT.json)、[R446](../data/audits/R446_C02_4_SEX_REASON_ARITHMETIC_20261213.json)、[R447](../data/audits/R447_C02_4_AGE_SEX_CROSS_TABLE_768_ORIGINAL.json)。
+- **A03-4**：2016・2019・2022国民生活基礎調査健康票の3公式表で、胃がん・40–44歳・男女計・69地域（全国47県21大都市再掲）×受診人数／同年齢人口の6応答を保存。414原表行、数値410、2016年熊本県と熊本市は公式未調査の「…」4セル。率未計算、非調査年は補完しない。[R445](../data/audits/R445_A03_4_TRIENNIAL_414_ORIGINAL_REGION_CELLS.json)。都市は都道府県の内数。
+- [109項目QA JSON](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)へ証拠参照と限定条件の照合結果を反映し、[主CSV109項目](../data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv)の該当行と[NEXT_ACTIONS_109](NEXT_ACTIONS_109.md)を更新した。GitHub保存・読戻し成功。JPSRE報告SHAとGitHub Blob SHAを記載し、独立HTTP転送バイトSHAと取り違えない。
+- **次タスク**：A03-4の胃以外4検診、適格年齢、性別・各地域・行政分母との分類を同一表コードで拡張。C02-4は全国年齢・理由の重複96を二重計上せず、研究要求の業種別・都道府県別取得候補を公式表から同定・実照合。3未収録をゼロとみなさない。Codex PR #22は未変更。**PASS18/HOLD91、採用18、増分PASS0、分析未実施**。記録JST=2026-12-13T10:22:53.126+09:00。
