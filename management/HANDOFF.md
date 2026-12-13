@@ -2181,3 +2181,9 @@ QA PASS全項目を正式採用扱いとするユーザー指示を[運用規程
 ### 2026-12-13T13:31:28.539+09:00（Dot／DOT-AUD-20261213-116）
 - 開始HEAD `49286c281a7da14c62d78a685a8f5b3681829d28`。長崎3/26・4/20は県感染段階が変わっても、会食の卓4人は引き続き目安。4/26は再確認で新たな効力日ではない。地方99→100。[原典・判定](../data/audits/DOT-AUD-20261213-116_P01_NAGASAKI_SPRING_RESULT.json)、計画 `a6a5ad8a4450fda2428e40285448c3afed3b1312`、原本 `791145398242f280df09c3fa2fec8c96b843b163`、結果SHA-256 `478bcede7122a3af354e22c3880b3fa104971118cf8ca946ed630098dc91c8a7`。
 - 次回：進展可能なJPSRE P0を優先。安定時は長崎5～6月の別区画に固定し、卓人数の一般案内からの変更時点を新規一次資料で検査。確認済み3日を再取得せず、採否・分析・本番は変更なし。
+
+
+### 2026-12-13T13:39:19.625+09:00 JST／研究ChatGPT R469–R474地域別C02-15実証
+- [R469](../data/audits/R469_C02_15_NATIONAL_REGIONAL_MLS_PUBLICATION_SCOPE_GATE.json)：厚労省の全国/地方調査方法公表元4件を直接取得、原HTTP原本SHA/ Git遠隔読戻し保存。R470/R471の中央Webページセクションパーサーは失敗、0件を原典不存在としない。[R472](../data/audits/R472_C02_15_SAITAMA_PREFECTURAL_2017_2024_96_MONTH_OFFICIAL_INDEX.json)：埼玉県2017–2024年**96/96月**の公式月報掲載先を公式HTMLから照合、取得漏れ0、原HTML SHA/Git読戻し。[R473](../data/audits/R473_C02_15_SAITAMA_2024DEC_INDEPENDENT_PREF_MLS_XLSX_TABLE_QA.json)：2024年12月の県別産業×事業所規模5人以上/30人以上公式原本XLSX2件＋掲載元HTML、原HTTP SHA/Git遠隔読み戻し、原セル座標保存。[Git Actions](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49067463308)成功。地域の推計常用労働者数を全国本月末労働者数と根拠なく同一視しない。
+- R474埼玉県96月×2規模の月別原Excel全192原本と原値座標の一括抽出スクリプト/Actionsを追加。完了条件は96月/192原本/全原バイトSHA/ Git遠隔読み戻し、欠損記号の保持。異なる年の表レイアウト差で途中失敗なら証拠と対象月を保全、原表起点で修正し再検証。埼玉県以外46県は本バッチの対象外。
+- 正式C02-15 HOLD、全109項目PASS20/HOLD89、分析NOT_RUN。次は地域版全47県の掲載軸と非公表交差の現地原本を指定し、研究要求が実際に取得可能な全軸を独立検証する。Codex PR#22とDot担当領域に変更なし。
