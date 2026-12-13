@@ -2222,3 +2222,7 @@ QA PASS全項目を正式採用扱いとするユーザー指示を[運用規程
 - R493公式表5-9 v19逐次784/784、固有784、ページ範囲連続。v20 job 548238d0abd5f60db3713eaa0872aec9619afee6b1c12290bdd64f58d361a164 は100/784 save_failed、v19並列は同時接続制限。再取得不要、サーバ完全性認定とは別。
 - [R495](../data/audits/R495_H01_2_PREFECTURE_COUNTS_RATES_CORRECTED.json) 既存死亡数188/188、死亡率355/376。[R499](../data/audits/R499_H01_2_PRE_REVISION_PREFECTURE_RATE_CHECK.json) 補正前人口転記21/21で丸め区間整合、保存読戻し一致。2018年10件は今回公式PDF第2表で再確認。2017/2019の転記は独立再確認未実施、PDF原バイトSHA未検証。376/376は条件付き再現であり正式QAではない。
 - A05-2は時点・国籍・年齢別分母の適用範囲と版証拠、H01-2は死因×年齢×性×地域×月の要求範囲・原典記号・版対応が残る。全死因年次率を死因別全範囲の証拠にしない。PASS昇格なし、分析未実施。次回は不足する死因別座標の取得を優先し、人口PDF原本保存を並行する。
+
+
+### R501–R504 (2026-12-13T14:46:04.134+09:00)
+H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection classification coordinates; R503 2444 bridge coordinates and 1222/1222 monthly/annual matches; R504 846 ICD annual sex-specific coordinates, 141/141 annual matches 2020–22. All audit readbacks verified. Monthly independent comparison for 2020–22 remains unverified; no raw upstream byte independent hash. No formal QA promotion or analysis. Evidence: [R504](../data/audits/R504_H01_2_ICD_ANNUAL_BRIDGE.json), [R503](../data/audits/R503_H01_2_INFECTION_ICD_BRIDGE.json).
