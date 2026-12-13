@@ -2057,3 +2057,8 @@ QA PASS全項目を正式採用扱いとするユーザー指示を[運用規程
 - R440 PR #23：GitHub Actions run 49048628215 SUCCESS。49件のうち20件で自動検証／取得を実行、29件は手動専用（実QA完成ではない）。新規A03-4 3,000座標、C02-4 3,000座標、共に3 APIページ、研究要求範囲の完全性未確定。記録：data/audits/qa_alternative_20261213/summary.json。
 - Run 49048815031 SUCCESS。上記の追加6ページ／6,000座標を再取得せずArtifactから復元、原本とコピーのSHA-256及びGitHub遠隔読戻しを確認。原本：data/raw/research/r440/{A03-4,C02-4}/、監査：data/audits/R440_NEW_ORIGINAL_PAGE_ARCHIVE.json（現在PR #23専用ブランチ）。
 - **引継ぎ**：PR #23の原本・実行成果を審査し研究ブランチへ統合（Codex PR #22との重複排除）、A03-4/C02-4の残り公式ページは要求範囲を先に絞って不足のみ取得。C05-8は同一定義の全国全県値の出典が見つからない限りHOLD。49件全てにmanualがあるが完了計上しない。PASS18/HOLD91、分析・論文執筆未実施。日時JST=2026-12-13T10:02:13.120+09:00。
+
+
+### 2026-12-13T10:02:46.422+09:00（Dot／DOT-AUD-20261213-109）
+- 開始HEAD `63b5dbd77d71cb8055b03cb193f8b9a14903de0b`、保存前にR439/R440の並行更新を読戻し保持。宮崎12/9・12/27、福島12/16の3/3、地方86→89。PDF抽出層の見出し誤読再現2件を既存問題へ追記。[原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/68aae30e704b27f7f4cbfe7b1627cc34643bbe7f/data/audits/DOT-AUD-20261213-109_P01_WINTER_ALERTS_RESULT.json)。分析・HOLD・JPSRE本番変更なし。
+- 次回：JPSREの新規または対応可能なP0を優先。安定時は宮崎の1月の延長決定・2/8後継、又は福島2/6基本対策と3/13切替の未監査要請。既確認の終期自体は二重に加算しない。

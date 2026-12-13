@@ -906,3 +906,7 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 
 ### 2026-12-13T09:01:16.665+09:00（Dot／DOT-P01-MIYAZAKI-SEP-PDF-LAYER-01、READY_FOR_VALIDATION）
 - 県第52回資料2 PDF p.1はレイアウト抽出に「へ移行」と「を延長！」が併存するが、描画・本文・会議日時を突合すると9/21に旧宣言終了、9/22に医療緊急警報へ移行。「延長」として符号化すると政策段階を誤結合する。原本読戻しSHA一致。抽出層に語が残る編集経緯は不明、描画・本文で区別し研究側の派生系列確認待ち。既存の年次表記問題とは別。[公式原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/555285dce2b90774f3c511c31c22fd2e7dfa3216/data/audits/DOT-AUD-20261213-107_P01_AUTUMN_LOCAL_RESULT.json)。
+
+
+### 2026-12-13T10:02:46.422+09:00（Dot／DOT-P01-MIYAZAKI-SEP-PDF-LAYER-01 続報、READY_FOR_VALIDATION）
+- 第54回12/9と第55回12/27資料2の各p.1でも「を発令！」と「を延長！」が抽出結果に併存。両PDFの描画は発令のみ、本文・同日会議でも新段階の発令を確認。派生候補では発令に固定し、文字層のみを根拠に延長と扱わない。PDFは直接取得のSHA、会議HTMLは読戻し確認済み。編集経緯不明、研究派生系列の受入確認待ち。[原典・判定・SHA-256](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/68aae30e704b27f7f4cbfe7b1627cc34643bbe7f/data/audits/DOT-AUD-20261213-109_P01_WINTER_ALERTS_RESULT.json)。
