@@ -1,0 +1,59 @@
+name: R469 independently archive official national-vs-prefectural MLS scope methodology
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - scripts/research_management/r469_c02_15_national_regional_official_scope.py
+      - .github/workflows/r469-c02-15-mls-regional-scope.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r469-mls-scope-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original-scope:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check beautifulsoup4 pymupdf==1.26.7
+      - run: python scripts/research_management/r469_c02_15_national_regional_official_scope.py
+      - name: Save raw first-party methodology documents and Git byte checks
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/audits/R469_C02_15_NATIONAL_REGIONAL_MLS_PUBLICATION_SCOPE_GATE.json
+          git add -f data/raw/research/r469_c02_15_mls_scope/*
+          git commit -m 'R469 archive national and prefectural MLS publication scope primary documents'
+          pushed=0
+          for attempt in $(seq 1 20); do
+            git fetch origin research/acquisition-qa-r142
+            git rebase origin/research/acquisition-qa-r142
+            if git push origin HEAD:research/acquisition-qa-r142; then pushed=1; break; fi
+            sleep 2
+          done
+          test "$pushed" -eq 1
+          git fetch origin research/acquisition-qa-r142
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess,hashlib,json
+          p='data/audits/R469_C02_15_NATIONAL_REGIONAL_MLS_PUBLICATION_SCOPE_GATE.json'
+          obj=json.loads(Path(p).read_text(encoding='utf-8'))
+          for s in obj['sources']:
+              raw=subprocess.check_output(['git','show','origin/research/acquisition-qa-r142:'+s['original_path']])
+              assert hashlib.sha256(raw).hexdigest()==s['sha256']
+          raw=subprocess.check_output(['git','show','origin/research/acquisition-qa-r142:'+p])
+          assert hashlib.sha256(raw).digest()==hashlib.sha256(Path(p).read_bytes()).digest()
+          assert not obj['errors'] and len(obj['sources'])==4
+          print('R469 four first-party scope sources original SHA and Git remote readback verified')
+          PY
