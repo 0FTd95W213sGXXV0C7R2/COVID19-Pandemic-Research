@@ -149,7 +149,7 @@ def main():
   "source_original_sha256":source_shas,
   "source_original_panel_manifests":panels,
   "mismatches":errors,
-  "independent_validation_method":"R480 separately opens the XLSX source (read-only), dereferences precommitted source sheet/cell on each sample; samples planned before original-source-value checks",
+  "independent_validation_method":"R480 separately opens the XLSX source (read-only), dereferences previously specified source sheet/cell on each sample; samples planned before original-source-value checks",
   "design_confidence":"For each stratum separately: at least 95% chance to detect >=1% erroneous source cells if present, no replacement. Does not guarantee absence of all errors.",
   "result":"BOUNDED_SAMPLE_MATCH" if matched==total_sample else "SAMPLE_MISMATCH_HOLD",
   "formal_qa":"HOLD","formal_adoption":"NOT_ADOPTED","analysis":"NOT_RUN"}
