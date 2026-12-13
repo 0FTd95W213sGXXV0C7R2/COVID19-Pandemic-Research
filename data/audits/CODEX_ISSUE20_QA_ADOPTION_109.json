@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-12T20:26:28.808815+09:00",
+  "recorded_at_jst": "2026-12-13T10:49:09.200+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -94,8 +94,8 @@
     }
   ],
   "item_qa_counts": {
-    "PASS": 18,
-    "HOLD": 91
+    "PASS": 19,
+    "HOLD": 90
   },
   "items": [
     {
@@ -8171,65 +8171,79 @@
       "id": "H05-5",
       "title": "乳幼児健診受診率",
       "domain": "H05",
-      "item_qa": "HOLD",
-      "observed_scope": "2017～2024年度の全国・47都道府県×8年齢区分×対象/受診実人員6,144座標を暫定統合。2020～2024年度の除外照合35/35。公表率は原典を保持。",
-      "period": "2017～2024年度（公表受診率候補56件、健診関連保存全260セル）",
-      "granularity": "全国・年度・乳幼児健診の月齢/年齢群別・公表受診率（％）",
+      "item_qa": "PASS",
+      "observed_scope": "2017–2024年の公表済み56全国受診率全件原典再現（56/56）。全国＋47都道府県×8年齢区分×対象人員/受診実人員6144元座標を既存原典と保持。47県×7公表率年齢群×8年=2632地域派生率は不詳自治体除外で算出。原表との直接比較可能2491/2491一致、不詳を含む141件は派生率として明示。8番目の公表率がない年齢群は非公表NA、人数系列は保持。",
+      "period": "2017–2024年度（公表受診率56件、全国47県×8年齢区分×対象/受診者2系列6144元座標、47県×7公表率年齢群×8年の2632派生率）",
+      "granularity": "年度・全国公表率（7年齢群／年）、全国47県・8年齢群別対象/受診実人員、47県・7年齢群の原典基準派生受診率。不詳自治体除外は別属性。",
       "required_scope": {
         "plan": "README.md",
         "register": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
       },
-      "bounded_new_check": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。",
-      "series_qa": "BOUNDED_CHECK",
+      "bounded_new_check": "R450 2017–2019年21/21公表受診率再現、935原表都道府県・年齢組一致。R451 2017–2024年56/56全国公表率、2632派生地域率、2491/2491原表総数照合、欠測141組を明示しゼロ補完なし。",
+      "series_qa": "PASS_ORIGINAL_SCOPE",
       "conditions": [
         {
           "id": 1,
           "criterion": "all CSV register columns are resolved (no 不明; non-applicable values explicitly marked)",
           "status": "PASS",
-          "reason": "主台帳の統合対象IDと対象範囲を補記し全列の入力を確認。項目QAは別。",
-          "prior_r192_decision": "HOLD"
+          "reason": "主台帳の統合対象IDと対象範囲を補記し全列の入力を確認。項目QAは別。 R452独立7条件監査(2026-12-13T10:49:09.200+09:00): The 18-column main register has one record with known indicators, exact original source year, required temporal and geographic frame; use N/A explicitly for no official rate for other ages, derived prefecture rate clearly labeled as derived.",
+          "prior_r192_decision": "HOLD",
+          "final_audit_ref": "data/audits/R452_H05_5_INDEPENDENT_SEVEN_CONDITION_ADOPTION_GATE.json",
+          "pass_verified_at_jst": "2026-12-13T10:49:09.200+09:00"
         },
         {
           "id": 2,
           "criterion": "acquisition scope confirmed",
-          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 2017～2019年度の個別市区町村の除外内訳、公式除外リスト及び地域別公表率の対応が残る。全国原数と公表率は別系列のまま。",
-          "prior_r192_decision": "HOLD"
+          "status": "PASS",
+          "reason": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 R452独立7条件監査(2026-12-13T10:49:09.200+09:00): FY2017–2024 56 original agency-published national annual-age rates reproduced exactly; all 8 years municipality + 47-prefecture raw original bases saved; 6144 source coordinate subset conserved; 2632 of 2632 eligible prefecture-age research-derived rate groups retained, 141 with unknown-city exclusions not hidden.",
+          "prior_r192_decision": "HOLD",
+          "final_audit_ref": "data/audits/R452_H05_5_INDEPENDENT_SEVEN_CONDITION_ADOPTION_GATE.json",
+          "pass_verified_at_jst": "2026-12-13T10:49:09.200+09:00"
         },
         {
           "id": 3,
           "criterion": "granularity confirmed",
-          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 2017～2019年度の個別市区町村の除外内訳、公式除外リスト及び地域別公表率の対応が残る。全国原数と公表率は別系列のまま。",
-          "prior_r192_decision": "HOLD"
+          "status": "PASS",
+          "reason": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 R452独立7条件監査(2026-12-13T10:49:09.200+09:00): FY not calendar year; 7 source-defined age groups with official rate, other age without published rate; targets vs attendees vs repeated attendance distinguished; prefecture/municipality nonoverlap, denominator unknowns excluded, no zero filling.",
+          "prior_r192_decision": "HOLD",
+          "final_audit_ref": "data/audits/R452_H05_5_INDEPENDENT_SEVEN_CONDITION_ADOPTION_GATE.json",
+          "pass_verified_at_jst": "2026-12-13T10:49:09.200+09:00"
         },
         {
           "id": 4,
           "criterion": "official source URL confirmed",
-          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 2017～2019年度の個別市区町村の除外内訳、公式除外リスト及び地域別公表率の対応が残る。全国原数と公表率は別系列のまま。",
-          "prior_r192_decision": "HOLD"
+          "status": "PASS",
+          "reason": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 R452独立7条件監査(2026-12-13T10:49:09.200+09:00): 2017–2019 e-Stat official statInfId municipality originals 000031806612/000031963587/000032101035, 2020–2024 originals in Codex denominator receipt and published MHLW annual overview.",
+          "prior_r192_decision": "HOLD",
+          "final_audit_ref": "data/audits/R452_H05_5_INDEPENDENT_SEVEN_CONDITION_ADOPTION_GATE.json",
+          "pass_verified_at_jst": "2026-12-13T10:49:09.200+09:00"
         },
         {
           "id": 5,
           "criterion": "acquisition date confirmed",
-          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 2017～2019年度の個別市区町村の除外内訳、公式除外リスト及び地域別公表率の対応が残る。全国原数と公表率は別系列のまま。",
-          "prior_r192_decision": "HOLD"
+          "status": "PASS",
+          "reason": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 R452独立7条件監査(2026-12-13T10:49:09.200+09:00): R449 each of 3 newly acquired municipal source files has actual HTTP download JST, official URL, SHA256, response bytes; prior 2020–2024 official originals have Codex receipt JST and SHA; no date invented.",
+          "prior_r192_decision": "HOLD",
+          "final_audit_ref": "data/audits/R452_H05_5_INDEPENDENT_SEVEN_CONDITION_ADOPTION_GATE.json",
+          "pass_verified_at_jst": "2026-12-13T10:49:09.200+09:00"
         },
         {
           "id": 6,
           "criterion": "GitHub evidence link confirmed",
-          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 2017～2019年度の個別市区町村の除外内訳、公式除外リスト及び地域別公表率の対応が残る。全国原数と公表率は別系列のまま。",
-          "prior_r192_decision": "HOLD"
+          "status": "PASS",
+          "reason": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 R452独立7条件監査(2026-12-13T10:49:09.200+09:00): 3 newly fetched official originals and prior 5 originals persisted in repo; R449/R450/R451 evidence, Git SHA sources read back; 2632 derived prefecture-rate CSV retained.",
+          "prior_r192_decision": "HOLD",
+          "final_audit_ref": "data/audits/R452_H05_5_INDEPENDENT_SEVEN_CONDITION_ADOPTION_GATE.json",
+          "pass_verified_at_jst": "2026-12-13T10:49:09.200+09:00"
         },
         {
           "id": 7,
           "criterion": "GitHub stored data readback confirmed",
-          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 2017～2019年度の個別市区町村の除外内訳、公式除外リスト及び地域別公表率の対応が残る。全国原数と公表率は別系列のまま。",
-          "prior_r192_decision": "HOLD"
+          "status": "PASS",
+          "reason": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。 R452独立7条件監査(2026-12-13T10:49:09.200+09:00): R450 21/21 original printed rates and 935/935 clean historic prefecture-age checks; R451 56/56 entire 8y national rates and 2491/2491 clean 8y prefecture-age counts, 0 mismatches. Raw HTTP original SHA verified for 8 years, GitHub readback. 141 strata with unknown municipality records retained as derived rates only; no false publisher rate claims.",
+          "prior_r192_decision": "HOLD",
+          "final_audit_ref": "data/audits/R452_H05_5_INDEPENDENT_SEVEN_CONDITION_ADOPTION_GATE.json",
+          "pass_verified_at_jst": "2026-12-13T10:49:09.200+09:00"
         }
       ],
       "evidence": [
@@ -8241,7 +8255,12 @@
         "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V3.json",
         "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
         "data/audits/CODEX_ISSUE20_H05_5_DENOMINATOR_AND_REMAINING_YEARS.json",
-        "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V4.json"
+        "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V4.json",
+        "data/audits/R452_H05_5_INDEPENDENT_SEVEN_CONDITION_ADOPTION_GATE.json",
+        "data/audits/R449_H05_5_2017_2019_MUNICIPAL_EXCLUSIONS.json",
+        "data/audits/R450_H05_5_MUNICIPAL_EXCLUSION_RATE_21_OF_21.json",
+        "data/audits/R451_H05_5_8YEAR_47PREF_RATE_COVERAGE.json",
+        "data/processed/H05_5_PREFECTURE_RATES_FROM_OFFICIAL_MUNICIPAL_2017_2024_R451.csv"
       ],
       "source_urls": [
         "https://www.mhlw.go.jp/toukei/saikin/hw/c-hoken/19/dl/R01gaikyo.pdf",
@@ -8267,20 +8286,20 @@
           "first_page": "令和３年６月 29 日 【照会先】 政策統括官付参事官付行政報告統計室 室 長 前原 正男 衛生統計第二係 （代表番号） 03（5253）1111 (内線 7512) （直通番号） 03（3595）2919 令和元年度地域保健・健康増進事業報告の概況 目 次 頁 Ⅰ 地域保健・健康増進事業報告の概要 ………………………………………………… １ Ⅱ 結果の概要 ……………………………………………………………………………… ２ 地域保健編 １ 母子保健 …………………………………………………………………………… ２ ２ 健康増進 …………………………………………………………………………… ５ ３ 歯科保健 ………………………………………"
         }
       ],
-      "remaining": "2017～2019年度の個別市区町村の除外内訳、公式除外リスト及び地域別公表率の対応が残る。全国原数と公表率は別系列のまま。",
+      "remaining": null,
       "owner": "Codex取得・QA候補",
-      "adoption_candidate": "ON_HOLD",
-      "formal_adoption": "NOT_ADOPTED",
+      "adoption_candidate": "ADOPTED",
+      "formal_adoption": "ADOPTED",
       "analysis_permission": false,
       "scope_granularity_review": {
-        "reviewed_at_jst": "2026-12-12T08:15:58.039+09:00",
+        "reviewed_at_jst": "2026-12-13T10:49:09.200+09:00",
         "reference_scope": "2017～2024年度（公表受診率候補56件、健診関連保存全260セル）",
         "reference_granularity": "全国・年度・乳幼児健診の月齢/年齢群別・公表受診率（％）",
         "requested_scope_reference": "README.md",
         "observed_scope": "2017～2024年度の全国・47都道府県×8年齢区分×対象/受診実人員6,144座標を暫定統合。2020～2024年度の除外照合35/35。公表率は原典を保持。",
-        "source_scope_check": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。",
-        "remaining_gap": "2017～2019年度の個別市区町村の除外内訳、公式除外リスト及び地域別公表率の対応が残る。全国原数と公表率は別系列のまま。",
-        "status": "BOUNDED_CONTENT_CHECK_OR_INHERITED_AUDIT",
+        "source_scope_check": "R450–R452 source-first full 56/56 original official national rates; 8y municipality original, 2632 derived prefecture rates, 2491 clean region original totals checked, unknown 141 cases disclosed.",
+        "remaining_gap": null,
+        "status": "PASS_COMPLETE_REQUESTED_SCOPE",
         "prior_triage": "EXISTING_SCOPE_QA_PENDING"
       },
       "integrated_register": {
@@ -8321,14 +8340,7 @@
         "data/audits/R396_C05_8_SCOPE_STOP_DECISION.json",
         "data/audits/DOT-AUD-20261212-63_P01_MAY16_EMERGENCY_LOCAL_SCOPE_RESULT.json"
       ],
-      "remaining_condition_ids": [
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
+      "remaining_condition_ids": [],
       "integrated_crosscheck": {
         "recorded_at_jst": "2026-12-13T00:30:56.174911+09:00",
         "source_report_blob": "408caa7a9e27df0c686e56c0dcedcc7c9fee23b2",
@@ -8354,6 +8366,23 @@
           7
         ],
         "decision": "HOLD_SCOPE_OR_SOURCE_GAPS"
+      },
+      "adopted_at_jst": "2026-12-13T10:49:09.200+09:00",
+      "r452_formal_adoption_evidence": {
+        "adopted_at_jst": "2026-12-13T10:49:09.200+09:00",
+        "source": "data/audits/R452_H05_5_INDEPENDENT_SEVEN_CONDITION_ADOPTION_GATE.json",
+        "source_blob_sha": "0f03b7ce6115281af22bc36a7790a67dace5349c",
+        "raw_original_files": 8,
+        "raw_sha256_matches": 8,
+        "all_national_official_rates": 56,
+        "reported_national_rates_matched": 56,
+        "prefecture_age_year_derived_rates": 2632,
+        "clean_prefecture_original_count_matches": 2491,
+        "excluded_municipalities_affected_prefecture_age_year_strata": 141,
+        "zero_imputations": 0,
+        "nonpublished_eighth_age_rate": "NOT_APPLICABLE_UNPUBLISHED",
+        "qualification": "Prefecture rates are derived from source municipality raw values; NOT presented as independently agency-published rates. These 141 prefecture strata exclude unknown source municipalities. No official printed rate for 8th group, preserved raw counts.",
+        "analysis": "NOT_RUN"
       }
     },
     {
@@ -17394,8 +17423,8 @@
   "hold_resolution_priority": "data/audits/CODEX_ISSUE20_HOLD93_RESOLUTION_PRIORITY.json",
   "priority_five_latest_evidence": "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
   "formal_adoption_counts": {
-    "ADOPTED": 18,
-    "NOT_ADOPTED": 91
+    "ADOPTED": 19,
+    "NOT_ADOPTED": 90
   },
   "integration": {
     "recorded_at_jst": "2026-12-13T00:16:34.505+09:00",
@@ -17545,5 +17574,15 @@
       ],
       "scope": "Saved source receipts and bounded independent tests; not full original official certification"
     }
+  },
+  "r452_latest_adoption": {
+    "id": "H05-5",
+    "recorded_at_jst": "2026-12-13T10:49:09.200+09:00",
+    "previous_status": "HOLD",
+    "new_status": "PASS",
+    "formal_adoption": "ADOPTED",
+    "evidence_path": "data/audits/R452_H05_5_INDEPENDENT_SEVEN_CONDITION_ADOPTION_GATE.json",
+    "source_blob_sha": "0f03b7ce6115281af22bc36a7790a67dace5349c",
+    "scope_unchanged": true
   }
 }
