@@ -1255,3 +1255,10 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - Archived 2017 prefecture age/month all-cause original-response inventory: 47 files × 858 stated coordinates = 40,326 candidate coordinates; one stored response inspected. This is **not** yet a validated 40,326-row count and not new data acquisition. Source: [`R432_H01_2_REGIONAL_AGE_2017_ACQUISITION.json`](../data/audits/R432_H01_2_REGIONAL_AGE_2017_ACQUISITION.json).
 - Reuse-first, gap-specific record: [`R531_H01_2_2017_REGIONAL_AGE_ARCHIVE_REUSE_GAP_20261213.json`](../data/audits/R531_H01_2_2017_REGIONAL_AGE_ARCHIVE_REUSE_GAP_20261213.json) (saved and read back). Preserve R530 forty-group validation; no overlap double counting.
 - Next execution: independently validate and normalize these 47 existing sources; only then request missing age/cause/year-region partitions; preserve symbol types and year/month/sex checks, official bytes SHA256 and classification vintage. H01-2 HOLD; project PASS20/HOLD89 unchanged, no analysis.
+
+
+### R532：2017年47県・年齢別死亡統計原応答の全件構造QA（2026-12-13T18:51:27.074+09:00）
+- [R532 統合監査](../data/audits/R532_H01_2_2017_47_PREF_AGE_MONTH_FULL_ARCHIVE_VALIDATION.json)：保存済み47原応答ファイル全件をGitHubから再取得しmanifest Git blob SHA照合47/47、一意キー40,326/40,326、年次対12か月合計3,102/3,102、男＋女対総数13,442/13,442、欠落・重複・集計不一致・SHA不一致0。原典「-」6,602セルは保持し加算のみにゼロを適用。
+- 3部分監査：R532_H01_2_2017_PREF_AGE_BATCH_1_16.json（16県）、R532_H01_2_2017_PREF_AGE_BATCH_17_32.json（16県）、R532_H01_2_2017_PREF_AGE_BATCH_33_47.json（15県）。統合監査commit `d3e90f5c7cb7fcd3627992c9158f724de65d3110`、GitHub読み戻し確認。
+- **限界**：保存API原応答内部の構造・加法性・GitHub原本同一性の検証であり、公式一次原本のHTTP実バイト再取得・独立原値照合を代替しない。2017年全年齢総数との別原表照合、2018～2024年地域年齢月次、全139死因は未完。H01-2 HOLD、全体PASS20/HOLD89、分析NOT_RUNを維持。
+- **再開点**：2017年R532の年齢区分合計を既存の独立全年齢原表と同じ地域・月・性別で対応照合し、次いで2018～24の未保存部分に移る。既証明47ファイル再取得は不要。
