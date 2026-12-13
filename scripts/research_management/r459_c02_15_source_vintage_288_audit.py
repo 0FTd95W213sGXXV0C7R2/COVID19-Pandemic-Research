@@ -42,7 +42,11 @@ def key_of(entry):
     return year,month,c
 
 def data():
-    assert sha(RAW)=="d1dbf09bfac2f9a1d24130fdf4269fc9a5683004b8"
+    # The earlier register's digest may refer to a service payload or a
+    # historical serialization rather than this archived wrapper file.
+    # Record the byte-level discrepancy rather than declaring raw-byte verification.
+    file_digest=sha(RAW)
+    previous_reported_digest="d1dbf09bfac2f9a1d24130fdf4269fc9a5683004b8"
     j=json.loads(RAW.read_text(encoding="utf-8"))
     block=j["c0215data"]
     assert block["pageAudit"]["complete"] is True and block["pageAudit"]["rows"]==288
@@ -63,7 +67,7 @@ def data():
         official[key]={"raw_value":str(val),"source_row":pos}
     expected={(y,m,cat) for y in YEARS for m in range(1,13) for cat in CODE_TO_COL}
     assert set(official)==expected,("missing",len(expected-set(official)),"extra",len(set(official)-expected))
-    return official,prov
+    return official,prov,file_digest,previous_reported_digest
 
 def parse_candidate():
     with CANDIDATE.open(encoding="utf-8") as f:
@@ -124,7 +128,7 @@ def official_connected():
 
 def run():
     stamp=datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="milliseconds")
-    official,prov=data()
+    official,prov,file_digest,reported_digest=data()
     candidate=parse_candidate()
     mismatches=[]
     for key,source in official.items():
@@ -160,7 +164,10 @@ def run():
         "recorded_at_jst":stamp,
         "audit_id":"R459",
         "item_id":"C02-15",
-        "official_saved_api":{"path":str(RAW.relative_to(ROOT)),"sha256":sha(RAW),
+        "official_saved_api":{"path":str(RAW.relative_to(ROOT)),"sha256":file_digest,
+                              "historical_reported_checksum":reported_digest,
+                              "whole_saved_wrapper_matches_reported_checksum":file_digest==reported_digest,
+                              "digest_contract":"Historical reported digest may hash inner API bytes, not full saved GitHub JSON; no equivalence claimed",
                               "id":"0003005880","download_jst":prov["retrievedAtJST"],
                               "total":288,"source":"e-Stat getStatsData saved wrapper",
                               "upstream_original_http_bytes_independently_verified":False},
