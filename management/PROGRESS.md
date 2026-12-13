@@ -1226,3 +1226,10 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 
 ### R501–R504 (2026-12-13T14:46:04.134+09:00)
 H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection classification coordinates; R503 2444 bridge coordinates and 1222/1222 monthly/annual matches; R504 846 ICD annual sex-specific coordinates, 141/141 annual matches 2020–22. All audit readbacks verified. Monthly independent comparison for 2020–22 remains unverified; no raw upstream byte independent hash. No formal QA promotion or analysis. Evidence: [R504](../data/audits/R504_H01_2_ICD_ANNUAL_BRIDGE.json), [R503](../data/audits/R503_H01_2_INFECTION_ICD_BRIDGE.json).
+
+
+### R508 R507受入範囲の確認（2026-12-13 15:07 JST、研究ChatGPT）
+- [R507主要5死因監査](../data/audits/R507_H01_2_MAJOR_CAUSE_MONTHLY_FULL.json)をGitHubから取得し、2017–2022年の33年次×死因組（各611座標）の結果記録と保存パス・Git blob SHAを確認。R507報告による全8年40組24,440座標／年計月次一致1,880/1,880は**既往報告値**であり、当該監査JSON単体の結果33組20,163座標のみからは全量を独立再証明できない。
+- 2017年保存原本を直接閲覧し、e-Stat API応答・照会条件・原典キーを確認。原本内で記録されたSHAは原HTTP原バイトの独立再取得と同義ではない。複数年全件の原値・意味及び別の年次公式原表との独立照合は今回未実施。
+- H01-2の主要5死因・年齢総数・男女計・47県・2017–2024年月別系列の限定的完全性報告を保持。研究全体では死因×年齢×性別等の必要範囲、公表年次版差、公式原表の独立原値、記号の意味、上流実バイト保存を未確認。**H01-2 HOLD／全109項目PASS20・HOLD89／分析NOT_RUN**を維持。
+- 次工程は保存済みR507年度別原本と既存年次死亡原表の同一コード・地域・性別・年齢・年の原値直接照合を優先し、未照合分類の公表範囲を確認。既存の24,440件は再取得しない。新たな独立原値PASS判定は本記録では行わない。
