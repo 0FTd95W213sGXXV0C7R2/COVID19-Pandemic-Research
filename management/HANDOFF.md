@@ -2050,3 +2050,10 @@ QA PASS全項目を正式採用扱いとするユーザー指示を[運用規程
 
 ### 2026-12-13T09:33:09.082+09:00 Codex execution contract revision 2
 49件中43未実行・6部分照合・新規PASS0の報告を受け、[英語実行契約](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/8c743a08ccd830e512d2730c65b79d0968c1a09f/management/CODEX_BATCH_REQUEST_20261213.md)へ変更。旧版の項目別要求は維持。公表元別パケット、実作業証拠を受入条件とし、NOT_RUNを成果に計上しない。PR #22継続、逐次保存、障害時は他項目へ進む。分析なし。
+
+
+### 2026-12-13T10:02:13.120+09:00（ChatGPT／R439–R440 GitHub Actions代替・実データ取得）
+- 起点：研究ブランチの正式QA PASS18/HOLD91、Codex49/ChatGPT42。R439 C05-8公式e-Stat表0002042989メタデータを直接取得・6注記整合を検査・固定原典監査をGitHubへ保存読戻し。1994兵庫県、2015熊本県が除外されるため条件2 HOLD。既存135座標再取得なし。記録：data/audits/R439_C05_8_OFFICIAL_METADATA_SCOPE_20261213.json、コミット63b5dbd77d71cb8055b03cb193f8b9a14903de0b。
+- R440 PR #23：GitHub Actions run 49048628215 SUCCESS。49件のうち20件で自動検証／取得を実行、29件は手動専用（実QA完成ではない）。新規A03-4 3,000座標、C02-4 3,000座標、共に3 APIページ、研究要求範囲の完全性未確定。記録：data/audits/qa_alternative_20261213/summary.json。
+- Run 49048815031 SUCCESS。上記の追加6ページ／6,000座標を再取得せずArtifactから復元、原本とコピーのSHA-256及びGitHub遠隔読戻しを確認。原本：data/raw/research/r440/{A03-4,C02-4}/、監査：data/audits/R440_NEW_ORIGINAL_PAGE_ARCHIVE.json（現在PR #23専用ブランチ）。
+- **引継ぎ**：PR #23の原本・実行成果を審査し研究ブランチへ統合（Codex PR #22との重複排除）、A03-4/C02-4の残り公式ページは要求範囲を先に絞って不足のみ取得。C05-8は同一定義の全国全県値の出典が見つからない限りHOLD。49件全てにmanualがあるが完了計上しない。PASS18/HOLD91、分析・論文執筆未実施。日時JST=2026-12-13T10:02:13.120+09:00。
