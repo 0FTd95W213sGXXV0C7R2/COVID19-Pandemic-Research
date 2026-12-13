@@ -1,0 +1,201 @@
+{
+  "id": "DOT-AUD-20261213-107",
+  "started_jst": "2026-12-13T08:59:07.401+09:00",
+  "finished_jst": "2026-12-13T09:01:16.665+09:00",
+  "reference_head": "e72fc44da88c02e4d44a8756595371f0a0e543a9",
+  "plan_commit": "bc5d40af59f9222c2d2e2bee842b567b301cc1ae",
+  "originals_commit": "3da628a580afe499c28fa15901648b2351794c97",
+  "scope": [
+    "P01-6",
+    "P01-7",
+    "P01-10"
+  ],
+  "design": {
+    "N": 3,
+    "k": 3,
+    "rate": 1,
+    "method": "事前固定した地方措置の目的全数、無作為集計外",
+    "comparison": "地方候補の日時、地域、会食・面会・移動の対象、単位・例外、状態を公的原典で確認。統計分析なし。"
+  },
+  "counts": {
+    "checked": 3,
+    "confirmed": 3,
+    "conflicting_boundaries": 0,
+    "undecided_boundaries": 0,
+    "auxiliary_pdf_text_layer_issues": 1,
+    "local_before": 80,
+    "local_after": 83,
+    "overlap": 0,
+    "national_start": 177,
+    "national_end": 177,
+    "readback_sha_match": 6,
+    "direct_hash_only": 5
+  },
+  "checks": [
+    {
+      "id": "MIYAZAKI-20220922-ACTION-SUCCESSOR",
+      "decision": "2022-09-21",
+      "active_from": "2022-09-22",
+      "initial_end": "当面の間",
+      "scope": "県全域、県独自医療緊急警報（国BA.5指定の後継と同一ではない）",
+      "verified": "第52回資料2は認証店の卓4人・2時間を外し大人数・長時間を控える要請へ、非認証店は1卓4人以下・2時間以内・卓間移動を控える要請を維持。高齢・基礎疾患層、医療・高齢者施設等従事者には身近な人との会食を要請し、高齢者施設等は対面制限を継続。一般の外出・移動で身近な人と行動する要請とイベント延期推奨を外す一方、混雑・高リスク場所への外出自粛とイベントの収容率・人数上限は維持。国指定終了9/21は既存証拠に依拠し、新規累積は要請切替のみ。",
+      "sources": [
+        "septboard.html 開催日時",
+        "septpolicy.pdf#page=1（描画確認）",
+        "septpolicy.pdf#page=2",
+        "septpolicy.pdf#page=3"
+      ]
+    },
+    {
+      "id": "MIYAZAKI-20221005-ACTION-SUCCESSOR",
+      "active_from": "2022-10-05",
+      "initial_end": "当面の間",
+      "observed_to_supplement": "2022-12-08（高原町資料に前期間として記載、12/9後継は今回加算しない）",
+      "scope": "県医療警報、県内圏域の指定は別区分",
+      "verified": "県知事説明は10/5当日引下げ。県作成『宮崎県の概要・財政状況』p17描画で、非認証店への卓4人以内・2時間以内の数値要請を終了、大人数・長時間を控える働きかけは維持。高齢者施設等の面会は感染対策の上で人数最小限、外出・移動は感染防止対策の徹底へ。イベント収容率・人数条件は継続。西都・児湯および日南・串間がオレンジ、小林・えびの・西諸県が黄、他は赤維持という10/5資料の区分を別記。高原町保存の前後表と会食・面会・移動を再照合。",
+      "sources": [
+        "oct.html 10/5知事説明本文",
+        "mscope.pdf#page=17（描画）",
+        "takaharu.pdf#page=25（描画）",
+        "mwave.pdf#page=4",
+        "octuni.html 補助"
+      ],
+      "unavailable": "当時の詳細リンクは直接404。公的代替2件で条件を確認し、当日版原バイトとは同一扱いしない。"
+    },
+    {
+      "id": "FUKUSHIMA-20220720-PREF-WARNING",
+      "issued_and_active": "2022-07-20",
+      "scope": "福島県・県民全体への再点検要請、項目ごとの対象別",
+      "initial_aggregate_end": null,
+      "verified": "本部第141回7/20開催の資料4および知事発出。8対策は基本対策再点検、陽性時の備え、速やかな接種、検査、換気、移動時の注意、子どもと高齢者、医療を守る対策。同日の資料5は明示的に6/9改定版で、認定店推奨、症状時・長時間・大声・卓間移動等への注意を再掲。7/20で新たな一般会食人数上限を確認できず、症状時の会食・イベント不参加は別条件。ポスターの9/30は第3項の欄にあるため、警報全体の終了日として採らない。8/12の別段階は知事記録を補助参照し新規累積に入れない。",
+      "sources": [
+        "fboard.pdf#page=1",
+        "fboard.pdf#page=20",
+        "fboard.pdf#page=21",
+        "fboard.pdf#page=22",
+        "fboard.pdf#page=23",
+        "fboard.pdf#page=24",
+        "fboard.pdf#page=26",
+        "fposter.pdf#page=1（描画）",
+        "fposter.pdf#page=2（描画）",
+        "fmsg.html 7/20付",
+        "f25.html 7/25会見"
+      ]
+    }
+  ],
+  "source_issue": {
+    "id": "DOT-P01-MIYAZAKI-SEP-PDF-LAYER-01",
+    "status": "READY_FOR_VALIDATION",
+    "defect": "県9/21資料2のPDF p1をpdftotext -layoutで読んだとき、見出しに「へ移行」に続き「を延長！」も出る。P1描画には延長の語がなく、本文は9/21終了・9/22移行を明記。抽出層だけで延長と符号化すると別の政策段階を同一と誤同定し得る。",
+    "mitigation": "生バイトは変更しない。描画・本文・同日会議との突合で移行を固定。抽出文字が残った編集経緯は不明。正本国指定に影響なし。既存SEP-YEAR-01の年メタデータ問題とは別。"
+  },
+  "sources": [
+    {
+      "name": "fboard.pdf",
+      "bytes": 6357867,
+      "sha256": "b9aeb4a2334ca6462e2479d3a21d3a94d2099146c7cf0f7780e58b07beb3114f",
+      "blob": "d22d5fe0e82d5d155c700916af464f4a989cfd60",
+      "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/523460.pdf",
+      "status": "DIRECT_HASH_ONLY"
+    },
+    {
+      "name": "fposter.pdf",
+      "bytes": 967984,
+      "sha256": "c9c0472871ab423e70f8bbf3b26172a80f8393f0dcf951167c75f0f5d924d176",
+      "blob": "963c2f44e9976c5b9863fd1446e32f52676d1f57",
+      "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/525160.pdf",
+      "status": "DIRECT_HASH_ONLY"
+    },
+    {
+      "name": "mscope.pdf",
+      "bytes": 4668989,
+      "sha256": "42416a206f6a1c171818ef08d7a9787c41ad98ad6a9d6f8537715d60b6d52706",
+      "blob": "d9ee509758daa7aa88d66cf4dbc3277f98d16c31",
+      "url": "https://www.chihousai.or.jp/07/r04_ir_pdf/39_miyazaki.pdf",
+      "status": "DIRECT_HASH_ONLY"
+    },
+    {
+      "name": "mwave.pdf",
+      "bytes": 2997894,
+      "sha256": "256c38b76f8d9e14773586b536de2d8d8e4be4e13796be68e346b8d7c4999881",
+      "blob": "525b10266154c3cae20a8faa96a67cc7c05babb3",
+      "url": "https://www.pref.miyazaki.lg.jp/documents/76261/76261_20230331092429-1.pdf",
+      "status": "DIRECT_HASH_ONLY"
+    },
+    {
+      "name": "septpolicy.pdf",
+      "bytes": 730609,
+      "sha256": "c571f4e4f80e506b3c46b06a7dac01d7abbe8abcfc47ae83ffb64dbd5537e6c2",
+      "blob": "c31cdf81f29740b6a5ba85963428eaf319e9e108",
+      "url": "https://www.pref.miyazaki.lg.jp/documents/71993/71993_20220921181348-1.pdf",
+      "status": "ARCHIVED_REHASH_MATCH",
+      "path": "data/audits/DOT-AUD-20261213-107_originals/septpolicy.pdf"
+    },
+    {
+      "name": "takaharu.pdf",
+      "bytes": 4497057,
+      "sha256": "5f7f49b124503732ebe31924382fd4a9bdcb5482d0414ea9c7bb00b5b3dca1ce",
+      "blob": "5746407b0cd8fc319492616f4f3861389d581b10",
+      "url": "https://www.town.takaharu.lg.jp/uploaded/attachment/3186.pdf",
+      "status": "DIRECT_HASH_ONLY"
+    },
+    {
+      "name": "f25.html",
+      "bytes": 43158,
+      "sha256": "2a2a7f6a35d72546aba52fe6b58fbfcfd4a36935292596508cf13735709e1f92",
+      "blob": "56f89c4e89da2f563063ea3179e097dc8ffd03c4",
+      "url": "https://www.pref.fukushima.lg.jp/site/chiji/kaiken20220725.html",
+      "status": "ARCHIVED_REHASH_MATCH",
+      "path": "data/audits/DOT-AUD-20261213-107_originals/f25.html"
+    },
+    {
+      "name": "fmsg.html",
+      "bytes": 257647,
+      "sha256": "07761ec1c63d26d94cade8ba541a7c55d23addddc1407b6db9b33036ce2e9982",
+      "blob": "758baf62193f26099d50533f4c0072a8faf8e06d",
+      "url": "https://www.pref.fukushima.lg.jp/sec/21045i/governor-message.html",
+      "status": "ARCHIVED_REHASH_MATCH",
+      "path": "data/audits/DOT-AUD-20261213-107_originals/fmsg.html"
+    },
+    {
+      "name": "oct.html",
+      "bytes": 23049,
+      "sha256": "ff86f7e819e8056208aa0845603f72917f086fec0a621d267845cc9469fa2fe6",
+      "blob": "51690d706335857c08386bef61bab0f0427a52b7",
+      "url": "https://www.pref.miyazaki.lg.jp/kense/koho/chijishitsu/hatsugen/r4/20221005113751.html",
+      "status": "ARCHIVED_REHASH_MATCH",
+      "path": "data/audits/DOT-AUD-20261213-107_originals/oct.html"
+    },
+    {
+      "name": "octuni.html",
+      "bytes": 75368,
+      "sha256": "f673ec51c7bfe44c2c19c5162db60ce0c9fa7fc9a6e30be1982a30189b88bb4e",
+      "blob": "47c3443404c34a882656e1fbfae7cc5bd09d4e1e",
+      "url": "https://www.miyazaki-u.ac.jp/tsunomaru/kenkounikki/%E5%8C%BB%E7%99%82%E7%B7%8A%E6%80%A5%E8%AD%A6%E5%A0%B1%E2%86%92%E5%8C%BB%E7%99%82%E8%AD%A6%E5%A0%B1%E3%81%B8/",
+      "status": "ARCHIVED_REHASH_MATCH",
+      "path": "data/audits/DOT-AUD-20261213-107_originals/octuni.html"
+    },
+    {
+      "name": "septboard.html",
+      "bytes": 22548,
+      "sha256": "43722493e62935e1d4cc6e9a457356e46e49f138bec40bb0a5af6ca00fd165cc",
+      "blob": "033cd30efe9075a77e73a6a1d07b2145e855ef60",
+      "url": "https://www.pref.miyazaki.lg.jp/covid-19/torikumi/20220921175849.html",
+      "status": "ARCHIVED_REHASH_MATCH",
+      "path": "data/audits/DOT-AUD-20261213-107_originals/septboard.html"
+    }
+  ],
+  "unavailable": [
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/kohosenryaku/covid-19/chiji/20221004135955.html",
+      "status": "DIRECT_HTTP_404",
+      "alternatives": [
+        "mscope.pdf",
+        "takaharu.pdf",
+        "oct.html"
+      ]
+    }
+  ],
+  "unchanged": "研究のHOLD、正式採用、分析、国指定、本番・課金は無変更。",
+  "resume": "新規のJPSRE緊急・進展可能案件を優先。安定時は福島8/12の県独自・BA.5強化版とその後継の各対象・期限、または宮崎12/9の後継要請を既存資料との差分に限って事前固定。9/21・9/22・10/5の確認済み範囲の再取得は不要。"
+}
