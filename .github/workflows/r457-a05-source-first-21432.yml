@@ -42,4 +42,5 @@ jobs:
           git push origin HEAD:research/acquisition-qa-r142
           git fetch origin research/acquisition-qa-r142
           sha256sum data/processed/R457_A05_2_47PREF_2017_2024_T10_ORIGINAL_21432.csv >/tmp/r457.sha
-          git show origin/research/acquisition-qa-r142:data/processed/R457_A05_2_47PREF_2017_2024_T10_ORIGINAL_21432.csv | sha256sum -c /tmp/r457.sha
+          git show origin/research/acquisition-qa-r142:data/processed/R457_A05_2_47PREF_2017_2024_T10_ORIGINAL_21432.csv | sha256sum > /tmp/r457-remote.sha
+          test "$(cut -d ' ' -f1 /tmp/r457.sha)" = "$(cut -d ' ' -f1 /tmp/r457-remote.sha)"
