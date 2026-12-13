@@ -1153,3 +1153,8 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 - [R454原本受領](../data/audits/R454_C04_1_OFFICIAL_RAW_BYTES_AND_8_VALUES.json)：TSR公式年次表・統計定義HTMLの実HTTP原本バイトを2件保存、取得JST/HTTP/独立SHA256記録、遠隔Git fetch/showで原本と受領票の全内容一致。
 - 2017–2024全国暦年倒産件数8/8を独立解析・保存元値と照合。負債総額1千万円以上、年度・休廃業を排除。白書XLSX 403は一次公表元の原HTML保存で代替。
 - [R455七条件](../data/audits/R455_C04_1_SEVEN_CONDITION_ADOPTION.json)・主CSV・QA JSONを更新。**PASS20/HOLD89**、正式採用20、分析NOT_RUN。
+
+
+### R456 G-MIS A04-1/3の欠落50施設行を含む全43原表照合（2026-12-13T11:59:54.527+09:00 JST）
+- [R456独立監査](../data/audits/R456_GMIS_43_SNAPSHOT_348642_INDEPENDENT_DIRECT_COMPARE.json) を保存後GitHubから読戻し。 MHLW公式CSV43ファイルの保存原バイトSHA-256を全件再計算、 既存R330正規化348642座標を原本行番号・指標・値・報告区分で**348642/348642一致**。施設コード空欄50行・150指標を落とさず保持。重複・欠落・余剰・原値差0。
+- 原本内の未報告3165施設時点は旧入力数値の場合があり、報告済みとして扱わない。最終5時点は茨城県掲載なし。43不規則公表時点は連続日次・全国全施設系列と同義でない。**A04-1/A04-3は7条件HOLD継続、正式PASS20/HOLD89、分析NOT_RUN。**対象44件目を捏造せず、原本不足・意味差だけを次工程に残す。
