@@ -78,7 +78,10 @@ def find_header(sheet):
         if set(GROUPS).issubset(columns) and all(i>=0 for i in columns.values()):
             if "都道府県コード" in names and "性別" in names and "人口区分" in names:
                 return line,names,columns
-    raise ValueError(f"Cannot find unique Table11 header in {sheet.title}; source must be inspected")
+    preview=[]
+    for rn, vals in enumerate(sheet.iter_rows(max_row=20, values_only=True), start=1):
+        preview.append({"row":rn,"nonempty":[[i+1,str(v)[:70]] for i,v in enumerate(vals) if v is not None][:40]})
+    raise ValueError(f"Cannot find unique Table11 header in {sheet.title}; first 20 rows: {json.dumps(preview,ensure_ascii=False)}")
 def check_baseline():
     j={}
     with JAPANESE.open(encoding="utf-8",newline="") as f:
