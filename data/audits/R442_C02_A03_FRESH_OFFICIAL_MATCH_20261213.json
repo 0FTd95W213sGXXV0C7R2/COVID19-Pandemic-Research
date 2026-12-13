@@ -137,7 +137,13 @@
         ],
         "official_explanation": "労働力調査では結果を算出するための基礎となる人口（ベンチマーク人口）として推計人口を用いています。<br />1982年から5年ごとに算出の基礎となるベンチマーク人口の基準を切り替えており、それぞれ切替えに伴う変動があります。<br />長期時系列表や速報では、2005年10月から2021年12月までの期間を含む数値を、基準切替え後のベンチマーク人口に基づいて遡及又は補正した時系列接続用数値に置き換えて掲載しています。<br />結果原表及びデータベース収録の数値は、公表当時の数値です。<br />このため、当該期間は、長期時系列表の数値とデータベースの数値とで異なる場合があります。",
         "explanation_conclusion": "Official primary-table values versus retrospective long-series benchmark-population-adjusted values may differ. All 12 current official values were verified. The archived old excerpt's origin/version is NOT independently established, so the specific difference cause remains a plausible mechanism, not directly established provenance.",
-        "recommendation": "Use 288 cells from one official raw version as a single bounded original-value series; preserve legacy values separately; use retrospectively adjusted official series only after retrieving exact same-category version with evidence."
+        "recommendation": "Use 288 cells from one official raw version as a single bounded original-value series; preserve legacy values separately; use retrospectively adjusted official series only after retrieving exact same-category version with evidence.",
+        "official_version_documentation": {
+          "url": "https://www.stat.go.jp/data/roudou/benchpop/change.html",
+          "publisher": "Statistics Bureau of Japan",
+          "description": "Benchmark population switched for detailed quarterly series at 2022 Q1; retrospective 2020-census basis results available for 2020Q4 through 2021Q4; separate interpolation references cover 2018Q1-2020Q3",
+          "interpretation": "The 12 mismatched 2021 quarter cells fall in the retrospective recalculation interval. But the stored old excerpt's direct publisher original and version are still not fixed."
+        }
       },
       "qa": "HOLD",
       "formal_adoption": "NOT_ADOPTED"
@@ -236,7 +242,14 @@
       "sampling_note": "One deliberately selected original coordinate per official source; not a statistical random audit and not evidence of complete temporal/region scope. 2017/2018/2020/2021/2023/2024 corresponding tables are not verified by these queries.",
       "observation_warning": "Three triennial survey sources are NOT continuous annual time series and do not imply policy causation or a percentage denominator. Annual missing years must not be silently interpolated.",
       "qa": "HOLD",
-      "formal_adoption": "NOT_ADOPTED"
+      "formal_adoption": "NOT_ADOPTED",
+      "survey_design_official": {
+        "url": "https://www.mhlw.go.jp/stf/toukei/kokuminseikatsu2.html",
+        "publisher": "Ministry of Health, Labour and Welfare",
+        "survey_design": "Full-scale survey conducted once every three years; health questionnaire including cancer screening is collected only in full-scale survey",
+        "classification": "2016, 2019, 2022 official large-scale survey source years independently confirmed; other calendar years must not be treated as automatic missing API pages",
+        "current_2025_full_scale_year": "2025 full-scale survey stated by official publisher, but item-level public result availability and compatibility not verified"
+      }
     }
   ],
   "provenance": {
@@ -251,5 +264,6 @@
       "PASS": 18,
       "HOLD": 91
     }
-  }
+  },
+  "record_updated_at_jst": "2026-12-13T10:10:38.697+09:00"
 }
