@@ -938,3 +938,9 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 
 ### 2026-12-13T16:46:17.285+09:00（Dot／DOT-GMIS-R339-MHLW-INDEX-DATE-01、READY_FOR_VALIDATION）
 - 厚労省の別調査索引は2/2 0時と表示するが、リンク先PDFとXLSXは2/7 0時。索引だけで結合すると当該県集計を5日前に置く恐れがある。掲載経緯は不明。両方を原文として保存し、この追補の観測日は2/7に固定した。研究側の利用範囲確認待ち。G-MIS施設行は欠落したまま、補完不可。[R339追補・原典と判定](../data/audits/DOT_GMIS_R339_IBARAKI_AGGREGATE_RESULT_20261213.json)
+
+
+### 2026-12-13T19:18:41.486+09:00 — JPSRE v20 official CSV storage error (R533, unresolved)
+- A03-4 official e-Stat CSV three distinct resources were retrieved by `download_official_file`, but `ORIGINAL_STORAGE` returned `ORIGINAL_WRITE_FAILED`; `originalSaved=null`, `REPAIR_REQUIRED`. Recovery IDs: `2c50cda327bb88708895bedf87bbdbfd0d86e9159b0aa7ff8f55febea9566055` (36,266 bytes, sha `0f2835bf2eee82237cbd21404a1113fdf7038e1cbde533462ed40eb74491bda2`), `a457d53dd061477187c716da0d9c94d893160107321089271e068275d97bd53c` (33,597 bytes, sha `8b831a4c0d1284420a33db5f18d6a2d77b583fc65c69501bd9b2b4329a90c75b`), `ad60fc555cae91e3fc37eb14ae8348814bf90377a79496196c5c4890d5f4d196` (42,594 bytes, sha `092189eac7d6ca5581fbf0147e3df6f01ad1a76df9dd3342774cabe6f3cfb312`).
+- `repair_official_acquisition` 3/3 retried without network; revision 2 still failed at ORIGINAL_STORAGE. Do not mark these CSVs as saved; investigate object storage permissions/configuration and run controlled repair of recovery IDs before any refetch. May share cause with prior T01 save failures, but common root cause unproven.
+- Working official-source alternative verified: JPSRE `get_statistics` → GitHub preservation of unchanged e-Stat original API response with source provenance. Entire 2021 admin table 0004044898 (2,040 rows) and 2022 national survey table 0002041074 10 geographies (10,830 rows) archived; management/PROGRESS.md R533. This avoids stopping research for a JPSRE file-storage bug. QA HOLD maintained.
