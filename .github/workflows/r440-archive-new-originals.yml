@@ -1,0 +1,45 @@
+name: R440 archive newly acquired e-Stat pages
+on:
+  push:
+    branches:
+      - chatgpt/qa-alternative-20261213
+    paths:
+      - data/requests/qa-alternative-restore-20261213.txt
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: r440-archive-20261213
+  cancel-in-progress: false
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore original result checkpoint from successful run
+        uses: actions/download-artifact@v4
+        with:
+          name: qa-alternative-49-checkpoint
+          path: work/qa-alternative-20261213
+          run-id: 49048628215
+          github-token: ${{ github.token }}
+      - name: Validate SHA-256 and original response page bounds
+        run: python scripts/research_management/qa_alt_restore_originals_20261213.py
+      - name: Save originals permanently and independently read back GitHub
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/research/r440/
+          git add data/audits/R440_NEW_ORIGINAL_PAGE_ARCHIVE.json
+          git commit -m 'R440 archive six independently rehashed e-Stat page snapshots'
+          git pull --rebase origin chatgpt/qa-alternative-20261213
+          git push origin HEAD:chatgpt/qa-alternative-20261213
+          git fetch origin chatgpt/qa-alternative-20261213
+          for file in $(git show --pretty='' --name-only HEAD | grep '^data/raw/research/r440/'); do
+            git show "origin/chatgpt/qa-alternative-20261213:$file" | cmp - "$file"
+          done
+          git show origin/chatgpt/qa-alternative-20261213:data/audits/R440_NEW_ORIGINAL_PAGE_ARCHIVE.json | cmp - data/audits/R440_NEW_ORIGINAL_PAGE_ARCHIVE.json
