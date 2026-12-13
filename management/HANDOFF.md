@@ -2069,3 +2069,10 @@ QA PASS全項目を正式採用扱いとするユーザー指示を[運用規程
 - [PR #23統合コミット34c6520](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/commit/34c6520112983370b09ca57bb05e6fa6bd7f4e46)。資料：data/raw/research/r440/ と data/raw/research/qa_alternative_20261213/、R440_NEW_ORIGINAL_PAGE_ARCHIVE.json、qa_alternative_20261213/summary.json。コード：run_acquisition_qa.py／qa_alt_checkpoint_20261213.py、GitHub Actions qa-alternative-batch-20261213.yml。保存済みページを追試時に再利用。Codex PR #22は未変更。
 - [NEXT_ACTIONS_109](NEXT_ACTIONS_109.md)のA03-4/C02-4/C05-8行を公式メタデータとR441結果で修正済み。A03-4既存2019年表以外の対象年を公式表単位で特定する。C02-4は既存研究範囲288座標と旧参考表差3期・採用版の解消が主眼であり、無関係なe-Stat全軸の機械取得は優先しない。C05-8の1994兵庫/2015熊本欠外全国定義は未解決、HOLD。
 - 結果：QA PASS18/HOLD91、新規PASS0、正式採用18/109。分析・論文本文NOT_RUN。次は既存証拠の限定照合と不足原本に集中する。記録日時JST=2026-12-13T10:06:04.257+09:00。
+
+
+### 2026-12-13T10:11:51.157+09:00（ChatGPT／R442 原本直接照合＋公式調査対象年同定）
+- 開始HEAD 47ae1bf6429466ed2b3d779950748b2072bec27e、既存12,000保存座標を再取得せず新たな意味照合を優先。JPSRE v20公式表0003024374、全国四半期2017Q1–2024Q4・休業理由9区分288/288座標の保存版R152との原値・座標一致を独立直接再検証。旧抜粋12差分の現行公表値を再照合。総務省2022年遡及・補間補正の制度的理由は公式ページで確認済みだが旧抜粋の直接原本版未特定、差の完全因果特定とは記録しない。
+- A03-4公式統計2016（0003201670）、2019（0003442407）、2022（0002041074）を同一座標で各1件直接照合（3435/3364/2655千人）。健康票のがん検診は3年ごとの大規模調査に限定される旨を厚労省公式HTMLで確認。2017～2024の連続年次と見なさない。
+- [R442直接監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/c3c7a0e7d6706fb0ecd66c9ad0b7fd5c19065998/data/audits/R442_C02_A03_FRESH_OFFICIAL_MATCH_20261213.json)、[QA台帳証拠紐付け](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/commit/74ec093946fe7b5bc6f33a16e73a65d6ac99ca0e)、[次回作業台帳](NEXT_ACTIONS_109.md)。両ID QA HOLD、研究全体PASS18/HOLD91、正式採用18、分析は未実施。
+- **再開地点**：C02-4は元参考抜粋の原典版を追跡し、現行公表時系列との差を定義に従って採用版で分離。A03-4は3年大規模調査の各年の適格年齢・受診期間・47県・分母と行政検診系列を独立照合。既存288原値と2019年取得済み原本座標の繰返し取得禁止。記録JST=2026-12-13T10:11:51.157+09:00。
