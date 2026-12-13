@@ -2365,3 +2365,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 2019日本COVID-19 YLD中心値346.63・YLL 0をAPIと候補両方で確認。非ゼロYLD 63/66年齢×性座標。2019実発生や患者数を意味するとは判定しない。2026 WHO公表XLSXとの独立値照合、原表注記と疾病・年齢マッピング、区間水準の検証が残る。
 - [R536監査](../data/audits/R536_H01_12_WHO_API_2019_2023_CANDIDATE_DIRECT_CHECK.json) commit `5aff499420b56b1fb0a142a36150106fc19717c8`; [正式QA](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) H01-12条件2/3/7限定追補 commit `70cc4352dd3c15c79c84bc6c81e320610b4aa0c9`; [進捗](PROGRESS.md) commit `36f645ffcf82cc7ed206f4b5b88a98ae2cc73ef8`. 各ファイル読戻し確認。
 - 正式QA PASS20/HOLD89、H01-12 HOLD、109項目・正式採用・分析は不変。次回は保存済み15 WHO公表Excelから2019年YLD日本COVID行と表注・方法論を直接検証し、未解決なら数値は保留。既取得1,414件や2019–2023 API原応答を再取得しない。Codexは未試用。
+
+
+### 2026-12-14T00:30:31.859265+09:00／DOT-AUD-20261214-136・H01-2 北海道2018年の公式配布CSV対API
+- [e-Statの2019-11-28公開CSV](https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000031884352)と[現行版API](https://www.e-stat.go.jp/dbview?sid=0003412077)を、既保存原本から独立照合。全死因死亡数（人）、年計・死亡月12区分、3性、年齢不詳を含む重複しない22区分。版差が系統的に出る可能性を考慮し全数（非無作為、N=k=858、100%）。一致858（数値781、原典「-」77）、不一致・判定不能0。今回の母集団累積858/858。総数検査39件とは別で、合算しない。原記号は変換なし。
+- [照合座標・原本SHA-256](../data/audits/DOT-AUD-20261214-136_H01_2_2018_HOKKAIDO_CSV_API_RESULT.json)、[再現コード](../scripts/research_management/dot136_h01_2_2018_hokkaido_csv_api.py)。固定計画 `2ffb18bdd138fe5e5cc6206319be16b9d73fd873`、原本版 `c1b7fa1ebbe7b22f7edb486712b7a42e237ac1e6`、結果SHA-256 `ee27f0d9674e26035b9f9463361a6082a5ad4118ff6d4204d2285485606450e4`、コードSHA-256 `331160e2e6d93bbb7e13409788181a63d06767279efb398706feb137f97a04db`。CSV見出しの符号不良は既知の配布形式の同症状で、値欄に影響なし。北海道2018年の全死因限定であり、他年・他県・死因別や改訂をまたぐ一般的な一致を保証しない。
+- 一括保存で青森2018を含む公式第2表2017～24の568件が保存済み。DOT135の青森再取得は不要。次は実際に残る限定的な版差・分類リスクのみ（例：2017年再集計の公表注記と固定コード範囲）。並行のWHO照合は重複させない。研究HOLD・正式採否・分析不変。JPSRE再試行なし。
