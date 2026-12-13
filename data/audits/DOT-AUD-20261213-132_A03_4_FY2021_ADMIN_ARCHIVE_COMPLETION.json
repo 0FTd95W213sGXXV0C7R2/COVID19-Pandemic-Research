@@ -1,0 +1,93 @@
+{
+  "id": "DOT-AUD-20261213-132",
+  "recorded_jst": "2026-12-13T22:32:21.797+09:00",
+  "base_commit": "b4923058067c375f789466f71a184c68b72fb7a2",
+  "item": "A03-4",
+  "type": "監査済み配布CSVの原バイト保存不足の補完、新規原値再監査なし",
+  "verification": {
+    "originals_expected": 2,
+    "originals_checked": 2,
+    "integrity_sampling_rate": 1,
+    "sha256_same_as_prior_audit": 2,
+    "immutable_raw_readback_match": 2,
+    "mismatch": 0,
+    "indeterminate": 0,
+    "new_value_rechecks": 0,
+    "cumulative": "今回の固定原本2/2。既存値監査20-2:272、20-3:272は二重計上しない。DOT131の乳がん値10は別範囲。"
+  },
+  "archived": [
+    {
+      "id": "000040038153",
+      "db": "0004044899",
+      "table": "20-2",
+      "source": "胃がん検診",
+      "age": "50–69",
+      "n": 9914,
+      "blob": "296978e582325a7f98ccd87f161973da436b7164",
+      "digest": "c534e4692187c03cc9befb0b71748e12e74c3208e6ed035b0efc2f2058c98abb",
+      "audit": "data/audits/DOT-AUD-20261209-08.json",
+      "kind": "GASTRIC",
+      "markers": {
+        "-": 46,
+        "…": 24
+      },
+      "path": "data/raw/research/a03/A03-4_FY2021_ADMIN_GASTRIC_TABLE20-2_ESTAT_000040038153.csv",
+      "download": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000040038153",
+      "archive_commit": "7316f19db391239826adae53d65cc3c011d41641",
+      "official_db": "https://www.e-stat.go.jp/dbview?sid=0004044899",
+      "regions": 136,
+      "value_slots": 1360,
+      "prior_audit_commit": "b4923058067c375f789466f71a184c68b72fb7a2",
+      "prior_rate_coordinate_matches": 272,
+      "prior_errors": 0,
+      "encoding": "CP932",
+      "check": "配布HTTP GET⇒SHA-256は既存監査と同じ⇒原バイトGit保存⇒固定GitHub raw GETとcmp/sha256sum/git hash-object一致"
+    },
+    {
+      "id": "000040038154",
+      "db": "0004044900",
+      "table": "20-3",
+      "source": "子宮頸がん検診",
+      "age": "20–69",
+      "n": 10090,
+      "blob": "8da6bcdb0a125330ea242820dab36449ab3a6e5d",
+      "digest": "e060e27d6b1b8367339cb2a8c31bd3ad1a2362ba2ad94d5ddd6045c521d5520e",
+      "audit": "data/audits/DOT-AUD-20261209-07.json",
+      "kind": "CERVICAL",
+      "markers": {
+        "-": 19,
+        "…": 24
+      },
+      "path": "data/raw/research/a03/A03-4_FY2021_ADMIN_CERVICAL_TABLE20-3_ESTAT_000040038154.csv",
+      "download": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000040038154",
+      "archive_commit": "7316f19db391239826adae53d65cc3c011d41641",
+      "official_db": "https://www.e-stat.go.jp/dbview?sid=0004044900",
+      "regions": 136,
+      "value_slots": 1360,
+      "prior_audit_commit": "b4923058067c375f789466f71a184c68b72fb7a2",
+      "prior_rate_coordinate_matches": 272,
+      "prior_errors": 0,
+      "encoding": "CP932",
+      "check": "配布HTTP GET⇒SHA-256は既存監査と同じ⇒原バイトGit保存⇒固定GitHub raw GETとcmp/sha256sum/git hash-object一致"
+    }
+  ],
+  "meaning": "2021年度地域保健・健康増進事業報告の第1章都道府県表、胃（胃部X線・内視鏡）50～69歳、子宮頸20～69歳、4計数は人・率は％。国保は再掲。計数不詳の市区町村は率算定から除く。-と…をゼロに変換しない。2023-06-06正誤表はDOT131保存原本を利用。職域等を含む自己申告の国民生活基礎調査とは別系列。",
+  "existing_sources": [
+    {
+      "table": "20-1",
+      "file": "data/raw/research/r533/A03-4_2021_ADMIN_CANCER_SCREENING_ALL_OFFICIAL_STATS_0004044898.json",
+      "commit": "90026f0ab4caffee6b199839fb0a0fe7f9dde9ed",
+      "description": "全2,040件の保存済みAPI応答を再利用、同一表CSVは不要"
+    },
+    {
+      "table": "20-4",
+      "file": "data/raw/research/a03/A03-4_FY2021_ADMIN_BREAST_TABLE20-4_ESTAT_000040038155.csv",
+      "commit": "0f7ccc482a1503b57ca2c888bb3f9017c704a128",
+      "description": "全1,360欄の保存済み配布CSVを再利用"
+    }
+  ],
+  "next": "台帳記載の2021年度第1章20-1～4には利用可能な保存原本が揃った。この範囲を再取得しない。研究が求める地域・観測年・適格年齢と観測範囲に未充足がある場合のみ処理し、月次・調査間年・市区町村全体を推定で補わない。新規対応可能なJPSRE P0を優先し、なければ別の具体的HOLDを優先。",
+  "scope_review": "研究計画の目標粒度には月次・地域・疾患・年度があるが、当行政表は年度次、第1章の集計地域のみ。全国・都道府県等の集計範囲は全国の個別市区町村の完全性を意味しない。",
+  "qa": "HOLD_UNCHANGED",
+  "analysis": "NOT_RUN"
+}
