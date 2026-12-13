@@ -42,6 +42,9 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/audits/qa_alternative_20261213/
+          if [ -d data/raw/research/qa_alternative_20261213 ]; then
+            git add -f data/raw/research/qa_alternative_20261213/
+          fi
           if ! git diff --cached --quiet; then
             git commit -m 'Persist bounded 49-ID QA execution receipts (no automatic PASS)'
             git pull --rebase origin "$GITHUB_REF_NAME"
@@ -49,6 +52,9 @@ jobs:
           fi
           git fetch origin "$GITHUB_REF_NAME"
           git show "origin/$GITHUB_REF_NAME:data/audits/qa_alternative_20261213/summary.json" | cmp - data/audits/qa_alternative_20261213/summary.json
+          for file in $(git diff-tree --no-commit-id --name-only -r HEAD | grep '^data/raw/research/qa_alternative_20261213/' || true); do
+            git show "origin/$GITHUB_REF_NAME:$file" | cmp - "$file"
+          done
       - name: Preserve all resumable source checkpoints
         if: always()
         uses: actions/upload-artifact@v4
