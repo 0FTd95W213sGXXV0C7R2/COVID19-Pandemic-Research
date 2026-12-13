@@ -1,0 +1,136 @@
+{
+  "recorded_at_jst": "2026-12-13T11:48:59+09:00",
+  "audit_id": "R453",
+  "item_id": "C04-1",
+  "title": "2017-2024 TSR official live annual source against saved bankruptcy series",
+  "source": {
+    "publisher": "Tokyo Shoko Research (TSR)",
+    "url": "https://www.tsr-net.co.jp/news/status/transition/",
+    "webpage_title": "倒産件数・負債額推移",
+    "retrieval_method": "Independent web text retrieval from publisher's own public HTML page, rows 2017-2024",
+    "retrieval_at_jst": "2026-12-13T11:48:59+09:00",
+    "raw_http_bytes_saved": false,
+    "raw_http_sha256": null,
+    "original_page_version_fixed": false
+  },
+  "candidate": {
+    "path": "data/metadata/c04/c04_2017_2024_annual_source_cell_transcriptions_20261201.csv",
+    "blob_sha": "b1bbc5fca487a7dae32088dad0d13ed748687ddf",
+    "filter": "concept=corporate_bankruptcy,year in 2017..2024",
+    "original_workbook_url": "https://www.chusho.meti.go.jp/pamflet/hakusyo/2025/chusho/excel/b1_1_60.xlsx",
+    "original_workbook_sha256_in_candidates": "fd3d971d09e57872eb31c1b48fb210e8ca1fe3730dda3fc8de2b7c819c014f7d",
+    "original_workbook_independent_readback": "UNVERIFIED_403"
+  },
+  "scope": {
+    "period": "calendar year 2017-2024",
+    "region": "Japan national",
+    "unit": "bankruptcies (cases)",
+    "source_concept": "TSR national annual bankruptcy counts; bankruptcy distinct from dissolution/closure",
+    "stored_definition": "TSR bankruptcies, liabilities >=10M JPY; confirm threshold against annual original source or publisher definition"
+  },
+  "coordinates": [
+    {
+      "year": 2017,
+      "region": "Japan",
+      "period_type": "calendar_year",
+      "concept": "corporate_bankruptcy",
+      "source_publication_value": 8405,
+      "saved_value": 8405,
+      "match": true,
+      "saved_original_workbook_cell": "AC4"
+    },
+    {
+      "year": 2018,
+      "region": "Japan",
+      "period_type": "calendar_year",
+      "concept": "corporate_bankruptcy",
+      "source_publication_value": 8235,
+      "saved_value": 8235,
+      "match": true,
+      "saved_original_workbook_cell": "AD4"
+    },
+    {
+      "year": 2019,
+      "region": "Japan",
+      "period_type": "calendar_year",
+      "concept": "corporate_bankruptcy",
+      "source_publication_value": 8383,
+      "saved_value": 8383,
+      "match": true,
+      "saved_original_workbook_cell": "AE4"
+    },
+    {
+      "year": 2020,
+      "region": "Japan",
+      "period_type": "calendar_year",
+      "concept": "corporate_bankruptcy",
+      "source_publication_value": 7773,
+      "saved_value": 7773,
+      "match": true,
+      "saved_original_workbook_cell": "AF4"
+    },
+    {
+      "year": 2021,
+      "region": "Japan",
+      "period_type": "calendar_year",
+      "concept": "corporate_bankruptcy",
+      "source_publication_value": 6030,
+      "saved_value": 6030,
+      "match": true,
+      "saved_original_workbook_cell": "AG4"
+    },
+    {
+      "year": 2022,
+      "region": "Japan",
+      "period_type": "calendar_year",
+      "concept": "corporate_bankruptcy",
+      "source_publication_value": 6428,
+      "saved_value": 6428,
+      "match": true,
+      "saved_original_workbook_cell": "AH4"
+    },
+    {
+      "year": 2023,
+      "region": "Japan",
+      "period_type": "calendar_year",
+      "concept": "corporate_bankruptcy",
+      "source_publication_value": 8690,
+      "saved_value": 8690,
+      "match": true,
+      "saved_original_workbook_cell": "AI4"
+    },
+    {
+      "year": 2024,
+      "region": "Japan",
+      "period_type": "calendar_year",
+      "concept": "corporate_bankruptcy",
+      "source_publication_value": 10006,
+      "saved_value": 10006,
+      "match": true,
+      "saved_original_workbook_cell": "AJ4"
+    }
+  ],
+  "results": {
+    "observed_n": 8,
+    "matched_n": 8,
+    "mismatch_n": 0,
+    "missing_n": 0,
+    "duplicate_years": 0,
+    "only_comparison_target": "8 annual saved values and primary publisher public year table",
+    "prior_secondary_evidence": "data/audits/CODEX_P0_C04_1_C04_4_TSR_RECONCILIATION_20261211.json"
+  },
+  "limitations": [
+    "Official publisher HTML was read in web text representation; original HTTP bytes and corresponding immutable SHA-256 were not acquired or persisted.",
+    "The source HTML is not a fixed publication-version original; original whitepaper XLSX URL was previously HTTP 403.",
+    "The independent comparison verifies the eight annual numeric values but does not prove source file original byte integrity, the entire research-wide C04-1 provenance chain, or every seven-condition QA gate.",
+    "No claims about causality, 2017–2024 monthly totals completeness, or closure/dissolution figures."
+  ],
+  "decision": {
+    "item_qa": "HOLD",
+    "formal_adoption": "NOT_ADOPTED",
+    "updated_formal_pass_count": 19,
+    "updated_formal_hold_count": 90,
+    "analysis": "NOT_RUN",
+    "next": "Acquire a stable original-byte source or independently verifiable frozen publisher source snapshot; bind the annual source's >=10M JPY definition to 8 saved rows and perform full seven-condition adoption check."
+  }
+}
