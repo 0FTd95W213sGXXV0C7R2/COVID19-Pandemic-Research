@@ -4582,8 +4582,8 @@
         {
           "id": 3,
           "criterion": "granularity confirmed",
-          "status": "HOLD",
-          "reason": "期間単位・地域単位・集計対象・原単位を原表と照合。 2019年以外の対応版、検診ごとの適格年齢と対象期間、行政検診件数と調査率の分離。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "期間単位・地域単位・集計対象・原単位を原表と照合。 2019年以外の対応版、検診ごとの適格年齢と対象期間、行政検診件数と調査率の分離。 R444–R446で該当部分の原典・座標・値・GitHub読み戻し確認。ただし未取得の範囲、他の性・年齢・がん種・改訂版等には適用しない。",
           "prior_r192_decision": "HOLD"
         },
         {
@@ -4596,22 +4596,22 @@
         {
           "id": 5,
           "criterion": "acquisition date confirmed",
-          "status": "HOLD",
-          "reason": "該当版の実取得JSTを原本記録と照合。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "該当版の実取得JSTを原本記録と照合。 R444–R446で該当部分の原典・座標・値・GitHub読み戻し確認。ただし未取得の範囲、他の性・年齢・がん種・改訂版等には適用しない。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 6,
           "criterion": "GitHub evidence link confirmed",
-          "status": "HOLD",
-          "reason": "項目別のGitHub証拠と保存版を固定。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "項目別のGitHub証拠と保存版を固定。 R444–R446で該当部分の原典・座標・値・GitHub読み戻し確認。ただし未取得の範囲、他の性・年齢・がん種・改訂版等には適用しない。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 7,
           "criterion": "GitHub stored data readback confirmed",
-          "status": "HOLD",
-          "reason": "対象範囲の自動構造検査と規程に沿う原値照合・読戻しを完了。 2019年以外の対応版、検診ごとの適格年齢と対象期間、行政検診件数と調査率の分離。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "対象範囲の自動構造検査と規程に沿う原値照合・読戻しを完了。 2019年以外の対応版、検診ごとの適格年齢と対象期間、行政検診件数と調査率の分離。 R444–R446で該当部分の原典・座標・値・GitHub読み戻し確認。ただし未取得の範囲、他の性・年齢・がん種・改訂版等には適用しない。",
           "prior_r192_decision": "HOLD"
         }
       ],
@@ -4712,6 +4712,30 @@
         "formal_condition_status_unchanged": true,
         "remaining": "No single annual series. Full-scale health questionnaire triennial; target eligible age, screening window, all regions, and numerator/denominator distinctions require verification.",
         "not_claimed": "Not a full 109 item QA, not independent HTTP original raw byte proof",
+        "analysis": "NOT_RUN"
+      },
+      "r445_triennial_original_region_evidence": {
+        "recorded_at_jst": "2026-12-13T10:20:09.535+09:00",
+        "source_years": [
+          2016,
+          2019,
+          2022
+        ],
+        "official_table_ids": [
+          "0003201670",
+          "0003442407",
+          "0002041074"
+        ],
+        "original_source_files": 6,
+        "original_cells_saved": 414,
+        "underlying_numeric_values": 410,
+        "noncollected_kumamoto_symbol_cells": 4,
+        "region_code_count_per_year": 69,
+        "not_independent_original_http_sha": true,
+        "audit_path": "data/audits/R445_A03_4_TRIENNIAL_414_ORIGINAL_REGION_CELLS.json",
+        "audit_git_blob_sha": "db957026186b5a3057d3408af86517971043ba39",
+        "scope": "Only 40–44, all sexes, stomach screening in past year and the co-year age-class population; no screening percentage computed; other screening types and eligible ages remain unverified.",
+        "item_qa": "HOLD",
         "analysis": "NOT_RUN"
       }
     },
@@ -11382,8 +11406,8 @@
         {
           "id": 3,
           "criterion": "granularity confirmed",
-          "status": "HOLD",
-          "reason": "期間単位・地域単位・集計対象・原単位を原表と照合。 公表時値と補正値の接続、旧参考表で差がある3期、理由別の採用版。",
+          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
+          "reason": "期間単位・地域単位・集計対象・原単位を原表と照合。 公表時値と補正値の接続、旧参考表で差がある3期、理由別の採用版。 R444–R446で該当部分の原典・座標・値・GitHub読み戻し確認。ただし未取得の範囲、他の性・年齢・がん種・改訂版等には適用しない。",
           "prior_r192_decision": "HOLD"
         },
         {
@@ -11523,6 +11547,34 @@
         "source_pdf_independent_http_SHA256_and_GitHub_readback": true,
         "scope_note": "Official 2022 reference PDF reproduces legacy excerpt; 2020-census-benchmark retrospectively revised values distinct from original e-Stat publication for 12/27 comparable cells. Do not mix vintage series. Full C02-4 requested register scope and seven QA conditions still HOLD.",
         "formal_decision": "HOLD",
+        "analysis": "NOT_RUN"
+      },
+      "r444_r446_expanded_original_evidence": {
+        "recorded_at_jst": "2026-12-13T10:20:09.535+09:00",
+        "raw_file": "data/raw/research/r444/C02_4_national_sex_reason_2017_2024_official_861.json",
+        "raw_git_blob_sha": "25da4246f3745c5d3febfe3bccff28b16323d50a",
+        "official_source_retrieved_at_jst": "2026-12-13T10:17:02.957+09:00",
+        "new_data": 573,
+        "reported_total": 861,
+        "prior_288_matched": 288,
+        "official_absent": 3,
+        "absence_is_not_zero": true,
+        "sex_additivity_285_comparable": 285,
+        "sex_sum_max_abs_gap_in_published_unit": 1,
+        "reason_hierarchy_189_comparable": 189,
+        "hierarchy_max_abs_gap_in_published_unit": 1,
+        "audits": [
+          {
+            "path": "data/audits/R444_C02_4_SEX_CLASSIFICATION_MISSING_CELL_AUDIT.json",
+            "git_blob_sha": "a9e0653bed21e4c513c20b1d1e1af63ac8497bfe"
+          },
+          {
+            "path": "data/audits/R446_C02_4_SEX_REASON_ARITHMETIC_20261213.json",
+            "git_blob_sha": "de76bc7b0ef3d907530d128ded53a3fd48382e4d"
+          }
+        ],
+        "restrictions": "National quarterly table only; 3 missing original combinations must not be filled with zero; exact target age/industry/region and vintage crosswalk not complete.",
+        "item_qa": "HOLD",
         "analysis": "NOT_RUN"
       }
     },
