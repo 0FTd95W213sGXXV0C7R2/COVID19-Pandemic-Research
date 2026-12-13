@@ -37,4 +37,11 @@ jobs:
           for path in data/raw/research/r449/*.csv data/audits/R449_H05_5_2017_2019_MUNICIPAL_EXCLUSIONS.json; do
             git show "origin/research/acquisition-qa-r142:$path" | cmp - "$path"
           done
-          python -c "import json,hashlib,pathlib; a=json.loads(pathlib.Path('data/audits/R449_H05_5_2017_2019_MUNICIPAL_EXCLUSIONS.json').read_text()); [(__import__('builtins').exec('assert hashlib.sha256(pathlib.Path(y[\"raw_original_path\"]).read_bytes()).hexdigest()==y[\"original_sha256\"]')) for y in a['years']]; print('R449_RAW_BYTES_REMOTE_READBACK_VERIFIED')"
+          python - <<'PY'
+          import json, hashlib, pathlib
+          audit = json.loads(pathlib.Path('data/audits/R449_H05_5_2017_2019_MUNICIPAL_EXCLUSIONS.json').read_text())
+          for year in audit['years']:
+              original = pathlib.Path(year['raw_original_path']).read_bytes()
+              assert hashlib.sha256(original).hexdigest() == year['original_sha256']
+          print('R449_RAW_BYTES_REMOTE_READBACK_VERIFIED')
+          PY
