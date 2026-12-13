@@ -45,6 +45,7 @@ def main():
  coverage=defaultdict(lambda:{"records":0,"numeric":0,"blank":0,"marker":0,"industry":set(),"size":set(),"type":set()})
  for p in SOURCES:
   blob=p.read_bytes()
+  original_sha=sha(blob)
   s,enc=parse(blob)
   it=csv.reader(io.StringIO(s,newline=""))
   allrows=list(it)
@@ -54,7 +55,7 @@ def main():
   columns=[x.strip() for x in allrows[head_idx]]
   if INDICATOR not in columns:raise ValueError(f"MLS indicator absent from {p.name}")
   pos={name:columns.index(name) for name in HEAD+[INDICATOR]}
-  info={"path":str(p.relative_to(ROOT)),"sha256":sha(blob),"bytes":len(blob),
+  info={"path":str(p.relative_to(ROOT)),"sha256":original_sha,"bytes":len(blob),
     "encoding":enc,"header_source_row":head_idx+1,"source_data_rows":0,
     "target_2017_2024_rows":0,"target_monthly_rows":0,"target_numeric":0,
     "row_width_exceptions":0,"source_month_labels":Counter(),"original_marker_examples":Counter(),
@@ -85,7 +86,7 @@ def main():
    v["records"]+=1;v[state.lower() if state!="ORIGINAL_MARKER" else "marker"]+=1
    v["industry"].add(d["産業分類"]);v["size"].add(d["規模"]);v["type"].add(d["就業形態"])
    for k in ("産業分類","規模","就業形態","種別"):axis[(p.name,k)].add(d[k])
-   records.append([p.name,sha(blob),idx,d["種別"],year,month,d["産業分類"],
+   records.append([p.name,original_sha,idx,d["種別"],year,month,d["産業分類"],
                    d["規模"],d["就業形態"],d[INDICATOR],number,state])
   info["source_month_labels"]=dict(info["source_month_labels"])
   info["original_marker_examples"]=dict(info["original_marker_examples"].most_common(25))
