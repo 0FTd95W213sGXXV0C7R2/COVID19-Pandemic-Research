@@ -2119,3 +2119,8 @@ QA PASS全項目を正式採用扱いとするユーザー指示を[運用規程
 - 東京商工リサーチ[一次公表年次一覧](https://www.tsr-net.co.jp/news/status/transition/)から2017–2024年の暦年倒産8件を独立読取り、GitHub保存CSV 8座標と**8/8完全一致**。[R453監査](../data/audits/R453_C04_1_TSR_OFFICIAL_8YEAR_DIRECT_COMPARE_20261213.json)に年・値・保存側原セルを記録し、元CSVはGit Blob `b1bbc5fca487a7dae32088dad0d13ed748687ddf`。
 - 白書XLSX HTTP403と公表HTML原HTTPバイト未保存により原本バイト完全性の独立検査は未完。Web閲覧を原本保存と偽らない。**C04-1 HOLDを維持、QA PASS19/HOLD90・正式採用19、新規PASS0、分析NOT_RUN**。
 - 次回再開：原本版を固定可能な公式公表元HTMLの実バイト保存・SHA256・GitHub再読戻しを経て、全国暦年／負債1000万円以上／企業倒産（休廃業と別）を完全整合し七条件を再判定。過去の8値および2022–24月別の再抽出は避ける。記録日時JST=2026-12-13T11:48:59+09:00。
+
+
+### 2026-12-13T11:55:58.084+09:00（ChatGPT／R454–R455 C04-1 正式採用）
+- TSR公式年次表の実バイト・統計定義ページ原バイト2原本を保存し独立SHAと遠隔Git読戻しを照合。2017～2024年8/8一致、無差分。受領[R454](../data/audits/R454_C04_1_OFFICIAL_RAW_BYTES_AND_8_VALUES.json)、独立[R455](../data/audits/R455_C04_1_SEVEN_CONDITION_ADOPTION.json)。
+- 全国暦年×TSR負債1000万円以上の企業倒産のみ採用。休廃業・月次・因果推論なし。主CSV／109QA／NEXT_ACTIONS反映、PASS20/HOLD89、分析未実施。日時JST=2026-12-13T11:55:58.084+09:00。

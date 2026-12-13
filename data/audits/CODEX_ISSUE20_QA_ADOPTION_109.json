@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-13T10:49:09.200+09:00",
+  "recorded_at_jst": "2026-12-13T11:55:58.084+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -94,8 +94,8 @@
     }
   ],
   "item_qa_counts": {
-    "PASS": 19,
-    "HOLD": 90
+    "PASS": 20,
+    "HOLD": 89
   },
   "items": [
     {
@@ -12474,74 +12474,94 @@
       "id": "C04-1",
       "title": "全国企業倒産件数",
       "domain": "C04",
-      "item_qa": "HOLD",
-      "observed_scope": "全国年次倒産8値の保存範囲確認済・元XLSX独立照合HOLD",
-      "period": "2017～2024年の年次8値（別概念の休廃業8値は含めない）",
-      "granularity": "全国・暦年・負債総額1000万円以上の企業倒産件数（件）",
+      "item_qa": "PASS",
+      "observed_scope": "TSR nationwide original bankruptcy calendar-year counts, eight years 2017-2024, 8/8 official publisher rows matched with raw byte SHA and remote Git readback.",
+      "period": "2017～2024暦年（年次8値）",
+      "granularity": "全国×暦年×企業倒産件数・負債総額1000万円以上（件）",
       "required_scope": {
         "plan": "README.md",
         "register": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
       },
       "bounded_new_check": "R453 TSR official public annual 2017-2024 source values 8/8 equal saved CSV, source HTML original-byte SHA and full seven-condition checks still pending.",
-      "series_qa": "PRIOR_EVIDENCE_OR_UNASSESSED",
+      "series_qa": "PASS_ORIGINAL_SCOPE",
       "conditions": [
         {
           "id": 1,
           "criterion": "all CSV register columns are resolved (no 不明; non-applicable values explicitly marked)",
-          "status": "HOLD",
-          "reason": "主台帳の取得範囲、統合ID、単位と来歴欄を対象系列で確定。",
-          "prior_r192_decision": "HOLD"
+          "status": "PASS",
+          "reason": "R455 One main-register row, all 18 columns populated or explicitly N/A; exact calendar-year 2017-2024 national series and source/acquisition/provenance recorded.",
+          "prior_r192_decision": "HOLD",
+          "final_audit_ref": "data/audits/R455_C04_1_SEVEN_CONDITION_ADOPTION.json",
+          "pass_verified_at_jst": "2026-12-13T11:55:58.084+09:00"
         },
         {
           "id": 2,
           "criterion": "acquisition scope confirmed",
-          "status": "HOLD",
-          "reason": "研究要求期間・地域・属性と原本の観測範囲を比較して不足を確定。 同一白書原表又は原典への直接リンクと同一定義・全対象年の読戻し。",
-          "prior_r192_decision": "HOLD"
+          "status": "PASS",
+          "reason": "R455 Eight years 2017-2024 present once each; 8/8 independently parsed publisher annual table rows equal eight saved source-cell transcriptions; 0 missing or extra within this required series.",
+          "prior_r192_decision": "HOLD",
+          "final_audit_ref": "data/audits/R455_C04_1_SEVEN_CONDITION_ADOPTION.json",
+          "pass_verified_at_jst": "2026-12-13T11:55:58.084+09:00"
         },
         {
           "id": 3,
           "criterion": "granularity confirmed",
-          "status": "HOLD",
-          "reason": "期間単位・地域単位・集計対象・原単位を原表と照合。 同一白書原表又は原典への直接リンクと同一定義・全対象年の読戻し。",
-          "prior_r192_decision": "HOLD"
+          "status": "PASS",
+          "reason": "R455 TSR published bankruptcies (NOT cessation/dissolution), Japan national, calendar year rather than fiscal year, liabilities >= 10 million JPY; official publisher's scope text independently captured.",
+          "prior_r192_decision": "HOLD",
+          "final_audit_ref": "data/audits/R455_C04_1_SEVEN_CONDITION_ADOPTION.json",
+          "pass_verified_at_jst": "2026-12-13T11:55:58.084+09:00"
         },
         {
           "id": 4,
           "criterion": "official source URL confirmed",
-          "status": "HOLD",
-          "reason": "該当指標と公式一次URL又は研究評価の原著を対応付け。",
-          "prior_r192_decision": "HOLD"
+          "status": "PASS",
+          "reason": "R455 Both first-party publisher URLs live, source HTML original bytes retrieved, public original link and edition hash pinned.",
+          "prior_r192_decision": "HOLD",
+          "final_audit_ref": "data/audits/R455_C04_1_SEVEN_CONDITION_ADOPTION.json",
+          "pass_verified_at_jst": "2026-12-13T11:55:58.084+09:00"
         },
         {
           "id": 5,
           "criterion": "acquisition date confirmed",
-          "status": "PRIOR_PASS_SCOPE_PENDING_CURRENT_CHECK",
-          "reason": "該当版の実取得JSTを原本記録と照合。",
-          "prior_r192_decision": "PASS"
+          "status": "PASS",
+          "reason": "R455 Each publisher download has actual JST time, HTTP final URL and SHA-256 receipt; historical original workbook 403 not confused with new publisher primary source.",
+          "prior_r192_decision": "PASS",
+          "final_audit_ref": "data/audits/R455_C04_1_SEVEN_CONDITION_ADOPTION.json",
+          "pass_verified_at_jst": "2026-12-13T11:55:58.084+09:00"
         },
         {
           "id": 6,
           "criterion": "GitHub evidence link confirmed",
-          "status": "HOLD",
-          "reason": "項目別のGitHub証拠と保存版を固定。",
-          "prior_r192_decision": "HOLD"
+          "status": "PASS",
+          "reason": "R455 Two original HTML byte streams and R454 receipt are published to official research branch and their bytes are independently fetched by git fetch + git show from origin.",
+          "prior_r192_decision": "HOLD",
+          "final_audit_ref": "data/audits/R455_C04_1_SEVEN_CONDITION_ADOPTION.json",
+          "pass_verified_at_jst": "2026-12-13T11:55:58.084+09:00"
         },
         {
           "id": 7,
           "criterion": "GitHub stored data readback confirmed",
-          "status": "HOLD",
-          "reason": "対象範囲の自動構造検査と規程に沿う原値照合・読戻しを完了。 同一白書原表又は原典への直接リンクと同一定義・全対象年の読戻し。",
-          "prior_r192_decision": "HOLD"
+          "status": "PASS",
+          "reason": "R455 Original HTML publisher table re-parsed 8/8 and saved values all match; two published original source HTTP byte SHA-256 hashes match remote git readback; no missing/source mismatches.",
+          "prior_r192_decision": "HOLD",
+          "final_audit_ref": "data/audits/R455_C04_1_SEVEN_CONDITION_ADOPTION.json",
+          "pass_verified_at_jst": "2026-12-13T11:55:58.084+09:00"
         }
       ],
       "evidence": [
         "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
         "data/audits/CODEX_ISSUE20_ADDITIONAL_SOURCE_CHECKS.json",
-        "data/audits/R453_C04_1_TSR_OFFICIAL_8YEAR_DIRECT_COMPARE_20261213.json"
+        "data/audits/R453_C04_1_TSR_OFFICIAL_8YEAR_DIRECT_COMPARE_20261213.json",
+        "data/metadata/c04/c04_2017_2024_annual_source_cell_transcriptions_20261201.csv",
+        "data/audits/R454_C04_1_OFFICIAL_RAW_BYTES_AND_8_VALUES.json",
+        "data/raw/c04/tsr/r454/annual_transition_original.html",
+        "data/raw/c04/tsr/r454/statistical_definition_original.html",
+        "data/audits/R455_C04_1_SEVEN_CONDITION_ADOPTION.json"
       ],
       "source_urls": [
-        "https://www.chusho.meti.go.jp/pamflet/hakusyo/2025/chusho/excel/b1_1_60.xlsx"
+        "https://www.tsr-net.co.jp/news/status/transition/",
+        "https://www.tsr-net.co.jp/news/status/"
       ],
       "current_official_probes": [
         {
@@ -12552,10 +12572,10 @@
           "error": ""
         }
       ],
-      "remaining": "同一白書原表又は原典への直接リンクと同一定義・全対象年の読戻し。",
+      "remaining": "なし（当該登録系列の正式QA7条件充足）。",
       "owner": "Codex取得・QA候補",
-      "adoption_candidate": "ON_HOLD",
-      "formal_adoption": "NOT_ADOPTED",
+      "adoption_candidate": "PASS",
+      "formal_adoption": "ADOPTED",
       "analysis_permission": false,
       "scope_granularity_review": {
         "reviewed_at_jst": "2026-12-12T08:04:00.714+09:00",
@@ -12595,15 +12615,7 @@
         "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
         "data/audits/CODEX_ISSUE20_ADDITIONAL_SOURCE_CHECKS.json"
       ],
-      "remaining_condition_ids": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
+      "remaining_condition_ids": [],
       "integrated_crosscheck": {
         "recorded_at_jst": "2026-12-13T00:30:56.174911+09:00",
         "source_report_blob": "408caa7a9e27df0c686e56c0dcedcc7c9fee23b2",
@@ -12632,7 +12644,9 @@
         "scope": "Japan annual 2017–2024 corporate bankruptcy counts",
         "item_qa": "HOLD",
         "formal_adoption": "NOT_ADOPTED"
-      }
+      },
+      "adopted_at_jst": "2026-12-13T11:55:58.084+09:00",
+      "r455_formal_adoption_evidence": "data/audits/R455_C04_1_SEVEN_CONDITION_ADOPTION.json"
     },
     {
       "id": "C04-4",
@@ -17435,8 +17449,8 @@
   "hold_resolution_priority": "data/audits/CODEX_ISSUE20_HOLD93_RESOLUTION_PRIORITY.json",
   "priority_five_latest_evidence": "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
   "formal_adoption_counts": {
-    "ADOPTED": 19,
-    "NOT_ADOPTED": 90
+    "ADOPTED": 20,
+    "NOT_ADOPTED": 89
   },
   "integration": {
     "recorded_at_jst": "2026-12-13T00:16:34.505+09:00",
@@ -17596,5 +17610,11 @@
     "evidence_path": "data/audits/R452_H05_5_INDEPENDENT_SEVEN_CONDITION_ADOPTION_GATE.json",
     "source_blob_sha": "0f03b7ce6115281af22bc36a7790a67dace5349c",
     "scope_unchanged": true
+  },
+  "r455_latest_adoption": {
+    "item": "C04-1",
+    "source_receipt": "data/audits/R454_C04_1_OFFICIAL_RAW_BYTES_AND_8_VALUES.json",
+    "gate": "data/audits/R455_C04_1_SEVEN_CONDITION_ADOPTION.json",
+    "recorded_at_jst": "2026-12-13T11:55:58.084+09:00"
   }
 }

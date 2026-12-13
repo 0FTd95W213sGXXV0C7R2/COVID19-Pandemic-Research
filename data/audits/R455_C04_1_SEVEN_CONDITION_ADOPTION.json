@@ -1,0 +1,61 @@
+{
+  "recorded_at_jst": "2026-12-13T11:55:58.084+09:00",
+  "item_id": "C04-1",
+  "decision": "PASS",
+  "method": "primary publisher actual HTTP bytes; independently parsed year/number table; remote Git readback against raw acquisition hashes",
+  "period": "2017-2024",
+  "frequency": "calendar_year",
+  "region": "Japan",
+  "measure": "TSR bankruptcy counts where liabilities >= JPY 10M",
+  "passed_original_cells": 8,
+  "required_original_cells": 8,
+  "source_receipt": "data/audits/R454_C04_1_OFFICIAL_RAW_BYTES_AND_8_VALUES.json",
+  "source_sha256": {
+    "annual": "d3649771d5fb888d241650560b20657cb115c8d7e11f4b28683f8616976885d1",
+    "definition": "d6be87be3cd6e47cde93ded8b9420c1acacddf00f91278be2605dbab5cc83dc9"
+  },
+  "remote_readback": "two raw source HTML bodies and R454 receipt MATCH",
+  "condition_evidence": [
+    {
+      "condition": 1,
+      "decision": "PASS",
+      "evidence": "One main-register row, all 18 columns populated or explicitly N/A; exact calendar-year 2017-2024 national series and source/acquisition/provenance recorded."
+    },
+    {
+      "condition": 2,
+      "decision": "PASS",
+      "evidence": "Eight years 2017-2024 present once each; 8/8 independently parsed publisher annual table rows equal eight saved source-cell transcriptions; 0 missing or extra within this required series."
+    },
+    {
+      "condition": 3,
+      "decision": "PASS",
+      "evidence": "TSR published bankruptcies (NOT cessation/dissolution), Japan national, calendar year rather than fiscal year, liabilities >= 10 million JPY; official publisher's scope text independently captured."
+    },
+    {
+      "condition": 4,
+      "decision": "PASS",
+      "evidence": "Both first-party publisher URLs live, source HTML original bytes retrieved, public original link and edition hash pinned."
+    },
+    {
+      "condition": 5,
+      "decision": "PASS",
+      "evidence": "Each publisher download has actual JST time, HTTP final URL and SHA-256 receipt; historical original workbook 403 not confused with new publisher primary source."
+    },
+    {
+      "condition": 6,
+      "decision": "PASS",
+      "evidence": "Two original HTML byte streams and R454 receipt are published to official research branch and their bytes are independently fetched by git fetch + git show from origin."
+    },
+    {
+      "condition": 7,
+      "decision": "PASS",
+      "evidence": "Original HTML publisher table re-parsed 8/8 and saved values all match; two published original source HTTP byte SHA-256 hashes match remote git readback; no missing/source mismatches."
+    }
+  ],
+  "limitations": [
+    "Source is an HTML edition fetched at the recorded JST and pinned by raw bytes/SHA; previous white-paper XLSX is not claimed to have been re-downloaded.",
+    "Only national calendar-year bankruptcy cases 2017-2024 are adopted, exactly matching registered original requirement; no monthly, prefecture, industry or cessation proxy imported.",
+    "Research adoption is not causal analysis and does not authorize analysis."
+  ],
+  "analysis": "NOT_RUN"
+}

@@ -1147,3 +1147,9 @@ User instruction: automation is a means, not the research goal. [Policy](POLICY.
 ### R453：C04-1 全国企業倒産件数の一次公表元8年値独立照合（2026-12-13T11:48:59+09:00 JST）
 - 東京商工リサーチ公式[年次倒産推移](https://www.tsr-net.co.jp/news/status/transition/)の2017–2024年の暦年値を直接読取り、既保存の[8原値CSV](../data/metadata/c04/c04_2017_2024_annual_source_cell_transcriptions_20261201.csv)と年×全国×企業倒産で**8/8件一致（原値差0、欠落0）**。2017=8,405、2018=8,235、2019=8,383、2020=7,773、2021=6,030、2022=6,428、2023=8,690、2024=10,006。休廃業・解散系列は比較対象外。
 - [R453原表対候補座標監査](../data/audits/R453_C04_1_TSR_OFFICIAL_8YEAR_DIRECT_COMPARE_20261213.json)を保存。白書元XLSXは過去HTTP403、今回のWeb閲覧は原本HTTP実バイト・SHA-256保存ではないため原本バイトの独立保存・版固定は**未完**。全国年次8値の一次発表元との照合のみ新規確定し、全7条件充足と断定しない。**C04-1 HOLD／正式QA全体PASS19・HOLD90／分析NOT_RUN**。取得・監査記録日時JST=2026-12-13T11:48:59+09:00。
+
+
+### R454–R455 C04-1 一次公表元原バイト保存・正式QA採用（2026-12-13T11:55:58.084+09:00 JST）
+- [R454原本受領](../data/audits/R454_C04_1_OFFICIAL_RAW_BYTES_AND_8_VALUES.json)：TSR公式年次表・統計定義HTMLの実HTTP原本バイトを2件保存、取得JST/HTTP/独立SHA256記録、遠隔Git fetch/showで原本と受領票の全内容一致。
+- 2017–2024全国暦年倒産件数8/8を独立解析・保存元値と照合。負債総額1千万円以上、年度・休廃業を排除。白書XLSX 403は一次公表元の原HTML保存で代替。
+- [R455七条件](../data/audits/R455_C04_1_SEVEN_CONDITION_ADOPTION.json)・主CSV・QA JSONを更新。**PASS20/HOLD89**、正式採用20、分析NOT_RUN。
