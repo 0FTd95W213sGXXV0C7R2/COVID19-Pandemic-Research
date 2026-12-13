@@ -89,34 +89,41 @@ def fetch():
     try:
         documents = {}
         for role, url, rel in SOURCES:
-            resp = sess.get(url, timeout=(12, 40), allow_redirects=True)
-            resp.raise_for_status()
-            raw = resp.content
-            if len(raw) < 1000 or len(raw) > 3_000_000:
-                raise ValueError("unexpected source byte length: " + role)
             path = ROOT / rel
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(raw)
-            if sha(path.read_bytes()) != sha(raw):
-                raise ValueError("local original byte mismatch: " + role)
+            prior = load(AUDIT) if AUDIT.is_file() else {}
+            prior_entry = next((x for x in prior.get("sources", []) if x["role"] == role), None)
+            if path.is_file() and prior_entry and sha(path.read_bytes()) == prior_entry["sha256_http_body"]:
+                raw = path.read_bytes()
+                entry = dict(prior_entry)
+                entry["reused_existing_original_at_jst"] = jst()
+            else:
+                resp = sess.get(url, timeout=(12, 40), allow_redirects=True)
+                resp.raise_for_status()
+                raw = resp.content
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+                entry = {
+                    "role": role, "url": url, "effective_url": resp.url,
+                    "path": rel, "received_at_jst": jst(), "http_status": resp.status_code,
+                    "length": len(raw), "sha256_http_body": sha(raw),
+                    "etag": resp.headers.get("ETag"),
+                    "last_modified": resp.headers.get("Last-Modified"),
+                    "content_type": resp.headers.get("Content-Type"),
+                }
+            if len(raw) < 1000 or len(raw) > 3_000_000 or sha(path.read_bytes()) != entry["sha256_http_body"]:
+                raise ValueError("source byte length or saved-byte mismatch: " + role)
             documents[role] = BeautifulSoup(raw, "html.parser")
-            receipt["sources"].append({
-                "role": role, "url": url, "effective_url": resp.url,
-                "path": rel, "received_at_jst": jst(), "http_status": resp.status_code,
-                "length": len(raw), "sha256_http_body": sha(raw),
-                "etag": resp.headers.get("ETag"),
-                "last_modified": resp.headers.get("Last-Modified"),
-                "content_type": resp.headers.get("Content-Type"),
-            })
+            receipt["sources"].append(entry)
         actual = {}
         for tr in documents["annual"].find_all("tr"):
-            tds = tr.find_all(["td"])
-            if len(tds) < 2:
+            row_heading = tr.find("th", attrs={"scope": "row"})
+            tds = tr.find_all("td", recursive=False)
+            if row_heading is None or len(tds) < 1:
                 continue
-            m = re.match(r"^\s*(20(?:17|18|19|20|21|22|23|24))\b", tds[0].get_text(" ", strip=True))
+            m = re.match(r"^\s*(20(?:17|18|19|20|21|22|23|24))\b", row_heading.get_text(" ", strip=True))
             if m:
                 year = int(m.group(1))
-                count = int(re.sub(r"[\s,，]", "", tds[1].get_text(" ", strip=True)))
+                count = int(re.sub(r"[\s,，]", "", tds[0].get_text(" ", strip=True)))
                 if year in actual:
                     raise ValueError("duplicate official source year: " + str(year))
                 actual[year] = count
