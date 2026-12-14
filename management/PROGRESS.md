@@ -1728,3 +1728,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 対象：USA/CHN/WLD×CY2017–2024×GDP実質成長率・CPIインフレ率（WDI source2、更新2026-11-11）のみ正式S限定PASS。世界CPI2022は国別179件の中央値と既済再現監査が一致。WDI raw JSONはDot/GitHub保存であり、JPSREの許可ホスト拡大はしていない。本ターン原HTTP bytes再取得・SHA新規独立計算は行わず過去原本監査を再利用。
 - 日本の2026-12-08内閣府実質暦年GDP前年比とWDI各国のconstant-LCU annual GDP%は暦年／実質成長率という概念が概ね対応する一方、公表版・精度・各国推計法が異なる。日本の年別値をWDIと完全同一の統計原本と断定しない。Iは指定用途未評価、Aは未許可。
 - X01-19は既存S=PASSで項目数増分0。正式109件の実再集計はS-PASS57/S-HOLD52、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧七条件HOLD。
+
+
+### 2026-12-14T23:45:52.695+09:00／B02-11：2023年5類移行の公式HTML原本をJPSRE取得、解析型ゲート判明
+- 厚生労働省 https://www.mhlw.go.jp/stf/corona5rui.html をJPSRE v20公式取得（200、78,547 B、原本SHA-256 `dfbdec1bbf23cc9055bda6a39e3cd7c1bd4f28e8a6ea55702b6f612d48725cdd`、来歴SHA `0dad7ab9c86ab294b18f1389f759441deab9cfdce6f27c82e00df3eb`）。取得JST 23:45:33.062、保存・読み戻し成功のツール報告。保存前所有者索引337件走査で対象URL0件。
+- 原公式本文の2023-05-08の5類移行・感染者/濃厚接触者への法定外出自粛要請終了と、施設による就業上の判断が別であることを確認。実運用件数・2020〜22年の法令時系列は未確認。
+- **不具合**：declared `text/html`なのにJPSREが`text/csv`・1270行として誤認し、保存済原本`verify_official_file`が`FILE_VERIFICATION_UNAVAILABLE`。独立SHA・適切な形式認定が成立せず、**B02-11 S=HOLD、C=PARTIAL、I未査定、A未許可／増分PASS0**。詳細[監査](../data/audits/CHATGPT_B02_11_5RUI_OFFICIAL_HTML_OWNER_ORIGINAL_AND_CONTENTTYPE_GATE_20261214.json)・エンジン[Issue #57](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/57)。Codex担当XLS Issue #52とは分離。
