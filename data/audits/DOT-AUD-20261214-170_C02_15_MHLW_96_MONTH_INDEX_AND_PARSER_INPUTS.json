@@ -1,0 +1,82 @@
+{
+  "auditId": "DOT-AUD-20261214-170",
+  "startJST": "2026-12-14T17:30:33+09:00",
+  "recordedJST": "2026-12-14T17:32:34+09:00",
+  "baseline": {
+    "commit": "09d1cc7a11f9a7639bfc4470c2fbaddbb1fd64fb",
+    "path": "data/audits/JPSRE_C02_15_2017_2024_96_MONTH_LOCAL_OFFICIAL_ARCHIVE_20261214.json",
+    "gitBlob": "7a7e6663ff5e33282246790c7f9db56d4459fd7c"
+  },
+  "monthIndex": {
+    "method": "固定台帳96行の月と実在する地方調査月報ページへのリンクを、厚労省2索引の普通GETで独立照合。台帳の原本URLから月報ページを対応付けた。原本リンク自体は選定3件のページ上のみ確認。",
+    "N": 96,
+    "k": 96,
+    "matches": 96,
+    "mismatches": 0,
+    "indeterminate": 0,
+    "uniqueMonths": 96,
+    "uniqueUrls": 96,
+    "uniqueRecordedDigests": 96,
+    "indexes": [
+      {
+        "url": "https://www.mhlw.go.jp/toukei/list/30-1a.html",
+        "responseSha256": "58d5b2b05aea4a63aca02eb545280a7512ea63ada4c01257913880a8776663d0"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/toukei/list/30-1k.html",
+        "responseSha256": "0be53b5d6718a121e2a82446a950a9adf14952de4960388b8fbac80785fd359d"
+      }
+    ]
+  },
+  "riskCases": {
+    "selection": "台帳から読込障害の記録がある2017-01・2018-01・2024-11の3原本を先に固定した目的全数。無作為抽出・96ファイルの全バイト試験ではない。",
+    "N": 3,
+    "k": 3,
+    "matches": 3,
+    "mismatches": 0,
+    "indeterminate": 0,
+    "archiveFraction": 0.03125,
+    "comparison": "公式月報ページで掲載を確認した原本URLの独立通常GETとJPSRE台帳のサイズ・SHA-256の比較。所有者保管庫からの独立原本読戻し・原値照合ではない。",
+    "files": [
+      {
+        "period": "2017-01",
+        "source": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/29/2901/xls/2901.xls",
+        "officialMonthPage": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/29/2901/index.html",
+        "officialMonthPageResponseSha256": "8df0866694f6e8e53d7a4d7a71dd5993c39ef1a109d1e27692a1d2552764f5df",
+        "http": 200,
+        "referenceBytes": 58880,
+        "observedBytes": 58880,
+        "referenceSha256": "ba0cc16a41da9ca32c6f92d230037f01bb050b03d504a7128d92c6dfda4bf64b",
+        "independentSha256": "ba0cc16a41da9ca32c6f92d230037f01bb050b03d504a7128d92c6dfda4bf64b",
+        "classification": "OLE CFB Excel; upstream run reported PARSER_STARTUP_FAILED/LAUNCHER_MISSING"
+      },
+      {
+        "period": "2018-01",
+        "source": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/30/3001/xls/3001.xls",
+        "officialMonthPage": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/30/3001/index.html",
+        "officialMonthPageResponseSha256": "52425d5aefd8d1636454abc267b51ab5c1f59c973a839f58fc23d05a76c72a2f",
+        "http": 200,
+        "referenceBytes": 61440,
+        "observedBytes": 61440,
+        "referenceSha256": "66b0fc3121f2fa1cb2bd6429b22dc7898666a1974904ea0960e3873ce906ada9",
+        "independentSha256": "66b0fc3121f2fa1cb2bd6429b22dc7898666a1974904ea0960e3873ce906ada9",
+        "classification": "OLE CFB Excel; upstream run reported PARSER_STARTUP_FAILED/LAUNCHER_MISSING"
+      },
+      {
+        "period": "2024-11",
+        "source": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r06/0611/xlsx/0611.xlsx",
+        "officialMonthPage": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r06/0611/index.html",
+        "officialMonthPageResponseSha256": "e801945a2dc8a590c9a1ed4e4f24dfaa94a31ee4e003ec3692b91d2508d8a63b",
+        "http": 200,
+        "referenceBytes": 41728,
+        "observedBytes": 41728,
+        "referenceSha256": "99036d18b2078a992dd3fd3170456b20aa1d312c302a85c72fe9bd6f595008cc",
+        "independentSha256": "99036d18b2078a992dd3fd3170456b20aa1d312c302a85c72fe9bd6f595008cc",
+        "classification": "OOXML ZIP; CRC pass, 31 entries, expanded 163870 B, worksheet parts=4, customXml entries=9; upstream record reports XLSX_XML_FORBIDDEN_CUSTOM_XML_ITEM"
+      }
+    ]
+  },
+  "scope": "毎月勤労統計調査地方調査。調査産業計・製造業それぞれの5人以上／30人以上の中央公表4表。詳細な地域×産業×属性ではない。値、単位、欠損、改訂の実データ監査は未実施。",
+  "status": "T03 known parser blockers persist; no JPSRE replay, settings change, or duplicate archive; neither research adoption nor HOLD changed.",
+  "next": "再取得不要。XLSは隔離ランチャー復旧の実証時に同じ原本で再開。XLSXは同一公式バイトの保護付き受入または別の承認済み非実行読取経路で確認、拒否条件は緩めない。残る93原本の独立バイト検査と全96か月の原値/単位/欠損/版の監査は別。"
+}

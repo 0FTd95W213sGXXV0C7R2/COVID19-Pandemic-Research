@@ -1071,3 +1071,7 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 - [文化庁調査ページ版](https://www.bunka.go.jp/tokei_hakusho_shuppan/tokeichosa/pdf/94237401_01.pdf)を公式HTTPSで直接取得（HTTP 200、転送なし）。2024年度調査・2025年3月報告書の[原本](../data/raw/c07/bunka/fy2024/94237401_01.pdf)を無改変保存。2,370,168 B、117ページ、SHA-256 `2013b3fbb6149d009070d82142f3a95d3e49cd9f814b48b370a250964f786ef6`。原本識別の目的全数1/1、統計値の追加監査ではない。
 - [文化審議会の配布版](https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/23/01/index.html)も同じ117ページだが、1,739,108 B・別SHA。元PDFに代入せず二重保存なし。PDF情報では両版ともAES暗号化・閲覧/印刷/コピー可。JPSREのホスト許可だけで既存の暗号化PDF判定を通るとは確認していない。暗号化解除・JPSRE再試行・許可設定変更なし。Issue #51は継続。
 - [取得、版、権利・SHAの証拠](../data/audits/DOT-AUD-20261214-168_C07_9_BUNKA_OFFICIAL_PDF_ORIGINAL.json)（証拠SHA-256 `af7a2fd4e6103fe11444bf6b60cfe57147d98effa6cf404526b8614d71a5c77d`）。今後はこの原本を再利用。全年度・地域・属性の不足と分母差は別に扱い、C07-9正式HOLD・全体PASS20／HOLD89維持。
+
+
+### 2026-12-14T17:32:34+09:00／DOT-AUD-20261214-170・C02-15 中央集計96か月の公式索引と読込失敗3原本
+- T03・C02-15：公式バイト再計算で対象3件の保存時SHAとサイズに一致。2017-01/2018-01の記録は起動前 `LAUNCHER_MISSING`、2024-11は `XLSX_XML_FORBIDDEN_CUSTOM_XML_ITEM`。後者の公式配布ZIPはCRC合格、customXml関連9件であり、保存破損とは確認されない。形式安全性や根本原因は未確定。解消条件は同じ原本での隔離起動／保護付き実環境受入。開発・配備・再試行なし。[証拠](../data/audits/DOT-AUD-20261214-170_C02_15_MHLW_96_MONTH_INDEX_AND_PARSER_INPUTS.json)。
