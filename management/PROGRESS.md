@@ -1318,3 +1318,10 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - H01-12：保存WHO 2019 YLD XLSXの日本・2原因・3性別・8年齢層48セルを2読取系で照合。全年齢の保存候補6値と一致。2019年COVID-19モデル推計YLDは346.63。観測疾病負担への解釈、区間定義、2019–2023年全範囲は未確定。
 - 19保留OCR頁を別レンダー・認識設定で再比較、全頁HOLDを維持。A03-6の2023年PDFは公式応答と研究保存原本のSHA-256が一致、2022年PDFは既保存私有原本の読戻しを確認。新規原本保存0。JPSREは本番ストレージの個別失敗原因および実転送が未検証。
 - [原本ハッシュ・座標・OCRチェックポイント・全件バックログ](https://github.com/0FTd95W213sGXXV0C7R2/research-ai-agent/tree/743e4f438f605b5f7bfba954936d0e5512f033e7/management)。次はH01-12の追加年／不確実性区間、C05-8条件2の公表範囲。DOT156を含む既存作業は維持。
+
+
+### 2026-12-14T15:57:05.899+09:00／研究ChatGPT・JPSRE v20 URL順原本取得（10件保存）
+- 正式HOLD89項目のURL順台帳から、e-Stat公式CSV/XLSX7件、厚労省公式CSV/XLSX3件、計**10原本・622,123バイト**をJPSRE v20所有者ストレージへ永続保存。全10件で `originalSaved=true`、`durableReadbackVerified=true`、`indexState=REGISTERED`、原本/来歴SHA-256・取得JST・recoveryIdを記録。対象IDはX01-19、A05-2、C01-12、H03-1、C05-8、E00-13（6項目）。研究GitHub側に保存したのは監査JSONであり、原本実バイトのGitHubへの二重アップロードは実施していない。
+- 失敗7 URL: `www.caicm.go.jp` 未承認ホスト1件、文科省404 1件、暗号化PDF構造拒否1件、厚労省ZIP構造未確認1件、厚労省404 1件、厚労省47,951,219 Bが16MB上限を超過1件、統計局404 1件。失敗ファイルを保存済みとしない。既存原本の再取得は回避。
+- 本番Deployment `dpl_39wr7hygda9xDezj6rXUostAvyui`（15:51:17 JST、原本取得/保存/チャンク転送AVAILABLEかつFRESH）。原本の別経路独立再取得によるSHA照合、版・母集団・統計上の意味確認、全研究範囲の適格性は別。**PASS20/HOLD89・正式採用・分析NOT_RUNを維持**。
+- [第1バッチ証拠](../data/audits/RESEARCH_JPSRE_V20_URL_ORDER_ACQUISITION_BATCH1_20261214_1555.json)、[第2バッチ証拠](../data/audits/RESEARCH_JPSRE_V20_URL_ORDER_ACQUISITION_BATCH2_20261214_1556.json)。次回はGitHub既存原本・JPSRE所有者索引を重複排除し、同順序の未保存かつ配布元検証済みURLへ進む。404、暗号化PDF、ZIP不整合、16MB超は代替公式配布経路を特定してから再試行する。
