@@ -1,0 +1,89 @@
+{
+  "audit_id": "C02-15-19",
+  "item_id": "C02-15",
+  "recorded_at_jst": "2026-12-15T00:29:00+09:00",
+  "time_precision": "user_local_timestamp_at_task_start; completion exact time not independently measured",
+  "branch": "research/acquisition-qa-r142",
+  "starting_head": "82cc6b42278d89cedf71d88f9daa7ab60f350333",
+  "purpose": "R474 source workbook binary access readiness and QA gate, no unverified numeric promotion",
+  "source_evidence": [
+    "data/audits/R474_C02_15_SAITAMA_96MONTH_2SIZE_SOURCE_CELL_ARCHIVE.json",
+    "data/provisional/R474_C02_15_SAITAMA_96MONTH_INDUSTRY_SIZE_WORKER_ORIGINAL_CELLS.jsonl",
+    "data/audits/CHATGPT_C02_18_REGIONAL_INDUSTRY_SIZE_COVERAGE_AND_R474_3954_CELL_TRIAGE_20261215.json",
+    "management/QA_STANDARD_20261214.md"
+  ],
+  "source_distribution": {
+    "source_workbooks": 192,
+    "old_xls": 28,
+    "xlsx": 164,
+    "by_year": {
+      "2017": {
+        "xls": 24,
+        "xlsx": 0
+      },
+      "2018": {
+        "xls": 4,
+        "xlsx": 20
+      },
+      "2019": {
+        "xls": 0,
+        "xlsx": 24
+      },
+      "2020": {
+        "xls": 0,
+        "xlsx": 24
+      },
+      "2021": {
+        "xls": 0,
+        "xlsx": 24
+      },
+      "2022": {
+        "xls": 0,
+        "xlsx": 24
+      },
+      "2023": {
+        "xls": 0,
+        "xlsx": 24
+      },
+      "2024": {
+        "xls": 0,
+        "xlsx": 24
+      }
+    }
+  },
+  "binary_api_probe": {
+    "github_fetch_file_encoding": "base64",
+    "result": "SUCCESS for 2017-01 table5 .xls and 2019-01 table5 .xlsx",
+    "legacy_ole_prefix": "0M8R4KGxGuE",
+    "xlsx_zip_prefix": "UEsDB",
+    "actual_sha256_recomputed_in_this_turn": 0,
+    "actual_excel_cells_decoded_in_this_turn": 0,
+    "warning": "GitHub text API retrieves base64 but a binary parser/byte-level hashing has not yet been executed; do not count as independently audited original values."
+  },
+  "candidate_check": {
+    "rows": 3954,
+    "data_cells": 3264,
+    "numeric": 3166,
+    "original_markers": 98,
+    "non_data_notes": 690,
+    "source": "existing C02-15-18 audit reused, NOT repeated independent audit"
+  },
+  "notable_nonpublication_note": "2024-11 Sheet1 note says × indicates withheld due to small sample count and － indicates no sample or tabulation; preserve literal and distinguish official semantics",
+  "priority_tasks": [
+    "Decode GitHub archived workbook bytes, compare byte SHA-256 against R474 metadata and parse sheets with independent XLS and XLSX libraries before checking stored values",
+    "For risk category A select nonreplacement random sample from 3264 cells with population-aware minimum n under 1%/95% plus mandatory boundary/marker/format-change examples; log fixed seed, algorithm, sampled coordinates, 0-based discrepancy counts and every comparison",
+    "Test both old 2017 XLS and 2024-11 XLSX and confirm 2018 XLS-to-XLSX transition",
+    "Keep MHLW national 96 workbook parser failures and regional Saitama 192 separate",
+    "Do not change 109-item QA status until original binary hashes and independently parsed original numeric values pass"
+  ],
+  "qa": {
+    "S": "unchanged: national 96 PDFs 288 values bounded PASS; Saitama collection still HOLD",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "legacy": "HOLD",
+    "new_s_pass_items": 0
+  },
+  "external_downloads_this_turn": 0,
+  "formal_adoption": "NOT_ADOPTED"
+}
