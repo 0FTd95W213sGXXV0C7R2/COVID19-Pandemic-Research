@@ -2724,3 +2724,8 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 新QA Sは**PASS29/HOLD80**、旧一体QAはPASS20/HOLD89。P01-10・P01-22・P01-23の東京公式HTML3原本に限定したS認定根拠は[東京都公式HTML3原本の共通S-QA監査](../data/audits/CHATGPT_QA_V2_P01_10_22_23_TOKYO_SOURCED_HTML_REUSE_20261214.json)。出典URL・取得JST・各原本SHA・GitHub読み戻しは2026-12-08の既存監査を共有。全県・全期間・実遵守・制度の法的効力の独立解釈を含まない。C=PARTIAL、I未審査、A未許可のまま。
 - [残80項目のS-HOLD作業台帳](../data/audits/CHATGPT_QA_V2_HOLD80_SOURCE_GATE_QUEUE_20261214.json)の80件にP1=8／P2=48／P3=24。P01-20の177政策区間×年次県人口は基準日が異なり、実際の政策対象人口としてS-PASSにしてはならない。P01-6/7は公表・解除・決定日付の未検証範囲あり。H01-2既存年間/地区の一部は技術的照合済みだが、分類定義と原典SHA・初期範囲は引き続き検討。H01-12 WHO原本について同一保存・保存バイト・直接値照合の証拠から次回優先再審査。
 - JPSRE v20能力は本番 dpl_39wr7hygda9xDezj6rXUostAvyui、統計検索/HTTPS取得/保存利用可、旧XLS隔離パーサー起動状態UNKNOWN、PDF解析DISABLED。今回JPSRE原本取得0。本日19時JST。Dot併行更新があれば最新HEADを取り直し、古い台帳内容で上書きしない。
+
+
+### 2026-12-14T19:10:00+09:00／JPSRE v20・H01-2限定原本QAゲート引継ぎ
+- [H01-2メタデータ・既存証拠検査](../data/audits/CHATGPT_JPSRE_V20_H01_2_SOURCE_METADATA_GATE_20261214.json)。2024公式表軸の直接確認と既存R530/保存原本manifest照合を実施。2017–2024の限定5大死因×47県の構造/集計は既存監査上異常0だが、元の公表CSV値との独立照合・版毎の出典証拠は完全ではない。S=HOLD/C=PARTIALを維持、S PASS29/HOLD80、旧PASS20/HOLD89。
+- 次は2017–2024年の保存済み該当公表CSVとR530の対象座標の独立標本照合、記号・死因コードと版の対応を確認。関連577原本台帳行を重複取得せず再利用。2013年と読める原本台帳行は対象年外として確認まで集計対象から除く。
