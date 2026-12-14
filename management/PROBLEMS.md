@@ -1208,3 +1208,9 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 - [正式限定QA](../data/audits/CHATGPT_X01_19_WDI_48_ORIGINAL_ACCEPTANCE_AND_GDP_DEFINITION_20261214.json)。前回のWDI海外48候補原本「未保存・SHAなし」は事後Dot監査によって**この確定48値について解消**。2026-11-11 WDI source 2の公式原HTTP JSON2件をGitHubに保存、Dot側独立SHA/バイト読戻しが2/2成功、今回現行GitHub blob SHA同一および候補CSVとの48/48原値照合に成功（欠損・重複・不一致0）。原本取得を重複実行しない。
 - 事象を区別：`WDI_ORIGINAL_BYTE_GAP_FIXED48=RESOLVED`、`WDI_MEDIAN_SEMANTICS_2022=RESOLVED`、`JPSRE_WORLDBANK_HOST_ALLOWLIST=UNSUPPORTED`（残存する機能制限。認可拡張・本番配備なし）、`RESEARCH_C_AND_NAMED_INTEGRATION=OPEN`。
 - 内閣府日本GDP2026-12-08速報と世界銀行WDI 2026-11-11の公表版／各国推計法／丸め差、暦年・四半期など要求粒度の判定が残る。X01-19のI/A昇格なし。旧問題履歴は削除しない。
+
+
+### JPSRE-HTML-57／HTMLをCSVと誤判定・保存済原本検証エラー（2026-12-14T23:45:52.695+09:00）
+- B02-11公式HTML `https://www.mhlw.go.jp/stf/corona5rui.html` をJPSRE v20で取得。原本SHA `dfbdec1bbf23cc9055bda6a39e3cd7c1bd4f28e8a6ea55702b6f612d48725cdd`、78,547 B、200、保存読戻しは取得レスポンス上成功。
+- `declaredContentType=text/html; charset=UTF-8`なのに`contentType=text/csv`, `structure.format=csv`、1,270行候補。元原本に不正なCSV構造QAを適用する危険。さらに`verify_official_file`で`FILE_VERIFICATION_UNAVAILABLE`。独立ハッシュ・実体認定未完、S HOLD。
+- 対応チケット[engine Issue #57](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/57)、原本・来歴・検査結果[監査](../data/audits/CHATGPT_B02_11_5RUI_OFFICIAL_HTML_OWNER_ORIGINAL_AND_CONTENTTYPE_GATE_20261214.json)。受入条件は保存SHAを再利用した実HTML判定、verified owner readback、CSV回帰、誤判定防止・正しいエラー分類。CodexのIssue #52 (XLS)とは別系統。業務中断ではなく研究別項目へ切り替える。
