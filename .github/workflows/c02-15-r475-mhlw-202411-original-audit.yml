@@ -1,0 +1,46 @@
+name: C02-15 2024-11 original source ZIP and XML QA
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - scripts/c02_15_r475_mhlw_202411_saved_xlsx_audit.py
+      - .github/workflows/c02-15-r475-mhlw-202411-original-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c02-15-r475-offline-source
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independently audit MHLW 2024-11 saved original ZIP/XML
+        run: python scripts/c02_15_r475_mhlw_202411_saved_xlsx_audit.py
+      - name: Upload auditable result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c02-15-r475-local-202411-source-audit
+          path: data/audits/CHATGPT_C02_21_MHLW_202411_INDEPENDENT_FOUR_SHEET_SOURCE_AUDIT_20261215.json
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Commit verified result without changing source
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/audits/CHATGPT_C02_21_MHLW_202411_INDEPENDENT_FOUR_SHEET_SOURCE_AUDIT_20261215.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C02-15): save 2024-11 original four-sheet independent ZIP/XML readout'
+            git pull --rebase origin research/acquisition-qa-r142
+            git push origin HEAD:research/acquisition-qa-r142
+          fi
