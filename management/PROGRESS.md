@@ -2221,3 +2221,7 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - JPSREソースブランチ `codex/v20-storage-verified-20261214` の `lib/estat-handler.mjs` / `lib/estat-collector.mjs` / `lib/persistent-collector.mjs` を直接点検。上流HTTP原Buffer取得・SHA付き保存/読み戻しを扱う内部契約あり。ただし**実際の本番保存ジョブに原バイト及び実HTTP取得日時が存在することは未証明**。
 - [JPSRE本体 Issue #61](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/61) にowner認証付き既存ジョブ原バイト読戻し、実HTTP日時・URL・SHA、欠落時明示エラー、他所有者拒否、再取得禁止、独立再ハッシュ、Preview/認証回帰の受入を具体化。実装・本番配備・受入は**未実施**。
 - [追記済みX01-5監査JSON](../data/audits/CHATGPT_X01_5_EXISTING_COLLECTION_CAPABILITY_BOUNDARY_20261215.json) はGitHub読み戻し完全一致。X01-5 S-HOLD、正式S-PASS92/HOLD17、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED不変。次は本番既存原本が残存するかの証拠を得る。元データが無い場合は過去原応答として再構成しない。
+
+
+### 2026-12-15T08:29:47.185+09:00／X01-5 Europe PMC代替取得経路
+[監査](../data/audits/CHATGPT_X01_5_EUROPEPMC_ROUTE_20261215.json)：補足資料ZIP・全文XMLの取得試行結果を保存。補足内容未検証、S-HOLD。
