@@ -3918,13 +3918,14 @@
       ],
       "evidence": [
         "data/audits/R300_E00_7_REGIONAL_STRUCTURE_20261211.json",
-        "data/audits/CODEX_ISSUE20_HOLD93_WORKLOG_20261211.json"
+        "data/audits/CODEX_ISSUE20_HOLD93_WORKLOG_20261211.json",
+        "data/audits/CHATGPT_E00_7_NATIONAL_1095_GITHUB_ORIGINAL_REHASH_QAV2_20261214.json"
       ],
       "source_urls": [
         "https://covid19.mhlw.go.jp/public/opendata/severe_cases_daily.csv"
       ],
       "current_official_probes": [],
-      "remaining": "公表図との差、定義変更と要求範囲の解決が残る。",
+      "remaining": "保存公式CSV全国ALL日次1095原値・1089移動平均は独立SHA・転記全数QAで限定S PASS。公表原本2023-05-09値と地域欠測103日、前期系列定義、変更履歴はC PARTIAL。JPSRE旧サブドメイン安全許可不足 Issue #56、owner保存未検証、I/A未許可。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
@@ -4000,22 +4001,24 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-14T21:56:21.102+09:00",
+        "audit_reference": "data/audits/CHATGPT_E00_7_NATIONAL_1095_GITHUB_ORIGINAL_REHASH_QAV2_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（指標範囲限定）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "厚生労働省固定公開CSV原本で2020-05-09～2023-05-08全国ALLの重症者数日次1,095原値および同日次から計算した7日単純移動平均1,089値に限定。地域別・前期補完・2023-05-09の全公表範囲は含まない。",
+          "reason": "GitHub既保存公式CSVを独立UTF-8バイト再計算して130,329B/SHA-256 9a3947cf…（2026-12-08公式200取得原本記録と一致）。GitHub正規化CSV1,095/1,095日次ALL原値と一致、MA1,089/1,089算式一致、日付欠損重複0。JPSRE v20は旧厚労省サブドメインcovid19.mhlw.go.jpをOFFICIAL_HOST_NOT_APPROVEDとしてHTTP通信前に拒否するためowner保存・来歴読戻し未成立（JPSRE issue #56）；GitHub上の認証可能な保存原本読戻しと過去の一次取得来歴で本限定S判定を実施。",
           "evidence_refs": [
+            "data/audits/R284_E00_7_SEVERE_1095_ORIGINAL_AND_1089_MA_RECHECK_20261211.json",
             "data/audits/R300_E00_7_REGIONAL_STRUCTURE_20261211.json",
-            "data/audits/CODEX_ISSUE20_HOLD93_WORKLOG_20261211.json"
+            "data/audits/ORIGINAL_SOURCE_BATCH_R143_20261208.json",
+            "data/audits/CHATGPT_E00_7_NATIONAL_1095_GITHUB_ORIGINAL_REHASH_QAV2_20261214.json"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "部分取得（指標範囲限定）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "公表図との差、定義変更と要求範囲の解決が残る。"
+          "scope": "同一保存版の全国日次2020-05-09～2023-05-08の1,095日・7日移動平均1,089日を原値検証済み。原本には2023-05-09 1日追加（ALL=60）。地域別値は1,096日中103日で何らかの欠損記号が存在。",
+          "reason": "全国ALL原値検証は合格だが、2023-05-09の別日が正規化対象外であること、都道府県欠測/報告定義差、2020年5月9日以前の補完を評価していない。全47地域合算や対象期間完全性を認定しない。",
+          "study_scope_gap": "47都道府県の欠測記号103日・地域定義・重症者定義変更、2020年5月9日以前の人工呼吸器/ICU別補完の非同定義、2023年5月9日公表値の未収載、年度・発表版履歴、分析用母集団接続。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
@@ -4032,7 +4035,24 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 2,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "research_scope_gap": "47都道府県の欠測記号103日・地域定義・重症者定義変更、2020年5月9日以前の人工呼吸器/ICU別補完の非同定義、2023年5月9日公表値の未収載、年度・発表版履歴、分析用母集団接続。",
+        "source_versions": [
+          {
+            "url": "https://covid19.mhlw.go.jp/public/opendata/severe_cases_daily.csv",
+            "original_sha256": "9a3947cf629c12461978b1d847e668ef33500c354dc1892bf7727d3d0a9d5a61",
+            "bytes": 130329,
+            "archive": "data/raw/research/r143/E00-7.csv",
+            "verified_scope": "2020-05-09–2023-05-08 national ALL",
+            "JPSRE_owner_archive": "UNAVAILABLE_HOST_NOT_APPROVED"
+          }
+        ],
+        "evidence_refs": [
+          "data/audits/R284_E00_7_SEVERE_1095_ORIGINAL_AND_1089_MA_RECHECK_20261211.json",
+          "data/audits/R300_E00_7_REGIONAL_STRUCTURE_20261211.json",
+          "data/audits/ORIGINAL_SOURCE_BATCH_R143_20261208.json",
+          "data/audits/CHATGPT_E00_7_NATIONAL_1095_GITHUB_ORIGINAL_REHASH_QAV2_20261214.json"
+        ]
       }
     },
     {
@@ -22500,17 +22520,17 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 36,
+    "reviewed_source_PASS_count": 37,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
       "PASS": 20,
       "HOLD": 89
     },
-    "note": "A01-1 fixed official FDMA original XLSX literal 44,308/44,308 source cells independently matched to GitHub processed CSV (44,307 numeric,1 blank) and 835 complete-week printed sums; JPSRE original/provenance verified, parser failure remains separate. Source PASS36/HOLD73; C PARTIAL_ACQUISITION, I NOT_ASSESSED, A NOT_AUTHORIZED; old 7-condition 20/89 unchanged.",
-    "latest_review_at_jst": "2026-12-14T21:52:22.833+09:00",
+    "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
+    "latest_review_at_jst": "2026-12-14T21:56:21.102+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 73,
+    "reviewed_source_HOLD_count": 72,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -22525,7 +22545,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_A01_1_FDMA_44308_INDEPENDENT_FULL_XML_CSV_20261214.json",
+    "latest_decision_audit": "data/audits/CHATGPT_E00_7_NATIONAL_1095_GITHUB_ORIGINAL_REHASH_QAV2_20261214.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -22538,8 +22558,9 @@
       "C03-6",
       "H03-1",
       "C02-6",
-      "A01-1"
+      "A01-1",
+      "E00-7"
     ],
-    "latest_decision_type": "A01_1_FDMA_FIXED_OFFICIAL_XLSX_44308_SOURCE_FULL_RECHECK_PASS"
+    "latest_decision_type": "E00_7_MHLW_FIXED_CSV_NATIONAL_1095_RAW_ALL_FULL_SAMPLE_SHA_PASS"
   }
 }
