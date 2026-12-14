@@ -1277,30 +1277,35 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-14T22:13:50.157+09:00",
+        "audit_reference": "data/audits/CHATGPT_P01_20_POPULATION_144_SOURCE_ID_CORRECTION_AND_BOUNDED_QA_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（指標範囲限定）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "固定公表範囲：総務省人口推計・全国および47都道府県の2020～2022年各年10月1日現在の総人口（男女計、単位人）144公表原値。e-Stat 2020年表0003448222、2021/22年表0004001644。",
+          "reason": "公式e-Stat公開値144/144を保存公式API応答2件から読み戻しJPSRE v20現行APIと全件照合し、研究CSV値も144/144一致。追加監査で2021年48行の統計表IDが誤記(0003448222)と判明、正しい0004001644に修正しGitHub読み戻しで確認。数値は全件不変、年度×地域の重複欠落0。原本バイト独立ハッシュ未実施につきGitHub API応答保存と現行公式値の一致に限定。政策対象自治体人口・実際の政策曝露・指定期間の人口分母をこのS-PASSに含めない。",
           "evidence_refs": [
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
             "data/audits/DOT-AUD-20261211-45_P01_2021_PRIORITY_TO_EMERGENCY_RESULT.json",
             "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_PLAN.json",
             "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_RESULT.json",
-            "data/audits/JPSRE_QA_V2_P01_SIX_POLICY_ITEMS_EVIDENCE_GATE_20261214.json"
+            "data/audits/JPSRE_QA_V2_P01_SIX_POLICY_ITEMS_EVIDENCE_GATE_20261214.json",
+            "data/audits/CHATGPT_P01_20_POPULATION_144_SOURCE_ID_CORRECTION_AND_BOUNDED_QA_20261214.json",
+            "data/audits/r165_api/0003448222.json",
+            "data/audits/r165_api/0004001644.json",
+            "data/audits/R165_COORDINATE_COMPARISON.json",
+            "data/processed/P01_POPULATION_DENOMINATOR_ESTAT_2020_2022_20261208.csv"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "部分取得（指標範囲限定）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "対象自治体・業種・適用時刻・例外・法的根拠の全期間接続を要確認。指定区域を実曝露・遵守の代理にしない。"
+          "scope": "2020/2021/2022年の各年10月1日総人口（全国+47都道府県）48×3＝144原値のみ完了。",
+          "reason": "全国都道府県別の年次人口は確定しているが、政策指定の市区町村・業種・例外・日次時点への整合性と期間内人口変化は未確認。",
+          "study_scope_gap": "政策適用区域・期間・時刻・例外を反映した人口カバレッジは未定義、政策イベントへの結合と曝露割合計算は未審査。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
           "named_use": null,
-          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+          "reason": "各政策区間の指定県・自治体との地域コード結合、期間別人口の代理採用可否、政策下曝露と実遵守率の区別を未検証。"
         },
         "analysis": {
           "status": "NOT_AUTHORIZED"
@@ -1321,7 +1326,38 @@
           "prior_national_event_evidence": "177 distinct policy-designation intervals verified in historic Dot audits, not new original-byte verification",
           "local_scope_evidence": "Selected 2021 local-government source snapshots/transition evidence reused, no full local research scope",
           "source_gate_missing": "Canonical independent publisher-original SHA/readback across all relevant cited documents and complete declared source frame"
-        }
+        },
+        "research_scope_gap": "政策適用区域・期間・時刻・例外を反映した人口カバレッジは未定義、政策イベントへの結合と曝露割合計算は未審査。",
+        "evidence_refs": [
+          "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+          "data/audits/DOT-AUD-20261211-45_P01_2021_PRIORITY_TO_EMERGENCY_RESULT.json",
+          "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_PLAN.json",
+          "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_RESULT.json",
+          "data/audits/JPSRE_QA_V2_P01_SIX_POLICY_ITEMS_EVIDENCE_GATE_20261214.json",
+          "data/audits/CHATGPT_P01_20_POPULATION_144_SOURCE_ID_CORRECTION_AND_BOUNDED_QA_20261214.json",
+          "data/audits/r165_api/0003448222.json",
+          "data/audits/r165_api/0004001644.json",
+          "data/audits/R165_COORDINATE_COMPARISON.json",
+          "data/processed/P01_POPULATION_DENOMINATOR_ESTAT_2020_2022_20261208.csv"
+        ],
+        "source_versions": [
+          {
+            "stats_data_id": "0003448222",
+            "publication": "2022-04-15",
+            "scope": "2020年全国/47都道府県 10月1日男女計総人口48原値",
+            "archive": "data/audits/r165_api/0003448222.json",
+            "api_sha256": "557c3a0a0b973dfd76177936ede87b48bcfd60749abd5af3d44c8282adfa1446",
+            "sha_meaning": "公式API応答のラッパーSHAであり原HTTPバイト独立検証ではない"
+          },
+          {
+            "stats_data_id": "0004001644",
+            "publication": "2023-04-12",
+            "scope": "2021/22年全国/47都道府県10月1日男女計総人口96原値",
+            "archive": "data/audits/r165_api/0004001644.json",
+            "api_sha256": "58f0915e441b25ceda4aa7d46294176733a7dfcb5f2cfbfc1069e26226a1effa",
+            "sha_meaning": "公式API応答のラッパーSHAであり原HTTPバイト独立検証ではない"
+          }
+        ]
       }
     },
     {
@@ -22638,12 +22674,12 @@
     ],
     "latest_decision_type": "E00_7_MHLW_FIXED_CSV_NATIONAL_1095_RAW_ALL_FULL_SAMPLE_SHA_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-14T22:09:21.380+09:00",
-      "item": "C02-4",
+      "at_jst": "2026-12-14T22:13:50.157+09:00",
+      "item": "P01-20",
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_C02_4_NATIONAL_QUARTERLY_REASON_288_BOUNDED_S_PASS_20261214.json",
-      "s_pass": 40,
-      "s_hold": 69
+      "audit": "data/audits/CHATGPT_P01_20_POPULATION_144_SOURCE_ID_CORRECTION_AND_BOUNDED_QA_20261214.json",
+      "s_pass": 41,
+      "s_hold": 68
     }
   }
 }
