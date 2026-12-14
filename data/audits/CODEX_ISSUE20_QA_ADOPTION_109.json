@@ -425,25 +425,32 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-15T00:32:04+09:00",
+        "audit_reference": "data/audits/CHATGPT_P01_6_FDMA_2020_APR16_BOUND_SOURCE_PASS_20261215.json",
         "source": {
-          "status": "HOLD",
-          "scope": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "2020-04-16の緊急事態宣言区域変更（消防庁掲載の政府資料、既指定7都府県＝4月7日、追加40道府県＝4月16日、固定公表版47地域の発出・指定開始のみ）",
+          "reason": "同一公式PDFの既存保存原本2924098 B、SHA256 9bdc6ebd455a5fda6fd51cfb56b1932ada92a548745b8fd7607220e4663bb1f0・保存読戻しを既存G01-4監査から再利用。今回PDF p1/p8を独立視認し、V7の2020年指定47/47（初期7・追加40）の地域・開始日・重複なしを再確定。既存Dot-47原値照合47/47、相違0を同一原本版の範囲で再利用。2021年や解除・地方実施範囲には非適用。",
           "evidence_refs": [
-            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
-            "data/audits/DOT-AUD-20261211-45_P01_2021_PRIORITY_TO_EMERGENCY_RESULT.json",
-            "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_PLAN.json",
-            "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_RESULT.json",
-            "data/audits/JPSRE_QA_V2_P01_SIX_POLICY_ITEMS_EVIDENCE_GATE_20261214.json"
-          ]
+            "data/audits/CHATGPT_P01_6_FDMA_2020_APR16_BOUND_SOURCE_PASS_20261215.json",
+            "data/audits/CHATGPT_G01_4_FDMA_VERSION_CONTENT_20261215.json",
+            "data/audits/DOT-AUD-20261212-47_P01_2020_START_RESULT.json",
+            "data/audits/CHATGPT_P01_6_FDMA_SHARED_SOURCE_20261215.json"
+          ],
+          "bounded_pass": {
+            "publication": "2020-04-16",
+            "published_prefectures": 47,
+            "initial_seven": 7,
+            "added_forty": 40,
+            "original_sha256": "9bdc6ebd455a5fda6fd51cfb56b1932ada92a548745b8fd7607220e4663bb1f0",
+            "original_sha_recalculation_reused": true
+          }
         },
         "coverage": {
           "status": "HOLD_UNVERIFIED",
           "scope": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
-          "reason": "Historical register has an unresolved source-meaning, version, target-population, or time/geography coverage question; insufficient publisher metadata to classify missing scope as legitimately nonpublished.",
-          "study_scope_gap": "官報時刻・自治体内実施条件・行政上の発表の定義は境界資料と別。国指定の両端の確認を実施曝露へ拡張しない。"
+          "reason": "Historical register has an unresolved source-meaning, version, target-population, or time/geography coverage question; insufficient publisher metadata to classify missing scope as legitimately nonpublished. 限定S=PASSは2020-04-16版のみ。残余全期間・地域内運用のC判定はHOLD_UNVERIFIEDを維持。",
+          "study_scope_gap": "2020年4月16日以外の発出・変更・解除、2021～2022年全国指定、官報時刻、地方の市区町村・業種別実施と実際の遵守・曝露。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
