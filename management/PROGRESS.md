@@ -1464,3 +1464,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - H01-2の**S=PASSは2018青森×5主要死因×13時点×男女計/男/女の公表原本に厳密限定**。他県・他年・他死因・他年齢は未認定、C=PARTIAL_ACQUISITION、I未審査、A未許可、旧七条件HOLD・正式採用不変。新S**31/109 PASS・78 HOLD**、旧七条件PASS20/HOLD89。
 - H01-12：WHO公式API保存2019年のCOVID YLD=346.63/YLL=0は19排他年齢階級×3性別で丸め±0.01年以内、人口総数の原値と整合。[原値監査](../data/audits/CHATGPT_H01_12_2019_COVID_YLD_AGE_SEX_PRIMARY_API_STRUCTURE_20261214.json)。公表XLSXの独立照合・2019推計値の意味未確定でS HOLD。JPSRE v20登録対象28 source IDにWHOなし、Excel解析上限2MBに対し同原本約12.16MB。
 - GitHub接続でCP932等の既存原本CSVをBase64取得した際の非バイト一致を発見し、[障害検証](../data/audits/CHATGPT_GITHUB_CP932_ORIGINAL_BASE64_TRANSPORT_QA_20261214.json)を記録。**GitHub保存データの破損とは断定しない**。原本再取得0件、研究統計分析0件。
+
+
+### 2026-12-14T19:32:20+09:00／H01-2：北海道2017～2024年の公表原本1,560セル独立照合・限定S拡張
+- [原本対照証拠](../data/audits/CHATGPT_H01_2_HOKKAIDO_2017_2024_FIVE_CAUSES_1560_SOURCE_CROSSCHECK_20261214.json)：JPSRE v20のe-Stat表0003412077を各年度で新規照会し、GitHub既存保存の厚生労働省公式CSV（北海道第2表、8年度、既存原本SHA記録あり）と同一座標の数値・文字列を照合。2017～2024の各年195/195、合計**1,560/1,560一致、異常0**。内訳は5主要死因×全3性別（男女計・男・女）×年計＋12月×8年、全年齢総数に限定。2017北海道の以前の130値検査は今回の195値に包含し二重加算しない。
+- [正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)のH01-2の既存S=PASSを、2018青森195値に加えて**2017～2024北海道8公表版1,560値**を含む対象範囲へ更新・証拠リンク記録。既存S集計**PASS31/HOLD78に変更なし**。旧QA PASS20/HOLD89、H01-2のC PARTIAL、I NOT_ASSESSED、A NOT_AUTHORIZED、正式採用未実施のまま。
+- GitHub CP932ファイルをUTF-8再符号化する接続経路のため、今回の原本生バイトSHAを再計算したとは主張しない。取得時に保存されたSHA・GitHub原本読み戻し記録を再利用。新規公式CSV原本ダウンロード0、e-Stat APIの新規原値照会8年度、独自統計分析0。研究全47都道府県・全死因・全年齢別への外挿不可。
