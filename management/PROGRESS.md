@@ -1716,3 +1716,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - [追補監査](../data/audits/CHATGPT_X01_19_WDI_ARCHIVE_REUSE_FY_CY_COMPATIBILITY_20261214.json)を作成。Dotの公式JSON元バイト2件（GDP 5,239 B・CPI 5,554 B）の保存・SHA256・GitHubバイト照合成功を既存証拠として再利用した。GitHub現在版でblob SHA一致を確認し、JSON合計48観測（24+24）、国別USA/CHN/WLD、2017–2024暦年、重複・非数値0を確認。本作業でHTTPバイトSHAを再計算してはいない。
 - 国内GDPはFY（4月～翌3月）の名目・実質GDP水準、海外WDIはCY（1～12月）の実質GDP前年比%とCPI前年比%。共通年ラベルによる自動結合は不適切。日本CY実質GDP成長率の同版公式系列を別途整備する。
 - X01-19のS国内限定PASS、C PARTIAL、I NOT_ASSESSED、A NOT_AUTHORIZEDを維持。海外48値S正式昇格・分析なし、109項目のS-PASS増分0。並行更新の集計値は上書きしない。
+
+### 2026-12-14T23:42+09:00／X01-19 日本暦年実質GDP前年比8原値を公式CSVから新規取得・S限定PASS
+- JPSRE v20で2026-12-08公表e-Stat四半期GDP速報2026年7〜9月期2次速報の「国内総生産（支出側）及び各需要項目_実質暦年_前年比」CSV（catalog 000001497969 / resource 000011067626 / statInfId 000040549102）を取得。原本4989バイト、SHA256 f51b802f6ac0624582364b1e45c1553e83ca19e050a48437e6432e74e52701c7、来歴SHA 70bf41deedf7a4f3f62a60edc29a5040c587f022223c9d6297216992c20bbfd1、保存・読戻し成功、CP932の41行1353セルを検証済み解析。取得JST 2026-12-14T23:40:33.774+09:00。
+- 原表R31C2:R38C2の日本CY2017–2024実質GDP成長率（%）：2017 1.6、2018 0.8、2019 -0.3、2020 -4.3、2021 3.6、2022 1.3、2023 0.9、2024 0.6。年ラベルR31C1:R38C1と成長率8値合計16セルを保存原本と自動照合16/16、欠落・重複・不一致0。
+- 既存World Bank WDI GDP成長率米中世界24値を同じCY2017–24の年ラベルで対応づけ、出典版・精度差と世界値加重方式を明示。正式分析・因果解釈なし。[監査](../data/audits/CHATGPT_X01_19_JAPAN_CY_REAL_GDP_8_ORIGINAL_QA_20261214.json)。
+- X01-19既存S=PASSにCY実質GDP8原値の限定範囲を追加（項目数増分0）。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧QA HOLD維持。正式109台帳更新時S=57、HOLD=52（並行更新で変動し得る）。
