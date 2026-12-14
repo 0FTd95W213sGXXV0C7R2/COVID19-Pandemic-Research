@@ -1572,3 +1572,11 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 新QA S-PASS **38/109**、S-HOLD **71/109**。C=`PARTIAL_ACQUISITION`、I=`NOT_ASSESSED`、A=`NOT_AUTHORIZED`。旧七条件歴史判定は不変。
 - JPSRE v20の旧公開ホストは`OFFICIAL_HOST_NOT_APPROVED`、`networkAttempted=false`で取得前拒否。JPSRE所有者保存の成功とはみなさない。既存[Issue #56](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/56)に追加のE00-8再現例。
 - 監査：[E00-8 監査JSON](../data/audits/CHATGPT_E00_8_NATIONAL_1095_GITHUB_SOURCE_QAV2_20261214.json)、[109項目正本](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)。
+
+
+## 2026-12-14T22:03:12.020+09:00 — JPSRE v20公式e-Stat取得：C04-9 / C02-4証拠の固定、S-HOLD維持
+
+- [監査JSON](../data/audits/CHATGPT_C04_9_C02_4_JPSRE_OFFICIAL_BOUNDED_EVIDENCE_20261214.json)：総務省e-Stat公式`getStatsData`、C04-9「76飲食店」全国・月次2017～2024年96/96と年次2017～2024年8/8、C02-4「休業者」全国・四半期2017Q1～2024Q4 32/32をフィルター指定で取得。いずれも当該選択条件でページ完全性を確認。JPSREの取得記録JST・応答SHA・値・コードを監査JSONに保存した。
+- C04-9年次値と月次12ヶ月単純平均は完全には一致しない（2017～2024、差－0.667～＋1.417百万円）。公表版差・丸め・調整系列と独立した全セル照合が未解決。C02-4はe-Stat原表当時値と長期接続用遡及補正値の区別を維持。
+- **両項目ともS=HOLDのまま**。JPSRE API応答ラッパーSHAだけでは公式HTTP原バイトの所有者保存/読み戻しを証明できない。旧七条件も不変。新QA台帳件数はS-PASS38/109、S-HOLD71/109。I/分析の新規許可なし。
+- 再取得回避：既存C04-9公式XLSXの監査 `DOT-AUD-20261211-39_R293_2024_2025_XLSX_RESULT.json` を参照したが当該新規選択系列全体の独立原値監査とは扱わない。
