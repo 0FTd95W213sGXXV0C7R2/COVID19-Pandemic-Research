@@ -1636,3 +1636,11 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - e-Stat公式CPI 202か月×5列＝1,010数値を、GitHub既存原本とJPSRE現行原本プレビューで全セル一致確認。ヘッダー込み1,248/1,248、JPSRE原本6分割読戻し1,248/1,248。月欠落・重複・非数値0。原本7,587バイトのSHA-256と来歴読戻し完了。
 - X01-19 S=PASSは2026-12-14取得版全国季節調整済国内CPIのみ。GDP/海外経済/他版/統合と分析利用は未認定、C PARTIAL/I未査定/A未許可、旧7条件不変。QA更新前48/61→後49 PASS/60 HOLD。
 - [監査JSON](../data/audits/CHATGPT_X01_19_DOMESTIC_CPI_SA_201001_202610_1010_BOUND_S_PASS_20261214.json)、[QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)、[引継ぎ](HANDOFF.md)。既存CSVの数値編集や重複追記なし。
+
+
+### 2026-12-14T23:02:00+09:00／X01-19 GDP年度16値：新旧公表版差分の限定監査
+- 他チャットの作業を避けX01-19のCPI既済1,010値は再検査せず、既存GDP候補 `data/audits/rebuild_2026/economy_education_20261127/gdp_fiscal_year_candidate.csv`（2017〜2024年度×名目/実質）を対象にJPSRE v20公式内閣府e-Stat APIを照合。
+- 2024年度年次推計・2020年基準、名目表`0004049747`（表章11／項目47）、実質連鎖表`0004049752`（表章11／項目67）、金額単位10億円。各8/8件、年月欠落0。候補16値に対し**11/16一致、5/16不一致**。不一致は名目2023/2024年度、実質2022/2023/2024年度。原表候補の版同定を終えていないため値を上書きせず、公表版差候補として保留。
+- [年度別16値・5差分・取得JST・公式表ID・API応答SHA・検証限界](../data/audits/CHATGPT_X01_19_GDP_2017_2024_VINTAGE_DIFFERENCES_20261214.json)。公式APIラッパー値取得は実施したが公式HTTP原応答バイトの独立SHA及び別原本直接照合は未実施、**GDPの新規S-PASS認定0件**。X01-19の国内CPI限定S-PASSは維持、C=PARTIAL_ACQUISITION／I=NOT_ASSESSED／A=NOT_AUTHORIZED、旧七条件不変、分析0。
+- 監査JSON保存・GitHub読戻しを確認し、[正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)にはX01-19の差分証拠と残条件のみ追記。他の項目のQA判定は変更しない。更新前正式台帳の実再集計は**S-PASS51／S-HOLD58**（並行チャットの既存昇格込み）。
+- 次工程：内閣府2024年度年次推計公式原表Excel/CSVの生バイト原本を同定し、保存済み候補の作成版と2022〜2024年度の差分5セルを直接照合。海外指標・CPI異版接続は別ゲート。重複のない既存原本を再利用する。
