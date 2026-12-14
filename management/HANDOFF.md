@@ -3078,3 +3078,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - [原本受入監査](../data/audits/CHATGPT_X01_19_WDI_48_ORIGINAL_ACCEPTANCE_AND_GDP_DEFINITION_20261214.json)をGitHubに保存。再利用Dot原本監査 `data/audits/DOT-AUD-20261214-180_X01_19_WDI_ORIGINAL_BYTES.json`：GDP/物価の世界銀行元JSON（5239/5554バイト）GitHub SHA/byte完全読戻し2/2、現行blob一致。今回既存CSV候補 `data/provisional/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_20261214.csv` の48行をWDI元原本48観測へキー・原値で全件突合し48/48一致、欠落/重複/不一致0。新取得や再監査で資源を消費せず、既存原本の受入により**海外S限定PASSを新規追加**。
 - WDI：NY.GDP.MKTP.KD.ZG（不変価格・自国通貨GDPの暦年前年比、世界値は加重集計）／FP.CPI.TOTL.ZG（暦年CPI前年変化、WLD集計中央値）。日本：内閣府国民経済計算の2026-12-08公表2026Q3二次速報、2020年連鎖基準・実質暦年GDP前年比8原値はJPSREで所有者原本検証済み、年ラベルの対応可能。ただしWDI 2026-11-11との改訂版差・各国計算法と小数精度差あり、分析用結合は未認定。
 - 次作業：個別の研究仮説に必要な米中世界の経済外生変数と分析期間を特定し、研究範囲不足を評価した上で用途指定I適合試験（期間・定義・出典版・WLD集計意味・欠測）を行う。必要な新規取得のみ行い、既存48値の繰返し再取得禁止。X01-19 S限定PASS、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧HOLD維持。109件のS合計57 PASS/52 HOLD、X01-19による件数増分0。
+
+
+### 2026-12-14T23:45:52.695+09:00／B02-11公式5類移行ページ原本とJPSRE形式誤判定
+- 既存[R235](../data/audits/R235_B02_11_POLICY_EVIDENCE.json)を再利用。厚労省5類移行公式HTMLをJPSRE v20で新規原本保存（200、78,547 B、原SHA `dfbdec1bbf23cc9055bda6a39e3cd7c1bd4f28e8a6ea55702b6f612d48725cdd`、来歴 `0dad7ab9c86ab294b18f1389f759441deab9cfdce6f27c82e00df3eb`、取得JST 2026-12-14T23:45:33.062+09:00、保存読戻し報告あり）。2023-05-08後の外出自粛法定要請終了を公式本文確認。施設対応は別、実施件数は未取得。
+- HTML→CSV誤認、`FILE_VERIFICATION_UNAVAILABLE`を[Issue #57](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/57)に登録。[監査](../data/audits/CHATGPT_B02_11_5RUI_OFFICIAL_HTML_OWNER_ORIGINAL_AND_CONTENTTYPE_GATE_20261214.json)保存読戻し済。受信バイトの独立SHA未認定。B02-11 S HOLD、C PARTIAL、I NOT_ASSESSED、A NOT_AUTHORIZED、旧七条件HOLD。
+- **再開**：同一原本を再取得せず、修復後に既存SHAで形式/認証検証。別途、歴史法令時系列と地方運用の公表件数を探す（制度存在と実際の執行は別）。並行してCodexが担当するXLS修復には触れない。
