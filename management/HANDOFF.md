@@ -2735,3 +2735,11 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - [検証記録](../data/audits/CHATGPT_QA_V2_A02_14_PUBLISHER_DIRECT_CITATION_20261214.json)で、既存保存原著2件を直接確認。21か国PRS（2023年、426,584人）及び日本在住ベトナム人オンライン調査（2023年、418人）の出版社公表HTML、原本URL・取得JST・SHA・GitHub読戻しを確認。原著の調査設計、標本、掲載値に限定して四段階QAの**S PASS**と判定し、[正式109項目台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)へ反映・読み戻し済み。
 - 新S **PASS30/HOLD79**、旧七条件**PASS20/HOLD89**。A02-14はC PARTIAL（全日本住民・多年度・県別は不足）、I未審査、A未許可。両調査の対象母集団と指標を統合しない。H01-12の保存WHO XLSX 2019 YLDは約12.2MBでJPSRE v20のExcel解析上限2MBを超え、S HOLD維持。JPSRE保存索引でWHO 2019 YLD SHAを全走査したが該当なし（GitHub保存あり）；重複取得なし。
 - コミット ceca3bf427ea7f1111d25adece79d2231f2d83a0。次はH01-12をGitHub原本のローカル処理可能な経路で独立原値照合し、既存C02-15とH01-2の監査進捗を最新コミットで確認する。
+
+
+ 
+### 2026-12-14T19:17:43+09:00／H01-2限定S昇格・H01-12 WHO原値疑義・GitHub CP932読戻し障害
+- [正式109項目QA](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)を更新・読み戻し、**新S PASS31/HOLD78**、旧七条件**PASS20/HOLD89**。H01-2は既存2018青森県の公式CSVとe-Stat API R507/R524の5主要死因×13時点×3性別**195/195**値一致に基づき、**当該公表部分のみS PASS**（[監査](../data/audits/CHATGPT_QA_V2_H01_2_2018_AOMORI_SOURCE_195_FULL_CROSSCHECK_20261214.json)）。全研究範囲のS証明ではない。H01-2 C=PARTIAL/I未審査/A未許可、正式採用・旧QAは不変。
+- H01-12はWHO 2019 APIのYLD=346.63、YLL=0について排他的19年齢階級・3性別の内部整合性を確認（[監査](../data/audits/CHATGPT_H01_12_2019_COVID_YLD_AGE_SEX_PRIMARY_API_STRUCTURE_20261214.json)）。現時点でWHOの推計意味及び2026年公表XLSXとの直接セル比較は**未解決**。保存XLSX（2019 YLD約12.16MB）はJPSRE v20の2MB解析上限超過、JPSRE登録元28種にWHOなし。**再ダウンロードせず**既存GitHubバイナリ原本を解析可能な実行環境で読み戻す。
+- **新規問題GITHUB-RAW-BASE64-01**：GitHub `fetch_file(encoding="base64")` から得たAomori/IwateのCSVはGit blob寸法と異なるバイト数で返される（[証拠](../data/audits/CHATGPT_GITHUB_CP932_ORIGINAL_BASE64_TRANSPORT_QA_20261214.json)）。UTF-8 WHO JSON対照は寸法一致。受取Base64のSHA不一致をGitHub原本破損と混同しない。元バイトSHAは従来のCodex原本取得・Git object検証を利用、今後の独立バイト確認はバイナリ保全経路で実施。
+- 次優先：H01-12既存WHO XLSXの原表セル・方法文献確認、H01-2の他県/他年度の必要な直接原値照合。原本再取得・重複監査なし。S/C/I/Aの区別を保持、分析未許可。
