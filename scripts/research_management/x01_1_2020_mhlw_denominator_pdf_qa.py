@@ -83,7 +83,7 @@ def main() -> None:
         audit["layout_group_count"] = len(groups)
         used = []
         for item in cand:
-            name = clean(item["prefecture_name"].replace("県", "").replace("府", "").replace("都", "")) if item["prefecture_code"] not in ("01000",) else "北海道"
+            name = clean(item["prefecture_name"][:-1] if item["prefecture_name"].endswith(("県", "府", "都")) else item["prefecture_name"])
             # For prefectures, the PDF drops suffix except 北海道; known
             # printing convention checked against left column and original
             # row position. 京都/大阪 etc are plain printed names.
