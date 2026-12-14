@@ -1,0 +1,22 @@
+# Codex 開発引き継ぎ・修正依頼台帳
+
+記録日時: 2026-12-15T08:48:19.324+09:00
+
+## 担当分離
+ユーザー指示により、以後のJPSREコード修正・テスト・配備はCodexへ引き継ぐ。ChatGPTは研究管理基準に従ったHOLD項目の解消、既存原本の独立照合、証拠保存に専念する。開発障害は本台帳に追記し、研究作業を止めない。Codexへの実行依頼自体は別途行う。
+
+## 優先修正 X01-5 / Issue #61 / Draft PR #62
+- [Issue #61](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/61)
+- [PR #62](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/62)
+- PR head: cef566b984d260db40d74ba9962af3f2fd64168bb6c8acc0bcb766195dbdad0b
+- [研究監査記録](../data/audits/CHATGPT_X01_5_JPSRE_READONLY_ORIGINAL_SEPARATION_20261215.json)
+- 既存ジョブの原本メタデータ・チャンク読戻しを取得機能から分離済み。Node 22.24.0で35/35合格、QA Preview dpl_7VrfW4vctbKJEEeceTk8zqWzBDRv READY。ただし模擬OAuth・ストレージ試験のみ。
+- Previewには所有者ジョブ設定および原本転送フラグがない。安全な分離環境で実OAuth、所有者分離、原本転送、取得禁止を検証する。秘密情報を表示・複製せず、本番データをPreviewへ無断移動しない。
+- 最新ベースとの差分・回帰を確認し、既存ジョブの保存済みFetch応答本文を所有者認証付きで読み戻せるようにする。欠損・改変・他所有者・不正認証はfail closed。再取得による歴史原本の代替禁止。
+- 対象ジョブ: 4279dcccc578ac982d61c0d02d1b065f8ae1074fc5d8eb048dedd4325ab609f8、page 1、期待SHA-256: 0b6bc7ea7f92875ed5dba145327821c42b0df815f042b2d0d43bdb02c1b66798。
+- 取得当時の日時、資格情報を除いたURL、バイト長、SHA、ジョブ・ページ対応を確認。歴史的証拠がない場合はUNKNOWNとする。新規取得時の来歴保存も検討。
+- 受入条件: 最終コミットのテスト、実認証の検証、原本全チャンクの独立SHA、公開ツールスキーマ確認、既存機能の回帰、配備IDとJSTの記録。研究S-PASSは開発成功だけで付与しない。
+- 本番変更前に既存の配備・並行作業を確認し、安全な切替とロールバックを確保する。
+
+## 完了報告
+Codexは変更ファイル、コミット、試験結果、配備ID、残課題、記録日時(JST)を本台帳に追記する。未確認事項をPASSとしない。
