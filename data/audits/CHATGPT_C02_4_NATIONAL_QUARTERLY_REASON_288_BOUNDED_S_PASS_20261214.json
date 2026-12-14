@@ -1,0 +1,99 @@
+{
+  "audit_id": "CHATGPT_C02_4_NATIONAL_QUARTERLY_REASON_288_BOUNDED_S_PASS_20261214",
+  "recorded_at_jst": "2026-12-14T22:09:21.380+09:00",
+  "item_id": "C02-4",
+  "decision": "S_PASS_BOUNDED_PUBLISHED_VALUES",
+  "official_source": {
+    "publisher": "総務省統計局・e-Stat",
+    "survey": "労働力調査・詳細集計",
+    "stats_data_id": "0003024374",
+    "table_number": "2-6-12",
+    "title": "世帯の種類，世帯主との続き柄，休業の理由別休業者数(総数，うち卒業)(2011年1-3月期～)",
+    "official_url": "https://www.e-stat.go.jp/dbview?sid=0003024374",
+    "publication_date": "2026-11-10",
+    "scope": "全国、男女計、世帯/続柄=00、教育=00、休業理由9分類(001～009)、2017Q1～2024Q4の32四半期",
+    "unit": "万人",
+    "observations": 288,
+    "dimension_codes": {
+      "tab": "15",
+      "cat01": "0",
+      "cat02": "001..009",
+      "cat03": "00",
+      "cat04": "00",
+      "area": "00000"
+    }
+  },
+  "verification": {
+    "original_saved_api_path": "data/audits/R152_ABSENCE_REASON_SELECTED.json",
+    "original_saved_api_git_blob": "4b745f19e49149d15216bfd97f5565c4b9f28502",
+    "archived_api_response_sha256": "71b234aedb097c3bc59b6e8836d291708ca6b28ed07a410b844f45093d70b405",
+    "archived_retrieval_jst": "2026-12-08T14:08:45.005+09:00",
+    "saved_api_page_complete": true,
+    "saved_rows": 288,
+    "current_jpsre_getStatsData_jst": "2026-12-14T22:09:21.380+09:00",
+    "current_jpsre_sha256": "fff9af8b01c7fc18d2fb44517f2fef993ed38bc0b2e1eec51ceb5d167f4cd5b2",
+    "current_jpsre_rows": 288,
+    "current_page_complete": true,
+    "archived_api_vs_current_literal_and_coordinate_exact": 288,
+    "archived_api_vs_current_errors": 0,
+    "archived_api_vs_integrated_normalized_rows_exact": 288,
+    "integrated_normalized_unique": 288,
+    "integrated_normalized_mismatch": 0,
+    "duplicates": 0,
+    "missing_quarters": 0,
+    "missing_reason_coordinates": 0,
+    "all_numeric_in_bounded_scope": true,
+    "nine_reason_categories_each": 32,
+    "archived_total_only_32_vs_288_total_reason_code_001_exact": 32
+  },
+  "normalization_evidence": [
+    {
+      "path": "data/processed/R201_R188_TARGETED_ESTAT_DATA_part5.jsonl",
+      "git_blob": "e457c4ba45ecc840e10140677ae32c58a8d3d512"
+    },
+    {
+      "path": "data/processed/R201_R188_TARGETED_ESTAT_DATA_part6.jsonl",
+      "git_blob": "2edfa5eeaa0867490ea85212eec50f57ed492e35"
+    }
+  ],
+  "version_comparison": {
+    "old_source": "data/provisional/employment/lfs_absence_reference_20230808_excerpt.csv",
+    "old_to_current_audit": "data/audits/R153_ABSENCE_VERSION_COMPARISON.json",
+    "compared": 81,
+    "equal": 69,
+    "different": 12,
+    "affected_quarters": [
+      "2021Q2",
+      "2021Q3",
+      "2021Q4"
+    ],
+    "total_category_differences": {
+      "2021Q2": "197 old vs 196 current",
+      "2021Q3": "222 old vs 221 current",
+      "2021Q4": "184 old vs 182 current"
+    },
+    "official_source_metadata": "For 2005-10 through 2021-12 the released original e-Stat data may differ from retrospective benchmark-adjusted long-term series; recorded source values represent publication-time estimates.",
+    "difference_cause_specific": "Unconfirmed; exact cause of all 12 differences not established, so do not automatically substitute one version for the other."
+  },
+  "scope_gates": {
+    "S": "PASS",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED"
+  },
+  "limits": [
+    "The published e-Stat original-value fixed table and specified 288 coordinates only; not a retrospective population benchmark-adjusted connected series.",
+    "No cross-vintage value substitution, no rate denominators, no contribution of subtype sums to totals without rounding check, no prefecture or sex-specific validation, no joined policy analysis.",
+    "The readback is a GitHub-stored e-Stat API representation and response metadata SHA, not independent original HTTP bytes preserved in JPSRE owner archive. No such owner archive verification is claimed.",
+    "Prior audits R147/R152 and R201 normalized rows are reused; repeated cells are not counted as newly acquired distinct observations."
+  ],
+  "evidence": [
+    "data/audits/R147_API_absence_total.json",
+    "data/audits/R152_ABSENCE_REASON_SELECTED.json",
+    "data/audits/R153_ABSENCE_VERSION_COMPARISON.json",
+    "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+    "data/audits/CHATGPT_C04_9_C02_4_JPSRE_OFFICIAL_BOUNDED_EVIDENCE_20261214.json",
+    "data/processed/R201_R188_TARGETED_ESTAT_DATA_part5.jsonl",
+    "data/processed/R201_R188_TARGETED_ESTAT_DATA_part6.jsonl"
+  ]
+}
