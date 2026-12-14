@@ -1195,3 +1195,7 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 ### 2026-12-14T23:37:03.305+09:00／T03・D04・C02-4：保存済みXLSの独立BIFF解析ブロック
 - 研究ChatGPT実査。保存済み2017年1月の原本SHA `722703b1d9fec01584d3183cfb90e1b3ff2052adbc6dc3ab5e2ba6acfe73302c`、来歴SHA `1596fe371bb3e4da2feb78f6a45f737b6bbd91ad57ae9e84c4c02d9ee90c30da`。OLE/BIFF構造を確認、再取得0。チャンク読出しは offset=0 / bytes=4096 のメタデータとSHAのみ応答し、独立受取バイト不在。`parse_official_excel` は `PARSER_UNAVAILABLE / PARSER_STARTUP_FAILED / LOCAL_LANDLOCK / LAUNCHER_MISSING`、再試行不可で起動障害を再現。原本破損ではない。
 - 優先P0／状態BLOCKED（本番XLS隔離起動または原本バイト転送の代替経路待ち）。既存[T03](#t03jpsre原本取得保存の障害診断p0dot)および[JPSRE Issue #52](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/52)と紐付け、別の新規障害IDは作成しない。解除条件は保存済み同一SHAを受取側独立検証し、保護付きBIFF解析で2017年12か月×4セルの座標・意味・版を照合、監査読戻し。代替は独立BIFF解析、同じ失敗の反復はしない。影響：2017年48セル未照合、2018年48セルも別途版別のまま未照合。[最新監査](../data/audits/CHATGPT_C02_4_2017_BIFF_LAUNCHER_REVALIDATION_20261214.json)。正式QA変更なし。
+
+### 2026-12-14T23:36+09:00／X01-19-WDI-HOST-01：別担当Dotによる原本保存証拠を確認
+- 23:34の『公式HTTP原本バイト未実施』は当該ChatGPT作業内での未実施であり、プロジェクト全体での欠落ではない。既存[Dot監査](../data/audits/DOT-AUD-20261214-180_X01_19_WDI_ORIGINAL_BYTES.json)にWDI2原本（5,239/5,554 B）の公式HTTP保存、SHA256、GitHub byte-exact読戻し2/2成功がある。現行GitHubファイル2件のblob SHAと内容48観測を再確認。[追補監査](../data/audits/CHATGPT_X01_19_WDI_ARCHIVE_REUSE_FY_CY_COMPATIBILITY_20261214.json)。
+- 残件はJPSREの外部ホスト不許可（機能制約）、既存Dot取得証拠の正式QA受入判断、海外候補の研究要求範囲、GDP FY/CY時間軸と版の整合化。版変更・破損なしに同一JSON再取得しない。WLD CPI中央値ゲートは解消済み。研究S/C/I/A判定は変更していない。
