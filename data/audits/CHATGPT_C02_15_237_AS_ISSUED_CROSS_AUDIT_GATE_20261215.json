@@ -1,0 +1,61 @@
+{
+  "item": "C02-15",
+  "recorded_at_jst": "2026-12-15T00:03:16+09:00",
+  "source_git_head": "331883fc35f81205ea5c91403075ba9e8b18067e",
+  "phase": "PRE_ADOPTION_EVIDENCE_RECONCILIATION",
+  "decision": "SOURCE_HOLD_UNCHANGED",
+  "evidence": [
+    "data/audits/R460_C02_15_2017_12_AS_ISSUED_PDF_ORIGINAL_COMPARE.json",
+    "data/audits/R461_C02_15_2018_2023_ISSUED_ORIGINALS_VINTAGE.json",
+    "data/audits/R462_C02_15_2018_2019_EMPLOYED_INDUSTRY_BALANCE_DIRECT_QA.json"
+  ],
+  "reuse": {
+    "as_issued_source_pdf_registered_count": 79,
+    "source_periods": 79,
+    "independent_observed_coordinates": 237,
+    "unique_coordinates": 237,
+    "duplicate_coordinates": 0,
+    "by_year": {
+      "2017": 36,
+      "2018": 36,
+      "2019": 36,
+      "2020": 36,
+      "2021": 36,
+      "2022": 36,
+      "2023": 21
+    },
+    "unit": "ten thousand employed persons",
+    "industry_codes": {
+      "10": "manufacturing",
+      "67": "accommodation/food services",
+      "00": "all employed"
+    },
+    "archived_api_288": "separate later-revised e-Stat release; not interchangeable with historical as-issued originals",
+    "discrepancy": "Previously audited vintage differences are preserved, not silently treated as errors or reconciled by replacement."
+  },
+  "jpsre_v20": {
+    "checked_at_jst": "2026-12-15T00:03:16.159+09:00",
+    "deployment_id": "dpl_39wr7hygda9xDezj6rXUostAvyui",
+    "official_download": "AVAILABLE",
+    "pdf_parser": "DISABLED",
+    "xls_parser": "UNKNOWN",
+    "owner_index": "CONFIGURED",
+    "source_url_lookup_201701": "not yet fully scanned; partial 32 indexed records showed zero matches"
+  },
+  "verification_boundaries": {
+    "two_pdf_byte_lengths_checked_against_archived_git": "201701.pdf and 202001.pdf; unverified independently against publisher SHA in this turn",
+    "all_79_pdf_sha256_independent_readback": "NOT_COMPLETED",
+    "as_issued_original_237_value_source_qa": "NOT_ADOPTED; historic PDF-text audits referenced; risk A and original SHA/readback gate remain",
+    "scope": "2017-01 through 2023-07, 79 months; missing 2023-08..2024-12 plus further research granularity",
+    "coverage": "HOLD_UNVERIFIED",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "legacy_qa": "HOLD"
+  },
+  "next": [
+    "For the 79 saved PDFs, establish GitHub stored-byte SHA256 against recorded original SHA and cross-check independent audit coordinates, without re-downloading source originals.",
+    "Audit the 2017 and 2018-2023 blocks as distinct as-issued releases; retain 146 matching and 142 revised-value discrepancies separately from archived API.",
+    "Find genuinely missing 2023-08..2024-12 as-issued source, without inferring official nonpublication.",
+    "Never combine Labour Force Survey person-based employment with establishment Monthly Labour Survey headcounts."
+  ]
+}
