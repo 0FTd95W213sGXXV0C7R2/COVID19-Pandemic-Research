@@ -1722,3 +1722,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 原表R31C2:R38C2の日本CY2017–2024実質GDP成長率（%）：2017 1.6、2018 0.8、2019 -0.3、2020 -4.3、2021 3.6、2022 1.3、2023 0.9、2024 0.6。年ラベルR31C1:R38C1と成長率8値合計16セルを保存原本と自動照合16/16、欠落・重複・不一致0。
 - 既存World Bank WDI GDP成長率米中世界24値を同じCY2017–24の年ラベルで対応づけ、出典版・精度差と世界値加重方式を明示。正式分析・因果解釈なし。[監査](../data/audits/CHATGPT_X01_19_JAPAN_CY_REAL_GDP_8_ORIGINAL_QA_20261214.json)。
 - X01-19既存S=PASSにCY実質GDP8原値の限定範囲を追加（項目数増分0）。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧QA HOLD維持。正式109台帳更新時S=57、HOLD=52（並行更新で変動し得る）。
+
+### 2026-12-14T23:46+09:00／X01-19 海外WDI原本48値の限定S-PASS受入
+- [新規正式監査](../data/audits/CHATGPT_X01_19_WDI_48_ORIGINAL_ACCEPTANCE_AND_GDP_DEFINITION_20261214.json)。Dotが2026-12-14 23:30 JSTに別経路で取得・保存した世界銀行公式JSON原本2件（GDP 5,239 B SHA-256 `2924c4fe...`、CPI 5,554 B SHA-256 `8773ff0d...`）は、同23:31 JSTにGitHubバイト完全読戻し2/2と独立SHA一致の証拠あり。現在GitHub blob SHAもDot監査と一致。今回保存JSON原本48観測と従来の暫定CSV48レコードのキー（指標×国×暦年）・数値・公表版を全数照合し、48/48一致、欠測/重複/差異0、追加取得0。
+- 対象：USA/CHN/WLD×CY2017–2024×GDP実質成長率・CPIインフレ率（WDI source2、更新2026-11-11）のみ正式S限定PASS。世界CPI2022は国別179件の中央値と既済再現監査が一致。WDI raw JSONはDot/GitHub保存であり、JPSREの許可ホスト拡大はしていない。本ターン原HTTP bytes再取得・SHA新規独立計算は行わず過去原本監査を再利用。
+- 日本の2026-12-08内閣府実質暦年GDP前年比とWDI各国のconstant-LCU annual GDP%は暦年／実質成長率という概念が概ね対応する一方、公表版・精度・各国推計法が異なる。日本の年別値をWDIと完全同一の統計原本と断定しない。Iは指定用途未評価、Aは未許可。
+- X01-19は既存S=PASSで項目数増分0。正式109件の実再集計はS-PASS57/S-HOLD52、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧七条件HOLD。
