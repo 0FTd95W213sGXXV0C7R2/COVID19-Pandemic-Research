@@ -2263,3 +2263,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - 47県のメッシュCSV原本は再取得せず、地域階層から全国・都道府県集計を除き、政令指定都市20・特別区部1の重複する上位集計も除外した**1,896地域**を抽出。[人口＋メッシュ結合候補](../data/provisional/X01_1_2020_1896_LEAF_AREAS_POPULATION_MESH_JOIN_CANDIDATE_20261215.jsonl)と[地域コード照合監査](../data/audits/CHATGPT_X01_1_2020_1896_LEAF_AREA_MESH_POPULATION_KEY_MATCH_20261215.json)で公式メッシュとのキー集合1,896/1,896一致、名称1,895/1,896、39405「檮原町／梼原町」原文差1件、双葉町07546人口「-」原文1件。1,896件には政令指定都市の行政区が含まれ、独立自治体の数ではない。
 - 限定人口原値S検証の追加証拠を取得したが、**109項目の項目数S-PASS 92/HOLD17は不変**（X01-1の既存PASS対象を拡張）。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧七条件20/89を維持。JPSREの大規模XLSX解析上限は未修正で、独立Actions経路の成功をJPSRE修正完了とはしない。
 - 次回：JIS X 0402:2020の規格原表・2020年時点正式コードとの独立照合（日本規格協会の[規格情報](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS+X+0402%3A2020) は確認済みだが原表全件取得・照合未実施）、07546の「-」の公式注記上の意味検証、COVID系列との地域コード・期間・定義付き結合QA。上記PASSはXLSX原値・地域コードの限定証拠であり、I/A認定に拡張しない。
+
+
+### 2026-12-15T08:42:45.728+09:00／X01-5：JPSRE PR #62 実Node22回帰34/34 PASS・Preview二系統READY
+- [PR #62](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/62) の固定コミット `3aed11b97de048f80795a45ffe62a729b2c22381d360217774fa86620537247a` をVercel **Preview** `dpl_3XHDk3JC83ie2oZMTy2zcqQtiLAD` に配備しREADYを確認。本番は既存 `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ` から変更なし。
+- 元PRを改変しない専用 `qa/x01-5-stat-native-tests-20261215` は`vercel.json` のビルドコマンド1行だけ変更し、Preview `dpl_BygjrHZARsAJmzKgXstuppJb1RXj` でNode `v22.24.0` により `test/v20-stat-worker.test.mjs`・`test/v20-owner-stat-store.test.mjs`・`test/v20-stat-oauth.test.mjs` を実行。公式Vercelビルドログ `# tests 34 / # pass 34 / # fail 0 / # skipped 0`、15秒弱、続くレガシーマップ検証も成功、Preview READY。原バイト読戻し・所有者拒否・原本破損/欠損・チェックポイント順序改ざんテストを含む。
+- [独立監査JSON](../data/audits/CHATGPT_X01_5_JPSRE_NATIVE_OAUTH_STAT_REGRESSION_PREVIEW_20261215.json)をGitHubに保存し全文読み戻し一致。JPSRE [Issue #61](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/61) とPR本文へ実行証拠を追記。
+- テストのOAuthとアーカイブは模擬であり、実所有者トークンで保護Previewの認可・既存X01-5原バイトの再ハッシュ・歴史的取得時刻の確認は未達。PRはDraft/未マージ、本番未配備。統計元サイト再取得0、正式QAはX01-5 S-HOLD、既知S-PASS92/S-HOLD17を維持、分析未認可。GitHub Actions自体の開始前障害は別件Issue #22。
