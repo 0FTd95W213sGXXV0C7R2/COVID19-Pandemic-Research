@@ -2277,3 +2277,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - 2021年European Geriatric Medicine論文はabstract回答率35.2%と本文35.9%（702/1953=35.9%）が不一致。原著の訂正文 DOI 10.1016/j.archger.2022.104655 は書誌同定済みだが訂正PDF全文未取得、48/492の訂正有無は未確定。PubMed ErratumFor索引は別論文DOI 10.1016/j.archger.2022.104632を指す異常があり検証要。誤記を推測修正しない。
 - JPSRE v20でPMC原本PDF URLを依頼したが `OFFICIAL_HOST_NOT_APPROVED`（2026-12-15T08:42:36.356+09:00、ネットワーク試行なし、原本保存0）。Undermind PDF全文可はGitHubへの原バイト保存・独立SHA検証を意味しない。既存原本再取得0、解析・因果推定なし。**H04-1 S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED、全体S92/HOLD17・旧20/89不変**。
 - 再開：訂正文の本文・対象数値を確認→許容された経路で原本バイト保存・JST/版/SHA→独立表原値と読み戻し検証→限定Sのみ再判定。既存の48/492と54/546の原値再照合を繰返さない。
+
+
+### 2026-12-15T08:44:36.851+09:00／X01-1：双葉町07546の「-」原文と2020国勢調査0人を分離検証
+- JPSRE v20の既存国勢調査ジョブ `0b0f2503329239dbc09d4f3123fa860a64ba14ce81cad373fb9ade0ac0a211db` は2頁1,964件でCOMPLETE。既存の国勢調査XLSX原本 `major_results_2020.xlsx` の `sheet1!E434` とAPI値は双葉町07546ともに**原典記号 `-`**（既存1,964/1,964原文一致は再監査せず）。
+- [独立行政法人統計センターSSDSE解説2023・PDF表示5頁](https://www.nstac.go.jp/files/kaisetsu-A-2023.pdf#page=5)に、2020年10月1日当時の双葉町に常住者がいなかったため、2020年国勢調査を出典とする総人口などが0と明記されている。**住民基本台帳人口は0ではない**。[総務省統計局「統計でみる市区町村のすがた2025」p.14](https://www.stat.go.jp/data/s-sugata/pdf/all_shi.pdf#page=28)でも2020年総人口A1101=0、2024年住民基本台帳人口A2301=5,294と確認。原典値`-`と別版公式統計の0を**別の値・異なる証拠**として保持し、`-`を無断で0へ変換しない。福島県人口と既知子地域合計が一致することは補助検算に過ぎず、原典記号の意味確定とはしない。
+- JPSRE公式PDF保存試行：統計センターPDFは`OFFICIAL_HOST_NOT_APPROVED`（通信0）、統計局PDFは`HTTP_ERROR 404`（保存0）。公開PDFは閲覧・画面確認できたが、PDF原バイトのJPSRE保存・SHA独立検証は未完了。[限定監査JSON](../data/audits/CHATGPT_X01_1_2020_FUTABA_LITERAL_DASH_OFFICIAL_ZERO_SEMANTIC_GATE_20261215.json)保存・読み戻し済み。新しい数値版を標準化表へ書き込まない。
+- 2020年人口0の地域について感染者数÷人口などの率を計算しない。住基人口との版・基準日・母集団の混同は禁止。地域人口のS既存限定PASSを変更しない。109項目のS-PASS92/HOLD17、旧七条件20/89、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED維持。未解決：元XLSX/APIの`-`の正確な記号表章規則、使用予定COVID系列との個別結合、2020時点JIS規格原表との独立照合。PDF保存制限は再取得の無限試行をせず別経路の受入待ち。
