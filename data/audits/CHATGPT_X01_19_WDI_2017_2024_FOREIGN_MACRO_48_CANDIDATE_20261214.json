@@ -1502,5 +1502,34 @@
     "reason": "JPSRE has no approved World Bank host; officially rendered API JSON via alternate fetch is not stored as authenticated original HTTP bytes with independent SHA/metadata. WLD CPI aggregate weighting anomaly also needs semantic verification. All 48 numerical observations and unique coordinates validated from two complete API pages, but no direct original-byte authentication.",
     "international_covariate_choice": "PROVISIONAL_RESEARCHER_REVIEW_REQUIRED",
     "no_automatic_join": true
+  },
+  "independent_parameterized_queries": {
+    "method": "World Bank WDI source 2 API via data-worldbank-org provider; alternate one-country one-year official path; same underlying publisher, not independently sourced statistics",
+    "matched": 3,
+    "checked": 3,
+    "observations": [
+      {
+        "country": "WLD",
+        "year": 2022,
+        "indicator": "FP.CPI.TOTL.ZG",
+        "value": 8.00279982052121,
+        "url": "https://api.worldbank.org/v2/country/WLD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=5&page=1&source=2&date=2022"
+      },
+      {
+        "country": "WLD",
+        "year": 2020,
+        "indicator": "NY.GDP.MKTP.KD.ZG",
+        "value": -2.8862118545708,
+        "url": "https://api.worldbank.org/v2/country/WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=5&page=1&source=2&date=2020"
+      },
+      {
+        "country": "USA",
+        "year": 2024,
+        "indicator": "NY.GDP.MKTP.KD.ZG",
+        "value": 2.79318715363841,
+        "url": "https://api.worldbank.org/v2/country/USA/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=5&page=1&source=2&date=2024"
+      }
+    ],
+    "world_2022_inflation_comment": "The independent API query reproduces WLD and USA identical 8.00279982052121 in 2022; no conclusion about aggregation quality without formula/coverage documentation"
   }
 }
