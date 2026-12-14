@@ -1738,3 +1738,8 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 
 ### 2026-12-14T23:46+09:00 — B01-7 / B02-9 bounded S-PASS
 JNA No.98 Table 58 five registered CSV rows matched publisher counts, percentages and denominator; Table 127 total corroborates. Archived integrity 555272e; table audit 4916b50; formal ledger 704c8f5. S PASS 59/109, HOLD 50/109; ethics 6/12. C/I/A and legacy statuses unchanged. No JPSRE reacquisition. Scope limited to five registered JNA rows; other sources not certified.
+
+### 2026-12-14T23:48+09:00／X01-19 暦年実質GDPの用途限定I適合判定
+- [用途限定の統合QA](../data/audits/CHATGPT_X01_19_CY_GDP_DESCRIPTIVE_COMPATIBILITY_I_QA_20261214.json)を作成。JPSRE v20で日本の公式GDP CSV原本SHA `f51b802f...` 所有者読戻しを再確認し、既済WDI元原本のUSA/CHN/WLD×2017〜2024暦年GDP24値を再利用。日本8値＋海外24値＝**32/32**、同一年・実質GDP前年比％・年次頻度、欠落/重複0。
+- **I=PASS_BOUNDED_NAMED_USE**：2017〜2024年の日本・米国・中国・世界の「実質GDP年間成長率」の*記述的なマクロ経済背景比較*に限定。公表版は日本2026-12-08・WDI lastupdated 2026-11-11、各国統計方法・小数精度が異なり、WLDは独立した国ではなく合成集計。FY/CY無断連結・CPI世界中央値の加重物価扱い・因果統計や交絡調整に使用しない。
+- 正式QA台帳の`qa_v2.integration`に限定I判定と未認定用途を明示。研究全体の因果推論用Iは未査定、**A=NOT_AUTHORIZED**、C=PARTIAL_ACQUISITION、X01-19 S既PASS項目数増分0、現行109件のS-PASS59・HOLD50（他チャット並行更新含む）。研究用推定・パネル生成はしていない。
