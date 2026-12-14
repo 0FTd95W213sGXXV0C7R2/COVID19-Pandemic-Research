@@ -1369,3 +1369,8 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 統計局公表資料により、2019年当時公表版（2020-04-14、全国総人口126,167千人）と2016～2019年の都道府県年齢・男女別補間補正版（2022-02-03公表）は異なる版として管理すべきことを確認。2017～2019の差額実測と分子・分母適合性は未完。
 - 2017～2020対象の既存原本はGitHub R482で保存済みだが、JPSRE所有者側での今回の検査結果はORIGINAL_UNAVAILABLE。同一SHAの再取得なし。
 - [本ターンの原本座標・別経路照合・公式URL・日時]( ../data/audits/CHATGPT_A05_2_VINTAGE_2024_ORIGINAL_CELL_QA_20261214_1808.json )。正式QAはPASS20/HOLD89、A05-2はHOLD、正式採用・分析NOT_RUN。次は当時公表版と2022補間補正版の同一座標差を原値で確定し、分母適合性を検証。
+
+
+### 2026-12-14T18:10:25+09:00／C07-9 Issue #52：XLS起動経路の安全な診断修正
+- [PR #53](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/53)に`EXECUTABLE_PROBE`／`PROCESS_SPAWN`の区別を3ファイルで実装。Landlock/seccomp、認証、元ファイル上限・Python承認リストは変更せず。対象関数の実GitHubソース片を用いたモック検証5/5 PASS（実Node・隔離環境テストではない）。[監査記録](../data/audits/RESEARCH_C07_9_ISSUE52_XLS_LAUNCH_PHASE_FIX_20261214.json)。
+- [Actions #49250986607](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/49250986607)はfailureだがジョブstep不明・ログ404のため原因特定不可。PR未マージ、本番配備なし。JPSRE v20本番はLAUNCHER_MISSING、C07-9 HOLDと全体PASS20/HOLD89据置。
