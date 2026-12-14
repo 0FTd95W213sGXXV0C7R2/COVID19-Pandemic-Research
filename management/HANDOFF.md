@@ -3315,3 +3315,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - PDF検索テキストの参照は可能だが原著PDF直接開封・web画面スナップショットはoriginアクセス不可。実PDF原本バイトをGitHubに保存したわけではない。JPSRE v20ホスト許可・所有者索引確認済み、JPSRE原本取得0。S-PASS全体81/109、P03 0/9、P03-9 S HOLD/C HOLD_UNVERIFIED/I NOT_ASSESSED/A NOT_AUTHORIZEDを維持。
 - [再現可能な12行監査](../data/audits/CHATGPT_P03_9_NAKAMOTO_2022_DID_TABLE2_12_PAIR_SOURCE_AUDIT_20261215.json) commit `f0d301364ffbb20397574675373362640c6811b7`、GitHub読戻し一致。
 - **次の作業**：①Nakamoto公式PDFの許可された原バイト取得・SHA-256・読み戻し、②原著補助表と対数変換係数／SE／並行トレンドの直接照合、③2020-05-25解除後の感染アウトカム・因果的減衰／効果持続期間を直接推定する研究の抽出と原本監査。各条件が成立するまでPASS昇格しない。
+
+
+## 2026-12-15T01:04:17.019+09:00（ChatGPT／P03-9 出版社PDFとPMC原著テキスト12ペア突合）
+- 実作業：GitHub前回監査12比較を読み戻し、Nakamotoら(2022) DOI 10.1016/j.cegh.2022.101149 の出版社PDF Table 2（印刷3頁）とPMC原著Resultsの値を**12行×6フィールド、72項目一致、不一致0**で再検査。公表元は同一論文であり独立再分析ではない。日付は2021年2月28日解除と3月21日継続、前後21日。全国47県という生データ対象とDID12ペアは区別。
+- JPSRE v20能力確認：学術PDF出典は承認許可外、PDF parser disabled。原本実PDF、SHA256、補助2×2表、対数係数の逆変換、並行トレンドの独立再現は未検証。スクリーンショットはアクセス障害で未確認（PDFテキスト検索は可能）。
+- 新監査：[P03-9 原著2経路12×6照合](../data/audits/CHATGPT_P03_9_NAKAMOTO_DUAL_ORIGINAL_TEXT_RECHECK_20261215.json) commit `21d85d306b77cc6323afe736d9c66e5a8297fa9b` 読戻し確認。新QA変更0：全体S=81/109、P03=0/9、P03-9 S HOLD／C HOLD_UNVERIFIED／I NOT_ASSESSED／A NOT_AUTHORIZED。
+- 再開：①出版社公式PDFの原バイト保管と取得JST/SHA/読戻し、②補助2×2表と回帰仕様・信頼区間・平行トレンドの直接確認、③2020年5月宣言解除後の感染アウトカムを用いた因果残効推定原著探索。原典提示なしの追加PASSはしない。
