@@ -1341,3 +1341,10 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 - 現象：Shinohara 2021, DOI 10.1007/s41999-021-00523-2 の要旨702/1953を35.2%と記載する一方、本文35.9%、算術は35.9%。Shinohara 2022巻, DOI 10.1016/j.archger.2021.104562 に関連するCorrigendum DOI 10.1016/j.archger.2022.104655 の全文がUndermindで未取得で、主結果48/492の訂正可能性は未確認。PubMed索引は別原著DOI 10.1016/j.archger.2022.104632をErratumForとして示すため対応付け要検証。直接一次結果48/492、54/546の値照合自体は完了。
 - 証拠：[固定監査JSON](../data/audits/CHATGPT_H04_1_SHINOHARA_TWO_PAPERS_FULLTEXT_AND_ERRATUM_GATE_20261215.json)、[Undermind記録](https://app.undermind.ai/projects/8c0e3d60-1a7d-4dae-a7cf-0bf1c6599e47?path=/H04-frailty/H04-1-fulltext-source-audit-20261215.md)。JPSRE v20 PMC原本取得は許可ホスト外でネットワーク試行0、原本保存0。
 - 解決条件：訂正文の出版社一次本文と対象論文・訂正座標の同定、異なる配布/回答/除外分母の意味確定、許可経路での原本保存/ハッシュ/読戻し。再開までH04-1 S-HOLD・分析未許可。
+
+
+### 2026-12-15T08:56:23.674+09:00／JPSRE #63：2020年人口動態統計「調査の概要」PDFの取得後復旧台帳書込失敗
+- 分類：**JPSRE本番原本保存・復旧系障害／OPEN**。本番v20 `download_official_url` で[厚労省2020年確定数「調査の概要」](https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei20/dl/01_cho.pdf)を1回要求。HTTP200・137,370B受信後、`RECOVERY_STATE_WRITE_FAILED / RECOVERY_LEDGER_UNAVAILABLE`。原本保存成功未確認、`originalSaved=null`。
+- 復旧ID `cddde57ccf2e96736c060dae669b674303a76435dc38d37378b867222b53f938`。元応答予定SHA `ee3b4d7e6a827b372eebd372e76c9efdc0fdcba4d8d251008d19c25356df8673`。JPSRE `repair_official_acquisition` を**再ダウンロードなしで1回実行**し `REPAIR_REQUIRED / ORIGINAL_MISSING`、`currentOriginalReadbackVerified=false`、`writeAcknowledged=false`、`repairRequired=true`、`retryable=false`。誤って保存済み原本として採用しない。
+- 対照：同日の[2020年公式日本人人口分母原本](../data/raw/research/x01_1_2020_denominator/mhlw_kakutei20_13_jin.pdf) 82,939Bは同一プラグインで取得・SHA/所有者保存検証・GitHub全バイト読戻し一致。したがって同ホスト全域障害とは断定しない。資料の定義は公表ページで確認できるが、失敗した01_choの保存原本バイト・SHA読み戻しは未実施。
+- [JPSRE本体Issue #63](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63)登録済み。再開：owner認証付き回復台帳障害原因調査、真に残存する原本がある場合のみ認証読戻しと独立SHA照合、欠落時はHOLD、保存・認証・障害模擬の隔離回帰試験、Preview保護環境受入。根拠[統合監査](../data/audits/CHATGPT_X01_1_H01_2_2020_JAPANESE_DENOMINATOR_AND_UNKNOWN_AREA_FINAL_GATE_20261215.json)。**原本再取得・認証緩和・配備は実施していない。**
