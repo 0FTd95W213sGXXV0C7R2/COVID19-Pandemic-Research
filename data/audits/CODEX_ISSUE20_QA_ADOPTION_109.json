@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-13T16:24:26.303+09:00",
+  "recorded_at_jst": "2026-12-15T00:53:18.307079+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -2208,13 +2208,15 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-15T00:45:24.216+09:00",
+        "reviewed_at_jst": "2026-12-15T00:53:18.307079+09:00",
         "audit_reference": "data/audits/CHATGPT_P02_13_PLOS_2021_DIRECT_ESTIMATE_CHECK_SOURCE_HOLD_20261215.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（査読論文のモデル推定値4件）",
-          "reason": "Watanabe・Yabu 2021 PLOS ONE発行版の著者要旨・Table 1 spec(5)・§5.1・§5.2を出版社HTMLおよび20ページPDF目視で独立確認。既存4推定値の本文照合は4/4一致、表の7.045(SE0.983)、2.234(SE0.361)、東京都の介入12pp・情報42ppまで確認。しかし発行版PDF/HTMLの原本フルバイトと保存先SHA・読戻し未達（外部ダウンロードDNS不可）。P02-1著者Excel原本SHAは本文推定値の論文本体原本の代替にならないため新S=HOLD維持。",
+          "status": "PASS",
+          "scope": "PLOS発行版p1、p13、p16–17の既存4推定値。東京の第1波及び著者のモデル内の記述。",
+          "reason": "全国・他時期の比率や研究内の因果推論へ外挿しない。",
           "evidence_refs": [
+            "data/audits/CODEX_QA_20261215_P02-13_SOURCE.json",
+            "data/raw/research/codex-qa-20261215/P02-13-PLOS-2021.pdf",
             "data/audits/CHATGPT_P02_13_PLOS_2021_DIRECT_ESTIMATE_CHECK_SOURCE_HOLD_20261215.json",
             "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
             "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
@@ -6295,13 +6297,17 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-15T00:11+09:00",
+        "reviewed_at_jst": "2026-12-15T00:53:18.307079+09:00",
         "audit_reference": "data/audits/CHATGPT_A03_6_2023_REPORT_FULL_BINARY_SHA_S_GATE_20261215.json",
         "source": {
-          "status": "HOLD",
-          "scope": "2023年版国立がん研究センター院内がん登録全国集計・表5-4／継続参加738施設、2018–23年診断6がん種36群の公表210セルは独立原値照合210/210一致、公式PDF保存原本4,329,879 B独立SHA-256一致の固定公表範囲に限り出典原本Sの証拠成立。A03-6の別2022版255セルは未認定で項目S全体HOLD。",
-          "reason": "GitHub原本（data/raw/research/r144/e5c14...pdf）Base64全バイト復元・独立SHA-256＝R144取得記録e5c14d371ae9ecc8a458b614178b860c691942ac8fd7fe9ffaf2e7a555380146、4,329,879 B一致。2023版表5-4 210原表セルをDot105+ChatGPT105で独立突合済み。2022版は749施設・別公表。2018年図のNと表総数差、36群全例の表示病期合計残差の意味と施設母集団比較が未確定、故に全項目HOLD・統合/分析禁止。 2026-12-15T00:11+09:00: 2022 R144 exact 5,764,477-byte PDF not located in current branch/JPSRE owner-index; alternate ncr-2022-report.pdf is distinct publisher source (2,704,912 bytes, SHA 60833d6a...). Existing candidate 255 unique numerical rows passed structure/additivity checks, not independent publisher-value audit. No item S promotion.",
+          "status": "PASS",
+          "scope": "院内がん登録の2022年版表5-4、継続749施設の2018–22年255セル。2023年版は別版。",
+          "reason": "2023年版との施設構成・残差の解釈、および人口ベースの研究範囲は未認定。",
           "evidence_refs": [
+            "data/audits/CODEX_QA_20261215_A03-6_SOURCE.json",
+            "data/raw/research/codex-qa-20261215/A03-6-NCC-2022.pdf",
+            "data/audits/CHATGPT_A03_6_2022_TABLE54_255_CELL_CHECK_20261215.json",
+            "data/audits/CHATGPT_A03_6_2022_SOURCE_ARCHIVE_AND_255_CANDIDATE_TRIAGE_20261215.json",
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
             "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
             "data/audits/CHATGPT_A03_6_2023_TABLE54_REMAINING18_105_OFFICIAL_CELL_CROSSCHECK_20261215.json",
@@ -6309,8 +6315,7 @@
             "data/processed/A03_6_HBCR_STAGE_REBUILT_20261208.csv",
             "data/audits/CHATGPT_A03_6_2023_REPORT_FULL_BINARY_SHA_S_GATE_20261215.json",
             "data/audits/ORIGINAL_SOURCE_BATCH_R144_20261208.json",
-            "data/raw/research/r144/e5c14d371ae9ecc8a458b614178b860c691942ac8fd7fe9ffaf2e7a555380146.pdf",
-            "data/audits/CHATGPT_A03_6_2022_SOURCE_ARCHIVE_AND_255_CANDIDATE_TRIAGE_20261215.json"
+            "data/raw/research/r144/e5c14d371ae9ecc8a458b614178b860c691942ac8fd7fe9ffaf2e7a555380146.pdf"
           ]
         },
         "coverage": {
@@ -8976,13 +8981,19 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T19:15:14+09:00",
+        "reviewed_at_jst": "2026-12-15T00:53:18.307079+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（指標範囲限定）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file. Latest source-API check: 2019 WHO COVID YLD 346.63/YLL 0 reconciles over 19 mutually exclusive age bins and 3 sex strata to rounding precision, but publisher XLSX direct cell equivalence and estimation methodology remain unverified. Source HOLD.",
+          "status": "PASS",
+          "scope": "WHO 2019年日本、疾患コード395のYLD・YLL・DALY掲載点推計、8年齢表×3性区分×3指標。",
+          "reason": "2019年の推計の意味、区間、他年・他疾患は認定範囲外。",
           "evidence_refs": [
+            "data/audits/CODEX_QA_20261215_H01-12_SOURCE.json",
+            "data/raw/research/original-acquisition-20261213/H01-12-WHO-yll-2019.xlsx",
+            "data/raw/research/original-acquisition-20261213/H01-12-WHO-daly-2019.xlsx",
+            "data/raw/research/original-acquisition-20261213/H01-12-WHO-yld-2019.xlsx",
+            "data/audits/DOT-AUD-20261214-175_H01_12_WHO_JPN_2019_YLD_WORKBOOK_API.json",
+            "data/audits/DOT-AUD-20261214-176_H01_12_WHO_JPN_2019_YLL_DALY_WORKBOOK_API.json",
             "data/audits/H01_WHO_GHE_INTEGRATED_AUDIT_20261207.json",
             "data/curated/H01_WHO_GHE_JPN_2019_2023_660.csv",
             "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
@@ -13688,13 +13699,16 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "reviewed_at_jst": "2026-12-15T00:53:18.307079+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（指標範囲限定）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "令和7年度全国頻度表の国公私全国平均、5教科・学年別正答率および中学校理科平均IRTスコア。",
+          "reason": "全国平均の引用限定。都道府県・他年度・尺度接続の研究範囲は残る。",
           "evidence_refs": [
+            "data/audits/CODEX_QA_20261215_C01-1_SOURCE.json",
+            "data/raw/research/issue21-education/c011-nier2025-national.pdf",
+            "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
           ]
         },
@@ -18878,13 +18892,19 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "reviewed_at_jst": "2026-12-15T00:53:18.307079+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（指標範囲限定）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "雇用調整助成金等の会計検査院報告3件。支給額、3区分の監査指摘額、四半期の照合手続の直接引用。",
+          "reason": "政策全般や全国不正額を意味しない。400・159は今回の認定範囲外。",
           "evidence_refs": [
+            "data/audits/CODEX_QA_20261215_G01-8_SOURCE.json",
+            "data/raw/research/original-acquisition-20261213/G01-8-2020-r02-0599-0-01c702347ab9.html",
+            "data/raw/research/original-acquisition-20261213/G01-8-2021-r03-0179-0-16272d6c0e5f.html",
+            "data/raw/research/original-acquisition-20261213/G01-8-2023-r05-0262-0-0f693bd0d487.html",
+            "data/audits/CHATGPT_G01_8_JBAUDIT_CROSSCHECK_20261215.json",
+            "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
           ]
         },
@@ -20803,13 +20823,18 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "reviewed_at_jst": "2026-12-15T00:53:18.307079+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（供給・在庫・配布実績）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "厚労省印刷p135（物理p152）の配布量3箇所と会計検査院図表7の2019Q1～2020Q3の会員業者、生産・在庫14セル。",
+          "reason": "全国需給・地域別配分や全期間へ外挿しない。",
           "evidence_refs": [
+            "data/audits/CODEX_QA_20261215_NEW-SUPPLY-01_SOURCE.json",
+            "data/raw/mhlw/research_reports/000723783.pdf",
+            "data/raw/research/issue21-economy/jbaudit-mask-report.html",
+            "data/audits/SOURCE_BATCH_R146_20261208.json",
+            "data/audits/CHATGPT_NEW_SUPPLY_FIG7_20261215.json",
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
           ]
         },
@@ -21802,14 +21827,17 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "reviewed_at_jst": "2026-12-15T00:53:18.307079+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "関連データあり・直接対応未確認",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "内閣府令和元年度調査図表54・55のWG／ES／公的障害者制度利用別の原表掲載値。",
+          "reason": "パンデミック期や個票の障害定義、サービス利用との同一性は未認定。",
           "evidence_refs": [
+            "data/audits/CODEX_QA_20261215_X01-12_SOURCE.json",
             "data/raw/research/issue20/X01-12.html",
+            "data/audits/CHATGPT_X01_12_CAO_TABLE54_55_20261215.json",
+            "data/audits/SOURCE_BATCH_R147_20261208.json",
             "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
           ]
         },
@@ -22186,14 +22214,17 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "reviewed_at_jst": "2026-12-15T00:53:18.307079+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "関連データあり・直接対応未確認",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "2020年基準CPI解説の生鮮品の月別ウエイトと基準接続の記述引用。",
+          "reason": "疫学・医療等の季節調整モデルには適用しない。",
           "evidence_refs": [
+            "data/audits/CODEX_QA_20261215_X01-16_SOURCE.json",
             "data/raw/research/issue20/X01-16.pdf",
+            "data/audits/CHATGPT_X01_16_CPI_SEASONAL_SCOPE_20261215.json",
+            "data/audits/SOURCE_BATCH_R147_20261208.json",
             "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
           ]
         },
@@ -23234,7 +23265,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 70,
+    "reviewed_source_PASS_count": 81,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -23244,7 +23275,7 @@
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
     "latest_review_at_jst": "2026-12-15T00:26:50.478+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 39,
+    "reviewed_source_HOLD_count": 28,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23294,6 +23325,11 @@
       "changed": "PASS_BOUNDARY_EXTENDED; no new item promotion",
       "count_after": 67,
       "legacy_unchanged": true
-    }
+    },
+    "source_status_counts": {
+      "PASS": 81,
+      "HOLD": 28
+    },
+    "codex_20261215_latest_batch": "data/audits/CODEX_QA_20261215_BATCH.json"
   }
 }
