@@ -1,0 +1,94 @@
+{
+  "audit_id": "CHATGPT-P03-9-NAKAMOTO-DUAL-TEXT-RECHECK-20261215",
+  "recorded_at_jst": "2026-12-15T01:03:59.953+09:00",
+  "base_original_audit": "data/audits/CHATGPT_P03_9_NAKAMOTO_2022_DID_TABLE2_12_PAIR_SOURCE_AUDIT_20261215.json",
+  "base_audit_blob_sha": "23a5d7ea7589a589e750538ca18f7713853827fe",
+  "sources": [
+    {
+      "role": "publisherPDF",
+      "uri": "https://cegh.net/article/S2213398422001919/pdf#page=3",
+      "document": "Nakamoto et al., Clinical Epidemiology and Global Health 17 (2022), 101149",
+      "coordinate": "PDF printed page 3, Table 2",
+      "retrieval": "web indexed PDF text, with 12 explicit row values",
+      "direct_pdf_screenshot": "ERROR: origin inaccessible",
+      "original_bytes_saved_this_run": false
+    },
+    {
+      "role": "PMCFullText",
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9534784/",
+      "document": "Nakamoto et al., original article",
+      "coordinate": "Results, 12 regional comparisons",
+      "retrieval": "web cached indexed article text. Direct PMC open returned reCAPTCHA, not current authenticated raw HTML.",
+      "original_bytes_saved_this_run": false
+    },
+    {
+      "role": "bibliography",
+      "uri": "https://pubmed.ncbi.nlm.nih.gov/36217371/",
+      "document": "PubMed metadata",
+      "publication_online": "2022-10-06",
+      "pmid": "36217371",
+      "doi": "10.1016/j.cegh.2022.101149"
+    }
+  ],
+  "table2_double_rendered_comparison": {
+    "publisher_rows": 12,
+    "pmc_reported_pairs": 12,
+    "github_rows": 12,
+    "compared_rows": 12,
+    "compared_fields_per_row": 6,
+    "comparable_value_fields": 5,
+    "p_value_fields": 1,
+    "mismatches": [],
+    "length_consistent": true,
+    "all_records_matched": true,
+    "table_scope": "Printed Table 2 only; not official raw bytes, not supplementary tables."
+  },
+  "independent_design_and_semantics_check": {
+    "national_input_coverage": "47 prefectures in human mobility source coverage, 2020-02-01 to 2021-04-30",
+    "did_pairs": "Kanagawa, Chiba, Saitama (continued) x Osaka, Aichi, Hyogo, Fukuoka (lifted earlier), 12 comparisons. Tokyo not part of 12 DID pair table.",
+    "policy_start_reference": "2021-01-08 Tokyo metropolitan region",
+    "policy_start_earlier": "2021-01-13 six earlier-lifted prefectures",
+    "policy_release_earlier": "2021-02-28",
+    "policy_release_reference": "2021-03-21",
+    "difference_window": "21 days before and after 2021-03-01",
+    "ambiguous_exposure_note": "Article states 84 days covering 21 days before and after declaration; the exact relationship to separate declaration windows (84=2x42) and regression panel is unresolved until supplement review.",
+    "outcome": "Daily inter-prefectural origin-destination human mobility volume, logarithmically transformed",
+    "data_source": "LocationMind xPop with mobile phone GPS supplied by NTT DOCOMO with consent; population calibration against census.",
+    "stated_limitations": [
+      "Observational group comparison; no definitive infection incidence counterfactual",
+      "Some mobility changes begin prior to policy lifting; parallel trends and anticipation require additional checks",
+      "Prefecture-specific controls excluded from original estimation, by authors' own discussion",
+      "Potential incomplete coverage of individuals' movements",
+      "Reported 96%-99% table estimates cannot be independently interpreted as 96%-99% mobility/infection reduction absent published transformation formula."
+    ],
+    "comparative_validation_status": "Original publication text is cross-checked in two web renderings, but these are same primary article, not independent replication of raw results."
+  },
+  "jpsre_v20": {
+    "capabilities_check": "performed",
+    "pdf_parser": "DISABLED",
+    "permission_for_PMC_and_CEGH": "NOT_APPROVED by configured listed sources",
+    "attempted_unsupported_download": false,
+    "source_result_s_pass": false
+  },
+  "qa_v2": {
+    "S": "HOLD",
+    "C": "HOLD_UNVERIFIED",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "reason": "No authenticated original PDF bytes SHA256 readback, no supplementary Table 2x2/parallel trend model reconstruction, no directly identified post-lifting infection effect decay."
+  },
+  "ledger_snapshot": {
+    "S_PASS": 81,
+    "all_items": 109,
+    "P03_PASS": 0,
+    "P03_items": 9
+  },
+  "promotions": 0,
+  "formal_adoption": 0,
+  "next_actions": [
+    "Obtain published supplementary 2x2 and verify log-scale coefficient-to-percentage mapping and CI construction, including uncertainty and cluster unit.",
+    "Archive official publisher PDF in authorized acquisition route with explicit JST, original bytes SHA256 and GitHub readback.",
+    "For actual P03-9 infection policy persistence, search release-day event studies with case incidence outcome and explicit decay endpoint; do not conflate 2021 mobility and 2020 incidence."
+  ],
+  "no_new_analyses": true
+}
