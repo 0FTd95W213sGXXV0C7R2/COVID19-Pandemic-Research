@@ -1,0 +1,38 @@
+{
+  "recorded_at_jst": "2026-12-15T01:19:22.021+09:00",
+  "item": "H02-11",
+  "source_status": "PASS",
+  "scope": "FY2020 Se34 only, tables 0004012621 and 0004012626, fixed candidate blobs and four official CSV versions",
+  "counts": {
+    "occupation": 1350,
+    "industry": 2340,
+    "source_coordinates": 3690,
+    "numeric": 3366,
+    "lexical_markers": 324,
+    "repeated_aggregates": 315,
+    "nonduplicated_conceptual_coordinates": 3375
+  },
+  "checks": {
+    "candidate_rows_and_blob_match": true,
+    "unique_keys_within_each_table": true,
+    "unique_original_coordinates_within_each_table": true,
+    "prior_independent_full_census": true,
+    "original_hash_match": 4,
+    "original_and_provenance_readback": 4
+  },
+  "evidence_refs": [
+    "data/audits/DOT-AUD-20261210-12_H02_11_OCCUPATION.json",
+    "data/audits/DOT-AUD-20261210-13_H02_11_INDUSTRY.json",
+    "data/audits/CHATGPT_H02_11_OCCUPATION_JPSRE_ORIGINAL_RECOVERY_20261215.json",
+    "data/audits/CHATGPT_H02_11_INDUSTRY_JPSRE_ORIGINAL_RECOVERY_20261215.json",
+    "data/audits/CHATGPT_H02_11_FY2020_UNIT_METADATA_GATE_20261215.json",
+    "data/audits/R233_H02_11_MARKER_DEFINITIONS.json"
+  ],
+  "limitations": [
+    "S PASS bounded to named source coordinates, not full H02-11",
+    "315 repeated aggregates must not be added as independent observations",
+    "GitHub connector byte conversion unresolved; JPSRE originals verified",
+    "C I A not promoted"
+  ],
+  "formal_ledger_changed": false
+}
