@@ -1446,3 +1446,8 @@
 - [固定96か月台帳](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/09d1cc7a11f9a7639bfc4470c2fbaddbb1fd64fb/data/audits/JPSRE_C02_15_2017_2024_96_MONTH_LOCAL_OFFICIAL_ARCHIVE_20261214.json)の2017-01～2024-12を[厚労省現行索引](https://www.mhlw.go.jp/toukei/list/30-1a.html)・[旧索引](https://www.mhlw.go.jp/toukei/list/30-1k.html)に直接照合。地方月報ページ96/96（目的全数、100%、不一致・判定不能0）。月・URLは重複なし。索引照合だけで原本読戻しとはいえない。
 - 読込障害を記録した3件を全数優先。原本リンク3/3、公式HTTP200、実バイトSHA-256とサイズが台帳3/3に一致（3/96、3.125%、不一致・判定不能0）。2024-11はZIPのCRCと4ワークシート部品を確認、customXml関連9件。2017-01・2018-01はOLE形式。JPSRE再試行・保護変更・二重保存なし。
 - [独立監査証拠・再開点](../data/audits/DOT-AUD-20261214-170_C02_15_MHLW_96_MONTH_INDEX_AND_PARSER_INPUTS.json)（SHA-256 `fc262422194a5ea3e36073ed14d3eca14178e91c542ab18d41936f5cfb48d667`）。累積は地方月報ページ96件、独立公式バイト比較3件。残る93件のバイト比較、全96か月の原値・単位・欠損・版、詳細交差は未検証。正式研究HOLD維持。
+
+
+### 2026-12-14T18:01:16+09:00／DOT-AUD-20261214-171・C07-9 保存済み旧XLSの受取側検証
+- e-Stat 000031577972（2016年社会生活基本調査、スポーツ）のJPSRE所有者保存原本1件を目的全数（N=k=1、100%）で確認。58,368/58,368 Bを受け取り、別環境で復号・SHA-256再計算。保存時とチャンクの両ダイジェストに一致、不一致・判定不能0。累積は当該XLS 1件。元サイト再ダウンロードなし。セル・単位等の照合は未実施。
+- [独立証拠](../data/audits/DOT-AUD-20261214-171_C07_9_XLS_RECEIVER_AND_LAUNCHER_TRIAGE.json)（SHA-256 `31c7f62940954796d85eeaa9390662b70cf3fe87072834beb79eea28390e281f`）。Issue #52 の隔離起動失敗は継続。HOLD維持。

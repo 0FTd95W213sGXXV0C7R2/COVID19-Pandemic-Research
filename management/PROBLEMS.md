@@ -1075,3 +1075,7 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 
 ### 2026-12-14T17:32:34+09:00／DOT-AUD-20261214-170・C02-15 中央集計96か月の公式索引と読込失敗3原本
 - T03・C02-15：公式バイト再計算で対象3件の保存時SHAとサイズに一致。2017-01/2018-01の記録は起動前 `LAUNCHER_MISSING`、2024-11は `XLSX_XML_FORBIDDEN_CUSTOM_XML_ITEM`。後者の公式配布ZIPはCRC合格、customXml関連9件であり、保存破損とは確認されない。形式安全性や根本原因は未確定。解消条件は同じ原本での隔離起動／保護付き実環境受入。開発・配備・再試行なし。[証拠](../data/audits/DOT-AUD-20261214-170_C02_15_MHLW_96_MONTH_INDEX_AND_PARSER_INPUTS.json)。
+
+
+### 2026-12-14T18:01:16+09:00／DOT-AUD-20261214-171・C07-9 保存済み旧XLSの受取側検証
+- T03・[#52](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/52)：受取側SHA一致によりこの1件の配信破損は認められない。固定配備ソースでは候補選定時とプロセス起動時のENOENTが同じ `LAUNCHER_MISSING` になるため、本番の原因箇所は未特定。候補選定のモック3/3合格、隔離本番試験・変更なし。解除条件は保護付き環境で起動位置を区別し、保護を維持したまま同一SHAで正常解析を確認すること。原本再取得不要。[独立証拠](../data/audits/DOT-AUD-20261214-171_C07_9_XLS_RECEIVER_AND_LAUNCHER_TRIAGE.json)（SHA-256 `31c7f62940954796d85eeaa9390662b70cf3fe87072834beb79eea28390e281f`）。
