@@ -2193,3 +2193,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 
 ### 2026-12-15T08:26:18.854+09:00／X01-5 出版社原著推定値再照合
 [監査](../data/audits/CHATGPT_X01_5_PUBLISHER_MODEL2_RECHECK_20261215.json)：Model 2所得五分位10推定欄を出版社本文・PDFで確認。補足資料・原本バイナリ未保存、S-HOLD。
+
+
+### 2026-12-15T08:26:49.711+09:00／X01-1 2020公式メッシュ47県・1896コード独立照合
+- 統計局2020年10月1日付市区町村別メッシュ・コード一覧47県CSVを全件取得し、SHA・元バイト・GitHub保存を復旧run 49418952918で読み戻し検証。初回run 49418585281は47件取得と照合成功だが.gitignoreによりコミット拒否、復旧は初回アーティファクトを再利用し再ダウンロード0。
+- [公式原本47件ZIP](../data/raw/research/x01_1_2020_mesh/mesh_2020_47pref_originals.zip)、[原本SHA監査](../data/audits/CHATGPT_X01_1_2020_MESH_47PREF_INDEPENDENT_CODES_20261215.json)、[コード照合表](../data/provisional/X01_1_2020_MESH_INDEPENDENT_CODE_CROSSWALK_20261215.jsonl)を保存。既存国勢調査XLSX全量SHA256を独立解析で再確認、JPSREの6万セル制限を回避。
+- 国勢調査1965件、メッシュ1910件、共通1896/1896コード一致・名称1895/1896完全一致。残1件は39405：檮原町（国勢調査）／梼原町（メッシュ）。国勢調査のみ69件は全国+47県48件、政令指定都市集計20件、東京特別区部集計1件。メッシュのみ14件は北方領土の村6件、境界未定地域8件。[例外分類監査](../data/audits/CHATGPT_X01_1_2020_MESH_CENSUS_1896_CODES_1895_NAMES_SCOPE_DIFF_20261215.json)。
+- X01-1の2020年地理コード限定証拠を拡張、109項目S-PASS92/HOLD17と旧七条件20/89は不変。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。独立JIS X0402規格原表・市区町村人口の原値・外部研究地域結合は未認定。原本47県CSV再取得禁止。
