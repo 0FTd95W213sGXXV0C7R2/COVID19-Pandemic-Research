@@ -10529,21 +10529,23 @@
         "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（2011～2024年利用実人員・2018～2024年地域別11サービス）",
-          "reason": "Official MHLW 2024 survey H32-01..H32-04: owner-verified 4 original CSVs, 14 service rows/68 numeric cells, 123 selected original-record cells verified. Seven total-vs-duration-subtotal discrepancies (max two persons) remain unreconciled; independent separate-publication value crosscheck incomplete. 2011-2024 historical XLS BIFF parsing not verified; source S remains HOLD.",
+          "status": "PASS",
+          "scope": "S限定：令和6年社会福祉施設等調査・2024年9月全国のサービス別利用実人員7サービス、H32-01～04総数欄とH43全国行の同一公表値を7/7照合",
+          "reason": "JPSRE v20 owner-verified original+provenance of H32-01..04 CSV and separate official published H43 CSV; exactly 7 national service-user-count totals matched by service and original coordinates (7/7). Scope is only seven 2024 September totals. Seven H32 total-versus-duration-subtotal discrepancies persist in broader tables (four involve selected totals); no subtotal corrections or PASS. No independent survey, cross-year or regional user-count validation.",
           "evidence_refs": [
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
             "data/audits/CHATGPT_H04_9_2011_2024_OFFICIAL_XLS_OWNER_READBACK_AND_PARSER_GATE_20261214.json",
-            "data/audits/CHATGPT_H04_9_2024_H32_01_04_FOUR_OFFICIAL_CSV_SOURCE_QA_20261214.json"
+            "data/audits/CHATGPT_H04_9_2024_H32_01_04_FOUR_OFFICIAL_CSV_SOURCE_QA_20261214.json",
+            "data/audits/CHATGPT_H04_9_2024_NATIONAL_SEVEN_USER_COUNTS_CROSS_TABLE_BOUNDED_S_PASS_20261214.json"
           ],
-          "last_additional_evidence_at_jst": "2026-12-14T22:35:28.570+09:00"
+          "last_additional_evidence_at_jst": "2026-12-14T22:40:06.615+09:00",
+          "passed_at_jst": "2026-12-14T22:40:06.615+09:00"
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
           "scope": "部分取得（2011～2024年利用実人員・2018～2024年地域別11サービス）",
           "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "2024 September H32-01..H32-04 limited; full 2011-2024 user series and 2018-2024 regional/service series not verified, no cross-service unique-person count; 7 literal subtotal differences remain."
+          "study_scope_gap": "Only seven 2024 September nationwide service-specific user totals certified. Other 2024 services, all duration subtotals (7 internal discrepancies unresolved), 2011-2024 full series, 2018-2024 regional data, cross-service deduplication and changing survey definitions remain outside pass."
         },
         "integration": {
           "status": "NOT_ASSESSED",
