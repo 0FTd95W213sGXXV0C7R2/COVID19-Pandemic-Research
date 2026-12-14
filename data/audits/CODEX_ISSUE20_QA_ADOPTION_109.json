@@ -5553,7 +5553,7 @@
         "plan": "README.md",
         "register": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
       },
-      "bounded_new_check": "R457/R475/R478 all national+47 prefectural Table10 published source cells 2017–2024 total/Japanese/3 sex/19 age 43,776/43,776 from 5 official SHA-pinned originals. R476/R479 first-party Table11 direct broad age 13,824/13,824 8-year national+47pref total/Japanese/3 sex/6 ages from 5 official SHA-pinned originals. R477 first-party official retrospective national PDF 8/8 national total values. R480 and R481 independent stratified random original-source-cell checks 2,802/2,802 Table10 and 2,518/2,518 Table11, 5,320/5,320 overall zero mismatches (95% probability of detecting 1% corruption IN EACH workbook x population stratum; not proof of no error). All audited original/derived/plan byte SHA GitHub remote verified. Item QA HOLD for longitudinal publisher vintage and denominator suitability, NOT_RUN analysis.",
+      "bounded_new_check": "JPSRE v20 official e-Stat revised 2017–2019 48-place annual Japanese population, 21 fixed R499 prefecture coordinates 21/21 exact match; national total revised rounded 3/3 match. No as-issued source recheck or age-by-sex version difference proof; HOLD retained.",
       "series_qa": "BOUNDED_CHECK",
       "conditions": [
         {
@@ -5567,14 +5567,14 @@
           "id": 2,
           "criterion": "acquisition scope confirmed",
           "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "First-party published coordinate completeness: Table10 43,776/43,776 (R457/R475/R478) plus Table11 direct broad ages 13,824/13,824 (R476/R479), 2017–24 all 48 geographies, two population concepts, three sexes. Remaining downstream longitudinal denominator appropriateness and vintage alignment; formal research QA HOLD.",
+          "reason": "First-party published coordinate completeness: Table10 43,776/43,776 (R457/R475/R478) plus Table11 direct broad ages 13,824/13,824 (R476/R479), 2017–24 all 48 geographies, two population concepts, three sexes. Remaining downstream longitudinal denominator appropriateness and vintage alignment; formal research QA HOLD. 追加原典照合2026-12-14: e-Stat補間補正系列の都道府県×年・日本人人口（全年齢男女計）21/21が既存R499後年候補値に一致（CHATGPT_A05_2_OFFICIAL_REVISION_BRIDGE_20261214_1815）。年齢×性・当時版対改訂版の全範囲は未完。",
           "prior_r192_decision": "HOLD"
         },
         {
           "id": 3,
           "criterion": "granularity confirmed",
           "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "Original Table10 five-year groups and independently published Table11 broad groups are each complete for 2017–24; raw published thousand-person values, 2017–19 revised, 2020 census, 2021–24 estimates and sexes/geos preserved. Analytical combination across series/denominator and version validity remains assessed separately; formal HOLD.",
+          "reason": "Original Table10 five-year groups and independently published Table11 broad groups are each complete for 2017–24; raw published thousand-person values, 2017–19 revised, 2020 census, 2021–24 estimates and sexes/geos preserved. Analytical combination across series/denominator and version validity remains assessed separately; formal HOLD. 追加原典メタデータ: e-Stat統計表0004021109は総人口／日本人人口、男女3区分、5歳階級19区分、全国＋47県、2016～2020年10月1日現在の補間補正系列。旧当時公表系列とは別バージョン。",
           "prior_r192_decision": "HOLD"
         },
         {
@@ -5629,7 +5629,8 @@
         "data/audits/R480_A05_2_43776_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
         "data/audits/R481_A05_2_13824_STRATIFIED_SOURCE_SAMPLE_PLAN.json",
         "data/audits/R481_A05_2_13824_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
-        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json"
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
+        "data/audits/CHATGPT_A05_2_OFFICIAL_REVISION_BRIDGE_20261214_1815.json"
       ],
       "source_urls": [
         "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/18740403.pdf#page=13",
@@ -5995,6 +5996,18 @@
         "newly_verified_conditions": [],
         "formal_qa": "HOLD",
         "critical_non_equivalences": "Total != Japanese, 2017-2019 revised, 2020 census, Oct1 only"
+      },
+      "official_revision_crosscheck": {
+        "recorded_at_jst": "2026-12-14T18:15:00+09:00",
+        "evidence_path": "data/audits/CHATGPT_A05_2_OFFICIAL_REVISION_BRIDGE_20261214_1815.json",
+        "official_statsDataId": "0004021109",
+        "official_metadata_sha256": "48985eace0779b29afdac1b5abc05ef89577235da3b2c19ab91d4c52dd00ff89",
+        "prefecture_japanese_population_matched": 21,
+        "prefecture_japanese_population_mismatched": 0,
+        "national_total_population_thousand_rounded_matched": 3,
+        "as_issued_original_newly_checked": 0,
+        "age_sex_revision_comparison_newly_checked": 0,
+        "decision": "VERIFIED_FOR_OBSERVED_SUBSET_NOT_PASS"
       }
     },
     {
