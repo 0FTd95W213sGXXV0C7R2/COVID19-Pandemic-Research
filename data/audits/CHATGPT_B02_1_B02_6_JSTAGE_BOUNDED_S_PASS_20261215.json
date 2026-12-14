@@ -1,0 +1,120 @@
+{
+  "audit_id": "CHATGPT_B02_1_B02_6_JSTAGE_BOUNDED_S_PASS_20261215",
+  "recorded_at_jst": "2026-12-15T01:48:39.759+09:00",
+  "repository": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+  "branch": "research/acquisition-qa-r142",
+  "standard": "management/QA_STANDARD_20261214.md section 8",
+  "jpsre": {
+    "version": "v20",
+    "deployment_id": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "checked_at_jst": "2026-12-15T01:48:39.759+09:00",
+    "original_acquisition_status": "AVAILABLE",
+    "new_downloads": 0,
+    "notes": "J-STAGE academic originals already in GitHub R438 archive; no redownload and no unsupported-host bypass"
+  },
+  "provenance": "data/audits/R438_ORIGINAL_ARCHIVE.json",
+  "sha_method": "UTF-8 re-encoding of read-back GitHub original and independent pure-JS SHA-256 with standard abc test vector (ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad). All 3 archive byte lengths and source SHA256 are identical.",
+  "originals": [
+    {
+      "id": "B02-1",
+      "path": "data/raw/research/r438/d57490318828dac845e4.html",
+      "source_url": "https://www.jstage.jst.go.jp/article/jspm/20/3/20_25-00023/_article/-char/ja/",
+      "doi": "10.2512/jspm.20.171",
+      "original_bytes": 82609,
+      "original_sha256": "a16ff2aa9260eb6e3ed5d3ab8d115f63489767c58c0c4149a796ca71d6fa805b",
+      "github_blob_sha": "d58c119910e5f5bd51e36c6468ebeca3d8937ad1",
+      "readback_sha256_match": true,
+      "source_acquired_at_jst": "2026-12-13T00:54:28.927280+09:00 (manifest timestamp; individual HTTP timestamp absent)"
+    },
+    {
+      "id": "B02-1",
+      "path": "data/raw/research/r438/68c1857ec6d7fd2ec9d0.html",
+      "source_url": "https://www.jstage.jst.go.jp/article/jspm/20/3/20_25-00023/_html/-char/ja",
+      "doi": "10.2512/jspm.20.171",
+      "original_bytes": 165850,
+      "original_sha256": "bfe33fa07d49417721711245e0799babfa76ff51fd2214954303750bb2532a08",
+      "github_blob_sha": "424ade3bcf25a923a598fba5b92721bbaef418d6",
+      "readback_sha256_match": true,
+      "source_acquired_at_jst": "2026-12-13T00:54:28.927280+09:00 (manifest timestamp; individual HTTP timestamp absent)"
+    },
+    {
+      "id": "B02-6",
+      "path": "data/raw/research/r438/e26011078069058e89f3.html",
+      "source_url": "https://www.jstage.jst.go.jp/article/jabedit/34/1/34_05/_article/-char/ja/",
+      "doi": "10.20593/jabedit.34.1_21",
+      "original_bytes": 93576,
+      "original_sha256": "ffd080a6e0d0485614b0098c4cbc47aca1b9f2b71f0ab963b523367fc1e97f2d",
+      "github_blob_sha": "37c840c1655312e78c8229b8dbd048ad1f72083d",
+      "readback_sha256_match": true,
+      "source_acquired_at_jst": "2026-12-13T00:54:28.927280+09:00 (manifest timestamp; individual HTTP timestamp absent)"
+    }
+  ],
+  "findings": {
+    "B02-1": {
+      "title": "緩和ケア病棟に対するCOVID-19の影響に関する2021年3月および11月のアンケート調査",
+      "locator": "J-STAGE article HTML, results Table 1, 面会制限",
+      "population": "Japan Hospice Palliative Care Association member palliative-care units; respondent ward questionnaire in 2021 March and November",
+      "March": {
+        "responding_wards_reported_in_prose": 174,
+        "table_n": 173,
+        "restricted": 169,
+        "not_restricted": 4,
+        "published_pct": 98,
+        "ratio_pct": 97.6878612716763
+      },
+      "November": {
+        "responding_wards": 260,
+        "table_n": 260,
+        "restricted": 257,
+        "not_restricted": 3,
+        "published_pct": 99,
+        "ratio_pct": 98.84615384615385
+      },
+      "arithmetical_check": {
+        "March_169_plus_4_equals_173": true,
+        "November_257_plus_3_equals_260": true,
+        "March_174_vs_173_discrepancy": "NOT_RESOLVED: body total 174, table denominator 173. Published 98% uses 173 (answered this question), not 174. Do not infer missing record cause."
+      },
+      "limits": "Only respondent palliative-care wards in these two surveys, NOT nationwide hospital visiting restriction rate. This 98/99% is visiting-restriction implementation, distinct from all-visits-prohibited share 6/6% and perceived deterioration 34/23%."
+    },
+    "B02-6": {
+      "title": "COVID-19の治療に関するインフォームド・コンセントにおける倫理的課題についての実態調査",
+      "locator": "J-STAGE article HTML metadata abstract",
+      "population": "Severely ill COVID-19 respiratory failure patients and families at one Tokyo hospital",
+      "respondents": {
+        "patients": 72,
+        "families": 53,
+        "total": 125,
+        "interview_patients": 6,
+        "interview_families": 4
+      },
+      "arithmetical_check": "72+53=125, 6+4=10",
+      "findings": "Approximately 90% reported understanding treatment explanations, but consent expression may be incomplete/unclear or memories may be uncertain; only qualitative approximate statement, not an exact numeric 90% prevalence.",
+      "limitations": "Single hospital, selected severe illness sample; does NOT establish COVID-induced causal deterioration in consent quality or national representative rate."
+    }
+  },
+  "qa": {
+    "source": [
+      {
+        "id": "B02-1",
+        "before": "HOLD",
+        "after": "PASS",
+        "fixed_scope": "2021-03/11 respondent palliative ward restriction question 169/173=98% and 257/260=99%, original J-STAGE full text",
+        "coverage": "PARTIAL_ACQUISITION"
+      },
+      {
+        "id": "B02-6",
+        "before": "HOLD",
+        "after": "PASS",
+        "fixed_scope": "One-hospital COVID informed-consent questionnaire and interviews, 72+53=125 responses; interview 6+4; qualitative understanding result, original J-STAGE article abstract",
+        "coverage": "PARTIAL_ACQUISITION"
+      }
+    ],
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "legacy": "UNCHANGED",
+    "source_caveat": "Recorded R438 timestamp is archive manifest creation, not independently verified HTTP acquisition timestamp per individual file; original-specific times absent. Provenance qualifies as bounded archived version with manifest JST; do not claim precise per-file fetch time."
+  },
+  "new_statistical_analysis": false,
+  "new_original_downloads": 0
+}
