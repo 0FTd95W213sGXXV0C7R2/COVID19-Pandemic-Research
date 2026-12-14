@@ -3397,3 +3397,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 ### H02-11限定原本S-PASS引継（2026-12-15T01:33:14.610+09:00）
 - [保存XLSX](../data/raw/research/h02_11_vital_2024_table515/mc150000.xlsx) SHA256 6fe40aad497c994d3c2e1908504fd9500b5738138cd30f928054e080c2611b7a、[全件照合証拠](../data/audits/CHATGPT_H02_11_2024_1080_XLSX_API_FULL_S_PASS_20261215.json)、[1,080全原値と座標](../data/provisional/H02_11_2024_1080_XLSX_API_SOURCE_CROSSWALK.jsonl)。JPSRE v20所有者保存済み。e-Stat statInfId 000040316508 / API 0003411659、API 5ページ 1,080/1,080、2024ブック sheet17 原値検査。80 '-' は欠損やゼロに変換しない。
 - 原本QA S-PASS83/109（今回+1）、旧正式七条件20/109維持、研究要求欠落はC部分取得、I/A未許可。次回はH02-11の未照合地域・警察庁/NPA、月次、各年度/版差を対象とし、済み1080座標を再監査しない。JPSRE全体Excelパーサ`XLSX_XML_LIMIT`は開発課題だが、今回の原本抽出と同じものではない。
+
+
+### 2026-12-15T01:38:03+09:00／A03-14肺がん診断遅延・Table 7独立確認（研究ChatGPT）
+- 現行109件の正式S判定は83 PASS／26 HOLD（旧七条件20 PASS／89 HOLD）。既済X01-12とNEW-SUPPLY-01は再処理せず、未解決A03-14を対象とした。
+- Terashimaら（2022, DOI:10.1177/03000605221097375, PMCID PMC9128063）のTable 7を公開原著と照合。症状群39/20例、紹介群43/55例、6区間×平均・SD・p値=30数値、群人数4数値、計34数値一致、不一致0。2020年3月～2021年3月と2018年3月～2019年3月、単施設の治療済み肺がん患者に限定。受診前・診断前・治療前を区別し因果推論や全国一般化なし。
+- JPSRE v20のPMC / NCBI原本取得はOFFICIAL_HOST_NOT_APPROVED（ネットワーク実行前拒否）。GitHub側で原著HTML/PDF原本の該当保存を確認できず、原バイトSHA256・独立保存読戻しが未達。**A03-14 S=HOLD継続、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED**。新規S昇格0、83/26維持、分析未実施。
+- [独立34数値照合と不足ゲート記録](../data/audits/CHATGPT_A03_14_TERASHIMA_TABLE7_INDEPENDENT_REVIEW_20261215.json)（GitHub保存commit d13f0797c953b1843214c1efcd262ee72a70241e、読戻し成功）。次は許可済み配布経路で同原著バイト保存・SHA・読み戻し、限定Sの再判定。既存34数値の再転記不要。
