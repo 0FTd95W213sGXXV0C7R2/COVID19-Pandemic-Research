@@ -1644,3 +1644,10 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - [年度別16値・5差分・取得JST・公式表ID・API応答SHA・検証限界](../data/audits/CHATGPT_X01_19_GDP_2017_2024_VINTAGE_DIFFERENCES_20261214.json)。公式APIラッパー値取得は実施したが公式HTTP原応答バイトの独立SHA及び別原本直接照合は未実施、**GDPの新規S-PASS認定0件**。X01-19の国内CPI限定S-PASSは維持、C=PARTIAL_ACQUISITION／I=NOT_ASSESSED／A=NOT_AUTHORIZED、旧七条件不変、分析0。
 - 監査JSON保存・GitHub読戻しを確認し、[正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)にはX01-19の差分証拠と残条件のみ追記。他の項目のQA判定は変更しない。更新前正式台帳の実再集計は**S-PASS51／S-HOLD58**（並行チャットの既存昇格込み）。
 - 次工程：内閣府2024年度年次推計公式原表Excel/CSVの生バイト原本を同定し、保存済み候補の作成版と2022〜2024年度の差分5セルを直接照合。海外指標・CPI異版接続は別ゲート。重複のない既存原本を再利用する。
+
+### 2026-12-14T23:13:10.939+09:00／C02-4・2023年5～12月月次32原値の独立一次原本照合・S限定PASS
+- JPSRE v20のe-Stat公式目録`getDataCatalog`を2023年の全29件の原表カタログについて4件ずつ走査し、全国基本集計の2023年5～12月**各月専用**II-3原本8件の正規`resourceId/statInfId`を特定。四半期原本は月次の代替とせず、JPSRE所有者保存索引全352候補を事前に完全走査（8件該当なし）して新規8原本のみ取得。並列取得の実行制限から最初の2件を保存索引で再発見して重複取得回避。7月`download_official_file`で`CATALOG_RETRIEVAL_FAILED`を受け、公式目録で確認した同一URLの`download_official_url`へ切替。全8原本の所有者保存・来歴・SHA読戻し成功。
+- JPSRE標準Excelパーサは5月分で`XLSX_XML_LIMIT`を返したが、保存済みバイトを認証付きチャンクで読み戻し、独立JS ZIP中央ディレクトリ+raw DEFLATEで`sheet1.xml`・`sharedStrings.xml`を展開。年月・全国・男女計・就業者総数・15歳以上・休業者・単位万人・産業行ラベルを照合した上で、全産業/製造/宿泊飲食/医療福祉各月`P15/P25/P82/P93`の**32/32**が保存済みJPSRE e-Stat統計表`0003022755`の時点・産業・原値と完全一致。欠落0、相違0、重複0。
+- 既済2023年1～4月PDF原値16件を加え、2023年の48座標は**48/48原値比較済み**。ただし1～4月の当時原XLSXの所有者保存・SHAは今回未認定のため、今回の**S-PASSは5～12月32セルにのみ限定**。2024年48セル限定S-PASS・四半期理由288セルの先行S-PASSを保持。旧七条件C02-4はHOLD、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、分析0。
+- 月次384件の独立原表比較済み**256→288（+32）**、原値同値**217→249**、公表時期差39不変、未照合**128→96（2017年48、2018年48）**。新S項目数は台帳読戻し時52/109、当作業の109項目単位S-PASS増分0（既存C02-4が限定PASS）。
+- 原本SHA・URL・取得JST・セル座標32・意味ラベル・照合先は[独立原値監査](../data/audits/CHATGPT_C02_4_2023_MAY_DEC_32_OFFICIAL_OOXML_CROSSCHECK_20261214.json)（commit `99a54bf91001cfe6c87bc8c0151c6a46dd5d7dd7`）、[正式109QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)への追加限定PASS（commit `f26d86fdfb8e3923a7729ce78148328b2edd9bf6`）に保存・読戻し。次は2017/2018年の原公表版・e-Stat現行版の対応を先に固定し、既存GitHub保存の旧XLS原本を再取得せず必要な独立照合と差の分類を実施。
