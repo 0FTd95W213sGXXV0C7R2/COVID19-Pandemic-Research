@@ -1297,3 +1297,8 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 ### 2026-12-15T02:00:53.292+09:00／JPSRE #40・PR #60：別のe-Stat正式原本をNode 22で確認
 - X01-13「2024年国民健康・栄養調査」第36表（34,836 B、固定GitHub blob・SHA-256一致）を再利用。Node 22.24.0の同じ隔離環境でワーカーだけ交換し、現行ワーカーの`CUSTOM_XML_ITEM`拒否と、PR候補での同一原本SHA・1シート3,483セル出力を確認。厚労省毎勤XLSXとは別の公式原本での追加互換性証拠。
 - [固定ソース・実行ログ](../data/audits/JPSRE_PR60_DOT_ESTAT_2024_X01_13_NODE22_20261215.json)。状態TESTING。数値の再照合・原本再取得・CI再実行・本番配備なし。既存の必須安全試験と保護環境受入はまだ必要。X01-13の2019年限定S判定を2024年に拡張しない。
+
+
+### 2026-12-15T02:31:06.700+09:00／JPSRE #55：統計局公式PDF原本を代替経路で保存
+- [総務省統計局「労働力調査 追加参考表」2022年3月29日版](https://www.stat.go.jp/data/roudou/sokuhou/tsuki/pdf/202202sankou.pdf)のフルURLに、Dotの別経路で通常のHTTPS GETを1回実行。200・転送なし・証明書検証成功・PDF 5ページ・233,522 B。原バイトを[GitHubに保存](../data/raw/research/dot-issue55-20261215/C02-4_202202sankou.pdf)（SHA-256 `7377ef76d4e5216466a7d4dd9d5223f6de2fad3523807e8b290bdb7c144e8958`）。[利用条件](https://www.stat.go.jp/info/riyou.html)に従い出典を記載。既存100座標の重複照合なし。
+- [JST・証拠・再開条件](../data/audits/JPSRE_ISSUE55_DOT_STATGOJP_PDF_ALTERNATE_ORIGINAL_20261215.json)。これは研究の原本保存の代替であり、旧JPSRE本番404の原因確定や所有者保存の復旧ではない。本番への再試行・配備なし。研究QAと当該限定範囲の採用判定は変更しない。次は必要な場合のみ承認済みの実行証拠と既存保存バイトを使う。
