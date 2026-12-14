@@ -1,0 +1,69 @@
+{
+  "started_jst": "2026-12-15T03:01:27+09:00",
+  "recorded_jst": "2026-12-15T03:01:58+09:00",
+  "issue": 56,
+  "state": "TESTING",
+  "research_read_head": "f4dc0b0d847da6f07f10dc9ec02343e2c409bf96",
+  "current_release": {
+    "deploymentId": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "commitSha": "9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c",
+    "version": "v20"
+  },
+  "baseline_and_candidate": "Production still uses the published baseline; both exact URLs were previously denied at the URL gate. Local candidate applies prior two-file patch unchanged with zero fuzz to current deployed Git blobs. The new release does not change the five previously tested transport/policy/disk-archive blobs. It changed format/owned modules, so this test directly exercises the current container classifier, not the full owned route.",
+  "current_release_git_blobs": {
+    "lib/official-download.mjs": "ad66409b4abcd481627d31acd2822a6f2b42e9583e928a2121f4e69abc5f1afd",
+    "config/public-statistics-sources.json": "80104023ac051e1f1453a1d8e5cda6bf9c41dbf74f932a2886f7ded9a3e7f287",
+    "lib/v20-transport.mjs": "26a6f0a315e735f1a4dc2c21bb29c0d460802b2c84120ce04f63d0d1fb7d3b9b",
+    "lib/v20-mhlw-weekly-inventory.mjs": "839f1aaf75b8fbdf33c2e137b88feffd61408ba9fc09a2f972d7bcf0c2ba4c8d",
+    "lib/raw-archive.mjs": "e4f3a998a9a060be6b0882ec2ff3a69c801b9b6185df487b2b60ca3d28826e5b",
+    "lib/file-format.mjs": "6e22da389335fb1482d3d3ea86519148e89afb5af470587d803f033438499441",
+    "lib/v20-official-container.mjs": "281515176b2a9022f8f9bbe18ea3fc4b9c60fd871e9b1b9c2a7c7528b7b3f12f",
+    "lib/v20-csv-records.mjs": "fc05b5ab6d2c2adfccd41f769b7fc1f675bfc0c26ed0782f154b62c0e2e4bf5d",
+    "lib/v20-csv-legacy-loader.mjs": "6fc01500878c49ad0328241052b5badf4f9da3e6184fa4f8844ec0441a6a6094",
+    "lib/v20-csv-legacy-integrity.mjs": "09ed7acba55612d85b0307b4c7ffa4f6152ccc4937153369d33a7445545301c3",
+    "lib/v20-csv-strict-legacy.mjs": "cfc07bdc3eb966f53014805897a27b90e5cf838aeadc673e8f89436fe1798287",
+    "package.json": "7cc88e39f4a1b8b8f0058bd1cea485aa0625f33f0c0a37b22735b54a891e16a8",
+    "package-lock.json": "cec04c0b4a4d8e029e3eb2d035a8fe8e0cbd1cd6fe4d268dbe35291e12df536b"
+  },
+  "patch_source": "c6055936605f419779c30e597643f513ba08a40a:data/audits/JPSRE_ISSUE56_DOT_EXACT_CSV_POLICY_20261214.json",
+  "synthetic_transport_test_source": "7ceedc21872edd1e43890a4e847aab02990e5d6a:data/audits/JPSRE_ISSUE56_DOT_TRANSPORT_ARCHIVE_20261214.json",
+  "independent_sha256": [
+    "ddbbba1ed09d557f023fa83140880e7151bbc01850d158309c4e944e4bccdc7b  candidate.patch",
+    "e0d4c4ce3b03039af7606a7b9c7e026471650803b23a316e54e56ab6d0059830  fixtures.test.mjs",
+    "7dcba5dc1a82b2383adaa2b4d2cb4d55589bb9f23a75d9fbb804457fbbb56383  lib/official-download.mjs",
+    "8e6873751c735ff4777d29e021fa94d9ba35bf56adf4402dac48f6f1ffc29511  config/public-statistics-sources.json"
+  ],
+  "actual_fixture_test_source": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {readFile, mkdtemp, rm, readdir} from 'node:fs/promises';\nimport {tmpdir} from 'node:os';\nimport {join} from 'node:path';\nimport {createHash} from 'node:crypto';\nimport {Readable} from 'node:stream';\nimport {EventEmitter} from 'node:events';\nimport {officialTransport} from './lib/v20-transport.mjs';\nimport {officialFormatAllowed} from './lib/official-download.mjs';\nimport {readVerified} from './lib/raw-archive.mjs';\nimport {inspectOfficialBytes} from './lib/v20-official-container.mjs';\nconst fixtures=[\n ['E00-7','severe_cases_daily',130329,'9a3947cf629c12461978b1d847e668ef33500c354dc1892bf7727d3d0a9d5a61'],\n ['E00-8','deaths_cumulative_daily',200118,'4dc69ea34da6bc6ba7874568b7f95560d06d63a4e012d8261f84bdaff00dc7f0']\n];\nconst hash = b=>createHash('sha256').update(b).digest('hex');\nfor(const [id,file,size,sha] of fixtures)test(id+': archived original, octet-stream and exact readback',async()=>{\n const raw=await readFile('fixtures/'+id+'.csv');\n assert.equal(raw.length,size);assert.equal(hash(raw),sha);\n assert.deepEqual(raw,await readFile('fixtures/'+id+'.connector.csv'));\n const url='https://covid19.mhlw.go.jp/public/opendata/'+file+'.csv';\n const root=await mkdtemp(join(tmpdir(),'dot-csv-'));\n const calls=[];\n try{\n  const fetch=officialTransport({resolveHost:async()=>[{address:'93.184.216.34',family:4}],wait:async()=>{},\n   requestHttps:(u,o,cb)=>{calls.push(u.href);assert.equal(o.rejectUnauthorized,true);\n    const req=new EventEmitter();req.end=()=>cb(Object.assign(Readable.from([raw]),{\n     statusCode:200,complete:true,headers:{'content-type':'application/octet-stream','content-length':String(size)}}));return req;}});\n  const response=await fetch(url,{allowOfficialPaths:true,archiveRoot:root});\n  assert.equal(response.finalURL,url);assert.deepEqual(calls,[url]);assert.equal(response.archived.sha256,sha);\n  const stored=await readVerified(root,sha);assert.equal(hash(stored),sha);assert.deepEqual(stored,raw);\n  const structure=await inspectOfficialBytes(stored);\n  assert.equal(structure.format,'csv');assert.equal(structure.evidence,'STRICT_DELIMITED_RECORDS');\n  assert.ok(structure.candidates.some(x=>x.delimiter===','));\n  assert.equal((await inspectOfficialBytes(stored,{transfer:true})).format,'csv');\n  assert.ok(officialFormatAllowed(new URL(url),structure.format));\n  assert.deepEqual(await readdir(root),[sha+'.bin']);\n }finally{await rm(root,{recursive:true,force:true});}\n});\ntest('ordinary HTML notice is not admitted as CSV',async()=>{\n const format=(await inspectOfficialBytes(Buffer.from('<!doctype html><html><title>Publication unavailable</title></html>'))).format;\n assert.equal(format,'html');\n assert.equal(officialFormatAllowed(new URL('https://covid19.mhlw.go.jp/public/opendata/severe_cases_daily.csv'),format),false);\n});\n",
+  "fixtures": [
+    {
+      "id": "E00-7",
+      "bytes": 130329,
+      "sha256": "9a3947cf629c12461978b1d847e668ef33500c354dc1892bf7727d3d0a9d5a61",
+      "path": "data/raw/research/r143/E00-7.csv",
+      "git_blob": "67bc76825dfdbbc59c1f39b7909e2c273fefb259",
+      "readback": "GitHub raw and connector base64 decoded independently; both exact"
+    },
+    {
+      "id": "E00-8",
+      "bytes": 200118,
+      "sha256": "4dc69ea34da6bc6ba7874568b7f95560d06d63a4e012d8261f84bdaff00dc7f0",
+      "path": "data/raw/research/r143/E00-8.csv",
+      "git_blob": "854a92f201a755e83b0049ed0f061e79e8a3622b",
+      "readback": "GitHub raw and connector base64 decoded independently; both exact"
+    }
+  ],
+  "tests": {
+    "node": "22.24.0",
+    "total": 19,
+    "pass": 19,
+    "fail": 0,
+    "mode": "mock HTTPS, verified archived publisher fixture bytes, real local transport+archive+classifier; no official body/site download or production write",
+    "tap": "node-linux-x64-22.24.0.tgz\nv22.24.0\n(node:2) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\nTAP version 13\n# (node:26) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: E00-7: archived original, octet-stream and exact readback\nok 1 - E00-7: archived original, octet-stream and exact readback\n  ---\n  duration_ms: 62.841665\n  type: 'test'\n  ...\n# Subtest: E00-8: archived original, octet-stream and exact readback\nok 2 - E00-8: archived original, octet-stream and exact readback\n  ---\n  duration_ms: 28.499489\n  type: 'test'\n  ...\n# Subtest: ordinary HTML notice is not admitted as CSV\nok 3 - ordinary HTML notice is not admitted as CSV\n  ---\n  duration_ms: 0.407729\n  type: 'test'\n  ...\n# (node:27) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: Exact source severe_cases_daily.csv\nok 4 - Exact source severe_cases_daily.csv\n  ---\n  duration_ms: 1.332971\n  type: 'test'\n  ...\n# Subtest: Exact source deaths_cumulative_daily.csv\nok 5 - Exact source deaths_cumulative_daily.csv\n  ---\n  duration_ms: 0.17379\n  type: 'test'\n  ...\n# Subtest: unlisted path\nok 6 - unlisted path\n  ---\n  duration_ms: 0.796269\n  type: 'test'\n  ...\n# Subtest: query\nok 7 - query\n  ---\n  duration_ms: 0.162323\n  type: 'test'\n  ...\n# Subtest: non-HTTPS\nok 8 - non-HTTPS\n  ---\n  duration_ms: 0.126018\n  type: 'test'\n  ...\n# Subtest: different host\nok 9 - different host\n  ---\n  duration_ms: 0.173158\n  type: 'test'\n  ...\n# Subtest: Registered sources cannot redirect to each other\nok 10 - Registered sources cannot redirect to each other\n  ---\n  duration_ms: 0.31494\n  type: 'test'\n  ...\n# Subtest: Registered source cannot redirect to the main MHLW host\nok 11 - Registered source cannot redirect to the main MHLW host\n  ---\n  duration_ms: 0.156654\n  type: 'test'\n  ...\n# Subtest: Legacy MHLW same-host redirect unchanged\nok 12 - Legacy MHLW same-host redirect unchanged\n  ---\n  duration_ms: 0.572685\n  type: 'test'\n  ...\n# (node:28) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: exact CSV -> local byte archive severe_cases_daily.csv\nok 13 - exact CSV -> local byte archive severe_cases_daily.csv\n  ---\n  duration_ms: 17.720884\n  type: 'test'\n  ...\n# Subtest: exact CSV -> local byte archive deaths_cumulative_daily.csv\nok 14 - exact CSV -> local byte archive deaths_cumulative_daily.csv\n  ---\n  duration_ms: 8.053978\n  type: 'test'\n  ...\n# Subtest: reject redirect before second request: other registered CSV\nok 15 - reject redirect before second request: other registered CSV\n  ---\n  duration_ms: 1.509053\n  type: 'test'\n  ...\n# Subtest: reject redirect before second request: other same-host path\nok 16 - reject redirect before second request: other same-host path\n  ---\n  duration_ms: 0.508049\n  type: 'test'\n  ...\n# Subtest: reject redirect before second request: main MHLW host\nok 17 - reject redirect before second request: main MHLW host\n  ---\n  duration_ms: 0.50855\n  type: 'test'\n  ...\n# Subtest: unregistered path fails before request\nok 18 - unregistered path fails before request\n  ---\n  duration_ms: 0.339206\n  type: 'test'\n  ...\n# Subtest: declared length mismatch leaves no saved file\nok 19 - declared length mismatch leaves no saved file\n  ---\n  duration_ms: 3.991931\n  type: 'test'\n  ...\n1..19\n# tests 19\n# suites 0\n# pass 19\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 187.639364\n"
+  },
+  "limitations": [
+    "No statistical re-audit or QA status change",
+    "No engine branch/PR, live GitHub Actions, Vercel deployment, protected preview, owner authentication or cloud object storage exercised",
+    "Monthly quota not exposed by read-only capabilities response"
+  ],
+  "restart": "Reuse GitHub originals. Prepare review candidate based on the then-current release only when protected owner-bound preview and normal release gates are available; prove exact two-path network/storage/readback, compare actual publisher version separately and do not supersede stored versions. Do not retry production unchanged or broaden host permissions."
+}

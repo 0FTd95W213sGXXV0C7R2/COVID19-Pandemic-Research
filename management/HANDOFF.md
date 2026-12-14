@@ -3450,3 +3450,8 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 ### 2026-12-15T02:31:06.700+09:00／JPSRE #55：統計局公式PDF原本を代替経路で保存
 - [総務省統計局「労働力調査 追加参考表」2022年3月29日版](https://www.stat.go.jp/data/roudou/sokuhou/tsuki/pdf/202202sankou.pdf)のフルURLに、Dotの別経路で通常のHTTPS GETを1回実行。200・転送なし・証明書検証成功・PDF 5ページ・233,522 B。原バイトを[GitHubに保存](../data/raw/research/dot-issue55-20261215/C02-4_202202sankou.pdf)（SHA-256 `7377ef76d4e5216466a7d4dd9d5223f6de2fad3523807e8b290bdb7c144e8958`）。[利用条件](https://www.stat.go.jp/info/riyou.html)に従い出典を記載。既存100座標の重複照合なし。
 - [JST・証拠・再開条件](../data/audits/JPSRE_ISSUE55_DOT_STATGOJP_PDF_ALTERNATE_ORIGINAL_20261215.json)。これは研究の原本保存の代替であり、旧JPSRE本番404の原因確定や所有者保存の復旧ではない。本番への再試行・配備なし。研究QAと当該限定範囲の採用判定は変更しない。次は必要な場合のみ承認済みの実行証拠と既存保存バイトを使う。
+
+
+### 2026-12-15T03:01:58+09:00／JPSRE #56：現行本番コードを基準に、保存済み厚労省CSV 2件で修正候補を試験
+- 現行配備 `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ` の固定ソースに、既存の2 URL限定差分を変更なしで適用。Node 22.24.0で19/19（既存の経路・転送拒否16、新規3）。E00-7・E00-8は保存済み原本をGitHubの2経路で読み戻し、模擬HTTPS／ローカル保存後も全バイト・SHA-256一致。両方をCSVと認識し、HTMLのお知らせはCSVとして拒否。
+- [固定ソース・原本SHA・試験ログ](../data/audits/JPSRE_ISSUE56_DOT_CURRENT_RELEASE_ARCHIVED_CSV_20261215.json)。状態TESTING。省庁からの原本再取得、研究値の再照合、エンジン更新、CI再実行、本番配備なし。保護済み環境で所有者認証・永続保存・独立読戻し、枠とロールバックを確認できるまで本番は変更せず、研究は保存原本を利用。次回は保護受入経路の具体的な利用可能性を確認できた際にのみ再開。
