@@ -21215,7 +21215,7 @@
         "source": {
           "status": "PASS",
           "scope": "Official published 2020-10-01 national plus 47 prefecture geography codes and names, with 48 matched rounded total population values only",
-          "reason": "2020-10-01 national+47 prefecture code/name crosswalk 48/48 and same-date rounded population 48/48 agree across two official e-Stat tables. Archived T10 XLSX 219088-byte raw GitHub readback independently SHA-256 validated; reuse 2802/2802 prior original sample. Municipalities/JIS and external joins remain unverified.",
+          "reason": "2020-10-01 national+47 prefecture code/name crosswalk 48/48 and same-date rounded population 48/48 agree across two official e-Stat tables. Archived T10 XLSX 219088-byte raw GitHub readback independently SHA-256 validated; reuse 2802/2802 prior original sample. Municipalities/JIS and external joins remain unverified. 2020-10-01 Statistics Bureau independent 47-pref mesh original CSV archive SHA checked; 1896 geography codes cross-match census, 1895 exact literal names, one 39405 orthographic name variation. No new item-level S PASS count; neither full JIS X 0402 certification nor population original-cell QA is implied.",
           "evidence_refs": [
             "data/metadata/p02/p02_figshare_v1_field_definition_register_20261201.csv",
             "data/behavior/raw/covid19_japan.xlsx",
@@ -21227,13 +21227,17 @@
             "data/audits/R480_A05_2_43776_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
             "data/audits/CHATGPT_X01_1_2020_CENSUS_1965_GEOGRAPHY_HIERARCHY_BOUNDED_AUDIT_20261215.json",
             "data/provisional/X01_1_2020_CENSUS_TWO_API_1965_AREA_CODE_HIERARCHY_CROSSWALK_20261215.jsonl",
-            "data/raw/research/x01_1_2020_census/major_results_2020.xlsx"
+            "data/raw/research/x01_1_2020_census/major_results_2020.xlsx",
+            "data/audits/CHATGPT_X01_1_2020_MESH_CENSUS_1896_CODES_1895_NAMES_SCOPE_DIFF_20261215.json",
+            "data/audits/CHATGPT_X01_1_2020_MESH_47PREF_INDEPENDENT_CODES_20261215.json",
+            "data/raw/research/x01_1_2020_mesh/mesh_2020_47pref_originals.zip",
+            "data/provisional/X01_1_2020_MESH_INDEPENDENT_CODE_CROSSWALK_20261215.jsonl"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
           "scope": "2020年10月1日時点の全国＋47都道府県。市区町村・境界時点は未取得。",
-          "reason": "National/prefecture 48 code/name labels are externally reconciled; municipal/JIS keys not independently checked. Additional 2020 census API geographic metadata crosscheck: 1964/1964 shared codes have same labels, hierarchy level and parent across tables 0003433219 and 0003448299, while national 00000 occurs only in the first; JIS and independent boundary certification remain unresolved. 2020 census official municipality result spreadsheet 1704465 bytes archived and linked, but parsing stopped at XML_LIMIT 60001 cells; no JIS-independent code match or new population-cell validation.",
+          "reason": "National/prefecture 48 code/name labels are externally reconciled; municipal/JIS keys not independently checked. Additional 2020 census API geographic metadata crosscheck: 1964/1964 shared codes have same labels, hierarchy level and parent across tables 0003433219 and 0003448299, while national 00000 occurs only in the first; JIS and independent boundary certification remain unresolved. 2020 census official municipality result spreadsheet 1704465 bytes archived and linked, but parsing stopped at XML_LIMIT 60001 cells; no JIS-independent code match or new population-cell validation. Independent 2020-10-01 mesh sources: code overlap 1896, exact name 1895, one kanji variant 39405. Census-only 48 national/prefecture plus 20 designated city aggregates plus Tokyo 23-ward aggregate; mesh-only six northern territory villages and eight boundary-undetermined codes. Full JIS normative and municipal epidemiology joins remain outside this source comparison.",
           "study_scope_gap": "Municipal areas/wards/cities/towns/villages and boundaries are not covered by either 48-code e-Stat table. Full JIS standard certification, municipality crosswalk, and external COVID source matching are not established. No extrapolation to other dates, nor a new national sum of rounded prefectural figures."
         },
         "integration": {
@@ -21260,7 +21264,11 @@
           "data/audits/R480_A05_2_43776_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
           "data/audits/CHATGPT_X01_1_2020_CENSUS_1965_GEOGRAPHY_HIERARCHY_BOUNDED_AUDIT_20261215.json",
           "data/provisional/X01_1_2020_CENSUS_TWO_API_1965_AREA_CODE_HIERARCHY_CROSSWALK_20261215.jsonl",
-          "data/raw/research/x01_1_2020_census/major_results_2020.xlsx"
+          "data/raw/research/x01_1_2020_census/major_results_2020.xlsx",
+          "data/audits/CHATGPT_X01_1_2020_MESH_CENSUS_1896_CODES_1895_NAMES_SCOPE_DIFF_20261215.json",
+          "data/audits/CHATGPT_X01_1_2020_MESH_47PREF_INDEPENDENT_CODES_20261215.json",
+          "data/raw/research/x01_1_2020_mesh/mesh_2020_47pref_originals.zip",
+          "data/provisional/X01_1_2020_MESH_INDEPENDENT_CODE_CROSSWALK_20261215.jsonl"
         ],
         "source_versions": [
           {
@@ -21303,6 +21311,30 @@
             "sourceStatus": "ARCHIVED_ORIGINAL_ONLY_PARSER_XLSX_XML_LIMIT",
             "parseStatus": "HOLD_CELL_LIMIT_60001",
             "reviewedAtJst": "2026-12-15T08:19:12.048+09:00"
+          },
+          {
+            "date": "2020-10-01",
+            "geography": "1896 code-equivalent areas across census and independent 47-pref official mesh CSV originals; 1895 exact names and one orthographic variant",
+            "sourceURL": "https://www.stat.go.jp/data/mesh/m_itiran.htm",
+            "originalArchive": "data/raw/research/x01_1_2020_mesh/mesh_2020_47pref_originals.zip",
+            "originalSha256": "b1ad21155725a700dadc3c9177fd59dfdec12622fbf403a14db7669b39d4febc",
+            "audit": "data/audits/CHATGPT_X01_1_2020_MESH_CENSUS_1896_CODES_1895_NAMES_SCOPE_DIFF_20261215.json",
+            "sourceStatus": "PASS_FOR_BOUNDED_CODE_IDENTITY_AND_1895_EXACT_NAMES_ONLY",
+            "excludedFromBoth": {
+              "censusOnly": [
+                48,
+                20,
+                1
+              ],
+              "meshOnly": [
+                6,
+                8
+              ]
+            },
+            "unresolvedNameVariant": "39405 檮原町 / 梼原町",
+            "jisNormativeIndependentCheck": "NOT_ESTABLISHED",
+            "populationCells": "NOT_ASSESSED",
+            "reviewedAtJst": "2026-12-15T08:26:25.395+09:00"
           }
         ]
       }
