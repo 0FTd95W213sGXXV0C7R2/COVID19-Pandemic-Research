@@ -3404,3 +3404,11 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - Terashimaら（2022, DOI:10.1177/03000605221097375, PMCID PMC9128063）のTable 7を公開原著と照合。症状群39/20例、紹介群43/55例、6区間×平均・SD・p値=30数値、群人数4数値、計34数値一致、不一致0。2020年3月～2021年3月と2018年3月～2019年3月、単施設の治療済み肺がん患者に限定。受診前・診断前・治療前を区別し因果推論や全国一般化なし。
 - JPSRE v20のPMC / NCBI原本取得はOFFICIAL_HOST_NOT_APPROVED（ネットワーク実行前拒否）。GitHub側で原著HTML/PDF原本の該当保存を確認できず、原バイトSHA256・独立保存読戻しが未達。**A03-14 S=HOLD継続、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED**。新規S昇格0、83/26維持、分析未実施。
 - [独立34数値照合と不足ゲート記録](../data/audits/CHATGPT_A03_14_TERASHIMA_TABLE7_INDEPENDENT_REVIEW_20261215.json)（GitHub保存commit d13f0797c953b1843214c1efcd262ee72a70241e、読戻し成功）。次は許可済み配布経路で同原著バイト保存・SHA・読み戻し、限定Sの再判定。既存34数値の再転記不要。
+
+
+### 2026-12-15T01:40:37.378+09:00／G01-6 政策解除基準・厚労大臣2021-01-08発言限定S-PASS
+- JPSRE v20で厚生労働省公式一次HTML `https://www.mhlw.go.jp/stf/kaiken/daijin/0000194708_00310.html` を取得・所有者保存（2026-12-15T01:40:19.750+09:00 JST、78,746バイト、SHA-256 `ba77f5b374caa145bc7a7f10ad2ed92b090eee1820b15ad65873c0c4dd572ffe`、provenance SHA `3135ad077a9b9284e782f36745145673d1872b28e55b041f6cd53a319e039acc`）。所有者原本＋来歴読戻し `ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED`、認証転送1/1チャンク完了。
+- 既存GitHub保存HTML `data/raw/research/codex-qa-20261215/G01-6-MHLW-20210108.html` のGit blob `3625aa485559d97752421e88b031da7f788ac669` は、JPSRE転送実バイトからGitHub `create_blob` したSHAと一致。重複原本を別経路で保存せず同一原本を再利用。これはSHA-256をGitHub原本から本ターン独立再計算したという意味ではない。
+- 会見の大臣回答に「東京の新規感染者数が1日500人を割り込むことは一つの目安」「感染者数の減少傾向・医療提供体制を含む総合的判断」が掲載。前回Dot独立監査と直接文言照合。HTMLタイトルは令和3年1月8日、本文会見日が令和2年1月8日（金）と矛盾するため2021-01-08と注記。**発言上の非拘束的目安を法定の全国自動解除条件にしない**。2024年ガイドライン案を2021年の直接一次資料として採用しない。
+- [限定S監査](../data/audits/CHATGPT_G01_6_20210108_MHLW_BOUNDED_SOURCE_PASS_20261215.json) commit `ddd640ad3b2535865c3d05a1fe78cd51f3959fe6`、[正式109件台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) 更新 commit `2856b3436dc7c28bd533f6df9972cff2de004dcb`。**S-PASS83→84、HOLD26→25、新規PASS G01-6限定1件**。C=PARTIAL_ACQUISITION（全解除イベントと資料版の突合未完）、I=NOT_ASSESSED、A=NOT_AUTHORIZED。旧7条件20 PASS/89 HOLD不変、分析実施なし。
+- 次は2021年9月・11月解除の分科会原PDF版および全解除イベントの政府決定紐付けを追加。会見HTMLの再取得・内容監査の繰返し不要。
