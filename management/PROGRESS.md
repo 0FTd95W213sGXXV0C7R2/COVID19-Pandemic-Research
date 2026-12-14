@@ -2284,3 +2284,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - [独立行政法人統計センターSSDSE解説2023・PDF表示5頁](https://www.nstac.go.jp/files/kaisetsu-A-2023.pdf#page=5)に、2020年10月1日当時の双葉町に常住者がいなかったため、2020年国勢調査を出典とする総人口などが0と明記されている。**住民基本台帳人口は0ではない**。[総務省統計局「統計でみる市区町村のすがた2025」p.14](https://www.stat.go.jp/data/s-sugata/pdf/all_shi.pdf#page=28)でも2020年総人口A1101=0、2024年住民基本台帳人口A2301=5,294と確認。原典値`-`と別版公式統計の0を**別の値・異なる証拠**として保持し、`-`を無断で0へ変換しない。福島県人口と既知子地域合計が一致することは補助検算に過ぎず、原典記号の意味確定とはしない。
 - JPSRE公式PDF保存試行：統計センターPDFは`OFFICIAL_HOST_NOT_APPROVED`（通信0）、統計局PDFは`HTTP_ERROR 404`（保存0）。公開PDFは閲覧・画面確認できたが、PDF原バイトのJPSRE保存・SHA独立検証は未完了。[限定監査JSON](../data/audits/CHATGPT_X01_1_2020_FUTABA_LITERAL_DASH_OFFICIAL_ZERO_SEMANTIC_GATE_20261215.json)保存・読み戻し済み。新しい数値版を標準化表へ書き込まない。
 - 2020年人口0の地域について感染者数÷人口などの率を計算しない。住基人口との版・基準日・母集団の混同は禁止。地域人口のS既存限定PASSを変更しない。109項目のS-PASS92/HOLD17、旧七条件20/89、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED維持。未解決：元XLSX/APIの`-`の正確な記号表章規則、使用予定COVID系列との個別結合、2020時点JIS規格原表との独立照合。PDF保存制限は再取得の無限試行をせず別経路の受入待ち。
+
+
+### 2026-12-15T08:46:46.749+09:00／X01-5：取得を無効にした原本読戻し専用モード／Node35件合格
+- [JPSRE Draft PR #62](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/62)を修正し、既存統計取得ジョブの保存済みFetch応答本文のowner認証付きメタデータ・原バイト読戻しを新規取得・再開・ジョブ作成機能から分離した。読戻しだけに独立フラグ `JPSRE_V20_STAT_ORIGINAL_TRANSFER_ENABLED=1` を要求し、`statEnabled` がOFFでも既存ジョブの読み取りに必要な所有者認証と原本保存検証を保持。
+- QA専用ブランチ `qa/x01-5-stat-native-tests-20261215` に同じソースとテストを保存し、Vercel Preview `dpl_7VrfW4vctbKJEEeceTk8zqWzBDRv` でNode22.24.0により3系統35試験を実際に実行し **35 PASS／0 FAIL／skip0**、ビルド・Preview READY。新テストはデータ取得OFF、正しい所有者の保存原本のみ読戻し可、所有者相違拒否、不正認証拒否、新規再取得0を検証。
+- Vercel Previewにはジョブ所有者の統計機能・読戻し独立フラグ設定が存在しない（環境キーのみ非復号で確認）。従ってPreviewビルドPASSだけでは実保存済みX01-5原本の当時のバイト・取得日時を証明しない。設定変更・秘密情報の移動は実施していない。本番は `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ` のままでリリースなし。
+- [監査JSON](../data/audits/CHATGPT_X01_5_JPSRE_READONLY_ORIGINAL_SEPARATION_20261215.json) をGitHub保存・読み戻し一致。JPSRE [Issue #61](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/61)も更新。X01-5=S-HOLD、新規S-PASS0、前回確認集計S92／HOLD17は変更なし。残条件は保護Previewの実OAuth・既存保存原本SHAの独立照合・当時の取得日時／原著の版確認。
