@@ -3682,3 +3682,7 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - Node.js v22.16.0でPRの読み戻しメソッドを外部依存模擬の隔離環境に転記して実行した9ケースは**9 PASS/0 FAIL**（独立SHA、分割連結、境界、所有者拒否、未完了拒否、欠落・破損・範囲外コード・末尾拒否）。**JPSRE本体全回帰・実OAuth・実保存ストレージ試験ではない**。さらにPRにcheckpoint順序改ざん拒否ケースを追加したが、この追加ケースは本番相当の統合実行未済。GitHub取得した差分4ファイルは構文検査4/4。
 - [GitHub Actions run 49420359832](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/49420359832) は開始前失敗、step空、ジョブログ404。対処は[JPSRE Issue #22](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/22)。再試行なし。Vercel同PRコミット/ブランチのPreview配備0。本番配備は `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ`（`9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c`）で不変。
 - [X01-5監査JSON](../data/audits/CHATGPT_X01_5_JPSRE_STAT_ORIGINAL_READBACK_CANDIDATE_20261215.json)を更新し独立読み戻し済み。公式原本の再取得0、正式研究QA昇格0、X01-5=S-HOLD・S-PASS92/HOLD17不変。次工程：Node全回帰と保護Previewでowner別認可確認→既存ジョブ原バイト全chunk検証→当時の取得日時・原著データ版の証拠。
+
+
+### 2026-12-15 08:38 JST以降／H04-1 縦断研究候補確認
+[監査](../data/audits/CHATGPT_H04_1_LONGITUDINAL_SOURCE_SCREEN_20261215.json)：JPSREフレイル検索0件。既登録PMID34715458の非フレイル492人・6か月移行率9.8%を抄録で確認、追加縦断候補を特定。原本バイト未保存・独立表照合未実施、S-HOLD維持、分析なし。
