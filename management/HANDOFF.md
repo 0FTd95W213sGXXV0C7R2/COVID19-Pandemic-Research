@@ -3533,3 +3533,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - H02-3：前回のFigshare補足ID20629686に加え、[原著PMC Associated Data](https://pmc.ncbi.nlm.nih.gov/articles/PMC9454255/)より直接ファイル `https://pmc.ncbi.nlm.nih.gov/articles/instance/9454255/bin/Data_Sheet_1.PDF` （102.2KB表示）を確認。[アクセス状況監査](../data/audits/CHATGPT_H02_3_PMC_S1_DIRECT_FILE_ACCESS_GATE_20261215.json)。PDF実バイトはreCAPTCHA等で未取得、S1の分子・分母は未照合。出版社原本のT1/T2欠測数とPHQ-9/他アウトカム分母の図注逆転2件は解消していない。外部Firecrawlは利用枠不足のためリトライ禁止、JPSRE v20は研究出版社のPDFの既存許可ルートなし・PDF parser DISABLED。無断ホスト許可変更なし。
 - P03-6：[国内医療逼迫関連2論文の適合性スクリーニング](../data/audits/CHATGPT_P03_6_ICU_BED_OCCUPANCY_INTERVENTION_ESTIMAND_SCREEN_20261215.json)。Springer DOI `10.1186/s40560-022-00645-0` ICU/HDU占有率のパンデミック開始によるITS推定と、MDPI DOI `10.3390/healthcare12222307` 一般病床月次比較を出版社本文で確認。どちらも政策介入が病床逼迫を軽減した因果効果ではない。単純な病床利用率低下は医療アクセス喪失の可能性もあるため「政策利益」に転用しない。新規原本ダウンロード0、原バイト保存・SHA・独立数値照合は今回未実行。
 - 最新正式QAは並行X01-1更新を反映しS-PASS92／HOLD17。今回の項目H02-3、P03-6はHOLD維持、新規QA昇格0・正式採用なし・分析なし。次の実行は、H02-3のPMC補足原バイトを認可済み手段で取得・GitHub保存・SHA/読戻し→S1有症率T2 16.6%の分子分母照合、またはP03-6の政策介入別反実仮想推定とCIを持つ原著一次資料の発見→独立原本QA。
+
+
+### 2026-12-15T08:11:18.847+09:00／X01-1：2020年国勢調査の1965地域コード階層を限定照合
+- JPSRE v20/e-Stat 0003433219（全国含む1965コード）と0003448299（全国を除く1964コード）の公式API地域メタデータを取得。共通1964コードで名称・階層・親コード1964/1964一致、不一致0、コード重複0、未解決の親コード0。全国固有コード00000の差1は表の対象範囲差。市区町村等1917コードには指定都市とその行政区が重複階層として含まれるため、排他的な1917自治体を意味しない。
+- [1965件照合表](../data/provisional/X01_1_2020_CENSUS_TWO_API_1965_AREA_CODE_HIERARCHY_CROSSWALK_20261215.jsonl)と[新規監査](../data/audits/CHATGPT_X01_1_2020_CENSUS_1965_GEOGRAPHY_HIERARCHY_BOUNDED_AUDIT_20261215.json)を保存し内容読み戻し成功（1965レコード・一意1965・共通一致1964）。原本の再取得0。e-Stat API応答ラッパーSHAは実HTTP原バイト保存のSHAではない。
+- 既存X01-1の2020年48地域限定S-PASSを維持。追加項目S-PASS 0、全体S-PASS92/S-HOLD17、旧七条件20/89不変。今回の新規検証は同一提供元の2表間の地域軸構造照合のみで、JIS X 0402独立照合、時点別境界、外部地域結合、市区町村人口原値の全数検証は未認定。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。
+- 次は2020年10月時点の公的JISコード原表を独立取得し、市区町村・特別区・政令市行政区等の対象範囲差を明記した照合を追加する。速報版人口と後続公表値の差を丸め誤差と推定せず、版区分を保持する。
