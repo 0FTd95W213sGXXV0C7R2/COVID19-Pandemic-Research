@@ -2690,3 +2690,8 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - ユーザー指示で[四段階QA正式規程](QA_STANDARD_20261214.md)制定。[POLICY.md](POLICY.md)と[研究状況入口](README.md)に固定リンクを追加。S原本QA、C公表範囲・研究要求差/定義、I具体的統合QA、A分析QAの独立判定に移行し、後段未完を理由にSをHOLDにしない。
 - 109件の旧七条件QA台帳に別フィールド`qa_framework_v2`・A05-2/C05-8の`qa_v2`を追記し、旧PASS20/HOLD89の判定・証拠を保持。新S PASS=2（新方式で査定した2件）、C COMPLETE=1/C LIMITED_PUBLISHED=1、未査定107。C05-8の1994兵庫・2015熊本除外とA05-2改訂版分母適合は未解決として残す。AIによる論文新規統計分析の許可ではない。
 - **次の実作業**：最終QA台帳の未査定107項目を証拠の揃った順にS/Cの2判定へ分類。原本バイト未保存・原典未検証はS HOLD、公式非公表・地域除外はC LIMITED、ただ未取得はC PARTIAL_ACQUISITIONと区別。全件研究範囲は維持。無断の過去PASS増加、欠測補間、未実施I/A判定は禁止。変更時は日時JST・URL・原本SHAと読戻しを記録。
+
+
+### 2026-12-14T18:31:36+09:00／T03・JPSRE #52／PR #53：固定版の独立Node 22回帰
+- [診断PR #53](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/53)の固定HEAD `b31a6c10eee702e0e5edc28004caa64a18d8b4bf35acf12d746e069ad1cd1987` をDot側Node 22.24.0で実行し、対象4/4合格。実行前の候補確認／プロセス起動を区別し、未承認候補を拒否、出力から内部文字列を除外。実原本やパーサーは起動していない。[試験証拠](../data/audits/JPSRE_ISSUE52_PR53_DOT_NODE22_ACCEPTANCE_20261214.json)（SHA-256 `2dbf6a8f2f9453cd88c676e9634a7d572bfcf17fae3c4a11dd99297338342fcf`）。
+- [CI #54](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/54)はrunner未割当・実行ステップ0を2実行で確認。原因未確定、再実行・設定変更なし。このローカル合格は必須CIや保護プレビューの代替にはしない。次は必須ゲートの実行可否を確認し、同一保存XLSで保護付きプレビューの起動段階を1回確認。復旧・本番配備・旧判定または四段階の正式QA変更なし。
