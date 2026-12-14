@@ -1331,3 +1331,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - A03-6の旧候補である国立がん研究センター病院報告PDF（2022/2023）は、JPSRE公式ソース設定で `OFFICIAL_PATH_NOT_APPROVED`（ネットワーク0）。許可範囲を拡張せず、同機関の公的がん統計アーカイブ `ncc/cancer-registry` を発見（14候補、ダウンロード許可1件）。新規 **`cancer_incidenceNCR(2016-2023).xls` 1,187,328 B** を15:59:43 JSTに取得、15:59:59 JSTに所有者保存・原バイト読戻し確認・索引登録完了。原本SHA `0b738a50d4549d47ed8b434c841e9769f6f616b7bcc00092f75c499985931212`、NCC出典表示・権利確認要。旧病院報告と新Excelは同一の統計表とはみなさない。
 - 第3バッチでは他7 URL失敗（厚労省・統計局・労働力調査PDFの404計4、NCC未承認パス2、文科省追加候補PDFの暗号化/構造未サポート1）。2017年労働力調査月次PDFの404は既存R467原本の欠落を意味しない。外部検索は不達URL調査のみに使用しJST付監査に記録。
 - [第3バッチ証拠](../data/audits/RESEARCH_JPSRE_V20_URL_ORDER_ACQUISITION_BATCH3_20261214_1600.json)、[198 URLの重複排除・状態台帳](../data/audits/RESEARCH_HOLD89_URL_ACQUISITION_PROGRESS_20261214_1601.json)。前バッチと合算してJPSRE **11件・1,809,451 B・7研究項目**を新規保存。GitHub研究リポジトリへは監査JSONを保存し、NCCなど原本実バイトの追加アップロードは未実施。**PASS20/HOLD89維持、研究分析未実行**。次は未取得公式資料の配布場所/対応を調査し、承認済ソースと未保存の実原本に限って取得。既存原本・過去版は再取得しない。
+
+
+### 2026-12-14T16:10:41.004+09:00／研究ChatGPT・第5バッチ、e-Stat公式カタログから原本3件保存
+- JPSRE v20の新規公式カタログ検索（`resolve_official_files`、小ページ）からC04-9のサービス産業動向調査2024年5月・6月（各速報XLSX、18,889B／18,837B）及びC07-9の2021年社会生活基本調査「趣味・娯楽」原本XLSX（35,734B）を取得。3件ともJPSRE `originalSaved=true`、`durableReadbackVerified=true`、`indexState=REGISTERED`、原本/来歴SHAと索引IDあり。今回追加73,460B、累積14原本・1,882,911B。C04-9の1ファイルは決定論的XLSXパーサでセル1080・元表題確認、レストラン産業行の統計的意味は未検証。
+- 2021年社会生活基本調査「スポーツ」原本（29,495B）は公式HTTP 200受信後 `RECOVERY_STATE_WRITE_FAILED`／`RECOVERY_PREPARATION_FAILED`。原本保存は **未確認**、再取得・修復は実行せず、原因切り分け対象とした。本番機能は設定表示でAVAILABLEだが個別の障害が存在。カタログ検索は小ページの一部のみで全数網羅ではない。
+- [取得証拠・公式sourceURL・JST・SHA-256・保存障害](../data/audits/RESEARCH_JPSRE_V20_HOLD89_CATALOG_ACQUISITION_BATCH5_20261214_1610.json)。**正式研究QAはPASS20/HOLD89のまま、分析なし、AIモデル解析・OCRなし**。次は同一失敗recIDの書込状態を読み取り専用で診断し、重複保存を避ける。
