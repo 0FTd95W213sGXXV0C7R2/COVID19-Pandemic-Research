@@ -2922,3 +2922,10 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 厚生労働省「国民健康・栄養調査」e-Stat表 `0003224464`（公開2021-08-11）、成人20歳以上の公表年齢階級および再掲、男女別、人数・平均歩数・標準偏差、2017/2018/2019の各99セル計**297セル**について、GitHub保存R147公式API応答と現行JPSRE v20の値・座標・単位が**297/297一致**。保存済み別選択系列270/270も同じ297セルに包含、重複件数には加算せず。欠落・重複・非数値0。
 - **S-PASS 42/109、S-HOLD67/109**。限定SのみPASS。C=`PARTIAL_ACQUISITION`、I=`NOT_ASSESSED`、A=`NOT_AUTHORIZED`。パンデミック期間の成人運動量、2020～2021年の調査実施の有無、2022年以降、児童生徒週運動時間112セル・中止記号16セル、他調査との接続を認定しない。公表値の範囲での適合であって生HTTP原本独立バイトハッシュ認証ではない。旧七条件歴史判定維持。
 - 監査：[H03-7全国成人歩数297セル独立監査](../data/audits/CHATGPT_H03_7_NATIONAL_ADULT_STEPS_2017_2019_297_BOUND_S_PASS_20261214.json)、[正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)。
+
+
+### 2026-12-14T22:26:00+09:00／H04-9 障害福祉サービス：独立作業・原本取得とXLS解析HOLD
+- 他チャット並行対象C01-12/H02-11/H01-2/H01-12/C02-4/C02-6/C02-15/A03-4/H03-7/C07-9/H05-6を避け、正式109件中S-HOLDのH04-9を別ストリームで開始。着手時S-PASS42/109、S-HOLD67/109（旧7条件集計とは区別）。
+- e-Stat公式URL `https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031747673&fileKind=0`から旧XLS `hyo07.xls` 45,056バイト取得。JPSRE v20所有者保存・来歴読戻し `ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED`。original SHA-256 `9e8cff790f753175d6a7a53718309f3e2ef8cfa6aaf80a428a2c7c40741394d1`、provenance SHA-256 `3dfab4884d65a300b7ed259e823660c2c0eb299389614e9af4c64e178c0e85c1`、取得2026-12-14T22:25:13.554+09:00。独立公式原値照合・原表意味確認とは区別。
+- 同SHAのXLS解析が `PARSER_UNAVAILABLE` / `PARSER_STARTUP_FAILED` / `LAUNCHER_MISSING`（LOCAL_LANDLOCK、retryable=false）。既保存原本から表題/年度/対象座標をまだ読めないため**H04-9 S=HOLD, C=PARTIAL_ACQUISITION, I=NOT_ASSESSED, A=NOT_AUTHORIZED**。公式表の同一性・2011〜2024の全対象網羅・値一致未証明。新S 42/67、旧7条件・正式採用不変。
+- [監査JSON](../data/audits/CHATGPT_H04_9_2011_2024_OFFICIAL_XLS_OWNER_READBACK_AND_PARSER_GATE_20261214.json)を独立保存・読戻し済み。次回は重複ダウンロード禁止、代替のBIFF XLSパーサーまたは公式同版別形式の同定から開始。恒常解析不具合はDotの技術改善対象とし統計QA認定へ混同しない。
