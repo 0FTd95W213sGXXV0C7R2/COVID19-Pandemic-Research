@@ -1,0 +1,124 @@
+{
+  "schema": "COVID19_QA_V2_BOUNDED_SOURCE_ADOPTION_C02_6_2022_2024_V1",
+  "recorded_at_jst": "2026-12-14T21:45:31.728+09:00",
+  "item_id": "C02-6",
+  "decision": {
+    "S": "PASS",
+    "scope": "Only official 2024 PDF printed table 1, nationally 2022–2024 annual, all/male/female × total and 7 reasons: exactly 72 coordinates",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "old_7_condition_qa": "HOLD",
+    "legacy_item_status": "HOLD",
+    "unverified_years": "2017–2021; 2020–2021 PDF vs API reason differences 23/42, and 2017–2021 full historical source-vintage not fixed"
+  },
+  "fixed_source": {
+    "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040248465",
+    "archive": "data/raw/research/r144/b17ba37f6bbfd9b4441bd02b92490e104c36f40c73362193adfb069dd064550b.pdf",
+    "publisher": "総務省統計局",
+    "document_title": "労働力調査（詳細集計）2024年（令和6年）平均結果の要約",
+    "original_sha256": "b17ba37f6bbfd9b4441bd02b92490e104c36f40c73362193adfb069dd064550b",
+    "original_size": 127839,
+    "git_blob_sha": "b01013a6fe2014dfabf9dc3de965f0ebbdef5b1d",
+    "acquired_at_jst": "2026-12-08T12:33:28.481597+09:00",
+    "github_original_independent_sha256_verified": true,
+    "verified_in": "previous user turn via base64-decoded raw bytes SHA256 and byte length; GitHub archived original, no fresh upstream download",
+    "published_page": 1,
+    "pdf_note": "Nonregular total includes persons with unspecified main reason; don't require displayed 7 reasons to sum to total."
+  },
+  "source_api": {
+    "table": "0003091762",
+    "description": "労働力調査 詳細集計 年次 2013～",
+    "dimensions": "全産業／全国／雇用形態計／前職有無計／年齢計／男女計・男性・女性／理由総数と理由02..08／年次2022～2024",
+    "unit": "万人",
+    "metadata_version": "2026-09-01; API metadata update not proof of individual source release version",
+    "api_evidence_files": [
+      "data/audits/CHATGPT_C02_6_GITHUB_2024_PDF_REASON_SEX_105_CELLS_20261214.json",
+      "data/audits/CHATGPT_C02_6_ANNUAL_QUARTERLY_NONREGULAR_2017_2024_20261214.json"
+    ]
+  },
+  "independent_checks": {
+    "reason_cells": 63,
+    "reason_exact": 63,
+    "reason_mismatches": [],
+    "total_cells": 9,
+    "total_exact": 9,
+    "total_mismatches": [],
+    "expected": 72,
+    "exact": 72,
+    "individual_total_checks": [
+      {
+        "year": 2022,
+        "sex": "0",
+        "api": 2101,
+        "pdf": 2101
+      },
+      {
+        "year": 2023,
+        "sex": "0",
+        "api": 2124,
+        "pdf": 2124
+      },
+      {
+        "year": 2024,
+        "sex": "0",
+        "api": 2126,
+        "pdf": 2126
+      },
+      {
+        "year": 2022,
+        "sex": "1",
+        "api": 669,
+        "pdf": 669
+      },
+      {
+        "year": 2023,
+        "sex": "1",
+        "api": 683,
+        "pdf": 683
+      },
+      {
+        "year": 2024,
+        "sex": "1",
+        "api": 682,
+        "pdf": 682
+      },
+      {
+        "year": 2022,
+        "sex": "2",
+        "api": 1432,
+        "pdf": 1432
+      },
+      {
+        "year": 2023,
+        "sex": "2",
+        "api": 1441,
+        "pdf": 1441
+      },
+      {
+        "year": 2024,
+        "sex": "2",
+        "api": 1444,
+        "pdf": 1444
+      }
+    ]
+  },
+  "out_of_scope": {
+    "reason_period_2020_2021_matches": 19,
+    "reason_period_2020_2021_differences": 23,
+    "historical_2017_2019_unchecked_in_this_original": true,
+    "nonregular_share_denominator_compatibility": "NOT_AUTHORITATIVELY_ADOPTED",
+    "scope_age_region": "No age classes, prefectures or separate quarterly 2017–2024 source assigned to this subset"
+  },
+  "evidence_and_controls": {
+    "official_pdf_verified_live": "2026-12-14 21:43-21:44 JST via web official primary PDF and screenshot page0",
+    "archived_pdf_raw_sha_verified_prior_turn": true,
+    "archived_github_readback": true,
+    "original_JPSRE_owner_storage": "ORIGINAL_UNAVAILABLE for matching SHA; not required for this GitHub original verification",
+    "distinct_publisher_and_api_outputs": true,
+    "all_source_subset_cells_compared": true,
+    "no_new_original_download": true,
+    "legacy_qa_register_mutation": false
+  },
+  "formal_note": "PASS is solely original-source QA for this fixed 2022–2024 subset, not approval to combine regular/total counts or launch analyses. Source PDF has 2020/2021 and older benchmark differences with API, left outside PASS. Strictly no blanket 2017–2024 PASS."
+}
