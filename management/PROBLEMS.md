@@ -995,3 +995,8 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 
 ### 2026-12-14T06:31:16.022+09:00／T01 既知の保存停止・C02-4 代替経路
 - [DOT148](../data/audits/DOT-AUD-20261214-148_C02_4_REGIONAL_QUARTER_ACQUISITION.json)：本番所有者ジョブに `save_failed`（0頁、位置1）が再現。同ジョブの再開を停止。別の限定取得2頁で352座標を回収。ネイティブ永続保存の原因・原バイト読戻しは未解決。既知の問題状態を維持し、新たな原因の証拠が出た時のみ診断を進める。この集合は再取得不要。
+
+
+### 2026-12-14T14:00:26.704+09:00／DOT-AUD-20261214-163・JPSRE v20 CSVプレビューの本番接続を確認
+- [JPSRE Issue #49](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/49)の `preview_official_csv` はDotの既存認証接続に表示され、本番で1回成功。e-Stat表25のCP932 CSV（2,001バイト・14行×34列）の独立HTTP取得から再計算したSHA-256、総行数、返却先頭2行の68セルが全件一致。アーカイブ不使用、意味QA・研究採用はHOLD。配備・権限・接続設定変更なし。
+- [検証証拠](../data/audits/DOT-AUD-20261214-163_JPSRE_V20_CSV_PREVIEW_LIVE_ACCEPTANCE.json)（監査SHA-256 `275ed12a12870c30580ef38e11133d64574e8d9b278e9c8dc13c3bbd16c1013a`）。Dotの本番受入は確認済み。問題が起きた別ChatGPTセッションでの表示・呼出しは未検証のためIssueは閉じない。永続保存失敗と元API応答の所有者読戻しは別件。
