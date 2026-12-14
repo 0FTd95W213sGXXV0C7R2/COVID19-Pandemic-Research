@@ -3122,3 +3122,10 @@ JNA No.98 Table 58 five registered CSV rows matched publisher counts, percentage
 - 既存GitHub保存の厚労省B02-11旧HTML先頭はコメントの後にDOCTYPE。固定本番の先頭判定がこの旧版を拾わず、コメントを読み飛ばす候補は拾うことを確認。保護環境での実際の保存SHAは未読戻しで、新版も同じ原因とは断定しない。
 - 認証済み原本と来歴の結合確認はCSV分類を参照しない。APIの `FILE_VERIFICATION_UNAVAILABLE` は結合検証・運用状態記録・索引登録を同じcatchで処理し、単独では真因を確定できない。局所回帰6/6（旧HTML・CSV/TSV・XML・来歴・原本欠落等）。
 - [固定ソースと再開手順](../data/audits/JPSRE_ISSUE57_DOT_HTML_GUARD_AND_READBACK_TRIAGE_20261215.json)。状態TESTING。次は固定ソースに組み込んだ形式回帰・既存保存SHAでの保護プレビューを実施し、形式判定・来歴結合・状態記録を別々に確認。原本再取得・本番変更・形式採用・研究HOLD解除なし。
+
+
+### 2026-12-15T00:03:16+09:00／C02-15 既存237座標の照合と独立原本QA残ゲート
+- 起点HEAD `331883fc35f81205ea5c91403075ba9e8b18067e`（書込時に並行更新確認）。研究規程・QA v2・正式台帳を確認し、C02-15のR460/R461/R462既存監査から当時公表版2017年1月〜2023年7月の総数/製造業/宿泊飲食、79か月×3列＝237座標を複合キーで再集計。2017年36、2018〜22年各36、2023年1〜7月21、重複0。既存79 PDF原本URLとSHA・既存独立PDFセル監査を利用。計237値は現行e-Stat API改訂値と混ぜず、版差を保存する。
+- JPSRE v20運用チェックJST `2026-12-15T00:03:16.159+09:00`、deployment `dpl_39wr7hygda9xDezj6rXUostAvyui`。原本保存・転送AVAILABLE、PDF解析DISABLED、XLS UNKNOWN。所有者索引2017-01照合は先頭32件のみで全検索未完了。同版の外部ダウンロードやPDF解析・新規SHA再計算を実施せず。GitHub保存2 PDFの存在・ヘッダ/長さを部分確認、79 PDF SHA全数検証は未完了。
+- 監査：[CHATGPT_C02_15_237_AS_ISSUED_CROSS_AUDIT_GATE_20261215.json](../data/audits/CHATGPT_C02_15_237_AS_ISSUED_CROSS_AUDIT_GATE_20261215.json) commit `a988219dc7b1cc72991cc26adb7adef4636d8a72`。進捗記録 commit `2e03acf26c370f86f0df44156ac5234fbba63cc0`。C02-15のS HOLD（62 PASS/47 HOLD、増分0）、C HOLD_UNVERIFIED、I NOT_ASSESSED、A NOT_AUTHORIZED、旧七条件HOLDを保持。
+- **次回**：a) 保存79公式PDF実バイトと報告SHA照合・readback検証、個別公表値と監査座標対応を証明。b) 証明できた範囲のみ版別の限定Sへ。c) 欠損2023年8月〜2024年12月の当時版公表場所の同定、PDF原本の重複ダウンロードは禁止。d) 厚労省毎月勤労統計事業所人数との異母集団結合禁止。
