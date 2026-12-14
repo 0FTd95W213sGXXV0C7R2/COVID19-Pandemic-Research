@@ -1865,3 +1865,11 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - GitHub連携から2017-01旧XLSおよび2019-01 XLSXを`encoding=base64`で取得できることを確認。これは**到達性確認のみ**であり、SHA-256の独立再計算・実Excel原セル解析は**未実施**。正式S-PASS追加0、埼玉県S=HOLD、C=PARTIAL_ACQUISITION、I未査定、A未許可。全国96PDF288値限定PASSと旧七条件HOLDは維持。
 - 新証拠：[C02-15-19 バイナリ到達性・監査ゲート](../data/audits/CHATGPT_C02_19_R474_BINARY_ACCESS_AND_SAMPLE_GATE_20261215.json)、commit `973f4bc504adbd14ea8a045d2092db35a4c8aa8d`、読戻し内容一致。
 - 次回：原本の実バイトを独立したXLS/XLSX解析器でSHA-256/シート名/産業ラベル/原記号/値と照合。主要変数Aの1%/95%リスク比例標本を固定し、形式境界と秘匿98個も重点チェック。未確認セルをPASSへ昇格禁止。
+
+
+### 2026-12-15T00:32:04+09:00／P01-6：2020年4月16日政府緊急事態宣言の区域拡大・限定S-PASS
+- 公式消防庁掲載PDF `https://www.fdma.go.jp/laws/tutatsu/items/0417jimurennraku.pdf` の1・8頁を独立視認。2020年4月7日から指定の埼玉・千葉・東京・神奈川・大阪・兵庫・福岡の7都府県と、4月16日から追加の40道府県、合計47地域の公示内容を確定。
+- 同一原本の先行JPSRE保存・読戻し監査 `CHATGPT_G01_4_FDMA_VERSION_CONTENT_20261215.json` を再利用。公式PDF 2,924,098 B、SHA-256 `9bdc6ebd455a5fda6fd51cfb56b1932ada92a548745b8fd7607220e4663bb1f0`。今回原本再取得・独立バイト再SHAなし（同一版の再利用）。既存Dot開始照合47/47一致を活用し、V7の緊急2020系列47レコードの開始日7/40内訳・固有地域47件・不一致0を再確認。
+- **P01-6の新QA S=PASS（上記2020-04-16公表版・47都道府県の区域指定と開始日だけ）**。解除・後続年次・市町村別措置は含まず、C=HOLD_UNVERIFIED、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧7条件HOLD維持。P01-7はS=HOLD維持。正式台帳SOURCE件数 70/109→**71/109**（本作業+1）。
+- JPSRE v20で別資料 `https://www.caicm.go.jp/emergency/pdf/kouji_20210423.pdf` の取得を試行したが`OFFICIAL_HOST_NOT_APPROVED`（通信実行なし、保存なし）。以後同一ホストへの無用な再試行は避ける。2021年4月23日緊急・重点公示は内閣府公式白書で対象範囲を確認可能だが、原本固定SHAは未確定でP01-7を認定しない。
+- [監査原本対応表](../data/audits/CHATGPT_P01_6_FDMA_2020_APR16_BOUND_SOURCE_PASS_20261215.json) commit `71bf577f1026d1725819d59601355903d830a72a`、[正式109項目台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) commit `c9e0514035350116ff298648f40e46c3602befcd`。次回：P01-7について既存保存がある別ホスト公式公示1件を選定、原本SHA/保存読戻し・日付/地域の限定S監査を行う。新規独自分析なし。
