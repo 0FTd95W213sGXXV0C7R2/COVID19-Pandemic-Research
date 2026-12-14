@@ -3020,3 +3020,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 2026-01-30公表の2024年度年次推計Excel＋APIで限定S-PASS認定した別版の同年度16値と比較すると**一致11、差5（名目2023/24年、実質2022/23/24年）**。旧候補自体は公式2026-06-08版と全値一致。相違は公式二つの異なる公表版の間で成立し、転記誤記と見なさない。公表日の新旧と推計版の優劣を混同せず、それぞれ版IDを固定し混合しない。変動要因の内訳（改訂手続）までは確認していない。
 - 初回名目CSV direct URL取得で`RECOVERY_STATE_WRITE_FAILED`、同回復IDで`ORIGINAL_MISSING`。失敗時の保存をPASS扱いせず、e-Stat公式目録`resourceId=000010879505`から再取得して正常保存・読戻しを確認。失敗レコードは障害原因未特定として残すが正式GDP原値照合は別成功回復レコードで成立。
 - [版別16値・5差・原本SHA・CSV座標・GitHub旧候補・取得JST](../data/audits/CHATGPT_X01_19_GDP_20260608_VS_20240130_VINTAGE_16_20261214.json)（commit `e46d405b508f9125625eb142962c89ba437dd6ee`）、[正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)（commit `dc30566830eeee0f916223739f1cea0d99bf55d1`）に記録。今回の**追加S限定PASSはGDP旧公表版16値のみ**、X01-19自体は既PASSにつき項目数+0。並行作業を含む最新台帳更新時**S-PASS53/S-HOLD56**。C=`PARTIAL_ACQUISITION`（海外指標など）、I=`NOT_ASSESSED`、A=`NOT_AUTHORIZED`、旧七条件HOLDを維持。両版の16原値とCPI1,010値を重複再検査しない。次は未認定の海外経済指標か別の未達項目へ進む。
+
+
+### 2026-12-14T23:28:22.126+09:00／X01-19 海外マクロWDIの候補取得と未達S原本ゲート
+- 正式管理規程・QA第8節を確認。海外交絡候補として世界銀行WDI`source_id=2`、GDP成長率`NY.GDP.MKTP.KD.ZG`／CPI上昇率`FP.CPI.TOTL.ZG`、米国USA・中国CHN・世界WLDの2017～2024暦年合計48値を世界銀行公式APIから取得（2ページ完全、重複/欠測0、別API指定3値一致）。[取得・照合・原値配列・日時JST](../data/audits/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_CANDIDATE_20261214.json)、[正規化48行CSV](../data/provisional/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_20261214.csv)をGitHubへ保存・読戻し。
+- JPSRE v20によるWorld Bank公式JSONは`OFFICIAL_HOST_NOT_APPROVED`で実通信0。その他プロバイダ大口503、Firecrawl公式API閲覧2回HTTP200で代替。ただしこれは**出版社原HTTP応答バイトの保存や独立SHAの検証ではない**。今回分は`S_SOURCE_CANDIDATE_HOLD`で、既存X01-19国内S限定PASSを変更しない。正式台帳更新時S合計54/109（この作業項目数+0）。C部分、I未審査、A禁止、旧七条件HOLD。世界CPI2022値が米国同年値と同じため集計定義未確認、使用前検証必須。
+- 次工程：世界銀行APIの固定2URLを正規HTTP原本で安全に取得・バイトハッシュ計算・保存読戻し（許可ホストの広域開放をしない）、原本対GitHub候補48セルの独立照合と世界集計注記の確認、暦年/年度接合ゲート設定。認定範囲を無断拡大せず統合・因果分析は実施しない。旧国内原本CPI1010、GDP16×2値再取得不要。[JPSREホスト問題](PROBLEMS.md#x01-19-wdi-host-01)を参照。
