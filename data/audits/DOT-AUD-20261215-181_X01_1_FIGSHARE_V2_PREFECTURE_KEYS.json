@@ -1,0 +1,595 @@
+{
+  "audit_id": "DOT-AUD-20261215-181",
+  "started_jst": "2026-12-15T03:31:30+09:00",
+  "recorded_jst": "2026-12-15T03:32:52.850+09:00",
+  "parent_commit": "e29e70a74dbf040d83a99711cf2153a692461942",
+  "items": [
+    "X01-1",
+    "P02"
+  ],
+  "fixed_design": "Purposeful whole set of the 47 two-digit IDs 01–47 in the fixed author v2 workbook. Separately check exact date × prefecture key coverage for 2020-01-06 to 2020-06-28. No metric values or analysis.",
+  "sample": {
+    "population": 47,
+    "checked": 47,
+    "extraction_fraction": 1,
+    "random": false,
+    "matched": 47,
+    "mismatch": 0,
+    "indeterminate": 0,
+    "unique_cumulative_for_this_version_and_scope": 47
+  },
+  "sources": {
+    "workbook": {
+      "path": "data/behavior/raw/covid19_japan.xlsx",
+      "ref": "e29e70a74dbf040d83a99711cf2153a692461942",
+      "author_version": "Figshare v2",
+      "file_id": 28166295,
+      "provenance": "data/metadata/p02/p02_figshare_version1_vs_version2_cell_provenance_20261202.json",
+      "sheet": "covid19_japan",
+      "columns": [
+        "date",
+        "prefectural name",
+        "id"
+      ],
+      "citation_role": "original author source; paper cites v1; checked current archived v2 only"
+    },
+    "official_reference": {
+      "url": "https://www.stat.go.jp/english/data/kokusei/2015/poj/pdf/2015poj.pdf#page=81",
+      "publisher": "Statistics Bureau of Japan",
+      "section": "Reference 3 Prefectures of Japan",
+      "physical_pdf_page": 81
+    },
+    "code_convention": "https://data.e-stat.go.jp/lodw/en/provdata/lodRegion",
+    "gunma_spelling": "https://www.pref.gunma.jp/site/kyouiku/778930.html"
+  },
+  "normalization": "Strip only -ken/-fu/-to for comparison; for code 10 retain raw Gumma-ken and Gunma, corroborated by Gunma Prefectural Government. Width pad two-digit codes; e-Stat prefecture suffix 000. No code from spreadsheet row order or inferred municipality.",
+  "result": {
+    "digests": {
+      "original.xlsx": {
+        "bytes": 731879,
+        "sha256": "d89ba8080b798d26c3eb7a189d76453713c8cddea2e7612395e78a0320194f61"
+      },
+      "ref.pdf": {
+        "bytes": 2843251,
+        "sha256": "5cc4152032b9254152a96570a2d05397389648b24946457c2d036a9e2f555985"
+      },
+      "gunma.html": {
+        "bytes": 34079,
+        "sha256": "7832d229c67c2d3a738bbff4612b2fb840bb00cfb0d32459157f3e1bed1de919"
+      }
+    },
+    "source_key_count": 8225,
+    "workbook_row_count": 8225,
+    "workbook_distinct_keys": 8225,
+    "missing_keys": 0,
+    "out_of_scope_keys": 0,
+    "duplicate_keys": 0,
+    "identified_pairs": 47,
+    "matching_pairs": 47,
+    "extra_workbook_ids": [],
+    "workbook_days": 175,
+    "crosswalk": [
+      {
+        "workbook_id": 1,
+        "official_code": "01",
+        "statistical_area_code": "01000",
+        "source_label": "Hokkaido",
+        "workbook_label_counts": {
+          "Hokkaido": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 2,
+        "official_code": "02",
+        "statistical_area_code": "02000",
+        "source_label": "Aomori-ken",
+        "workbook_label_counts": {
+          "Aomori": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 3,
+        "official_code": "03",
+        "statistical_area_code": "03000",
+        "source_label": "Iwate-ken",
+        "workbook_label_counts": {
+          "Iwate": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 4,
+        "official_code": "04",
+        "statistical_area_code": "04000",
+        "source_label": "Miyagi-ken",
+        "workbook_label_counts": {
+          "Miyagi": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 5,
+        "official_code": "05",
+        "statistical_area_code": "05000",
+        "source_label": "Akita-ken",
+        "workbook_label_counts": {
+          "Akita": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 6,
+        "official_code": "06",
+        "statistical_area_code": "06000",
+        "source_label": "Yamagata-ken",
+        "workbook_label_counts": {
+          "Yamagata": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 7,
+        "official_code": "07",
+        "statistical_area_code": "07000",
+        "source_label": "Fukushima-ken",
+        "workbook_label_counts": {
+          "Fukushima": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 8,
+        "official_code": "08",
+        "statistical_area_code": "08000",
+        "source_label": "Ibaraki-ken",
+        "workbook_label_counts": {
+          "Ibaraki": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 9,
+        "official_code": "09",
+        "statistical_area_code": "09000",
+        "source_label": "Tochigi-ken",
+        "workbook_label_counts": {
+          "Tochigi": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 10,
+        "official_code": "10",
+        "statistical_area_code": "10000",
+        "source_label": "Gumma-ken",
+        "workbook_label_counts": {
+          "Gunma": 175
+        },
+        "matches": true,
+        "rule": "same prefecture; publisher naming variant Gunma/Gumma for code 10"
+      },
+      {
+        "workbook_id": 11,
+        "official_code": "11",
+        "statistical_area_code": "11000",
+        "source_label": "Saitama-ken",
+        "workbook_label_counts": {
+          "Saitama": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 12,
+        "official_code": "12",
+        "statistical_area_code": "12000",
+        "source_label": "Chiba-ken",
+        "workbook_label_counts": {
+          "Chiba": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 13,
+        "official_code": "13",
+        "statistical_area_code": "13000",
+        "source_label": "Tokyo-to",
+        "workbook_label_counts": {
+          "Tokyo": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 14,
+        "official_code": "14",
+        "statistical_area_code": "14000",
+        "source_label": "Kanagawa-ken",
+        "workbook_label_counts": {
+          "Kanagawa": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 15,
+        "official_code": "15",
+        "statistical_area_code": "15000",
+        "source_label": "Niigata-ken",
+        "workbook_label_counts": {
+          "Niigata": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 16,
+        "official_code": "16",
+        "statistical_area_code": "16000",
+        "source_label": "Toyama-ken",
+        "workbook_label_counts": {
+          "Toyama": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 17,
+        "official_code": "17",
+        "statistical_area_code": "17000",
+        "source_label": "Ishikawa-ken",
+        "workbook_label_counts": {
+          "Ishikawa": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 18,
+        "official_code": "18",
+        "statistical_area_code": "18000",
+        "source_label": "Fukui-ken",
+        "workbook_label_counts": {
+          "Fukui": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 19,
+        "official_code": "19",
+        "statistical_area_code": "19000",
+        "source_label": "Yamanashi-ken",
+        "workbook_label_counts": {
+          "Yamanashi": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 20,
+        "official_code": "20",
+        "statistical_area_code": "20000",
+        "source_label": "Nagano-ken",
+        "workbook_label_counts": {
+          "Nagano": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 21,
+        "official_code": "21",
+        "statistical_area_code": "21000",
+        "source_label": "Gifu-ken",
+        "workbook_label_counts": {
+          "Gifu": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 22,
+        "official_code": "22",
+        "statistical_area_code": "22000",
+        "source_label": "Shizuoka-ken",
+        "workbook_label_counts": {
+          "Shizuoka": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 23,
+        "official_code": "23",
+        "statistical_area_code": "23000",
+        "source_label": "Aichi-ken",
+        "workbook_label_counts": {
+          "Aichi": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 24,
+        "official_code": "24",
+        "statistical_area_code": "24000",
+        "source_label": "Mie-ken",
+        "workbook_label_counts": {
+          "Mie": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 25,
+        "official_code": "25",
+        "statistical_area_code": "25000",
+        "source_label": "Shiga-ken",
+        "workbook_label_counts": {
+          "Shiga": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 26,
+        "official_code": "26",
+        "statistical_area_code": "26000",
+        "source_label": "Kyoto-fu",
+        "workbook_label_counts": {
+          "Kyoto": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 27,
+        "official_code": "27",
+        "statistical_area_code": "27000",
+        "source_label": "Osaka-fu",
+        "workbook_label_counts": {
+          "Osaka": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 28,
+        "official_code": "28",
+        "statistical_area_code": "28000",
+        "source_label": "Hyogo-ken",
+        "workbook_label_counts": {
+          "Hyogo": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 29,
+        "official_code": "29",
+        "statistical_area_code": "29000",
+        "source_label": "Nara-ken",
+        "workbook_label_counts": {
+          "Nara": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 30,
+        "official_code": "30",
+        "statistical_area_code": "30000",
+        "source_label": "Wakayama-ken",
+        "workbook_label_counts": {
+          "Wakayama": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 31,
+        "official_code": "31",
+        "statistical_area_code": "31000",
+        "source_label": "Tottori-ken",
+        "workbook_label_counts": {
+          "Tottori": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 32,
+        "official_code": "32",
+        "statistical_area_code": "32000",
+        "source_label": "Shimane-ken",
+        "workbook_label_counts": {
+          "Shimane": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 33,
+        "official_code": "33",
+        "statistical_area_code": "33000",
+        "source_label": "Okayama-ken",
+        "workbook_label_counts": {
+          "Okayama": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 34,
+        "official_code": "34",
+        "statistical_area_code": "34000",
+        "source_label": "Hiroshima-ken",
+        "workbook_label_counts": {
+          "Hiroshima": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 35,
+        "official_code": "35",
+        "statistical_area_code": "35000",
+        "source_label": "Yamaguchi-ken",
+        "workbook_label_counts": {
+          "Yamaguchi": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 36,
+        "official_code": "36",
+        "statistical_area_code": "36000",
+        "source_label": "Tokushima-ken",
+        "workbook_label_counts": {
+          "Tokushima": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 37,
+        "official_code": "37",
+        "statistical_area_code": "37000",
+        "source_label": "Kagawa-ken",
+        "workbook_label_counts": {
+          "Kagawa": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 38,
+        "official_code": "38",
+        "statistical_area_code": "38000",
+        "source_label": "Ehime-ken",
+        "workbook_label_counts": {
+          "Ehime": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 39,
+        "official_code": "39",
+        "statistical_area_code": "39000",
+        "source_label": "Kochi-ken",
+        "workbook_label_counts": {
+          "Kochi": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 40,
+        "official_code": "40",
+        "statistical_area_code": "40000",
+        "source_label": "Fukuoka-ken",
+        "workbook_label_counts": {
+          "Fukuoka": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 41,
+        "official_code": "41",
+        "statistical_area_code": "41000",
+        "source_label": "Saga-ken",
+        "workbook_label_counts": {
+          "Saga": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 42,
+        "official_code": "42",
+        "statistical_area_code": "42000",
+        "source_label": "Nagasaki-ken",
+        "workbook_label_counts": {
+          "Nagasaki": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 43,
+        "official_code": "43",
+        "statistical_area_code": "43000",
+        "source_label": "Kumamoto-ken",
+        "workbook_label_counts": {
+          "Kumamoto": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 44,
+        "official_code": "44",
+        "statistical_area_code": "44000",
+        "source_label": "Oita-ken",
+        "workbook_label_counts": {
+          "Oita": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 45,
+        "official_code": "45",
+        "statistical_area_code": "45000",
+        "source_label": "Miyazaki-ken",
+        "workbook_label_counts": {
+          "Miyazaki": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 46,
+        "official_code": "46",
+        "statistical_area_code": "46000",
+        "source_label": "Kagoshima-ken",
+        "workbook_label_counts": {
+          "Kagoshima": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      },
+      {
+        "workbook_id": 47,
+        "official_code": "47",
+        "statistical_area_code": "47000",
+        "source_label": "Okinawa-ken",
+        "workbook_label_counts": {
+          "Okinawa": 175
+        },
+        "matches": true,
+        "rule": "drop administrative suffix if present"
+      }
+    ]
+  },
+  "script": "import datetime as dt, collections as C, hashlib as H, json, pathlib, re\nimport openpyxl\nfiles=[('original.xlsx','d89ba8080b798d26c3eb7a189d76453713c8cddea2e7612395e78a0320194f61'),\n       ('ref.pdf','5cc4152032b9254152a96570a2d05397389648b24946457c2d036a9e2f555985')]\ndigests={}\nfor file,known in files:\n    raw=pathlib.Path(file).read_bytes()\n    sha=H.sha256(raw).hexdigest()\n    assert sha==known\n    digests[file]={'bytes':len(raw),'sha256':sha}\nraw=pathlib.Path('gunma.html').read_bytes()\ndigests['gunma.html']={'bytes':len(raw),'sha256':H.sha256(raw).hexdigest()}\nassert b'Gunma Prefectural' in raw\npage=pathlib.Path('ref.txt').read_text().split('Reference3. Prefectures of Japan',1)[1].split('Notes)',1)[0]\npairs=re.findall(r'(?<!\\S)(\\d\\d)\\s+([A-Za-z]+(?:-(?:ken|fu|to))?)(?=\\s|$)',page)\nref={int(k):v for k,v in pairs}\nassert len(pairs)==len(ref)==47 and sorted(ref)==list(range(1,48))\nstart,end=dt.date(2020,1,6),dt.date(2020,6,28)\nindex={(start+dt.timedelta(days=d),i) for i in ref for d in range((end-start).days+1)}\nsheet=openpyxl.load_workbook('original.xlsx', read_only=True, data_only=True)['covid19_japan']\nrows=iter(sheet.iter_rows(min_col=1,max_col=3,values_only=True))\nassert next(rows)==('date','prefectural name','id')\nseen=C.Counter()\nlabels=C.defaultdict(C.Counter)\nfor day,name,i in rows:\n    assert type(i) is int and type(day) is dt.datetime and isinstance(name,str)\n    assert day.time()==dt.time()\n    seen[day.date(),i]+=1\n    labels[i][name]+=1\nofficial=lambda i: re.sub(r'-(ken|fu|to)$','',ref[i])\nexpected=lambda i:'Gunma' if i==10 and official(i)=='Gumma' else official(i)\ncross=[dict(workbook_id=i,official_code=f'{i:02}',statistical_area_code=f'{i:02}000',source_label=ref[i],\n            workbook_label_counts=dict(labels[i]),matches=set(labels[i])=={expected(i)},\n            rule='same prefecture; publisher naming variant Gunma/Gumma for code 10' if i==10 else 'drop administrative suffix if present')\n       for i in sorted(ref)]\nprint(json.dumps(dict(digests=digests,source_key_count=len(index),workbook_row_count=sum(seen.values()),\n    workbook_distinct_keys=len(seen),missing_keys=len(index-seen.keys()),out_of_scope_keys=len(seen.keys()-index),\n    duplicate_keys=sum(n>1 for n in seen.values()),identified_pairs=len(cross),\n    matching_pairs=sum(a['matches'] for a in cross),extra_workbook_ids=sorted(set(labels)-set(ref)),\n    workbook_days=len({key[0] for key in seen}),crosswalk=cross),ensure_ascii=False,indent=2))\n",
+  "replay": "Use pinned workbook as original.xlsx, publisher pages as ref.pdf and gunma.html; pdftotext -f 81 -l 81 -layout ref.pdf ref.txt; Python with openpyxl 3.1.5.",
+  "limitation": "S/C/I/A, adoption and analysis unchanged. Keys are not independent value checks. Not evidence of municipalities or national aggregate; do not sum or join without source-specific authorization and compatibility.",
+  "restart": "Reuse the crosswalk for this author v2 only; separately fix exact national/municipal source and time granularity if required. No new JPSRE job and no duplicate statistical acquisition."
+}
