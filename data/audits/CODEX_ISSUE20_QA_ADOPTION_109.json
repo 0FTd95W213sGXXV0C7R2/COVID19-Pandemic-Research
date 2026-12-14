@@ -8048,18 +8048,19 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T19:15:14+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-14T19:17:43+09:00",
+        "audit_reference": "data/audits/CHATGPT_QA_V2_H01_2_2018_AOMORI_SOURCE_195_FULL_CROSSCHECK_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（指標範囲限定）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file. GitHub fetch_file encoding=base64 returned 441546 bytes for 406173-byte 2018 Aomori original and mismatching receiver SHA-256; second Iwate CSV also had size mismatch. Re-encoded transport is not evidence of source corruption. H01-2 independent raw-byte readback remains HOLD.",
+          "status": "PASS",
+          "scope": "LIMITED_OFFICIAL_SOURCE_ONLY: Aomori Prefecture 2018, published e-Stat Table 2 cause categories 02000/09000/10000/18000/20000, 13 year/month partitions, all three sexes, all-age counts 195/195. NOT full H01-2 scope.",
+          "reason": "Prior published 2018 Aomori source original SHA-256/Git stored readback evidence reused; 195/195 official published source CSV values exactly match independently archived e-Stat API source table R507/R524 for the fixed 5 causes × 13 times × 3 sexes, full bounded selected-cell population. No other years, regions or causes certified. GitHub connector CP932 Base64 returns re-encoded bytes, so fresh raw SHA recheck is NOT claimed; prior acquisition readback and Git metadata are the saved original evidence.",
           "evidence_refs": [
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
             "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
             "data/audits/R530_H01_2_MAJOR5_SEX_MONTH_2017_2024_FULL_EVIDENCE.json",
             "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
-            "data/audits/CHATGPT_GITHUB_CP932_ORIGINAL_BASE64_TRANSPORT_QA_20261214.json"
+            "data/audits/CHATGPT_GITHUB_CP932_ORIGINAL_BASE64_TRANSPORT_QA_20261214.json",
+            "data/audits/CHATGPT_QA_V2_H01_2_2018_AOMORI_SOURCE_195_FULL_CROSSCHECK_20261214.json"
           ]
         },
         "coverage": {
@@ -22369,7 +22370,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 30,
+    "reviewed_source_PASS_count": 31,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -22377,9 +22378,9 @@
       "HOLD": 89
     },
     "note": "This new-source-PASS count is not the legacy full seven-condition item PASS count and does not imply integration, adoption, missing-region imputation, or analysis.",
-    "latest_review_at_jst": "2026-12-14T19:15:14+09:00",
+    "latest_review_at_jst": "2026-12-14T19:17:43+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 79,
+    "reviewed_source_HOLD_count": 78,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -22394,15 +22395,16 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_GITHUB_CP932_ORIGINAL_BASE64_TRANSPORT_QA_20261214.json",
+    "latest_decision_audit": "data/audits/CHATGPT_QA_V2_H01_2_2018_AOMORI_SOURCE_195_FULL_CROSSCHECK_20261214.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
       "P01-10",
       "P01-22",
       "P01-23",
-      "A02-14"
+      "A02-14",
+      "H01-2"
     ],
-    "latest_decision_type": "H01_12_PRIMARY_API_STRUCTURE_AND_H01_2_BINARY_TRANSPORT_HOLD"
+    "latest_decision_type": "H01_2_AOMORI_2018_FIVE_CAUSES_195_195_BOUNDED_S_ONLY"
   }
 }
