@@ -5477,14 +5477,16 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-15T01:04:48.841+09:00",
+        "audit_reference": "data/audits/CHATGPT_A02_1_T04_2020_PROVENANCE_20261215.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得・全国病院外来患者延数2017～2024年の月次・年計を保存／実患者数・地域全範囲・独立照合HOLD；R296全国外来2017～2020年150件（過年度月次・2018/2019年計）を非重複正規化／R297同4年・47都道府県別G4各4区分752件を非重複正規化（2017～2020年188地域年×4区分）／暫定統合累積53,361件、A02-1正式採用HOLD；R298：2017–2018年の指定都市・特別区・中核市再掲576件（569数値＋7原典記号）を追加、非加算・HOLD／R299：2019–2020年都市再掲640件追加（数値633、原典記号7）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "2020年病院報告年間都道府県編第4表、都市再掲81地域×4病院区分324座標のみ。",
+          "reason": "JPSRE公式原本5627 bytes SHA256 matches prior independent Dot original; durable readback verified; 324/324 city coordinates match independent source transcription within 640/640 two-year crosswalk. 2019 and other series not promoted.",
           "evidence_refs": [
-            "data/audits/R299_A02_1_CITY_INTEGRATION_20261211.json"
+            "data/audits/CHATGPT_A02_1_T04_2020_PROVENANCE_20261215.json",
+            "data/audits/CHATGPT_A02_1_CITY_640_CROSSWALK_20261215.json",
+            "data/audits/DOT-AUD-20261211-41_A02_1_G4_2019_2020_RESULT.json"
           ]
         },
         "coverage": {
@@ -23265,7 +23267,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 81,
+    "reviewed_source_PASS_count": 82,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -23273,9 +23275,9 @@
       "HOLD": 89
     },
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
-    "latest_review_at_jst": "2026-12-15T00:26:50.478+09:00",
+    "latest_review_at_jst": "2026-12-15T01:04:48.841+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 28,
+    "reviewed_source_HOLD_count": 27,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23290,7 +23292,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_G01_15_CAO_SOURCE_SHA_20261215.json",
+    "latest_decision_audit": "data/audits/CHATGPT_A02_1_T04_2020_PROVENANCE_20261215.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -23307,16 +23309,16 @@
       "E00-7",
       "C03-1"
     ],
-    "latest_decision_type": "C01_16_FIG33_SOURCE_PDF_SHA_24_CELLS_PASS",
+    "latest_decision_type": "A02_1_2020_T04_CITY_324_BOUNDED_SOURCE_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-15T00:26:50.478+09:00",
+      "at_jst": "2026-12-15T01:04:48.841+09:00",
       "items": [
-        "G01-15"
+        "A02-1"
       ],
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_G01_15_CAO_SOURCE_SHA_20261215.json",
-      "s_pass": 70,
-      "s_hold": 39
+      "audit": "data/audits/CHATGPT_A02_1_T04_2020_PROVENANCE_20261215.json",
+      "s_pass": 82,
+      "s_hold": 27
     },
     "latest_bounded_source_acceptance": {
       "item": "C02-15",
@@ -23327,8 +23329,8 @@
       "legacy_unchanged": true
     },
     "source_status_counts": {
-      "PASS": 81,
-      "HOLD": 28
+      "PASS": 82,
+      "HOLD": 27
     },
     "codex_20261215_latest_batch": "data/audits/CODEX_QA_20261215_BATCH.json"
   }
