@@ -1,0 +1,234 @@
+{
+  "audit_id": "C02-15-18",
+  "item_id": "C02-15",
+  "recorded_at_jst": "2026-12-15T00:26:05.703+09:00",
+  "source_git_head": "27a74eb8961b61972043d2ec7f767255eeea8745",
+  "research_scope": "C02-15 employment effect 2017-01..2024-12; distinguish Labour Force Survey person counts, Monthly Labour Survey establishments, and required region×industry×size×employment status×sex/age interactions.",
+  "classification": "COVERAGE_AXIS_AND_CANDIDATE_CELL_SEMANTIC_TRIAGE",
+  "originals_downloaded_this_turn": 0,
+  "originals_reparsed_this_turn": 0,
+  "saved_source_evidence": [
+    {
+      "path": "data/audits/R474_C02_15_SAITAMA_96MONTH_2SIZE_SOURCE_CELL_ARCHIVE.json",
+      "blob": "cd6159bddd9a7dafd15e352448640a1768d5ebca"
+    },
+    {
+      "path": "data/provisional/R474_C02_15_SAITAMA_96MONTH_INDUSTRY_SIZE_WORKER_ORIGINAL_CELLS.jsonl",
+      "blob": "b84af70e0063d8d506d5354249118c97e420000b"
+    },
+    {
+      "path": "data/audits/JPSRE_C02_15_2017_2024_96_MONTH_LOCAL_OFFICIAL_ARCHIVE_20261214.json",
+      "blob": "7a7e6663ff5e33282246790c7f9db56d4459fd7c"
+    },
+    {
+      "path": "data/audits/JPSRE_C02_15_R474_2019_2024_72_XLSX_BULK_PARSE_20261214.json",
+      "blob": "b06305c5bb29ba046e406d740afa9a34166826ee"
+    },
+    {
+      "path": "data/audits/R469_C02_15_NATIONAL_REGIONAL_MLS_PUBLICATION_SCOPE_GATE.json"
+    },
+    {
+      "path": "data/audits/R473_C02_15_SAITAMA_2024DEC_INDEPENDENT_PREF_MLS_XLSX_TABLE_QA.json"
+    }
+  ],
+  "national_lfs_as_issued": {
+    "periods": 96,
+    "original_pdfs": 96,
+    "source_qa_accepted_cells": 288,
+    "axis": [
+      "national",
+      "month",
+      "15+ employed persons total sex",
+      "total industry/manufacturing/accommodation_food"
+    ],
+    "source_qa": "BOUNDED_PASS",
+    "not_equal_to": "Monthly Labour Survey regular workers and establishment estimates"
+  },
+  "regional_mhlw_mls": {
+    "archived_months": 96,
+    "expected_months": 96,
+    "month_index_unique": 96,
+    "workbooks": 96,
+    "formats": {
+      "xls": 24,
+      "xlsx": 72
+    },
+    "parser_previous": {
+      "xlsx_parsed": 71,
+      "xlsx_total": 72,
+      "xlsx_failed_months": [
+        "2024-11"
+      ],
+      "legacy_xls_parser": "historically unavailable; new runtime BIFF_WASM UNKNOWN"
+    },
+    "saved_headline_axis": [
+      "47-prefecture-labelled rows in inspected month workbooks",
+      "2 establishment size bands (5+/30+)",
+      "two industry table selections (surveyed industry total/manufacturing)"
+    ],
+    "not_proven": [
+      "all 96 months x 47 prefectures x 4 tables independent numeric-original audit",
+      "full industry by prefecture",
+      "employment type",
+      "sex and age combinations",
+      "benchmark-equivalent vintages"
+    ],
+    "research_status": "HOLD"
+  },
+  "saitama_prefectural_mls": {
+    "month_scope": "2017-01..2024-12",
+    "source_workbooks": 192,
+    "size_bands": [
+      "5 employees or more",
+      "30 employees or more"
+    ],
+    "workbook_original_paths_verified_by_git_tree": 192,
+    "git_tree_sizes_verified": 192,
+    "candidate_data": {
+      "months": 96,
+      "months_unique": 96,
+      "month_size_units": 192,
+      "original_candidate_cells": 3954,
+      "unique_coordinates": 3954,
+      "duplicate_coordinates": 0,
+      "source_reference_mismatches": 0,
+      "observed_industries": [
+        "サービス業(他に分類されないもの)",
+        "不動産業,物品賃貸業",
+        "医療,福祉",
+        "卸売業,小売業",
+        "学術研究,専門・技術サービス業",
+        "宿泊業,飲食サービス業",
+        "建設業",
+        "情報通信業",
+        "教育,学習支援業",
+        "生活関連サービス業,娯楽業",
+        "製造業",
+        "複合サービス事業",
+        "調査産業計",
+        "運輸業,郵便業",
+        "金融業,保険業",
+        "鉱業,採石業,砂利採取業",
+        "電気・ガス・熱供給・水道業"
+      ],
+      "industry_labels_count": 17,
+      "industry_cells": 3264,
+      "nondata_note_rows": 690,
+      "value_classes": {
+        "INDUSTRY": {
+          "NUMERIC": 3166,
+          "ORIGINAL_MARKER": 98
+        },
+        "NON_DATA_NOTE": {
+          "BLANK": 690
+        }
+      },
+      "original_marker_literals": {
+        "X": 2,
+        "ｘ": 94,
+        "×": 2
+      },
+      "every_month_size_has_17_industries": true,
+      "candidate_by_year": {
+        "2017": {
+          "data": 408,
+          "note": 72
+        },
+        "2018": {
+          "data": 408,
+          "note": 72
+        },
+        "2019": {
+          "data": 408,
+          "note": 72
+        },
+        "2020": {
+          "data": 408,
+          "note": 90
+        },
+        "2021": {
+          "data": 408,
+          "note": 96
+        },
+        "2022": {
+          "data": 408,
+          "note": 96
+        },
+        "2023": {
+          "data": 408,
+          "note": 96
+        },
+        "2024": {
+          "data": 408,
+          "note": 96
+        }
+      },
+      "source_workbook_sizes": {
+        "5": 96,
+        "30": 96
+      }
+    },
+    "description": "17 published industry and survey-industry-total label rows for each of 192 month×size original workbooks; 690 additional blank note lines must not be counted as employment data.",
+    "statistic_original_heading": "推計常用労働者数",
+    "original_marker_semantics": "preserve literal 98 markers, not zeros; 690 non-data notes excluded from 3264 industry candidate cells.",
+    "source_original_numeric_qa": "NOT_INDEPENDENTLY_RECHECKED_FROM_ORIGINAL_WORKBOOK_BYTES_IN_THIS_TURN",
+    "note": "Original candidate archived row classification and source SHA/URL referential checks only; 192 Git tree sizes and paths do not independently prove 192 byte hashes."
+  },
+  "dataset_scope_matrix": [
+    {
+      "dataset": "Labour Force Survey (households/persons)",
+      "geography": "national",
+      "month": "96/96",
+      "industry": "3 published categories",
+      "establishment_size": "not corresponding axis",
+      "employment_form": "not established by accepted 288 cells",
+      "sex_age": "total sex, 15+ only",
+      "S": "PASS BOUNDED",
+      "C": "PARTIAL_ACQUISITION"
+    },
+    {
+      "dataset": "MHLW MLS 47-prefecture summary",
+      "geography": "47 labels sampled",
+      "month": "96/96 owner originals archived",
+      "industry": "total/manufacturing (4 selected tables)",
+      "establishment_size": "5+,30+",
+      "employment_form": "not available from four summary sheets",
+      "sex_age": "not available from four summary sheets",
+      "S": "HOLD for full study scope",
+      "C": "PARTIAL_ACQUISITION"
+    },
+    {
+      "dataset": "Saitama monthly original industry XLS/XLSX",
+      "geography": "Saitama only",
+      "month": "96/96 months",
+      "industry": "16 major industries + overall total (17 labeled rows per month-size)",
+      "establishment_size": "5+,30+",
+      "employment_form": "not proved",
+      "sex_age": "not proved",
+      "S": "HOLD on full original cell independent check",
+      "C": "PARTIAL_ACQUISITION"
+    }
+  ],
+  "explicit_gaps": [
+    "46 other prefectures' full industry-by-size original workbook sets not established in this local Saitama 192-workbook collection.",
+    "The MHLW 96-month four-table compilation offers only surveyed-industry-total and manufacturing, not all detailed industrial intersections.",
+    "Employment type, sex, age joint availability and suppression/publication exceptions are unproven in these source archives; do not infer nonpublication generally.",
+    "Nationwide person-based employment counts cannot be merged with establishment-survey estimates as one variable.",
+    "2017–2024 benchmark changes and original publication vintage require a dedicated harmonization/crosswalk review."
+  ],
+  "qa": {
+    "S": "PASS 96PDF/288 published national values unchanged, other collections remain bounded HOLD",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "legacy": "HOLD",
+    "formal_adoption": "NOT_ADOPTED",
+    "new_s_pass_items": 0
+  },
+  "next": [
+    "For R474 Saitama 3264 industry-cell candidates, independently read selected saved workbook bytes and audit actual source cell literals before source QA.",
+    "Resolve 2017-18 XLS and 2024-11 XLSX parser regressions in JPSRE with approved bounded tests; new deployment is not assumed available from capability CONFIGURED.",
+    "Define precise missing prefecture×industry×size×employment-form requirements with official publication index, distinguish not-acquired from not-published.",
+    "Preserve historical as-issued 288 national cell vintage and defer all research integration and causal analysis."
+  ]
+}
