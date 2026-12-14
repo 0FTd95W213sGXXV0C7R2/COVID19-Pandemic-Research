@@ -3563,3 +3563,7 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 ### 2026-12-15T08:15:55.121+09:00／X01-5：原本初回保存コミットから取得来歴を追加検証
 - [取得来歴監査](../data/audits/CHATGPT_X01_5_SOURCE_ACQUISITION_PROVENANCE_GATE_20261215.json)。原著補足PDFの初回GitHub保存 `bb23d2f7dd96b761de4cd4c21a3386563a70e2fd` は2026-12-15 04:33:21 JST、既存監査区間04:32:03～04:33:16.446 JST。総務省2014年地域物価PDFの初回保存 `72573d76ba3c458281b68956b9431cbeaf382158` は05:03:02 JST、監査区間05:01:39～05:02:57.071 JST。コミット時刻は**実HTTP取得時刻ではない**ので置換しない。
 - 原本2件SHA完全一致と47県公表値再現47/47は[前回独立監査](../data/audits/CHATGPT_X01_5_2014_INCOME_ORIGINAL_BYTES_AND_47_REPLAY_BOUNDED_SOURCE_20261215.json)を再利用。JPSRE v20原本索引のURL検索は部分カバレッジのため一致なしを不存在の証明にしない。原著配布元のHTTP取得日時・e-Statの公式HTTP原応答バイトは未検証。**X01-5 S-HOLD**、正式S-PASS92/HOLD17、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZEDを維持。新規取得なし、次は保存済み実HTTP取得ログを調べる。
+
+
+### 2026-12-15T08:16:51.667+09:00／X01-5 公表年月限定探索
+[監査](../data/audits/CHATGPT_X01_5_PRE202103_CATALOG_20261215.json)：2021年2月以前の所得・地域物価候補カタログ検索。原著方法の所得定義確認、版未確定、S-HOLD維持。
