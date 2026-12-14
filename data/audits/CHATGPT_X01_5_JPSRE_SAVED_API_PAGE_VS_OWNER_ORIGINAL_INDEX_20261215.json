@@ -1,0 +1,77 @@
+{
+  "audit_id": "CHATGPT_X01_5_JPSRE_SAVED_API_PAGE_VS_OWNER_ORIGINAL_INDEX_20261215",
+  "recorded_at_jst": "2026-12-15T08:25:27.023+09:00",
+  "item_id": "X01-5",
+  "source_table": "0003121607",
+  "official_url": "https://www.e-stat.go.jp/dbview?sid=0003121607",
+  "old_audit": "data/audits/CHATGPT_X01_5_ESTAT_2014_47_OFFICIAL_API_COLLECTION_COMPLETION_20261215.json",
+  "objectives": [
+    "Investigate whether previously archived API job page is an indexed owner original eligible for independent authenticated raw-byte transfer.",
+    "Do not re-download the original official source or repeatedly verify 47 unchanged numeric cells."
+  ],
+  "jpsre": {
+    "jobId": "4279dcccc578ac982d61c0d02d1b065f8ae1074fc5d8eb048dedd4325ab609f8",
+    "jobState": "COMPLETE",
+    "jobRevision": 2,
+    "reportedTotal": 47,
+    "verifiedPages": 1,
+    "verifiedRows": 47,
+    "liveSourceMode": true,
+    "archivedPageSha256": "0b6bc7ea7f92875ed5dba145327821c42b0df815f042b2d0d43bdb02c1b66798",
+    "sourceByteTransferSupportedForOwnerOriginals": "AVAILABLE",
+    "originalIndexSearch": {
+      "filters": [
+        "jobId",
+        "originalSha256"
+      ],
+      "allPagesScanned": true,
+      "offsetsScanned": [
+        0,
+        32,
+        64,
+        96,
+        128,
+        160,
+        192,
+        224,
+        256,
+        288,
+        320,
+        352,
+        384
+      ],
+      "perApiScanBatch": 32,
+      "finalOffset": 384,
+      "exactMatches": 0,
+      "indexedScanComplete": true,
+      "coverageComplete": true,
+      "definedIndexCoverage": "REGISTERED_OWNER_ORIGINALS_ONLY",
+      "conclusion": "No record matching either the job ID or page digest within the owner originals index scanned. This does not establish absence of the page in JPSRE's separate persisted statistical acquisition job storage."
+    },
+    "sourceOriginalDigestUnproven": true,
+    "rawOfficialHttpByteTransferPerformed": false,
+    "actualOfficialGetStatsDataHttpFetchedAtJST": null
+  },
+  "verification": {
+    "sourceReDownloadCount": 0,
+    "source47ValueComparisonFromPreviousAudit": "47/47, zero mismatches; not recomputed in this turn",
+    "noNewBytesArchivedToGithub": true,
+    "queryOriginalJobPageResponseStillAvailable": true
+  },
+  "qa": {
+    "sourceBefore": "HOLD",
+    "sourceAfter": "HOLD",
+    "officialPass": 92,
+    "officialHold": 17,
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "reason": "JPSRE statistical collection API exposes archived page values and page digest but no original HTTP response bytes or original acquisition time, and the indexed owner-original transfer API did not find a corresponding indexed file. Cannot independently SHA-check official HTTP bytes or infer original published-vintage acquisition from a page digest."
+  },
+  "nextActions": [
+    "Avoid new acquisition of same 47 source values; original job COMPLETE and archived page readback verified.",
+    "Ask JPSRE maintainers to expose an authenticated raw bytes transfer or hash attestation for an existing statistical_collection job ID and page, with source HTTP acquisition UTC/JST, source URL, actual raw HTTP response SHA-256 and content bytes, without refetch.",
+    "Use original archival logs only for historic article supplement acquisition time, which remains unverified.",
+    "Only after independent raw byte SHA verification and precise source-vintage checks reconsider bounded S-PASS."
+  ]
+}
