@@ -2244,3 +2244,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 
 ### 2026-12-15T08:34:13.543+09:00／C03-13 未受給分母探索
 [監査](../data/audits/CHATGPT_C03_13_UNMET_SUPPORT_DENOMINATOR_SEARCH_20261215.json)：代表事例・重複対象者群は適格者分母に使用不可。既存相談実績再取得なし。S-HOLD、分析なし。
+
+
+### 2026-12-15T08:37:59.222+09:00／X01-5 PR #62の隔離実行試験・原バイト表現境界の監査
+- JPSRE [Draft PR #62](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/62) にて原応答保存バイトの属性を `FETCH_EXPOSED_RESPONSE_BODY` と明示。Fetchの自動デコード後バイト列の可能性があり、HTTPワイヤ上の転送バイト列と同一とは証明しない。実HTTP取得日時と要求URLは引き続き不明。
+- Node.js v22.16.0でPRの読み戻しメソッドを外部依存模擬の隔離環境に転記して実行した9ケースは**9 PASS/0 FAIL**（独立SHA、分割連結、境界、所有者拒否、未完了拒否、欠落・破損・範囲外コード・末尾拒否）。**JPSRE本体全回帰・実OAuth・実保存ストレージ試験ではない**。さらにPRにcheckpoint順序改ざん拒否ケースを追加したが、この追加ケースは本番相当の統合実行未済。GitHub取得した差分4ファイルは構文検査4/4。
+- [GitHub Actions run 49420359832](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/49420359832) は開始前失敗、step空、ジョブログ404。対処は[JPSRE Issue #22](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/22)。再試行なし。Vercel同PRコミット/ブランチのPreview配備0。本番配備は `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ`（`9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c`）で不変。
+- [X01-5監査JSON](../data/audits/CHATGPT_X01_5_JPSRE_STAT_ORIGINAL_READBACK_CANDIDATE_20261215.json)を更新し独立読み戻し済み。公式原本の再取得0、正式研究QA昇格0、X01-5=S-HOLD・S-PASS92/HOLD17不変。次工程：Node全回帰と保護Previewでowner別認可確認→既存ジョブ原バイト全chunk検証→当時の取得日時・原著データ版の証拠。
