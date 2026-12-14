@@ -1,0 +1,69 @@
+{
+  "schema": "C02_6_METHODS_QA_OFFICIAL_NOTES_V1",
+  "recorded_at_jst": "2026-12-14T21:38:36.359+09:00",
+  "item": "C02-6",
+  "evidence_type": "Official method source audit and implications for prior independent source and e-Stat cross-table comparisons",
+  "official_explanation_sources": [
+    {
+      "url": "https://www.stat.go.jp/data/roudou/qa-1.html",
+      "section": "E-1",
+      "facts": [
+        "Basic labour force survey uses approximately 40,000 households and detailed survey approximately 10,000 households.",
+        "The basic survey includes residents in institutional areas such as penal/military facilities that are excluded by detailed survey.",
+        "Therefore annual average employee counts can differ between basic and detailed tabulations even when labelled similarly.",
+        "Official usage guidance prefers basic tabulation for usual employment totals and detailed tabulation for reasons for choosing nonregular employment, previous employment, etc."
+      ]
+    },
+    {
+      "url": "https://www.stat.go.jp/data/roudou/benchpop/change.html",
+      "section": "2022 benchmark population switch",
+      "facts": [
+        "Basic switched to 2020 Census benchmark starting January 2022 results (released March 4); detailed switched starting January-March 2022 results (released May 13).",
+        "Following the switch, later publications' historical numbers were retrospectively adjusted or interpolated using the new population benchmark.",
+        "Retrospective annual and quarterly datasets are published separately. The first-pass as-published database figures cannot be interchanged without evidence."
+      ]
+    },
+    {
+      "url": "https://www.stat.go.jp/data/roudou/sokuhou/nen/dt/",
+      "section": "2025 annual overview",
+      "facts": [
+        "Results were released Feb 13 2026; the detailed overview PDF was posted March 31 2026."
+      ]
+    },
+    {
+      "url": "https://www.stat.go.jp/data/roudou/sokuhou/nen/dt/pdf/gaiyou.pdf",
+      "section": "PDF printed page2 Table II-2",
+      "facts": [
+        "2025 overview provides 2017–2024 national nonregular totals by sex, as transcribed in prior official PDF audit."
+      ]
+    },
+    {
+      "url": "https://www.stat.go.jp/data/roudou/sokuhou/nen/ft/pdf/index1.pdf",
+      "section": "PDF printed page8 Table6-1 (PDF page14)",
+      "facts": [
+        "2022 basic survey overview publishes historical nonregular employees totals for 2017–2022. The published version is not interchangeable with 2025 overview or detailed e-Stat as-published table."
+      ]
+    }
+  ],
+  "specific_discrepancies": {
+    "e_stat_basic_vs_detailed_2017_2024_by_sex": "24 matched coordinate pairs; 15 exact, 9 unequal across 2018–2021 (2017 and 2022–2024 all match).",
+    "official_2025_detailed_pdf_vs_detailed_e_stat_by_sex": "24 compared coordinates; 13 exact, 11 differ, within 2017–2021; 2022–2024 all exact.",
+    "same_basic_e_stat_nonexecutive_vs_regular_plus_nonregular": "24/24 within ±1 ten-thousand-person units; 15 exact.",
+    "why_differences_cannot_be_naively_interpreted": "Two separately established mechanisms (sample/coverage differences, benchmark vintages) affect comparisons. Do not allocate any individual discrepant cell's cause to one mechanism without a source-specific publication note."
+  },
+  "audit_links": [
+    "data/audits/CHATGPT_C02_6_ANNUAL_QUARTERLY_NONREGULAR_2017_2024_20261214.json",
+    "data/audits/CHATGPT_C02_6_2025_PDF_API_2017_2024_24_CELL_VINTAGE_DIFF_20261214.json",
+    "data/audits/CHATGPT_C02_6_ESTAT_BASIC_DETAILED_DENOMINATOR_72_24_CHECK_20261214.json"
+  ],
+  "assessment": {
+    "source_QA": "HOLD",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "cross_survey_causality": "NOT_INFERRED",
+    "version_reconciliation": "NOT_PROVEN",
+    "originals_downloaded_this_turn": 0
+  },
+  "next": "For population-wide nonregular count/rate use same-version BASIC numerator, BASIC regular/nonexecutive denominator; for reasons use DETAILED reason-specific series with matching detailed base, explicitly qualified. Fix publication vintage before research series joining. No final rate calculations or QA promotion in this audit."
+}
