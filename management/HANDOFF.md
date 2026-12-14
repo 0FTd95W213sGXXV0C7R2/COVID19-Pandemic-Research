@@ -3588,3 +3588,7 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - JPSRE XLSX解析は XLSX_XML_LIMIT（WORKSHEET、cells=60001、非再試行）で停止した。原本破損の根拠ではない。地域コード・原値独立抽出、JIS X 0402との2020時点照合は未実施。[固定監査](../data/audits/CHATGPT_X01_1_2020_OFFICIAL_CENSUS_XLSX_ARCHIVE_PARSER_LIMIT_20261215.json)を参照。
 - 正式台帳に原本URL・SHA・取得JST・バイナリGitHub保存先を記録。新規S-PASS 0、全体S-PASS92/S-HOLD17、旧20/89維持、X01-1の48地域限定S-PASSを拡張しない。C PARTIAL_ACQUISITION、I NOT_ASSESSED、A NOT_AUTHORIZED。
 - 次は保存したXLSX原本を大規模シート対応の独立解析経路で読み、市区町村コード・名称を抽出して[既存1965コード照合表](../data/provisional/X01_1_2020_CENSUS_TWO_API_1965_AREA_CODE_HIERARCHY_CROSSWALK_20261215.jsonl)と比較し、独立した2020時点JIS原表を追加する。JPSREの非対応パーサを繰り返し実行しない。
+
+
+### 2026-12-15T08:19:50.640+09:00／X01-5 候補所得・物価原本取得
+[監査](../data/audits/CHATGPT_X01_5_INCOME48_PRICE2019_20261215.json)：所得48件、2019物価PDF取得応答保存。原著同一性未確定、S-HOLD。
