@@ -3417,3 +3417,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 ### X01-13 糖尿病2019年原本300/300・S限定PASS（2026-12-15T01:45:09.284+09:00）
 - [認定監査](../data/audits/CHATGPT_X01_13_2019_DIABETES_300_XLSX_API_BOUNDED_S_PASS_20261215.json)、[全300座標](../data/provisional/X01_13_2019_DIABETES_300_XLSX_ESTAT_CROSSWALK_20261215.jsonl)、[2019公式XLSX](../data/raw/research/x01_13_diabetes_2019/53.xlsx)（SHA `bce3cb38f98bc3e3c80b45ea92f7874313e67d7dbe8ceef0ba9c09bd53a7473d`）参照。JPSRE owner原本readback、1シートExcel解析、e-Stat API `0003224456`全300座標・独立形式全一致済み。2019公表S=PASSのみ。2024[XLSX](../data/raw/research/x01_13_diabetes_2024/36.xlsx)保管済みだがパーサ`CUSTOM_XML_ITEM` PIで全ブック解析拒否、原値独立照合未了＝その版S-HOLD。
 - 最新正式109件 S-PASS **85/109**（84から+1）、S-HOLD24。X01-13 C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED。旧七条件20/109不変。次回2024版の安全なXML抽出又は隔離PIパーサ修正と別出版原値比較、2017-24複数基礎疾患の定義統合/出典を扱う。2019年300原セルは再取得・再照合しない。
+
+
+## H02-11 bounded S-PASS extension — 2026-12-15T01:47:44.648+09:00
+- Formal ledger commit: `0ca4b68d5d6ff8bb380fa70ef79194959029180d` (exact readback verified).
+- 1080 → 4983 source coordinates; +3903 FY2020 occupation/industry/region. Existing evidence reused; no new acquisition. 315 repeated aggregates and 48 cross-item overlaps are not independent observations.
+- S remains PASS; C/I/A and legacy statuses unchanged. No additional item PASS counted.
+- [Formal register](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json).
