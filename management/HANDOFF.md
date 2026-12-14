@@ -3721,3 +3721,11 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - QA専用ブランチ `qa/x01-5-stat-native-tests-20261215` に同じソースとテストを保存し、Vercel Preview `dpl_7VrfW4vctbKJEEeceTk8zqWzBDRv` でNode22.24.0により3系統35試験を実際に実行し **35 PASS／0 FAIL／skip0**、ビルド・Preview READY。新テストはデータ取得OFF、正しい所有者の保存原本のみ読戻し可、所有者相違拒否、不正認証拒否、新規再取得0を検証。
 - Vercel Previewにはジョブ所有者の統計機能・読戻し独立フラグ設定が存在しない（環境キーのみ非復号で確認）。従ってPreviewビルドPASSだけでは実保存済みX01-5原本の当時のバイト・取得日時を証明しない。設定変更・秘密情報の移動は実施していない。本番は `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ` のままでリリースなし。
 - [監査JSON](../data/audits/CHATGPT_X01_5_JPSRE_READONLY_ORIGINAL_SEPARATION_20261215.json) をGitHub保存・読み戻し一致。JPSRE [Issue #61](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/61)も更新。X01-5=S-HOLD、新規S-PASS0、前回確認集計S92／HOLD17は変更なし。残条件は保護Previewの実OAuth・既存保存原本SHAの独立照合・当時の取得日時／原著の版確認。
+
+
+### 2026-12-15T08:47:14.814+09:00／X01-1×H01-2：2020年47都道府県・人口とCOVID感染症分類死亡統計の結合キーQA
+- JPSRE v20既存人口取得ジョブ `0b0f2503329239dbc09d4f3123fa860a64ba14ce81cad373fb9ade0ac0a211db` のCOMPLETE（2頁1964件）を再確認。既存の公式XLSX全1,964原文照合PASSを再利用し、再取得・人口原値再監査0件。人口系列 `0003448299` は2020年10月1日現在・国勢調査常住人口・単位人。
+- 保存済み[2020年新型コロナウイルス感染症分類死亡統計API](../data/raw/research/R502_H01_2_INFECTIOUS_COVID_PREF_MONTH_2020.json)（e-Stat `0003412007`、死因コード `In60300009990000`）を同一GitHub版の人口候補と照合。**都道府県コード・名称47/47一致**。年計＋12か月の47×13=**611/611座標存在**、重複0・欠落0、数値294セル・原文記号 `-` 317セル。原典の注記で `-` は「計数のない場合」。年計と月次値の整合47/47（原典記号は原文のまま保持し、合計検証に限り加法的中立として扱う）。年計 `-` は鳥取県31000・島根県32000。 [47県×年・月別結合候補](../data/provisional/X01_1_H01_2_2020_47PREF_CENSUS_POPULATION_COVID_DEATH_KEYS_20261215.jsonl)と[全座標・定義QA監査](../data/audits/CHATGPT_X01_1_H01_2_2020_PREFECTURE_DEATH_POPULATION_INTEGRATION_GATE_20261215.json)を保存。
+- **Iは用途別`HOLD_FOR_NAMED_USE`**：地域キーの一致は合格だが、国勢調査2020-10-01の一時点人口を年間・月次死亡率の露出人口にする適合性、感染症法分類とICD COVID死因の同一性、居住地集計・報告時点・版差の検証未完了。死亡率・効果推計を計算していない。既存の1,896自治体・行政区リーフは県別死亡統計に同一コードで1対1結合できず、県への階層集約用途は別検証とする。双葉町07546の`-`を0へ暗黙変換しない。
+- **109項目S-PASS92/HOLD17不変、旧七条件20/89不変、C=PARTIAL_ACQUISITION、A=NOT_AUTHORIZED**。本作業は1 named-useの**構造キー照合**であり人口分母・死亡率の正式I-PASS昇格0。原本HTTPバイトの新規独立SHA認証なし、新規API取得0。
+- 次回：死亡統計の地域が住所地か発生地かの公式定義と感染症法・ICD差を固定し、年次平均人口等の具体的な分母適合条件を示して用途別Iを判定。必要なら別のCOVID陽性者数系列も保存原本を優先し、公式版・対象時点・都道府県コードを全件検証する。規格原表JIS X0402独立照合も未完了。
