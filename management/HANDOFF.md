@@ -3307,3 +3307,11 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - 従来の `LOCAL_LANDLOCK / LAUNCHER_MISSING` を記録した同じ保存原本SHA `b423a16054ce4ae3a304f478a531819871b653dd1609218cc4fbf6fb6a551633` を再取得せず、本番 `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ` で1回解析。 `BIFF_WASM` が1シート `A00300`・2,768セル・10分割を保存し、`durableReadbackVerified=true`。
 - 先頭・末尾各8セルを所有者経路で読戻し。原本と解析SHA一致、次offset=8・終端null。空白セルはnull、数値セルを別に保持。能力表示のXLS `UNKNOWN` は本件解析前の状態であり、解析成功と分ける。全件原値・統計意味・他原本の合格ではない。
 - [固定本番の検証証拠](../data/audits/JPSRE_ISSUE52_DOT_C07_9_PRODUCTION_BIFF_ACCEPTANCE_20261215.json)。C07-9実原本に限定して `READY_FOR_VALIDATION`。研究側確認待ち、他担当のC02-15旧XLS再試験は重複させない。原本再取得・配備・研究判定変更なし。
+
+
+## 2026-12-15T01:02:17.190+09:00（研究ChatGPT／P03-9 Nakamoto Table 2 全12ペア・95%CI照合）
+- 直近正式109件新QA S-PASS=81、P03 S-PASS=0/9。Sider Scholarで Nakamotoら(2022) DOI 10.1016/j.cegh.2022.101149、OpenAlex W4302287502 を独立確認。出版社の原著Table 2（印刷3頁）検索テキストから県別DID12比較の推定値・CI・pを全件構造化し、原典内整合12/12・地域重複0を確認。例：千葉–大阪=97.3%［96.2,98.4］、埼玉–大阪=98.1%［97.0,99.1］で別行。
+- 2021-02-28解除側と2021-03-21継続側の人流差を政策解除後21日窓で比較する研究。**2020-05-25宣言解除後の感染抑制効果持続**へ混同しない。表の約97%は感染削減率ではなく、対数人流の出力表示の逆変換詳細も未監査。
+- PDF検索テキストの参照は可能だが原著PDF直接開封・web画面スナップショットはoriginアクセス不可。実PDF原本バイトをGitHubに保存したわけではない。JPSRE v20ホスト許可・所有者索引確認済み、JPSRE原本取得0。S-PASS全体81/109、P03 0/9、P03-9 S HOLD/C HOLD_UNVERIFIED/I NOT_ASSESSED/A NOT_AUTHORIZEDを維持。
+- [再現可能な12行監査](../data/audits/CHATGPT_P03_9_NAKAMOTO_2022_DID_TABLE2_12_PAIR_SOURCE_AUDIT_20261215.json) commit `f0d301364ffbb20397574675373362640c6811b7`、GitHub読戻し一致。
+- **次の作業**：①Nakamoto公式PDFの許可された原バイト取得・SHA-256・読み戻し、②原著補助表と対数変換係数／SE／並行トレンドの直接照合、③2020-05-25解除後の感染アウトカム・因果的減衰／効果持続期間を直接推定する研究の抽出と原本監査。各条件が成立するまでPASS昇格しない。
