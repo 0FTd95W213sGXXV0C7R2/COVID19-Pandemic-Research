@@ -1779,3 +1779,7 @@ JNA No.98 Table 58 five registered CSV rows matched publisher counts, percentage
 - 新規18群の公表「総数－表示病期値合計」は94～1,757件、18群合計差17,548件（ただし差の分類を「病期不明」と認定しない）。既存18群を合わせると2023版36群すべて正の差。2022年版では35群総数一致、両公表版の施設数749/738と cohort の差を維持。
 - 公式PDF原本バイトの独立SHA再検証を今回行っておらず、2023版図5-4の2018年Nと表5-4総数の一部不一致の理由も未確定。JPSRE v20現行PDF parser=DISABLED、owner index 377件をURL走査し当該PDFゼロ。GitHub保存CSVから原典を再取得せず直接照合、**ダウンロード0**。
 - 正式台帳Sは**HOLD継続**、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧七条件HOLD。最新台帳62 S-PASS／47 S-HOLD（今回昇格0）。記録時刻JST 2026-12-15T00:05:58.582+09:00。
+
+
+### 2026-12-15T00:06:48.952+09:00 — G01-16 限定原本QA認定
+G01-16 S=PASS（2023-01-11 ELSI提言PDF全6ページ、要旨7項目のみ）。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧HOLD維持。政府採否・倫理審議過程未確認。正式台帳コミット f6aad9ff67e5a8f81a81ed06862c70854d307231、読戻し一致。認定時点S PASS63/HOLD46。根拠：[版同一性監査](../data/audits/CHATGPT_G01_16_OFFICIAL_VERSION_IDENTITY_20261215.json)。次はG01-4の公式版同一性・本文照合。
