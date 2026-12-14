@@ -4217,27 +4217,29 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-14T22:00:04.500+09:00",
+        "audit_reference": "data/audits/CHATGPT_E00_8_NATIONAL_1095_GITHUB_SOURCE_QAV2_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "保存日次範囲確認済（1,095日）・公的原典全件照合HOLD",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "厚生労働省2023年8月公開固定CSV版の全国ALL累積死亡報告2020-05-09～2023-05-08 1,095値、同系列の日次報告増分1,094値、後方7日単純移動平均1,088値に限定。",
+          "reason": "GitHub公式原本2保存パスの内容が一致し、過去2026-12-08の公式取得記録の200,118B/SHA-256 4dc69ea3…と同じ版を識別。GitHub研究用全国日次に対する独立原値全1,095件一致、増分1,094件と後方7日移動平均1,088件を全件再計算して一致、日付重複欠落ゼロ。SHA-256原本の現ターン独立バイト再計算は未実施で、以前の公式原本ハッシュ監査とGitHub読み戻しに依拠。JPSRE v20は旧MHLWホストを通信前に拒否し所有者原本保存未成立（Issue #56）。",
           "evidence_refs": [
-            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
-            "data/audits/CODEX_P0_16_SCOPE_AND_EVIDENCE_20261211.json"
+            "data/audits/ORIGINAL_SOURCE_BATCH_R144_20261208.json",
+            "data/audits/SOURCE_REUSE_R145_20261208.json",
+            "data/audits/CODEX_P0_E00_8_DEATHS_SAMPLE_20261211.json",
+            "data/audits/CHATGPT_E00_8_NATIONAL_1095_GITHUB_SOURCE_QAV2_20261214.json"
           ]
         },
         "coverage": {
-          "status": "HOLD_UNVERIFIED",
-          "scope": "保存日次範囲確認済（1,095日）・公的原典全件照合HOLD",
-          "reason": "Historical register has an unresolved source-meaning, version, target-population, or time/geography coverage question; insufficient publisher metadata to classify missing scope as legitimately nonpublished.",
-          "study_scope_gap": "死亡報告日と発生日の相違、先頭の基準日、地域と訂正値の全要求範囲。"
+          "status": "PARTIAL_ACQUISITION",
+          "scope": "2020-05-09～2023-05-08全国報告日別累積値1,095件／派生日次増分1,094件／7日移動平均1,088件のみ確認。原本には2023-05-09の追加観測値あり。",
+          "reason": "研究CSVは全国固定報告日系列の部分版。末日追加行、県別観測・欠測と定義、死亡発生日との相違、遡及訂正履歴を未認定。",
+          "study_scope_gap": "2023-05-09追加行、都道府県別データ、死亡日と報告日の乖離、訂正版と地域不明、初日以前を基準とする増分／7日平均、研究分析上の母集団接続。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
           "named_use": null,
-          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+          "reason": "実際の異系列結合・死亡率分母との整合性は検証していない。"
         },
         "analysis": {
           "status": "NOT_AUTHORIZED"
@@ -4249,7 +4251,24 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 2,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "research_scope_gap": "2023-05-09追加行、都道府県別データ、死亡日と報告日の乖離、訂正版と地域不明、初日以前を基準とする増分／7日平均、研究分析上の母集団接続。",
+        "source_versions": [
+          {
+            "url": "https://covid19.mhlw.go.jp/public/opendata/deaths_cumulative_daily.csv",
+            "original_sha256": "4dc69ea34da6bc6ba7874568b7f95560d06d63a4e012d8261f84bdaff00dc7f0",
+            "bytes": 200118,
+            "archive": "data/raw/research/r143/E00-8.csv",
+            "verified_scope": "2020-05-09–2023-05-08 national ALL",
+            "JPSRE_owner_archive": "UNAVAILABLE_HOST_NOT_APPROVED"
+          }
+        ],
+        "evidence_refs": [
+          "data/audits/ORIGINAL_SOURCE_BATCH_R144_20261208.json",
+          "data/audits/SOURCE_REUSE_R145_20261208.json",
+          "data/audits/CODEX_P0_E00_8_DEATHS_SAMPLE_20261211.json",
+          "data/audits/CHATGPT_E00_8_NATIONAL_1095_GITHUB_SOURCE_QAV2_20261214.json"
+        ]
       }
     },
     {
@@ -22561,6 +22580,14 @@
       "A01-1",
       "E00-7"
     ],
-    "latest_decision_type": "E00_7_MHLW_FIXED_CSV_NATIONAL_1095_RAW_ALL_FULL_SAMPLE_SHA_PASS"
+    "latest_decision_type": "E00_7_MHLW_FIXED_CSV_NATIONAL_1095_RAW_ALL_FULL_SAMPLE_SHA_PASS",
+    "last_bounded_update": {
+      "at_jst": "2026-12-14T22:00:04.500+09:00",
+      "item": "E00-8",
+      "source_status": "PASS",
+      "audit": "data/audits/CHATGPT_E00_8_NATIONAL_1095_GITHUB_SOURCE_QAV2_20261214.json",
+      "s_pass": 38,
+      "s_hold": 71
+    }
   }
 }
