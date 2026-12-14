@@ -3144,3 +3144,7 @@ G01-16 S=PASS（2023-01-11 ELSI提言PDF全6ページ、要旨7項目のみ）�
 - [2023全国集計PDF](../data/raw/research/r144/e5c14d371ae9ecc8a458b614178b860c691942ac8fd7fe9ffaf2e7a555380146.pdf) GitHub Base64全読戻し、4,329,879バイト、SHA-256 `e5c14d371ae9ecc8a458b614178b860c691942ac8fd7fe9ffaf2e7a555380146` R144取得時と独立一致（2026-12-15 JST）。PDF形式妥当、既存SHA検証[監査](../data/audits/CHATGPT_A03_6_2023_REPORT_FULL_BINARY_SHA_S_GATE_20261215.json)保存・読戻し済。2023版表5-4の6部位×2018–23年210セルは旧Dot105+当チャット105で原典直接一致。再取得0。
 - **新しく閉じたゲート**：固定2023報告書原本の真正な保存バイトと取得記録SHAの完全一致。旧「2023 PDF原本未検証」は当該版について解消。**残る**：2022報告書の別原本・255候補セル確認、2018年図のNと2023年表5-4の相違と版別患者群区別、表示病期合計の残差分類。固定版表引用から病期不明の実数を推定しない。
 - [正式109項目台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)に今回原本SHAを追記。A03-6全項目S HOLD/C部分/I未査定/A未許可/旧HOLD維持。JPSRE v20 owner転送利用可だがこの報告のPDF parserはDISABLED。次は2022版がGitHub原本にあれば再取得せずバイト独立検証、2022版既存255原表監査の範囲確認。記録JST 2026-12-15T00:09:37.932+09:00。
+
+
+### 2026-12-15T00:09:52.509+09:00 — G01-4 限定原本QA認定
+S=PASS（2020-04-16区域変更文書PDF p.8の判断理由4項目のみ）。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧HOLD維持。根拠研究・閾値・他政策未検証。台帳コミット bf62dd9566b5b64ca492adf702d976da2bfff2f0、認定時点S PASS64/HOLD45。根拠：[監査](../data/audits/CHATGPT_G01_4_FDMA_VERSION_CONTENT_20261215.json)。
