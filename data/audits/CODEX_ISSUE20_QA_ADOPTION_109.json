@@ -4685,7 +4685,8 @@
       ],
       "evidence": [
         "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
-        "data/audits/CODEX_ISSUE20_A01_1_FDMA_COHORT_COLUMN_CORRECTION.json"
+        "data/audits/CODEX_ISSUE20_A01_1_FDMA_COHORT_COLUMN_CORRECTION.json",
+        "data/audits/CHATGPT_A01_1_FDMA_52HQ_WEEKLY_SOURCE_STORAGE_GATE_20261214.json"
       ],
       "source_urls": [
         "https://www.fdma.go.jp/disaster/coronavirus/items/coronavirus_data.xlsx"
@@ -4706,7 +4707,7 @@
           }
         }
       ],
-      "remaining": "今回系列の3/7～3/13週の秋田市は原表空欄。補完せず、欠測理由及び対象消防本部の全期間版を確認。52本部から全消防本部・全都道府県への外挿不可。",
+      "remaining": "保存原本4シート834完全週の印字合計と52本部列の整合、原表空欄1件を確認。JPSRE現所有者原本読戻しは未成立。SHA・公式原表直接照合、対象本部・時点版の確認が必要。S HOLD、C PARTIAL、I/A未許可。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
@@ -4778,22 +4779,23 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-14T21:43:28.435+09:00",
+        "audit_reference": "data/audits/CHATGPT_A01_1_FDMA_52HQ_WEEKLY_SOURCE_STORAGE_GATE_20261214.json",
         "source": {
           "status": "HOLD",
           "scope": "保存週次系列の起終点のみ確認・全取得範囲未確定HOLD",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "reason": "既存GitHub公式XLSX固定原本286,999Bおよび52消防本部×4週次系列の帳票整合監査（計834完全週一致、1件原表空欄）の根拠はあるが、JPSRE v20の現所有者原本索引では原本SHAが全区間検索で未検出、inspect/parseはORIGINAL_UNAVAILABLE。現所有者原本のSHA/来歴読戻し未証明、独立した原値標本・出典版と対象本部の変更履歴も残るため原本S=HOLD。",
           "evidence_refs": [
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
-            "data/audits/CODEX_ISSUE20_A01_1_FDMA_COHORT_COLUMN_CORRECTION.json"
+            "data/audits/CODEX_ISSUE20_A01_1_FDMA_COHORT_COLUMN_CORRECTION.json",
+            "data/audits/CHATGPT_A01_1_FDMA_52HQ_WEEKLY_SOURCE_STORAGE_GATE_20261214.json"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "保存週次系列の起終点のみ確認・全取得範囲未確定HOLD",
+          "scope": "公式保存Excel上52対象消防本部、4系列、835週次列（完全数値週834）、43,419数値セル＋原表空欄1。全国全消防本部を代表しない。",
           "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "今回系列の3/7～3/13週の秋田市は原表空欄。補完せず、欠測理由及び対象消防本部の全期間版を確認。52本部から全消防本部・全都道府県への外挿不可。"
+          "study_scope_gap": "消防本部の報告対象・参加変更、各週原典公表版、秋田市3/7～3/13の1空欄を未補完。全消防本部/全国47都道府県母集団への外挿禁止。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
@@ -4810,7 +4812,11 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 2,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "evidence_refs": [
+          "data/audits/CHATGPT_A01_1_FDMA_52HQ_WEEKLY_SOURCE_STORAGE_GATE_20261214.json"
+        ],
+        "research_scope_gap": "消防本部の報告対象・参加変更、各週原典公表版、秋田市3/7～3/13の1空欄を未補完。全消防本部/全国47都道府県母集団への外挿禁止。"
       }
     },
     {
