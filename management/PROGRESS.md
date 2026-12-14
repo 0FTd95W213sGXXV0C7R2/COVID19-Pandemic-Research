@@ -1619,3 +1619,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - H04-9：2024年9月の「令和6年社会福祉施設等調査」第32表－1～4と第43表の**全国・7サービス利用実人員**が7/7全数一致。e-Stat別公表CSV原本、JPSRE v20所有者保存・原本/来歴SHA読戻し・公式原表座標の比較で検証。
 - 範囲はこの7値のみ。内訳和との小差異7行、2011～2024年長期・2018～2024年地域・他サービス、個人重複除去は未認定。C PARTIAL、I未査定、A未許可。資料内の小差異を補完・修正しない。
 - [監査JSON](../data/audits/CHATGPT_H04_9_2024_NATIONAL_SEVEN_USER_COUNTS_CROSS_TABLE_BOUNDED_S_PASS_20261214.json)（bd02340edf2318b86e3bcf693e4be9a7527373f5）／[QA正本](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)（f11cc1441556a9508c1e1d7ba2974fcee6195e6c）／[HANDOFF](HANDOFF.md)。作業競合回避のため更新直前のQA正本を読み直して原子的なSHA一致更新を実施。
+
+
+### 2026-12-14T22:50:21.326+09:00／H02-8・全国孤独感2021〜2025年75原値限定S-PASS
+- 内閣府公式PDF第8回有識者会議資料1-1（2026年4月16日）をブラウザーのPDFページ画像と原文で直接確認し、GitHub保存原本935,881Bの独立SHA256完全一致を確認。2021～2025年、各年有効回答者数5＋全国直接質問6区分割合30＋年齢別『しばしばある・常にある』割合40の計**75/75**を保存研究CSVと完全照合、不一致/欠落/重複0。小数丸めによる表示百分率和99.9～100.1%は改変しない。
+- **H02-8の新S-PASSは75固定値限定**。他の年齢別回答区分、標本母数、UCLA尺度、重み付け、地域/性別、因果効果は認定せず、C PARTIAL、I未査定、A未許可。JPSRE v20の年別XLSX解析/保管障害とowner PDF検証障害も未修復として保持。
+- 109件正式台帳更新時の新S集計は**PASS47/HOLD62**（直前46/63＋今回1、並行別チャットの昇格を保持）、旧7条件変更なし。[原本SHA・75原値の監査JSON](../data/audits/CHATGPT_H02_8_NATIONAL_2021_2025_75_OFFICIAL_PDF_BOUNDED_S_PASS_20261214.json)、[QA正本](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)、[引継ぎ](HANDOFF.md)。更新コミット `52a250bad41c9ee428b7979dbd4592ac9d51118b`。
