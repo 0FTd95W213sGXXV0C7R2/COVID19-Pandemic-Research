@@ -1,0 +1,70 @@
+{
+  "audit_id": "P03_10_MHLW_ORIGINAL_RECOVERY_SECONDARY_STORAGE_GATE_20261215",
+  "recorded_at_jst": "2026-12-15T01:22:00+09:00",
+  "operator": "ChatGPT research",
+  "parent_audit": "data/audits/CHATGPT_P03_9_47_PREF_STAGGERED_LIFT_RAW_ARTIFACT_GATE_20261215.json",
+  "policy": "management/POLICY.md",
+  "branch": "research/acquisition-qa-r142",
+  "observations": {
+    "repo_national_csv": "MASTER_01_Epidemiology/data/01_New_cases/national_new_cases_daily_20200116_20230508.csv",
+    "repo_national_csv_blob_sha": "013a4d25a456eacac3a26e0058c3780135bb3ef1",
+    "national_readme": "MASTER_01_Epidemiology/data/01_New_cases/README.md",
+    "repo_readme_reported_1209_dates": 1209,
+    "repo_readme_reports_daily_ALL_sum_matches": 1209,
+    "original_csv_url": "https://covid19.mhlw.go.jp/public/opendata/newly_confirmed_cases_daily.csv",
+    "expected_original_sha256": "6493df56c3b46ee15bae36e69de1c176562e8535efd95b0aa15452d61e6ad9d7",
+    "reported_artifact_id_or_run": 44047413844,
+    "artifact_retention_days": 14,
+    "artifact_expired_per_previous_audit": true,
+    "github_search_code_results": 0,
+    "github_repo_new_cases_directory_contains_only_national_derived_series": true,
+    "jpsre_saved_exact_sha_search_scanned_offsets": [
+      0,
+      32,
+      64
+    ],
+    "jpsre_saved_search_scanned_records_per_offset": 32,
+    "jpsre_saved_exact_sha_matches": 0,
+    "jpsre_saved_search_complete": false,
+    "jpsre_owner_recovery_listing_available": true,
+    "jpsre_mhlw_configured_host": "www.mhlw.go.jp",
+    "required_csv_host": "covid19.mhlw.go.jp",
+    "required_host_allowlisted": false,
+    "download_attempted": false,
+    "original_bytes_recovered": false,
+    "independent_sha_recalculated": false
+  },
+  "inference_limits": [
+    "Zero matches in partial index is not proof of absent original elsewhere.",
+    "Reported 1209/1209 ALL sum reconciliation is historic evidence, not a new independent check.",
+    "The existing nationwide-only CSV cannot be inverted to derive unique prefecture-level observations.",
+    "Source host permission must not be bypassed.",
+    "Lifting decision date does not guarantee effective midnight; reporting-date cases cannot identify causal impacts."
+  ],
+  "acceptance_gate": {
+    "required": [
+      "Recover authentic original dated MHLW CSV with Date and all 47 prefectures and ALL in a permitted path",
+      "Record source URL, actual acquisition time JST, raw byte SHA256, durable storage location and authenticated readback",
+      "Recompute SHA256 independently and compare with original record; if different treat as new revision and examine definitions",
+      "Validate full date keys, 47 unique named region columns, missing markers, all Daily ALL equals sum across prefectures with published semantics",
+      "Cross-check exact applicable time window and provenance of policy lifting decisions",
+      "Only after full QA, construct 39/3/5 cohort event alignment and descriptive windows"
+    ],
+    "status": "HOLD"
+  },
+  "qa": {
+    "P03_9": {
+      "S": "HOLD",
+      "C": "HOLD_UNVERIFIED",
+      "I": "NOT_ASSESSED",
+      "A": "NOT_AUTHORIZED"
+    },
+    "overall_S_PASS_before": 82,
+    "overall_S_PASS_after": 82,
+    "overall_total": 109,
+    "P03_S_PASS_before": 0,
+    "P03_S_PASS_after": 0,
+    "new_PASS": 0
+  },
+  "next_action": "Find a legitimately available durable source snapshot (repository history, other authenticated backups, or an officially permitted endpoint). Do not promote derived nationwide CSV to original, or calculate prefecture cohort outcomes without original data."
+}
