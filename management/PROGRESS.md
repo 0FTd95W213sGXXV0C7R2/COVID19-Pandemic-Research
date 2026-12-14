@@ -1452,3 +1452,7 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - JPSRE v20でe-Stat表0003412077（人口動態統計・厚労省）の公式メタデータを2026-12-14 19:09:54 JST照会。2024確定数の分類軸：死因150、年齢28、性別3、月13、地域71、年軸11、単位「人」。
 - 既存R530の2017–2024、5大死因、47都道府県、男女別、月次・年次サブセットにおける48,880行、3,760年次照合・3,760月次照合・24,440性別合計照合、異常0を再確認。既存公式原本台帳のH01-2関連577行を再集計。原本全セル独立再監査や全研究軸確認は実施していない。
 - [新規監査台帳](../data/audits/CHATGPT_JPSRE_V20_H01_2_SOURCE_METADATA_GATE_20261214.json)保存。S=HOLD、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。正式新QA S PASS29/HOLD80、旧QA PASS20/HOLD89を維持。既存原本再取得なし、独自統計分析なし。
+
+
+### 2026-12-14T19:12:00+09:00／A02-14限定S-PASS・新QA累計30/109
+- A02-14原著2件（21か国PRSと日本在住ベトナム人）の保存出版社HTML直接引用の限定的S-PASSを認定。検証証拠： [CHATGPT_QA_V2_A02_14_PUBLISHER_DIRECT_CITATION_20261214.json](../data/audits/CHATGPT_QA_V2_A02_14_PUBLISHER_DIRECT_CITATION_20261214.json)。正式台帳へ反映、読み戻し済み。新S PASS30/HOLD79。旧QA PASS20/HOLD89、C PARTIAL、I/A未変更。分析なし・原本再取得なし。H01-12のWHO保存原本はJPSRE Excelサイズ制限により同経路の直接解析不可、HOLD維持。
