@@ -1440,3 +1440,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - P01-6/7/10/20/22/23：Dot既存の国指定177区間確認、地方初期15・移行16件の証拠を再利用。全原典の独立原本SHAと自治体・時間・法的例外の完全性は未確証につき、全6項目S=HOLDを維持。 [6項目監査](../data/audits/JPSRE_QA_V2_P01_SIX_POLICY_ITEMS_EVIDENCE_GATE_20261214.json)。
 - [正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)へC02-15および政策6項目のQA v2最新証拠を登録。 [HOLD83同期記録](../data/audits/JPSRE_QA_V2_HOLD83_LIVE_SYNC_20261214.json)は正式優先キューと照合済み。新規S PASS昇格0、原本再取得0、統計分析0、I/A許可変更0。
 - 次工程：最優先11件の具体的原典バイトSHA／版／引用座標／既存独立原値標本を突合して、公式公表版に限定したS昇格のみ実施。Cの公表不足・未取得は別ゲートに残す。
+
+
+### 2026-12-14T19:03:08+09:00／QA v2：東京都政策3項目の公式一次HTML原本QA限定PASS
+- P01-10（東京都の確認済み2021/2022時短公表値・通知）、P01-22（同政府公表資料の法条／命令説明）、P01-23（東京都2022年1月21日～2月13日の制度例外Q&A）を**当該東京都の保存済み公式HTMLに限ってS=PASS**に再認定。前回S PASS26/HOLD83→**PASS29/HOLD80**。他府県・他年度、制定法の歴史的全文適合、実施遵守・政策効果は認定外。全3項目C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZEDは維持。[東京都公式HTML3原本の共通S-QA監査](../data/audits/CHATGPT_QA_V2_P01_10_22_23_TOKYO_SOURCED_HTML_REUSE_20261214.json)。
+- 原典3件は既存東京アーカイブ2026-12-08取得（HTML 4,286B SHA-256 54a71bce63ea4ac57106a2ea348bd3b52a79169d4f3616218962bac104b90681／488,424B 39baa0ecf69bf06b6a6c21c8f32abfe22049bf452902fc97e29c44cc4cf7fa83／47,255B 3937c2f4884f7ebce5ec77b3e00d156c7be34b0f136672f09e9e6e0bd6db24f7）、原本SHA・読戻し監査を再利用。公式公表文の直接引用・該当箇所照合にArticle 4.3の特例を適用。今回原本再取得0、再ハッシュ0、統計分析なし。
+- 残HOLD80件：C部分69／未確認11。P1=8、P2=48、P3=24、次は既存原本監査の豊富なP01-20、H01-12、H01-2等と保存済み旧XLS解析Issue #52を進める。[残80項目のS-HOLD作業台帳](../data/audits/CHATGPT_QA_V2_HOLD80_SOURCE_GATE_QUEUE_20261214.json)。旧七条件PASS20/HOLD89保持。
