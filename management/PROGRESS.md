@@ -1588,3 +1588,12 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - **限定S-PASS：39/109、S-HOLD：70/109。** 2024年以前の値は新調査への遡及調整済、2025年以降は新調査のため統合・年次との一致性を認定しない。年次公表値2017/18等の版差/丸め限界超過は残存し、年次表 `0004012604`/`0004024069`、地域別、政策効果分析は対象外。C=`PARTIAL_ACQUISITION`、I=`NOT_ASSESSED`、A=`NOT_AUTHORIZED`。旧七条件履歴不変。
 - GitHub読み戻しの公式API記録および原本Excelの既存SHA監査を根拠とした。JPSRE所有者アーカイブの生HTTP応答原本バイトの独立SHA-256照合成功とは主張しない。
 - 監査：[C04-9限定S-PASS JSON](../data/audits/CHATGPT_C04_9_ADJUSTED_MONTHLY_165_BOUND_S_PASS_20261214.json) ／ [109項目正式QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)。
+
+
+## 2026-12-14T22:09:21.380+09:00 — C02-4 休業者数・全国四半期288座標の限定S-PASS
+
+- 総務省労働力調査・詳細集計のe-Stat公式表`0003024374`（公表2026-11-10）、全国・男女計・休業理由9分類×2017Q1～2024Q4の32四半期＝**288公表座標**を対象として固定。単位は万人。
+- GitHub保存公式API応答`data/audits/R152_ABSENCE_REASON_SELECTED.json` 288/288と、JPSRE v20現行公式API288/288を全キー・原値照合、さらに既存R201 JSONL正規化288/288を検証して一致（不一致・欠落・重複0）。API出力のGitHub読戻しと記録SHAは確認したが、JPSRE保存生HTTPバイトの原本SHA独立検証ではない。
+- 旧2023年参考表との比較81座標中12差異は2021Q2～Q4の公表版差として維持。統計局のメタデータは2005-10～2021-12期間の原表（公表当時値）とベンチマーク遡及補正後の長期時系列が異なることを明記。具体的な12差異の原因は未特定。旧版と現行原値は混合禁止。
+- **C02-4限定S-PASS：40/109、残存S-HOLD69/109。** C=`PARTIAL_ACQUISITION`（遡及補正値・性別/地域別・分母結合は未認定）、I=`NOT_ASSESSED`、A=`NOT_AUTHORIZED`。旧7条件歴史判定は不変、既存データを重複算入しない。
+- 独立監査：[`CHATGPT_C02_4_NATIONAL_QUARTERLY_REASON_288_BOUNDED_S_PASS_20261214.json`](../data/audits/CHATGPT_C02_4_NATIONAL_QUARTERLY_REASON_288_BOUNDED_S_PASS_20261214.json)、正式台帳：[`CODEX_ISSUE20_QA_ADOPTION_109.json`](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)。
