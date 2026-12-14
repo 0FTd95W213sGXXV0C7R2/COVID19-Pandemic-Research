@@ -1040,3 +1040,7 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 - 15:57の失敗7件のうち、既存原本が同定できた3件を目的全数照合（N=k=3、100%、障害全体の3/7）。最新公式配布バイトと固定GitHubの実バイトは3/3完全一致、不一致・判定不能0。C04-9の確報リンク係数は[JPSREで404だった同じ公式URL](https://www.stat.go.jp/data/mbss/zuhyou/link_202501k.xlsx)が通常GETで200。C03-13の令和5年度全国集計は[厚労省現行目録](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000092189.html)の `001465170.pdf` が保存済み。旧 `001465097.pdf` の再試行は不要。
 - E00-13の公式ZIPは保存済みと同一、CRC検査も合格。ただし中身は展開約105 MBのNDJSON 1本で、JPSREの形式拒否原因は未確定。上限・認証は変更しない。別経路再取得で確認に使っただけで、3原本の二重保存・JPSRE再試行は0。
 - [SHA-256・固定原本パス・判定](../data/audits/DOT-AUD-20261214-167_EXISTING_ORIGINALS_REUSE_AFTER_JPSRE_FAILURES.json)（証拠SHA-256 `5e32371e7e0ed721a96bf526f66b7ca819b4c85051fc3af5d458593d70148803`）。この3件は保存済みとして再取得せず、未確認4件を別に扱う。研究HOLD・正式採用不変。
+
+
+### 2026-12-14T16:10:41.004+09:00／JPSRE T01 保存準備段階の新規障害
+- 2021社会生活基本調査スポーツ原本 `https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032262796&fileKind=0` について、HTTP200で29,495Bを受信したが `RECOVERY_STATE_WRITE_FAILED`、`RECOVERY_PREPARATION_FAILED`（時刻16:09:49.293 JST、recoveryId `1da1f198ff48c8636b3b726f8d08cf5fcd4bce46717c1b3077067da18f183cbf`）。`originalSaved=null`、索引と原本読戻しの成功は不明。同じ本番で別3原本は永続保存成功。リトライは保留し、個別の書込/予約/来歴障害を区別する。研究PASS20/HOLD89不変。[受入と障害証拠](../data/audits/RESEARCH_JPSRE_V20_HOLD89_CATALOG_ACQUISITION_BATCH5_20261214_1610.json)。
