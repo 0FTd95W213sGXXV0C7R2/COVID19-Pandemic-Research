@@ -5632,7 +5632,8 @@
         "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
         "data/audits/CHATGPT_A05_2_OFFICIAL_REVISION_BRIDGE_20261214_1815.json",
         "data/audits/CHATGPT_A05_2_FIVE_QA_GATES_20261214_1816.json",
-        "data/audits/CHATGPT_A05_2_YEAR_VINTAGE_DENOMINATOR_CONTRACT_20261214_1817.json"
+        "data/audits/CHATGPT_A05_2_YEAR_VINTAGE_DENOMINATOR_CONTRACT_20261214_1817.json",
+        "data/audits/CHATGPT_A05_2_2020_CENSUS_PIVOT_FULL_API_CROSSWALK_20261214.json"
       ],
       "source_urls": [
         "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/18740403.pdf#page=13",
@@ -5657,7 +5658,7 @@
           "first_page": "人口問題研究（J.ofPopul ati onPr obl ems ）74－4 （2018.12）pp.320～335 統 計 全国人口の再生産に関する主要指標：2017年 研究所では，わが国における再生産の水準を明らかにし，その時系列変化を示すため，これまでも 標準化などの加工を行った再生産に関する諸指標を公表している． 本稿では2017年における日本の人口再生産率に関する主要指標について，2017年 1月から12月まで の出生・死亡統計１）（確定数），2017年10月 1日現在の日本人人口２）および2017年簡易生命表３）の数値 に基づき算出した．その内容は，1930年全国人口を標準人口とする標準化人口動態率，女性の人口再 生産"
         }
       ],
-      "remaining": "No remaining 2017-2024 published Table10/Table11 source coordinates in the fixed requested panel; 57,600/57,600 source cells and 5,320/5,320 original source random checks complete. The remaining formal 7-gate scope concerns statistical meaning: explicitly validate 2017-2019 interpolated revised census vintages, 2020 census pivot, 2021-24 estimates, retrospective 2024 publication vs as-issued annual series, and allowable exposure/denominator usage across other research outcomes. Harmonization must preserve population concept (Japanese vs total), direct broad-age published rounding, annual Oct 1 not day-specific denominator. No automatic PASS until independent seven-condition review and evidence of research variable applicability.",
+      "remaining": "2020-10-01 population base pivot is newly verified 5472/5472 same-coordinate published values between 2015–20 interpolated revision and 2020 census-based 5-year age data. Remaining: as-issued annual editions versus 2017–19 revised population values at age×sex×prefecture coordinates; 2021–24 future revisions; denominator eligibility for each actual research numerator's population universe/date/age/sex; all formal conditions 2 and 3 remain partial until bounded-to-whole-scope semantic audit.",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
@@ -6038,6 +6039,29 @@
         ],
         "scope": "SOURCE_ONLY_DENOMINATOR_ELIGIBILITY_PENDING",
         "decision": "HOLD"
+      },
+      "pivot_2020_full_exact_crosswalk": {
+        "recorded_at_jst": "2026-12-14T18:20:03+09:00",
+        "evidence": "data/audits/CHATGPT_A05_2_2020_CENSUS_PIVOT_FULL_API_CROSSWALK_20261214.json",
+        "old_statsDataId": "0004021109",
+        "new_statsDataId": "0003448237",
+        "scope": "2020-10-01, all 48 areas, 19 5-year age categories, 3 sex, 2 population concepts",
+        "checked": 5472,
+        "exact_matches": 5472,
+        "differences": 0,
+        "missing": 0,
+        "result": "PASS_FOR_2020_YEAR_PIVOT_SOURCE_VALUES_ONLY",
+        "raw_http_bytes_independently_verified": false
+      },
+      "source_first_qa_diagnostic": {
+        "status": "PASS_FOR_PUBLISHED_2017_2024_TABLE10_TABLE11_FIXED_PANEL",
+        "source_cells": 57600,
+        "prior_independent_sample_matches": 5320,
+        "independent_source_sampling_evidence": [
+          "data/audits/R480_A05_2_43776_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
+          "data/audits/R481_A05_2_13824_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json"
+        ],
+        "note": "Technical/published-original QA, NOT the seven-condition item-qa and NOT adoption or analysis."
       }
     },
     {
