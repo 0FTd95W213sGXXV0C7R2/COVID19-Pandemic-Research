@@ -6062,6 +6062,41 @@
           "data/audits/R481_A05_2_13824_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json"
         ],
         "note": "Technical/published-original QA, NOT the seven-condition item-qa and NOT adoption or analysis."
+      },
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T18:26:08+09:00",
+        "source": {
+          "status": "PASS",
+          "scope": "2017-2024 Table10 43776 + Table11 13824 official published original cells, 10 XLSX source originals, exact original archiving/readback, stratified original sample 5320/5320",
+          "evidence": [
+            "data/audits/R482_A05_2_ARCHIVED_VINTAGE_DENOMINATOR_COMPATIBILITY_GATES.json",
+            "data/audits/R480_A05_2_43776_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
+            "data/audits/R481_A05_2_13824_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json"
+          ]
+        },
+        "coverage": {
+          "status": "COMPLETE",
+          "scope": "The fixed 2017-2024 publisher Table10/Table11 48-geography by sex/age and Japanese/total population panel has 57600/57600 published cells archived",
+          "caveats": [
+            "2017-2019 interpolated retrospective vintage, 2020 census, 2021-2024 annual estimate editions distinct",
+            "as-issued earlier-year age-sex regional differences not independently established",
+            "Published October 1 population estimates do not establish daily/monthly population exposure"
+          ]
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "note": "Not certified for any other numerator/denominator use; eligibility requires actual use-specific comparison"
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED",
+          "note": "No new statistical/causal analysis authorized"
+        },
+        "research_scope_gap": [
+          "Full harmonized as-issued vs revised yearly age×sex×prefecture vintage crosswalk",
+          "Future numerator/denominator use-specific eligibility for policy exposure, deaths, hospitalization and other outcomes"
+        ],
+        "formal_legacy_item_qa": "HOLD"
       }
     },
     {
@@ -13778,6 +13813,42 @@
         "newly_verified_conditions": [],
         "formal_qa": "HOLD",
         "critical_non_equivalences": "1994 Hyogo and 2015 Kumamoto excluded, no same-population full-national source"
+      },
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T18:26:08+09:00",
+        "source": {
+          "status": "PASS",
+          "scope": "Publisher table207 preserved 135 originally published candidate source values matching existing archived official original and readback",
+          "evidence": [
+            "data/audits/R384_C05_8_CANDIDATE_READBACK.json",
+            "data/audits/R386_C05_8_QA_EVIDENCE.json",
+            "data/audits/R439_C05_8_OFFICIAL_METADATA_SCOPE_20261213.json"
+          ]
+        },
+        "coverage": {
+          "status": "LIMITED_PUBLISHED",
+          "scope": "The official reported national poverty series retains publisher's historical survey exclusions, not all-47-prefecture observed values for those years",
+          "caveats": [
+            "1994 income year excludes Hyogo Prefecture",
+            "2015 income year excludes Kumamoto Prefecture",
+            "2018 new and old OECD income-definition baselines are separate; 2021 onward uses new baseline"
+          ]
+        },
+        "integration": {
+          "status": "HOLD_FOR_NAMED_USE",
+          "named_use": "Strict identical all-47-prefecture national time-series or all-prefecture inclusive population coverage comparisons in 1994 and 2015",
+          "note": "Do not make invalid full-area coverage claims; descriptive citation of actual published figure may retain official exclusion notes"
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED",
+          "note": "No new statistical/causal analysis authorized"
+        },
+        "research_scope_gap": [
+          "No verified same-definition inclusive-all-prefecture national values for 1994/2015",
+          "Strict common-geography and old/new-definition comparability of cross-year modeling unresolved"
+        ],
+        "formal_legacy_item_qa": "HOLD"
       }
     },
     {
@@ -18165,5 +18236,25 @@
     "qa_after": "HOLD",
     "formally_adopted": false,
     "analysis": "NOT_RUN"
+  },
+  "qa_framework_v2": {
+    "name": "four_stage_source_coverage_integration_analysis",
+    "effective_at_jst": "2026-12-14T18:26:08+09:00",
+    "framework_document": "management/QA_STANDARD_20261214.md",
+    "reviewed_item_ids": [
+      "A05-2",
+      "C05-8"
+    ],
+    "total_item_count": 109,
+    "reviewed_count": 2,
+    "unreviewed_count": 107,
+    "reviewed_source_PASS_count": 2,
+    "reviewed_coverage_COMPLETE_count": 1,
+    "reviewed_coverage_LIMITED_PUBLISHED_count": 1,
+    "legacy_item_qa_counts_unmodified": {
+      "PASS": 20,
+      "HOLD": 89
+    },
+    "note": "This new-source-PASS count is not the legacy full seven-condition item PASS count and does not imply integration, adoption, missing-region imputation, or analysis."
   }
 }
