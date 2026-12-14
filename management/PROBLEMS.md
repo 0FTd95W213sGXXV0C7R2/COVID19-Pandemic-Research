@@ -1044,3 +1044,7 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 
 ### 2026-12-14T16:10:41.004+09:00／JPSRE T01 保存準備段階の新規障害
 - 2021社会生活基本調査スポーツ原本 `https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032262796&fileKind=0` について、HTTP200で29,495Bを受信したが `RECOVERY_STATE_WRITE_FAILED`、`RECOVERY_PREPARATION_FAILED`（時刻16:09:49.293 JST、recoveryId `1da1f198ff48c8636b3b726f8d08cf5fcd4bce46717c1b3077067da18f183cbf`）。`originalSaved=null`、索引と原本読戻しの成功は不明。同じ本番で別3原本は永続保存成功。リトライは保留し、個別の書込/予約/来歴障害を区別する。研究PASS20/HOLD89不変。[受入と障害証拠](../data/audits/RESEARCH_JPSRE_V20_HOLD89_CATALOG_ACQUISITION_BATCH5_20261214_1610.json)。
+
+
+### 2026-12-14T16:14:32.215+09:00／T01 C07-9スポーツExcelの実修復結果
+- source URL e-Stat statInfId `000032262796` の回復ID `1da1f198ff48c8636b3b726f8d08cf5fcd4bce46717c1b3077067da18f183cbf` を一回のみ非再ダウンロード修復。応答 `ORIGINAL_MISSING`／`originalSaved=null`／`indexState=PENDING`、revision1、originalSha256 `f59ea425210877bb7dccf3173863cd00721847ceaa16a51d8eeeb114e3074e80`、ネットワーク試行0。再取得・形式無視は未実施、C07-9研究正式HOLDとは別扱い。[診断記録](../data/audits/RESEARCH_C07_9_PASS_READINESS_AND_JPSRE_RECOVERY_20261214.json)。
