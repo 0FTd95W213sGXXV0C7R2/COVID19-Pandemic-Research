@@ -1,0 +1,76 @@
+{
+  "recorded_at_jst": "2026-12-14T22:18:26.503+09:00",
+  "item_id": "H03-7",
+  "decision": "S_PASS_BOUNDED_OFFICIAL_2017_2019_ADULT_PEDOMETER",
+  "source": {
+    "publisher": "厚生労働省・e-Stat 国民健康・栄養調査",
+    "statsDataId": "0003224464",
+    "official_url": "https://www.e-stat.go.jp/dbview?sid=0003224464",
+    "table": "61 歩数の平均値及び標準偏差 - 年齢階級別，人数，平均値，標準偏差 - 総数・男性・女性，20歳以上",
+    "table_published": "2021-08-11",
+    "period": "2017-2019",
+    "scope": "公表年齢区分/再掲11コード × 性別3コード × 指標3コード（人数、平均歩数、標準偏差）、各年99原値、計297",
+    "unit_note": "人数=人、平均歩数=歩、標準偏差の単位はe-Stat出力では明記されないため勝手に換算しない",
+    "source_year_pages": [
+      {
+        "year": 2017,
+        "github_path": "data/audits/R147_API_steps_2017.json",
+        "blob": "9b64253aed67d0efd20099cf1c4abfed6232e405",
+        "archived_response_sha256": "c318caa2fc57bd1f49ac537ee966fb87c6c52d1e",
+        "rows": 99
+      },
+      {
+        "year": 2018,
+        "github_path": "data/audits/R147_API_steps_2018.json",
+        "blob": "b2fab31501302fe2d789f2067c85bcf209ad6d14",
+        "archived_response_sha256": "0bcf0b7a172f8bdb4c8cda3cb913dc29e42513a0a7ee6d4cfc2b03e533006f50",
+        "rows": 99
+      },
+      {
+        "year": 2019,
+        "github_path": "data/audits/R147_API_steps_2019.json",
+        "blob": "6a69b5cb3ec83d8779f31f56ee0edadb7012f9b7",
+        "archived_response_sha256": "9ba535f23a5d5a71304ec09fdba09d9bfdbad8f1b482fc135ec5a4e51f722332",
+        "rows": 99
+      }
+    ]
+  },
+  "checks": {
+    "archived_vs_live_official_full_297": 297,
+    "miscomparisons": 0,
+    "annual_sources_complete_3_of_3": 3,
+    "archived_rows_297": 297,
+    "unique_coordinates_297": 297,
+    "each_year_by_three_categories": {
+      "2017": 99,
+      "2018": 99,
+      "2019": 99
+    },
+    "all_numeric": true,
+    "original_H03_7_selected_270_vs_complete_297_match": 270,
+    "additional_complete_source_coordinates_27": 27,
+    "duplicated_normalized_rows_or_new_independent_research_conclusions": false,
+    "current_eStat_retrieval_jst": "2026-12-14T22:18:26.503+09:00",
+    "selected_source": "data/audits/H03_7_STEPS_API_20261208.json"
+  },
+  "qa_v2": {
+    "S": "PASS",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED"
+  },
+  "limits": [
+    "S-PASS is bounded to the three historical official yearly adult pedometer mean/SD/count source tables for 2017, 2018, 2019 only. It does not certify pandemic-period adult physical activity or COVID-19 policy exposure.",
+    "The survey considers those with both activity steps and pedometer usage responses; from 2014 excludes under 100 and at least 50000 daily steps; 2012 and 2016 reported values are adjusted and not in this scope.",
+    "2020/2021 survey cancellations, resumption year and change in survey frame are not inferred; underage student physical exercise duration, sports participation, mobility, and activity measures must not be merged with adult pedometer values without independent QA.",
+    "GitHub-saved e-Stat JSON readback and current publisher API values checked. Original HTTP raw bytes SHA-256 not independently authenticated via JPSRE owner archive; archived API response provenance digest differs in scope from upstream original file byte verification.",
+    "No causal effects, source population joins, trend across intervening non-observed years or rates are approved."
+  ],
+  "references": [
+    "data/audits/R147_API_steps_2017.json",
+    "data/audits/R147_API_steps_2018.json",
+    "data/audits/R147_API_steps_2019.json",
+    "data/audits/H03_7_STEPS_API_20261208.json",
+    "data/audits/SOURCE_BATCH_R147_20261208.json"
+  ]
+}
