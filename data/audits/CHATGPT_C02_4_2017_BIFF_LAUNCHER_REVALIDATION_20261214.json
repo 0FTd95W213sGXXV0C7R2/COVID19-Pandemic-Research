@@ -1,0 +1,59 @@
+{
+  "schema": "C02_4_BIFF_PARSER_GATE_REVALIDATION_V1",
+  "recorded_at_jst": "2026-12-14T23:37:03.305+09:00",
+  "item": "C02-4",
+  "repo_branch": "research/acquisition-qa-r142",
+  "starting_head": "b83ffa13f3ddd47e8a82e2d4cf9240358ab21076",
+  "source_audit": "data/audits/CHATGPT_C02_4_2017_12_LEGACY_XLS_OWNER_ORIGINALS_AND_PARSER_GATE_20261214.json",
+  "originals_registered": 12,
+  "probe": {
+    "month": "2017-01",
+    "original_sha256": "722703b1d9fec01584d3183cfb90e1b3ff2052adbc6dc3ab5e2ba6acfe73302c",
+    "provenance_sha256": "1596fe371bb3e4da2feb78f6a45f737b6bbd91ad57ae9e84c4c02d9ee90c30da",
+    "original_bytes": 1246720,
+    "transfer_mode": "AUTHENTICATED_CHUNKS",
+    "transfer_metadata_verified": true,
+    "source_redownload": false,
+    "inspection": "OLE_BIFF_WORKBOOK",
+    "chunk_offset": 0,
+    "chunk_bytes": 4096,
+    "chunk_sha256": "7808a5700bae2aa29987fd596bd9e7f348990dd230ad4aff2e7122848e62071f",
+    "chunk_response_note": "Read returned SHA and chunk metadata, not exposed byte payload; not a receiver-side reconstruction or independently verified hash",
+    "parse": "PARSER_UNAVAILABLE",
+    "diagnostic": {
+      "errorCode": "PARSER_STARTUP_FAILED",
+      "stage": "PARSER_LAUNCH",
+      "executionRoute": "LOCAL_LANDLOCK",
+      "dependencyCategory": "LAUNCHER_MISSING",
+      "retryable": false,
+      "alternativeRoute": null,
+      "checkedAtJST": "2026-12-14T23:37:03.305+09:00"
+    }
+  },
+  "capability_check": {
+    "checkedAtJST": "2026-12-14T23:36:47.750+09:00",
+    "deploymentId": "dpl_39wr7hygda9xDezj6rXUostAvyui",
+    "xls_parser_status": "UNKNOWN",
+    "xlsx_parser_status": "AVAILABLE",
+    "original_transfer": "AVAILABLE"
+  },
+  "comparison": {
+    "prior_compared": 288,
+    "target": 384,
+    "equal": 249,
+    "documented_vintage_difference": 39,
+    "uncompared_2017": 48,
+    "uncompared_2018": 48,
+    "additional_compared": 0
+  },
+  "qa": {
+    "bounded_S_PASS": "UNCHANGED",
+    "legacy": "HOLD",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED"
+  },
+  "related_issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/52",
+  "related_pr": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/53",
+  "next": "Keep 2017 originals and SHA unchanged. Fix XLS launcher in protected environment or expose verified authenticated original bytes to independent BIFF reader; then extract four target coordinates per month and compare against matching vintage without filling omitted cells as zero."
+}
