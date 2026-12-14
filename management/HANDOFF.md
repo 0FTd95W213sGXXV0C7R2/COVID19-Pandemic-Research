@@ -2641,3 +2641,10 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 ### 2026-12-14T18:10:25+09:00／C07-9 XLS Issue #52 診断実装・次ターンへの引継ぎ
 - [PR #53](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/53)を作成（head `b31a6c10eee702e0e5edc28004caa64a18d8b4bf35acf12d746e069ad1cd1987`、base `codex/v20-storage-verified-20261214`）。Python候補探索時かspawn時かを識別可能にする診断情報のみ実装。実ソース片に対するモック5/5 PASS、[Actions #49250986607](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/49250986607)は3秒でfailure・step/log取得不可、PR未マージ。[監査記録](../data/audits/RESEARCH_C07_9_ISSUE52_XLS_LAUNCH_PHASE_FIX_20261214.json)。
 - 次の作業はNode本体で`node --test test/v20-xls-launch-phase.test.mjs`を実行してCI障害かコード障害か判別し、隔離ポリシー維持のprotected previewで旧XLS SHA`b423a16054ce4ae3a304f478a531819871b653dd1609218cc4fbf6fb6a551633`を再取得せず1回解析する。原因を確定してからランチャー実修正。本番パーサ復旧と意味QAが完了するまでC07-9正式HOLD、全体PASS20/HOLD89。
+
+
+### 2026-12-14T18:11:00+09:00／A05-2研究ChatGPT・既存改訂差21都道府県座標の分母適合再計算
+- R499既存21座標（2017年1、2018年10、2019年10）を重複取得・再原値監査せず再計算。旧当時版日本人人口と後年候補版の差は各2,000～14,000人。人口千対粗死亡率1桁は旧当時版で21/21公表値一致、候補後年版では0/21一致。後年版が統計的に誤りという主張ではなく、公表当時の死亡率と分母版が異なることの証拠。単位千人の丸め人口であり真の未丸め分母は未特定。
+- 既存R484全国4年の差（2017+212,336人、2018+305,326人、2019+388,130人、2020+437,717人）も別系列・別対象粒度の資料として引き継ぐ。両系列を同じ改訂差として合算しない。
+- JPSRE v20の保存索引を247件走査しstatInfId=000032166848は未登録、索引走査完了だが所有者索引対象外原本の不存在を意味しない。GitHubの原本は存在（219,088B）。当時2019版の追加公式Excel URL候補はHTTP404、保存0。再試行しない。
+- [新規計算監査：21行詳細・公式URL・版注意点](../data/audits/CHATGPT_A05_2_R499_VINTAGE_RATES_20261214.json)。新規原値照合0、正式QA A05-2 HOLD・全体PASS20/HOLD89不変、採用・分析なし。次は保存済み当時公表PDFとGitHub保存済み補間補正Excelを隔離解析し、地域×性別×5歳階級の同座標版差を直接計算。2026-12-14 18:11 JST記録。
