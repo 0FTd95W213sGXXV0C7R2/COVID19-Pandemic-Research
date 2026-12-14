@@ -3148,3 +3148,7 @@ G01-16 S=PASS（2023-01-11 ELSI提言PDF全6ページ、要旨7項目のみ）�
 
 ### 2026-12-15T00:09:52.509+09:00 — G01-4 限定原本QA認定
 S=PASS（2020-04-16区域変更文書PDF p.8の判断理由4項目のみ）。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧HOLD維持。根拠研究・閾値・他政策未検証。台帳コミット bf62dd9566b5b64ca492adf702d976da2bfff2f0、認定時点S PASS64/HOLD45。根拠：[監査](../data/audits/CHATGPT_G01_4_FDMA_VERSION_CONTENT_20261215.json)。
+
+### 2026-12-15T00:11:19+09:00／XLS・月次照合
+
+C02-4の月次原表再取得は不要。照合台帳4e5ba38を保存済み。2018年の旧基準版を同一視しない。次は所有者認証付きで保護プレビュー dpl_HrbMuynfCUaVqivH9F7TFfXZRzPy の実ファイル2件と負例を検証。合格まで本番昇格不可。 [検証記録](CODEX_XLS_RECOVERY_ACCEPTANCE_20261214.md)
