@@ -2529,3 +2529,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 1件 `f7e147ed69a953182c165efe22b83b650199aeab0f4cd780684d2370736d333e` を再取得せず1回だけ修復したところ、`ORIGINAL_WRITE_FAILED`、rev6→7、`originalSaved=true`→`null`、失敗段階 `INDEX_REGISTRATION`→`ORIGINAL_STORAGE`。ネットワーク試行0。成功扱いにしない。
 - 既存DOT164の転送枠不足は別事例の診断であり、今回の共通根因は未確認。転送枠・権限・配備は変更せず、追加修復・再取得を停止。研究QA HOLD維持。次回は読み取り専用で転送枠と保存ステージを確認し、容量の確認後に1件だけ原バイトを独立検証。既存GitHub固定原本は再利用。
 - [JPSRE実呼び出し・状態変化・検査対象](../data/audits/RESEARCH_JPSRE_V20_STORAGE_READBACK_TRIAGE_20261214_1458.json)、固定コミット `02fcc9b312b5d694b38fab6b8dc26c8260c7f769`。
+
+
+### 2026-12-14T15:02:18+09:00／DOT-AUD-20261214-165・T01 原本「書込み失敗」の判定を切り分け（実読戻しBLOCKED）
+- 14:58の報告を、同じ本番コミットの固定ソースとオフライン7ケースで検証。修復の最初の原本読出しで、転送枠拒否・不整合・到達不可のいずれも、原本への書込みなしで `ORIGINAL_WRITE_FAILED`、rev6→7、`originalSaved=null` を再現。原本不存在のケースでは別の `ORIGINAL_MISSING`。また `verify_official_file` は来歴を先に読むため、その失敗だけでは原本読戻しまで進んだか不明。
+- [固定ソース・再現手順・試験結果](../data/audits/DOT-AUD-20261214-165_JPSRE_READBACK_ERROR_CLASSIFICATION.json)（SHA-256 `ba2c2932124c3f7a6c500842f4dcd8a42bd94cbff18c11b313ec59b2ac905ae7`）。この実件の低レベル原因・現残量は未確認。読み出し命令自体が転送枠を予約するため、残量照会としては使わない。認可された副作用のない残量観測と同一配備の診断が得られるまで再修復・再取得はせず、SHA確認済みGitHub原本を再利用。本番変更・研究HOLD解除なし。
+- 固定後続記録 `79d5805270861a09b278943fcad1507b39670aa6` では同一配備で同じ2件が失敗し、修復履歴がrev8へ進んだ。再現の補強だが低レベル原因の追加証拠ではない。
