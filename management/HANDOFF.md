@@ -3294,3 +3294,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - JPSRE v20：登録原本P03検索32走査一致0、索引探索未完、PMC非許可ホストで追加取得せず。Consensus検索はusage limitでBLOCKED、新規文献0。アップグレード・自動再試行なし。
 - [P03-9監査](../data/audits/CHATGPT_P03_9_POST_LIFTING_EFFECT_VS_SCENARIO_GATES_20261215.json) commit `c50a41fa2f9b1624122750a2d6706eae3ce58120`、GitHub読戻し確認。正式QA更新なし：S=HOLD、C=HOLD_UNVERIFIED、I=NOT_ASSESSED、A=NOT_AUTHORIZED。原文で効果寿命が未確認のため架空の値・PASS認定なし。
 - **次回**：政策解除のイベントスタディ／因果効果の減衰を直接測定した研究を取得（Consensus枠復旧後または既存出典から）、介入・解除日・比較群・追跡窓・推定値・区間を原著で照合。固定版原本バイトをSHA・GitHub読戻し後に限定S再認定する。P03-10の仮想介入強度シナリオとは混同しない。
+
+
+## 2026-12-15T00:59:44.933+09:00（ChatGPT／P03-9・Sider Scholar解除後効果文献候補）
+- Sider Scholarを実際に使用し緊急事態宣言解除の差の差研究候補**24件**を取得、Nakamotoら(2022, DOI 10.1016/j.cegh.2022.101149)の全国47県・2020-02～2021-04人流日次、首都圏4県と先行解除4県の差の差、解除後21日までの比較を出版社/PMC原文で確認。人流推定は**感染への残存因果効果ではない**。Nishijimaら(2021, DOI 10.3390/nu13082698)も自己報告の在宅行動残存の観測研究として記録。
+- 文献データメタデータの確認は進んだが、Sider詳細問い合わせにNCBI 429、別検索に内部エラーあり。JPSRE v20で学術原本は未取得、原著バイト・SHA・CI原表全数検証は未完。S-PASS全体81/109、P03 0/9維持、P03-9 S=HOLD/C=HOLD_UNVERIFIED/I=NOT_ASSESSED/A=NOT_AUTHORIZED。
+- 新監査：[P03-9 Sider Scholar候補と人流DID限界](../data/audits/CHATGPT_P03_9_SIDER_NAKAMOTO_RELEASE_DID_SCREENING_20261215.json) commit `b4eba7d18699514e05eb49b5509ccec3e54af1b6`、読戻し一致。
+- **次回**：Nakamoto原著の表・図から解除21日の数値とCIを厳密検証、同時に感染データをアウトカムとして解除後の政策効果減衰を推定した原著を探す。原本を公認ルートで保存・SHA検証し、資料単位のSだけを証拠成立時に見直す。
