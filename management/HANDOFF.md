@@ -3116,3 +3116,9 @@ JNA No.98 Table 58 five registered CSV rows matched publisher counts, percentage
 - 暫定40候補（`audit_staging/C07-9/session101_sports_barriers_candidate.json`）を独立PDF座標監査40値へ全件結合。キー `(year,question,sex,factor)` 固有40/40、原値40/40一致、差分/欠落0。2021年度Q16の全国8値（母数8704）、Q30全国8値（母数17097）、2022年度Q29全国/男/女24値（母数34148/17085/17047）限定。[監査](../data/audits/CHATGPT_C07_9_FY2021_2022_40_SURVEY_BOUNDED_SOURCE_S_PASS_20261214.json) commit `93ac9e9bc2b7a7639bc669e3cad82d27f8a09c1f`。
 - [正式109項目台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) C07-9 `qa_v2.source`のみ指定40割合に限定S=PASSとし、**S 61→62/109、HOLD48→47/109**、commit `ca1d61532e3d7986c6d825fabeee24a78c67188b`。C PARTIAL_ACQUISITION、I NOT_ASSESSED、A NOT_AUTHORIZED、旧7条件HOLD、正式採用未許可は保持。スポーツ阻害要因の回答率をスポーツ参加機会実測や文化活動と同一視しない。年度・設問・対象母数差あり、前年比やCOVID-19政策因果効果の分析不可。既存2021 Q30値との重複は独立観測件数に加算しない。
 - [PROGRESS](PROGRESS.md) commit `f1bb8306111ac70d4805ef3f3fa18798297cf7ce`。残作業は文化活動・不足年次・地域属性の公開原本を固定して新規必要座標のみ取得、研究要求S-HOLD47件の他項目優先。次回はGitHub最新HEADと管理規程を読み、並行更新を保持。上記2原本は再取得不要。記録JST：2026-12-14T23:58+09:00。
+
+
+### 2026-12-15T00:02:18.367+09:00／JPSRE #57：HTML形式誤判定と所有者検証エラーを分離
+- 既存GitHub保存の厚労省B02-11旧HTML先頭はコメントの後にDOCTYPE。固定本番の先頭判定がこの旧版を拾わず、コメントを読み飛ばす候補は拾うことを確認。保護環境での実際の保存SHAは未読戻しで、新版も同じ原因とは断定しない。
+- 認証済み原本と来歴の結合確認はCSV分類を参照しない。APIの `FILE_VERIFICATION_UNAVAILABLE` は結合検証・運用状態記録・索引登録を同じcatchで処理し、単独では真因を確定できない。局所回帰6/6（旧HTML・CSV/TSV・XML・来歴・原本欠落等）。
+- [固定ソースと再開手順](../data/audits/JPSRE_ISSUE57_DOT_HTML_GUARD_AND_READBACK_TRIAGE_20261215.json)。状態TESTING。次は固定ソースに組み込んだ形式回帰・既存保存SHAでの保護プレビューを実施し、形式判定・来歴結合・状態記録を別々に確認。原本再取得・本番変更・形式採用・研究HOLD解除なし。
