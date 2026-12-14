@@ -1873,3 +1873,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - **P01-6の新QA S=PASS（上記2020-04-16公表版・47都道府県の区域指定と開始日だけ）**。解除・後続年次・市町村別措置は含まず、C=HOLD_UNVERIFIED、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧7条件HOLD維持。P01-7はS=HOLD維持。正式台帳SOURCE件数 70/109→**71/109**（本作業+1）。
 - JPSRE v20で別資料 `https://www.caicm.go.jp/emergency/pdf/kouji_20210423.pdf` の取得を試行したが`OFFICIAL_HOST_NOT_APPROVED`（通信実行なし、保存なし）。以後同一ホストへの無用な再試行は避ける。2021年4月23日緊急・重点公示は内閣府公式白書で対象範囲を確認可能だが、原本固定SHAは未確定でP01-7を認定しない。
 - [監査原本対応表](../data/audits/CHATGPT_P01_6_FDMA_2020_APR16_BOUND_SOURCE_PASS_20261215.json) commit `71bf577f1026d1725819d59601355903d830a72a`、[正式109項目台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) commit `c9e0514035350116ff298648f40e46c3602befcd`。次回：P01-7について既存保存がある別ホスト公式公示1件を選定、原本SHA/保存読戻し・日付/地域の限定S監査を行う。新規独自分析なし。
+
+
+### 2026-12-15T00:37:35.742+09:00／P01-7：厚労省2021-07-26版・まん延防止重点措置20固定座標の独立原本QA
+- 厚労省公式PDF（2頁）`https://www.mhlw.go.jp/content/11601000/000810687.pdf` をJPSRE v20で2026-12-15T00:34:46.165+09:00取得。実原本596,958 B、SHA256 `0bf111d27373402ced3b545b61d0fbc657e4225c97ff00d17eafac451e3572b5`。原本・取得来歴の保護読戻し `ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED`。来歴SHA `e4e31d037125cdb1c4975b6c855514c00973c51058e5868e2da67196afb0ebc1`。既存GitHub `data/raw/research/r192/0bf111d27373402ced3b545b61d0fbc657e4225c97ff00d17eafac451e3572b5.pdf` を独立に596,958バイト読み戻し、SHA256再計算が完全一致。原本URLをGitHubへ重複保存しない。
+- 政府PDFの**2021-07-26時点**の市町村別対象と適用日を両頁確認。V7 `priority_2021` の都道府県指定区間に**地域・開始日・終了日の同一座標20/20、不一致0**（各県全域に同一の要請を意味しない）。引用された市町村内の具体的な営業時間、店舗業種、遵守や曝露は対象外。特に2021-06-21開始の大阪府は政府7月26日版で8/22までの記載、V7で8/1までの記載。異なる公表時点・自治体内訳を混合しない。
+- **P01-7新QA S=PASSは上記20固定原典座標のみ、C=HOLD_UNVERIFIED、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧7条件HOLD維持**。新S-PASS項目数 71/109 → **72/109（+1）**。他の53区間全部・2022年・地方運用の完全性や実証分析の許可を含まない。P01-6の既存限定S-PASSも維持。
+- [監査JSON](../data/audits/CHATGPT_P01_7_MHLW_JUL26_20_COORDINATES_ORIGINAL_SHA_S_PASS_20261215.json) commit `e8b66ddeb2bd79984513a5ea31906c515468edfb`、[正式109項目QA](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) commit `eef8750150f90c7b0cb9e85be8291a3202ff1dff`。再開：P領域の別未通過指標を優先し、同一2021-07-26公式原本・20座標は再取得・再SHAしない。P01-7の2021/2022他期間・自治体内訳・原本版差はCで保留。記録日時JST 2026-12-15T00:37:35.742+09:00。
