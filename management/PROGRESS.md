@@ -1456,3 +1456,11 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 
 ### 2026-12-14T19:12:00+09:00／A02-14限定S-PASS・新QA累計30/109
 - A02-14原著2件（21か国PRSと日本在住ベトナム人）の保存出版社HTML直接引用の限定的S-PASSを認定。検証証拠： [CHATGPT_QA_V2_A02_14_PUBLISHER_DIRECT_CITATION_20261214.json](../data/audits/CHATGPT_QA_V2_A02_14_PUBLISHER_DIRECT_CITATION_20261214.json)。正式台帳へ反映、読み戻し済み。新S PASS30/HOLD79。旧QA PASS20/HOLD89、C PARTIAL、I/A未変更。分析なし・原本再取得なし。H01-12のWHO保存原本はJPSRE Excelサイズ制限により同経路の直接解析不可、HOLD維持。
+
+
+ 
+### 2026-12-14T19:17:43+09:00／新S PASS31/HOLD78：H01-2原本限定195/195直接照合
+- **H01-2（死因別死亡者数）**：2018年青森県の公式e-Stat第2表CSV保存原本（SHA-256 `812ac42752cfae806a9b398b3401a9a3f57d4ad8edc6adfd2e490877d65f7924`、固定Git blob `305d30c7344d7dbd513db98dbfa40b7b9195c3f6`）と、既存e-Stat API R507（男女計）/R524（男・女）を5死因×年計/12月×3性別の**195/195原値**で全件照合し、相違0。リスクAの当該観測セルは全数検査。既存Codex保存原本SHA/読戻し検証を再利用し、[限定S監査](../data/audits/CHATGPT_QA_V2_H01_2_2018_AOMORI_SOURCE_195_FULL_CROSSCHECK_20261214.json)を正式台帳へ読み戻し反映。
+- H01-2の**S=PASSは2018青森×5主要死因×13時点×男女計/男/女の公表原本に厳密限定**。他県・他年・他死因・他年齢は未認定、C=PARTIAL_ACQUISITION、I未審査、A未許可、旧七条件HOLD・正式採用不変。新S**31/109 PASS・78 HOLD**、旧七条件PASS20/HOLD89。
+- H01-12：WHO公式API保存2019年のCOVID YLD=346.63/YLL=0は19排他年齢階級×3性別で丸め±0.01年以内、人口総数の原値と整合。[原値監査](../data/audits/CHATGPT_H01_12_2019_COVID_YLD_AGE_SEX_PRIMARY_API_STRUCTURE_20261214.json)。公表XLSXの独立照合・2019推計値の意味未確定でS HOLD。JPSRE v20登録対象28 source IDにWHOなし、Excel解析上限2MBに対し同原本約12.16MB。
+- GitHub接続でCP932等の既存原本CSVをBase64取得した際の非バイト一致を発見し、[障害検証](../data/audits/CHATGPT_GITHUB_CP932_ORIGINAL_BASE64_TRANSPORT_QA_20261214.json)を記録。**GitHub保存データの破損とは断定しない**。原本再取得0件、研究統計分析0件。
