@@ -1,0 +1,124 @@
+{
+  "schema": "C02_4_INDEPENDENT_XML_HANDOFF_RECONCILIATION_AND_LIVE_API_REQUERY_V1",
+  "recorded_at_jst": "2026-12-14T22:07:41.034+09:00",
+  "recorded_at_note": "JPSRE capability checkedAtJST is the latest exact JST source timestamp in this audit; document assembled immediately afterward.",
+  "item": "C02-4",
+  "handoff": {
+    "path": "management/HANDOFF_C02_4_INDEPENDENT_XML_20261214.md",
+    "recorded_at_jst": "2026-12-14T22:03:44.946+09:00",
+    "claim": "2024-12 sheet1 P25/P82/P93 3/3; P15 not extracted in handoff; legacy independent audit separately documents P15."
+  },
+  "preexisting_full_original_audit": {
+    "path": "data/audits/CHATGPT_C02_4_202412_II3_4_CELL_INDEPENDENT_ORIGINAL_XLSX_VERIFICATION_20261214.json",
+    "recorded_at_jst": "2026-12-14T21:58:32.355+09:00",
+    "original_sha256": "69cf09294f8b91cd824c4ddc112495c11f43260bcb115bb5e48efec36a1dc158",
+    "provenance_sha256": "2743d17790cee8be676d505516dc62bb0b63366399ac74d29ee2d001ead63731",
+    "confirmed_coordinates": [
+      "P15",
+      "P25",
+      "P82",
+      "P93"
+    ],
+    "count": 4
+  },
+  "scope_boundary": {
+    "statistical_period": "2024-12",
+    "area": "全国",
+    "sex": "男女計",
+    "age": "15歳以上",
+    "employment": "就業者総数",
+    "variable": "休業者",
+    "unit": "万人",
+    "worksheet": "sheet1.xml"
+  },
+  "new_e_stat_direct_queries": [
+    {
+      "source_coordinate": "sheet1!P15",
+      "industry_code": "00",
+      "label": "総数",
+      "original_stored_literal": "225",
+      "api_live_literal": "225",
+      "api_time": "2024001212",
+      "unit": "万人",
+      "api_result_count": 1,
+      "live_response_sha256": "753e5a4fcce4cfc69378f0950d32df9e8808bef074292741a620277816ef0e47",
+      "retrieved_at_jst": "2026-12-14T22:07:34.893+09:00",
+      "literal_equal": true
+    },
+    {
+      "source_coordinate": "sheet1!P25",
+      "industry_code": "10",
+      "label": "(産業)製造業",
+      "original_stored_literal": "27",
+      "api_live_literal": "27",
+      "api_time": "2024001212",
+      "unit": "万人",
+      "api_result_count": 1,
+      "live_response_sha256": "c51db3d0240a706af47321581e307564e8c42e75333d56d29394a1d9d83a0c14",
+      "retrieved_at_jst": "2026-12-14T22:07:36.570+09:00",
+      "literal_equal": true
+    },
+    {
+      "source_coordinate": "sheet1!P82",
+      "industry_code": "67",
+      "label": "(産業)宿泊業，飲食サービス業",
+      "original_stored_literal": "15",
+      "api_live_literal": "15",
+      "api_time": "2024001212",
+      "unit": "万人",
+      "api_result_count": 1,
+      "live_response_sha256": "fe81920b41729c37483b6c7d55f5b85dc01b7f064e213c5f26daad4f7179ce95",
+      "retrieved_at_jst": "2026-12-14T22:07:38.581+09:00",
+      "literal_equal": true
+    },
+    {
+      "source_coordinate": "sheet1!P93",
+      "industry_code": "78",
+      "label": "(産業)医療，福祉",
+      "original_stored_literal": "33",
+      "api_live_literal": "33",
+      "api_time": "2024001212",
+      "unit": "万人",
+      "api_result_count": 1,
+      "live_response_sha256": "eb55947ac44f9ddf5f8af5d4f4cf8d724efdcddf1515cd664ae984266f2e916c",
+      "retrieved_at_jst": "2026-12-14T22:07:40.455+09:00",
+      "literal_equal": true
+    }
+  ],
+  "check_summary": {
+    "queried": 4,
+    "returned": 4,
+    "matched": 4,
+    "missing": 0,
+    "mismatched": 0,
+    "new_independently_checked_original_cells": 0,
+    "reason": "All four original coordinates were already verified by the 21:58:32 JST audit; independent API re-query is a repeat, not a new independently sourced original pair."
+  },
+  "reconciliation": {
+    "handoff_three_of_three_present_in_existing_four": true,
+    "full_independent_four_and_handoff_three_are_not_additive": true,
+    "prior_independent_crosschecked_coordinates": 212,
+    "total_expected_coordinates": 384,
+    "remaining_unpaired_coordinates": 172,
+    "number_identical": 173,
+    "published_vintage_differences": 39
+  },
+  "qa": {
+    "S": "HOLD",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "promotion": false,
+    "formal_qa_register_unchanged": true
+  },
+  "unresolved": [
+    "172 unpaired monthly industry coordinates",
+    "3 absent quarterly reason-by-sex coordinates whose original display marker remains unconfirmed",
+    "vintage-specific causes of 39 historical numerical differences",
+    "XML-member content transfer and bounded-worksheet interpretation"
+  ],
+  "sources": [
+    "https://www.e-stat.go.jp/dbview?sid=0003022755",
+    "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040243252&fileKind=0"
+  ]
+}
