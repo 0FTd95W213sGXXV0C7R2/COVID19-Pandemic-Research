@@ -3740,3 +3740,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 出典[Frontiers原著](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.863300/full)でPHQ-9の985人・T1=11.5%、T2=16.6%と補足表S1への参照を再確認。ただしS1実ファイルのPDFは未取得。Figshare記事20629686は既知の公開先だがweb経路で取得不可、Firecrawlはクレジット不足でリクエスト実行前に拒否。代替値を率から逆算しない。図1説明の既知T1/T2反転と872/928の不一致はそのまま保持。
 - [既存H02-3監査JSON](../data/audits/CHATGPT_H02_3_NOMURA_FIGURE_CAPTION_AND_SUPPLEMENT_LOCATOR_20261215.json)に独立原本再ハッシュ・外部アクセス障害・残条件を追加しGitHub保存後に全文読み戻し一致。**S=HOLD維持**、Cは代表性・範囲不足、I=NOT_ASSESSED、A=NOT_AUTHORIZED。元109件のS-PASS92/HOLD17は変更なし。CodexにJPSREの実装修正を依頼せず、研究原本の独立検証を進めた。
 - 次回：Figshare正式S1原本を安全に取得・SHA/JST/版を固定し、T2 PHQ9率の分子分母を原表で確認。同じPDF SHA・既検算11点の重複は行わず、著者の正式訂正の有無も確認。S1が得られない場合は別のS-HOLDの未取得一次原典へ移動。
+
+
+### 2026-12-15T08:55+09:00／H02-3 PMC補足原本の代替経路を特定（未取得）
+- NIH/NLM PMCの原著 `PMC9454255` に補足 `Data_Sheet_1.PDF`（掲載サイズ102.2 KB）への直接リンク `https://pmc.ncbi.nlm.nih.gov/articles/instance/9454255/bin/Data_Sheet_1.PDF` を確認。公式Figshare資料の別配布先候補として[H02-3監査](../data/audits/CHATGPT_H02_3_NOMURA_FIGURE_CAPTION_AND_SUPPLEMENT_LOCATOR_20261215.json)に追加。PMC経由のリンク閲覧はreCAPTCHA画面となり、実PDFバイト取得・SHA・S1分子分母の照合は未達。記事本文のFigure 1図注とMethodsの反転・872/928の取り違えも引き続き未訂正。
+- 当該監査JSONはcommit `800a79d75f085eef70b3b531f6433522147833ed` に更新、GitHub全文読み戻し一致。新原本取得0、S-PASS92/S-HOLD17（H02-3 HOLD）、新規PASS0、I/A未評価・未認可。既存原著PDFのSHA検証を重複しない。
+- 次回はPMC公開補足PDFを正式な原バイトで取得できる経路を確認し、保存・SHAとS1表座標に基づく分母・分子照合を行う。取得不能なら別HOLDへ移動し、探索成功と数値PASSを混同しない。
