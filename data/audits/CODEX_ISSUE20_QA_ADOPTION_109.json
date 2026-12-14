@@ -15578,7 +15578,8 @@
             "data/audits/CODEX_C02_15_XLS_REUSE_20261215.json",
             "data/audits/CHATGPT_C02_15_AS_ISSUED_79_PDF_237_SOURCE_S_PASS_20261215.json",
             "data/audits/R466_C02_15_2023AUG_2024DEC_17_OFFICIAL_MONTHLY_PDF_VINTAGE_QA.json",
-            "data/audits/CHATGPT_C02_17_96_PDF_288_AS_ISSUED_BOUNDED_SOURCE_PASS_20261215.json"
+            "data/audits/CHATGPT_C02_17_96_PDF_288_AS_ISSUED_BOUNDED_SOURCE_PASS_20261215.json",
+            "data/audits/CHATGPT_C02_18_REGIONAL_INDUSTRY_SIZE_COVERAGE_AND_R474_3954_CELL_TRIAGE_20261215.json"
           ],
           "bounded_pass": {
             "accepted_at_jst": "2026-12-15T00:21:57.602+09:00",
@@ -15612,7 +15613,25 @@
           "scope": "全国労働力調査の公表当時版2017〜2024年96か月の月次就業者3産業区分はPDF96件・288原値の対象範囲を保存・原典QA確認。これ以外の研究要求（地域・事業所規模・就業形態・性年齢・産業詳細・交差分類）には未取得/未検証の部分がある。毎月勤労統計の事業所雇用者数は別母集団の指標。",
           "reason": "当時版全国3区分について旧『79/96 PDF』の不足はR466既存17件の再利用と独立SHA256再計算により解消。ただし研究計画の都道府県/産業/規模/就業形態/性年齢等の必要交差範囲と公式非公表例外、定義・調査母集団・改訂管理は全体として未充足。従ってC=PARTIAL_ACQUISITIONを維持。",
           "study_scope_gap": "全国労働力調査2017～2024年96公表当時PDF×3系列288/288独立照合完了（現保存APIと146一致・142版差）。公式長期接続Excel288/288は264一致・24差（すべて2017年）。別母集団の毎月勤労統計全国月次労働者数51,027行原表抽出・SHA/構造検査完了。地域別は埼玉県2017～2024月報96/96公式リンクを独立確認、2024年12月の事業所規模5人以上/30人以上公式原本XLSX2件取得・SHA/Git読戻し成功。ただし埼玉県以外の46都道府県、各月/産業/規模/就業形態/男女年齢の必要交差表と非公表例外、調査母集団/産業分類改訂/原値独立QAが未解決のためC02-15正式HOLD。旧R470/R471地方URLの抽出0件はHTMLパーサー制約であり非公表証明ではない。",
-          "updated_source_scope_note": "Historical assertion that 46 other prefectures lacked local monthly originals was superseded by 96-month MHLW local summary archive. Sampled workbooks have 47 prefectural labels. Detailed prefecture-by-industry-by-employment-type cross-tabs, official version changes and 96-month value audits remain unresolved. 2026-12-15 C02-15-17: 17 as-issued PDFs for 2023-08..2024-12 found in archived R466 and independently rehashed, 17/17. National 96-month, three-industry source scope now complete; no claim for cross-tabulated study scope."
+          "updated_source_scope_note": "Historical assertion that 46 other prefectures lacked local monthly originals was superseded by 96-month MHLW local summary archive. Sampled workbooks have 47 prefectural labels. Detailed prefecture-by-industry-by-employment-type cross-tabs, official version changes and 96-month value audits remain unresolved. 2026-12-15 C02-15-17: 17 as-issued PDFs for 2023-08..2024-12 found in archived R466 and independently rehashed, 17/17. National 96-month, three-industry source scope now complete; no claim for cross-tabulated study scope. 2026-12-15 C02-15-18: R474 Saitama 192 Excel workbook paths and sizes matched saved Git tree. Candidate 3954 rows consist of 3264 industry-source candidates (3166 numeric, 98 original masked markers) and 690 note rows, with 0 reference/coordinate duplications. Other 46 prefectures and full joint dimensions remain unverified. Not original-byte independent SHA nor original-cell equality.",
+          "latest_axis_audit": {
+            "recorded_at_jst": "2026-12-15T00:26:05.703+09:00",
+            "audit_reference": "data/audits/CHATGPT_C02_18_REGIONAL_INDUSTRY_SIZE_COVERAGE_AND_R474_3954_CELL_TRIAGE_20261215.json",
+            "status": "PARTIAL_ACQUISITION",
+            "mhlw_local_owner_months": 96,
+            "mhlw_xlsx_parsed_previous": 71,
+            "mhlw_xlsx_total": 72,
+            "mhlw_xls_parse_pending": 24,
+            "mhlw_2024nov_xlsx_parse_pending": 1,
+            "saitama_months": 96,
+            "saitama_size_specific_workbooks": 192,
+            "saitama_industry_source_candidate_cells": 3264,
+            "saitama_numeric_candidates": 3166,
+            "saitama_literal_markers": 98,
+            "saitama_nondata_notes": 690,
+            "full_cross_prefecture_industry_size_employment_sex_age": "NOT_PROVEN",
+            "independent_original_value_rehash_for_saitama": "NOT_DONE"
+          }
         },
         "integration": {
           "status": "NOT_ASSESSED",
