@@ -1094,3 +1094,8 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 ### 2026-12-14T18:13:03+09:00／GitHub Actionsランナー未割当 Issue #54（C07-9 XLS Issue #52の阻害要因）
 - 同一PR #53のpush attempt1/2とPRイベント、別ブランチのジョブ全てrunner_id=0、steps=[]、1〜2秒でfailure。取得したジョブログは404 BlobNotFound。GitHub Actions側の実行開始前障害と整合するが課金上限・quota等の具体原因は不明。別問題[#54](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/54)を登録。証拠[C07-9 CIランナー未割当の監査記録](../data/audits/RESEARCH_C07_9_ISSUE52_CI_RUNNER_ALLOCATION_20261214.json)。
 - Native Nodeテスト未実施とコード失敗を混同しない。無益な再実行は停止。アカウントのActions設定/使用量/ランナー状態を確認し、実行可能になったらPR #53の安全性試験を実行。PRはDraftに変更済み、パーサー実復旧・本番切替なし。
+
+
+### 2026-12-14T18:18:34+09:00／PASS最短候補の未通過原因（C05-8 / A05-2）
+- C05-8は7条件中唯一のHOLD条件2に、1994所得年の兵庫県・2015所得年の熊本県を公表原表が除外している地理的対象差が残る。厚労省公式2019資料でも明記。全県包含の同一定義値が見つからず、公式補間・値の捏造・対象縮小は禁止。[C05-8公表範囲監査](../data/audits/CHATGPT_C05_8_ALTERNATE_SCOPE_PUBLISHER_QA_20261214.json)。
+- A05-2の2024年全国6原セル＋0～4歳・85歳以上をJPSRE保存解析表から限定照合し、全体と男女の総人口・日本人人口は一致、5歳階級の個別差は千人単位の丸めと整合（[A05-2全国男女別整合性監査](../data/audits/CHATGPT_A05_2_NATIONAL_2024_JPSRE_SEX_SPLIT_QA_20261214.json)）。これは全年度版差・分母同一性の解決ではない。本番XLS parser Issue #52およびGitHub Actions Issue #54は未修復、保護回帰試験合格なし。
