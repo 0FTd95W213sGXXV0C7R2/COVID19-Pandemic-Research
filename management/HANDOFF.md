@@ -3733,3 +3733,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 
 ### 2026-12-15T08:48:29.365+09:00 — ユーザー指示による担当分離
 JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台帳 [CODEX_HANDOFF.md](CODEX_HANDOFF.md) に既存PR #62・Issue #61と受入条件を記録済み。ChatGPTはHOLD解消と独立原本照合に専念し、開発障害は台帳に記録して他の解消可能なHOLDへ移行する。Codexへの実行依頼は未送信。研究QA基準と認定状態は変更しない。
+
+
+### 2026-12-15T08:53:25.770+09:00／H02-3 原著保存PDF 1,743,182バイトの独立SHA-256検証
+- 新S-HOLD17件のうちH02-3を選び、既存原本 `data/raw/research/h02-3/nomura_et_al_2022_frontiers_863300.pdf`（Git blob `4f1c25c8b7953e79a8d9bdeb7e38b2ec1554efb4`）をGitHubからbase64で全量取得し、V8上の独立SHA-256実装で再計算。空文字とabcの標準試験2件を通過し、**1,743,182バイト／SHA-256 `33d9d9a49c9e748d0d29ff841b98edb2446ae42f85cd276e0ddedd1787ed9026`がDOT原本取得記録と一致**。公式PDF再取得0、新規解析・数値創作なし。
+- 出典[Frontiers原著](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.863300/full)でPHQ-9の985人・T1=11.5%、T2=16.6%と補足表S1への参照を再確認。ただしS1実ファイルのPDFは未取得。Figshare記事20629686は既知の公開先だがweb経路で取得不可、Firecrawlはクレジット不足でリクエスト実行前に拒否。代替値を率から逆算しない。図1説明の既知T1/T2反転と872/928の不一致はそのまま保持。
+- [既存H02-3監査JSON](../data/audits/CHATGPT_H02_3_NOMURA_FIGURE_CAPTION_AND_SUPPLEMENT_LOCATOR_20261215.json)に独立原本再ハッシュ・外部アクセス障害・残条件を追加しGitHub保存後に全文読み戻し一致。**S=HOLD維持**、Cは代表性・範囲不足、I=NOT_ASSESSED、A=NOT_AUTHORIZED。元109件のS-PASS92/HOLD17は変更なし。CodexにJPSREの実装修正を依頼せず、研究原本の独立検証を進めた。
+- 次回：Figshare正式S1原本を安全に取得・SHA/JST/版を固定し、T2 PHQ9率の分子分母を原表で確認。同じPDF SHA・既検算11点の重複は行わず、著者の正式訂正の有無も確認。S1が得られない場合は別のS-HOLDの未取得一次原典へ移動。
