@@ -1743,3 +1743,8 @@ JNA No.98 Table 58 five registered CSV rows matched publisher counts, percentage
 - [用途限定の統合QA](../data/audits/CHATGPT_X01_19_CY_GDP_DESCRIPTIVE_COMPATIBILITY_I_QA_20261214.json)を作成。JPSRE v20で日本の公式GDP CSV原本SHA `f51b802f...` 所有者読戻しを再確認し、既済WDI元原本のUSA/CHN/WLD×2017〜2024暦年GDP24値を再利用。日本8値＋海外24値＝**32/32**、同一年・実質GDP前年比％・年次頻度、欠落/重複0。
 - **I=PASS_BOUNDED_NAMED_USE**：2017〜2024年の日本・米国・中国・世界の「実質GDP年間成長率」の*記述的なマクロ経済背景比較*に限定。公表版は日本2026-12-08・WDI lastupdated 2026-11-11、各国統計方法・小数精度が異なり、WLDは独立した国ではなく合成集計。FY/CY無断連結・CPI世界中央値の加重物価扱い・因果統計や交絡調整に使用しない。
 - 正式QA台帳の`qa_v2.integration`に限定I判定と未認定用途を明示。研究全体の因果推論用Iは未査定、**A=NOT_AUTHORIZED**、C=PARTIAL_ACQUISITION、X01-19 S既PASS項目数増分0、現行109件のS-PASS59・HOLD50（他チャット並行更新含む）。研究用推定・パネル生成はしていない。
+
+### 2026-12-14T23:51+09:00／X01-19取得範囲Cの研究要件照合（追加取得なし）
+- 研究計画README.mdのC05/X01宏観経済・国内外経済情勢の記載と優先取得台帳`data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv`行109を照合。[7条件に分けたC不足判定監査](../data/audits/CHATGPT_X01_19_RESEARCH_REQUIREMENT_COVERAGE_SCOPE_20261214.json)を新規保存。マクロ要件は実質・名目GDPと物価及び国外情勢だが、外国の選定、比較期間、分析変数、国内地域粒度、月次と年次の接合法は未確定。研究計画が未指定の条件を勝手に推定しない。
+- 既存S限定PASS：日本FY GDP名目実質2公表版各16値、日本CY実質前年比8値、全国月次季節調整済CPI1010値、WDI米国/中国/世界GDP・CPI年次48値。IはCY2017–2024日本/米中/世界実質GDP前年比32観測の*記述的背景比較*のみ限定PASS。異なる版、世界CPI中央値、FY/CY非混合の制約は保持。
+- JPSRE v20能力確認2026-12-14T23:50:57.228+09:00：公式取得・所有者保存・CSVパーサAVAILABLE、PDFパーサDISABLED。今回の追加ダウンロード0。X01-19 C=PARTIAL_ACQUISITION、I用途限定、A=NOT_AUTHORIZED、旧HOLD、S項目増分0。QA再計算S-PASS59/HOLD50（並行更新あり得る）。
