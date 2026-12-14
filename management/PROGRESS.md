@@ -2333,3 +2333,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 08:57:42 JST／B01-11 国内PPE調査の検算・残ゲート
 - [監査](../data/audits/CHATGPT_B01_11_PPE_TABLE2_TABLE3_FULL_DOMESTIC_20261215.json)の46組を再集計：一致46/46。これは転記値の算術整合性であり独立原セル照合ではない。原本未検証のためS-HOLD維持。JPSRE保存原本検索は32件のみ、未完了。新規PASSなし。
+
+
+### 2026-12-15 08:57 JST／H01-3超過死亡・観測死亡月次96件の公式API直接照合
+- JPSRE v20（本番 dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ）のe-Stat人口動態統計確定数上巻5-4（`0003411651`、死亡数、単位人）に対し、2017～2024年を固定して取得ジョブ `92cd1e99b6be682368579a5fd4b03b9ba492d99eed86dbac2d6707590c91e5f7` をCOMPLETE（1頁112件、報告112件）まで実行。保存ページを分割して全112値確認。内訳は月次96、年次総数8、不詳の原文記号 `-` 8。対象メタデータ公開日2026-11-30、取得時のJPSREメタデータ検査08:57:29 JST。
+- 既存[第三者表示からの転記CSV](../data/curated/public_source_transcriptions/h01_mhlw_eStat_table5_4_2017_2024_monthly_final_96_cells_transcribed_20261203.csv)と公式APIの年×月96座標全件が**96/96一致、不一致0**。月12件の合計と同表の年計が**8/8一致**。年計2017～2024順に1,340,567 / 1,362,470 / 1,381,093 / 1,372,755 / 1,439,856 / 1,569,050 / 1,576,016 / 1,605,378。新規JPSRE原典バイト認証SHAは未検証（保存APIページのSHAのみ）。
+- [一次API原値照合監査JSON](../data/audits/CHATGPT_H01_3_ESTAT_MONTHLY_MORTALITY_BASELINE_INDEPENDENT_API_CROSSCHECK_20261215.json)をcommit `645512ff263988757e684e21856a3b336d0b5059` で保存し全文読み戻し一致。別モデルの超過死亡（期待死亡と観測死亡の差）を月次96セルの観測死亡と混同しない。H01-3 **S-HOLD維持**、新規項目PASS0、S-PASS92/HOLD17維持、I未評価、分析未認可。H02-3のPMC補足PDFはJPSREが`OFFICIAL_HOST_NOT_APPROVED`で通信前拒否、再試行なし。
+- 次の解消条件：実際の超過死亡の同一モデル・同一基準線の月/週系列の出版社原本・原バイトSHA・版・時間粒度の検証。政府観測死亡の確定値と推計を明示的に別系列とする。原本HTTPバイトの認証なしにSOURCE完全PASSへ昇格しない。
