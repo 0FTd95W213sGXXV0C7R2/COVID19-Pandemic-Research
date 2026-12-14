@@ -1,0 +1,69 @@
+{
+  "audit_id": "CHATGPT_P01_20_POPULATION_144_SOURCE_ID_CORRECTION_AND_BOUNDED_QA_20261214",
+  "recorded_at_jst": "2026-12-14T22:13:50.157+09:00",
+  "item_id": "P01-20",
+  "assessment": "S_PASS_BOUNDED_POPULATION_SOURCE_ONLY",
+  "scope": {
+    "subject": "全国および47都道府県の各年10月1日現在の総人口（男女計）、2020・2021・2022年、144個の既公表値",
+    "publisher": "総務省統計局",
+    "units": "人",
+    "source_tables": [
+      {
+        "year": "2020",
+        "e_stat_id": "0003448222",
+        "published": "2022-04-15",
+        "cells": 48
+      },
+      {
+        "years": "2021-2022",
+        "e_stat_id": "0004001644",
+        "published": "2023-04-12",
+        "cells": 96
+      }
+    ],
+    "limits": [
+      "政策指定期間・政策対象区域の人口割合/政策曝露をこの分母だけでは認定しない。",
+      "人口は10月1日時点の静態値であり、政策期間との接続と月次・日次への補間は未検証。",
+      "自治体境界変更・年齢層・市区町村・対象業種の人口は対象外。",
+      "JPSRE所有者アーカイブにおける原HTTPバイトの独立SHA-256検証は行っていない。"
+    ]
+  },
+  "checks": {
+    "github_api_2020_path": "data/audits/r165_api/0003448222.json",
+    "github_api_2021_2022_path": "data/audits/r165_api/0004001644.json",
+    "archived_2020_git_blob": "678dcddbce7fa9305c26e23422bec7e63d5b0283",
+    "archived_2021_2022_git_blob": "bf26c0844dfb04a0249a9ae4be752c9a5c025054",
+    "archive_2020_rows": 48,
+    "archive_2021_2022_rows": 96,
+    "saved_to_current_jpsre_value_coordinate_matches": 144,
+    "current_jpsre_2020_2021_2022_page_complete": true,
+    "normalized_csv": "data/processed/P01_POPULATION_DENOMINATOR_ESTAT_2020_2022_20261208.csv",
+    "normalized_pre_correction_blob": "6dfdfd2262e0648060d2843512c77f9dcbbceea9",
+    "normalized_post_correction_blob": "99a979a29167bb7f23cfd5ef60fec6fe0c8edfc9",
+    "normalized_values_match": 144,
+    "normalized_values_mismatch": 0,
+    "unique_region_year_keys": 144,
+    "duplicate_region_year_keys": 0,
+    "wrong_source_table_ids_prior": 48,
+    "wrong_source_table_ids_after_fix": 0,
+    "affected_year": "2021",
+    "incorrect_before": "0003448222",
+    "corrected_to": "0004001644",
+    "other_csv_columns_unchanged": true,
+    "source_provenance_original_response_sha256_2020": "557c3a0a0b973dfd76177936ede87b48bcfd60749abd5af3d44c8282adfa1446",
+    "source_provenance_original_response_sha256_2021_2022": "58f0915e441b25ceda4aa7d46294176733a7dfcb5f2cfbfc1069e26226a1effa",
+    "current_api_observed_at_jst": "2026-12-14T22:13:50.157+09:00"
+  },
+  "status": {
+    "S": "PASS",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED"
+  },
+  "note": "2021 source ID column had 48 wrong literals despite all population values matching; corrected in place and verified via GitHub readback. Historic R165 source-literal comparison only checked 144 numeric values, not table ID attribution. Broader P01-20 policy exposed population requires own area/date join QA.",
+  "prior_audits": [
+    "data/audits/R165_COORDINATE_COMPARISON.json",
+    "data/audits/SOURCE_BATCH_R147_20261208.json",
+    "data/audits/JPSRE_QA_V2_P01_SIX_POLICY_ITEMS_EVIDENCE_GATE_20261214.json"
+  ]
+}
