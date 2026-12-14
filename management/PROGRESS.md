@@ -1760,3 +1760,9 @@ JNA No.98 Table 58 five registered CSV rows matched publisher counts, percentage
 - e-Stat公式表`statInfId=000040366363&fileKind=0` XLSX原本`r6-4-15-1.xlsx`（17,494バイト、SHA256 `71ede59de3b33fb2b5204cec2b81040e6d4a7d9d31917c3ee8f560aa36a0ae86`）をJPSRE v20で2026-12-14T23:54:24.057+09:00取得、認証付き原本・来歴読戻し成功。既存GitHub保存XLSX・Dot 2026-12-11監査とSHA一致。所有者索引374件を検索完了して同ファイル未登録を確認後、原本1件のみ取得。
 - XLSX `小中長欠(4-15-1)` 638セルをJPSRE解析・4ページ読戻し。47都道府県＋全国48行の地域コード・名称48/48一致、各行6数値（小学校/中学校/小中計の不登校人数と1,000人在籍当たりの人数）288/288が既存監査のExcel値と一致、欠落・重複・差異0。過去Dot監査が同一版の文部科学省公式PDFと288/288独立照合済みであり、現在PDF GitHub blobも従前の`6f0fb27...`と一致。PDF原本バイトSHAの新規再計算は実施せず既存独立照合を再利用。[最新監査](../data/audits/CHATGPT_C01_12_FY2024_PREFECTURE_288_SOURCE_S_PASS_20261214.json)。
 - [正式109項目QA](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)でC01-12のS HOLD→PASS（2024年度288値限定）に変更（commit `5bcb5c8c88c237dd282e9083a2b476461811683b`）。S-PASS 60→61 /109、S-HOLD 49→48（同時並行更新含む変更直前・直後）。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧七条件HOLD維持。2017–2023年度・高校・学年・設置者別・訂正通知全体への拡大なし。
+
+
+### 2026-12-14T23:58+09:00／C07-9 スポーツ参加阻害要因40公表割合の限定S-PASS
+- [C07-9限定S原本監査](../data/audits/CHATGPT_C07_9_FY2021_2022_40_SURVEY_BOUNDED_SOURCE_S_PASS_20261214.json)：2021年度Q16（総数8）、Q30（総数8）、2022年度Q29（総数/男女別24）の40割合を固定。保存スポーツ庁原本PDF2件（原本SHA `7470c017...`、`7054c911...`）およびCodexの独立PDF照合40/40を再利用し、候補40値と原典座標40値のキー・数値を今回全件再突合。40/40一致、重複/欠落/不一致0。GitHubから原PDFのヘッダーと実長（1,316,463B/985,853B）を確認、既存SHA読戻し証拠を受入。再取得・原本SHA新規再計算・PDF内容再抽出は実施していない。
+- 新S判定：C07-9は上記40割合に限り`PASS`、研究全体**62 PASS/47 HOLD**（直前61/48から+1）。[109項目正式台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)を更新。文化活動全般、機会の直接測定、地域・年度・設問をまたぐ比較、因果推論は認定しない。C `PARTIAL_ACQUISITION`、I `NOT_ASSESSED`、A `NOT_AUTHORIZED`。旧七条件20 PASS/89 HOLDと正式採用は変更なし。2021 Q16/Q30と2022 Q29の回答母数・設問差を厳守し、2021 Q30の重複監査値を独立観測件数に再加算しない。
+- 監査commit `93ac9e9bc2b7a7639bc669e3cad82d27f8a09c1f`、正式QA台帳commit `ca1d61532e3d7986c6d825fabeee24a78c67188b`。次回は残りS-HOLD47件から原本/独立照合済み項目を選択。C07-9の上記2原本は改訂問題がない限り再取得不要。
