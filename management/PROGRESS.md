@@ -1734,3 +1734,7 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 厚生労働省 https://www.mhlw.go.jp/stf/corona5rui.html をJPSRE v20公式取得（200、78,547 B、原本SHA-256 `dfbdec1bbf23cc9055bda6a39e3cd7c1bd4f28e8a6ea55702b6f612d48725cdd`、来歴SHA `0dad7ab9c86ab294b18f1389f759441deab9cfdce6f27c82e00df3eb`）。取得JST 23:45:33.062、保存・読み戻し成功のツール報告。保存前所有者索引337件走査で対象URL0件。
 - 原公式本文の2023-05-08の5類移行・感染者/濃厚接触者への法定外出自粛要請終了と、施設による就業上の判断が別であることを確認。実運用件数・2020〜22年の法令時系列は未確認。
 - **不具合**：declared `text/html`なのにJPSREが`text/csv`・1270行として誤認し、保存済原本`verify_official_file`が`FILE_VERIFICATION_UNAVAILABLE`。独立SHA・適切な形式認定が成立せず、**B02-11 S=HOLD、C=PARTIAL、I未査定、A未許可／増分PASS0**。詳細[監査](../data/audits/CHATGPT_B02_11_5RUI_OFFICIAL_HTML_OWNER_ORIGINAL_AND_CONTENTTYPE_GATE_20261214.json)・エンジン[Issue #57](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/57)。Codex担当XLS Issue #52とは分離。
+
+
+### 2026-12-14T23:46+09:00 — B01-7 / B02-9 bounded S-PASS
+JNA No.98 Table 58 five registered CSV rows matched publisher counts, percentages and denominator; Table 127 total corroborates. Archived integrity 555272e; table audit 4916b50; formal ledger 704c8f5. S PASS 59/109, HOLD 50/109; ethics 6/12. C/I/A and legacy statuses unchanged. No JPSRE reacquisition. Scope limited to five registered JNA rows; other sources not certified.
