@@ -1,0 +1,136 @@
+{
+  "audit_id": "CHATGPT-P03-9-SIDER-NAKAMOTO-RELEASE-DID-SCREENING-20261215",
+  "recorded_at_jst": "2026-12-15T00:59:29.961+09:00",
+  "branch": "research/acquisition-qa-r142",
+  "research_items": [
+    "P03-9",
+    "P03-10",
+    "P03-12",
+    "P03-13"
+  ],
+  "qa_baseline": {
+    "ledger": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+    "source_pass_all": 81,
+    "source_pass_P03": 0,
+    "source_P03_total": 9,
+    "primary_P03_9_source": "HOLD",
+    "primary_P03_9_coverage": "HOLD_UNVERIFIED"
+  },
+  "sider_scholar": {
+    "account_link_name": "Sider Scholar",
+    "completed_query": "Japan COVID-19 emergency declaration lifting difference-in-differences",
+    "scholar_result_id": "f70ceb40-8f69-4a35-ba6b-49c369514e46",
+    "returned_records": 24,
+    "query_filters": {
+      "from_publication_date": "2020-01-01",
+      "to_publication_date": "2026-12-15"
+    },
+    "other_query": "Japan COVID-19 emergency declaration lifting transmission effect",
+    "other_query_result": "INTERNAL_ERROR",
+    "more_detailed_pubmed_queries": [
+      {
+        "title": "State of Emergency and Human Mobility during the COVID-19 Pandemic in Japan",
+        "status": "NCBI_429_TOO_MANY_REQUESTS"
+      },
+      {
+        "title": "Japanese travel behavior trends and change under COVID-19 state-of-emergency declaration",
+        "status": "NCBI_429_TOO_MANY_REQUESTS"
+      },
+      {
+        "title": "Association between Lifestyle Changes and at-Home Hours during and after the State of Emergency Due to the COVID-19 Pandemic in Japan",
+        "status": "TITLE_LOOKUP_NO_RESULT"
+      }
+    ],
+    "not_claimed": "No new source paper was imported to JPSRE owner originals; Sider search results alone do not constitute source PASS or complete full-text original download."
+  },
+  "key_candidates": [
+    {
+      "openalex_id": "W4302287502",
+      "paper": "The impact of declaring the state of emergency on human mobility during COVID-19 pandemic in Japan",
+      "authors": "Nakamoto et al.",
+      "publication_year": 2022,
+      "doi": "10.1016/j.cegh.2022.101149",
+      "journal": "Clinical Epidemiology and Global Health",
+      "publisher_url": "https://www.sciencedirect.com/science/article/pii/S2213398422001919",
+      "pmc": "PMC9534784",
+      "data": "Daily mobile phone based mobility, 47 Japanese prefectures, 2020-02-01 through 2021-04-30",
+      "design": "Difference-in-differences, contrasts four Tokyo metropolitan prefectures Tokyo/Kanagawa/Saitama/Chiba and earlier-released Osaka/Hyogo/Fukuoka/Aichi, with second SoE 2021-01-08 through 2021-03-21",
+      "post_release_comparison": "Published report includes differential mobility results up to day 21 after release; indexed original source excerpt provides regional percentages but denominator and detailed contrast basis still require independent exact table check.",
+      "outcome": "human mobility, not confirmed COVID-19 infection reduction",
+      "qa_screen": "P03-9 relevant direct post-lifting mobility outcome, NOT a verified duration of infection-prevention policy causal residual effect",
+      "risks": [
+        "parallel pandemic trends",
+        "time-varying local policy responses",
+        "voluntary behavior and event-study parallel-trend assumptions",
+        "cannot apply mobility coefficients to infection-rate causal effects"
+      ]
+    },
+    {
+      "openalex_id": "W4281912213",
+      "paper": "State of Emergency and Human Mobility during the COVID-19 Pandemic in Japan",
+      "author": "Shohei Okamoto",
+      "pmc": "PMC9167861",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9167861/",
+      "screen": "Four SoE phases and mobility measures, candidate secondary corroboration; not a standalone infection-effect duration estimate."
+    },
+    {
+      "openalex_id": "W3189877558",
+      "paper": "Association between Lifestyle Changes and at-Home Hours during and after the State of Emergency Due to the COVID-19 Pandemic in Japan",
+      "doi": "10.3390/nu13082698",
+      "pmc": "PMC8398728",
+      "study": "September 2020 online cross-sectional retrospective recall, 10,000 recruited, with pre/April-May/post periods",
+      "source_excerpt_verified": "Of the 3272 respondents with extended at-home hours during stay-home requests, 1328 (40.6%) returned/reduced to pre-pandemic levels by September, and 1944 (59.4%) continued extended hours",
+      "interpretation": "Behavioral persistence with retrospective recall; no identification of policy treatment's lasting infection prevention effect; not duration hazard, cannot extrapolate to population causal timing."
+    },
+    {
+      "openalex_id": "W3115271663",
+      "paper": "Japanese travel behavior trends and change under COVID-19 state-of-emergency declaration: Nationwide observation by mobile phone location data",
+      "author": "Yusuke Hara, Hiromichi Yamaguchi",
+      "status": "SEARCH_CANDIDATE_ONLY",
+      "screen": "mobility timing candidate; must screen full-text methods for explicit release effects, estimand and units."
+    }
+  ],
+  "web_primary_verification": [
+    {
+      "source": "https://www.sciencedirect.com/science/article/pii/S2213398422001919",
+      "verification": "publisher abstract, study population/time and difference-in-differences method"
+    },
+    {
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9534784/",
+      "verification": "indexed original excerpt included reported mobility at 21 days after earlier lifting, but direct open in this run returned reCAPTCHA, so full exact table coordinates not independently confirmed"
+    },
+    {
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8398728/",
+      "verification": "original text of observational retrospective survey and numerator-denominator descriptions retrieved in web indexed text"
+    }
+  ],
+  "jpsre_v20": {
+    "capabilities_checked": true,
+    "official_host_list_checked_prior_audit": true,
+    "approved_hosts_include_PMC": false,
+    "new_original_files_downloaded": 0,
+    "source_qa_promotions": 0,
+    "usage": "Compared scholarly primary-source acquisition feasibility with archive restrictions; no false JPSRE acquisition."
+  },
+  "judgment": {
+    "new_verified_candidate_records": 4,
+    "new_selected_methodological_comparator": 1,
+    "full_original_bytes_archived": 0,
+    "independent_SHA256_checks": 0,
+    "post_lifting_infection_effect_duration_directly_quantified": false,
+    "qa_v2": {
+      "S": "HOLD",
+      "C": "HOLD_UNVERIFIED",
+      "I": "NOT_ASSESSED",
+      "A": "NOT_AUTHORIZED"
+    },
+    "new_source_pass": 0,
+    "formal_adoption": 0
+  },
+  "next_steps": [
+    "Inspect Nakamoto's official primary full text: 21-day matched effect table, pre-trends, baseline, exact group and unit, release dates and clustering assumptions; do not equate DiD % mobility with infection rate.",
+    "Archive exact authorized paper full-text original bytes and independent SHA256 / original readback with JST; current JPSRE only approved public statistical sources, not scholarly PMC.",
+    "Search within Sider Scholar for causal infection incidence counterfactual after end of 2020-05-25 declaration, operational persistence/decay threshold and CI; existing mobility alone insufficient.",
+    "Record the 24-result search separately from accepted source evidence; further full-text evidence may change methodological classification but not pass without source verification."
+  ]
+}
