@@ -2929,3 +2929,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - e-Stat公式URL `https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031747673&fileKind=0`から旧XLS `hyo07.xls` 45,056バイト取得。JPSRE v20所有者保存・来歴読戻し `ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED`。original SHA-256 `9e8cff790f753175d6a7a53718309f3e2ef8cfa6aaf80a428a2c7c40741394d1`、provenance SHA-256 `3dfab4884d65a300b7ed259e823660c2c0eb299389614e9af4c64e178c0e85c1`、取得2026-12-14T22:25:13.554+09:00。独立公式原値照合・原表意味確認とは区別。
 - 同SHAのXLS解析が `PARSER_UNAVAILABLE` / `PARSER_STARTUP_FAILED` / `LAUNCHER_MISSING`（LOCAL_LANDLOCK、retryable=false）。既保存原本から表題/年度/対象座標をまだ読めないため**H04-9 S=HOLD, C=PARTIAL_ACQUISITION, I=NOT_ASSESSED, A=NOT_AUTHORIZED**。公式表の同一性・2011〜2024の全対象網羅・値一致未証明。新S 42/67、旧7条件・正式採用不変。
 - [監査JSON](../data/audits/CHATGPT_H04_9_2011_2024_OFFICIAL_XLS_OWNER_READBACK_AND_PARSER_GATE_20261214.json)を独立保存・読戻し済み。次回は重複ダウンロード禁止、代替のBIFF XLSパーサーまたは公式同版別形式の同定から開始。恒常解析不具合はDotの技術改善対象とし統計QA認定へ混同しない。
+
+
+### 2026-12-14T22:33:14.964+09:00／JPSRE #56：厚労省旧公開CSV 2件の完全一致URL候補
+- [厚労省公式掲載ページ](https://www.mhlw.go.jp/stf/covid-19/open-data.html)で重症者数・累積死亡の元URLを確認。Dot側のHTTPS HEADは2/2で200・証明書検証成功・転送なし、Content-Typeは両方application/octet-stream。CSV本体・値の再取得なし。本番v20のネットワーク前拒否とは別の確認。
+- 既存の個別原本登録機構に2件だけ追加し、この2件に限り転送を拒否する隔離候補は認可回帰9/9。ホスト全体を許可しない。相互転送、別ホスト、別パス及びクエリは不許可。研究QA・本番・既存原本は変更なし。
+- [固定ソース・候補差分・試験と再開地点](../data/audits/JPSRE_ISSUE56_DOT_EXACT_CSV_POLICY_20261214.json)（SHA-256 b70d4ae139cc6a1b89ad3a6d8b7367e693e110e27be3cb0280556adb12afb65d）。状態TESTING。次は現行開発HEADと担当の競合がないことを確認し、固定トランスポートと所有者読戻しを含む回帰を通す。保護プレビューが利用可能になった場合のみ、既存原本SHAとの一致を確認。#55の本番404は別事象で原因未確定。
