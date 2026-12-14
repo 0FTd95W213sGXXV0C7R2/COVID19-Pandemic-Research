@@ -3356,3 +3356,11 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - JPSRE v20 mhlw許可ホストは `www.mhlw.go.jp`、CSV配信サブドメイン `covid19.mhlw.go.jp` は別ホスト・このルートでは原本再取得不可。直接ネットワークはDNS失敗。e-Stat 2021調査年キーワード2カタログ検索完了（35候補中20返却15省略）、検索対象は介護・福祉調査等で発症日ベースの県別陽性者原データに非該当。JPSRE所有者保存原本索引のURL検索は32件走査一致0だが走査未完。
 - [監査JSON](../data/audits/CHATGPT_P03_9_MHLW_1209_DAY_REPORT_DATE_WINDOW_AUDIT_20261215.json) commit `4319b7a9453a20dc5efead50d2815ade9a451539`、読み戻し一致。今回の新規S-PASS/分析採用0、正式82/109、P03 0/9維持。
 - 次：①2026-11-17 GitHub Actions由来厚労省CSV original artifact実バイト（READMEのSHA `6493df56...`）を保存証拠とともに独立再照合、②47都道府県報告日別系列の2020-05-14/21/25段階解除比較の設計と正規化検査、③発症日ベースの実効再生産数との区別、④適切な比較群・交絡処理のない単純全国解除前後平均から残効日数を推定しない。
+
+
+## 2026-12-15T01:21:00.863+09:00（研究ChatGPT／P03-9：2020年宣言解除日39/3/5コホート・MHLW原CSV回収可否）
+- ブランチ `research/acquisition-qa-r142` 最新正式109QA **S-PASS82/109、P03 0/9**。新S-PASS 0、P03-9 S HOLD/C HOLD_UNVERIFIED/I NOT_ASSESSED/A NOT_AUTHORIZED。
+- GitHubに保存済み政策台帳 `data/policy/staging/emergency_2020_prefecture_intervals.csv`：全47県、解除決定日5/14 **39県**、5/21 **3府県（京都・大阪・兵庫）**、5/25 **5都道県（北海道・埼玉・千葉・東京・神奈川）**。政策開始指定は4/7=7県、4/16=40県。**全国一律5/25扱いは不可**。本表は決定日で法的な解除時刻の保証ではない。
+- 厚労省新規陽性者原本 `newly_confirmed_cases_daily.csv` の過去取得（run `44047413844`、2026-11-17 17:31 JST）はワークフロー一時artifact保存14日設定。runの現在artifact返却0、repo treeに `data/raw/mhlw` 原CSVなし、JPSRE owner保存索引32件部分走査一致0。原本SHA `6493df56...` はREADMEの既存記録のみ、今ターン未再計算。全国派生CSV1,209日値はあるが、県別元CSVを今回読み戻せていない。別のバックアップは未確認。
+- JPSRE v20の許可ホスト `www.mhlw.go.jp` と元CSV `covid19.mhlw.go.jp` は一致せず、無許可原本取得なし。新監査：[P03-9コホート・artifactゲート](../data/audits/CHATGPT_P03_9_47_PREF_STAGGERED_LIFT_RAW_ARTIFACT_GATE_20261215.json) commit `3890f6abd3db2e23cb284321ba8b288679da83ec`、読戻し一致。GitHub新規作成初回409は最新HEAD確認して再試行成功。
+- 再開：①許可された別保存経路にある2020年県別厚労省原CSVを元SHAで発見し原本バイト読戻し、②Date・ALL・47県原値と欠損・修正記号を1209日全件確認、③解除日コホート別の報告日系列を作成、④感染者報告遅延・先行トレンド・他政策の交絡を含む識別設計が成立するまで政策効果持続日数を算出しない。
