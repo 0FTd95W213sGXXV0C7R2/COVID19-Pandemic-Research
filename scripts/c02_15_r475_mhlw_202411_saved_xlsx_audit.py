@@ -126,8 +126,8 @@ def run():
             })
     if len(sheet_evidence) != 4:
         errors.append("expected exactly four statistical sheets")
-    if sum(x["cell_count"] for x in sheet_evidence) != 2024:
-        errors.append("expected 4x506 stored cell coordinates")
+    if sum(x["cell_count"] for x in sheet_evidence) != 2556:
+        errors.append("expected 4x639 stored cell coordinates including XML empty stubs")
     if not all(str(x["national_label_raw"]).startswith("全国") for x in sheet_evidence):
         errors.append("national label in A6 not found in all sheets")
     result={
