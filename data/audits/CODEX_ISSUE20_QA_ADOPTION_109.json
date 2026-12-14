@@ -6240,21 +6240,24 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-15T00:05:33.447+09:00",
+        "audit_reference": "data/audits/CHATGPT_A03_6_2023_TABLE54_REMAINING18_105_OFFICIAL_CELL_CROSSCHECK_20261215.json",
         "source": {
           "status": "HOLD",
-          "scope": "部分取得（院内がん登録病期別465数値）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "scope": "2023年版院内がん登録・表5-4は継続参加738施設、6部位×2018–2023年36群、215?ではなく210の原表座標を新規105と既存Dot105で全対象直接照合済（105+105/210一致）。2022年版は別の749施設・255行。S全体の原本SHA/版確認や2018図表N不一致が残るためHOLD。",
+          "reason": "2023版Table 5-4の残存18群105セルを出版PDF125頁と直接照合105/105一致。2020–22年の既済Dot表監査105/105を再利用し、2023版210セルの公表数値座標照合を網羅。残余36群は総数と掲出病期合計に全て差85–1757件、未分類の意味断定禁止。2023公式PDFの独立保存原本SHA/GitHub bytes認定がこの追補ではなく、2018図のNと表5-4総数の異同が未解明。2022版と母集団が異なる。これらを解決するまではS HOLDを維持。",
           "evidence_refs": [
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
-            "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json"
+            "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
+            "data/audits/CHATGPT_A03_6_2023_TABLE54_REMAINING18_105_OFFICIAL_CELL_CROSSCHECK_20261215.json",
+            "data/audits/DOT-AUD-20261209-28.json",
+            "data/processed/A03_6_HBCR_STAGE_REBUILT_20261208.csv"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
           "scope": "部分取得（院内がん登録病期別465数値）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
+          "reason": "2023版表5-4は原表105＋既存105セルの直接照合証拠が揃ったが、2018の図のNと表総数の6部位間差、2022版との施設母集団及び元PDF版整合、調査要求全体が残る。",
           "study_scope_gap": "Verify original scope/unit/denominator and version; publish source-specific bounded subset only"
         },
         "integration": {
