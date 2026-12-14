@@ -2860,3 +2860,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - C02-4は[別チャットへ移管済み](./HANDOFF_C02_4_TO_PARALLEL_CHAT_20261214.md)。今回新規原本ダウンロード0、H01-2/H01-12/H05-6/C02-15等の別並行項目へ変更なし。
 - 次工程：2017～2021年の同一母集団・公表版の明確な独立原典または公式遡及版との対応を確定し、差異23件を説明。研究に使う分母や地域/年齢範囲はCおよびIで別審査、S-PASS72セルを用いた未許可の独自分析は行わない。
 
+
+
+### 2026-12-14T21:46:40.342+09:00／A01-1：既存GitHub原本Excel 286,999Bの独立SHA-256検証に成功
+- [監査証拠](../data/audits/CHATGPT_A01_1_GITHUB_ARCHIVED_XLSX_SHA256_INDEPENDENT_READBACK_20261214.json)：消防庁公式救急搬送困難事案の既存GitHub XLSX `data/raw/research/issue20-followup/A01-1.xlsx` を GitHub `fetch_file(encoding=base64)` で実際に読み、デコード済み286,999バイトのSHA-256を独立したJSアルゴリズムで再計算。**bc586c494b32dd83c8d79c1ffd736e828ca208c93a7932667c5a606e1a6a4101** は2026-12-12公式取得時記録に完全一致。ZIP形式の先頭シグネチャも確認。GitHub保存原本の完全性はPASS（公式サイトの現行版が同一バイトであること、内部の統計意味論までは認定しない）。公表原本への再アクセス0件。
+- 既存構造監査（4シート、52消防本部、43,419数値＋1原表空欄、834完全週の印字合計一致）を再利用。JPSRE現所有者索引・原本は未保存のため原本＋来歴認証読戻し `ORIGINAL_UNAVAILABLE` のまま。JPSRE保存障害とGitHubの原本完全性を混同しない。今後、原値独立標本と消防本部参加・週次公表版定義が必要。
+- 正式109項目台帳のA01-1監査証拠・S=HOLD理由を更新・読戻し。全体新S **PASS35/HOLD74**（他の並行変更を保持）、A01-1 **S=HOLD, C=PARTIAL_ACQUISITION, I=NOT_ASSESSED, A=NOT_AUTHORIZED**、旧七条件QAと研究採用の変更なし。新規取得0、分析0。
