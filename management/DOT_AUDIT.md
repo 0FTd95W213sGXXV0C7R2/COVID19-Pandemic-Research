@@ -1428,3 +1428,9 @@
 - 15:57の失敗7件のうち、既存原本が同定できた3件を目的全数照合（N=k=3、100%、障害全体の3/7）。最新公式配布バイトと固定GitHubの実バイトは3/3完全一致、不一致・判定不能0。C04-9の確報リンク係数は[JPSREで404だった同じ公式URL](https://www.stat.go.jp/data/mbss/zuhyou/link_202501k.xlsx)が通常GETで200。C03-13の令和5年度全国集計は[厚労省現行目録](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000092189.html)の `001465170.pdf` が保存済み。旧 `001465097.pdf` の再試行は不要。
 - E00-13の公式ZIPは保存済みと同一、CRC検査も合格。ただし中身は展開約105 MBのNDJSON 1本で、JPSREの形式拒否原因は未確定。上限・認証は変更しない。別経路再取得で確認に使っただけで、3原本の二重保存・JPSRE再試行は0。
 - [SHA-256・固定原本パス・判定](../data/audits/DOT-AUD-20261214-167_EXISTING_ORIGINALS_REUSE_AFTER_JPSRE_FAILURES.json)（証拠SHA-256 `5e32371e7e0ed721a96bf526f66b7ca819b4c85051fc3af5d458593d70148803`）。この3件は保存済みとして再取得せず、未確認4件を別に扱う。研究HOLD・正式採用不変。
+
+
+### 2026-12-14T16:36:01+09:00／DOT-AUD-20261214-168・C07-9 文化庁調査PDFの公式原本を保存
+- [文化庁調査ページ版](https://www.bunka.go.jp/tokei_hakusho_shuppan/tokeichosa/pdf/94237401_01.pdf)を公式HTTPSで直接取得（HTTP 200、転送なし）。2024年度調査・2025年3月報告書の[原本](../data/raw/c07/bunka/fy2024/94237401_01.pdf)を無改変保存。2,370,168 B、117ページ、SHA-256 `2013b3fbb6149d009070d82142f3a95d3e49cd9f814b48b370a250964f786ef6`。原本識別の目的全数1/1、統計値の追加監査ではない。
+- [文化審議会の配布版](https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/23/01/index.html)も同じ117ページだが、1,739,108 B・別SHA。元PDFに代入せず二重保存なし。PDF情報では両版ともAES暗号化・閲覧/印刷/コピー可。JPSREのホスト許可だけで既存の暗号化PDF判定を通るとは確認していない。暗号化解除・JPSRE再試行・許可設定変更なし。Issue #51は継続。
+- [取得、版、権利・SHAの証拠](../data/audits/DOT-AUD-20261214-168_C07_9_BUNKA_OFFICIAL_PDF_ORIGINAL.json)（証拠SHA-256 `af7a2fd4e6103fe11444bf6b60cfe57147d98effa6cf404526b8614d71a5c77d`）。今後はこの原本を再利用。全年度・地域・属性の不足と分母差は別に扱い、C07-9正式HOLD・全体PASS20／HOLD89維持。

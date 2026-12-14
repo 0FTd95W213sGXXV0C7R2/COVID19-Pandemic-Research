@@ -1065,3 +1065,9 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 
 ### 2026-12-14T16:24:25.257+09:00 C07-9 2016スポーツ原本
 - e-Stat 000031577972 XLS 58,368B 原本保存・読戻し成功、初回索引失敗。修復結果 {"indexState":"REGISTERED","acquisitionState":"DOWNLOADED"}。文化庁調査のe-Stat検索0件（不存在の証明ではない）、Issue51未解決。正式QA PASS20/HOLD89維持。AI/OCRなし。[証拠](../data/audits/RESEARCH_C07_9_SPORT_2016_ORIGINAL_20261214_1624.json)。
+
+
+### 2026-12-14T16:36:01+09:00／DOT-AUD-20261214-168・C07-9 文化庁調査PDFの公式原本を保存
+- [文化庁調査ページ版](https://www.bunka.go.jp/tokei_hakusho_shuppan/tokeichosa/pdf/94237401_01.pdf)を公式HTTPSで直接取得（HTTP 200、転送なし）。2024年度調査・2025年3月報告書の[原本](../data/raw/c07/bunka/fy2024/94237401_01.pdf)を無改変保存。2,370,168 B、117ページ、SHA-256 `2013b3fbb6149d009070d82142f3a95d3e49cd9f814b48b370a250964f786ef6`。原本識別の目的全数1/1、統計値の追加監査ではない。
+- [文化審議会の配布版](https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/23/01/index.html)も同じ117ページだが、1,739,108 B・別SHA。元PDFに代入せず二重保存なし。PDF情報では両版ともAES暗号化・閲覧/印刷/コピー可。JPSREのホスト許可だけで既存の暗号化PDF判定を通るとは確認していない。暗号化解除・JPSRE再試行・許可設定変更なし。Issue #51は継続。
+- [取得、版、権利・SHAの証拠](../data/audits/DOT-AUD-20261214-168_C07_9_BUNKA_OFFICIAL_PDF_ORIGINAL.json)（証拠SHA-256 `af7a2fd4e6103fe11444bf6b60cfe57147d98effa6cf404526b8614d71a5c77d`）。今後はこの原本を再利用。全年度・地域・属性の不足と分母差は別に扱い、C07-9正式HOLD・全体PASS20／HOLD89維持。
