@@ -14468,26 +14468,51 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-15T00:25:02.403+09:00",
+        "audit_reference": "data/audits/CHATGPT_C01_16_FIG33_24_VALUES_PDF_SHA_SOURCE_PASS_20261215.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（公式報告・中学校SES別偏差値24点、原本未保存）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "令和4年度文科省委託報告・福岡教育大学PDFの図3.3掲載、中学校×国語・数学×SES4層×2013/2017/2021の偏差値24原値に限定。",
+          "reason": "保存公式PDF 1,006,038バイトをGitHub base64で全量読み戻し、独立SHA-256をNIST検証後再計算。取得時R144の公式原本SHA-256・保存実長・PDFヘッダ/EOF全て一致。既存図3.3直接視認監査24/24と保存CSV24/24の複合キー・値を再照合（不一致・欠落・重複0）。今回図像の新規転記は行わず先行原表監査を継承。",
           "evidence_refs": [
-            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
-          ]
+            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+            "data/audits/ORIGINAL_SOURCE_BATCH_R144_20261208.json",
+            "data/audits/CHATGPT_C01_16_FIGURE3_3_INDEPENDENT_CHECK_20261214.json",
+            "data/processed/C01_16_SES_ACHIEVEMENT_MIDDLE_SCHOOL_2013_2017_2021_20261207.csv",
+            "data/audits/CHATGPT_C01_16_FIG33_24_VALUES_PDF_SHA_SOURCE_PASS_20261215.json"
+          ],
+          "bounded_pass": {
+            "accepted_at_jst": "2026-12-15T00:25:02.403+09:00",
+            "pdf_originals": 1,
+            "full_original_bytes_sha256_verified": 1,
+            "source_fig33_cells": 24,
+            "source_fig33_original_independent_comparison_reused": 24,
+            "unit": "偏差値",
+            "geography": "中学校（論文公表集計）",
+            "school": "中学校",
+            "years": [
+              2013,
+              2017,
+              2021
+            ],
+            "subjects": [
+              "国語",
+              "数学"
+            ],
+            "ses_strata": 4,
+            "full_scope_not_passed": true
+          }
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "部分取得（公式報告・中学校SES別偏差値24点、原本未保存）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "Verify original scope/unit/denominator and version; publish source-specific bounded subset only"
+          "scope": "図3.3公表24値の原典S合格。ただし家庭背景×所得別の学力格差に必要な年度・地域・学校段階・SES定義、2024年値・他集計が未確認。",
+          "reason": "この24値はSES合成指標に基づく偏差値であり、所得単独の階級別学力ではない。2013・2017・2021以外の全期間と2024年、地域・学校段階・個票は証明していない。",
+          "study_scope_gap": "2024年等の研究必要年度、学校段階・地域・所得独立階級、家庭SES定義の比較可能性、調査母集団・新版との対応"
         },
         "integration": {
           "status": "NOT_ASSESSED",
           "named_use": null,
-          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+          "reason": "政策影響を測る他アウトカム・年度・SES階級との結合は未査定。"
         },
         "analysis": {
           "status": "NOT_AUTHORIZED"
@@ -23076,7 +23101,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 68,
+    "reviewed_source_PASS_count": 69,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -23084,9 +23109,9 @@
       "HOLD": 89
     },
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
-    "latest_review_at_jst": "2026-12-15T00:22:04.852+09:00",
+    "latest_review_at_jst": "2026-12-15T00:25:02.403+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 41,
+    "reviewed_source_HOLD_count": 40,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23101,7 +23126,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_X01_20_2017_2024_UNEMPLOYMENT_SOURCE_QA_20261215.json",
+    "latest_decision_audit": "data/audits/CHATGPT_C01_16_FIG33_24_VALUES_PDF_SHA_SOURCE_PASS_20261215.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -23118,17 +23143,17 @@
       "E00-7",
       "C03-1"
     ],
-    "latest_decision_type": "X01_20_BOUNDED_SOURCE_REUSE_24_VALUES",
+    "latest_decision_type": "C01_16_FIG33_SOURCE_PDF_SHA_24_CELLS_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-15T00:22:04.852+09:00",
+      "at_jst": "2026-12-15T00:25:02.403+09:00",
       "items": [
-        "X01-20"
+        "C01-16"
       ],
       "source_status": "PASS",
-      "scope": "2017–2024 national annual unemployment-rate source panel, 8 years × 3 sex categories, 24 values",
-      "audit": "data/audits/CHATGPT_X01_20_2017_2024_UNEMPLOYMENT_SOURCE_QA_20261215.json",
-      "s_pass": 68,
-      "s_hold": 41
+      "scope": "2023 MEXT SES report figure 3.3 middle school two subjects 3 years 4 SES groups, 24 values",
+      "audit": "data/audits/CHATGPT_C01_16_FIG33_24_VALUES_PDF_SHA_SOURCE_PASS_20261215.json",
+      "s_pass": 69,
+      "s_hold": 40
     },
     "latest_bounded_source_acceptance": {
       "item": "C02-15",
