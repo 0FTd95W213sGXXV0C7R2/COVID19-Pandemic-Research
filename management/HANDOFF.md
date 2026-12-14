@@ -3135,3 +3135,7 @@ JNA No.98 Table 58 five registered CSV rows matched publisher counts, percentage
 [証拠](../data/audits/CHATGPT_A03_6_2023_TABLE54_REMAINING18_105_OFFICIAL_CELL_CROSSCHECK_20261215.json)、国立がん研究センター[公式報告書125頁](https://ganjoho.jp/public/qa_links/report/hosp_c/pdf/2023_report.pdf#page=125)。未監査だった2018/2019/2023年×6部位の表の総数・病期数値105セルを直接照合105/105、既済Dot2020/2021/2022年105/105と併せ2023版表の210/210を二重計数なくカバー。新18群は原表自身に総数と表示病期合計の残差94〜1,757件。原因不明、病期不明セルへの変換不可。
 - JPSRE v20（確認2026-12-15T00:03:36.580+09:00）はPDFパーサDISABLED、同URL所有者索引377走査一致0。GitHub原本未取得と断定せず、既存GitHub raw PDFバイト保管の証明や2023原本SHAの独立読戻しの確認が優先。2023年版2018図の分母Nと表5-4の差は既存[Dot監査](../data/audits/DOT-AUD-20261209-28.json)に残り、公式訂正の確認までコホート連結禁止。
 - 正式109台帳に追加監査参照を記録、S HOLD/C部分/I未査定/A未許可/旧七条件HOLDのまま。2022年版255行を2023版210セルの全数監査と混同しない。記録日時2026-12-15T00:05:58.582+09:00。
+
+
+### 2026-12-15T00:06:48.952+09:00 — G01-16 限定原本QA認定
+G01-16 S=PASS（2023-01-11 ELSI提言PDF全6ページ、要旨7項目のみ）。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧HOLD維持。政府採否・倫理審議過程未確認。正式台帳コミット f6aad9ff67e5a8f81a81ed06862c70854d307231、読戻し一致。認定時点S PASS63/HOLD46。根拠：[版同一性監査](../data/audits/CHATGPT_G01_16_OFFICIAL_VERSION_IDENTITY_20261215.json)。次はG01-4の公式版同一性・本文照合。
