@@ -22013,14 +22013,18 @@
         "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
         "data/audits/CHATGPT_X01_19_GDP_2017_2024_VINTAGE_DIFFERENCES_20261214.json",
         "data/audits/CHATGPT_X01_19_GDP_2017_2024_16_XLSX_API_BOUND_S_PASS_20261214.json",
-        "data/audits/CHATGPT_X01_19_GDP_20260608_VS_20240130_VINTAGE_16_20261214.json"
+        "data/audits/CHATGPT_X01_19_GDP_20260608_VS_20240130_VINTAGE_16_20261214.json",
+        "data/audits/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_CANDIDATE_20261214.json",
+        "data/provisional/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_20261214.csv"
       ],
       "source_urls": [
         "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032103846&fileKind=1",
         "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040408795&fileKind=0",
         "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040408798&fileKind=0",
         "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040462594&fileKind=1",
-        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040462600&fileKind=1"
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040462600&fileKind=1",
+        "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+        "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG"
       ],
       "current_official_probes": [
         {
@@ -22152,19 +22156,70 @@
               "inter_vintage_differences": 5,
               "classification": "BOUNDED_PASS"
             }
+          ],
+          "candidate_evidence": [
+            {
+              "audit": "data/audits/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_CANDIDATE_20261214.json",
+              "normalized": "data/provisional/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_20261214.csv",
+              "source": "World Bank World Development Indicators 2",
+              "geo": [
+                "USA",
+                "CHN",
+                "WLD"
+              ],
+              "indicators": [
+                "NY.GDP.MKTP.KD.ZG",
+                "FP.CPI.TOTL.ZG"
+              ],
+              "calendar_year_range": [
+                2017,
+                2024
+              ],
+              "observations": 48,
+              "source_200_pages": 2,
+              "snapshot_readback_pending": false,
+              "raw_http_bytes_owner_archived": false,
+              "stage": "S_SOURCE_CANDIDATE_HOLD",
+              "reason": "World Bank host not approved in JPSRE, Firecrawl intermediary JSON was saved in GitHub but publisher's original HTTP bytes not owner-archived with SHA; 2022 WLD CPI aggregation method needs validation",
+              "recorded_at_jst": "2026-12-14T23:27:28.763+09:00"
+            }
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
           "scope": "部分取得（国内経済指標）",
           "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching. GDP FY2017-2024 current official series retrieved (tables 0004049747/0004049752), five differences with prior candidate require version trace. Audit: data/audits/CHATGPT_X01_19_GDP_2017_2024_VINTAGE_DIFFERENCES_20261214.json FY2017–2024 nominal/real GDP exact 16 S values now source verified from original XLSX+independent API, but candidate vintage differences remain and requested entire economic background is not complete; audit data/audits/CHATGPT_X01_19_GDP_2017_2024_16_XLSX_API_BOUND_S_PASS_20261214.json. Prior candidate five GDP discrepancies resolved as two distinct official 2026 publication versions, exact coordinates R31C2:R38C2 in June CSV vs Y48:AF48 in January annual XLSX; data/audits/CHATGPT_X01_19_GDP_20260608_VS_20240130_VINTAGE_16_20261214.json.",
-          "study_scope_gap": "国内CPI 1010値と、FY2017–2024名目/実質GDP（2026-01-30年度年次推計版16値、2026-06-08四半期GDP2次速報年度系列16値）の版別S限定PASSは維持。旧候補5差は両公表版の原値に由来し原値誤りではないことを限定確認。残：海外経済指標、GDPのその他公表版接続、CPI基準年・季節調整改訂接続、研究目的別取得範囲・統合検査。",
+          "study_scope_gap": "国内CPI 1010値と、FY2017–2024名目/実質GDP（2026-01-30年度年次推計版16値、2026-06-08四半期GDP2次速報年度系列16値）の版別S限定PASSは維持。旧候補5差は両公表版の原値に由来し原値誤りではないことを限定確認。残：海外経済指標、GDPのその他公表版接続、CPI基準年・季節調整改訂接続、研究目的別取得範囲・統合検査。 海外経済候補WDIの3地域×2指標×2017–2024年48値は取得済みだがS未認定（外部経路・原HTTPバイト未保存、世界CPI2022集計方法未確認）。年次は暦年、国内GDPは年度で無断結合禁止。",
           "vintage_separation": {
             "comparison": "2026-06-08 second GDP estimate vs 2026-01-30 2024 annual estimate",
             "matched_both_official_origins": 16,
             "differing_values": 5,
             "classification": "PUBLISHED_VERSION_DIFFERENCE_NOT_TRANSCRIPTION_ERROR",
             "evidence": "data/audits/CHATGPT_X01_19_GDP_20260608_VS_20240130_VINTAGE_16_20261214.json"
+          },
+          "foreign_macro_candidate": {
+            "path": "data/audits/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_CANDIDATE_20261214.json",
+            "normalized": "data/provisional/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_20261214.csv",
+            "metrics": [
+              "Real GDP growth, annual %",
+              "CPI inflation, annual %"
+            ],
+            "economies": [
+              "US",
+              "China",
+              "World aggregate"
+            ],
+            "years": "2017–2024 calendar",
+            "observations": 48,
+            "independent_API_parameterizations_checked": 3,
+            "sourceStatus": "CANDIDATE_NOT_SOURCE_PASS",
+            "researchCoverageStatus": "PARTIAL",
+            "unresolved": [
+              "Publisher HTTP response raw bytes owner archive/authenticated readback",
+              "World aggregate CPI weighting",
+              "Domestic GDP fiscal-year and foreign calendar-year join protocol",
+              "Full macro/confounder scope"
+            ]
           }
         },
         "integration": {
