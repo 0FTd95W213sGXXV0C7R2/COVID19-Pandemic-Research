@@ -2971,3 +2971,10 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 保存済みJPSRE v20公式XLSX原本6件（2024年6〜11月）を独立raw DEFLATE復号、sheet1.xmlの公表対象と4座標の生値を月次API保存値に照合し**24/24一致**。1〜5月20・12月4の既済座標を再利用して2024年限定**48/48一致**。照合前232→今回256/384、同値193→217、異版差39変わらず、未照合152→128（2017:48、2018:48、2023:32）。
 - 監査正本：[新規24セル・2024年48セルの範囲監査](../data/audits/CHATGPT_C02_4_2024_JUN_NOV_24_OOXML_INDEPENDENT_CELLS_AND_ANNUAL48_20261214.json)、commit `b73c8502c31ecf1e408a6da721da2cb3683045fb`。正式109台帳へ**2024年月次48セル限定S-PASSの追加適用範囲だけ**を記録、既存の全国四半期理由288セルのS-PASSと旧七条件C02-4 HOLDを不変に保持、commit `2805c71cc69dedf7bd5fb800c94f6dd19bc46b03`。進捗ページcommit `3df96e45f54127648e28abd26f644b723beb999a`。S-PASS全109件の台帳読戻し時は47、項目数の本件増分0。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。
 - 次回は**未照合128セル**のうち2017、2018、2023年の公式公表版と既存GitHub原本の所在・版対応を先に点検。月次2024は再照合しない。旧版と現行遡及補正版の数値差39は原因未断定・無断置換禁止。統計分析の開始許可なし。
+
+
+### 2026-12-14T22:56:41.483+09:00／X01-19 国内CPI 2010年1月～2026年10月 1010値限定S-PASS
+- JPSRE v20の公式e-Stat zmi2020c.csv（statInfId 000032103846）を取得。CP932、7,587バイト、original SHA-256 91fd4d0b4625f678c051609d75c9425324478d2312cc1309a50a2045494de07d、provenance SHA-256 a107d1b3f28edef31ea9ddee3235cbebb2a99e4e6f01c54b5cea45fa9de82837、2026-12-14T22:53:50.142+09:00。所有者原本・来歴読み戻し成功、CSV解析完了。
+- 既存GitHub原本 data/raw/research/r144/91fd4d0b4625f678c051609d75c9425324478d2312cc1309a50a2045494de07d.csv と現行公式プレビュー全208行を比較：1,248/1,248セル文字列一致。JPSRE原本選択範囲6分割：1,248/1,248セルが原本一致。2010年1月～2026年10月の202か月×5系列＝1,010数値、欠測・重複・月欠落なし。列0901/0902/0906/0921/0924。GitHubの既存UTF-8版は公式CP932バイトと同一バイト表現ではないが、文字列として一致。
+- 正式QA台帳：X01-19 S=PASS（2026-12-14取得SHA版の全国CPI季節調整済5指数のみ）、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。2017～2024年度GDP、海外経済、CPI基準年改定・季節調整改訂、因果効果は未認定。旧7条件変更なし。他チャットの書き込みを保持し、48 PASS/61 HOLDから49 PASS/60 HOLDへ今回+1。
+- [監査JSON](../data/audits/CHATGPT_X01_19_DOMESTIC_CPI_SA_201001_202610_1010_BOUND_S_PASS_20261214.json) commit d9406c7daf7b0bd61023bb1d4fbdf38b3bcf8789、[QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) commit 29df8b85fa73fc46686b8cc0f2cdb3e71cf37449。既存のCPIデータを研究表へ二重計上せず、季節調整済指数と物価上昇率を混同しない。
