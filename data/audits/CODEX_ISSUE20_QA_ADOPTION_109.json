@@ -22247,7 +22247,7 @@
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
           "scope": "国内GDP・CPIおよびWDI海外48座標の原本S限定認定。X01-19総要求範囲は部分取得",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching. GDP FY2017-2024 current official series retrieved (tables 0004049747/0004049752), five differences with prior candidate require version trace. Audit: data/audits/CHATGPT_X01_19_GDP_2017_2024_VINTAGE_DIFFERENCES_20261214.json FY2017–2024 nominal/real GDP exact 16 S values now source verified from original XLSX+independent API, but candidate vintage differences remain and requested entire economic background is not complete; audit data/audits/CHATGPT_X01_19_GDP_2017_2024_16_XLSX_API_BOUND_S_PASS_20261214.json. Prior candidate five GDP discrepancies resolved as two distinct official 2026 publication versions, exact coordinates R31C2:R38C2 in June CSV vs Y48:AF48 in January annual XLSX; data/audits/CHATGPT_X01_19_GDP_20260608_VS_20240130_VINTAGE_16_20261214.json.",
+          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching. GDP FY2017-2024 current official series retrieved (tables 0004049747/0004049752), five differences with prior candidate require version trace. Audit: data/audits/CHATGPT_X01_19_GDP_2017_2024_VINTAGE_DIFFERENCES_20261214.json FY2017–2024 nominal/real GDP exact 16 S values now source verified from original XLSX+independent API, but candidate vintage differences remain and requested entire economic background is not complete; audit data/audits/CHATGPT_X01_19_GDP_2017_2024_16_XLSX_API_BOUND_S_PASS_20261214.json. Prior candidate five GDP discrepancies resolved as two distinct official 2026 publication versions, exact coordinates R31C2:R38C2 in June CSV vs Y48:AF48 in January annual XLSX; data/audits/CHATGPT_X01_19_GDP_20260608_VS_20240130_VINTAGE_16_20261214.json. 2026-12-14T23:51+09:00 plan-versus-acquisition scope gate audit fixes seven unresolved questions but does not infer missing macro countries/periods or authorize more downloads.",
           "study_scope_gap": "国内CPI 1010値と、FY2017–2024名目/実質GDP（2026-01-30年度年次推計版16値、2026-06-08四半期GDP2次速報年度系列16値）の版別S限定PASSは維持。旧候補5差は両公表版の原値に由来し原値誤りではないことを限定確認。残：海外経済指標、GDPのその他公表版接続、CPI基準年・季節調整改訂接続、研究目的別取得範囲・統合検査。 海外経済候補WDIの3地域×2指標×2017–2024年48値は取得済みだがS未認定（外部経路・原HTTPバイト未保存、世界CPI2022集計方法未確認）。年次は暦年、国内GDPは年度で無断結合禁止。；2026-12-08公表の日本GDP暦年実質前年比2017–2024の8値を原本QA限定PASSで追加。FY/CYラベル混合を解消する暦年別候補は作成したが、海外WDIは別公表版・定義、Cの全対象・I結合・A分析は未達。；当初『WDI海外48値の元HTTP原本未保存』との旧記述はDot既存GitHub独立原バイト保存・ハッシュ読戻しによりこの48座標では解消済み。海外WDI限定S PASS取得、Cは調査要求全範囲未充足のためPARTIAL。",
           "vintage_separation": {
             "comparison": "2026-06-08 second GDP estimate vs 2026-01-30 2024 annual estimate",
@@ -22289,7 +22289,18 @@
             "nonweightedWorldCPI": "World CPI annual inflation in WDI is Median of available economies, not a consumer-weighted global inflation measure.",
             "raw_http_bytes_verified_in_git_archive": true,
             "archive_audit": "data/audits/CHATGPT_X01_19_WDI_48_ORIGINAL_ACCEPTANCE_AND_GDP_DEFINITION_20261214.json"
-          }
+          },
+          "coverage_gate_audit": "data/audits/CHATGPT_X01_19_RESEARCH_REQUIREMENT_COVERAGE_SCOPE_20261214.json",
+          "coverage_gate_ids": [
+            "C-MACRO-01",
+            "C-MACRO-02",
+            "C-MACRO-03",
+            "C-MACRO-04",
+            "C-MACRO-05",
+            "C-MACRO-06",
+            "C-MACRO-07"
+          ],
+          "research_scope_gap_status": "EXPLICITLY_DEFINED_GATES_REMAIN_UNRESOLVED"
         },
         "integration": {
           "status": "PASS_BOUNDED_NAMED_USE",
