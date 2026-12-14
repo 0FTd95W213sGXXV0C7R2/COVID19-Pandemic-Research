@@ -2059,3 +2059,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - [監査JSON](../data/audits/CHATGPT_X01_13_2019_DIABETES_300_XLSX_API_BOUNDED_S_PASS_20261215.json)、[300座標原値照合表](../data/provisional/X01_13_2019_DIABETES_300_XLSX_ESTAT_CROSSWALK_20261215.jsonl)、[2019公式XLSX原本](../data/raw/research/x01_13_diabetes_2019/53.xlsx)。JPSRE v20でe-Stat 国民健康・栄養調査2019年第53表（原本19,682 B、SHA-256 `bce3cb38f98bc3e3c80b45ea92f7874313e67d7dbe8ceef0ba9c09bd53a7473d`）を公式保存・原バイト読戻し後、隔離XLSXパーサで1シート1009セル処理成功。e-Stat API表`0003224456`の同年全国・年齢10分類×性3分類×糖尿病5分類×人数/率2＝300座標を全数照合。**300/300一致、不一致・座標重複0（生文字列完全一致236、IEEE浮動小数の10^-8以内64）**。全国の調査回答者に係る糖尿病疑いの公表分布であり、個票の全基礎疾患情報ではない。
 - [2024年版第36表](../data/raw/research/x01_13_diabetes_2024/36.xlsx)原本34,836B SHA `a224f0acbfc72894b43cb578972e63a581502bd05c5c3cc54812377bcfffa7b5`も同一e-Stat正規経路で取得・保管、原本読戻し一致。ただしJPSRE全ブックパーサは`XLSX_XML_FORBIDDEN / PROCESSING_INSTRUCTION_ARGUMENT / CUSTOM_XML_ITEM`で停止。ワークシート/XML部品の保存までは確認したが2024の数値独立原値照合は未実施、**2024年版はS-PASSとしない**。年度・全国補正値の版差、2020-21調査中止、公表外の基礎疾患は別途C/Iゲート。
 - 正式QA四段階原本S-PASS **84→85/109**、S-HOLD25→24。X01-13のみ限定S=PASS、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。旧七条件20 PASS/89 HOLDと研究正式採用・分析許可は変更なし。完了原本・API300座標の重複取得を禁止。
+
+
+## H02-11 bounded S-PASS extension — 2026-12-15T01:47:38.585+09:00
+- Formal ledger commit: `0ca4b68d5d6ff8bb380fa70ef79194959029180d` (exact readback verified).
+- 1080 → 4983 source coordinates; +3903 FY2020 occupation/industry/region. Existing evidence reused; no new acquisition. 315 repeated aggregates and 48 cross-item overlaps are not independent observations.
+- S remains PASS; C/I/A and legacy statuses unchanged. No additional item PASS counted.
+- [Formal register](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json).
