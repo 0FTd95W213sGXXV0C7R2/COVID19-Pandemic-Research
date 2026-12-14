@@ -3212,3 +3212,9 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - JPSRE v20能力確認（deployment `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ`）、保存索引ファイル名P01検索は初回32件に一致0・未走査あり。原本不存在とは断定しない。法的行政通知はe-Stat統計表ではないため不要な追加取得0。
 - **P01-6・P01-7とも新QA S=HOLD、C=HOLD_UNVERIFIED、I=NOT_ASSESSED、A=NOT_AUTHORIZED**。公式原本バイト・SHA読戻し、版、掲載時刻と法的発効、地方実施範囲の証明が残る。従来七条件を変更せず、新規S-PASS 0、分析0。
 - 証拠：[共通照合監査](../data/audits/CHATGPT_P01_6_7_V7_SHARED_EVIDENCE_GATES_20261215.json)、保存コミット `683db9cfb980b0d68ea0ad1c2c6a65c6d39b28b3`（読戻し済み）。次回は行政原典を**資料1件・固定対象区間**に限ってSHA/版/引用位置・原値を独立確認し、全国指定と地方時短等のCを分離。既済177区間は理由なく再監査しない。記録日時JST 2026-12-15T00:29:00+09:00。
+
+
+### 2026-12-15T00:30:15.839+09:00／JPSRE #57・#58：本番既存HTMLを認証読戻し・独立SHA一致
+- 本番 `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ`（`9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c`）で既存B02-11原本が **HTML** と認識され、認証付きで全78,547 Bを1チャンクで取得。HTMLを表示せずoctet-streamで受領し、受取側の独立SHA-256が元の保存SHAと一致。原本の外部再取得・上書き・新規配備なし。
+- #58来歴 `bf34788a…` は読戻し合格（索引修復なし）。#57の旧来歴 `0dad7ab9…` は引き続き `FILE_VERIFICATION_UNAVAILABLE`。#58は実原本1件の `READY_FOR_VALIDATION`、#57旧来歴は未解決。研究側の限定S認定とは別でQAは変更しない。
+- [固定配備・認証読戻しの証拠と残件](../data/audits/JPSRE_ISSUE58_DOT_PRODUCTION_HTML_READBACK_20261215.json)。研究側確認前にIssueを閉じない。旧来歴が必要な場合は既存の認可済み記録を照合し、同一原本の再取得は行わない。

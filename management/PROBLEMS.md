@@ -1240,3 +1240,9 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 ### 2026-12-15T00:11:19+09:00／XLS・月次照合
 
 JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2件を検証済み。保護プレビューはGETで401、所有者認証POSTが必要。MCPバイト列はcontentのJSONにあり、構造化メタデータのみでは復元不可。2018年5月の回復状態保存エラー後、5～12月はe-Stat公式応答を直接保存。 [検証記録](CODEX_XLS_RECOVERY_ACCEPTANCE_20261214.md)
+
+
+### 2026-12-15T00:30:15.839+09:00／JPSRE #57・#58：本番既存HTMLを認証読戻し・独立SHA一致
+- 本番 `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ`（`9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c`）で既存B02-11原本が **HTML** と認識され、認証付きで全78,547 Bを1チャンクで取得。HTMLを表示せずoctet-streamで受領し、受取側の独立SHA-256が元の保存SHAと一致。原本の外部再取得・上書き・新規配備なし。
+- #58来歴 `bf34788a…` は読戻し合格（索引修復なし）。#57の旧来歴 `0dad7ab9…` は引き続き `FILE_VERIFICATION_UNAVAILABLE`。#58は実原本1件の `READY_FOR_VALIDATION`、#57旧来歴は未解決。研究側の限定S認定とは別でQAは変更しない。
+- [固定配備・認証読戻しの証拠と残件](../data/audits/JPSRE_ISSUE58_DOT_PRODUCTION_HTML_READBACK_20261215.json)。研究側確認前にIssueを閉じない。旧来歴が必要な場合は既存の認可済み記録を照合し、同一原本の再取得は行わない。
