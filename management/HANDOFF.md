@@ -3580,3 +3580,11 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 
 ### 2026-12-15T08:18:48.581+09:00／X01-5 所得候補メタデータ
 [監査](../data/audits/CHATGPT_X01_5_2014_METADATA_20261215.json)：0003121770メタデータ取得、2020年物価指数の公表日は2021-09-17。原著使用版未確定、S-HOLD。
+
+
+### 2026-12-15T08:19:39.157+09:00／X01-1：2020年公式市区町村XLSX取得・GitHub原本保存（構造解析は保留）
+- e-Stat 2020年国勢調査「都道府県・市区町村別の主な結果」公式カタログで原本 statInfId=000032143614 を特定、JPSRE v20正規経路で major_results_2020.xlsx 1,704,465バイトを取得・所有者保存・読戻し完了。取得時JST 2026-12-15T08:15:20.948+09:00、原本SHA-256 8971701164fe44332767f648a591a9f6398d92f019857a9341298322b2a843b4。
+- JPSRE認証チャンク7件から全1,704,465バイトを復元し、[GitHub原本](../data/raw/research/x01_1_2020_census/major_results_2020.xlsx) をblob 3bd5a6de2371e23904052eccea2cc951178b3a55 として研究ブランチに配置、バイナリbase64読み戻し時の長さとblob SHA確認。GitHub読み戻し全量の独立SHA-256再計算は未実施。保存原本を再ダウンロードしない。
+- JPSRE XLSX解析は XLSX_XML_LIMIT（WORKSHEET、cells=60001、非再試行）で停止した。原本破損の根拠ではない。地域コード・原値独立抽出、JIS X 0402との2020時点照合は未実施。[固定監査](../data/audits/CHATGPT_X01_1_2020_OFFICIAL_CENSUS_XLSX_ARCHIVE_PARSER_LIMIT_20261215.json)を参照。
+- 正式台帳に原本URL・SHA・取得JST・バイナリGitHub保存先を記録。新規S-PASS 0、全体S-PASS92/S-HOLD17、旧20/89維持、X01-1の48地域限定S-PASSを拡張しない。C PARTIAL_ACQUISITION、I NOT_ASSESSED、A NOT_AUTHORIZED。
+- 次は保存したXLSX原本を大規模シート対応の独立解析経路で読み、市区町村コード・名称を抽出して[既存1965コード照合表](../data/provisional/X01_1_2020_CENSUS_TWO_API_1965_AREA_CODE_HIERARCHY_CROSSWALK_20261215.jsonl)と比較し、独立した2020時点JIS原表を追加する。JPSREの非対応パーサを繰り返し実行しない。
