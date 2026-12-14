@@ -8708,21 +8708,23 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "reviewed_at_jst": "2026-12-14T22:57:18.350+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（指標範囲限定）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "Direct citation only: FY2024 two-city adult/child self-reported symptom percentages at 3,12,24 months, 12 values, MHLW PDF p15",
+          "reason": "All 12 publisher values match stored CSV; full independent SHA256 verified. Response-rate discrepancy excluded from scope.",
           "evidence_refs": [
-            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
-          ]
+            "data/audits/CHATGPT_H01_11_FINAL_BOUNDED_QA_20261214.json",
+            "data/audits/CHATGPT_H01_11_SOURCE_AND_DENOMINATOR_20261214.json"
+          ],
+          "passed_at_jst": "2026-12-14T22:57:18.350+09:00"
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
           "scope": "部分取得（指標範囲限定）",
           "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "Verify original scope/unit/denominator and version; publish source-specific bounded subset only"
+          "study_scope_gap": "No national prevalence or annual series, clinical diagnosis, confidence intervals or response-rate adoption. Yao adult response rate inconsistent within source (76.4 vs 76.1)."
         },
         "integration": {
           "status": "NOT_ASSESSED",
