@@ -1,0 +1,158 @@
+{
+  "auditId": "CHATGPT_A05_2_NATIONAL_2024_JPSRE_SEX_SPLIT_QA_20261214",
+  "recordedAtJST": "2026-12-14T18:17:44+09:00",
+  "source": {
+    "survey": "Population Estimates (人口推計), 2024, Table 10",
+    "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040268918&fileKind=0",
+    "statInfId": "000040268918",
+    "originalSha256": "01eb89479ecfe24b072c6bd5e93a3d34efbb1bc7c1f7cba1aba0fe1ad9d14c53",
+    "provenanceSha256": "7df3205b14c5c861fe38521bc34daea3f50b6cecd88429066b3212ef76cac2bd",
+    "parsedSha256": "82d3b22aaed2624322c24df62c3cc753db0c4c74ff37ec06d9c83610722a92c6",
+    "worksheet": "第10表",
+    "date": "2024-10-01",
+    "unit": "thousand persons",
+    "geography": "全国",
+    "code": "00000",
+    "sourcePreviouslyArchived": true
+  },
+  "method": "Read existing owner-authenticated JPSRE v20 parsed worksheet cells from official original. Direct primary-sheet values from fixed cell coordinates, arithmetic internal consistency only. No original re-download and no independent source reparse.",
+  "cells": {
+    "total_population": {
+      "overall": {
+        "cell": "P8",
+        "value": 123802
+      },
+      "male": {
+        "cell": "P56",
+        "value": 60233
+      },
+      "female": {
+        "cell": "P104",
+        "value": 63569
+      }
+    },
+    "japanese_population": {
+      "overall": {
+        "cell": "P152",
+        "value": 120296
+      },
+      "male": {
+        "cell": "P200",
+        "value": 58450
+      },
+      "female": {
+        "cell": "P248",
+        "value": 61846
+      }
+    },
+    "age0to4": {
+      "total": {
+        "overall": {
+          "cell": "Q8",
+          "value": 3934
+        },
+        "male": {
+          "cell": "Q56",
+          "value": 2015
+        },
+        "female": {
+          "cell": "Q104",
+          "value": 1920
+        }
+      },
+      "japanese": {
+        "overall": {
+          "cell": "Q152",
+          "value": 3841
+        },
+        "male": {
+          "cell": "Q200",
+          "value": 1967
+        },
+        "female": {
+          "cell": "Q248",
+          "value": 1875
+        }
+      }
+    },
+    "age85plus": {
+      "total": {
+        "overall": {
+          "cell": "AH8",
+          "value": 6754
+        },
+        "male": {
+          "cell": "AH56",
+          "value": 2184
+        },
+        "female": {
+          "cell": "AH104",
+          "value": 4570
+        }
+      },
+      "japanese": {
+        "overall": {
+          "cell": "AH152",
+          "value": 6734
+        },
+        "male": {
+          "cell": "AH200",
+          "value": 2178
+        },
+        "female": {
+          "cell": "AH248",
+          "value": 4556
+        }
+      }
+    }
+  },
+  "checks": {
+    "totalSexSplit": {
+      "sum": 123802,
+      "sourceOverall": 123802,
+      "pass": true
+    },
+    "japaneseSexSplit": {
+      "sum": 120296,
+      "sourceOverall": 120296,
+      "pass": true
+    },
+    "totalAge0to4": {
+      "sexSum": 3935,
+      "sourceTotal": 3934,
+      "differenceThousand": 1,
+      "result": "ROUNDING_COMPATIBLE_NOT_EXACT"
+    },
+    "japaneseAge0to4": {
+      "sexSum": 3842,
+      "sourceTotal": 3841,
+      "differenceThousand": 1,
+      "result": "ROUNDING_COMPATIBLE_NOT_EXACT"
+    },
+    "totalAge85plus": {
+      "sexSum": 6754,
+      "sourceTotal": 6754,
+      "pass": true
+    },
+    "japaneseAge85plus": {
+      "sexSum": 6734,
+      "sourceTotal": 6734,
+      "pass": true
+    }
+  },
+  "quality": {
+    "arithmeticOnSelectedOriginalCoordinates": "PASS_4_EXACT_2_ROUNDING_COMPATIBLE",
+    "sampleSizeChecks": 6,
+    "independentOriginalCellValidation": false,
+    "versionComparability2017to2024": "HOLD",
+    "numeratorDenominatorCompatibility": "HOLD",
+    "formalResearchItemA05_2": "HOLD",
+    "aggregatePass": 20,
+    "aggregateHold": 89
+  },
+  "next": [
+    "Retain source-year, sex, age and universe metadata; do not treat derived residual as officially verified foreigners",
+    "Resolve retrospective editions 2017-2019 and census 2020 change before merging annual denominators",
+    "Audit numerator-specific joins for final research acceptance; do not change formal 109-item count based only on internal checks"
+  ]
+}
