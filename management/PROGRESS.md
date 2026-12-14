@@ -1362,3 +1362,10 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 ### 2026-12-14T18:05:28+09:00／C07-9 2016スポーツXLS：既存原本から独立BIFF8構造・内部整合性の限定確認
 - JPSRE v20認証付き保存原本58,368 B（SHA-256 b423a160…）を再取得せず読み戻し、受取側で独立SHA-256一致。[独立SHA-256監査](../data/audits/RESEARCH_C07_9_SPORT_2016_INDEPENDENT_RECEIVER_SHA256_20261214.json)。非本番の読み取り専用BIFF8限定解析によりA00300 1シート・1,969座標（数値1,508・文字列461）・共有文字列103件を確認。重複座標0。2016年10歳以上の行動者率は全体68.8%、男性73.5%、女性64.4%。標本数85,299+93,998=179,297、推定人口千人55,207+58,093=113,300が一致。人口加重率68.8341%は公表68.8%の丸めと整合。行動者率の観測数値1,124セルは0〜94.4%、数値0と文字列「-」を区別。[限定BIFF8構造・整合性監査](../data/audits/RESEARCH_C07_9_2016_SPORT_XLS_BIFF8_CANDIDATE_STRUCTURE_QA_20261214.json)。
 - 正規隔離XLS解析は本番dpl_39wr7hygda9xDezj6rXUostAvyuiでLAUNCHER_MISSING継続。候補選定ENOENTとspawn ENOENTは未分離、Issue [#52](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/52)。文化庁2024年度PDFは既にGitHubへ保存済み（[Dot原本取得監査#168](../data/audits/DOT-AUD-20261214-168_C07_9_BUNKA_OFFICIAL_PDF_ORIGINAL.json)）だが、JPSRE受入と2019–2024全系列の意味QAは未完。正式C07-9 HOLD・全体PASS20/HOLD89据置、AI/OCRなし。
+
+
+### 2026-12-14T18:08:29+09:00／A05-2：既存人口推計原本のJPSRE再解析と版管理の原典確定
+- e-Stat保存済2024年表10 XLSX（61,267 B、原本SHA `01eb89479ecfe24b072c6bd5e93a3d34efbb1bc7c1f7cba1aba0fe1ad9d14c53`）をJPSRE v20 NODE_XLSX_WORKERで実解析し、第10表10,306ワークシートセルのパーサ出力を保存・読戻し。実セルP8「2024年10月1日現在／全国／総人口／男女計／千人」=123,802は統計局2025-04-14公表の総人口123,802,000人と独立表示経路で1/1一致。他10,305セル全値照合を意味しない。
+- 統計局公表資料により、2019年当時公表版（2020-04-14、全国総人口126,167千人）と2016～2019年の都道府県年齢・男女別補間補正版（2022-02-03公表）は異なる版として管理すべきことを確認。2017～2019の差額実測と分子・分母適合性は未完。
+- 2017～2020対象の既存原本はGitHub R482で保存済みだが、JPSRE所有者側での今回の検査結果はORIGINAL_UNAVAILABLE。同一SHAの再取得なし。
+- [本ターンの原本座標・別経路照合・公式URL・日時]( ../data/audits/CHATGPT_A05_2_VINTAGE_2024_ORIGINAL_CELL_QA_20261214_1808.json )。正式QAはPASS20/HOLD89、A05-2はHOLD、正式採用・分析NOT_RUN。次は当時公表版と2022補間補正版の同一座標差を原値で確定し、分母適合性を検証。
