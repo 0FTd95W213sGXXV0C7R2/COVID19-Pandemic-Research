@@ -3218,3 +3218,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - 本番 `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ`（`9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c`）で既存B02-11原本が **HTML** と認識され、認証付きで全78,547 Bを1チャンクで取得。HTMLを表示せずoctet-streamで受領し、受取側の独立SHA-256が元の保存SHAと一致。原本の外部再取得・上書き・新規配備なし。
 - #58来歴 `bf34788a…` は読戻し合格（索引修復なし）。#57の旧来歴 `0dad7ab9…` は引き続き `FILE_VERIFICATION_UNAVAILABLE`。#58は実原本1件の `READY_FOR_VALIDATION`、#57旧来歴は未解決。研究側の限定S認定とは別でQAは変更しない。
 - [固定配備・認証読戻しの証拠と残件](../data/audits/JPSRE_ISSUE58_DOT_PRODUCTION_HTML_READBACK_20261215.json)。研究側確認前にIssueを閉じない。旧来歴が必要な場合は既存の認可済み記録を照合し、同一原本の再取得は行わない。
+
+
+### 2026-12-15 00:29 JST／C02-15-19：R474原本のバイナリ到達性と旧XLS内訳
+- 既存R474原本目録と候補JSONLおよびQA v2を確認。埼玉県96月×2規模=192 Excelの実体は旧XLS **28件**（2017年24・2018年4）、XLSX **164件**（2018年20・2019–2024年各24）。厚労省地方調査の旧XLS 24月とは別系列。
+- GitHub連携から2017-01旧XLSおよび2019-01 XLSXを`encoding=base64`で取得できることを確認。これは**到達性確認のみ**であり、SHA-256の独立再計算・実Excel原セル解析は**未実施**。正式S-PASS追加0、埼玉県S=HOLD、C=PARTIAL_ACQUISITION、I未査定、A未許可。全国96PDF288値限定PASSと旧七条件HOLDは維持。
+- 新証拠：[C02-15-19 バイナリ到達性・監査ゲート](../data/audits/CHATGPT_C02_19_R474_BINARY_ACCESS_AND_SAMPLE_GATE_20261215.json)、commit `973f4bc504adbd14ea8a045d2092db35a4c8aa8d`、読戻し内容一致。
+- 次回：原本の実バイトを独立したXLS/XLSX解析器でSHA-256/シート名/産業ラベル/原記号/値と照合。主要変数Aの1%/95%リスク比例標本を固定し、形式境界と秘匿98個も重点チェック。未確認セルをPASSへ昇格禁止。
