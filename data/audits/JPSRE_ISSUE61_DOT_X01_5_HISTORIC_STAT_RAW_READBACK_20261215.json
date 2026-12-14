@@ -1,0 +1,101 @@
+{
+  "schema": "jpsre-issue61-original-readback-technical-audit-v1",
+  "recordedAtJST": "2026-12-15T08:33:58.201+09:00",
+  "runStartedJST": "2026-12-15T08:29:45+09:00",
+  "researchStartHead": "80fb6f788075caf020ac932b008cbba4b5970d1e",
+  "researchParentHead": "d45576130b89086fb6892a0e500a1c32029ffa49",
+  "issue": 61,
+  "researchItem": "X01-5",
+  "status": "TESTING",
+  "production": {
+    "deploymentId": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "fixedSourceGitSha": "9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c",
+    "checkedAtJST": "2026-12-15T08:29:59.921+09:00",
+    "authenticatedJob": {
+      "jobId": "4279dcccc578ac982d61c0d02d1b065f8ae1074fc5d8eb048dedd4325ab609f8",
+      "statsDataId": "0003121607",
+      "state": "COMPLETE",
+      "revision": 2,
+      "totalPages": 1,
+      "verifiedRows": 47,
+      "qualityState": "HOLD"
+    },
+    "smallOwnerRead": {
+      "page": 1,
+      "offset": 0,
+      "limit": 1,
+      "observationCount": 1,
+      "pageRows": 47,
+      "apiResponseSha256": "0b6bc7ea7f92875ed5dba145327821c42b0df815f042b2d0d43bdb02c1b66798"
+    },
+    "actualProtectedRouteTested": "Existing owner-authenticated job status and one archived observation, not raw export.",
+    "archiveConclusion": "The fixed production handler calls readCompletedPage, validates the completion receipt and selects the stat-api-page object; it computes and requires the stored raw Buffer hash before projecting rows. The live successful archived row read therefore establishes server-side readback of the historical body through that path. No client received the original body and no independent production SHA-256 was computed.",
+    "originalTransferIndex": "Separate file-original store; its lack of an index hit does not disprove historical stat-api-page storage.",
+    "timestampConclusion": "The fixed upstream handler computes acquisition UTC/JST only in its wrapper; the collector callback captures the body, but the wrapper receiver does not persist that timestamp. No actual archive acquisition clock has been established. Do not substitute Git commit, API RESULT creation or job readback time.",
+    "monthlyFreeQuota": "Not exposed. Native upstream requests/resubmissions/resumes in this run: zero. Existing production archive reads are egress-metered."
+  },
+  "isolatedCandidate": {
+    "node": "22.24.0",
+    "basedOnFixedDeploymentSource": true,
+    "privatePatchSha256": "3a7666e13239c0c6167d4063980dbf89a79d5d824c733aaff1d85872eeeed16f",
+    "patchBytes": 30068,
+    "privateCheckpointOnly": true,
+    "patchApplyAndByteEquivalenceVerified": true,
+    "changedPaths": [
+      "api/mcp-v20.mjs",
+      "lib/v20-stat-worker.mjs",
+      "lib/v20-owner-stat-store.mjs",
+      "test/v20-stat-raw-readback.test.mjs"
+    ],
+    "defaultOff": true,
+    "requiresVerifiedExistingOwnerAndCompleteJob": true,
+    "metadataRepresentation": "raw_metadata",
+    "chunkRepresentation": "raw_base64",
+    "maxTransferBytesPerPage": 65536,
+    "maxChunkBytes": 16384,
+    "metadataTimestampStatus": "HISTORIC_RETRIEVAL_TIME_UNAVAILABLE",
+    "confirmedMissingBodyStatus": "HISTORIC_ORIGINAL_UNAVAILABLE",
+    "serverSideStorageReads": "One verified whole-object read per request; 4 chunks plus optional metadata can read the same object up to five times. Oversize detection takes place after storage read. Provider egress remains subject to the existing reservation policy.",
+    "fixturesOnly": true,
+    "tests": {
+      "baseline": {
+        "total": 56,
+        "pass": 52,
+        "fail": 2,
+        "skip": 2
+      },
+      "candidate": {
+        "total": 64,
+        "pass": 60,
+        "fail": 2,
+        "skip": 2
+      },
+      "newCasesPassed": 8,
+      "baselineFailuresAlsoInCandidate": [
+        "integrated OAuth tool list keeps legacy and new schemas distinct",
+        "CSV diagnostics, search jobs and indexes are opt-in and retain signed owner isolation"
+      ],
+      "checks": [
+        "default-off schema and legacy observation readback",
+        "missing or other-owner OAuth, incomplete job, invalid ranges, and checkpoint digest mismatch",
+        "full independent reconstructed fixture SHA and corrupt bytes rejection",
+        "credential-shaped objects, escaped configured strings and credential-shaped historical URL",
+        "64 KiB limit, 16 KiB chunks, max observed MCP frame 22946 bytes",
+        "storage absence versus provider failure and explicit missing historic timestamp",
+        "zero new upstream calls or job/archive-object writes while exporting the fixture"
+      ],
+      "fullRegressionGreen": false
+    }
+  },
+  "effects": {
+    "originalSourceRefetches": 0,
+    "researchObservationReconciliationRuns": 0,
+    "githubActionsDispatchesOrRetries": 0,
+    "productionDeploymentChanges": 0,
+    "previewDeployments": 0,
+    "engineRepoChanges": 0,
+    "billingOrPermissionChanges": 0,
+    "researchQAChanged": false
+  },
+  "next": "Keep X01-5 S-HOLD. Reuse preexisting archived observations; they are not production raw-byte evidence. Avoid repeat reads/resubmission. Candidate release is blocked on the two baseline OAuth failures, protected owner-isolated preview, usable budget/rollback, and an authenticated bounded transfer from this existing job. For acceptance record exact byte length, ordered contiguous chunks and independent receiver SHA-256 versus the stored digest; verify table/scope without making new research conclusions; actual historical acquisition timestamp remains unverified unless a contemporaneous immutable record is found. No auth or deployment protection changes."
+}

@@ -3666,3 +3666,8 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - 4変更ファイルの読み戻しと構文チェック4/4合格。ただしGitHub Actions [run 49420334771](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/49420334771)は`failure`、ジョブ`steps:null`でNodeテストを実行した証拠なし。PRはDraft、本番フラグOFF、実装正式受入はHOLD。
 - 既存保存バイトの本番存在と**当時のHTTP実取得日時**は未証明。実装候補は歴史的日時・正確なリクエストURLを`null`とし推測しない。[監査JSON](../data/audits/CHATGPT_X01_5_JPSRE_STAT_ORIGINAL_READBACK_CANDIDATE_20261215.json)。JPSRE [Issue #61](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/61)を追記。X01-5=S-HOLD、S-PASS92/HOLD17は**前回確認時点から変更しない**。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。
 - 再開条件：Node22で3系統の回帰テスト、保護PreviewのOAuth正負認証、既存jobIdで原バイトの全chunk SHA独立照合、実HTTP取得日時・当時版の独立証拠。原バイト欠落時に当時原本として再合成しない。
+
+### 2026-12-15T08:33:58.201+09:00／T01・JPSRE #61：X01-5保存応答の存在と、利用者側の原バイト検証を分離
+- 本番固定配備の既存ジョブは1頁47件・COMPLETE・HOLD。所有者経路から1件のみ読戻し、固定本番コードを照合した。完了受領証で指定された所有者の `stat-api-page` 原応答を読み、保存SHAを再計算・照合した後に行を返す実装のため、**本番サーバー側の該当原バイト読出しを確認**。コネクタは原バイトを返さず、受取側での本番SHA独立計算は未実施。取得日時は固定版のジョブに保存されておらず、未確認を維持。
+- 状態 **TESTING／配備保留**。固定本番ソースに対する初期無効・所有者限定のメタデータ／16 KiB転送候補を隔離検証。Node 22で新規8/8、従来比較は52合格・同一2失敗・2スキップ。欠落原本／破損／一時障害、時刻不明、認証、64 KiB上限を分離。試験は模擬保存のみ。私有ソース差分は非公開で保管し、公開研究リポジトリには[証拠・試験手順](../data/audits/JPSRE_ISSUE61_DOT_X01_5_HISTORIC_STAT_RAW_READBACK_20261215.json)（SHA-256 `17fe2dc1df0fe10d30d3dee88451f5e6ea66b4618a474947a14640c551c02896`）のみ保存。新規取得、Actions再実行、プレビュー／本番配備、研究判定変更なし。
+- 再開条件：既存OAuth回帰2件の解消、保護済み受入経路、利用枠・ロールバック確認後、既存1頁のみ所有者認証付きで読み戻し、受取側で実バイトSHAを比較。原応答の再取得を行わず、時刻は同時点の独立記録が確認できない限り不明。X01-5 S-HOLD維持。
