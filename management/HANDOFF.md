@@ -2873,3 +2873,12 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 旧CSV原本の2023-05-09全国値60は固定対象外。先行R300で47都道府県列の103日に欠測等があるためC=PARTIAL、全国ALLを47都道府県合算に置き換えない。ICU/人工呼吸器による2020-05-09以前の補助指標は異なる定義として自動接続しない。
 - JPSRE v20は旧厚労省サブドメイン `covid19.mhlw.go.jp` を `OFFICIAL_HOST_NOT_APPROVED` で通信前拒否。保存原本索引全件走査で該当SHA未登録。セキュリティ確認を伴う個別ホスト許可と原本保存受入を[Issue #56](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/56)として提出。利用者保存へのJPSRE認証読戻し未実施を明示、同URLの無益な再取得をしない。
 - 正式109項目QA台帳の**E00-7 S=PASS**（固定原本の全国1095日および算式1089日限定）に更新・読戻し、全体新版S **37 PASS/72 HOLD**。C PARTIAL、I未審査、A未許可、旧7条件20 PASS/89 HOLD、正式採用変更なし。次回E00-7の既済全国日次を再監査せず他S-HOLDへ。並行H01-2/H01-12/C02-4/C02-15/C07-9/C02-6/A01-1を重複除外。
+
+
+## 2026-12-14T22:00:04.500+09:00 — E00-8 全国死亡報告系列の限定S-PASS
+
+- GitHub保存の厚労省固定CSV原本2パス一致、既存原本取得記録200,118B/SHA-256 `4dc69ea34da6bc6ba7874568b7f95560d06d63a4e012d8261f84bdaff00dc7f0`を継承。現ターンの原本SHA-256バイト再計算は行っていない。
+- 全国累積死亡報告1,095/1,095、日次増分1,094/1,094、7日後方移動平均1,088/1,088一致、日付欠落・重複0。日次対象2020-05-09～2023-05-08。公式追加観測2023-05-09、県別、死亡発生日と報告日の違いは認定外。
+- 新QA S-PASS **38/109**、S-HOLD **71/109**。C=`PARTIAL_ACQUISITION`、I=`NOT_ASSESSED`、A=`NOT_AUTHORIZED`。旧七条件歴史判定は不変。
+- JPSRE v20の旧公開ホストは`OFFICIAL_HOST_NOT_APPROVED`、`networkAttempted=false`で取得前拒否。JPSRE所有者保存の成功とはみなさない。既存[Issue #56](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/56)に追加のE00-8再現例。
+- 監査：[E00-8 監査JSON](../data/audits/CHATGPT_E00_8_NATIONAL_1095_GITHUB_SOURCE_QAV2_20261214.json)、[109項目正本](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)。
