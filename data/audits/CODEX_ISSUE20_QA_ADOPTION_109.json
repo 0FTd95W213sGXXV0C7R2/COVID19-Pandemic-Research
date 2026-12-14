@@ -10727,7 +10727,9 @@
         }
       ],
       "evidence": [
-        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CHATGPT_H05_6_MR_24_DIRECT_PDF_CSV_20261214.json",
+        "data/audits/CHATGPT_H05_6_QAV2_SOURCE_PASS_ADOPTION_20261214.json"
       ],
       "source_urls": [
         "https://www.mhlw.go.jp/bunya/kenkou/kekkaku-kansenshou21/dl/250929-01.pdf",
@@ -10750,7 +10752,7 @@
           }
         }
       ],
-      "remaining": "2025年度・他の定期接種・自治体別の範囲。地図階級を数値に変換しない。",
+      "remaining": "全国麻しん・風しん24公表値のSは2020～2025年度の指定版限定PASS。その他小児定期接種・自治体別数値・特例措置の比較可能性が未解決、C PARTIAL；I/A未許可。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
@@ -10824,21 +10826,24 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-14T21:28:33.590+09:00",
+        "audit_reference": "data/audits/CHATGPT_H05_6_QAV2_SOURCE_PASS_ADOPTION_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（麻しん・風しん公式接種率24セル）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "厚生労働省・公式PDF固定版の全国・2020～2025年度×麻しん/風しん×第1/2期の24公表接種率セル限定。2020年は2025-09-29ファイル、2021～2024年は同公表版、2025年は2026-10-21版。",
+          "reason": "Official publisher PDF pages independently reviewed; GitHub CSV 24/24 source values match, no missing/duplicate coordinates, overlapping 2021–2024 16/16 consistent, JPSRE owner-saved original/provenance SHA and readback verified for both PDFs; independent rehash of currently served live PDF bytes not claimed.",
           "evidence_refs": [
-            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+            "data/audits/CHATGPT_H05_6_EXISTING_PDF_PROVENANCE_GATE_20261214.json",
+            "data/audits/CHATGPT_H05_6_MR_24_DIRECT_PDF_CSV_20261214.json",
+            "data/audits/CHATGPT_H05_6_QAV2_SOURCE_PASS_ADOPTION_20261214.json"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "部分取得（麻しん・風しん公式接種率24セル）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "2025年度・他の定期接種・自治体別の範囲。地図階級を数値に変換しない。"
+          "scope": "全国2020～2025年度麻しん・風しん×接種期1/2の公表率24セルを取得・原値検証。研究全予防接種対象ではない。",
+          "reason": "Named national MR rate series complete for 2020–2025; other scheduled childhood vaccines and subnational quantitative rates not fully acquired or verified, and geography shown as choropleth classes is not numeric prefecture rates.",
+          "study_scope_gap": "他の小児定期接種ワクチン、自治体・県別の精確な接種率、研究上必要な未取得の属性。2025年度の全国MR接種率は取得済み。2025年度の特例措置を含む分子定義、年度間比較の版差に注意。地図色階級を実数化しない。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
@@ -10855,7 +10860,28 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 1,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "source_versions": [
+          {
+            "url": "https://www.mhlw.go.jp/bunya/kenkou/kekkaku-kansenshou21/dl/250929-01.pdf",
+            "original_sha256": "12e4baa1f22af57c4dd1df54d0b5ccb897f57b7dcfe9b19540d91aed471b1933",
+            "acquired_at_jst": "2026-12-08T16:57:38.672+09:00",
+            "used_years": "2020–2024"
+          },
+          {
+            "url": "https://www.mhlw.go.jp/bunya/kenkou/kekkaku-kansenshou21/dl/261007-01.pdf",
+            "original_sha256": "cb28c36f35d69a909f4c45c8cbd57395a5fa0de3f76c850d2f7e9cf9db0e3867",
+            "acquired_at_jst": "2026-12-07T23:39:41.596+09:00",
+            "used_years": "2025; 2021–2024 overlap check"
+          }
+        ],
+        "research_scope_gap": "他の小児定期接種ワクチン、自治体・県別の精確な接種率、研究上必要な未取得の属性。2025年度の全国MR接種率は取得済み。2025年度の特例措置を含む分子定義、年度間比較の版差に注意。地図色階級を実数化しない。",
+        "evidence_refs": [
+          "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+          "data/audits/CHATGPT_H05_6_EXISTING_PDF_PROVENANCE_GATE_20261214.json",
+          "data/audits/CHATGPT_H05_6_MR_24_DIRECT_PDF_CSV_20261214.json",
+          "data/audits/CHATGPT_H05_6_QAV2_SOURCE_PASS_ADOPTION_20261214.json"
+        ]
       }
     },
     {
@@ -22379,17 +22405,17 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 31,
+    "reviewed_source_PASS_count": 32,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
       "PASS": 20,
       "HOLD": 89
     },
-    "note": "H01-2 S source footprint expanded within previously PASS bounded label; 2017 5 pref and 2019-24 5 pref year samples, 6,045/6,045 checks, 5,850 incremental unique bounded values. No new 109-item S PASS increment; existing source PASS31/HOLD78, old QA PASS20/HOLD89; C PARTIAL, I NOT_ASSESSED, A NOT_AUTHORIZED.",
-    "latest_review_at_jst": "2026-12-14T21:22:17+09:00",
+    "note": "H05-6 official PDF source-scoped PASS adopted using 24/24 publisher-published cells and two JPSRE stored original/provenance readbacks; new S 32 PASS/77 HOLD. Old 7-condition QA 20/89 unchanged; C PARTIAL, I NOT_ASSESSED, A NOT_AUTHORIZED. No original re-download, no causal analysis.",
+    "latest_review_at_jst": "2026-12-14T21:28:33.590+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 78,
+    "reviewed_source_HOLD_count": 77,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -22404,7 +22430,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_H01_2_2017_AND_2022_2024_FIVE_PREFS_3120_DIRECT_CSV_API_20261214.json",
+    "latest_decision_audit": "data/audits/CHATGPT_H05_6_QAV2_SOURCE_PASS_ADOPTION_20261214.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -22412,8 +22438,9 @@
       "P01-22",
       "P01-23",
       "A02-14",
-      "H01-2"
+      "H01-2",
+      "H05-6"
     ],
-    "latest_decision_type": "H01_2_S_SOURCE_FRAME_EXPANSION_2017_2024_SELECTED_PREFS_6045_CHECKS_5850_INCREMENTAL_COORDS"
+    "latest_decision_type": "H05_6_BOUNDED_NATIONAL_MR_FY2020_2025_24_PDF_SOURCE_CELLS"
   }
 }
