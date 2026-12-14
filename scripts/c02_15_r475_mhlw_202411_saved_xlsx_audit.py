@@ -10,6 +10,7 @@ import pathlib
 import re
 import sys
 import zipfile
+import unicodedata
 from collections import Counter
 from decimal import Decimal
 from xml.etree import ElementTree as ET
@@ -51,6 +52,8 @@ def run():
     if len(original) != 41728:
         errors.append("original byte length mismatch")
 
+    canonical_prefectures = "北海道 青森 岩手 宮城 秋田 山形 福島 茨城 栃木 群馬 埼玉 千葉 東京 神奈川 新潟 富山 石川 福井 山梨 長野 岐阜 静岡 愛知 三重 滋賀 京都 大阪 兵庫 奈良 和歌山 鳥取 島根 岡山 広島 山口 徳島 香川 愛媛 高知 福岡 佐賀 長崎 熊本 大分 宮崎 鹿児島 沖縄".split()
+    assert len(canonical_prefectures) == 47
     sheet_evidence = []
     zip_names = []
     with zipfile.ZipFile(SOURCE, "r") as z:
@@ -112,18 +115,35 @@ def run():
             coord={x["ref"]:x["value"] for x in cells}
             classification=Counter(x["class"] for x in cells)
             flags=[x for x in cells if x["class"] in ("shared_string","inline_string","str") and str(x["value"]).strip() in ("X","x","ｘ","×","－","-","***")]
-            prefecture_labels=[x for x in cells if re.fullmatch(r"A(?:[7-9]|[1-5][0-9]|6[0-2])", x["ref"] or "") and x["class"] in ("shared_string","inline_string","str")]
+            prefecture_labels=[x for x in cells if re.fullmatch(r"A(?:[8-9]|[1-5][0-9]|6[0-3])", x["ref"] or "") and x["class"] in ("shared_string","inline_string","str")]
+            prefecture_records=[]
+            for k, label in enumerate(prefecture_labels):
+                ref=label["ref"]
+                row=int(ref[1:])
+                raw_name=unicodedata.normalize("NFKC",str(label["value"])).replace(" ","").replace("　","")
+                canonical=canonical_prefectures[k] if k<47 else None
+                if canonical is None or not raw_name.startswith(canonical):
+                    errors.append("prefecture classification mismatch "+name+" "+ref)
+                source_cell=next((c for c in cells if c["ref"]=="B"+str(row)),None)
+                if not source_cell or source_cell["class"]!="decimal_original_text" or source_cell["formula_present"]:
+                    errors.append("non-numeric or formula prefecture worker count "+name+" B"+str(row))
+                prefecture_records.append({"prefecture":canonical,"source_row":row,"original_industry_size_table":name,"source_label":label["value"],"source_cell":"B"+str(row),"workers_thousand_original_text":source_cell["value"] if source_cell else None,"unit":"千人"})
+            if len(prefecture_records)!=47:
+                errors.append("expected 47 prefecture source workers in "+name)
             notes=[x["value"] for x in cells if x["class"] in ("shared_string","inline_string","str") and isinstance(x["value"],str) and ("東京都の数値を訂正" in x["value"] or "全国の数値は" in x["value"])]
             sheet_evidence.append({
                 "sheet":name,"xml_part":target,"cell_count":len(cells),"classes":dict(classification),
                 "national_label_raw":coord.get("A6"),"national_B6_raw":coord.get("B6"),
                 "header_B4_raw":coord.get("B4"),"header_B5_raw":coord.get("B5"),
                 "prefecture_labels_observed":len(prefecture_labels),
+                "prefecture_worker_records":prefecture_records,
                 "prefecture_label_samples":prefecture_labels[:7],
                 "formula_coords":forms,"source_markers":flags,
                 "notes":notes,
                 "all_cells":cells
             })
+    if [x["sheet"] for x in sheet_evidence] != ["0611T1","0611T2","0611T3","0611T4"]:
+        errors.append("unexpected source sheet names or order")
     if len(sheet_evidence) != 4:
         errors.append("expected exactly four statistical sheets")
     if sum(x["cell_count"] for x in sheet_evidence) != 2556:
@@ -142,11 +162,12 @@ def run():
         "sheet_names":[s["sheet"] for s in sheet_evidence],
         "all_sheet_cell_counts":[s["cell_count"] for s in sheet_evidence],
         "total_cell_coordinates":sum(s["cell_count"] for s in sheet_evidence),
+        "prefectural_worker_rows_verified":sum(len(s["prefecture_worker_records"]) for s in sheet_evidence),
         "errors":errors,
         "qa_source":"BOUNDED_PARSE_PASS_IF_NO_ERRORS",
         "qa_coverage":"PARTIAL_ACQUISITION",
         "qa_integration":"NOT_ASSESSED","qa_analysis":"NOT_AUTHORIZED",
-        "limitations":["No worker-code security gate bypass in JPSRE deployed runtime","Prefecture label mapping and published-table semantics need separate QA","2024-11 revised values must not be mixed with earlier official vintages","Not detailed industry by employment type/sex/age"],
+        "limitations":["No worker-code security gate bypass in JPSRE deployed runtime","Prefecture worker count B-column raw cells and 47 row-label prefixes verified, but detailed definitions and other indicators remain for coverage/meaning QA","2024-11 revised values must not be mixed with earlier official vintages","Not detailed industry by employment type/sex/age"],
         "sheets":sheet_evidence
     }
     OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
