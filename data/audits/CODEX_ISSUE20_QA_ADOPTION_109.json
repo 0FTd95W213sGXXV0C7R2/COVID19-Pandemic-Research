@@ -9909,26 +9909,32 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-14T22:18:26.503+09:00",
+        "audit_reference": "data/audits/CHATGPT_H03_7_NATIONAL_ADULT_STEPS_2017_2019_297_BOUND_S_PASS_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "児童生徒週総運動時間112数値・調査中止16座標取得、成人歩数別系列、HOLD",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "厚生労働省・e-Stat国民健康・栄養調査の2017～2019年の成人20歳以上歩数表（0003224464、公開2021-08-11）に限定。年齢/再掲11×性別3×指標3＝各年99、計297公表原値。",
+          "reason": "公式e-Stat表0003224464の2017,2018,2019年それぞれ99座標をJPSRE v20で再取得し、保存済みR147公式応答全297座標と原値/コード/単位完全一致。保存済み別選択範囲H03_7_STEPS_APIの270値も297値に含まれ、270/270一致。欠落・重複・数値以外の値0。過去取得と今回API応答による独立照合で固定した公表元値だけを認定（生HTTP原本の所有者保存バイトのSHA検証は未実施）。",
           "evidence_refs": [
-            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+            "data/audits/CHATGPT_H03_7_NATIONAL_ADULT_STEPS_2017_2019_297_BOUND_S_PASS_20261214.json",
+            "data/audits/R147_API_steps_2017.json",
+            "data/audits/R147_API_steps_2018.json",
+            "data/audits/R147_API_steps_2019.json",
+            "data/audits/H03_7_STEPS_API_20261208.json",
+            "data/audits/SOURCE_BATCH_R147_20261208.json"
           ]
         },
         "coverage": {
-          "status": "HOLD_UNVERIFIED",
-          "scope": "児童生徒週総運動時間112数値・調査中止16座標取得、成人歩数別系列、HOLD",
-          "reason": "Historical register has an unresolved source-meaning, version, target-population, or time/geography coverage question; insufficient publisher metadata to classify missing scope as legitimately nonpublished.",
-          "study_scope_gap": "2022年以降の原表接続、対象・年齢・全国補正、運動実施率を歩数と混ぜない。"
+          "status": "PARTIAL_ACQUISITION",
+          "scope": "国民健康・栄養調査の2017-2019年成人歩数（男女、年齢、平均/SD/人数）297値のみ完了。",
+          "reason": "身体活動量の全期間は成人歩数だけではカバーしない。2020/21等の調査有無、2022以後の成人歩数、児童生徒の週運動時間112数値・調査中止16座標については別の定義・表・監査が必要。",
+          "study_scope_gap": "感染症流行期の運動量、成人歩数調査の年次接続、2020年以降、公表除外、児童生徒の週運動時間、スポーツ実施率、人流の混同回避。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
           "named_use": null,
-          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+          "reason": "成人歩数と他の運動量指標やパンデミック期の動向の結合、分母・年齢構成、政策・時系列効果を未検証。"
         },
         "analysis": {
           "status": "NOT_AUTHORIZED"
@@ -9940,7 +9946,31 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 1,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "research_scope_gap": "感染症流行期の運動量、成人歩数調査の年次接続、2020年以降、公表除外、児童生徒の週運動時間、スポーツ実施率、人流の混同回避。",
+        "evidence_refs": [
+          "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+          "data/audits/CHATGPT_H03_7_NATIONAL_ADULT_STEPS_2017_2019_297_BOUND_S_PASS_20261214.json",
+          "data/audits/R147_API_steps_2017.json",
+          "data/audits/R147_API_steps_2018.json",
+          "data/audits/R147_API_steps_2019.json",
+          "data/audits/H03_7_STEPS_API_20261208.json",
+          "data/audits/SOURCE_BATCH_R147_20261208.json"
+        ],
+        "source_versions": [
+          {
+            "stats_data_id": "0003224464",
+            "official_url": "https://www.e-stat.go.jp/dbview?sid=0003224464",
+            "published": "2021-08-11",
+            "scope": "2017-2019年成人20歳以上、人数/平均歩数/SD、297公表値",
+            "github_api_archives": [
+              "data/audits/R147_API_steps_2017.json",
+              "data/audits/R147_API_steps_2018.json",
+              "data/audits/R147_API_steps_2019.json"
+            ],
+            "raw_http_sha_status": "NOT_INDEPENDENTLY_VERIFIED"
+          }
+        ]
       }
     },
     {
@@ -22674,12 +22704,12 @@
     ],
     "latest_decision_type": "E00_7_MHLW_FIXED_CSV_NATIONAL_1095_RAW_ALL_FULL_SAMPLE_SHA_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-14T22:13:50.157+09:00",
-      "item": "P01-20",
+      "at_jst": "2026-12-14T22:18:26.503+09:00",
+      "item": "H03-7",
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_P01_20_POPULATION_144_SOURCE_ID_CORRECTION_AND_BOUNDED_QA_20261214.json",
-      "s_pass": 41,
-      "s_hold": 68
+      "audit": "data/audits/CHATGPT_H03_7_NATIONAL_ADULT_STEPS_2017_2019_297_BOUND_S_PASS_20261214.json",
+      "s_pass": 42,
+      "s_hold": 67
     }
   }
 }
