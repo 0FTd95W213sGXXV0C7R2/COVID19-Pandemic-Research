@@ -1788,3 +1788,7 @@ G01-16 S=PASS（2023-01-11 ELSI提言PDF全6ページ、要旨7項目のみ）�
 - [既存GitHub PDF原本](../data/raw/research/r144/e5c14d371ae9ecc8a458b614178b860c691942ac8fd7fe9ffaf2e7a555380146.pdf)を**Base64全量で読戻し（Git blob f6c18c2d4f064b0d017e532672632487e83af492）、4,329,879 Bへ復元し全バイトSHA-256を独立計算**。計算結果 `e5c14d371ae9ecc8a458b614178b860c691942ac8fd7fe9ffaf2e7a555380146` は既存[R144公式取得記録](../data/audits/ORIGINAL_SOURCE_BATCH_R144_20261208.json)（2026-12-08T12:30:44.469891+09:00）に一致。PDFヘッダ%PDF-1.7、末尾%%EOF確認。出版元原本の再ダウンロード0。
 - 先行[Dot原表105値](../data/audits/DOT-AUD-20261209-28.json)と[ChatGPT追加105値](../data/audits/CHATGPT_A03_6_2023_TABLE54_REMAINING18_105_OFFICIAL_CELL_CROSSCHECK_20261215.json)の独立照合を再利用。**2023年版表5-4の210/210公表値と固定版原本SHAの両ゲート成立**。根拠[今回監査](../data/audits/CHATGPT_A03_6_2023_REPORT_FULL_BINARY_SHA_S_GATE_20261215.json)を新規保存し読戻しPASS。
 - 2022年版は継続参加749施設・別PDF・別255候補セルのままで、図2018年Nの不一致および2023年版の総数対病期行の残差解釈を解決したわけではない。研究項目全体A03-6のS=HOLD、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧七条件HOLD維持。正式QA反映・readback予定。2026-12-15 00:08:11 JST確認のJPSRE v20はPDF parser DISABLED、owner転送 AVAILABLE。S数は63/109、HOLD46/109（当該項目+0、並行更新有）。
+
+
+### 2026-12-15T00:09:52.509+09:00 — G01-4 限定原本QA認定
+S=PASS（2020-04-16区域変更文書PDF p.8の判断理由4項目のみ）。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧HOLD維持。根拠研究・閾値・他政策未検証。台帳コミット bf62dd9566b5b64ca492adf702d976da2bfff2f0、認定時点S PASS64/HOLD45。根拠：[監査](../data/audits/CHATGPT_G01_4_FDMA_VERSION_CONTENT_20261215.json)。
