@@ -22015,7 +22015,8 @@
         "data/audits/CHATGPT_X01_19_GDP_2017_2024_16_XLSX_API_BOUND_S_PASS_20261214.json",
         "data/audits/CHATGPT_X01_19_GDP_20260608_VS_20240130_VINTAGE_16_20261214.json",
         "data/audits/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_CANDIDATE_20261214.json",
-        "data/provisional/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_20261214.csv"
+        "data/provisional/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_20261214.csv",
+        "data/audits/CHATGPT_X01_19_WDI_2022_WORLD_CPI_MEDIAN_179_SOURCE_REPRO_20261214.json"
       ],
       "source_urls": [
         "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032103846&fileKind=1",
@@ -22180,8 +22181,9 @@
               "snapshot_readback_pending": false,
               "raw_http_bytes_owner_archived": false,
               "stage": "S_SOURCE_CANDIDATE_HOLD",
-              "reason": "World Bank host not approved in JPSRE, Firecrawl intermediary JSON was saved in GitHub but publisher's original HTTP bytes not owner-archived with SHA; 2022 WLD CPI aggregation method needs validation",
-              "recorded_at_jst": "2026-12-14T23:27:28.763+09:00"
+              "reason": "World Bank host not approved in JPSRE, Firecrawl intermediary JSON was saved in GitHub but publisher's original HTTP bytes not owner-archived with SHA; 2022 median was validated against 179 underlying national CPI observations",
+              "recorded_at_jst": "2026-12-14T23:27:28.763+09:00",
+              "median_method_resolution": "data/audits/CHATGPT_X01_19_WDI_2022_WORLD_CPI_MEDIAN_179_SOURCE_REPRO_20261214.json"
             }
           ]
         },
@@ -22216,10 +22218,18 @@
             "researchCoverageStatus": "PARTIAL",
             "unresolved": [
               "Publisher HTTP response raw bytes owner archive/authenticated readback",
-              "World aggregate CPI weighting",
               "Domestic GDP fiscal-year and foreign calendar-year join protocol",
               "Full macro/confounder scope"
-            ]
+            ],
+            "aggregation_2022": {
+              "status": "RESOLVED_WORLD_MEDIAN",
+              "median": 8.00279982052121,
+              "worldEqualsUSA": true,
+              "countryObservations": 179,
+              "countryMissing": 38,
+              "source": "data/audits/CHATGPT_X01_19_WDI_2022_WORLD_CPI_MEDIAN_179_SOURCE_REPRO_20261214.json"
+            },
+            "nonweightedWorldCPI": "World CPI annual inflation in WDI is Median of available economies, not a consumer-weighted global inflation measure."
           }
         },
         "integration": {
