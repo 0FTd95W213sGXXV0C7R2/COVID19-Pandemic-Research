@@ -2743,3 +2743,8 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - H01-12はWHO 2019 APIのYLD=346.63、YLL=0について排他的19年齢階級・3性別の内部整合性を確認（[監査](../data/audits/CHATGPT_H01_12_2019_COVID_YLD_AGE_SEX_PRIMARY_API_STRUCTURE_20261214.json)）。現時点でWHOの推計意味及び2026年公表XLSXとの直接セル比較は**未解決**。保存XLSX（2019 YLD約12.16MB）はJPSRE v20の2MB解析上限超過、JPSRE登録元28種にWHOなし。**再ダウンロードせず**既存GitHubバイナリ原本を解析可能な実行環境で読み戻す。
 - **新規問題GITHUB-RAW-BASE64-01**：GitHub `fetch_file(encoding="base64")` から得たAomori/IwateのCSVはGit blob寸法と異なるバイト数で返される（[証拠](../data/audits/CHATGPT_GITHUB_CP932_ORIGINAL_BASE64_TRANSPORT_QA_20261214.json)）。UTF-8 WHO JSON対照は寸法一致。受取Base64のSHA不一致をGitHub原本破損と混同しない。元バイトSHAは従来のCodex原本取得・Git object検証を利用、今後の独立バイト確認はバイナリ保全経路で実施。
 - 次優先：H01-12既存WHO XLSXの原表セル・方法文献確認、H01-2の他県/他年度の必要な直接原値照合。原本再取得・重複監査なし。S/C/I/Aの区別を保持、分析未許可。
+
+
+### 2026-12-14T19:31:38+09:00／DOT-AUD-20261214-174・GITHUB-RAW-BASE64-01の独立バイト読戻し
+- GitHubの固定コミットからバイナリのまま読戻し。目的全数3件（青森・岩手2018年CSV、WHO UTF-8 JSON対照）、Git blobの再計算と寸法は3/3一致、観測上の不一致・判定不能0。青森406,173 Bは取得台帳のSHA-256にも一致。岩手405,985 B、対照80,641 B。発行元再取得・保存原本の変更なし。
+- 既報のBase64寸法差は今回の固定原本にはない。テキスト系のGit blob経路は青森を非UTF-8として拒否。単純なUTF-8置換でも既報の寸法差は再現せず、変換箇所・根本原因は未確定。今後は[固定バイト読戻し証拠と再開手順](../data/audits/DOT-AUD-20261214-174_GITHUB_CP932_RAW_BYTE_READBACK.json)（SHA-256 299c378f2e44ba2da9435ebe234680b162c8096213c91e585779511ccc806dc8）の経路を使用。数値・単位・欠損の監査ではなく、旧QA・四段階QAとも変更なし。
