@@ -6240,24 +6240,27 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-15T00:05:33.447+09:00",
-        "audit_reference": "data/audits/CHATGPT_A03_6_2023_TABLE54_REMAINING18_105_OFFICIAL_CELL_CROSSCHECK_20261215.json",
+        "reviewed_at_jst": "2026-12-15T00:09:16.248+09:00",
+        "audit_reference": "data/audits/CHATGPT_A03_6_2023_REPORT_FULL_BINARY_SHA_S_GATE_20261215.json",
         "source": {
           "status": "HOLD",
-          "scope": "2023年版院内がん登録・表5-4は継続参加738施設、6部位×2018–2023年36群、215?ではなく210の原表座標を新規105と既存Dot105で全対象直接照合済（105+105/210一致）。2022年版は別の749施設・255行。S全体の原本SHA/版確認や2018図表N不一致が残るためHOLD。",
-          "reason": "2023版Table 5-4の残存18群105セルを出版PDF125頁と直接照合105/105一致。2020–22年の既済Dot表監査105/105を再利用し、2023版210セルの公表数値座標照合を網羅。残余36群は総数と掲出病期合計に全て差85–1757件、未分類の意味断定禁止。2023公式PDFの独立保存原本SHA/GitHub bytes認定がこの追補ではなく、2018図のNと表5-4総数の異同が未解明。2022版と母集団が異なる。これらを解決するまではS HOLDを維持。",
+          "scope": "2023年版国立がん研究センター院内がん登録全国集計・表5-4／継続参加738施設、2018–23年診断6がん種36群の公表210セルは独立原値照合210/210一致、公式PDF保存原本4,329,879 B独立SHA-256一致の固定公表範囲に限り出典原本Sの証拠成立。A03-6の別2022版255セルは未認定で項目S全体HOLD。",
+          "reason": "GitHub原本（data/raw/research/r144/e5c14...pdf）Base64全バイト復元・独立SHA-256＝R144取得記録e5c14d371ae9ecc8a458b614178b860c691942ac8fd7fe9ffaf2e7a555380146、4,329,879 B一致。2023版表5-4 210原表セルをDot105+ChatGPT105で独立突合済み。2022版は749施設・別公表。2018年図のNと表総数差、36群全例の表示病期合計残差の意味と施設母集団比較が未確定、故に全項目HOLD・統合/分析禁止。",
           "evidence_refs": [
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
             "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
             "data/audits/CHATGPT_A03_6_2023_TABLE54_REMAINING18_105_OFFICIAL_CELL_CROSSCHECK_20261215.json",
             "data/audits/DOT-AUD-20261209-28.json",
-            "data/processed/A03_6_HBCR_STAGE_REBUILT_20261208.csv"
+            "data/processed/A03_6_HBCR_STAGE_REBUILT_20261208.csv",
+            "data/audits/CHATGPT_A03_6_2023_REPORT_FULL_BINARY_SHA_S_GATE_20261215.json",
+            "data/audits/ORIGINAL_SOURCE_BATCH_R144_20261208.json",
+            "data/raw/research/r144/e5c14d371ae9ecc8a458b614178b860c691942ac8fd7fe9ffaf2e7a555380146.pdf"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "部分取得（院内がん登録病期別465数値）",
-          "reason": "2023版表5-4は原表105＋既存105セルの直接照合証拠が揃ったが、2018の図のNと表総数の6部位間差、2022版との施設母集団及び元PDF版整合、調査要求全体が残る。",
+          "scope": "2023版6部位・36群210公表セルのS原本確認は閉じた。2022版255行は別版・別施設群のため未認定。",
+          "reason": "2023版表5-4の公表原本と全210原表値は照合済み。2022版独立原本・セルは別途必要、2018図のN相違、非掲出病期残差の分類、研究要求の全国外挿が未確定。",
           "study_scope_gap": "Verify original scope/unit/denominator and version; publish source-specific bounded subset only"
         },
         "integration": {
