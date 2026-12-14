@@ -2617,3 +2617,8 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 
 ### 2026-12-14T18:01:16+09:00／DOT-AUD-20261214-171・C07-9 保存済み旧XLSの受取側検証
 - C07-9旧XLSは受取側で58,368 BのSHA一致、再取得不要。次は #52 の保護付き起動診断と同じ保管原本での受入。別件のPDF #51・統計意味QAとは区別。[独立証拠](../data/audits/DOT-AUD-20261214-171_C07_9_XLS_RECEIVER_AND_LAUNCHER_TRIAGE.json)（SHA-256 `31c7f62940954796d85eeaa9390662b70cf3fe87072834beb79eea28390e281f`）。全体PASS20/HOLD89維持。
+
+
+### 2026-12-14T18:05:28+09:00／C07-9 スポーツ2016 XLS 次工程引継ぎ
+- 保存済み公式XLSの完全受取・独立SHA一致（[独立SHA-256監査](../data/audits/RESEARCH_C07_9_SPORT_2016_INDEPENDENT_RECEIVER_SHA256_20261214.json)）。読み取り専用の限定BIFF8候補検証からA00300 / 1,969非空セル、全体・男女別行動者率68.8/73.5/64.4%、標本数/人口加算及び加重平均の一致を確認（[限定BIFF8構造・整合性監査](../data/audits/RESEARCH_C07_9_2016_SPORT_XLS_BIFF8_CANDIDATE_STRUCTURE_QA_20261214.json)）。新規原本再取得不要。
+- JPSRE v20本番隔離XLS解析はLAUNCHER_MISSINGで未稼働。[#52](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/52)でPython候補探索ENOENT対spawn ENOENTを切分け、承認済み隔離経路で同一SHAのworksheetセル読戻し・SHAを実環境で検証。文化庁2024年度PDFのGitHub原本は[Dot原本取得監査#168](../data/audits/DOT-AUD-20261214-168_C07_9_BUNKA_OFFICIAL_PDF_ORIGINAL.json)を再利用、JPSREの受入は[#51](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/51)。2019–2024期間・設問/分母差・統計意味QAは未完で正式PASS20/HOLD89維持。
