@@ -1172,3 +1172,9 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 - 第二経路・World Bank対応データ提供者の当初3国×8年大口データはHTTP503`provider_unavailable`（2指標とも）。代替として世界銀行公式WDI APIのJSONをFirecrawlで直接閲覧（200×2、WDI`lastupdated=2026-11-11`）し、48観測値・出典URL・APIリクエスト・応答配列をGitHubテキスト記録、2指標×3地理×8暦年の重複・欠測0。小口独立API呼出3セルも一致。これは取得元HTTP原本の**バイト保存・独立SHA検証の代用にはならない**。S候補HOLD、採否未決定。
 - 2022年世界集計CPI値と同年米国値がともに`8.00279982052121`であることを別公式API指定で再現。ただし集計定義・重みの検証がなく、世界の平均インフレ率としての統合・分析採用はHOLD。暦年値を国内年度GDPや国内季節調整月次CPIに直接結合しない。
 - [再現入力・観測48値・記録日時JST・制限・追加原本受入条件](../data/audits/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_CANDIDATE_20261214.json)、[正規化候補](../data/provisional/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_20261214.csv)。再開条件：公式世界銀行APIの元HTTP JSONバイトを認証済みの安全な公式経路で保存、SHA-256を計算してGitHub読戻し比較、48座標値と出典/単位を独立確認、世界CPI重み定義を特定。JPSRE許可拡大の場合はホスト一括ではなく厳密URL・リダイレクト・容量・権利・認証保存の安全検証が必要。状態：`HOLD_EXTERNAL_SOURCE_BYTE_GAP`、研究S/C/I/A判定の無断変更なし。
+
+
+### 2026-12-14T23:30:55.381+09:00／DOT-AUD-20261214-180・X01-19 WDI公式原本の独立確認
+- 世界銀行WDI公式HTTPS応答本文2件（5,239 B／5,554 B、転送なし）を別経路で受領・保存。発行元の版2026-11-11、USA・CHN・WLD、2017–2024暦年、GDP成長率／CPI上昇率（年％）。事前固定した目的全数N=k=48、100%、候補と48/48一致、不一致・判定不能0。累積はこの版の48座標で、既存の国内CPI監査には加算しない。
+- 世界銀行の公式定義は[CPIの集約が中央値](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/FP.CPI.TOTL.ZG)、[GDP成長率が加重平均](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NY.GDP.MKTP.KD.ZG)。2022年のWLDとUSAのCPI上昇率同値は原本でも一致し、転記誤りではない。世界中央値の対象国・順位計算は再構成していない。日本の月次・年度系列と同一視しない。
+- [原本SHA・監査範囲・再開地点](../data/audits/DOT-AUD-20261214-180_X01_19_WDI_ORIGINAL_BYTES.json)。既存原本の欠落に対する無課金代替。JPSREの世界銀行ホスト制限は維持し、本番・研究採否・HOLDを変更しない。次回は保存原本再利用、中央値の内訳検証は当該用途で必要な場合のみ。#56の本番系列は `codex/v20-storage-verified-20261214` と確認、現行候補は未統合・保護受入未実施。

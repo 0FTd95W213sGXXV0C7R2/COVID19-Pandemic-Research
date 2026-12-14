@@ -1,0 +1,80 @@
+{
+  "recorded_jst": "2026-12-14T23:30:55.381+09:00",
+  "item": "X01-19",
+  "issue": "X01-19-WDI-HOST-01",
+  "status": "ALTERNATIVE_SOURCE_BYTES_ACQUIRED_JPSRE_LIMITATION_REMAINS",
+  "plan_path": "data/audits/DOT-AUD-20261214-180_X01_19_WDI_FROZEN_PLAN.json",
+  "plan_sha256": "d1c0fdccc226ed7d47e477342bc79df7c800f879071f74a90c1019d7e59d9d86",
+  "source_archive": [
+    {
+      "sha256": "2924c4fe5d94428230010ab7598b840ed44e489e22aaadb95b6195aba05d2663",
+      "blob_sha": "031abc57f977beba00feed2615f8d5fe96e32fd8",
+      "bytes": 5239,
+      "metadata": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 100,
+        "total": 24,
+        "sourceid": "2",
+        "lastupdated": "2026-11-11"
+      },
+      "response_headers": {
+        "content-type": " application/json;charset=utf-8",
+        "last-modified": " Mon, 14 Dec 2026 14:25:19 GMT"
+      },
+      "retrieved_jst": "2026-12-14T23:30:16+09:00",
+      "path": "data/raw/research/dot-wdi-20261214/X01-19-WDI-GDP-2017-2024.json",
+      "url": "https://api.worldbank.org/v2/country/USA;CHN;WLD/indicator/NY.GDP.MKTP.KD.ZG?date=2017%3A2024&format=json&per_page=100"
+    },
+    {
+      "sha256": "8773ff0db9896d63b81517b2c9bc3e133b3d317e18fc23cf4ecd678b4a2e28c6",
+      "blob_sha": "ee0c119c25a9fc4c0c5a09a413d674b79ad9199e",
+      "bytes": 5554,
+      "metadata": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 100,
+        "total": 24,
+        "sourceid": "2",
+        "lastupdated": "2026-11-11"
+      },
+      "response_headers": {
+        "content-type": " application/json;charset=utf-8",
+        "last-modified": " Mon, 14 Dec 2026 14:26:24 GMT"
+      },
+      "retrieved_jst": "2026-12-14T23:30:20+09:00",
+      "path": "data/raw/research/dot-wdi-20261214/X01-19-WDI-CPI-2017-2024.json",
+      "url": "https://api.worldbank.org/v2/country/USA;CHN;WLD/indicator/FP.CPI.TOTL.ZG?date=2017%3A2024&format=json&per_page=100"
+    }
+  ],
+  "copy_precondition": "Compare raw bytes after GitHub write; connector text not used as original proof.",
+  "candidate_pinned_commit": "58dd7541b4b4e076654e8cb040b0a982ca87dd84",
+  "candidate_blob": "5425727733fce810cc36296029cd1383b0b5e975",
+  "design": "Purposeful census of small fixed scope; no random sample; trigger original-byte gap and possible WLD definition issue",
+  "cumulative_scope": "48 unique fixed API coordinates; does not include any domestic CPI, other countries, vintages, or years",
+  "N": 48,
+  "k": 48,
+  "rate": 1,
+  "match": 48,
+  "mismatch": 0,
+  "indeterminate": 0,
+  "measurement": "calendar years 2017–2024, USA/CHN/WLD, annual percentages, WDI source 2 updated 2026-11-11; decimals compared without rounding against candidate; no null values, duplicates or missing coordinates",
+  "focus_2022": {
+    "CHN": "1.9735755573905",
+    "USA": "8.00279982052121",
+    "WLD": "8.00279982052121"
+  },
+  "method_sources": {
+    "CPI": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/FP.CPI.TOTL.ZG",
+    "GDP": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NY.GDP.MKTP.KD.ZG"
+  },
+  "semantic_boundary": "CPI aggregate method median (not GDP- or population-weighted global CPI); GDP aggregate weighted average per WDI. Equal 2022 World and US CPI values appear in original, not candidate transcription error; the country availability/eligibility and exact median order statistics were not recomputed. Neither series is to be joined directly with Japan FY/monthly series.",
+  "license_attribution": "World Bank World Development Indicators; both glossary entries link World Bank public licenses / CC BY",
+  "next": "Reuse these exact archived bytes rather than re-GET. If the World CPI aggregation is used for inference, verify median contributor coverage/methodology first. Keep research HOLD/adoption unchanged; hold JPSRE deployment; do not expand host allowlists merely to reproduce saved bytes.",
+  "release_trace_56": {
+    "branch": "codex/v20-storage-verified-20261214",
+    "head": "d6a9e428fb70efc9c12c1ee7ecda42ed0e2705df6f25939ec89bb445ff415508",
+    "policy_files": "same Git blobs as pinned production and candidates not integrated",
+    "status": "protected acceptance not performed"
+  }
+}

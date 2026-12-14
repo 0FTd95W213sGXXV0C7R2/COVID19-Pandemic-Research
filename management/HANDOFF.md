@@ -3026,3 +3026,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 正式管理規程・QA第8節を確認。海外交絡候補として世界銀行WDI`source_id=2`、GDP成長率`NY.GDP.MKTP.KD.ZG`／CPI上昇率`FP.CPI.TOTL.ZG`、米国USA・中国CHN・世界WLDの2017～2024暦年合計48値を世界銀行公式APIから取得（2ページ完全、重複/欠測0、別API指定3値一致）。[取得・照合・原値配列・日時JST](../data/audits/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_CANDIDATE_20261214.json)、[正規化48行CSV](../data/provisional/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_20261214.csv)をGitHubへ保存・読戻し。
 - JPSRE v20によるWorld Bank公式JSONは`OFFICIAL_HOST_NOT_APPROVED`で実通信0。その他プロバイダ大口503、Firecrawl公式API閲覧2回HTTP200で代替。ただしこれは**出版社原HTTP応答バイトの保存や独立SHAの検証ではない**。今回分は`S_SOURCE_CANDIDATE_HOLD`で、既存X01-19国内S限定PASSを変更しない。正式台帳更新時S合計54/109（この作業項目数+0）。C部分、I未審査、A禁止、旧七条件HOLD。世界CPI2022値が米国同年値と同じため集計定義未確認、使用前検証必須。
 - 次工程：世界銀行APIの固定2URLを正規HTTP原本で安全に取得・バイトハッシュ計算・保存読戻し（許可ホストの広域開放をしない）、原本対GitHub候補48セルの独立照合と世界集計注記の確認、暦年/年度接合ゲート設定。認定範囲を無断拡大せず統合・因果分析は実施しない。旧国内原本CPI1010、GDP16×2値再取得不要。[JPSREホスト問題](PROBLEMS.md#x01-19-wdi-host-01)を参照。
+
+
+### 2026-12-14T23:30:55.381+09:00／DOT-AUD-20261214-180・X01-19 WDI公式原本の独立確認
+- 世界銀行WDI公式HTTPS応答本文2件（5,239 B／5,554 B、転送なし）を別経路で受領・保存。発行元の版2026-11-11、USA・CHN・WLD、2017–2024暦年、GDP成長率／CPI上昇率（年％）。事前固定した目的全数N=k=48、100%、候補と48/48一致、不一致・判定不能0。累積はこの版の48座標で、既存の国内CPI監査には加算しない。
+- 世界銀行の公式定義は[CPIの集約が中央値](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/FP.CPI.TOTL.ZG)、[GDP成長率が加重平均](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NY.GDP.MKTP.KD.ZG)。2022年のWLDとUSAのCPI上昇率同値は原本でも一致し、転記誤りではない。世界中央値の対象国・順位計算は再構成していない。日本の月次・年度系列と同一視しない。
+- [原本SHA・監査範囲・再開地点](../data/audits/DOT-AUD-20261214-180_X01_19_WDI_ORIGINAL_BYTES.json)。既存原本の欠落に対する無課金代替。JPSREの世界銀行ホスト制限は維持し、本番・研究採否・HOLDを変更しない。次回は保存原本再利用、中央値の内訳検証は当該用途で必要な場合のみ。#56の本番系列は `codex/v20-storage-verified-20261214` と確認、現行候補は未統合・保護受入未実施。
