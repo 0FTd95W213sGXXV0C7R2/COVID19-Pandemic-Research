@@ -15708,21 +15708,23 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-14T23:52:28.997+09:00",
+        "audit_reference": "data/audits/CHATGPT_C03_1_155_WEEKLY_CSV_SHA_AND_2023_MARCH_PUBLISHER_CROSSWALK_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（指標範囲限定）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "限定S-PASS：2023年3月31日時点の公式公表・2制度合計の支給申請累計7,919,233件、支給決定累計7,882,642件、支給決定額63,507.44億円（公式画面丸め）および制度別内訳の9直接確認値のみ。155週行の研究用全系列・3月以外の制度別内訳は未認定。",
+          "reason": "公式CSV9,778バイトのGitHub保存原本の独立SHA-256が取得記録と一致。155週×件数2列の累計310比較すべて厳密一致、額155比較は最大9.3e-6億円の精度差。厚労省公式掲載2023-03-31末累計3値と制度別内訳6値を直接照合し、制度別合算3/3が一致。別資料2023-09の雇調金のみと2制度合算を区別。原本/日付全週の独立サンプル認定なし、期限末時点のみ限定Sを許可。",
           "evidence_refs": [
-            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+            "data/audits/CHATGPT_C03_1_155_WEEKLY_CSV_SHA_AND_2023_MARCH_PUBLISHER_CROSSWALK_20261214.json",
+            "data/raw/research/original-acquisition-20261213/C03-1-employment_subsidy_week-a3b5d123716d.csv"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "部分取得（指標範囲限定）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "Verify original scope/unit/denominator and version; publish source-specific bounded subset only"
+          "scope": "2020年4月～2023年3月週次155行の公式合計原本あり。S限定採用は2023年3月末累計・制度別9値のみ。時系列・後続月・地域/業種等は未認定。",
+          "reason": "公式資料では雇調金＋緊急雇用安定助成金の合算と雇調金単独を区別する。155週分の独立原値監査がリスク階層Aに必要。少なくとも「5/24~6/5」記載と他週の日付重複疑義がある。2023年9月雇調金単独公表とは母集団・集計時点が異なる。",
+          "study_scope_gap": "2023年3月末以外の154行の独立外部原値QA、部分期間の重複週ラベル、報告日と支給決定日の対応、都道府県・業種等の研究要求、制度別公表範囲と他版接続"
         },
         "integration": {
           "status": "NOT_ASSESSED",
@@ -22958,7 +22960,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 59,
+    "reviewed_source_PASS_count": 60,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -22968,7 +22970,7 @@
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
     "latest_review_at_jst": "2026-12-14T21:56:21.102+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 50,
+    "reviewed_source_HOLD_count": 49,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -22983,7 +22985,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_E00_7_NATIONAL_1095_GITHUB_ORIGINAL_REHASH_QAV2_20261214.json",
+    "latest_decision_audit": "data/audits/CHATGPT_C03_1_155_WEEKLY_CSV_SHA_AND_2023_MARCH_PUBLISHER_CROSSWALK_20261214.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -22997,19 +22999,20 @@
       "H03-1",
       "C02-6",
       "A01-1",
-      "E00-7"
+      "E00-7",
+      "C03-1"
     ],
-    "latest_decision_type": "E00_7_MHLW_FIXED_CSV_NATIONAL_1095_RAW_ALL_FULL_SAMPLE_SHA_PASS",
+    "latest_decision_type": "C03_1_2023_MARCH_TERMINAL_COMBINED_9_PUBLISHER_DIRECT_SCOPE_S_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-14T23:46+09:00",
+      "at_jst": "2026-12-14T23:52:28.997+09:00",
       "items": [
-        "B01-7",
-        "B02-9"
+        "C03-1"
       ],
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_B01_7_B02_9_TABLE58_20261214.json",
-      "s_pass": 59,
-      "s_hold": 50
+      "scope": "2023-03-31 published total cumulative three values and six program-specific values only; weekly 155 not independently accepted",
+      "audit": "data/audits/CHATGPT_C03_1_155_WEEKLY_CSV_SHA_AND_2023_MARCH_PUBLISHER_CROSSWALK_20261214.json",
+      "s_pass": 60,
+      "s_hold": 49
     }
   }
 }
