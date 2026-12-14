@@ -1,0 +1,81 @@
+{
+  "audit_id": "CHATGPT_X01_5_JPSRE_READONLY_ORIGINAL_SEPARATION_20261215",
+  "recorded_at_jst": "2026-12-15T08:46:21.180+09:00",
+  "item": "X01-5",
+  "purpose": "Separate owner-authenticated archival body readback from e-Stat acquisition scheduling and verify new behavior with native Node 22 regressions",
+  "source": {
+    "jpsre_plugin": "JPSRE v20 (user explicitly selected)",
+    "github_repo": "0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+    "pr_number": 62,
+    "pr_url": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/62",
+    "pr_head_commit": "cef566b984d260db40d74ba9962af3f2fd64168bb6c8acc0bcb766195dbdad0b",
+    "changed_files": [
+      "api/mcp-v20.mjs",
+      "test/v20-stat-oauth.test.mjs"
+    ],
+    "design": "statOriginalReadEnabled checked separately from statEnabled; only metadata/chunk transfer advertised under JPSRE_V20_STAT_ORIGINAL_TRANSFER_ENABLED=1 with owner jobs and archive present; acquisition, scheduling and resume can remain disabled",
+    "credential_scope": "OAuth identity must be verified; owner original storage scope unchanged; no request-provided owner"
+  },
+  "configuration_observed": {
+    "preview_variable_names_checked_without_decryption": true,
+    "preview_has_stat_job_enabled_flag": false,
+    "preview_has_original_transfer_flag": false,
+    "preview_has_owner_jobs_flag": false,
+    "preview_does_not_share_verified_production_job_route": true,
+    "note": "Vercel preview target lacks production-only JPSRE_V20_OAUTH_STAT_JOBS_ENABLED and owner-job configuration. No environment setting changed and no secrets read."
+  },
+  "native_test": {
+    "branch": "qa/x01-5-stat-native-tests-20261215",
+    "test_branch_sha": "0dc00a090c850b6639d057c7aac7d3b7be074f79709ec4932472ceeb949ad53f",
+    "note": "QA branch has same modified runtime and test file blobs as PR head, plus vercel.json altered only for test build; Git history diverged but checked blobs exact.",
+    "deployment_id": "dpl_7VrfW4vctbKJEEeceTk8zqWzBDRv",
+    "deployment_url": "https://jpsre-v20-chatgpt-gs7bp2zdl-allocation.vercel.app",
+    "deployment_state": "READY",
+    "engine": "Node.js v22.24.0",
+    "command": "node --test test/v20-stat-worker.test.mjs test/v20-owner-stat-store.test.mjs test/v20-stat-oauth.test.mjs && npm run generate:legacy-maps",
+    "tests": 35,
+    "passed": 35,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "duration_ms": 26193.449383,
+    "external_services": "FAKE OAuth issuer, mocked owner archive; no official source refetch",
+    "new_test": "read-only originals can be accessed by verified owner without acquisition or scheduler",
+    "sha_and_integrity": "TAP native regression tested with independently rehashed Fetch-exposed saved response-body byte chunks",
+    "audit_source": "Vercel list_deployment_events builds=1 for dpl_7VrfW4vctbKJEEeceTk8zqWzBDRv"
+  },
+  "production": {
+    "original_deployment": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "original_sha": "9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c",
+    "check_at_jst": "2026-12-15T08:46:11.853+09:00",
+    "unchanged": true,
+    "pr_draft": true,
+    "merged": false,
+    "no_production_feature_flag_change": true
+  },
+  "existing_x01_5_job": {
+    "job_id": "4279dcccc578ac982d61c0d02d1b065f8ae1074fc5d8eb048dedd4325ab609f8",
+    "state": "COMPLETE",
+    "verified_rows": 47,
+    "verified_pages": 1,
+    "archived_page_sha256": "0b6bc7ea7f92875ed5dba145327821c42b0df815f042b2d0d43bdb02c1b66798",
+    "real_original_byte_readback": "NOT_TESTED",
+    "exact_historic_http_acquisition_time": "UNKNOWN",
+    "author_original_vintage": "NOT_CERTIFIED"
+  },
+  "research_qa": {
+    "x01_5": "S-HOLD",
+    "s_pass_last_verified": 92,
+    "s_hold_last_verified": 17,
+    "newly_promoted": 0,
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED"
+  },
+  "remaining": [
+    "Protected Preview with exact owner authorization, without reusing or exposing production secrets",
+    "For existing owner job, immutable checkpoint body chunk transfer and independent SHA256",
+    "Independent evidence of historical HTTP acquisition date and original 2021 author source vintage",
+    "Native suite on final PR head before any merge or production release"
+  ]
+}
