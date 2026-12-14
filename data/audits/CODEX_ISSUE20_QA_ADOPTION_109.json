@@ -2208,13 +2208,14 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-15T00:45:24.216+09:00",
+        "audit_reference": "data/audits/CHATGPT_P02_13_PLOS_2021_DIRECT_ESTIMATE_CHECK_SOURCE_HOLD_20261215.json",
         "source": {
           "status": "HOLD",
           "scope": "部分取得（査読論文のモデル推定値4件）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "reason": "Watanabe・Yabu 2021 PLOS ONE発行版の著者要旨・Table 1 spec(5)・§5.1・§5.2を出版社HTMLおよび20ページPDF目視で独立確認。既存4推定値の本文照合は4/4一致、表の7.045(SE0.983)、2.234(SE0.361)、東京都の介入12pp・情報42ppまで確認。しかし発行版PDF/HTMLの原本フルバイトと保存先SHA・読戻し未達（外部ダウンロードDNS不可）。P02-1著者Excel原本SHAは本文推定値の論文本体原本の代替にならないため新S=HOLD維持。",
           "evidence_refs": [
+            "data/audits/CHATGPT_P02_13_PLOS_2021_DIRECT_ESTIMATE_CHECK_SOURCE_HOLD_20261215.json",
             "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
             "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
           ]
@@ -2222,8 +2223,8 @@
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
           "scope": "部分取得（査読論文のモデル推定値4件）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "要請と情報経路を区別するモデル。全国政策への一般化には期間・識別仮定と原著照合が必要。"
+          "reason": "論文PLOS ONE 2021版は2020年第1波の47都道府県データと東京都の介入対情報の寄与分解に限定。論文要旨の8.5%、感染1%増に対する外出-0.027%、東京都介入約1/4・情報約3/4を検証したが、2021年以降・全国の寄与率・政策別疾病抑制効果を直接測ったものではない。",
+          "study_scope_gap": "2020年初期以外の同等モデルの外部妥当性、政策要請と感染情報・時間固定効果の識別、東京以外の寄与分解、政策が感染症・死亡を減らした効果との区別。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
@@ -2240,7 +2241,21 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 2,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "latest_progress": {
+          "recorded_at_jst": "2026-12-15T00:45:24.216+09:00",
+          "evidence_ref": "data/audits/CHATGPT_P02_13_PLOS_2021_DIRECT_ESTIMATE_CHECK_SOURCE_HOLD_20261215.json",
+          "source_status": "HOLD_PUBLICATION_ORIGINAL_BYTES_MISSING",
+          "publication_primary_numerical_estimates_checked": "4/4",
+          "original_2021_version_PDF_visually_checked": true,
+          "table1_model5_coefficients_checked": true,
+          "Tokyo_decomposition_checked": true,
+          "publisher_PDF_original_sha_verified": false,
+          "publisher_PDF_GitHub_archived": false,
+          "original_data_P02_1_is_not_paper_original": true,
+          "coverage_status": "PARTIAL_ACQUISITION",
+          "analysis_status": "NOT_AUTHORIZED"
+        }
       }
     },
     {
