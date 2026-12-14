@@ -58,5 +58,68 @@
     "data/audits/CHATGPT_X01_5_EXISTING_COLLECTION_CAPABILITY_BOUNDARY_20261215.json",
     "management/POLICY.md",
     "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/61"
-  ]
+  ],
+  "followup_20261215": {
+    "recorded_at_jst": "2026-12-15T08:37:44.216+09:00",
+    "scope": "PR #62 source contract correction + offline Node 22 isolation tests + CI/deployment inspection",
+    "code_change_commit": "3aed11b97de048f80795a45ffe62a729b2c22381d360217774fa86620537247a",
+    "readback_representation": "FETCH_EXPOSED_RESPONSE_BODY",
+    "warning": "Retrieved Fetch response-body bytes are not necessarily the HTTP wire response octets; automatic content decoding may have occurred. Source headers, historical request URL and exact acquisition timestamps were not durably registered in this checkpoint.",
+    "node_test_evidence": {
+      "node_version": "v22.16.0",
+      "approach": "Isolated local test harness using copied readOriginal method from PR branch with mocked owner archive/checkpoint and worker dependencies. Not full repository tests.",
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "checks": [
+        "SHA-256 metadata and unknown timestamp",
+        "Base64 chunk exact byte reconstruction and independent full digest",
+        "Malformed bounds denied before storage read",
+        "Owner mismatch returns NOT_FOUND",
+        "Not-COMPLETE returns NOT_VERIFIED",
+        "Missing original maps to HISTORIC_ORIGINAL_UNAVAILABLE",
+        "Corrupt original fails",
+        "Scope mismatch fails",
+        "End-of-stream offset fails while metadata remains queryable"
+      ],
+      "native_full_suite": "NOT_EXECUTED"
+    },
+    "github_actions": {
+      "workflow": "Test",
+      "run_id": 49420359832,
+      "conclusion": "failure",
+      "job_steps": null,
+      "diagnostic_log_readback": "404 BlobNotFound",
+      "failure_class": "PRE_STEP_RUNNER_INFRASTRUCTURE_UNCONFIRMED",
+      "rerun_attempts": 0,
+      "related_issue": 22
+    },
+    "vercel": {
+      "project_id": "prj_VrPiHADA9wUyCNAI7iKAP46IxFGt",
+      "team_id": "team_enKJS7q7s7FZFTYRBzSwl8O7",
+      "preview_for_candidate_commit_count": 0,
+      "preview_for_branch_count": 0,
+      "production_deployment": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+      "production_commit": "9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c",
+      "production_unchanged": true
+    },
+    "statistical_job": {
+      "job_id": "4279dcccc578ac982d61c0d02d1b065f8ae1074fc5d8eb048dedd4325ab609f8",
+      "state": "COMPLETE",
+      "verified_pages": 1,
+      "verified_rows": 47,
+      "source_mode": "live",
+      "raw_stored_bytes_available_in_current_production": "UNVERIFIED",
+      "no_source_downloads": 0
+    },
+    "release": {
+      "candidate_pr": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/62",
+      "pr_draft": true,
+      "merged": false,
+      "deployed": false,
+      "feature_flag_enabled": false,
+      "status": "HOLD",
+      "research_s_pass_changed": false
+    }
+  }
 }
