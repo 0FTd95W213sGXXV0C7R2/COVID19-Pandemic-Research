@@ -1467,3 +1467,9 @@
 - 既存保存の2026年9月公表WHOワークブック（12,160,348 B）を固定GitHubから読み戻し、取得台帳SHAとGit blobに一致。日本JPN・GHEコード395・全年齢と7年齢帯×男女計／男／女の24セルを目的全数で保存WHO APIと照合。原表の千年を年に換算し、APIの重複しない年齢区分だけ合算。事前の小数丸め境界内で24/24一致、不一致・判定不能0。対象累積24セル。WHO再取得・JPSRE上限変更なし。
 - 全年齢男女計は原表All ages!CM61の0.346630703280271（千年）、APIの346.63年と符合。2019年の正値はAPI単独の転記異常ではないが、観測患者数や流行の証拠ではない。[WHO方法書](<https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/ghe2023_daly_methods.pdf>)でコード対応を確認。正値の推計理由、YLL・DALY・不確実性区間・他年は別検証。H01-12 S HOLD・採用不変。
 - [セル・単位・丸め・SHAの根拠](../data/audits/DOT-AUD-20261214-175_H01_12_WHO_JPN_2019_YLD_WORKBOOK_API.json)（証拠SHA-256 3592e5e7d2abe166b16f487d450d01f469f63a886e08e4b2be5d893b28d299f9）。次回は同じ原表24セルの再取得・再照合なし。まずWHO方法の2019年非致死負担の扱いと、保存YLL/DALY原表の対応を確認。
+
+### 2026-12-14T20:30:45+09:00／DOT-AUD-20261214-176・H01-12 WHO 2019年日本COVID-19 YLL・DALY原表監査
+- [WHO公式配布原本](https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/global-health-estimates-leading-causes-of-dalys/)の保存済み2冊をコミット固定で読戻し、台帳SHA-256 2/2一致。高リスク目的全数（日本・2019年・GHE 395、2指標×8年齢表×3性区分、N=k=48、100%、無作為抽出ではない）。点推計の総量を原表の千年から年に換算し、保存公式APIと48/48一致、不一致・判定不能0。別指標の前回YLDを含む累計72/72。
+- YLLは原表で24/24明示ゼロ（欠測でない）。DALYは全24セルで前回のYLD原値と同一、全年齢男女計は0.346630703280271千年（API 346.63年）。観測感染や死亡の有無の判断には使わない。正値の推計理由・API上下限の定義・他年度は未確認。研究採用・HOLDは変更なし。
+- [座標、保存原本、APIのハッシュ及び読戻し証拠](../data/audits/DOT-AUD-20261214-176_H01_12_WHO_JPN_2019_YLL_DALY_WORKBOOK_API.json)（証拠SHA-256 `10e9b91228f33968f2ba25daa058a513bb03f11a1b92acf532590d282e91ee07`）。次回はWHOの推計理由・上下限の直接根拠を優先、照合済み72座標は再取得・再照合しない。JPSRE v20の20:29 JST確認で新規障害なし、取得・再開・配備は実行せず。
+
