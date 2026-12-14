@@ -15397,7 +15397,8 @@
         "data/audits/R470_C02_15_2020_2024_PREFECTURAL_MLS_MONTHLY_PUBLICATION_INDEX.json",
         "data/audits/R471_C02_15_2017_2024_REGIONAL_96_MONTH_PUBLICATION_COVERAGE.json",
         "data/audits/R472_C02_15_SAITAMA_PREFECTURAL_2017_2024_96_MONTH_OFFICIAL_INDEX.json",
-        "data/audits/R473_C02_15_SAITAMA_2024DEC_INDEPENDENT_PREF_MLS_XLSX_TABLE_QA.json"
+        "data/audits/R473_C02_15_SAITAMA_2024DEC_INDEPENDENT_PREF_MLS_XLSX_TABLE_QA.json",
+        "data/audits/CHATGPT_C02_20_R474_FULL_192_EXCEL_SOURCE_QA_20261215.json"
       ],
       "source_urls": [
         "https://www.e-stat.go.jp/dbview?sid=0003005880",
@@ -15603,7 +15604,7 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-15T00:21:57.602+09:00",
+        "reviewed_at_jst": "2026-12-15T00:42:43.510620+09:00",
         "audit_reference": "data/audits/CHATGPT_C02_17_96_PDF_288_AS_ISSUED_BOUNDED_SOURCE_PASS_20261215.json",
         "source": {
           "status": "PASS",
@@ -15619,7 +15620,10 @@
             "data/audits/CHATGPT_C02_15_AS_ISSUED_79_PDF_237_SOURCE_S_PASS_20261215.json",
             "data/audits/R466_C02_15_2023AUG_2024DEC_17_OFFICIAL_MONTHLY_PDF_VINTAGE_QA.json",
             "data/audits/CHATGPT_C02_17_96_PDF_288_AS_ISSUED_BOUNDED_SOURCE_PASS_20261215.json",
-            "data/audits/CHATGPT_C02_18_REGIONAL_INDUSTRY_SIZE_COVERAGE_AND_R474_3954_CELL_TRIAGE_20261215.json"
+            "data/audits/CHATGPT_C02_18_REGIONAL_INDUSTRY_SIZE_COVERAGE_AND_R474_3954_CELL_TRIAGE_20261215.json",
+            "data/audits/CHATGPT_C02_20_R474_FULL_192_EXCEL_SOURCE_QA_20261215.json",
+            "data/audits/CHATGPT_C02_20_R474_XLS_DIRECT_BIFF_COMPARE_PART1_20261215.json",
+            "data/audits/CHATGPT_C02_20_R474_XLS_DIRECT_BIFF_COMPARE_PART2_20261215.json"
           ],
           "bounded_pass": {
             "accepted_at_jst": "2026-12-15T00:21:57.602+09:00",
@@ -15646,7 +15650,40 @@
             "existing_hashes_reused": 79,
             "existing_original_value_audits_reused": 288,
             "full_scope_not_passed": true
-          }
+          },
+          "additional_bounded_passes": [
+            {
+              "status": "PASS",
+              "source": "埼玉県「毎月勤労統計調査」月次第1・2表、推計常用労働者数",
+              "population": "事業所ベース・推計常用労働者（労働力調査の就業者とは異母集団）",
+              "region": "埼玉県のみ",
+              "period": "2017-01..2024-12",
+              "frequency": "monthly",
+              "size_bands": [
+                "5 employees or more",
+                "30 employees or more"
+              ],
+              "workbooks": 192,
+              "original_sha256_independently_matched": 192,
+              "original_bytes_verified": 4118029,
+              "source_cells": 3264,
+              "numeric_cells": 3166,
+              "original_marker_cells": 98,
+              "source_value_matches": 3264,
+              "industry_label_prefix_matches": 3264,
+              "nondata_notes_excluded": 690,
+              "method": "GitHub saved original binary SHA256 192; independent BIFF original cells by xlrd pinned 2.0.2 and earlier direct BIFF; independent XLSX ZIP/XML exact numeric and marker reading; source row label unique normalized prefix due appended kana",
+              "recorded_at_jst": "2026-12-15T00:42:43.510620+09:00",
+              "evidence_reference": "data/audits/CHATGPT_C02_20_R474_FULL_192_EXCEL_SOURCE_QA_20261215.json",
+              "original_acquisition_index": "data/audits/R474_C02_15_SAITAMA_96MONTH_2SIZE_SOURCE_CELL_ARCHIVE.json",
+              "limitations": [
+                "This is only the publication-version 17-category industrial worker count column R in Saitama",
+                "Industry class/version harmonization for causal analysis not performed",
+                "Does not establish employment type, sex, age, other 46 prefectures or comparable mother population",
+                "JPSRE official Saitama host unavailable; GitHub archived original revalidated without re-fetch"
+              ]
+            }
+          ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
@@ -15671,6 +15708,16 @@
             "saitama_nondata_notes": 690,
             "full_cross_prefecture_industry_size_employment_sex_age": "NOT_PROVEN",
             "independent_original_value_rehash_for_saitama": "NOT_DONE"
+          },
+          "latest_regional_source_audit": {
+            "recorded_at_jst": "2026-12-15T00:42:43.510620+09:00",
+            "evidence_ref": "data/audits/CHATGPT_C02_20_R474_FULL_192_EXCEL_SOURCE_QA_20261215.json",
+            "status": "PARTIAL_ACQUISITION",
+            "saitama_original_bytes_sha256": "PASS_192_OF_192",
+            "saitama_original_employment_cells": "PASS_3264_OF_3264",
+            "label_relation": "PASS_UNIQUE_NORMALIZED_PREFIX_3264_OF_3264",
+            "saitama_bounded_source_S": "PASS",
+            "remaining": "Other 46 prefectures / employment type, sex and age cross-tabs / vintage and industrial classification comparability are not established"
           }
         },
         "integration": {
@@ -15700,6 +15747,17 @@
           "coverage_status": "HOLD_UNVERIFIED",
           "reason": "Independent original-value checks and published-versus-research scope classification remain unresolved"
         }
+      },
+      "c02_15_20_regional_source_pass": {
+        "evidence_ref": "data/audits/CHATGPT_C02_20_R474_FULL_192_EXCEL_SOURCE_QA_20261215.json",
+        "recorded_at_jst": "2026-12-15T00:42:43.510620+09:00",
+        "scope": "Saitama alone, estimated regular workers, industry 17 rows, 96 months × two establishment size bands",
+        "source_stage": "PASS_BOUNDED",
+        "coverage_stage": "PARTIAL_ACQUISITION",
+        "integration_stage": "NOT_ASSESSED",
+        "analysis_stage": "NOT_AUTHORIZED",
+        "legacy_qa": "HOLD",
+        "new_item_S_PASS": 0
       }
     },
     {
