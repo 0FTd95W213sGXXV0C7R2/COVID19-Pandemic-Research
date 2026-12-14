@@ -2636,3 +2636,8 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - JPSRE v20で2024年第10表の保存済XLSXを再解析、parsed SHA `82d3b22aaed2624322c24df62c3cc753db0c4c74ff37ec06d9c83610722a92c6`、10,306セルをパーサが記録。第10表!P8=123,802千人（2024-10-01全国・男女計・総人口）を統計局2025-04-14公表の123,802,000人と独立表示値照合し1/1一致、他セル未監査。
 - 2019年当時公表値（2020-04-14公表）と2016～2019年補間補正版（2022-02-03公表）を公式ウェブ記載で区別。双方のExcel対応座標・改訂差は未測定でありPASSを宣言しない。2017–2020保存済SHAはJPSRE owner archive検査でORIGINAL_UNAVAILABLE、GitHub側の存在否定ではない。既存R482原本を再利用。
 - [新監査記録](../data/audits/CHATGPT_A05_2_VINTAGE_2024_ORIGINAL_CELL_QA_20261214_1808.json)。正式QA20 PASS／89 HOLD、A05-2 HOLD、採用なし、分析なし。次の実作業：同一統計セルの当時版／補間補正版の原表数値差、人口分母の分子適合性を直接照合。GitHub引き継ぎ日誌へJST記録、再取得なし。
+
+
+### 2026-12-14T18:10:25+09:00／C07-9 XLS Issue #52 診断実装・次ターンへの引継ぎ
+- [PR #53](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/53)を作成（head `b31a6c10eee702e0e5edc28004caa64a18d8b4bf35acf12d746e069ad1cd1987`、base `codex/v20-storage-verified-20261214`）。Python候補探索時かspawn時かを識別可能にする診断情報のみ実装。実ソース片に対するモック5/5 PASS、[Actions #49250986607](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/49250986607)は3秒でfailure・step/log取得不可、PR未マージ。[監査記録](../data/audits/RESEARCH_C07_9_ISSUE52_XLS_LAUNCH_PHASE_FIX_20261214.json)。
+- 次の作業はNode本体で`node --test test/v20-xls-launch-phase.test.mjs`を実行してCI障害かコード障害か判別し、隔離ポリシー維持のprotected previewで旧XLS SHA`b423a16054ce4ae3a304f478a531819871b653dd1609218cc4fbf6fb6a551633`を再取得せず1回解析する。原因を確定してからランチャー実修正。本番パーサ復旧と意味QAが完了するまでC07-9正式HOLD、全体PASS20/HOLD89。
