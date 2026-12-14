@@ -1,0 +1,113 @@
+{
+  "audit_id": "CHATGPT-P03-20261215-SCHOOL-CLOSURE",
+  "recorded_at_jst": "2026-12-15T00:51:05.864+09:00",
+  "branch": "research/acquisition-qa-r142",
+  "scope": {
+    "domain": "P03",
+    "items": [
+      "P03-1",
+      "P03-12",
+      "P03-13"
+    ],
+    "policy": "Japan spring 2020 school closures",
+    "purpose": "Verify previously abstract-only claims against original primary article full-text, preserving distinct causal designs and outcomes."
+  },
+  "baseline": {
+    "qa_v2_109_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+    "domain_items": 9,
+    "source_pass": 0,
+    "coverage_complete": 0,
+    "domain_other_zero_pass_ties": true,
+    "selection": "Among S=0 tied domains P03 has nine items and the largest zero-pass backlog (ties X01 at nine); P03 chosen for directly accessible source text."
+  },
+  "observations": [
+    {
+      "study": "Iwata, Doi, Miyakoshi (2020)",
+      "doi": "10.1016/j.ijid.2020.07.052",
+      "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7836901/",
+      "primary_other": "https://www.sciencedirect.com/science/article/pii/S1201971220305981",
+      "inspection": "Full-text Methods and Table 1 text retrieved via web indexed source; current PMC direct open returned reCAPTCHA. Author primary full-text was available as search-source rendering.",
+      "dataset": "Japan daily newly reported COVID-19 cases, through 2020-03-31, fitted observations through 2020-03-17",
+      "method": "Bayesian local linear trend with time varying drift and binary intervention; daily cases Poisson(exp(lambda_t)). Intervention conceptualized 2020-02-29 with 9-day delay to 2020-03-09; alternative onset dates 2020-03-07 through 2020-03-16.",
+      "primary_table": {
+        "name": "Table 1",
+        "onset": "2020-03-09",
+        "alpha_mean": 0.07708999,
+        "alpha_2_5_percent": -0.3620483,
+        "alpha_median": 0.06212049,
+        "alpha_97_5_percent": 0.6504105,
+        "uncertainty_type": "Bayesian 95% credible interval (not frequentist confidence interval)",
+        "source": "Full-text Methods/Table 1"
+      },
+      "verification": "MATCHES_PREVIOUS_ROUNDED_REPORT",
+      "previous_report": {
+        "alpha": 0.08,
+        "interval": [
+          -0.36,
+          0.65
+        ]
+      },
+      "interpretation": "CrI includes zero, hence a suppressive intervention is not demonstrated by this model. alpha is a latent-trend intervention coefficient, not an infection reduction percentage. This does not prove zero effect.",
+      "limitations": [
+        "Single nationwide time-series with model-dependent intervention date and delay",
+        "No separately identified unexposed control group",
+        "Other changing behaviors, testing and contemporaneous policies can confound inference",
+        "School reopening/rebound and duration after repeal explicitly not evaluated"
+      ]
+    },
+    {
+      "study": "Fukumoto, McClean, Nakagawa (2021)",
+      "doi": "10.1038/s41591-021-01571-8",
+      "primary_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8674136/",
+      "publisher_url": "https://www.nature.com/articles/s41591-021-01571-8",
+      "inspection": "Publisher/PMC abstract and accessible PDF main-text search content; full exact effect table and confidence intervals not independently transcribed or verified this run.",
+      "design": "Municipality matching: open-school municipalities matched to similar closed-school municipalities using potential confounders.",
+      "claim": "Authors reported no evidence of reduced case counts due to closures in studied period; not proof of zero effect.",
+      "unverified": [
+        "Full effect estimates and confidence interval coordinates",
+        "Exact matched sample and identification diagnostics",
+        "Independently archived primary full-text bytes and SHA"
+      ]
+    }
+  ],
+  "jpsre": {
+    "checked_at_jst": "2026-12-15T00:51:05.864+09:00",
+    "tool": "JPSRE v20 download_official_url",
+    "attempted_urls": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7836901/",
+      "https://www.nature.com/articles/s41591-021-01571-8"
+    ],
+    "both_error": "OFFICIAL_HOST_NOT_APPROVED",
+    "network_attempted": false,
+    "archived_by_jpsre": false,
+    "policy": "No circumvention of vetted official-host restrictions; use original article sources for research verification while withholding source-archive pass."
+  },
+  "qa_v2": {
+    "source": "HOLD",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "promotion": false,
+    "rationale": "Primary-text spot checking is substantive evidence but is not an authenticated archived original with proven independent readback, full published scope, and all required source/coverage checks."
+  },
+  "results": {
+    "new_verified_primary_table_cells": 4,
+    "old_rounded_values_confirmed": 3,
+    "incorrect_interpretations_prevented": [
+      "alpha as infection percent",
+      "credible interval as independently verified frequentist confidence interval",
+      "no significance as no causal effect",
+      "school closures attributable to all policy effects"
+    ],
+    "items_source_pass_before": 0,
+    "items_source_pass_after": 0,
+    "items_coverage_complete_before": 0,
+    "items_coverage_complete_after": 0
+  },
+  "next_actions": [
+    "Retrieve and archive exact Iwata original full text with raw byte SHA, URL, timestamp JST, archive readback and reference coordinates via authorized research route.",
+    "Inspect Fukumoto's full published effect-size and uncertainty tables and identification diagnostics; retain distinct municipality matching and national time-series estimands.",
+    "For P03-12 and P03-13, record policy, outcome, estimator, uncertainty type, treatment timing, time horizon, comparator, confounder controls and all evidence coordinates. Do not harmonize heterogeneous estimates by fiat.",
+    "After full original and extraction auditing, reassess S and C only for fixed verified paper-specific scope; do not authorize original causal analyses."
+  ]
+}
