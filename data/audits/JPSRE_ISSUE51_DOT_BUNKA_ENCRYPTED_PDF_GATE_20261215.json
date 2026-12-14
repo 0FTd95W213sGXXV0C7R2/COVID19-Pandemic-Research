@@ -1,0 +1,57 @@
+{
+  "issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/51",
+  "state": "BLOCKED",
+  "started_jst": "2026-12-15T04:00:43+09:00",
+  "finished_jst": "2026-12-15T04:01:16+09:00",
+  "research_head": "83130a3f18018bf98017735269610c5c72b771ca",
+  "deployed_reference": {
+    "deploymentId": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "commitSha": "9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c",
+    "version": "v20"
+  },
+  "release_git_blobs": {
+    "lib/v20-owned-official-file.mjs": "4d794ec9cd9f5f154547992eb97352e8b10b196588cf8929390459ef5fd20618",
+    "lib/v20-official-container.mjs": "281515176b2a9022f8f9bbe18ea3fc4b9c60fd871e9b1b9c2a7c7528b7b3f12f",
+    "lib/file-format.mjs": "6e22da389335fb1482d3d3ea86519148e89afb5af470587d803f033438499441",
+    "lib/v20-csv-records.mjs": "fc05b5ab6d2c2adfccd41f769b7fc1f675bfc0c26ed0782f154b62c0e2e4bf5d",
+    "lib/v20-csv-legacy-loader.mjs": "6fc01500878c49ad0328241052b5badf4f9da3e6184fa4f8844ec0441a6a6094",
+    "lib/v20-csv-legacy-integrity.mjs": "09ed7acba55612d85b0307b4c7ffa4f6152ccc4937153369d33a7445545301c3",
+    "lib/v20-csv-strict-legacy.mjs": "cfc07bdc3eb966f53014805897a27b90e5cf838aeadc673e8f89436fe1798287",
+    "lib/official-download.mjs": "ad66409b4abcd481627d31acd2822a6f2b42e9583e928a2121f4e69abc5f1afd",
+    "config/public-statistics-sources.json": "80104023ac051e1f1453a1d8e5cda6bf9c41dbf74f932a2886f7ded9a3e7f287",
+    "package-lock.json": "cec04c0b4a4d8e029e3eb2d035a8fe8e0cbd1cd6fe4d268dbe35291e12df536b",
+    "package.json": "7cc88e39f4a1b8b8f0058bd1cea485aa0625f33f0c0a37b22735b54a891e16a8"
+  },
+  "scope": "Only unmodified current-release local URL policy and PDF classifier, not production request or owned archive.",
+  "fixture_a": {
+    "official_url": "https://www.bunka.go.jp/tokei_hakusho_shuppan/tokeichosa/pdf/94237401_01.pdf",
+    "path": "data/raw/c07/bunka/fy2024/94237401_01.pdf",
+    "bytes": 2370168,
+    "archive_sha256": "2013b3fbb6149d009070d82142f3a95d3e49cd9f814b48b370a250964f786ef6",
+    "prior_acquisition": "data/audits/DOT-AUD-20261214-168_C07_9_BUNKA_OFFICIAL_PDF_ORIGINAL.json"
+  },
+  "fixture_b": {
+    "official_url": "https://www.stat.go.jp/data/roudou/sokuhou/tsuki/pdf/202202sankou.pdf",
+    "path": "data/raw/research/dot-issue55-20261215/C02-4_202202sankou.pdf",
+    "bytes": 233522,
+    "archive_sha256": "7377ef76d4e5216466a7d4dd9d5223f6de2fad3523807e8b290bdb7c144e8958",
+    "prior_acquisition": "data/audits/JPSRE_ISSUE55_DOT_STATGOJP_PDF_ALTERNATE_ORIGINAL_20261215.json"
+  },
+  "runtime": "Node 22.24.0 / pdf-lib 1.17.1 (locked deps); production source content checks verified for 11 files.",
+  "fixture_metadata": "2013b3fbb6149d009070d82142f3a95d3e49cd9f814b48b370a250964f786ef6  bunka.pdf\n7377ef76d4e5216466a7d4dd9d5223f6de2fad3523807e8b290bdb7c144e8958  stat.pdf\nPages:           117\nEncrypted:       yes (print:yes copy:yes change:no addNotes:no algorithm:AES)\nFile size:       2370168 bytes\nPages:           5\nEncrypted:       no\nFile size:       233522 bytes\n",
+  "test_results": {
+    "total": 3,
+    "pass": 3,
+    "fail": 0,
+    "tap": "node-linux-x64-22.24.0.tgz\nv22.24.0\n(node:33) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\nTAP version 13\n# (node:40) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: current policy rejects the Bunka URL before network\nok 1 - current policy rejects the Bunka URL before network\n  ---\n  duration_ms: 1.352373\n  type: 'test'\n  ...\n# Subtest: archived publisher Bunka PDF: hash and separate encryption rejection\nok 2 - archived publisher Bunka PDF: hash and separate encryption rejection\n  ---\n  duration_ms: 163.555196\n  type: 'test'\n  ...\n# Subtest: archived publisher Stat Bureau PDF: valid unencrypted control\nok 3 - archived publisher Stat Bureau PDF: valid unencrypted control\n  ---\n  duration_ms: 16.028673\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 276.963262\n2026-12-15T04:01:16+09:00\n",
+    "omitted_detail": "Parser emitted intermediate object warnings in encrypted fixture only; the caught final classification is the encrypted-PDF error, not proof of file corruption."
+  },
+  "test_source": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {createHash} from 'node:crypto';\nimport {readFile} from 'node:fs/promises';\nimport {officialURL} from './lib/official-download.mjs';\nimport {inspectOfficialBytes} from './lib/v20-official-container.mjs';\nimport {identifyFormat} from './lib/file-format.mjs';\nconst bunka='https://www.bunka.go.jp/tokei_hakusho_shuppan/tokeichosa/pdf/94237401_01.pdf';\nconst stat='https://www.stat.go.jp/data/roudou/sokuhou/tsuki/pdf/202202sankou.pdf';\nconst sha=b=>createHash('sha256').update(b).digest('hex');\ntest('current policy rejects the Bunka URL before network',()=>{\n assert.throws(()=>officialURL(bunka),{code:'OFFICIAL_HOST_NOT_APPROVED'});\n assert.equal(officialURL(stat).href,stat);\n});\ntest('archived publisher Bunka PDF: hash and separate encryption rejection',async()=>{\n const raw=await readFile('bunka.pdf');\n assert.equal(raw.length,2370168);\n assert.equal(sha(raw),'2013b3fbb6149d009070d82142f3a95d3e49cd9f814b48b370a250964f786ef6');\n assert.equal(identifyFormat(raw).format,'pdf');\n await assert.rejects(inspectOfficialBytes(raw),{message:/^Input document to `PDFDocument.load` is encrypted\\./});\n});\ntest('archived publisher Stat Bureau PDF: valid unencrypted control',async()=>{\n const raw=await readFile('stat.pdf');\n assert.equal(raw.length,233522);\n assert.equal(sha(raw),'7377ef76d4e5216466a7d4dd9d5223f6de2fad3523807e8b290bdb7c144e8958');\n assert.deepEqual(await inspectOfficialBytes(raw),{format:'pdf',evidence:'PDF_PAGE_TREE',pages:5});\n});",
+  "observed_local": [
+    "Current allowlist rejects Bunka with OFFICIAL_HOST_NOT_APPROVED (before network).",
+    "Current PDF classifier independently rejects exact archived Bunka bytes as encrypted; no decryption or modification attempted.",
+    "Existing unencrypted official PDF control reaches PDF_PAGE_TREE (5 pages)."
+  ],
+  "source_inference": "The pinned downloadOwnedOfficialURL source maps the exact encryption-error prefix to INTEGRITY_MISMATCH / PDF_ENCRYPTED_UNSUPPORTED before persist. Not observed on the full route or in production. An allowlist-only change would not accept this exact PDF under existing rules.",
+  "restart": "Use existing GitHub bytes for research. Reopen runtime acceptance if publisher supplies an exact suitable, officially authorized unencrypted edition or an owner-approved supported ingestion route exists; maintain URL allowlist, security, and ownership gates. No blanket host change, encryption override, bypass, re-download from publisher or production retry."
+}
