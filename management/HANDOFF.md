@@ -3058,3 +3058,8 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 ### 2026-12-14T23:36:01.447+09:00／B03-1 限定S-PASS
 - 発行主体原典35,298 B、既存SHA一致、原本保存・完全読戻し、本文10/10確認。非拘束的提言の直接引用に限定。C PARTIAL、I未査定、A未許可。取得時刻は同ターン監査時刻でHTTP秒単位は未取得。
 - [監査](../data/audits/CHATGPT_B03_1_BOUNDED_QA_20261214.json)、正式台帳commit `cf58667aa877e2ba946de28f2500699a0ad869ca`。全体57/109、医療倫理4/12。次は未認定のB02-11等、既存証拠を優先。
+
+### 2026-12-14T23:37:03.305+09:00／C02-4 2017 XLS解析起動障害の再検証
+- 保存済み2017年1月の原本SHA `722703b1d9fec01584d3183cfb90e1b3ff2052adbc6dc3ab5e2ba6acfe73302c` を再ダウンロードせず検査。JPSRE本番 `dpl_39wr7hygda9xDezj6rXUostAvyui` で原本転送メタデータとOLE/BIFF形式を確認。認証付き読み出しは4,096バイトのチャンクSHA・offsetを返したが、原本ペイロードは当該レスポンスに露出せず、受取側の独立ハッシュ・セル抽出は未実施。
+- `parse_official_excel` は `PARSER_UNAVAILABLE / PARSER_STARTUP_FAILED / LOCAL_LANDLOCK / LAUNCHER_MISSING`（2026-12-14T23:37:03.305+09:00）を再現、非再試行性。JPSRE能力上XLSはUNKNOWN、XLSXはAVAILABLE。関連 [JPSRE Issue #52](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/52) と [Draft PR #53](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/53) の解消待ち。原本破損、版差、原値不一致を意味しない。
+- 数値照合は増分0、288/384（原値一致249・版差39）、未照合96（2017年48・2018年48）。旧七条件HOLD・C部分取得・I未審査・A未許可、既存限定S-PASS据置。原本再取得は不要。 [新規再検証監査](../data/audits/CHATGPT_C02_4_2017_BIFF_LAUNCHER_REVALIDATION_20261214.json)。
