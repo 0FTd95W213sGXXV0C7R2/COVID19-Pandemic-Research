@@ -3279,3 +3279,11 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 
 - 109行を再集計しS-PASS 73→81、S-HOLD 36→28。原本・版・範囲を限定した認定は X01-12, X01-16, NEW-SUPPLY-01, A03-6, P02-13, H01-12, C01-1, G01-8。旧七条件・C/I/A判定は維持。
 - [個別監査・残HOLDの証拠と再開箇所](../data/audits/CODEX_QA_20261215_BATCH.json)。基準コミット `750b3e360285e90bf90763b6414bb1574435a8d9`。原本取得・読戻しの証拠は各ID監査を参照。
+
+
+## 2026-12-15T00:54:52.158+09:00（研究側ChatGPT／P03-1・P03-12・P03-13 原著対照・独立再解析）
+- 直近正式109 QA S-PASSは81/109、P03は0/9。前回Iwata(2020)監査を再利用。
+- Fukumotoら(2021)のNature Medicine出版社原著から、対象26～27都道府県、休校/開校自治体のTable2 8日分の処置対照人数、ATC、交絡調整、95%クラスターロバスト信頼区間の定義を検証。Endo改訂v2（2024、初刊2022）の検出力批判を確認。仮想の50/80%効果シミュレーションは観測値ではない。休校の非有意をゼロ効果と断定しない。
+- [新監査](../data/audits/CHATGPT_P03_FUKUMOTO_ENDO_INDEPENDENT_IDENTIFICATION_REVIEW_20261215.json)：commit `3addbf9c2c458b66af8dae8812840f6083544dae`、GitHub読み戻し一致。進捗記録 commit `790a3ff9a3cb7e1535ce85d2589a821d89ee2380`（読み戻し済）。原本バイトとSHA、原図の全効果推定実数の独立確認は未実施。JPSRE v20のPMC/Natureホスト不許可は維持し、再試行なし。
+- **判定**：P03のS=HOLD、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。109項目S-PASS=81/109は今回増減なし。正式採用・新規統計分析なし。
+- **次回**：公式原著版の許可経路による原バイト保存・SHA-256・読み戻し、FukumotoのATC/CI固定2時点の原値検証、Endo最新版の原本版固定。これを満たした範囲のみ新QA再評価。
