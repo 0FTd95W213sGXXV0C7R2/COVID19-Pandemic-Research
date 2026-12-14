@@ -1089,3 +1089,8 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 ### 2026-12-14T18:10:25+09:00／C07-9 Issue #52：XLSランチャー障害の診断パッチ（未本番）
 - [PR #53](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/53)にて、承認済みPython実行候補の探索ENOENTと子プロセスspawn ENOENTを区別する`launchPhase`を追加、許可リスト以外は公開しない。限定モック5/5 PASS、隔離/権限/解析仕様の緩和なし。[監査記録](../data/audits/RESEARCH_C07_9_ISSUE52_XLS_LAUNCH_PHASE_FIX_20261214.json)。
 - [Actions #49250986607](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/49250986607)はfailure、stepsなし・ログBlobNotFoundのため失敗原因不明。Protected preview及び同一保存XLSを使用した実隔離解析は未実施。Issue #52未解決、統計QA HOLD。
+
+
+### 2026-12-14T18:13:03+09:00／GitHub Actionsランナー未割当 Issue #54（C07-9 XLS Issue #52の阻害要因）
+- 同一PR #53のpush attempt1/2とPRイベント、別ブランチのジョブ全てrunner_id=0、steps=[]、1〜2秒でfailure。取得したジョブログは404 BlobNotFound。GitHub Actions側の実行開始前障害と整合するが課金上限・quota等の具体原因は不明。別問題[#54](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/54)を登録。証拠[C07-9 CIランナー未割当の監査記録](../data/audits/RESEARCH_C07_9_ISSUE52_CI_RUNNER_ALLOCATION_20261214.json)。
+- Native Nodeテスト未実施とコード失敗を混同しない。無益な再実行は停止。アカウントのActions設定/使用量/ランナー状態を確認し、実行可能になったらPR #53の安全性試験を実行。PRはDraftに変更済み、パーサー実復旧・本番切替なし。
