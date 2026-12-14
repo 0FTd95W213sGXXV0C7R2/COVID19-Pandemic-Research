@@ -1005,3 +1005,10 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 ### 2026-12-14T14:30:46.174+09:00／DOT-AUD-20261214-164・T01 原本読み戻し枠の切り分け（BLOCKED）
 - [JPSRE #45](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/45)の1事例では、オブジェクトPOSTは成功しサイズも一致したが、32日ローリング枠の当時残り913 Bに対し32,768 Bの読み戻しが必要で、原バイトSHA-256は未確認。[固定障害証拠](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/528ce4b2aa75245e601df41f69d8c5a5b2679afbe1155887ac640fbd85e4fe99/research-worker/PRODUCTION_EGRESS_ROOT_CAUSE_AND_V2_ACCEPTANCE_20261214.json)。Dotは稼働コミットの固定ソースが既にv2 RPCを使うことを確認。設定あり表示を復旧とみなさず、他の `save_failed` へ原因を一般化しない。
 - [運用記録](../data/audits/DOT-AUD-20261214-164_JPSRE_ARCHIVE_BUDGET_TRIAGE.json)（SHA-256 `8501cd6733fa857b46d7541bba3a19f74255b2acd81ff55b0346d84bef5f2cb8`）。既存原本の再利用を優先し、短いCSV確認はアーカイブを使わない経路で継続。既存の32,768 Bを読める余力を読み取り専用で確認するまで再試行しない。枠・権限変更なし。[#49](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/49)は別会話でも表示・呼出し確認済みだが、その試験URLは404。Dotの成功はDOT163、元会話は未確認。研究HOLD維持。
+
+
+### 2026-12-14T14:58:06.891+09:00／研究ChatGPT・T01 JPSRE v20保存状態と読戻し検証の乖離（INVESTIGATING）
+- JPSRE v20本番の `get_service_capabilities` は保存を `CONFIGURED` と表示するが `evidenceFreshness=UNBOUND` であり、成功確認ではない。`REPAIR_REQUIRED` 検索の先頭20件（次カーソル102、総件数不明）のうち、`originalSaved=true` と記録された2件を所有者認証で検証したところ、ともに `FILE_VERIFICATION_UNAVAILABLE`。原本SHA-256の実読戻しは確認できなかった。
+- 1件 `f7e147ed69a953182c165efe22b83b650199aeab0f4cd780684d2370736d333e` を再取得せず1回だけ修復したところ、`ORIGINAL_WRITE_FAILED`、rev6→7、`originalSaved=true`→`null`、失敗段階 `INDEX_REGISTRATION`→`ORIGINAL_STORAGE`。ネットワーク試行0。成功扱いにしない。
+- 既存DOT164の転送枠不足は別事例の診断であり、今回の共通根因は未確認。転送枠・権限・配備は変更せず、追加修復・再取得を停止。研究QA HOLD維持。次回は読み取り専用で転送枠と保存ステージを確認し、容量の確認後に1件だけ原バイトを独立検証。既存GitHub固定原本は再利用。
+- [JPSRE実呼び出し・状態変化・検査対象](../data/audits/RESEARCH_JPSRE_V20_STORAGE_READBACK_TRIAGE_20261214_1458.json)、固定コミット `02fcc9b312b5d694b38fab6b8dc26c8260c7f769`。
