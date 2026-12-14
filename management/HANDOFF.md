@@ -3701,3 +3701,9 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - 元PRを改変しない専用 `qa/x01-5-stat-native-tests-20261215` は`vercel.json` のビルドコマンド1行だけ変更し、Preview `dpl_BygjrHZARsAJmzKgXstuppJb1RXj` でNode `v22.24.0` により `test/v20-stat-worker.test.mjs`・`test/v20-owner-stat-store.test.mjs`・`test/v20-stat-oauth.test.mjs` を実行。公式Vercelビルドログ `# tests 34 / # pass 34 / # fail 0 / # skipped 0`、15秒弱、続くレガシーマップ検証も成功、Preview READY。原バイト読戻し・所有者拒否・原本破損/欠損・チェックポイント順序改ざんテストを含む。
 - [独立監査JSON](../data/audits/CHATGPT_X01_5_JPSRE_NATIVE_OAUTH_STAT_REGRESSION_PREVIEW_20261215.json)をGitHubに保存し全文読み戻し一致。JPSRE [Issue #61](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/61) とPR本文へ実行証拠を追記。
 - テストのOAuthとアーカイブは模擬であり、実所有者トークンで保護Previewの認可・既存X01-5原バイトの再ハッシュ・歴史的取得時刻の確認は未達。PRはDraft/未マージ、本番未配備。統計元サイト再取得0、正式QAはX01-5 S-HOLD、既知S-PASS92/S-HOLD17を維持、分析未認可。GitHub Actions自体の開始前障害は別件Issue #22。
+
+
+### 2026-12-15T08:44:18+09:00／H04-1：全文監査と刊行訂正ゲート引き継ぎ
+- [H04-1原著2本・分母・訂正文・JPSRE許可ホスト監査](../data/audits/CHATGPT_H04_1_SHINOHARA_TWO_PAPERS_FULLTEXT_AND_ERRATUM_GATE_20261215.json)、commit `9df153b703cb3ab399f801610bc24f0febaf138f`、GitHub読戻し一致。Undermindに[長期記録](https://app.undermind.ai/projects/8c0e3d60-1a7d-4dae-a7cf-0bf1c6599e47?path=/H04-frailty/H04-1-fulltext-source-audit-20261215.md)保存、読み戻し済み。
+- 2021/2022刊行のShinohara原著：48/492（9.8%）対54/546（9.9%）、同一高崎市・調査期間・配布1953に基づく重複懸念、回答者/除外定義の違い、2021論文35.2%対35.9%の不一致を確認。2022訂正文 DOI 10.1016/j.archger.2022.104655 の全文入手・訂正対象確認は未実施。既存JPSREでPMCは許可ホスト外（リクエストは拒否され原本新規保存0）。
+- 次の具体的作業：訂正文を先に確認し、原著版を固定して原PDFの研究GitHub保存・認証済み原バイトの独立SHA検証・原値座標照合に進む。S-HOLD（全体92/17）維持、C部分、I/A未承認。X01-1/X01-5は本作業対象外。
