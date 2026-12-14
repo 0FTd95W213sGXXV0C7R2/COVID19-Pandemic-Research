@@ -1325,3 +1325,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 失敗7 URL: `www.caicm.go.jp` 未承認ホスト1件、文科省404 1件、暗号化PDF構造拒否1件、厚労省ZIP構造未確認1件、厚労省404 1件、厚労省47,951,219 Bが16MB上限を超過1件、統計局404 1件。失敗ファイルを保存済みとしない。既存原本の再取得は回避。
 - 本番Deployment `dpl_39wr7hygda9xDezj6rXUostAvyui`（15:51:17 JST、原本取得/保存/チャンク転送AVAILABLEかつFRESH）。原本の別経路独立再取得によるSHA照合、版・母集団・統計上の意味確認、全研究範囲の適格性は別。**PASS20/HOLD89・正式採用・分析NOT_RUNを維持**。
 - [第1バッチ証拠](../data/audits/RESEARCH_JPSRE_V20_URL_ORDER_ACQUISITION_BATCH1_20261214_1555.json)、[第2バッチ証拠](../data/audits/RESEARCH_JPSRE_V20_URL_ORDER_ACQUISITION_BATCH2_20261214_1556.json)。次回はGitHub既存原本・JPSRE所有者索引を重複排除し、同順序の未保存かつ配布元検証済みURLへ進む。404、暗号化PDF、ZIP不整合、16MB超は代替公式配布経路を特定してから再試行する。
+
+
+### 2026-12-14T16:01:16.460+09:00／研究ChatGPT・JPSRE v20原本保存第3バッチとURL進捗台帳
+- A03-6の旧候補である国立がん研究センター病院報告PDF（2022/2023）は、JPSRE公式ソース設定で `OFFICIAL_PATH_NOT_APPROVED`（ネットワーク0）。許可範囲を拡張せず、同機関の公的がん統計アーカイブ `ncc/cancer-registry` を発見（14候補、ダウンロード許可1件）。新規 **`cancer_incidenceNCR(2016-2023).xls` 1,187,328 B** を15:59:43 JSTに取得、15:59:59 JSTに所有者保存・原バイト読戻し確認・索引登録完了。原本SHA `0b738a50d4549d47ed8b434c841e9769f6f616b7bcc00092f75c499985931212`、NCC出典表示・権利確認要。旧病院報告と新Excelは同一の統計表とはみなさない。
+- 第3バッチでは他7 URL失敗（厚労省・統計局・労働力調査PDFの404計4、NCC未承認パス2、文科省追加候補PDFの暗号化/構造未サポート1）。2017年労働力調査月次PDFの404は既存R467原本の欠落を意味しない。外部検索は不達URL調査のみに使用しJST付監査に記録。
+- [第3バッチ証拠](../data/audits/RESEARCH_JPSRE_V20_URL_ORDER_ACQUISITION_BATCH3_20261214_1600.json)、[198 URLの重複排除・状態台帳](../data/audits/RESEARCH_HOLD89_URL_ACQUISITION_PROGRESS_20261214_1601.json)。前バッチと合算してJPSRE **11件・1,809,451 B・7研究項目**を新規保存。GitHub研究リポジトリへは監査JSONを保存し、NCCなど原本実バイトの追加アップロードは未実施。**PASS20/HOLD89維持、研究分析未実行**。次は未取得公式資料の配布場所/対応を調査し、承認済ソースと未保存の実原本に限って取得。既存原本・過去版は再取得しない。
