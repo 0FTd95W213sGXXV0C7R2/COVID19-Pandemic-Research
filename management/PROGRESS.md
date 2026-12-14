@@ -1502,3 +1502,11 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 ### 2026-12-14T21:28:33.590+09:00／H05-6：麻しん・風しん全国接種率24原値・保存2版を再認定、S PASS32/HOLD77
 - [H05-6正式原本QA監査](../data/audits/CHATGPT_H05_6_QAV2_SOURCE_PASS_ADOPTION_20261214.json)：GitHub既存CSV全国2020～2025年度×麻しん/風しん×第1/第2期24セルが厚労省公式配布PDF2版の原表と24/24一致、座標重複・欠落0。2021～2024年度の両版共通16セルは16/16一致。JPSRE v20で既存PDF 2原本のSHA-256、取得来歴、保存原本読戻し状態を実照合（2/2 VERIFIED）。公式原本の再取得0、独自分析0、重複監査なし。
 - 正式[109項目台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)の**H05-6 S=PASS**を指定公表版・24セル限定で認定し読み戻し。**新S PASS32/HOLD77**。従来七条件PASS20/HOLD89は不変。H05-6 C=PARTIAL_ACQUISITION（他ワクチン・自治体別未充足）、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧HOLD、正式研究採用なし。2025年度全国麻しん・風しん率は取得済みであり、旧「2025年度未取得」文言を修正。2025年度版の特例措置接種者の定義差、風しん欄の特例措置注記が麻しん文言を反復する点を原文どおり留保。公表地図の色階級から県別実数を推定しない。
+
+### 2026-12-14T21:30:39.922+09:00／C02-4：2020–2022年公式PDF表3の100原値照合、JPSRE PDF原本取得障害を切り分け
+- 総務省「労働力調査」[2022年3月29日追加参考表PDF・表3](https://www.stat.go.jp/data/roudou/sokuhou/tsuki/pdf/202202sankou.pdf#page=3)（2020年2月～2022年2月、25か月）から、全産業・製造業・宿泊飲食・医療福祉の4系列、**100/100掲載値**を前ターンGitHub保存済みJPSRE公式e-Stat表0003022755の同一座標と照合。差異0。前回36件を含み**追加確認64件**、二重加算なし。転記元PDFの公開テキストと表ページ画像を確認。統計効果分析は実施せず。
+- 同PDFの2020～2021年値は2020年国勢調査基準人口への遡及・補正値との出版元注記あり。2020年当時の休業者597万人と2022年PDF表の599万人の公表版差を維持。別系列への接続・因果推定は未審査。
+- JPSRE v20 `download_official_url` の元URL入力が、診断では起点 `https://www.stat.go.jp` への404（2026-12-14 21:29:46.646 JST）として報告、`originalSaved=false`。元PDFのウェブ公開は確認済みで、発行元404やURL消失と断定しない。[専用JPSRE Issue #55](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/55)を開設。既存#51（ホスト未許可）とは別問題。公式原PDFの所有者保存バイト・SHA・読戻しは**未確認**。無益な同一URL再試行なし。
+- [100座標・版・失敗診断・JSTの独立監査](../data/audits/CHATGPT_C02_4_OFFICIAL_PDF_2020_2022_FULL_TABLE_100_CELL_CROSSCHECK_20261214.json)（GitHub commit `148804418fb5c88ecb7cc5184c633415b70adb6e`）。C02-4のS=HOLD、C=PARTIAL_ACQUISITION、I未審査、A未許可、旧QA・109件の正式判定・採用変更なし。原本ダウンロード成功0、変更対象はC02-4のみ。並行担当H01-2/H01-12/H05-6/C02-15等に触れない。
+- 次の非重複工程：Issue #55の公式HTTPSパス保持・原本保存・独立SHA/認証読戻しの安全な受入、既存原本がある場合には再利用。成功時のみ四段階Sを再審査する。
+
