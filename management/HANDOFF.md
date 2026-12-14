@@ -2978,3 +2978,8 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 既存GitHub原本 data/raw/research/r144/91fd4d0b4625f678c051609d75c9425324478d2312cc1309a50a2045494de07d.csv と現行公式プレビュー全208行を比較：1,248/1,248セル文字列一致。JPSRE原本選択範囲6分割：1,248/1,248セルが原本一致。2010年1月～2026年10月の202か月×5系列＝1,010数値、欠測・重複・月欠落なし。列0901/0902/0906/0921/0924。GitHubの既存UTF-8版は公式CP932バイトと同一バイト表現ではないが、文字列として一致。
 - 正式QA台帳：X01-19 S=PASS（2026-12-14取得SHA版の全国CPI季節調整済5指数のみ）、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。2017～2024年度GDP、海外経済、CPI基準年改定・季節調整改訂、因果効果は未認定。旧7条件変更なし。他チャットの書き込みを保持し、48 PASS/61 HOLDから49 PASS/60 HOLDへ今回+1。
 - [監査JSON](../data/audits/CHATGPT_X01_19_DOMESTIC_CPI_SA_201001_202610_1010_BOUND_S_PASS_20261214.json) commit d9406c7daf7b0bd61023bb1d4fbdf38b3bcf8789、[QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) commit 29df8b85fa73fc46686b8cc0f2cdb3e71cf37449。既存のCPIデータを研究表へ二重計上せず、季節調整済指数と物価上昇率を混同しない。
+
+
+### 2026-12-14T23:00:20.177+09:00／JPSRE #56：固定本番コードで通信・ローカル保存の結合回帰
+- 前回の2件限定候補を固定本番コードの別作業環境で適用し、模擬HTTP＋実ローカル書込の7/7。2経路ともoctet-streamで受けたテストCSVを独立SHA照合し、同一バイトの2回書込でも保存1件。3種類の転送を2リクエスト目の前に拒否し、許可外クエリ・バイト長不一致で保存なし。
+- [試験コード・ログ・再開条件](../data/audits/JPSRE_ISSUE56_DOT_TRANSPORT_ARCHIVE_20261214.json)（SHA-256 0f8eed86be43f3eb79fb504139fe8969de2a02e28a2e83853de3f77e9bd71d6b）。本番読取り監視では原本取得と永続保存はAVAILABLE。これは2経路の本番取得・所有者認証保存を証明しない。実CSV再取得・本番配備・QA変更なし。次は本番ソースを含む開発系列を特定し、所有者認証付き保護プレビューと必須ゲートを確認。既存jpsre/v20-jobsは検証した固定本番コードと異なる。
