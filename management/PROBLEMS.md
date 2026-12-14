@@ -1052,3 +1052,7 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 
 ### 2026-12-14T16:16:25.487+09:00 C07-9原本保存復旧
 - スポーツExcel 000032262796 を原本不存在確認後に1回再取得。29,495 B、旧SHA一致、永続読戻し成功・索引REGISTERED。文化庁2024年度報告書は公式URL特定、JPSREホスト未承認で取得なし。既存5原本再利用、研究QA PASS20/HOLD89維持。[証拠](../data/audits/RESEARCH_C07_9_ORIGINAL_RECOVERY_20261214_1616.json)。
+
+
+### 2026-12-14T16:21:02.112+09:00／C07-9文化庁2024年原本の取り込み経路制限
+- 未取得[公式PDF](https://www.bunka.go.jp/tokei_hakusho_shuppan/tokeichosa/pdf/94237401_01.pdf)はJPSRE `OFFICIAL_HOST_NOT_APPROVED`（ネットワーク0）で拒否。Web一次PDFでは調査母数、Q1SQ1、Q9各ページの原値・分母を確認したが、公式原PDFバイトのSHA・GitHub原本読戻しは未実施。明示的なホスト許可と権利条件を検証してから取得。`2022 n=3000`、`2023 n=24996`、`2024 n=25000` の標本差、主観的環境満足と実際のイベント機会の混同に注意。[証拠](../data/audits/RESEARCH_C07_9_CULTURE_2024_Q1SQ1_Q9_ORIGINAL_VIEW_QA_20261214.json)。全QA維持。
