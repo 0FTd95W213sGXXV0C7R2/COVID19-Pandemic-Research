@@ -2705,3 +2705,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - ユーザー承認の[QA基準](QA_STANDARD_20261214.md)で109項目を再審査。監査正本[個別109行](../data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json)と正式旧新並存台帳[109項目](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)。新S PASS24/HOLD85、新C COMPLETE19/LIMITED5/PARTIAL74/UNVERIFIED11、新I未審査106/指定用途保留3、新A未許可109。旧正式PASS20/HOLD89は不変。
 - Sの追加限定PASSはA04-1・A04-3・A05-2・C05-8のみ。G-MIS未報告/地域欠落、貧困率歴史的公式除外、人口分母・版差を別ゲートのHOLD/制約として保持。リスク階層は利用目的不明につき全109暫定A。実際に補助・背景のみと確認した範囲でB/Cに下げ、主要研究変数にはAを維持。
 - 過去監査と現存するGitHub証拠参照を全109件照合したが、85件の全原本独立読み戻しや新たなバイト照合は実施していない。原典の非公表と公表済み未取得は次回候補選定時に区別。次工程はC PARTIAL74/UNVERIFIED11の中で本当にあと少しでSを閉じる項目を、原本出典・独立照合の具体的欠落に従い優先。重複監査と一律再取得禁止。研究分析は引き続き実施・許可なし。
+
+
+### 2026-12-14T18:57:38+09:00／四段階QA S-PASS26・HOLD83：次に必要な原本評価
+- 正本は[現行109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)の`qa_v2`、旧`item_qa`は履歴保持。X01-3/X01-4のSはA05-2の監査済公式原本を共有する**限定S PASS**、年齢・性別の全研究系列への自動PASSではない（[X01-3/4 共有原本QA監査](../data/audits/CHATGPT_QA_V2_X01_3_X01_4_A05_2_SHARED_SOURCE_REUSE_20261214.json)）。新S PASS26/HOLD83、旧QA PASS20/HOLD89。
+- 残HOLD83（[残HOLD83原本QAの優先整理](../data/audits/CHATGPT_QA_V2_HOLD83_SOURCE_GATE_TRIAGE_20261214.json)）をP1=11/P2=48/P3=24に整理。優先：①C02-15（96月原本のXLSパーサー/構造問題と原値S監査不足）、②P01-20/10/22/23（行政資料・利用既存証拠のSゲート照合）、③P01-6/7（発出/解除範囲と出典定義）、④H01-12、H01-2（既存監査の原本SHA・重要度Aの構造/独立原値をS1–S7として採用可能かを確認）。原本が揃っただけではS-PASSにしない。
+- 公式非公表を示せたものは探索停止しC=LIMITED_PUBLISHED、必要な別公表原本のみ取得。JPSREのPDF parser DISABLED・XLS LOCAL_LANDLOCK UNKNOWN、エンジンIssue #52/CI Issue #54は未解決。I/分析は未許可。原本の重複取得・監査をしない。
