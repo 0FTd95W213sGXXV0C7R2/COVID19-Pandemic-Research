@@ -1023,3 +1023,7 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 ### 2026-12-14T15:32:22.000+09:00／DOT-AUD-20261214-166・T01 保存済みCSVの本番受取側SHA-256を確認（この1件）
 - 稼働配備 `dpl_6QPwUgxTigcwosSFCvMCXZrfWAYH`。対象はe-Stat公式CSV 000040208842の保存原本1件。目的全数1/1・2,001/2,001バイト（100%）、不一致・判定不能0。既知の修復記録 `7f5dda9e…` は所有者台帳でrev8、COMPLETED・索引REGISTERED。チャンクのMCPテキストから受け取った実バイトをDot側でSHA-256再計算し、配信ハッシュ・DOT163の独立公式取得ハッシュに一致。新規公式取得・再修復・本番設定変更なし。
 - [受取バイトと独立検証](../data/audits/DOT-AUD-20261214-166_JPSRE_OWNED_ORIGINAL_INDEPENDENT_SHA256.json)（証拠SHA-256 `ac3e5ddc7ce838b9af766eab685e1c00badbe33cbafe8c387cb1b6e83bfa3307`）。[#45の後続報告](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/45#issuecomment-7689716824)による内部枠変更後の限定受入であり、15:20時点の残り913 Bは当時の記録。現在の月間利用量は今回未計測。別来歴 `5af83f65…` は未完、32,768 B事例・統計API原応答の読戻し・他の保存停止は別。#45を閉じない。研究HOLD・採用不変。次回は新しい対象の具体的な未検証条件が出た場合のみ再開し、この2,001 Bは再読出し不要。
+
+
+### 2026-12-14T15:57:05.899+09:00／T01・公式原本取得経路の追加障害分類
+- [JPSRE取得バッチ1](../data/audits/RESEARCH_JPSRE_V20_URL_ORDER_ACQUISITION_BATCH1_20261214_1555.json)・[バッチ2](../data/audits/RESEARCH_JPSRE_V20_URL_ORDER_ACQUISITION_BATCH2_20261214_1556.json)で原本10件の保存後読戻し成功。残7 URLはホスト未承認、404、暗号化PDF拒否、ZIP構造未検証、16 MB超のいずれか。一般的な保存機能障害と混同しない。未承認ホストに対するバイパス、暗号化PDFの強制取り込み、上限変更なし。研究QA維持。
