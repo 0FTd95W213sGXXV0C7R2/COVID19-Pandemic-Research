@@ -1027,3 +1027,9 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 
 ### 2026-12-14T15:57:05.899+09:00／T01・公式原本取得経路の追加障害分類
 - [JPSRE取得バッチ1](../data/audits/RESEARCH_JPSRE_V20_URL_ORDER_ACQUISITION_BATCH1_20261214_1555.json)・[バッチ2](../data/audits/RESEARCH_JPSRE_V20_URL_ORDER_ACQUISITION_BATCH2_20261214_1556.json)で原本10件の保存後読戻し成功。残7 URLはホスト未承認、404、暗号化PDF拒否、ZIP構造未検証、16 MB超のいずれか。一般的な保存機能障害と混同しない。未承認ホストに対するバイパス、暗号化PDFの強制取り込み、上限変更なし。研究QA維持。
+
+
+### 2026-12-14T16:01:16.460+09:00／JPSRE公式原本取得形式・許可パス問題
+- 国立がん研究センター病院報告2022/2023 PDFは `OFFICIAL_PATH_NOT_APPROVED`（ネットワーク試行0）。別の許可済みNCC全国がん統計XLS 2016～2023は取得・保存・読み戻し成功したが、病院報告とは別資料であり置換しない。
+- 文科省PDF追加候補はHTTP200、受信2,213,743 B、`PDF_ENCRYPTED_UNSUPPORTED` のため保存拒否。厚労省・統計局一部旧配布URLはHTTP404。安全性・出典・版の検証を省略して取り込まない。JPSRE本体保存は別の11原本で成功しており、保存基盤の全面障害と混同しない。
+- [実試験・原因分類（JST）](../data/audits/RESEARCH_JPSRE_V20_URL_ORDER_ACQUISITION_BATCH3_20261214_1600.json)。研究QAのPASS20／HOLD89維持。
