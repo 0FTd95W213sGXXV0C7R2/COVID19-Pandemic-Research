@@ -2819,3 +2819,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - [100座標・版・失敗診断・JSTの独立監査](../data/audits/CHATGPT_C02_4_OFFICIAL_PDF_2020_2022_FULL_TABLE_100_CELL_CROSSCHECK_20261214.json)（GitHub commit `148804418fb5c88ecb7cc5184c633415b70adb6e`）。C02-4のS=HOLD、C=PARTIAL_ACQUISITION、I未審査、A未許可、旧QA・109件の正式判定・採用変更なし。原本ダウンロード成功0、変更対象はC02-4のみ。並行担当H01-2/H01-12/H05-6/C02-15等に触れない。
 - 次の非重複工程：Issue #55の公式HTTPSパス保持・原本保存・独立SHA/認証読戻しの安全な受入、既存原本がある場合には再利用。成功時のみ四段階Sを再審査する。
 
+
+
+### 2026-12-14T21:31:44.947+09:00／C03-6第10表2024年度・S限定PASSとJPSRE XLSX parser留保
+- 非重複対象C03-6の[限定S採用監査](../data/audits/CHATGPT_QA_V2_C03_6_FY2024_MONTHLY_1560_SOURCE_REUSE_20261214.json)を保存・読戻し。e-Stat2024年度月次第10表130地域区分×12月=1,560公表セルを、過去の原XLSX XML対正規化値1,560/1,560直接照合と保存原本のSHA証拠で再認定。JPSRE v20で正しい保存索引来歴SHA `d83279e1…` により `ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED`。前回の別来歴SHA `790f43e7…` は `FILE_VERIFICATION_UNAVAILABLE` であり同一原本の所有者索引で別取得履歴があるため来歴キーを混同しない。公式概要PDF保存も検証済み。
+- JPSRE `parse_official_excel` の現行XLSX実行は `XLSX_XML_FORBIDDEN`、CUSTOM_XML_ITEM の PROCESSING_INSTRUCTION_ARGUMENT で非retryable失敗。既存T03技術課題として隔離し、固定原本保存・独立全数監査と別扱い。旧原本を再取得・上書きせず、失敗した同一パーサーを繰り返さない。
+- [正式QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)にC03-6限定S=PASS反映・読戻し。新S **33 PASS/76 HOLD**、旧7条件20/89変更なし。C PARTIAL（2024年度以外、速報確定版、地域区分の包含関係）、I NOT_ASSESSED、A NOT_AUTHORIZED、旧項目HOLD、正式研究採用なし。次回は既存1,560セルを再検査せず、他の未PASS項目へ移動。並行H01-2/H01-12/C02-4/C02-15/C07-9/H05-6の再監査を避ける。
