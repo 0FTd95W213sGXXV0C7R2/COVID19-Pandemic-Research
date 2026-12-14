@@ -3527,3 +3527,9 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 
 ### 2026-12-15T08:06:09.660+09:00／X01-1国・47県の公式コード原本検証
 - [監査記録](../data/audits/CHATGPT_X01_1_2020_48_GEOCODE_API_CROSSSOURCE_BOUNDED_S_PASS_20261215.json)、[48件照合表](../data/provisional/X01_1_2020_48_OFFICIAL_REGIONAL_CODES_CROSSWALK_20261215.jsonl)。e-Stat2表の2020年同日地理コード/名称・人口の48/48一致、既存公式XLSX原本の219088B SHA-256再計算一致と先行A05-2独立標本2802/2802により限定S-PASS。新S=92/109（今回+1）、旧正式20/109不変。JISコード認証、市区町村境界、データ系列の都道府県コード変換は未査定で、C部分取得・I/A未許可を保持。
+
+
+### 2026-12-15T08:10:00.211+09:00／H02-3補足資料のPMC配布リンクとP03-6の研究ゲート
+- H02-3：前回のFigshare補足ID20629686に加え、[原著PMC Associated Data](https://pmc.ncbi.nlm.nih.gov/articles/PMC9454255/)より直接ファイル `https://pmc.ncbi.nlm.nih.gov/articles/instance/9454255/bin/Data_Sheet_1.PDF` （102.2KB表示）を確認。[アクセス状況監査](../data/audits/CHATGPT_H02_3_PMC_S1_DIRECT_FILE_ACCESS_GATE_20261215.json)。PDF実バイトはreCAPTCHA等で未取得、S1の分子・分母は未照合。出版社原本のT1/T2欠測数とPHQ-9/他アウトカム分母の図注逆転2件は解消していない。外部Firecrawlは利用枠不足のためリトライ禁止、JPSRE v20は研究出版社のPDFの既存許可ルートなし・PDF parser DISABLED。無断ホスト許可変更なし。
+- P03-6：[国内医療逼迫関連2論文の適合性スクリーニング](../data/audits/CHATGPT_P03_6_ICU_BED_OCCUPANCY_INTERVENTION_ESTIMAND_SCREEN_20261215.json)。Springer DOI `10.1186/s40560-022-00645-0` ICU/HDU占有率のパンデミック開始によるITS推定と、MDPI DOI `10.3390/healthcare12222307` 一般病床月次比較を出版社本文で確認。どちらも政策介入が病床逼迫を軽減した因果効果ではない。単純な病床利用率低下は医療アクセス喪失の可能性もあるため「政策利益」に転用しない。新規原本ダウンロード0、原バイト保存・SHA・独立数値照合は今回未実行。
+- 最新正式QAは並行X01-1更新を反映しS-PASS92／HOLD17。今回の項目H02-3、P03-6はHOLD維持、新規QA昇格0・正式採用なし・分析なし。次の実行は、H02-3のPMC補足原バイトを認可済み手段で取得・GitHub保存・SHA/読戻し→S1有症率T2 16.6%の分子分母照合、またはP03-6の政策介入別反実仮想推定とCIを持つ原著一次資料の発見→独立原本QA。
