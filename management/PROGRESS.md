@@ -1357,3 +1357,8 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 
 ### 2026-12-14T16:24:25.257+09:00 C07-9 2016スポーツ原本
 - e-Stat 000031577972 XLS 58,368B 原本保存・読戻し成功、初回索引失敗。修復結果 {"indexState":"REGISTERED","acquisitionState":"DOWNLOADED"}。文化庁調査のe-Stat検索0件（不存在の証明ではない）、Issue51未解決。正式QA PASS20/HOLD89維持。AI/OCRなし。[証拠](../data/audits/RESEARCH_C07_9_SPORT_2016_ORIGINAL_20261214_1624.json)。
+
+
+### 2026-12-14T18:05:28+09:00／C07-9 2016スポーツXLS：既存原本から独立BIFF8構造・内部整合性の限定確認
+- JPSRE v20認証付き保存原本58,368 B（SHA-256 b423a160…）を再取得せず読み戻し、受取側で独立SHA-256一致。[独立SHA-256監査](../data/audits/RESEARCH_C07_9_SPORT_2016_INDEPENDENT_RECEIVER_SHA256_20261214.json)。非本番の読み取り専用BIFF8限定解析によりA00300 1シート・1,969座標（数値1,508・文字列461）・共有文字列103件を確認。重複座標0。2016年10歳以上の行動者率は全体68.8%、男性73.5%、女性64.4%。標本数85,299+93,998=179,297、推定人口千人55,207+58,093=113,300が一致。人口加重率68.8341%は公表68.8%の丸めと整合。行動者率の観測数値1,124セルは0〜94.4%、数値0と文字列「-」を区別。[限定BIFF8構造・整合性監査](../data/audits/RESEARCH_C07_9_2016_SPORT_XLS_BIFF8_CANDIDATE_STRUCTURE_QA_20261214.json)。
+- 正規隔離XLS解析は本番dpl_39wr7hygda9xDezj6rXUostAvyuiでLAUNCHER_MISSING継続。候補選定ENOENTとspawn ENOENTは未分離、Issue [#52](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/52)。文化庁2024年度PDFは既にGitHubへ保存済み（[Dot原本取得監査#168](../data/audits/DOT-AUD-20261214-168_C07_9_BUNKA_OFFICIAL_PDF_ORIGINAL.json)）だが、JPSRE受入と2019–2024全系列の意味QAは未完。正式C07-9 HOLD・全体PASS20/HOLD89据置、AI/OCRなし。
