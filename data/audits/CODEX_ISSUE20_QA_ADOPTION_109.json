@@ -9281,20 +9281,22 @@
         "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（全国・年齢別孤独感70割合・回答者数5）",
-          "reason": "Official e-Stat 2021, 2023, 2024 loneliness survey source XLSX originals saved and owner-SHA/provenance readback verified; 2021 XLSX_XML_LIMIT and 2023/2024 XLSX_STRUCTURE_INVALID prevent independent coordinate checks. 2022 and 2025 durable acquisition/recovery failed. Existing 75 processed numeric values have not been independently reconciled to these originals; maintain S HOLD.",
+          "status": "PASS",
+          "scope": "S限定PASS：内閣府「人々のつながりに関する基礎調査」2021～2025年、全国・年次・有効回答者数5＋直接質問6区分割合30＋年齢8階級『しばしばある・常にある』割合40＝計75固定原値",
+          "reason": "GitHub preserved official CAO PDF original (935,881 bytes) independently rehashed SHA-256 d5bd1e356fb528525b665664c0a1363cfab348b87bd81d53fb89362db64801e0 and visually checked against current public official figure 1 and reference data. All 75 saved CSV source coordinates match printed official figures 75/75 (0 missing, duplicates, mismatches). This is bounded national 2021–2025 direct-question evidence only. Separate e-Stat XLSX owner originals remain parser/storage blocked; no assertion of XLSX parsing or PDF owner archive success.",
           "evidence_refs": [
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
-            "data/audits/CHATGPT_H02_8_OFFICIAL_2021_2025_XLSX_SOURCE_PARSER_STORAGE_GATE_20261214.json"
+            "data/audits/CHATGPT_H02_8_OFFICIAL_2021_2025_XLSX_SOURCE_PARSER_STORAGE_GATE_20261214.json",
+            "data/audits/CHATGPT_H02_8_NATIONAL_2021_2025_75_OFFICIAL_PDF_BOUNDED_S_PASS_20261214.json"
           ],
-          "last_additional_evidence_at_jst": "2026-12-14T22:47:00+09:00"
+          "last_additional_evidence_at_jst": "2026-12-14T22:50:21.326+09:00",
+          "passed_at_jst": "2026-12-14T22:50:21.326+09:00"
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
           "scope": "部分取得（全国・年齢別孤独感70割合・回答者数5）",
           "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "2021-2025 75 existing values need direct published table matching; 2022 and 2025 original storage unverified, 2021/2023/2024 parser unavailable; age-specific denominators and methodology remain unresolved."
+          "study_scope_gap": "S-PASS only 75 published values (2021–2025 national respondents, six direct-question response proportions, eight age-class frequently-lonely proportions). Age sample denominators, weighting, cross-year methods, survey nonresponse, other dimensions, 2017–2020 nonexistent series, historical XLSX parsing/storage gaps and integration are not certified."
         },
         "integration": {
           "status": "NOT_ASSESSED",
