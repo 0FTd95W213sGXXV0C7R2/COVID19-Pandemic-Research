@@ -2101,3 +2101,9 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - [監査](../data/audits/CHATGPT_X01_1_2020_48_GEOCODE_API_CROSSSOURCE_BOUNDED_S_PASS_20261215.json)／[公式48地域コード・人口原値表](../data/provisional/X01_1_2020_48_OFFICIAL_REGIONAL_CODES_CROSSWALK_20261215.jsonl)。JPSRE v20で公式e-Stat人口2表（`0004021109`,`0003448237`）の**2020-10-01全国＋47県**の公表コード・名称48/48、男女計全歳総人口（千人）48/48を一致確認（重複・不一致0）。
 - A05-2原本 `data/raw/a05/estat/000032166848_fileKind0.xlsx` **219088バイト、SHA-256 `be2b2d1ff329794a6b8ff2ed3e3f6484b5acaaf47472ec3e68c52a11c9ba0c54`**をGitHubバイナリ読み戻し独立再計算一致。既往の原本独立標本2,802/2,802と版・由来を再利用。新規原本取得0、既存の48原セルを本ターンに全個直接XLSX照合したとは称さない。
 - X01-1原本**S-PASS 91→92/109**。認定範囲は2020年の全国・47都道府県の公表地域軸に限定し、市区町村・JIS標準照合・区域境界変更・外部研究系列との結合は未検証。C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED。旧七条件PASS20/HOLD89、分析禁止は不変。
+
+
+### 2026-12-15T08:10:00.211+09:00／H02-3補足PDFのPMC直リンク特定・P03-6の医療病床研究を追加スクリーニング
+- H02-3：[PMC補足PDFアクセス監査](../data/audits/CHATGPT_H02_3_PMC_S1_DIRECT_FILE_ACCESS_GATE_20261215.json)。原著[PMC9454255](https://pmc.ncbi.nlm.nih.gov/articles/PMC9454255/)「Associated Data」で102.2KBのPDF直リンク `https://pmc.ncbi.nlm.nih.gov/articles/instance/9454255/bin/Data_Sheet_1.PDF` を独立特定した。リンク先はreCAPTCHAで原バイト取得できず。別経路でも取得失敗、Firecrawlは残枠不足により実行されず。補足S1は未確認で16.6%の分子は逆算しない。既存原著・図注2不整合は変更なし。JPSRE v20原本取得AVAILABLEだが出版社PDFパーサDISABLED。新規原本取得0。
+- P03-6：[政策効果推定対象との適合性監査](../data/audits/CHATGPT_P03_6_ICU_BED_OCCUPANCY_INTERVENTION_ESTIMAND_SCREEN_20261215.json)。国内ICU ITS原著 DOI `10.1186/s40560-022-00645-0`（ICU占有率のパンデミック開始時変化 -4.29、95%CI -5.69～-2.88）と全国一般病床利用原著 DOI `10.3390/healthcare12222307`（2017～19平均73.5%、2020～22平均67.5%）を出版社本文で確認。ただしどちらも特定政策そのものの因果効果を分離できず、S-PASS対象にはしない。原本PDF新規保存なし・推定値再計算なし。
+- 2026-12-15 08:06 JST正式台帳を最新読戻しすると **S-PASS 92／S-HOLD 17**（並行X01-1の昇格を反映）。今回の2監査の昇格0、旧七条件20/89、分析未承認は維持。次はH02-3補足S1を許可経路で取得できた際に原値検証、P03-6は介入別対照・効果量・不確実性を持つ研究の原本確認。
