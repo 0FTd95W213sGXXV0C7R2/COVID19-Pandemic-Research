@@ -17813,17 +17813,39 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-14T23:58:00+09:00",
+        "audit_reference": "data/audits/CHATGPT_C07_9_FY2021_2022_40_SURVEY_BOUNDED_SOURCE_S_PASS_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（文化・スポーツ参加制約・行動者率）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "2021年度Q16・Q30の全国総数各8割合、2022年度Q29の総数・男女各8割合、計40公表割合に限る（スポーツ阻害要因・複数回答）。それ以外の文化・スポーツ参加機会と研究要求範囲は未認定。",
+          "reason": "2021年・2022年のスポーツ庁保存原本PDF2件について既存公式原本SHA・GitHub読戻し監査、別PDF読取エンジン40/40原値照合を再利用。今回候補40値対独立原本座標40値のキー・数値全件一致、重複欠落不一致ゼロ。原本SHA再計算/再ダウンロードは今回未実施。",
           "evidence_refs": [
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
             "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
-            "data/audits/CODEX_PRIORITY5_C07_9_SOURCE_COMPARISON.json"
-          ]
+            "data/audits/CODEX_PRIORITY5_C07_9_SOURCE_COMPARISON.json",
+            "data/audits/CHATGPT_C07_9_FY2021_2022_40_SURVEY_BOUNDED_SOURCE_S_PASS_20261214.json"
+          ],
+          "bounded_pass": {
+            "verified_at_jst": "2026-12-14T23:58:00+09:00",
+            "source_versions": [
+              {
+                "fiscal_year": 2021,
+                "source_sha256": "7470c017086c9677904344c34d876f2926f5141d441a37f66c68139edbef5518",
+                "row_count": 16
+              },
+              {
+                "fiscal_year": 2022,
+                "source_sha256": "7054c911ff55d8546d077602012e9bbfdf90f2f9e2af818a09012bedf2f96789",
+                "row_count": 24
+              }
+            ],
+            "matches": 40,
+            "total": 40,
+            "mismatches": 0,
+            "definition": "survey reasons for lower sports participation; not direct opportunity availability",
+            "prior_audit_reused": true,
+            "study_scope_gap": "文化活動の参加機会、複数年度地域属性、他のスポーツ設問と公表範囲、異なる回答母集団の時系列比較は未認定"
+          }
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
@@ -22975,7 +22997,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 60,
+    "reviewed_source_PASS_count": 62,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -22983,9 +23005,9 @@
       "HOLD": 89
     },
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
-    "latest_review_at_jst": "2026-12-14T21:56:21.102+09:00",
+    "latest_review_at_jst": "2026-12-14T23:58:00+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 49,
+    "reviewed_source_HOLD_count": 47,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23028,6 +23050,14 @@
       "audit": "data/audits/CHATGPT_C03_1_155_WEEKLY_CSV_SHA_AND_2023_MARCH_PUBLISHER_CROSSWALK_20261214.json",
       "s_pass": 60,
       "s_hold": 49
+    },
+    "latest_bounded_source_acceptance": {
+      "item": "C07-9",
+      "path": "data/audits/CHATGPT_C07_9_FY2021_2022_40_SURVEY_BOUNDED_SOURCE_S_PASS_20261214.json",
+      "scope": "40 survey percentages FY2021/FY2022",
+      "changed": "HOLD->PASS",
+      "count_after": 62,
+      "legacy_unchanged": true
     }
   }
 }
