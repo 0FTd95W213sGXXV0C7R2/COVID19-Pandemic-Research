@@ -1114,3 +1114,8 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 ### 2026-12-14T18:31:36+09:00／T03・JPSRE #52／PR #53：固定版の独立Node 22回帰
 - [診断PR #53](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/53)の固定HEAD `b31a6c10eee702e0e5edc28004caa64a18d8b4bf35acf12d746e069ad1cd1987` をDot側Node 22.24.0で実行し、対象4/4合格。実行前の候補確認／プロセス起動を区別し、未承認候補を拒否、出力から内部文字列を除外。実原本やパーサーは起動していない。[試験証拠](../data/audits/JPSRE_ISSUE52_PR53_DOT_NODE22_ACCEPTANCE_20261214.json)（SHA-256 `2dbf6a8f2f9453cd88c676e9634a7d572bfcf17fae3c4a11dd99297338342fcf`）。
 - [CI #54](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/54)はrunner未割当・実行ステップ0を2実行で確認。原因未確定、再実行・設定変更なし。このローカル合格は必須CIや保護プレビューの代替にはしない。次は必須ゲートの実行可否を確認し、同一保存XLSで保護付きプレビューの起動段階を1回確認。復旧・本番配備・旧判定または四段階の正式QA変更なし。
+
+
+### 2026-12-14T18:57:38+09:00／新QA残HOLD83件：原本Sの証拠不足と既存障害の分離
+- [残HOLD83原本QAの優先整理](../data/audits/CHATGPT_QA_V2_HOLD83_SOURCE_GATE_TRIAGE_20261214.json)で83件の根拠と次の最小行動を整理。PARSER/STRUCTURE 2件（C02-15、C07-9）、既存監査4件以上の再審査7件、原典範囲・定義未確定10件、既存部分監査照合40件、一次資料探索・証拠補完24件。これは**作業区分であり公式非公表や欠落が確定した件数ではない**。
+- source再認定X01-3・X01-4はA05-2の10原本・独立標本5,320件を共有し追加取得なし。C/I/Aは従来どおり別判定（[X01-3/4 共有原本QA監査](../data/audits/CHATGPT_QA_V2_X01_3_X01_4_A05_2_SHARED_SOURCE_REUSE_20261214.json)）。S判定を押し上げるために研究対象を削除しない。旧20/89の歴史状態を保全。
