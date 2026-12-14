@@ -2270,3 +2270,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - 元PRを改変しない専用 `qa/x01-5-stat-native-tests-20261215` は`vercel.json` のビルドコマンド1行だけ変更し、Preview `dpl_BygjrHZARsAJmzKgXstuppJb1RXj` でNode `v22.24.0` により `test/v20-stat-worker.test.mjs`・`test/v20-owner-stat-store.test.mjs`・`test/v20-stat-oauth.test.mjs` を実行。公式Vercelビルドログ `# tests 34 / # pass 34 / # fail 0 / # skipped 0`、15秒弱、続くレガシーマップ検証も成功、Preview READY。原バイト読戻し・所有者拒否・原本破損/欠損・チェックポイント順序改ざんテストを含む。
 - [独立監査JSON](../data/audits/CHATGPT_X01_5_JPSRE_NATIVE_OAUTH_STAT_REGRESSION_PREVIEW_20261215.json)をGitHubに保存し全文読み戻し一致。JPSRE [Issue #61](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/61) とPR本文へ実行証拠を追記。
 - テストのOAuthとアーカイブは模擬であり、実所有者トークンで保護Previewの認可・既存X01-5原バイトの再ハッシュ・歴史的取得時刻の確認は未達。PRはDraft/未マージ、本番未配備。統計元サイト再取得0、正式QAはX01-5 S-HOLD、既知S-PASS92/S-HOLD17を維持、分析未認可。GitHub Actions自体の開始前障害は別件Issue #22。
+
+
+### 2026-12-15T08:44:18+09:00／H04-1：Shinohara原著2本の全文・分母・訂正文ゲート（Undermind/JPSRE v20）
+- [監査JSON](../data/audits/CHATGPT_H04_1_SHINOHARA_TWO_PAPERS_FULLTEXT_AND_ERRATUM_GATE_20261215.json)（保存commit `9df153b703cb3ab399f801610bc24f0febaf138f`）と[Undermind長期記録](https://app.undermind.ai/projects/8c0e3d60-1a7d-4dae-a7cf-0bf1c6599e47?path=/H04-frailty/H04-1-fulltext-source-audit-20261215.md)を作成・読み戻し。2021電子公表/2022巻刊行 DOI 10.1016/j.archger.2021.104562、同一著者の2021年 DOI 10.1007/s41999-021-00523-2について、Undermind保有PDF全文のFig.1/Table 2/本文を直接検査。発生48/492=9.8%と54/546=9.9%、各配布1,953、追跡6か月、回答者706対702、対象者定義・除外差・FSI閾値を固定。人数の各加減算が全件整合。ただし両者は高崎市・時期・著者・配布数が一致し重複可能性が高く、独立コホートとして合算しない。
+- 2021年European Geriatric Medicine論文はabstract回答率35.2%と本文35.9%（702/1953=35.9%）が不一致。原著の訂正文 DOI 10.1016/j.archger.2022.104655 は書誌同定済みだが訂正PDF全文未取得、48/492の訂正有無は未確定。PubMed ErratumFor索引は別論文DOI 10.1016/j.archger.2022.104632を指す異常があり検証要。誤記を推測修正しない。
+- JPSRE v20でPMC原本PDF URLを依頼したが `OFFICIAL_HOST_NOT_APPROVED`（2026-12-15T08:42:36.356+09:00、ネットワーク試行なし、原本保存0）。Undermind PDF全文可はGitHubへの原バイト保存・独立SHA検証を意味しない。既存原本再取得0、解析・因果推定なし。**H04-1 S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED、全体S92/HOLD17・旧20/89不変**。
+- 再開：訂正文の本文・対象数値を確認→許容された経路で原本バイト保存・JST/版/SHA→独立表原値と読み戻し検証→限定Sのみ再判定。既存の48/492と54/546の原値再照合を繰返さない。
