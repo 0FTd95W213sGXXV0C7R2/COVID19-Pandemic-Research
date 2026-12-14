@@ -9283,16 +9283,18 @@
         "source": {
           "status": "HOLD",
           "scope": "部分取得（全国・年齢別孤独感70割合・回答者数5）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "reason": "Official e-Stat 2021, 2023, 2024 loneliness survey source XLSX originals saved and owner-SHA/provenance readback verified; 2021 XLSX_XML_LIMIT and 2023/2024 XLSX_STRUCTURE_INVALID prevent independent coordinate checks. 2022 and 2025 durable acquisition/recovery failed. Existing 75 processed numeric values have not been independently reconciled to these originals; maintain S HOLD.",
           "evidence_refs": [
-            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
-          ]
+            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+            "data/audits/CHATGPT_H02_8_OFFICIAL_2021_2025_XLSX_SOURCE_PARSER_STORAGE_GATE_20261214.json"
+          ],
+          "last_additional_evidence_at_jst": "2026-12-14T22:47:00+09:00"
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
           "scope": "部分取得（全国・年齢別孤独感70割合・回答者数5）",
           "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "Define observed subset, verify original and obtain only truly missing coordinates"
+          "study_scope_gap": "2021-2025 75 existing values need direct published table matching; 2022 and 2025 original storage unverified, 2021/2023/2024 parser unavailable; age-specific denominators and methodology remain unresolved."
         },
         "integration": {
           "status": "NOT_ASSESSED",
