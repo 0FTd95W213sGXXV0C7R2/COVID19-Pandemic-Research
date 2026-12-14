@@ -1,0 +1,71 @@
+{
+  "audit_id": "CHATGPT_X01_5_SOURCE_ACQUISITION_PROVENANCE_GATE_20261215",
+  "recorded_at_jst": "2026-12-15T08:15:55.121+09:00",
+  "item": "X01-5",
+  "source_head_context": "25d8ad5c4054878f8f923949e918f6312ad06112",
+  "question": "Can the exact source acquisition JST required by section 2 and section 8 of QA_STANDARD_20261214.md be recovered from previous preserved evidence without repeating source downloads?",
+  "sources": {
+    "author_supplement": {
+      "archive_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8281007/supplementaryFiles",
+      "zip_member": "jamanetwopen-e2117060-s001.pdf",
+      "path": "data/raw/research/x01-5/yoshikawa_kawachi_2021_supplement1.pdf",
+      "sha256": "f10a68d8fe103c3ca4d7fa09ba797c36b69d605222603c52d3c47075db493a6b",
+      "bytes": 751699,
+      "git_first_commit": "bb23d2f7dd96b761de4cd4c21a3386563a70e2fd",
+      "git_first_commit_date_utc": "2026-12-14T19:33:21Z",
+      "git_first_commit_date_jst": "2026-12-15T04:33:21+09:00",
+      "audit_started_jst": "2026-12-15T04:32:03+09:00",
+      "audit_recorded_jst": "2026-12-15T04:33:16.446+09:00",
+      "http_original_download_timestamp_jst": null
+    },
+    "official_regional_price_pdf": {
+      "url": "https://www.stat.go.jp/data/kouri/kouzou/pdf/g_2014.pdf",
+      "path": "data/raw/research/x01-5/stat_kouri_structural_2014_summary.pdf",
+      "sha256": "6c81dab3f3e37ec11a1d2c3625e1f2eec38ccbc47becb23b776381ac34f5f809",
+      "bytes": 816216,
+      "git_first_commit": "72573d76ba3c458281b68956b9431cbeaf382158",
+      "git_first_commit_date_utc": "2026-12-14T20:03:02Z",
+      "git_first_commit_date_jst": "2026-12-15T05:03:02+09:00",
+      "audit_started_jst": "2026-12-15T05:01:39+09:00",
+      "audit_recorded_jst": "2026-12-15T05:02:57.071+09:00",
+      "http_original_download_timestamp_jst": null
+    }
+  },
+  "evidence": {
+    "git_history_method": "GET /repos/{owner}/{repo}/commits?path=...&sha=research/acquisition-qa-r142 followed by fetch_commit. Both initial commits include raw PDF and corresponding audit in same commit.",
+    "original_sha256_independent_readback": "data/audits/CHATGPT_X01_5_2014_INCOME_ORIGINAL_BYTES_AND_47_REPLAY_BOUNDED_SOURCE_20261215.json",
+    "author_pdf_57_value_prior_audit": "data/audits/DOT-AUD-20261215-182_X01_5_YOSHIKAWA_KAWACHI_INCOME.json",
+    "government_formula_47_replay": "data/audits/DOT-AUD-20261215-184_X01_5_2014_GOVERNMENT_INPUT_REPLAY_47.json",
+    "jpsre_v20": {
+      "checked_at_jst": "2026-12-15T08:15:55.121+09:00",
+      "download_status": "AVAILABLE",
+      "pdf_parser": "DISABLED",
+      "saved_file_url_lookup_index_coverage_complete": false,
+      "saved_file_url_lookup_items": 0
+    },
+    "source_originals_re_downloaded": 0,
+    "government_e_stat_http_original_independently_byte_verified": false
+  },
+  "qa_rule": {
+    "reference": "management/QA_STANDARD_20261214.md",
+    "s_requirements": "Primary source URL/version, actual retrieval JST, original bytes archived and SHA256 readback, source keys and values, independent source cell verification, bounded source content",
+    "rule_8": "Reuse validated original SHA and shared evidence; no redundant downloads",
+    "preservation": "Do not replace actual HTTP acquisition event with inferred timestamp from audit or Git commit time."
+  },
+  "finding": {
+    "new_verified_evidence": "Two first-archive Git commit hashes and immutable commit timestamps, 2026-12-15T04:33:21+09:00 and 2026-12-15T05:03:02+09:00. Both commits include original bytes and original audit JSON.",
+    "exact_http_timestamp_recovered": false,
+    "why": "Audit session time bounds and Git storage commit times prove storage by given times but not the actual upstream HTTP response time.",
+    "s_pass_decision": "HOLD_UNCHANGED",
+    "source_scope": "47 prefecture 2014 price-adjusted mean annual household incomes in Yoshikawa & Kawachi (2021) eTable 2, plus five eTable 3 income intervals",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "formal_count_from_ledger": {
+      "s_pass": 92,
+      "s_hold": 17
+    },
+    "risk_of_false_pass": "Promoting on inferred HTTP time violates evidence standard; all other source analyses remain inherited from prior auditors."
+  },
+  "next": "Inspect original transfer audit logs, archive provenance and immutable source collection metadata for actual retrievedAtJST. If exact HTTP timestamp is not recorded, do not invent it. Avoid revalidating 47 already verified numeric values or re-downloading matching originals."
+}
