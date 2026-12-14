@@ -1,0 +1,62 @@
+{
+  "recorded_at_jst": "2026-12-15T08:33:31.921+09:00",
+  "item_id": "X01-5",
+  "task": "Implement a candidate owner-authenticated read-only original HTTP response body path for the existing statistical collection",
+  "jpsre": {
+    "source_repository": "0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+    "base_branch": "codex/v20-storage-verified-20261214",
+    "candidate_branch": "chatgpt/x01-5-stat-original-readback-20261215",
+    "pull_request": 62,
+    "pull_request_url": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/62",
+    "issue": 61,
+    "head_commit": "ef485ab07de207c011c20bcd1e252f5463a3456b601b4674f5734aba7482acf3",
+    "changed_files": [
+      "api/mcp-v20.mjs",
+      "lib/v20-stat-worker.mjs",
+      "test/v20-stat-oauth.test.mjs",
+      "test/v20-stat-worker.test.mjs"
+    ],
+    "test_status": "SYNTAX_ONLY_PASS_4_OF_4; NATIVE_NODE_TEST_NOT_RUN",
+    "ci_run": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/49420334771",
+    "ci_failure_stage": "pre-step; steps=null",
+    "pr_state": "DRAFT_NOT_MERGED",
+    "deployment": "NOT_DEPLOYED",
+    "flag": "JPSRE_V20_STAT_ORIGINAL_TRANSFER_ENABLED=1 required to advertise",
+    "capability": "completed owner-authenticated statistical job -> immutable checkpoint archive receipt -> stat-api-page original response body bytes -> base64 chunks with byte count/whole SHA/chunk SHA",
+    "source_download_count": 0
+  },
+  "existing_job": {
+    "job_id": "4279dcccc578ac982d61c0d02d1b065f8ae1074fc5d8eb048dedd4325ab609f8",
+    "statsDataId": "0003121607",
+    "last_verified_state": "COMPLETE",
+    "pages": 1,
+    "observations": 47,
+    "archived_page_sha256": "0b6bc7ea7f92875ed5dba145327821c42b0df815f042b2d0d43bdb02c1b66798",
+    "historical_http_byte_presence": "NOT_EXAMINED_IN_PRODUCTION_AFTER_PATCH",
+    "historical_request_timestamp": "UNKNOWN",
+    "historical_exact_request_url": "UNKNOWN"
+  },
+  "qa": {
+    "item_source": "S-HOLD",
+    "overall_s_pass": 92,
+    "overall_s_hold": 17,
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "new_s_pass": 0
+  },
+  "remaining_acceptance": [
+    "Run Node 22 targeted tests for stat worker/OAuth",
+    "Protected OAuth preview with wrong owner and malformed requests",
+    "Run new readback tool against existing production saved job with no refetch",
+    "Independently hash full concatenated chunks and compare SHA256",
+    "If raw missing, mark HISTORIC_ORIGINAL_UNAVAILABLE; do not reconstruct old body",
+    "Recover independently evidenced historical acquisition time if possible; do not infer from current queries",
+    "Validate author 2021 source vintage separately"
+  ],
+  "references": [
+    "data/audits/CHATGPT_X01_5_EXISTING_COLLECTION_CAPABILITY_BOUNDARY_20261215.json",
+    "management/POLICY.md",
+    "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/61"
+  ]
+}
