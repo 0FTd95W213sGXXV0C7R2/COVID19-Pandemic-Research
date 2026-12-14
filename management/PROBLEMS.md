@@ -1191,3 +1191,7 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 - **独立診断**：外部のHTTP GETは200、35,298バイト、SHA-256が2026-12-08登録候補と完全一致。資料の主張・改訂履歴は公式ページの本文に照合済み。外部ブラウザ同時セッション上限により原本全バイトのGitHub保存への転送・読戻しは未完了。
 - **現時点**：原本バイト永続保存の確認がないためB03-1のS=HOLD維持。個別公式URLに限定した認可経路又は確実な外部原本保存を検討し、保存された35,298バイトの独立SHA/読戻し一致を経て判定。広域ホスト許可や別版へのすり替えは禁止。[監査](../data/audits/CHATGPT_B03_1_ORIGINAL_SHA_RECHECK_20261214.json)。
 - **Consensus利用枠**：関連論文検索は `needs more than included usage` で実行不可。検索結果の引用・認定なし。一方、[医療倫理コレクション](https://consensus.app/library/30289098/)に2026-12-14T23:34:46+09:00で記録し、実在検証済み原著DOI 10.11153/jaccn.18.0_81を登録。未検証のConsensus結果を補完生成しない。
+
+### 2026-12-14T23:37:03.305+09:00／T03・D04・C02-4：保存済みXLSの独立BIFF解析ブロック
+- 研究ChatGPT実査。保存済み2017年1月の原本SHA `722703b1d9fec01584d3183cfb90e1b3ff2052adbc6dc3ab5e2ba6acfe73302c`、来歴SHA `1596fe371bb3e4da2feb78f6a45f737b6bbd91ad57ae9e84c4c02d9ee90c30da`。OLE/BIFF構造を確認、再取得0。チャンク読出しは offset=0 / bytes=4096 のメタデータとSHAのみ応答し、独立受取バイト不在。`parse_official_excel` は `PARSER_UNAVAILABLE / PARSER_STARTUP_FAILED / LOCAL_LANDLOCK / LAUNCHER_MISSING`、再試行不可で起動障害を再現。原本破損ではない。
+- 優先P0／状態BLOCKED（本番XLS隔離起動または原本バイト転送の代替経路待ち）。既存[T03](#t03jpsre原本取得保存の障害診断p0dot)および[JPSRE Issue #52](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/52)と紐付け、別の新規障害IDは作成しない。解除条件は保存済み同一SHAを受取側独立検証し、保護付きBIFF解析で2017年12か月×4セルの座標・意味・版を照合、監査読戻し。代替は独立BIFF解析、同じ失敗の反復はしない。影響：2017年48セル未照合、2018年48セルも別途版別のまま未照合。[最新監査](../data/audits/CHATGPT_C02_4_2017_BIFF_LAUNCHER_REVALIDATION_20261214.json)。正式QA変更なし。
