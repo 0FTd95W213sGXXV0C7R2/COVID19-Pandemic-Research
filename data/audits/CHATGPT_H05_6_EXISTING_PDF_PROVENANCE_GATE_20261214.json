@@ -1,0 +1,66 @@
+{
+  "id": "CHATGPT_H05_6_EXISTING_PDF_PROVENANCE_GATE_20261214",
+  "recorded_at_jst": "2026-12-14T21:27:00+09:00",
+  "item": "H05-6",
+  "title": "小児定期予防接種率",
+  "operator": "ChatGPT parallel research; avoid H01-2/H01-12/C02-15/C02-4/C07-9 and ongoing acquisition",
+  "qa_standard": "management/QA_STANDARD_20261214.md",
+  "checks": {
+    "source_url": "https://www.mhlw.go.jp/bunya/kenkou/kekkaku-kansenshou21/dl/250929-01.pdf",
+    "publisher": "厚生労働省",
+    "source_document": "令和6年度までの第1期麻しん風しん接種状況表 (2020～2024年度列が記録に存在)",
+    "earlier_github_checkpoint": "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+    "checkpoint_retrieved_at_jst": "2026-12-12T00:18:36.598257+09:00",
+    "checkpoint_http_status": "200",
+    "checkpoint_bytes": 397205,
+    "checkpoint_sha256": "12e4baa1f22af57c4dd1df54d0b5ccb897f57b7dcfe9b19540d91aed471b1933",
+    "checkpoint_archive_path": "data/raw/research/issue20-followup/H05-6.pdf",
+    "jpsre_v20_provenance": {
+      "found": true,
+      "archive_retrieved_at_jst": "2026-12-08T16:57:38.672+09:00",
+      "archive_original_sha256": "12e4baa1f22af57c4dd1df54d0b5ccb897f57b7dcfe9b19540d91aed471b1933",
+      "archive_provenance_sha256": "2faaa9eba74e220f19588ac481a899b871100c96f544bea8505cfe486f4ffa8a",
+      "archive_bytes": 397205,
+      "archive_format": "pdf",
+      "archive_pages": 2,
+      "archive_state": "SAVED",
+      "readback_verification_state": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+      "revision_status": "UNKNOWN",
+      "job_id": "ec95c8db1d4173f963212b39589f6cfeed887ceb5cc376828f9a94d7f0b8ee81",
+      "index_lookup_offset": 64,
+      "index_scan_complete": false
+    },
+    "consistency": {
+      "sha256_match": true,
+      "bytes_match": true,
+      "official_url_match": true,
+      "distinct_archives_same_original_hash": true
+    },
+    "scope": {
+      "bounded": "2020～2024年度 第1期全国の麻しん・風しん率（PDF既存引用に限る）",
+      "registered_item_scope": "麻しん・風しん公式接種率24セル",
+      "not_checked": "24セルの全値、独立セル照合、第2期原本、全国以外の自治体別、2025年度、他の定期接種、原本リビジョン差分"
+    },
+    "operation": {
+      "new_official_downloads": 0,
+      "new_analysis": 0,
+      "repeated_hash_check": 0,
+      "original_replacement": 0
+    }
+  },
+  "decision": {
+    "source_qa": "HOLD",
+    "source_reason": "原本保存・同一SHAの保存来歴が確認されたが、24セル独立原値照合・全対象原本及び版定義のSゲートは今回未実施。部分的な保存確認を項目S-PASSに昇格しない。",
+    "coverage_qa": "PARTIAL_ACQUISITION",
+    "integration_qa": "NOT_ASSESSED",
+    "analysis_qa": "NOT_AUTHORIZED",
+    "legacy_qa": "HOLD",
+    "new_qa_pass_count_change": 0
+  },
+  "next_nonduplicate_step": "第2期の保存索引・原本SHA読戻しを先に検索した後、保管済み第1期・第2期の実引用24セル（年度×期×麻しん/風しん）を原表座標付きで転記データと重点照合する。JPSRE PDF parser DISABLED のため原本保存バイトを別の既存PDF解析経路で読み、未取得原本のみ取得。既存第1期PDFと先行SHA確認を繰り返さない。",
+  "limitations": [
+    "保存索引の全件走査ではない。空の初回ページを不存在証明にしない。",
+    "WHOや他研究項目への結果外挿不可。",
+    "固定2026-12-14 QA母数31/109の更新を本調査からは主張しない。"
+  ]
+}
