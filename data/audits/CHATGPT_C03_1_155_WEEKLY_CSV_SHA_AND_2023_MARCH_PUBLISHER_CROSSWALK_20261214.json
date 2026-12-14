@@ -1,0 +1,123 @@
+{
+  "schema": "C03_1_WEEKLY_CSV_VERIFIED_SOURCE_BOUNDARY_V1",
+  "recorded_at_jst": "2026-12-14T23:52:05.162+09:00",
+  "item": "C03-1",
+  "sources": {
+    "saved_csv": {
+      "path": "data/raw/research/original-acquisition-20261213/C03-1-employment_subsidy_week-a3b5d123716d.csv",
+      "official_url": "https://www.mhlw.go.jp/content/employment_subsidy_week.csv",
+      "first_acquired_at_jst": "2026-12-14T00:04:58.401412+09:00",
+      "reported_http_status": 200,
+      "original_bytes": 9778,
+      "original_sha256": "a3b5d123716d392485ace57f67f6e4febb970cc9ffebfd43dd246848f259024a",
+      "github_blob_sha": "bc17d2b2f664c524a7061fa86de3259ffe2e2ac0",
+      "original_sha_independently_recomputed_from_github_utf8_bytes": true,
+      "hash_implementation": "standalone JavaScript SHA-256; abc known vector matched",
+      "reacquired": false
+    },
+    "publisher_html": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/pageL07.html",
+      "publisher": "厚生労働省",
+      "description": "COVID-19 employment adjustment subsidy special measures and emergency employment stability subsidy; 2020-04..2023-03; 2023-03-31 closing row and program breakdown",
+      "is_a_distinct_independent_publication_check": true
+    },
+    "later_pdf": {
+      "url": "https://www.mhlw.go.jp/content/11601000/001169508.pdf",
+      "publisher": "厚生労働省",
+      "published_at": "2023-11-21 meeting material",
+      "scope": "Employment adjustment subsidy only, normal and COVID special, 2020-04..2023-09",
+      "rounded_total_decisions": 6299000,
+      "rounded_total_amount_billion_yen": 59878,
+      "not_same_scope_as_combined_csv": true
+    }
+  },
+  "csv_structure": {
+    "weekly_rows": 155,
+    "columns": 7,
+    "table_cells_excluding_header": 1085,
+    "duplicate_publisher_original_downloads": 0,
+    "all_rows_7_columns": true,
+    "record_integrity": {
+      "application_cumulative_equal_previous_plus_week_exact": 155,
+      "decision_cumulative_equal_previous_plus_week_exact": 155,
+      "amount_cumulative_equal_previous_plus_week_exact": 14,
+      "amount_cumulative_nonexact_at_1e_minus8_precision": 141,
+      "amount_cumulative_all_within_0_00002_billion_yen": 155,
+      "max_abs_amount_residual_billion_yen": 0.0000093
+    },
+    "date_label_exception": {
+      "raw_week_label": "5/24~6/5",
+      "status": "CHRONOLOGY_AMBIGUOUS",
+      "explanation": "Overlaps preceding 5/23~5/29 if interpreted literally; actual week start must be checked against authoritative publication before time-series use. Do not silently correct."
+    }
+  },
+  "bounded_official_march_2023_summary": {
+    "source_end": "2023-03-31",
+    "weekly_csv_last_row": {
+      "original_row_number_including_header": 156,
+      "weekly_applications": 21256,
+      "cumulative_applications": 7919233,
+      "weekly_decisions": 17384,
+      "cumulative_decisions": 7882642,
+      "weekly_amount_billion_yen": 40.70248254,
+      "cumulative_amount_billion_yen": 63507.44058
+    },
+    "published_official_rounded_totals": {
+      "all_program_applications": 7919233,
+      "all_program_decisions": 7882642,
+      "all_program_amount_billion_yen": 63507.44,
+      "employment_adjustment_applications": 6141318,
+      "employment_adjustment_decisions": 6115937,
+      "employment_adjustment_amount_billion_yen": 58708.74,
+      "emergency_employment_stability_applications": 1777915,
+      "emergency_employment_stability_decisions": 1766705,
+      "emergency_employment_stability_amount_billion_yen": 4798.7
+    },
+    "source_exact_match_counts": {
+      "applications": 1,
+      "decisions": 1,
+      "monetary_rounded_to_0_01_billion_yen": 1,
+      "component_sum_applications": 1,
+      "component_sum_decisions": 1,
+      "component_sum_amount_rounded": 1
+    },
+    "published_scope_breakdown_equal": true,
+    "formula": "6115937 + 1766705 = 7882642; 58708.74 + 4798.70 = 63507.44; employment-only cumulative is not the combined scheme cumulative",
+    "rounded_display_note": "The publisher HTML displays 2 decimals of 億円 while the raw CSV retains up to 8 decimals."
+  },
+  "jpsre": {
+    "searched_owner_archive_url": "https://www.mhlw.go.jp/content/employment_subsidy_week.csv",
+    "owner_archive_scanned": 371,
+    "matching_owner_archive_files": 0,
+    "indexed_scan_complete": true,
+    "interpretation": "Not in JPSRE owner's verified archive, but already independently SHA-verified in GitHub. Avoid duplicate acquisition.",
+    "preview_attempt": "INVALID_CATALOG_URL",
+    "preview_result": "NOT_USED",
+    "xlsx_parser_related": false
+  },
+  "qa": {
+    "source_status": "PASS",
+    "source_scope": "Only direct quoted 2023-03-31 cumulative applications, decisions and amounts for combined two programs, with exact official split; GitHub-saved original and independent hash. NOT 155 weekly rows independently accepted.",
+    "coverage_status": "PARTIAL_ACQUISITION",
+    "research_scope_gap": [
+      "User research item broader time and definitions than one terminal summary",
+      "155 weekly records internally consistent but not independently audited to A-tier detection design",
+      "One weekly date label apparently overlaps adjacent week",
+      "2023-09 employment-only figures cannot be merged with 2023-03 combined source without scheme and version crosswalk",
+      "No region/industry or denominator coverage established"
+    ],
+    "integration_status": "NOT_ASSESSED",
+    "analysis_status": "NOT_AUTHORIZED",
+    "legacy_seven_condition": "HOLD",
+    "promote_one_bounded_source_item": true,
+    "notes": "PASS only for exactly verified terminal cumulative source coordinates. Do not infer the original combined 155-row time series is all accepted. Existing QA history unmodified."
+  },
+  "related_records": [
+    "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
+    "management/QA_STANDARD_20261214.md"
+  ],
+  "sources_rechecked": [
+    "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/pageL07.html",
+    "https://www.mhlw.go.jp/content/11601000/001169508.pdf"
+  ]
+}
