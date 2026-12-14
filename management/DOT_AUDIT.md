@@ -1422,3 +1422,9 @@
 ### 2026-12-14T15:32:22.000+09:00／DOT-AUD-20261214-166・T01 保存済みCSVの本番受取側SHA-256を確認（この1件）
 - 稼働配備 `dpl_6QPwUgxTigcwosSFCvMCXZrfWAYH`。対象はe-Stat公式CSV 000040208842の保存原本1件。目的全数1/1・2,001/2,001バイト（100%）、不一致・判定不能0。既知の修復記録 `7f5dda9e…` は所有者台帳でrev8、COMPLETED・索引REGISTERED。チャンクのMCPテキストから受け取った実バイトをDot側でSHA-256再計算し、配信ハッシュ・DOT163の独立公式取得ハッシュに一致。新規公式取得・再修復・本番設定変更なし。
 - [受取バイトと独立検証](../data/audits/DOT-AUD-20261214-166_JPSRE_OWNED_ORIGINAL_INDEPENDENT_SHA256.json)（証拠SHA-256 `ac3e5ddc7ce838b9af766eab685e1c00badbe33cbafe8c387cb1b6e83bfa3307`）。[#45の後続報告](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/45#issuecomment-7689716824)による内部枠変更後の限定受入であり、15:20時点の残り913 Bは当時の記録。現在の月間利用量は今回未計測。別来歴 `5af83f65…` は未完、32,768 B事例・統計API原応答の読戻し・他の保存停止は別。#45を閉じない。研究HOLD・採用不変。次回は新しい対象の具体的な未検証条件が出た場合のみ再開し、この2,001 Bは再読出し不要。
+
+
+### 2026-12-14T16:02:27+09:00／DOT-AUD-20261214-167・T03/T04 取得失敗3件を既存の公式原本で代替
+- 15:57の失敗7件のうち、既存原本が同定できた3件を目的全数照合（N=k=3、100%、障害全体の3/7）。最新公式配布バイトと固定GitHubの実バイトは3/3完全一致、不一致・判定不能0。C04-9の確報リンク係数は[JPSREで404だった同じ公式URL](https://www.stat.go.jp/data/mbss/zuhyou/link_202501k.xlsx)が通常GETで200。C03-13の令和5年度全国集計は[厚労省現行目録](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000092189.html)の `001465170.pdf` が保存済み。旧 `001465097.pdf` の再試行は不要。
+- E00-13の公式ZIPは保存済みと同一、CRC検査も合格。ただし中身は展開約105 MBのNDJSON 1本で、JPSREの形式拒否原因は未確定。上限・認証は変更しない。別経路再取得で確認に使っただけで、3原本の二重保存・JPSRE再試行は0。
+- [SHA-256・固定原本パス・判定](../data/audits/DOT-AUD-20261214-167_EXISTING_ORIGINALS_REUSE_AFTER_JPSRE_FAILURES.json)（証拠SHA-256 `5e32371e7e0ed721a96bf526f66b7ca819b4c85051fc3af5d458593d70148803`）。この3件は保存済みとして再取得せず、未確認4件を別に扱う。研究HOLD・正式採用不変。

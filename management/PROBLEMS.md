@@ -1033,3 +1033,10 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 - 国立がん研究センター病院報告2022/2023 PDFは `OFFICIAL_PATH_NOT_APPROVED`（ネットワーク試行0）。別の許可済みNCC全国がん統計XLS 2016～2023は取得・保存・読み戻し成功したが、病院報告とは別資料であり置換しない。
 - 文科省PDF追加候補はHTTP200、受信2,213,743 B、`PDF_ENCRYPTED_UNSUPPORTED` のため保存拒否。厚労省・統計局一部旧配布URLはHTTP404。安全性・出典・版の検証を省略して取り込まない。JPSRE本体保存は別の11原本で成功しており、保存基盤の全面障害と混同しない。
 - [実試験・原因分類（JST）](../data/audits/RESEARCH_JPSRE_V20_URL_ORDER_ACQUISITION_BATCH3_20261214_1600.json)。研究QAのPASS20／HOLD89維持。
+
+
+
+### 2026-12-14T16:02:27+09:00／DOT-AUD-20261214-167・T03/T04 取得失敗3件を既存の公式原本で代替
+- 15:57の失敗7件のうち、既存原本が同定できた3件を目的全数照合（N=k=3、100%、障害全体の3/7）。最新公式配布バイトと固定GitHubの実バイトは3/3完全一致、不一致・判定不能0。C04-9の確報リンク係数は[JPSREで404だった同じ公式URL](https://www.stat.go.jp/data/mbss/zuhyou/link_202501k.xlsx)が通常GETで200。C03-13の令和5年度全国集計は[厚労省現行目録](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000092189.html)の `001465170.pdf` が保存済み。旧 `001465097.pdf` の再試行は不要。
+- E00-13の公式ZIPは保存済みと同一、CRC検査も合格。ただし中身は展開約105 MBのNDJSON 1本で、JPSREの形式拒否原因は未確定。上限・認証は変更しない。別経路再取得で確認に使っただけで、3原本の二重保存・JPSRE再試行は0。
+- [SHA-256・固定原本パス・判定](../data/audits/DOT-AUD-20261214-167_EXISTING_ORIGINALS_REUSE_AFTER_JPSRE_FAILURES.json)（証拠SHA-256 `5e32371e7e0ed721a96bf526f66b7ca819b4c85051fc3af5d458593d70148803`）。この3件は保存済みとして再取得せず、未確認4件を別に扱う。研究HOLD・正式採用不変。
