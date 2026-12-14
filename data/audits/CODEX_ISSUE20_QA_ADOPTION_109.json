@@ -4686,7 +4686,8 @@
       "evidence": [
         "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
         "data/audits/CODEX_ISSUE20_A01_1_FDMA_COHORT_COLUMN_CORRECTION.json",
-        "data/audits/CHATGPT_A01_1_FDMA_52HQ_WEEKLY_SOURCE_STORAGE_GATE_20261214.json"
+        "data/audits/CHATGPT_A01_1_FDMA_52HQ_WEEKLY_SOURCE_STORAGE_GATE_20261214.json",
+        "data/audits/CHATGPT_A01_1_GITHUB_ARCHIVED_XLSX_SHA256_INDEPENDENT_READBACK_20261214.json"
       ],
       "source_urls": [
         "https://www.fdma.go.jp/disaster/coronavirus/items/coronavirus_data.xlsx"
@@ -4707,7 +4708,7 @@
           }
         }
       ],
-      "remaining": "保存原本4シート834完全週の印字合計と52本部列の整合、原表空欄1件を確認。JPSRE現所有者原本読戻しは未成立。SHA・公式原表直接照合、対象本部・時点版の確認が必要。S HOLD、C PARTIAL、I/A未許可。",
+      "remaining": "GitHub公式原本の独立SHA検証済（286,999B）。JPSRE現所有者原本読戻しは未保存、52消防本部・週次定義と原表独立標本検査が必要。秋田市1空欄は補完禁止。S HOLD、C PARTIAL、I/A未許可。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
@@ -4779,16 +4780,17 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T21:43:28.435+09:00",
-        "audit_reference": "data/audits/CHATGPT_A01_1_FDMA_52HQ_WEEKLY_SOURCE_STORAGE_GATE_20261214.json",
+        "reviewed_at_jst": "2026-12-14T21:46:40.342+09:00",
+        "audit_reference": "data/audits/CHATGPT_A01_1_GITHUB_ARCHIVED_XLSX_SHA256_INDEPENDENT_READBACK_20261214.json",
         "source": {
           "status": "HOLD",
           "scope": "保存週次系列の起終点のみ確認・全取得範囲未確定HOLD",
-          "reason": "既存GitHub公式XLSX固定原本286,999Bおよび52消防本部×4週次系列の帳票整合監査（計834完全週一致、1件原表空欄）の根拠はあるが、JPSRE v20の現所有者原本索引では原本SHAが全区間検索で未検出、inspect/parseはORIGINAL_UNAVAILABLE。現所有者原本のSHA/来歴読戻し未証明、独立した原値標本・出典版と対象本部の変更履歴も残るため原本S=HOLD。",
+          "reason": "GitHub保存済公式固定XLSXのバイト実読出し・SHA-256独立再計算で286,999Bとbc586c494b32…の記録一致を実証。既往4シート52消防本部43,419数値+原表空欄1、834完全週の印字値照合0差異も維持。ただし現JPSRE所有者原本・来歴読戻しはORIGINAL_UNAVAILABLE、原値独立標本監査、各週の参加本部・公表版定義が未完了のためS HOLD。原本バイトの完全性検証だけではS PASSにしない。",
           "evidence_refs": [
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
             "data/audits/CODEX_ISSUE20_A01_1_FDMA_COHORT_COLUMN_CORRECTION.json",
-            "data/audits/CHATGPT_A01_1_FDMA_52HQ_WEEKLY_SOURCE_STORAGE_GATE_20261214.json"
+            "data/audits/CHATGPT_A01_1_FDMA_52HQ_WEEKLY_SOURCE_STORAGE_GATE_20261214.json",
+            "data/audits/CHATGPT_A01_1_GITHUB_ARCHIVED_XLSX_SHA256_INDEPENDENT_READBACK_20261214.json"
           ]
         },
         "coverage": {
@@ -4814,7 +4816,8 @@
         "evidenced_registered_paths": 2,
         "evidence_paths_verified": true,
         "evidence_refs": [
-          "data/audits/CHATGPT_A01_1_FDMA_52HQ_WEEKLY_SOURCE_STORAGE_GATE_20261214.json"
+          "data/audits/CHATGPT_A01_1_FDMA_52HQ_WEEKLY_SOURCE_STORAGE_GATE_20261214.json",
+          "data/audits/CHATGPT_A01_1_GITHUB_ARCHIVED_XLSX_SHA256_INDEPENDENT_READBACK_20261214.json"
         ],
         "research_scope_gap": "消防本部の報告対象・参加変更、各週原典公表版、秋田市3/7～3/13の1空欄を未補完。全消防本部/全国47都道府県母集団への外挿禁止。"
       }
