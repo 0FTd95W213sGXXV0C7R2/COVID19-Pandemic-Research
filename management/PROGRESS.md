@@ -1711,3 +1711,8 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 ### 2026-12-14T23:37:03.305+09:00／C02-4：2017年XLSパーサー経路再検査
 - 2017年保存済み12原本は再取得せず、1月保存SHAのOLE/BIFF判定と認証付き原本転送を確認。JPSRE v20 `parse_official_excel` の `PARSER_STARTUP_FAILED / LOCAL_LANDLOCK / LAUNCHER_MISSING` を再現。チャンク読出しはメタデータ・ハッシュのみを返し、この経路から独立セル抽出は未完。[監査](../data/audits/CHATGPT_C02_4_2017_BIFF_LAUNCHER_REVALIDATION_20261214.json)。
 - 当該作業の新規数値一致0。原表照合288/384（原値一致249、既知版差39）、未照合2017年48＋2018年48。既存限定S-PASS、旧七条件HOLD、C部分取得、I未審査、A分析未許可に変更なし。新規正式S-PASS件数への加算なし。関連JPSRE [Issue #52](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/52) の保護付き実環境修正または独立BIFFデコード経路が次工程。原本を再取得しない。
+
+### 2026-12-14T23:36+09:00／X01-19 WDI既存原本の再利用とFY/CY整合性
+- [追補監査](../data/audits/CHATGPT_X01_19_WDI_ARCHIVE_REUSE_FY_CY_COMPATIBILITY_20261214.json)を作成。Dotの公式JSON元バイト2件（GDP 5,239 B・CPI 5,554 B）の保存・SHA256・GitHubバイト照合成功を既存証拠として再利用した。GitHub現在版でblob SHA一致を確認し、JSON合計48観測（24+24）、国別USA/CHN/WLD、2017–2024暦年、重複・非数値0を確認。本作業でHTTPバイトSHAを再計算してはいない。
+- 国内GDPはFY（4月～翌3月）の名目・実質GDP水準、海外WDIはCY（1～12月）の実質GDP前年比%とCPI前年比%。共通年ラベルによる自動結合は不適切。日本CY実質GDP成長率の同版公式系列を別途整備する。
+- X01-19のS国内限定PASS、C PARTIAL、I NOT_ASSESSED、A NOT_AUTHORIZEDを維持。海外48値S正式昇格・分析なし、109項目のS-PASS増分0。並行更新の集計値は上書きしない。
