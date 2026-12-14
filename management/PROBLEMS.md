@@ -1246,3 +1246,11 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 - 本番 `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ`（`9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c`）で既存B02-11原本が **HTML** と認識され、認証付きで全78,547 Bを1チャンクで取得。HTMLを表示せずoctet-streamで受領し、受取側の独立SHA-256が元の保存SHAと一致。原本の外部再取得・上書き・新規配備なし。
 - #58来歴 `bf34788a…` は読戻し合格（索引修復なし）。#57の旧来歴 `0dad7ab9…` は引き続き `FILE_VERIFICATION_UNAVAILABLE`。#58は実原本1件の `READY_FOR_VALIDATION`、#57旧来歴は未解決。研究側の限定S認定とは別でQAは変更しない。
 - [固定配備・認証読戻しの証拠と残件](../data/audits/JPSRE_ISSUE58_DOT_PRODUCTION_HTML_READBACK_20261215.json)。研究側確認前にIssueを閉じない。旧来歴が必要な場合は既存の認可済み記録を照合し、同一原本の再取得は行わない。
+
+
+### T04 / C02-15：埼玉県公式月報のJPSRE v20取得許可ホスト不足（2026-12-15T00:32:35+09:00／研究チャット）
+- 種別：公的自治体公式URLの対応範囲不足、既存T04に追記。ユーザー保有GitHub原本が存在するため、**本件192原本の原値監査自体はGitHub保存原本で継続可能**。JPSRE v20には未取得の元サイトから原本を取り込む能力不足が残る。
+- 再現：`download_official_url`へ埼玉県公式 `https://www.pref.saitama.lg.jp/documents/96675/a201701-01.xls` と `https://www.pref.saitama.lg.jp/documents/263335/a202411-01.xlsx` を指定。両者とも`OFFICIAL_HOST_NOT_APPROVED`、`networkAttempted=false`、HTTP未送信、原本取得0。JPSRE `get_source_capabilities` の`local`源は公式許可ホストに`www.e-stat.go.jp`のみを表示。
+- 別の失敗：`inspect_official_file`と`parse_official_excel`へGitHub上の埼玉2024-11原本SHAを直接指定すると`ORIGINAL_UNAVAILABLE`。GitHub原本とJPSREの所有者別保存索引は別物であり、これを解析器本体の失敗と断定しない。
+- 暫定代替：GitHub保存済み192原本のバイト独立SHA・xls BIFF・xlsx XMLでの独立照合（[本作業スクリプト](../scripts/c02_15_r474_archive_audit_20261215.py)、[監査結果](../data/audits/CHATGPT_C02_20_R474_FULL_192_EXCEL_SOURCE_QA_20261215.json)）。公式再ダウンロード0。JPSRE本番改変・配備なし。
+- 解除条件：適切な許可根拠と公式サイトポリシーを確認し、自治体のホスト対応を追加、元のURLと同一原本SHAの保存・所有者読戻し・本番xlsx/xls解析を安全に受入検証すること。現配備の旧XLS成功を未確認のままPASSにしない。研究項目C02-15のC/I/Aや正式109項目採否には自動反映しない。
