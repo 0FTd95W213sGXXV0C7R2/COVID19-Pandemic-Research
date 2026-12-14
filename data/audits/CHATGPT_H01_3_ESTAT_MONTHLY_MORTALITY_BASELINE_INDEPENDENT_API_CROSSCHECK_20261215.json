@@ -1,0 +1,95 @@
+{
+  "audit_id": "CHATGPT_H01_3_ESTAT_MONTHLY_MORTALITY_BASELINE_INDEPENDENT_API_CROSSCHECK_20261215",
+  "item_id": "H01-3",
+  "recorded_at_jst": "2026-12-15T08:57:45+09:00",
+  "goal": "Verify source observation monthly all-cause deaths supporting excess-mortality investigation; not calculate or validate excess deaths.",
+  "source": {
+    "agency": "厚生労働省",
+    "dataset": "人口動態統計 確定数 死亡 上巻5-4",
+    "stats_data_id": "0003411651",
+    "official_url": "https://www.e-stat.go.jp/dbview?sid=0003411651",
+    "metadata_retrieved_at_jst": "2026-12-15T08:57:29.418+09:00",
+    "official_table_last_updated": "2026-11-30",
+    "metadata_open_date": "2026-11-30",
+    "dimension_tab": {
+      "code": "10100",
+      "label": "死亡数",
+      "unit": "人"
+    },
+    "time_filter": {
+      "from": "2017000000",
+      "to": "2024000000"
+    },
+    "month_codes": "00110..00220",
+    "unknown_code": "00230",
+    "annual_total_code": "00100"
+  },
+  "jpsre": {
+    "version": "v20",
+    "deployment_id": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "job_id": "92cd1e99b6be682368579a5fd4b03b9ba492d99eed86dbac2d6707590c91e5f7",
+    "job_state": "COMPLETE",
+    "pages": 1,
+    "verified_rows": 112,
+    "reported_total": 112,
+    "source_mode": "live",
+    "archived_api_page_sha256": "74d9a60c2c831da19f47ccf3a8816fbe567f7b4dab1885b307339cca67871b50",
+    "api_response_sha_not_official_http_raw_bytes": true,
+    "official_raw_http_body_independently_saved_and_verified": false
+  },
+  "crosscheck": {
+    "existing_transcription_path": "data/curated/public_source_transcriptions/h01_mhlw_eStat_table5_4_2017_2024_monthly_final_96_cells_transcribed_20261203.csv",
+    "existing_csv_git_blob_sha": "852099e8adb6e7cd2d481f614f252d74e12086e1",
+    "matched_monthly_values": 96,
+    "expected_monthly_values": 96,
+    "mismatched_monthly_values": 0,
+    "mismatches": [],
+    "complete_year_month_coordinate_set": true,
+    "annual_sums_checked": 8,
+    "annual_sums_matched": 8,
+    "annual_sum_mismatches": [],
+    "unknown_month_marker_by_year": {
+      "2017": "-",
+      "2018": "-",
+      "2019": "-",
+      "2020": "-",
+      "2021": "-",
+      "2022": "-",
+      "2023": "-",
+      "2024": "-"
+    },
+    "annual_totals": {
+      "2017": 1340567,
+      "2018": 1362470,
+      "2019": 1381093,
+      "2020": 1372755,
+      "2021": 1439856,
+      "2022": 1569050,
+      "2023": 1576016,
+      "2024": 1605378
+    },
+    "independence_note": "Fresh e-Stat API response through JPSRE versus pre-existing third-party-display transcription CSV; not independent official raw HTTP-byte provenance."
+  },
+  "qa": {
+    "new_evidence": "Official 2024-vintage e-Stat monthly 2017-2024 all-cause death observations crosschecked 96/96; annual sums 8/8.",
+    "item_before": "S-HOLD",
+    "item_after": "S-HOLD",
+    "main_reason": "Observational mortality 96-month series is NOT expected-death baseline/excess-death estimates, no same-model regional monthly excess-death estimates validated; upstream HTTP original bytes unverified.",
+    "formal_item_pass_promotions": 0,
+    "aggregate_before": {
+      "source_pass": 92,
+      "source_hold": 17
+    },
+    "aggregate_after": {
+      "source_pass": 92,
+      "source_hold": 17
+    },
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED"
+  },
+  "next_actions": [
+    "Identify excess-death model baseline and consistent monthly/weekly estimates in authentic publisher primary data; preserve source, vintage, acquisition JST, SHA, and readback.",
+    "Keep governmental observed death counts separate from model expected death and excess mortality, and separate models with overlapping periods.",
+    "Verify official HTTP original bytes if claiming source original integrity; do not treat JPSRE API wrapper digest as official HTTP raw original."
+  ]
+}
