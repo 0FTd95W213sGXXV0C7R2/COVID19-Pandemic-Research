@@ -1,0 +1,85 @@
+{
+  "audit_id": "CHATGPT_JPSRE_V20_H01_2_SOURCE_METADATA_GATE_20261214",
+  "recorded_at_jst": "2026-12-14T19:10:00+09:00",
+  "executor": "ChatGPT / connected JPSRE v20 and GitHub",
+  "framework": "management/QA_STANDARD_20261214.md",
+  "scope": "H01-2: 2017-2024, five major causes 02000/09000/10000/18000/20000, all ages, male/female, 47 prefectures, annual and monthly coordinates.",
+  "jpsre": {
+    "tool": "get_metadata",
+    "stats_data_id": "0003412077",
+    "retrieved_at_jst": "2026-12-14T19:09:54.653+09:00",
+    "source": "https://www.e-stat.go.jp/dbview?sid=0003412077",
+    "publisher": "厚生労働省",
+    "survey": "人口動態調査",
+    "table_title": "死亡数，都道府県（特別区－指定都市再掲）・死亡月・死因（死因簡単分類）・性・年齢（５歳階級）別",
+    "public_year_release": "2024",
+    "open_date": "2026-11-30",
+    "metadata_updated_date": "2026-11-30",
+    "axes": {
+      "age_categories": 28,
+      "sex_categories": 3,
+      "cause_categories": 150,
+      "month_categories": 13,
+      "area_categories": 71,
+      "time_categories": 11
+    },
+    "unit": "人",
+    "latest_table_2024_only": "2024 publication metadata cannot itself independently authenticate all historical 2017-2023 file vintages"
+  },
+  "reused_github_evidence": {
+    "r530": "data/audits/R530_H01_2_MAJOR5_SEX_MONTH_2017_2024_FULL_EVIDENCE.json",
+    "r530_sha": "aed04016f3c74c6fc2350356919f3c4f86f09c6d",
+    "r530_summary": {
+      "group_count": 40,
+      "sex_data_rows": 48880,
+      "annual_checks": 3760,
+      "monthly_checks": 3760,
+      "sex_total_checks": 24440,
+      "issues": 0
+    },
+    "original_manifest": "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
+    "original_manifest_sha": "3547b5b1a738628bfc4e261d7864dd84a13e1f13",
+    "original_manifest_H01_2_file_entries": 577,
+    "original_manifest_year_counts": {
+      "2013": 1,
+      "2017": 73,
+      "2018": 70,
+      "2019": 72,
+      "2020": 72,
+      "2021": 72,
+      "2022": 72,
+      "2023": 72,
+      "2024": 73
+    },
+    "manifest_github_readback": "1414 newly committed archival originals, no readback errors (repository manifest claim, not independently rerun this turn)"
+  },
+  "checks": {
+    "fresh_publisher_metadata": "PASS",
+    "observed_r530_source_axes_consistent": "PASS_WITH_YEAR_VINTAGE_CAVEAT",
+    "known_original_receipt_registry": "EXISTS_WITH_YEAR_SCOPE_NOT_FULLY_AUDITED",
+    "jpsre_owner_archive_exact_items": "NOT_CONFIRMED; search_saved_files returned no match in scanned first 64 owner-index entries; full index not exhausted",
+    "historical_original_SHA_direct_check": "NOT_REEXECUTED",
+    "independent_original_cell_value_check": "NOT_EXECUTED_THIS_TURN; R530 checks are largely archived API/annual and arithmetic evidence, do not substitute for direct raw source comparisons",
+    "complete_cause_age_region_year_scope": "NOT_PROVEN"
+  },
+  "qa": {
+    "source_before": "HOLD",
+    "source_after": "HOLD",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "legacy_item_qa": "HOLD"
+  },
+  "limits": [
+    "No source PASS or full study coverage inferred from matching table metadata.",
+    "R530 48,880 records and zero structural/arithmetic issues do not establish independent verification of all 2017-2024 published originals.",
+    "2013 dated manifest line may represent an anomalous provenance entry and must be inspected before treating it as within study coverage.",
+    "Do not silently treat 71 area categories as 71 independent prefectures or sum overlapping designated cities.",
+    "Do not re-download 577 already archived receipt entries without a concrete failed integrity/readback check."
+  ],
+  "next_actions": [
+    "Inspect fixed subset original-source files with existing SHA receipts and independently match required risk-A original values to R530 coordinates.",
+    "For source PASS, document vintage-specific original-byte integrity, publisher definition and finite population sample design or direct-source quotation exceptions.",
+    "Maintain published-scope versus full research scope separately."
+  ]
+}
