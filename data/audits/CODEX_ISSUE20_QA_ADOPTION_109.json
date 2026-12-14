@@ -15538,12 +15538,12 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-15T00:12:59.508+09:00",
-        "audit_reference": "data/audits/CHATGPT_C02_15_AS_ISSUED_79_PDF_237_SOURCE_S_PASS_20261215.json",
+        "reviewed_at_jst": "2026-12-15T00:21:57.602+09:00",
+        "audit_reference": "data/audits/CHATGPT_C02_17_96_PDF_288_AS_ISSUED_BOUNDED_SOURCE_PASS_20261215.json",
         "source": {
           "status": "PASS",
-          "scope": "総務省労働力調査・当時公表月次PDF 2017-01〜2023-07（79か月・79原本）、全国15歳以上男女計の就業者数 全産業/製造業/宿泊業・飲食サービス業、月次各3値、計237値に限る。単位万人。後年改訂e-Stat値と区別。",
-          "reason": "GitHub保存79 PDF原本の全バイトを読み戻し、SHA-256独立再計算79/79、実バイト長79/79、PDFヘッダー79/79一致。R460/R461/R462の独立原表座標監査237/237のキーが一意で、対象全79月×3カテゴリの欠落0。既存改訂APIとの差142/201は公表版の相違として保存。PDFの新規取得・内容再抽出なし。",
+          "scope": "総務省統計局 労働力調査（基本集計）当時公表月次PDF 2017-01〜2024-12（96か月・96原本）、全国15歳以上男女計の就業者数、全産業・製造業・宿泊業／飲食サービス業、月次3値の計288値限定（万人）。後年改訂API、毎月勤労統計とは区別。",
+          "reason": "既存79件はGitHub保存PDF全バイト独立SHA256再計算79/79及びR460/R461/R462による237座標監査済み。追加17件もGitHub原本のBase64全バイト読戻しによるSHA256、バイト長、PDFヘッダーが17/17一致。R466既存独立PDF原値51座標を再利用し、月×3産業分類51/51固有・重複欠落0・出典SHA対応0不一致・単位一致・記録済みAPI同値51/51を再検査。合計96原本、288公表座標に限定したS-PASS。追加17件の公式再取得・PDF原値の再抽出なし。研究全要求範囲へのC合格ではない。",
           "evidence_refs": [
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
             "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST.json",
@@ -15551,14 +15551,17 @@
             "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
             "data/audits/JPSRE_QA_V2_HOLD85_BATCH_TRIAGE_AND_C02_15_PARSE_20261214.json",
             "data/audits/CODEX_C02_15_XLS_REUSE_20261215.json",
-            "data/audits/CHATGPT_C02_15_AS_ISSUED_79_PDF_237_SOURCE_S_PASS_20261215.json"
+            "data/audits/CHATGPT_C02_15_AS_ISSUED_79_PDF_237_SOURCE_S_PASS_20261215.json",
+            "data/audits/R466_C02_15_2023AUG_2024DEC_17_OFFICIAL_MONTHLY_PDF_VINTAGE_QA.json",
+            "data/audits/CHATGPT_C02_17_96_PDF_288_AS_ISSUED_BOUNDED_SOURCE_PASS_20261215.json"
           ],
           "bounded_pass": {
-            "accepted_at_jst": "2026-12-15T00:12:59.508+09:00",
+            "accepted_at_jst": "2026-12-15T00:21:57.602+09:00",
             "primary_official_index": "https://www.stat.go.jp/data/roudou/rireki/gaiyou.html",
-            "source_pdfs": 79,
-            "source_byte_sha_matches": 79,
-            "unique_official_as_issued_cells": 237,
+            "additional_official_archive": "e-Stat results overview original monthly PDFs 2023-08..2024-12",
+            "source_pdfs": 96,
+            "source_byte_sha_matches": 96,
+            "unique_official_as_issued_cells": 288,
             "source_values_by_year": {
               "2017": 36,
               "2018": 36,
@@ -15566,21 +15569,25 @@
               "2020": 36,
               "2021": 36,
               "2022": 36,
-              "2023_Jan_Jul": 21
+              "2023": 36,
+              "2024": 36
             },
             "unit": "10,000 employed persons",
             "geography": "Japan national",
-            "source_vintage": "contemporaneous as-issued PDF series",
+            "source_vintage": "contemporaneous as-issued PDF series, with archived e-Stat PDFs for the final 17 months",
             "important_non_equivalence": "not current rebenchmarked e-Stat database and not establishments' Monthly Labour Survey end-month worker counts",
+            "new_hashes_verified": 17,
+            "existing_hashes_reused": 79,
+            "existing_original_value_audits_reused": 288,
             "full_scope_not_passed": true
           }
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "保存労働力調査e-Stat 2017–2024年月次全国3区分288原値：公式当時PDF96月288/288独立比較（146一致・142版差）。毎月勤労統計の事業所本月末労働者数は保存公式CSVから2017–2024年の月次51,027行抽出・構造照合、地域別情報なし、版・公表対象全範囲未証明。",
-          "reason": "当時版月次PDF 79/96（月2023-08〜2024-12の17か月未収録）および研究計画の地域/業種/規模/就業形態の全範囲が未確認。2017〜2023年7月分の指定原表237値のみSに合格。",
+          "scope": "全国労働力調査の公表当時版2017〜2024年96か月の月次就業者3産業区分はPDF96件・288原値の対象範囲を保存・原典QA確認。これ以外の研究要求（地域・事業所規模・就業形態・性年齢・産業詳細・交差分類）には未取得/未検証の部分がある。毎月勤労統計の事業所雇用者数は別母集団の指標。",
+          "reason": "当時版全国3区分について旧『79/96 PDF』の不足はR466既存17件の再利用と独立SHA256再計算により解消。ただし研究計画の都道府県/産業/規模/就業形態/性年齢等の必要交差範囲と公式非公表例外、定義・調査母集団・改訂管理は全体として未充足。従ってC=PARTIAL_ACQUISITIONを維持。",
           "study_scope_gap": "全国労働力調査2017～2024年96公表当時PDF×3系列288/288独立照合完了（現保存APIと146一致・142版差）。公式長期接続Excel288/288は264一致・24差（すべて2017年）。別母集団の毎月勤労統計全国月次労働者数51,027行原表抽出・SHA/構造検査完了。地域別は埼玉県2017～2024月報96/96公式リンクを独立確認、2024年12月の事業所規模5人以上/30人以上公式原本XLSX2件取得・SHA/Git読戻し成功。ただし埼玉県以外の46都道府県、各月/産業/規模/就業形態/男女年齢の必要交差表と非公表例外、調査母集団/産業分類改訂/原値独立QAが未解決のためC02-15正式HOLD。旧R470/R471地方URLの抽出0件はHTMLパーサー制約であり非公表証明ではない。",
-          "updated_source_scope_note": "Historical assertion that 46 other prefectures lacked local monthly originals was superseded by 96-month MHLW local summary archive. Sampled workbooks have 47 prefectural labels. Detailed prefecture-by-industry-by-employment-type cross-tabs, official version changes and 96-month value audits remain unresolved."
+          "updated_source_scope_note": "Historical assertion that 46 other prefectures lacked local monthly originals was superseded by 96-month MHLW local summary archive. Sampled workbooks have 47 prefectural labels. Detailed prefecture-by-industry-by-employment-type cross-tabs, official version changes and 96-month value audits remain unresolved. 2026-12-15 C02-15-17: 17 as-issued PDFs for 2023-08..2024-12 found in archived R466 and independently rehashed, 17/17. National 96-month, three-industry source scope now complete; no claim for cross-tabulated study scope."
         },
         "integration": {
           "status": "NOT_ASSESSED",
@@ -23063,7 +23070,7 @@
       "HOLD": 89
     },
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
-    "latest_review_at_jst": "2026-12-15T00:20:30.419+09:00",
+    "latest_review_at_jst": "2026-12-15T00:21:57.602+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
     "reviewed_source_HOLD_count": 42,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
@@ -23080,7 +23087,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_P01_18_B02_11_INDEPENDENT_SHA_20261215.json",
+    "latest_decision_audit": "data/audits/CHATGPT_C02_17_96_PDF_288_AS_ISSUED_BOUNDED_SOURCE_PASS_20261215.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -23097,25 +23104,24 @@
       "E00-7",
       "C03-1"
     ],
-    "latest_decision_type": "G01_4_BOUNDED_POLICY_REASON_SOURCE_PASS",
+    "latest_decision_type": "C02_15_EXTEND_ALREADY_SOURCE_PASS_FROM_79PDF_237_TO_96PDF_288",
     "last_bounded_update": {
-      "at_jst": "2026-12-15T00:20:30.419+09:00",
+      "at_jst": "2026-12-15T00:21:57.602+09:00",
       "items": [
-        "P01-18",
-        "B02-11"
+        "C02-15"
       ],
       "source_status": "PASS",
-      "scope": "2023-05-08以降 Q2–Q3",
-      "audit": "data/audits/CHATGPT_P01_18_B02_11_INDEPENDENT_SHA_20261215.json",
+      "scope": "96 archived as-issued PDF months / 288 original national 3-industry source values",
+      "audit": "data/audits/CHATGPT_C02_17_96_PDF_288_AS_ISSUED_BOUNDED_SOURCE_PASS_20261215.json",
       "s_pass": 67,
       "s_hold": 42
     },
     "latest_bounded_source_acceptance": {
       "item": "C02-15",
-      "path": "data/audits/CHATGPT_C02_15_AS_ISSUED_79_PDF_237_SOURCE_S_PASS_20261215.json",
-      "scope": "79 official PDFs / 237 as-issued national employed monthly industry values",
-      "changed": "HOLD->PASS",
-      "count_after": 65,
+      "path": "data/audits/CHATGPT_C02_17_96_PDF_288_AS_ISSUED_BOUNDED_SOURCE_PASS_20261215.json",
+      "scope": "96 as-issued national monthly Labour Force Survey PDFs / 288 original employed-person values",
+      "changed": "PASS_BOUNDARY_EXTENDED; no new item promotion",
+      "count_after": 67,
       "legacy_unchanged": true
     }
   }
