@@ -2542,3 +2542,8 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - Codex報告の32日枠は使用2,999,999,087／3,000,000,000 B、残り913 B（15:18:27 JST）。2,001 B原本の読み戻し・独立SHA-256・来歴・索引の全受入は容量不足でBLOCKED。最早2027-01-06 19:05:56 JSTは追加消費なしの条件付き予測。Issue #45継続OPEN。診断修正の存在と原本受入成功は区別する。
 - 開発側焦点試験15 PASS・1既存フィクスチャ不一致。今回の研究側実行は読み取り専用1件のみで、原本取得・保存・読み戻し・再修復0。正式研究QA・採用・分析への変更0。既存GitHub検証済み原本を再利用し、枠が充足してから1件の全経路受入を行う。
 - [独立本番照合・元報告・試験制約](../data/audits/RESEARCH_JPSRE_V20_POSTPATCH_READONLY_ACCEPTANCE_20261214_1520.json)。
+
+
+### 2026-12-14T15:32:22.000+09:00／DOT-AUD-20261214-166・T01 保存済みCSVの本番受取側SHA-256を確認（この1件）
+- 稼働配備 `dpl_6QPwUgxTigcwosSFCvMCXZrfWAYH`。対象はe-Stat公式CSV 000040208842の保存原本1件。目的全数1/1・2,001/2,001バイト（100%）、不一致・判定不能0。既知の修復記録 `7f5dda9e…` は所有者台帳でrev8、COMPLETED・索引REGISTERED。チャンクのMCPテキストから受け取った実バイトをDot側でSHA-256再計算し、配信ハッシュ・DOT163の独立公式取得ハッシュに一致。新規公式取得・再修復・本番設定変更なし。
+- [受取バイトと独立検証](../data/audits/DOT-AUD-20261214-166_JPSRE_OWNED_ORIGINAL_INDEPENDENT_SHA256.json)（証拠SHA-256 `ac3e5ddc7ce838b9af766eab685e1c00badbe33cbafe8c387cb1b6e83bfa3307`）。[#45の後続報告](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/45#issuecomment-7689716824)による内部枠変更後の限定受入であり、15:20時点の残り913 Bは当時の記録。現在の月間利用量は今回未計測。別来歴 `5af83f65…` は未完、32,768 B事例・統計API原応答の読戻し・他の保存停止は別。#45を閉じない。研究HOLD・採用不変。次回は新しい対象の具体的な未検証条件が出た場合のみ再開し、この2,001 Bは再読出し不要。

@@ -1417,3 +1417,8 @@
 ### 2026-12-14T14:00:26.704+09:00／DOT-AUD-20261214-163・JPSRE v20 CSVプレビューの本番接続を確認
 - [JPSRE Issue #49](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/49)の `preview_official_csv` はDotの既存認証接続に表示され、本番で1回成功。e-Stat表25のCP932 CSV（2,001バイト・14行×34列）の独立HTTP取得から再計算したSHA-256、総行数、返却先頭2行の68セルが全件一致。アーカイブ不使用、意味QA・研究採用はHOLD。配備・権限・接続設定変更なし。
 - [検証証拠](../data/audits/DOT-AUD-20261214-163_JPSRE_V20_CSV_PREVIEW_LIVE_ACCEPTANCE.json)（監査SHA-256 `275ed12a12870c30580ef38e11133d64574e8d9b278e9c8dc13c3bbd16c1013a`）。Dotの本番受入は確認済み。問題が起きた別ChatGPTセッションでの表示・呼出しは未検証のためIssueは閉じない。永続保存失敗と元API応答の所有者読戻しは別件。
+
+
+### 2026-12-14T15:32:22.000+09:00／DOT-AUD-20261214-166・T01 保存済みCSVの本番受取側SHA-256を確認（この1件）
+- 稼働配備 `dpl_6QPwUgxTigcwosSFCvMCXZrfWAYH`。対象はe-Stat公式CSV 000040208842の保存原本1件。目的全数1/1・2,001/2,001バイト（100%）、不一致・判定不能0。既知の修復記録 `7f5dda9e…` は所有者台帳でrev8、COMPLETED・索引REGISTERED。チャンクのMCPテキストから受け取った実バイトをDot側でSHA-256再計算し、配信ハッシュ・DOT163の独立公式取得ハッシュに一致。新規公式取得・再修復・本番設定変更なし。
+- [受取バイトと独立検証](../data/audits/DOT-AUD-20261214-166_JPSRE_OWNED_ORIGINAL_INDEPENDENT_SHA256.json)（証拠SHA-256 `ac3e5ddc7ce838b9af766eab685e1c00badbe33cbafe8c387cb1b6e83bfa3307`）。[#45の後続報告](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/45#issuecomment-7689716824)による内部枠変更後の限定受入であり、15:20時点の残り913 Bは当時の記録。現在の月間利用量は今回未計測。別来歴 `5af83f65…` は未完、32,768 B事例・統計API原応答の読戻し・他の保存停止は別。#45を閉じない。研究HOLD・採用不変。次回は新しい対象の具体的な未検証条件が出た場合のみ再開し、この2,001 Bは再読出し不要。
