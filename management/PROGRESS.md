@@ -2340,3 +2340,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 既存[第三者表示からの転記CSV](../data/curated/public_source_transcriptions/h01_mhlw_eStat_table5_4_2017_2024_monthly_final_96_cells_transcribed_20261203.csv)と公式APIの年×月96座標全件が**96/96一致、不一致0**。月12件の合計と同表の年計が**8/8一致**。年計2017～2024順に1,340,567 / 1,362,470 / 1,381,093 / 1,372,755 / 1,439,856 / 1,569,050 / 1,576,016 / 1,605,378。新規JPSRE原典バイト認証SHAは未検証（保存APIページのSHAのみ）。
 - [一次API原値照合監査JSON](../data/audits/CHATGPT_H01_3_ESTAT_MONTHLY_MORTALITY_BASELINE_INDEPENDENT_API_CROSSCHECK_20261215.json)をcommit `645512ff263988757e684e21856a3b336d0b5059` で保存し全文読み戻し一致。別モデルの超過死亡（期待死亡と観測死亡の差）を月次96セルの観測死亡と混同しない。H01-3 **S-HOLD維持**、新規項目PASS0、S-PASS92/HOLD17維持、I未評価、分析未認可。H02-3のPMC補足PDFはJPSREが`OFFICIAL_HOST_NOT_APPROVED`で通信前拒否、再試行なし。
 - 次の解消条件：実際の超過死亡の同一モデル・同一基準線の月/週系列の出版社原本・原バイトSHA・版・時間粒度の検証。政府観測死亡の確定値と推計を明示的に別系列とする。原本HTTPバイトの認証なしにSOURCE完全PASSへ昇格しない。
+
+
+### 2026-12-15 08:59:43 JST／C01-7 版差・尼崎市公式資料照合
+[監査](../data/audits/CHATGPT_C01_7_PUBLISHED_VERSION_CITY_CROSSCHECK_20261215.json)：出版社公表版と旧版の推定値差、6.1節9/19か月表記、結論の旧版相当値を記録。市公式資料Fig.3で公表版の主推定値を確認。原本SHA未検証、S-HOLD維持。新規分析なし。
