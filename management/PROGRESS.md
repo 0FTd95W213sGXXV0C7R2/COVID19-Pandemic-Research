@@ -2189,3 +2189,7 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - [監査JSON](../data/audits/CHATGPT_X01_5_JPSRE_SAVED_API_PAGE_VS_OWNER_ORIGINAL_INDEX_20261215.json)をGitHub保存・読戻し。JPSRE v20の既存ジョブ `4279dcccc578ac982d61c0d02d1b065f8ae1074fc5d8eb048dedd4325ab609f8` は今も `COMPLETE`（1頁47件・47県指定軸すべて完了、ページSHA `0b6bc7ea7f92875ed5dba145327821c42b0df815f042b2d0d43bdb02c1b66798`）。元の47/47一致の既監査を再利用、再取得・再演算0。
 - 所有者原本索引 `search_saved_files` で `jobId` と `originalSha256` をそれぞれ独立検索。offset 0,32,…,384（13区間）を走査し、**2条件とも索引走査完遂、該当0件**。これは別系統の永続統計取得ジョブが失われたことの根拠ではなく、検索対象の `REGISTERED_OWNER_ORIGINALS_ONLY` に該当原本レコードが登録されていない範囲の結果。JPSREのAPIページSHAは本物の公式HTTP原バイトを独立再計算した証拠ではない。
 - 障害区別：統計取得ジョブCOMPLETEと原本認証転送・実HTTP取得JST/原バイトSHAの独立照合は別。APIジョブに対する原HTTP原バイト＋取得時刻の読み戻し経路が現ツールから確認できず、独立元応答バイトS=HOLDを継続。正式S92/HOLD17、C部分取得・I未評価・A未許可を維持。新規原本取得0。再開はジョブIDでraw HTTP bytes/provenance認証転送が利用可能かJPSRE開発側で確認し、実バイトで受入検証する。基礎値を再取得・再照合しない。
+
+
+### 2026-12-15T08:26:18.854+09:00／X01-5 出版社原著推定値再照合
+[監査](../data/audits/CHATGPT_X01_5_PUBLISHER_MODEL2_RECHECK_20261215.json)：Model 2所得五分位10推定欄を出版社本文・PDFで確認。補足資料・原本バイナリ未保存、S-HOLD。
