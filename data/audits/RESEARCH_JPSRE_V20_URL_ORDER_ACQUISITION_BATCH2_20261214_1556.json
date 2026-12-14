@@ -1,0 +1,71 @@
+{
+  "auditId": "RESEARCH_JPSRE_V20_URL_ORDER_ACQUISITION_BATCH2_20261214_1556",
+  "recordedAtJST": "2026-12-14T15:56:50.139+09:00",
+  "previousAudit": "data/audits/RESEARCH_JPSRE_V20_URL_ORDER_ACQUISITION_BATCH1_20261214_1555.json",
+  "successful": [
+    {
+      "item_id": "E00-13",
+      "url": "https://www.mhlw.go.jp/content/nenreikaikyubetsu-vaccination_data.xlsx",
+      "fileName": "nenreikaikyubetsu-vaccination_data.xlsx",
+      "bytes": 89697,
+      "originalSha256": "d5f0cc64daa21208f4ca987f71e2b76cd3025ce8154e04139dd9c2aed6dd6203",
+      "provenanceSha256": "818a04adc94c8003517942737b92ac4d242f98149e908b9d9601b9eee4bd2202",
+      "recoveryId": "8e09c5e7be0d027b1e61947927e35d6badd38aa1d53cd39eafa16caca4b4b8f7",
+      "completedAtJST": "2026-12-14T15:56:37.084+09:00",
+      "originalSaved": true,
+      "durableReadbackVerified": true,
+      "indexState": "REGISTERED",
+      "qualityState": "HOLD"
+    }
+  ],
+  "failures": [
+    {
+      "item_ids": [
+        "C03-13"
+      ],
+      "url": "https://www.mhlw.go.jp/content/001465097.pdf",
+      "errorCode": "HTTP_ERROR",
+      "httpStatus": 404,
+      "originalSaved": false,
+      "checkedAtJST": "2026-12-14T15:56:17.103+09:00"
+    },
+    {
+      "item_ids": [
+        "NEW-SUPPLY-01"
+      ],
+      "url": "https://www.mhlw.go.jp/content/10200000/000723783.pdf",
+      "errorCode": "RESPONSE_TOO_LARGE",
+      "httpStatus": 200,
+      "expectedBytes": 47951219,
+      "limitBytes": 16000000,
+      "originalSaved": false,
+      "checkedAtJST": "2026-12-14T15:56:18.718+09:00"
+    },
+    {
+      "item_ids": [
+        "C04-9"
+      ],
+      "url": "https://www.stat.go.jp/data/mbss/zuhyou/link_202501k.xlsx",
+      "errorCode": "HTTP_ERROR",
+      "httpStatus": 404,
+      "originalSaved": false,
+      "checkedAtJST": "2026-12-14T15:56:40.144+09:00"
+    }
+  ],
+  "cumulative": {
+    "completedOriginals": 10,
+    "bytes": 622123,
+    "distinctIds": [
+      "X01-19",
+      "A05-2",
+      "C01-12",
+      "H03-1",
+      "C05-8",
+      "E00-13"
+    ],
+    "attemptedBlockedURLs": 7,
+    "formalQA": "PASS20_HOLD89_UNCHANGED",
+    "analysis": "NOT_RUN"
+  },
+  "nextSteps": "Do not re-fetch already archived C02-15 2017 monthly PDF originals (R467); use source-specific alternatives for stale URLs, encrypted PDF, invalid ZIP and >16MB file. Continue queued work with existing original reuse and minimal scoped verification."
+}
