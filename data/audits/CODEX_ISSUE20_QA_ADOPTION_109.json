@@ -22137,7 +22137,8 @@
             "data/audits/CHATGPT_X01_19_GDP_2017_2024_16_XLSX_API_BOUND_S_PASS_20261214.json",
             "data/audits/CHATGPT_X01_19_GDP_20260608_VS_20240130_VINTAGE_16_20261214.json",
             "data/audits/CHATGPT_X01_19_JAPAN_CY_REAL_GDP_8_ORIGINAL_QA_20261214.json",
-            "data/audits/CHATGPT_X01_19_WDI_48_ORIGINAL_ACCEPTANCE_AND_GDP_DEFINITION_20261214.json"
+            "data/audits/CHATGPT_X01_19_WDI_48_ORIGINAL_ACCEPTANCE_AND_GDP_DEFINITION_20261214.json",
+            "data/audits/CHATGPT_X01_19_CY_GDP_DESCRIPTIVE_COMPATIBILITY_I_QA_20261214.json"
           ],
           "passed_at_jst": "2026-12-14T22:56:41.483+09:00",
           "last_additional_evidence_at_jst": "2026-12-14T23:46+09:00",
@@ -22291,9 +22292,21 @@
           }
         },
         "integration": {
-          "status": "NOT_ASSESSED",
-          "named_use": null,
-          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment. Candidate Japan CY 8 GDP growth values and foreign WDI CY 24 values have matched year labels but no formal cross-source definition/vintage eligibility assessment. WDI foreign 48 values source S now accepted, but Japan GDP 2026-12-08 vs WDI 2026-11-11 differ in release vintage, rounding and data construction; no named covariate integration approved."
+          "status": "PASS_BOUNDED_NAMED_USE",
+          "named_use": "CY2017–2024 real GDP annual growth, Japan/USA/CHN/WLD, descriptive source-to-source contextual comparison with explicit non-synchronous release vintages; no statistical modelling or causal joins",
+          "reason": "Japanese Cabinet Office 2026-12-08 real calendar-year GDP growth 8/8 and WDI GDP real annual growth USA/CHN/WLD 24/24 cover exactly 2017–2024 CY, same annual percent unit, 32 unique source-verified values. Different vintages/precision, national methods and WLD composite aggregate explicitly flagged. This pass only enables documented descriptive context; all causal/quarterly/fiscal joins remain unassessed and A not authorized.",
+          "global_integration_status": "NOT_ASSESSED_FOR_RESEARCH_INFERENCE",
+          "evidence_refs": [
+            "data/audits/CHATGPT_X01_19_CY_GDP_DESCRIPTIVE_COMPATIBILITY_I_QA_20261214.json"
+          ],
+          "reviewed_at_jst": "2026-12-14T23:48+09:00",
+          "limits": [
+            "NOT_FOR_CAUSAL_OR_INFERENTIAL_INTEGRATION",
+            "NOT_FOR_FY_CY_JOIN",
+            "NOT_SYNCHRONIZED_VINTAGES",
+            "WLD_NOT_INDEPENDENT_COUNTRY",
+            "CPI_WLD_MEDIAN_SEPARATE"
+          ]
         },
         "analysis": {
           "status": "NOT_AUTHORIZED"
