@@ -2517,3 +2517,8 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 ### 2026-12-14T14:00:26.704+09:00／DOT-AUD-20261214-163・JPSRE v20 CSVプレビューの本番接続を確認
 - [JPSRE Issue #49](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/49)の `preview_official_csv` はDotの既存認証接続に表示され、本番で1回成功。e-Stat表25のCP932 CSV（2,001バイト・14行×34列）の独立HTTP取得から再計算したSHA-256、総行数、返却先頭2行の68セルが全件一致。アーカイブ不使用、意味QA・研究採用はHOLD。配備・権限・接続設定変更なし。
 - [検証証拠](../data/audits/DOT-AUD-20261214-163_JPSRE_V20_CSV_PREVIEW_LIVE_ACCEPTANCE.json)（監査SHA-256 `275ed12a12870c30580ef38e11133d64574e8d9b278e9c8dc13c3bbd16c1013a`）。Dotの本番受入は確認済み。問題が起きた別ChatGPTセッションでの表示・呼出しは未検証のためIssueは閉じない。永続保存失敗と元API応答の所有者読戻しは別件。
+
+
+### 2026-12-14T14:30:46.174+09:00／DOT-AUD-20261214-164・T01 原本読み戻し枠の切り分け（BLOCKED）
+- [JPSRE #45](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/45)の1事例では、オブジェクトPOSTは成功しサイズも一致したが、32日ローリング枠の当時残り913 Bに対し32,768 Bの読み戻しが必要で、原バイトSHA-256は未確認。[固定障害証拠](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/528ce4b2aa75245e601df41f69d8c5a5b2679afbe1155887ac640fbd85e4fe99/research-worker/PRODUCTION_EGRESS_ROOT_CAUSE_AND_V2_ACCEPTANCE_20261214.json)。Dotは稼働コミットの固定ソースが既にv2 RPCを使うことを確認。設定あり表示を復旧とみなさず、他の `save_failed` へ原因を一般化しない。
+- [運用記録](../data/audits/DOT-AUD-20261214-164_JPSRE_ARCHIVE_BUDGET_TRIAGE.json)（SHA-256 `8501cd6733fa857b46d7541bba3a19f74255b2acd81ff55b0346d84bef5f2cb8`）。既存原本の再利用を優先し、短いCSV確認はアーカイブを使わない経路で継続。既存の32,768 Bを読める余力を読み取り専用で確認するまで再試行しない。枠・権限変更なし。[#49](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/49)は別会話でも表示・呼出し確認済みだが、その試験URLは404。Dotの成功はDOT163、元会話は未確認。研究HOLD維持。

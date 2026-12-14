@@ -1,0 +1,54 @@
+{
+  "id": "DOT-AUD-20261214-164",
+  "recorded_jst": "2026-12-14T14:30:46.174+09:00",
+  "source_head": "05986fede5ac1366de255e09f7f212f8500166ef",
+  "issue45": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/45",
+  "pinned_owner_incident_evidence": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/528ce4b2aa75245e601df41f69d8c5a5b2679afbe1155887ac640fbd85e4fe99/research-worker/PRODUCTION_EGRESS_ROOT_CAUSE_AND_V2_ACCEPTANCE_20261214.json",
+  "incident_resource": "e-Stat 000000090249",
+  "incident_limit": "Issue #45の公式ファイル保存事例1件のみ。過去の統計収集ジョブのsave_failedに同じ原因を帰属しない。",
+  "incident_observed_in_owner_evidence": {
+    "object_post_http": 200,
+    "metadata_matches": true,
+    "storage_get_logged": false,
+    "readback_verified": false,
+    "reservation_bytes_available_reported": 913,
+    "object_bytes": 32768,
+    "rolling_limit": 3000000000,
+    "window_days": 32
+  },
+  "dot_independent_check": {
+    "checked_jst": "2026-12-14T14:30:16.928+09:00",
+    "deployment": {
+      "deploymentId": "dpl_2gEB6VbSnmDbhZLCAqKQn4g39XLq",
+      "commitSha": "0967090aa9036ee378c771260e7104e98c6800daff4dba8a0ce3adc2d6242195",
+      "version": "v20"
+    },
+    "archive_capability": {
+      "status": "CONFIGURED",
+      "configured": true,
+      "executionRoute": "OWNER_ARCHIVE",
+      "lastSuccessfulProbe": null,
+      "lastErrorCode": null,
+      "evidenceFreshness": "UNBOUND",
+      "retryable": null
+    },
+    "code": {
+      "path": "lib/v20-archive-config.mjs",
+      "sha": "897f5996c01c21e99c5f9a9dce7d77682a815cf679a289b29a623a12d9f88331",
+      "v2": true
+    },
+    "meaning": "CONFIGUREDは設定があることのみ。実転送成功、現在の残枠、月間請求量は示さない。最新版の固定ソースに既にv2 RPCがある。"
+  },
+  "retry": {
+    "status": "BLOCKED",
+    "condition": "所有者の読み取り専用確認で既存オブジェクト32,768 B分の予約余力を確認後、同じリカバリから再開。原典の再取得、再保存、上限増加や迂回、予約消費の試し打ちはしない。成功は受取側SHA-256一致でのみ判定。",
+    "conditional_recovery_projection_jst": "2027-01-06 19:05:56 JST (Issue #45の無追加予約想定。今回の再計測ではない。)",
+    "interim": "既存GitHub原本を再利用。未取得の公的CSVは公式HTTPSによる取得・独立SHA-256、短い候補確認だけならCSVプレビュー。永続保存と区別。"
+  },
+  "issue49": {
+    "url": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/49",
+    "status": "READY_FOR_VALIDATION",
+    "later_comment": "別の監査会話でも表示と実呼出しは確認されたが、404の公式URLを用いたのでCSV解析成功ではない。DotではDOT163の有効URLで成功。元の問題発生セッションの成功確認はなし。"
+  },
+  "changes": "read-only; production, storage, quota, credentials and research QA unchanged"
+}
