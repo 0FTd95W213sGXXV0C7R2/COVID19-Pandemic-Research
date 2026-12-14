@@ -9495,7 +9495,8 @@
         }
       ],
       "evidence": [
-        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CHATGPT_QA_V2_H03_1_ELEMENTARY_VISION_312_SOURCE_REUSE_20261214.json"
       ],
       "source_urls": [
         "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409506&fileKind=0"
@@ -9516,7 +9517,7 @@
           }
         }
       ],
-      "remaining": "学年別・地域別、検査標本分母、公表年度間の検査時期差。",
+      "remaining": "全国・小学校区分2017–2024年312原値S=PASS限定。調査母集団・学年・地域・2020–2023調査例外をC=HOLD_UNVERIFIEDで継続。I未審査、A未許可。",
       "owner": "Codex取得・QA候補",
       "adoption_candidate": "ON_HOLD",
       "formal_adoption": "NOT_ADOPTED",
@@ -9587,21 +9588,24 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-14T21:40:34.094+09:00",
+        "audit_reference": "data/audits/CHATGPT_QA_V2_H03_1_ELEMENTARY_VISION_312_SOURCE_REUSE_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "小学生データ保存範囲312セル確認済・原典定義HOLD",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "文科省e-Stat固定公表XLSXの小学校区分・2017～2024年度・全国×3性別×13視力原欄312掲載百分率に限定（学年・県別は含まない）",
+          "reason": "JPSRE保存原本SHA256/所有者来歴の実認証読戻し成功、GitHub保存転記312キーに重複なし、各年8×3性別×13欄が312/312収録。旧Codexの乱数シード事前指定・非復元164セルと原XLSXの直接照合164/164一致（D=4、検出確率95.04%）。新規パーサー呼出しは内部エラーであり成功証拠には使わない。完全全セル独立照合ではない。",
           "evidence_refs": [
-            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+            "data/audits/CODEX_ISSUE20_H03_1_UPDATED_WORKBOOK_SAMPLE_PLAN.json",
+            "data/metadata/h03/h03_mext_2017_2024_vision_original_cells_20261201.csv",
+            "data/audits/CHATGPT_QA_V2_H03_1_ELEMENTARY_VISION_312_SOURCE_REUSE_20261214.json"
           ]
         },
         "coverage": {
           "status": "HOLD_UNVERIFIED",
-          "scope": "小学生データ保存範囲312セル確認済・原典定義HOLD",
-          "reason": "Historical register has an unresolved source-meaning, version, target-population, or time/geography coverage question; insufficient publisher metadata to classify missing scope as legitimately nonpublished.",
-          "study_scope_gap": "学年別・地域別、検査標本分母、公表年度間の検査時期差。"
+          "scope": "2017～2024年度・全国小学校区分男女計/男女別視力率312公開セルのS検査済み。研究要求と公表軸の学年・地域・調査実施例外は未照合。",
+          "reason": "S値一致だけでは要求された学年別・都道府県別の提供可否、視力測定対象と非対象の分母や2020–2023年度の調査実施条件を確定できない。",
+          "study_scope_gap": "学年別・地域別、検査標本分母、2020～2023年度の調査期間・学校健診実施例外、年度間原本版差。未公表をゼロ補完しない。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
@@ -9618,7 +9622,23 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 1,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "research_scope_gap": "学年別・地域別、検査標本分母、2020～2023年度の調査期間・学校健診実施例外、年度間原本版差。未公表をゼロ補完しない。",
+        "evidence_refs": [
+          "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+          "data/audits/CODEX_ISSUE20_H03_1_UPDATED_WORKBOOK_SAMPLE_PLAN.json",
+          "data/metadata/h03/h03_mext_2017_2024_vision_original_cells_20261201.csv",
+          "data/audits/CHATGPT_QA_V2_H03_1_ELEMENTARY_VISION_312_SOURCE_REUSE_20261214.json"
+        ],
+        "source_versions": [
+          {
+            "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409506&fileKind=0",
+            "sha256": "d9c4f95134f7db4e290653956feedefb085c561a2b32909aa256adc58e961684",
+            "source_fixed_scope": "2017–2024 national elementary school source-sheet rows",
+            "retrieved_at_jst": "2026-12-08T17:40:49.929+09:00",
+            "revision_status": "UNKNOWN"
+          }
+        ]
       }
     },
     {
@@ -22430,17 +22450,17 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 33,
+    "reviewed_source_PASS_count": 34,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
       "PASS": 20,
       "HOLD": 89
     },
-    "note": "C03-6 FY2024 monthly Table10 original 1560/1560 previously independently checked; JPSRE original/provenance readback verified after current-index provenance key lookup. New S PASS33/HOLD76; C PARTIAL, I NOT_ASSESSED, A NOT_AUTHORIZED, old 7-condition QA20/89 unchanged. XLSX_XML_FORBIDDEN parser issue remains independent technical HOLD.",
-    "latest_review_at_jst": "2026-12-14T21:31:44.947+09:00",
+    "note": "H03-1 original XLSX source-scoped 312/312 machine-checked columns and 164/164 precommitted independent original-cell sample; owner JPSRE original+provenance SHA verified. S 34/109 PASS, HOLD75. C HOLD_UNVERIFIED, I NOT_ASSESSED, A NOT_AUTHORIZED, old seven-condition 20/89 unchanged. Current JPSRE Excel parser internal error remains unaccepted.",
+    "latest_review_at_jst": "2026-12-14T21:40:34.094+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 76,
+    "reviewed_source_HOLD_count": 75,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -22455,7 +22475,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_QA_V2_C03_6_FY2024_MONTHLY_1560_SOURCE_REUSE_20261214.json",
+    "latest_decision_audit": "data/audits/CHATGPT_QA_V2_H03_1_ELEMENTARY_VISION_312_SOURCE_REUSE_20261214.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -22465,8 +22485,9 @@
       "A02-14",
       "H01-2",
       "H05-6",
-      "C03-6"
+      "C03-6",
+      "H03-1"
     ],
-    "latest_decision_type": "C03_6_FY2024_MONTHLY_130_GROUPS_1560_SOURCE_PASS"
+    "latest_decision_type": "H03_1_ELEMENTARY_2017_2024_NATIONAL_312_ORIGINAL_SOURCE_SAMPLE_164_PASS"
   }
 }
