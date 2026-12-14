@@ -1184,3 +1184,10 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 - 継続問題`X01-19-WDI-HOST-01`のうち、**世界CPI2022＝米国CPI2022を異常と疑った統計意味ゲートは解消**。World Bank WDI指標`FP.CPI.TOTL.ZG`の[公式Metadata Glossary](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/FP.CPI.TOTL.ZG/~/~/~/home)は`Aggregation method: Median`（算術平均・GDP重み平均ではない）と明記。[公式ヘルプ](https://datahelpdesk.worldbank.org/knowledgebase/articles/198549-what-methods-are-used-to-calculate-aggregates-for)も国・地域の値の中央値及び欠測許容条件を説明。
 - 世界銀行公式WDI APIの2022年全地域CPI266レコードと国・地域メタ296レコードを再取得。国・地域メタで`region.value != Aggregates`の**217**を対象、数値観測**179**、明示欠測**38**。昇順第90位の米国のCPI成長率`8.00279982052121`が**中央値・公式WLD値・米国値の三者完全一致**（直前トーゴ7.96757361617945、直後マダガスカル8.16059031991844）。演算手順・全266API観測・全296分類メタ・179順位・38欠測を[再現監査JSON](../data/audits/CHATGPT_X01_19_WDI_2022_WORLD_CPI_MEDIAN_179_SOURCE_REPRO_20261214.json)に保存、commit `064c64c346313f37ecec1dde7b1bc47b5a7f4ad6`。
 - **問題状態を分離**：`WDI_MEDIAN_SEMANTICS_2022=RESOLVED`、ただし`WDI_UPSTREAM_RAW_BYTE_OWNED_ARCHIVE=HOLD`のまま。JPSRE v20所有者索引は対象元URLで全368件まで検索して未登録・原本SHA未確認。JPSREのAPI許可外ホスト`api.worldbank.org`について本番の全域許可・配備は行っていない。Firecrawl`formats=[file]`もJSON形式を拒否（非PDF/Office形式のため）、通常ローカルHTTP取得はDNS不達。**ソースそのものの元HTTPバイト取得・独立ハッシュ・所有者保存は未実施**。今後同じ中央値を再照合せず、残る原本バイトと暦年/年度接合などに集中する。
+
+
+### 2026-12-14T23:35:51+09:00／JPSRE-B03-1-20261214-01：未許可大学ドメインの原本保存とConsensus検索枠
+- **対象**：B03-1 トリアージ指針。JPSRE v20 `download_official_url` は `https://square.umin.ac.jp/biomedicalethics/activities/ventilator_allocation.html` を `OFFICIAL_HOST_NOT_APPROVED` として通信前拒否。既存原本SHA `d31c4f72be8ef03018306e64f537f31d430636a9739f8d7824e326c39f1d9708` の所有者索引を検索完遂して一致登録なし。
+- **独立診断**：外部のHTTP GETは200、35,298バイト、SHA-256が2026-12-08登録候補と完全一致。資料の主張・改訂履歴は公式ページの本文に照合済み。外部ブラウザ同時セッション上限により原本全バイトのGitHub保存への転送・読戻しは未完了。
+- **現時点**：原本バイト永続保存の確認がないためB03-1のS=HOLD維持。個別公式URLに限定した認可経路又は確実な外部原本保存を検討し、保存された35,298バイトの独立SHA/読戻し一致を経て判定。広域ホスト許可や別版へのすり替えは禁止。[監査](../data/audits/CHATGPT_B03_1_ORIGINAL_SHA_RECHECK_20261214.json)。
+- **Consensus利用枠**：関連論文検索は `needs more than included usage` で実行不可。検索結果の引用・認定なし。一方、[医療倫理コレクション](https://consensus.app/library/30289098/)に2026-12-14T23:34:46+09:00で記録し、実在検証済み原著DOI 10.11153/jaccn.18.0_81を登録。未検証のConsensus結果を補完生成しない。
