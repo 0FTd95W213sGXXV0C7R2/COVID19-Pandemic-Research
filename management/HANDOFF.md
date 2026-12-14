@@ -3287,3 +3287,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - [新監査](../data/audits/CHATGPT_P03_FUKUMOTO_ENDO_INDEPENDENT_IDENTIFICATION_REVIEW_20261215.json)：commit `3addbf9c2c458b66af8dae8812840f6083544dae`、GitHub読み戻し一致。進捗記録 commit `790a3ff9a3cb7e1535ce85d2589a821d89ee2380`（読み戻し済）。原本バイトとSHA、原図の全効果推定実数の独立確認は未実施。JPSRE v20のPMC/Natureホスト不許可は維持し、再試行なし。
 - **判定**：P03のS=HOLD、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。109項目S-PASS=81/109は今回増減なし。正式採用・新規統計分析なし。
 - **次回**：公式原著版の許可経路による原バイト保存・SHA-256・読み戻し、FukumotoのATC/CI固定2時点の原値検証、Endo最新版の原本版固定。これを満たした範囲のみ新QA再評価。
+
+
+## 2026-12-15T00:56:38.394+09:00（研究ChatGPT／P03-9 解除後効果持続期間の直接性判定）
+- 現正式QAの新S-PASS=81/109、P03は0/9。GitHub原著PMC7429510（緊急事態宣言中Rc=0.36、95%CI 0.34–0.39）とPMC8101538（東京/大阪の宣言中Rと解除後シナリオ）を再検証。両者に基づく**観測された解除後政策効果持続期間の直接推定**は未確認。保存された原著本文には政策効果の消失日を示す十分な証拠がない。
+- JPSRE v20：登録原本P03検索32走査一致0、索引探索未完、PMC非許可ホストで追加取得せず。Consensus検索はusage limitでBLOCKED、新規文献0。アップグレード・自動再試行なし。
+- [P03-9監査](../data/audits/CHATGPT_P03_9_POST_LIFTING_EFFECT_VS_SCENARIO_GATES_20261215.json) commit `c50a41fa2f9b1624122750a2d6706eae3ce58120`、GitHub読戻し確認。正式QA更新なし：S=HOLD、C=HOLD_UNVERIFIED、I=NOT_ASSESSED、A=NOT_AUTHORIZED。原文で効果寿命が未確認のため架空の値・PASS認定なし。
+- **次回**：政策解除のイベントスタディ／因果効果の減衰を直接測定した研究を取得（Consensus枠復旧後または既存出典から）、介入・解除日・比較群・追跡窓・推定値・区間を原著で照合。固定版原本バイトをSHA・GitHub読戻し後に限定S再認定する。P03-10の仮想介入強度シナリオとは混同しない。
