@@ -1292,3 +1292,8 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 - 公式e-Stat `https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040502189&fileKind=0` 2024年第36表 `36.xlsx`、34,836バイト、SHA-256 `a224f0acbfc72894b43cb578972e63a581502bd05c5c3cc54812377bcfffa7b5`。JPSRE v20に所有者保管・完全読み戻し、GitHub [XLSX](../data/raw/research/x01_13_diabetes_2024/36.xlsx)にも同一原本を保存しGitHub側独立SHA再計算一致。
 - 本番 `parse_official_excel` は `XLSX_XML_FORBIDDEN / PROCESSING_INSTRUCTION_ARGUMENT / CUSTOM_XML_ITEM`。ZIP内の `customXml/item2.xml` を保存原本から直接抽出（219B、SHA256 `5efcaf9ad70d9c29f406ee438f8f428b021a881d2c5afff0e53b00b1f67ae51e`）し、引数なし `<?mso-contentType?>` を直接確認。既存 [JPSRE Issue #40](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/40)と同種の公式OOXML部品。新規研究取得分での再現だが、同一パーサ修正の受入・本番運用は未実施。
 - [X01-13取得・QA台帳](../data/audits/CHATGPT_X01_13_2019_DIABETES_300_XLSX_API_BOUNDED_S_PASS_20261215.json)を参照。**2019年のみ300/300原値照合により限定S=PASS**、2024年は原本保存・ハッシュがPASSでも数値原値照合・全ブックパーサがHOLD。XMLのDTD/外部参照・zip-bomb・PI・ZIP経路等の拒否保護を弱めない。実原本同一SHAでのパーサ修正受入と悪性フィクスチャ負試験合格まで保留。
+
+
+### 2026-12-15T02:00:53.292+09:00／JPSRE #40・PR #60：別のe-Stat正式原本をNode 22で確認
+- X01-13「2024年国民健康・栄養調査」第36表（34,836 B、固定GitHub blob・SHA-256一致）を再利用。Node 22.24.0の同じ隔離環境でワーカーだけ交換し、現行ワーカーの`CUSTOM_XML_ITEM`拒否と、PR候補での同一原本SHA・1シート3,483セル出力を確認。厚労省毎勤XLSXとは別の公式原本での追加互換性証拠。
+- [固定ソース・実行ログ](../data/audits/JPSRE_PR60_DOT_ESTAT_2024_X01_13_NODE22_20261215.json)。状態TESTING。数値の再照合・原本再取得・CI再実行・本番配備なし。既存の必須安全試験と保護環境受入はまだ必要。X01-13の2019年限定S判定を2024年に拡張しない。

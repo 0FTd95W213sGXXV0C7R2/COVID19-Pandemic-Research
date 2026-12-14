@@ -1,0 +1,40 @@
+{
+  "started_jst": "2026-12-15T01:59:24.171+09:00",
+  "recorded_jst": "2026-12-15T02:00:53.292+09:00",
+  "issue": 40,
+  "pr": 60,
+  "status": "TESTING_LOCAL_NODE22_COMPATIBILITY",
+  "item": "X01-13",
+  "source": {
+    "path": "data/raw/research/x01_13_diabetes_2024/36.xlsx",
+    "commit": "6e24864537c12ca2410236867bde0ce824e7ddf0",
+    "git_blob": "ab5dc2227e089f4372ad442ce8034ee448820307",
+    "sha256": "a224f0acbfc72894b43cb578972e63a581502bd05c5c3cc54812377bcfffa7b5",
+    "bytes": 34836
+  },
+  "fixed_deployment": {
+    "deploymentId": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "commitSha": "9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c",
+    "version": "v20"
+  },
+  "head": "31f7a3136515ab50093b9650a9bf09ff228f9f30470d90e74b54c1f6b7dfa972",
+  "baseline_worker_blob": "2814eb4f2261ff237ec4c4a0c7234c6df4490ad7ff96989f0fd654df8520c995",
+  "verified_candidate_blobs": {
+    "lib/v20-xlsx-worker.mjs": "a8b4a8b3a9108756f83744d04ed8a56a306b595e24ea4ff83cc43f1368503a61",
+    "lib/v20-xlsx-parser.mjs": "c8542766a2bcda1802467ca9ec71e8dcaba2704681198ae71a81ae9f1575b0fa",
+    "lib/v20-official-container.mjs": "281515176b2a9022f8f9bbe18ea3fc4b9c60fd871e9b1b9c2a7c7528b7b3f12f",
+    "lib/v20-parser-worker-client.mjs": "0cb499daf260fb15a383f306dcf3deb92f95c6daeb9a6441519a2b8f7ed5ebc0",
+    "lib/v20-csv-legacy-integrity.mjs": "09ed7acba55612d85b0307b4c7ffa4f6152ccc4937153369d33a7445545301c3",
+    "lib/file-format.mjs": "6e22da389335fb1482d3d3ea86519148e89afb5af470587d803f033438499441",
+    "lib/v20-csv-records.mjs": "fc05b5ab6d2c2adfccd41f769b7fc1f675bfc0c26ed0782f154b62c0e2e4bf5d",
+    "lib/v20-csv-legacy-loader.mjs": "6fc01500878c49ad0328241052b5badf4f9da3e6184fa4f8844ec0441a6a6094",
+    "lib/v20-csv-strict-legacy.mjs": "cfc07bdc3eb966f53014805897a27b90e5cf838aeadc673e8f89436fe1798287",
+    "package.json": "7cc88e39f4a1b8b8f0058bd1cea485aa0625f33f0c0a37b22735b54a891e16a8",
+    "package-lock.json": "cec04c0b4a4d8e029e3eb2d035a8fe8e0cbd1cd6fe4d268dbe35291e12df536b"
+  },
+  "comparison": "Run the normal, unmodified archived publisher workbook in isolated Node 22.24.0 workers. All candidate modules and pinned dependencies held constant, changing only XLSX worker (published production worker versus PR worker). No complete runtime-equivalence claim.",
+  "test_result": "v22.24.0\nBASE\n(node:42) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n{\"status\":\"REJECTED\",\"reason\":\"XLSX_XML_FORBIDDEN\",\"xml\":{\"reason\":\"PROCESSING_INSTRUCTION_ARGUMENT\",\"partCategory\":\"CUSTOM_XML_ITEM\"}}\nCANDIDATE\n(node:2) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.\n(Use `node --trace-warnings ...` to show where the warning was created)\n{\"status\":\"ACCEPTED\",\"sourceSha\":\"a224f0acbfc72894b43cb578972e63a581502bd05c5c3cc54812377bcfffa7b5\",\"cellCount\":3483,\"sheets\":[{\"name\":\"36\",\"cells\":3483}],\"stage\":\"SERIALIZE\"}\n",
+  "prior_reference": "data/audits/JPSRE_PR60_DOT_MHLW_202411_ARCHIVED_ORIGINAL_LOCAL_WORKER_20261215.json",
+  "limits": "Checks manifest identity and structure for a second official XLSX only. Not additional source-level numerical audit or security regression certification. No source download, CI rerun, preview, production or QA changes. 2019 bounded S PASS not applied to 2024.",
+  "next": "Retain existing safety controls and release HOLD until required security regression and authenticated protected runtime acceptance are verified. If supported, reuse existing parsed manifests for research; do not repeat this Node 22 smoke without a substantive patch or input change."
+}
