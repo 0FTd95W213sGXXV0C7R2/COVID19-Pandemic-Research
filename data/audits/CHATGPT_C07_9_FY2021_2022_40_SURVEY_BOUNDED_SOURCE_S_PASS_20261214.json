@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "recorded_at_jst": "2026-12-14T23:58:00+09:00",
+  "item": "C07-9",
+  "decision": "SOURCE_QA_BOUNDED_PASS",
+  "scope": {
+    "source": "Sports Agency public survey PDFs FY2021 and FY2022 only",
+    "year_question_groups": [
+      {
+        "fiscal_year": 2021,
+        "question": "Q16",
+        "sex": "total",
+        "reasons": 8,
+        "base_n": 8704
+      },
+      {
+        "fiscal_year": 2021,
+        "question": "Q30",
+        "sex": "total",
+        "reasons": 8,
+        "base_n": 17097
+      },
+      {
+        "fiscal_year": 2022,
+        "question": "Q29",
+        "sex": "total/male/female",
+        "reasons": 8,
+        "base_n_by_sex": {
+          "total": 34148,
+          "male": 17085,
+          "female": 17047
+        }
+      }
+    ],
+    "observations": 40,
+    "unit": "published response percentage, multiple response",
+    "not_in_scope": [
+      "cultural participation",
+      "opportunity availability rather than survey barriers",
+      "other sports questions and years",
+      "regional panels",
+      "causal effects",
+      "comparisons across incompatible questions or different respondent bases"
+    ]
+  },
+  "originals": [
+    {
+      "url": "https://www.mext.go.jp/sports/content/20220310-spt_kensport01-000020487_5.pdf",
+      "path": "data/audits/c07_originals_20261208/sport_2021.pdf",
+      "bytes": 1316463,
+      "sha256": "7470c017086c9677904344c34d876f2926f5141d441a37f66c68139edbef5518",
+      "existing_retrieval_record": "data/audits/C07_9_ACCESS_BARRIERS_IMAGE_AUDIT_20261208.json",
+      "retrieval_jst": "2026-12-08T08:34:11.591+09:00",
+      "git_blob_sha": "527b57be30034efd614ffee4e666ab6427f305ca"
+    },
+    {
+      "url": "https://www.mext.go.jp/sports/content/20230324-spt_kensport02-000028561_1.pdf",
+      "path": "data/raw/research/issue20-priority-five/c07-22.pdf",
+      "bytes": 985853,
+      "sha256": "7054c911ff55d8546d077602012e9bbfdf90f2f9e2af818a09012bedf2f96789",
+      "retrieval_jst": "2026-12-12T08:49:35.942+09:00",
+      "git_blob_sha": "d1120b59d3f86424eb4c6d9c439f56515fffa875"
+    }
+  ],
+  "verification": {
+    "archived_pdf_headers_and_bytes_rechecked": "both PDF 1.7 header and archived payload byte counts matched previously registered original sizes; current turn did not independently recompute original SHA256",
+    "prior_original_sha_and_readback": "reused prior archived source hash/readback checks",
+    "candidate_path": "audit_staging/C07-9/session101_sports_barriers_candidate.json",
+    "candidate_blob_sha": "0af44e70f88dc7b67155216f89649275ddff043f",
+    "independent_pdf_coordinate_audit_path": "data/audits/CODEX_PRIORITY5_C07_9_SOURCE_COMPARISON.json",
+    "independent_audit_blob_sha": "aa042db981d2db7f0534bcda71b8762b14546178",
+    "prior_independent_pdf_engines": "PyMuPDF against pdftotext coordinates",
+    "candidate_rows": 40,
+    "independent_rows": 40,
+    "keys_unique": 40,
+    "matching_key_and_numeric": 40,
+    "mismatched": 0,
+    "missing": 0,
+    "extra": 0,
+    "by_group": {
+      "FY2021 Q16": 8,
+      "FY2021 Q30": 8,
+      "FY2022 Q29": 24
+    },
+    "new_source_downloads": 0,
+    "new_pdf_cell_extractions": 0,
+    "prior_evidence_reused": true
+  },
+  "qa": {
+    "S": "PASS_BOUNDED_FY2021_FY2022_SURVEY_40_PERCENTAGES",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "legacy_seven_conditions": "HOLD_UNCHANGED",
+    "formal_adoption": "NOT_ADOPTED",
+    "pass_item_increment": 1
+  },
+  "limitations": [
+    "2021 Q16 and Q30 differ in question and denominator; 2022 Q29 differs in survey respondent base and text; not comparable changes",
+    "2021 8+8 and 2022 24 are observational survey shares, not proof policy caused loss of opportunity",
+    "The 2021 Q30 no-facility response duplicates an already audited percentage; do not add to a count of independent observations",
+    "Any unknown values, additional survey series, culture and other required research scope remain outside the 40-row certification",
+    "This decision reuses archived SHA evidence and prior independent PDF audit; not a new SHA-256 computation or new 40-cell source extraction"
+  ],
+  "prior_head": "006455a361071b3aa48a2e713162fe9843119a65",
+  "source_refs": [
+    "audit_staging/C07-9/session101_sports_barriers_candidate.json",
+    "data/audits/CODEX_PRIORITY5_C07_9_SOURCE_COMPARISON.json",
+    "data/audits/C07_9_ACCESS_BARRIERS_IMAGE_AUDIT_20261208.json",
+    "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json"
+  ],
+  "next": "Only newly missing published source coordinates and culture/other sports study scope; do not reacquire the two archived PDFs without version change."
+}
