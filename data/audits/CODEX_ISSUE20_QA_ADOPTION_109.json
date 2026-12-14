@@ -14255,20 +14255,35 @@
         "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（指標範囲限定）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "2024年度 文科省・e-Stat 『不登校児童生徒数』第4-15-1表、都道府県別（国公私立一括）の47都道府県・全国、学校段階小学校・中学校・小中計の人数と在籍1000人当たり率：48地域×6列＝288公表数値、学校年度2024固定、XLSX原本SHA 71ede59d...、JPSRE所有者保存・来歴認証読戻し、独立MEXT PDF照合全数288/288一致に限定。高校・他年度・学年・設置者内訳は非対象。",
+          "reason": "Official e-Stat fileKind 0 statInfId 000040366363 r6-4-15-1.xlsx (17,494 bytes, original SHA-256 71ede59de3b33fb2b5204cec2b81040e6d4a7d9d31917c3ee8f560aa36a0ae86) downloaded and authenticated owner storage/provenance readback 2026-12-14T23:54:24.057+09:00. Original hash exactly matches saved GitHub workbook and prior Dot audit. JPSRE XLSX parser produced 638 worksheet cells, all 288 requested FY2024 48 geographic row × 6 numeric column cells reread from verified parse and matched previously independently PDF audited source 288/288, 0 gaps/mismatches. 48/48 region codes/names matched. Original MEXT PDF already archived and verified by Dot, GitHub blob unchanged, PDF cross-audit 288/288 independently matched (reused not repeated). Printed denominator per-1000 values are not algebraically summed. Source S PASS applies FY2024 elementary/junior high together national+47 prefectures only. Cross-year/school-stage coverage not implied.",
           "evidence_refs": [
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
             "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
-            "data/audits/DOT-AUD-20261211-38_C01_12_2024_PREFECTURE_RESULT.json"
+            "data/audits/DOT-AUD-20261211-38_C01_12_2024_PREFECTURE_RESULT.json",
+            "data/audits/CHATGPT_C01_12_FY2024_PREFECTURE_288_SOURCE_S_PASS_20261214.json"
+          ],
+          "passed_at_jst": "2026-12-14T23:56:30.985+09:00",
+          "bounded_scopes": [
+            {
+              "school_year": 2024,
+              "geography": "47 prefectures plus national",
+              "school_scope": "elementary/junior high, all public/private/national together",
+              "number_of_raw_values": 288,
+              "matched_against_same_workbook": 288,
+              "independent_mext_pdf_matches_from_dot": 288,
+              "source_sha256": "71ede59de3b33fb2b5204cec2b81040e6d4a7d9d31917c3ee8f560aa36a0ae86",
+              "audit": "data/audits/CHATGPT_C01_12_FY2024_PREFECTURE_288_SOURCE_S_PASS_20261214.json",
+              "classification": "BOUNDED_PASS"
+            }
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
           "scope": "部分取得（指標範囲限定）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "既存Dotの2024都道府県範囲を継承。県×学年の同時粒度、高校地域別全年度、訂正通知の影響座標は未確定。"
+          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching. Updated FY2024 prefecture+national elementary/junior-high direct official original S PASS 288 values, but 2017–2023 plus high school/grade and school-sector breakdowns are NOT covered, so C remains PARTIAL.",
+          "study_scope_gap": "既存Dotの2024都道府県範囲を継承。県×学年の同時粒度、高校地域別全年度、訂正通知の影響座標は未確定。；2024年度の国公私立合算・全国+47都道府県×小中3分類×人数・率288値について原本S限定PASS。過去年度・高校段階・県×学年内訳、訂正通知への追随は未認定。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
