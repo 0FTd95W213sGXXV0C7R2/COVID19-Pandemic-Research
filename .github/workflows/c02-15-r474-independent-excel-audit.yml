@@ -1,0 +1,47 @@
+name: C02-15 R474 archived Excel original-source audit
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - scripts/c02_15_r474_archive_audit_20261215.py
+      - .github/workflows/c02-15-r474-independent-excel-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: c02-15-r474-source-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: SHA-256 and original-cell check (archived files only)
+        run: python scripts/c02_15_r474_archive_audit_20261215.py
+      - name: Upload source QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c02-15-r474-source-audit
+          path: data/audits/CHATGPT_C02_20_R474_FULL_192_EXCEL_SOURCE_QA_20261215.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Commit independently checked evidence
+        if: success()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/audits/CHATGPT_C02_20_R474_FULL_192_EXCEL_SOURCE_QA_20261215.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'audit(C02-15): R474 192 original SHA and 3264 employment cells'
+            git pull --rebase origin research/acquisition-qa-r142
+            git push origin HEAD:research/acquisition-qa-r142
+          fi
