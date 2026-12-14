@@ -1748,3 +1748,10 @@ JNA No.98 Table 58 five registered CSV rows matched publisher counts, percentage
 - 研究計画README.mdのC05/X01宏観経済・国内外経済情勢の記載と優先取得台帳`data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv`行109を照合。[7条件に分けたC不足判定監査](../data/audits/CHATGPT_X01_19_RESEARCH_REQUIREMENT_COVERAGE_SCOPE_20261214.json)を新規保存。マクロ要件は実質・名目GDPと物価及び国外情勢だが、外国の選定、比較期間、分析変数、国内地域粒度、月次と年次の接合法は未確定。研究計画が未指定の条件を勝手に推定しない。
 - 既存S限定PASS：日本FY GDP名目実質2公表版各16値、日本CY実質前年比8値、全国月次季節調整済CPI1010値、WDI米国/中国/世界GDP・CPI年次48値。IはCY2017–2024日本/米中/世界実質GDP前年比32観測の*記述的背景比較*のみ限定PASS。異なる版、世界CPI中央値、FY/CY非混合の制約は保持。
 - JPSRE v20能力確認2026-12-14T23:50:57.228+09:00：公式取得・所有者保存・CSVパーサAVAILABLE、PDFパーサDISABLED。今回の追加ダウンロード0。X01-19 C=PARTIAL_ACQUISITION、I用途限定、A=NOT_AUTHORIZED、旧HOLD、S項目増分0。QA再計算S-PASS59/HOLD50（並行更新あり得る）。
+
+
+### 2026-12-14T23:52:55.832+09:00／C03-1 厚労省週次CSV原本独立SHA・公表値の制度別対応確認、限定S-PASS
+- 保存済み[公式CSV](../data/raw/research/original-acquisition-20261213/C03-1-employment_subsidy_week-a3b5d123716d.csv) 9,778 BをGitHubから読戻し、JavaScript独立SHA-256を既知ベクトルで検証後再計算し、取得元報告 `a3b5d123716d392485ace57f67f6e4febb970cc9ffebfd43dd246848f259024a` に完全一致。**原本再取得0**。週次155行、申請・決定の累計310演算厳密一致、金額累計155演算すべて差0.00002億円以下（表示精度差141、最大0.0000093億円）。
+- [厚労省公式公表HTML](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/pageL07.html) の2023-03-31時点の合計・制度別9値を直接照合。2制度合計申請7,919,233件・決定7,882,642件・金額63,507.44億円（元CSVの精度値は63,507.44058億円）、雇調金のみ決定6,115,937件・58,708.74億円、緊急雇用安定助成金決定1,766,705件・4,798.70億円。件数・金額の制度別合算は公式値と一致。
+- 別の2023-09の厚労省[分科会資料](https://www.mhlw.go.jp/content/11601000/001169508.pdf)では雇調金のみの累計約629.9万件・59,878億円であり、2023-03二制度合算788.3万件との差は**制度対象と時点**の相違。単純な不一致ではない。CSVの `5/24~6/5` の週ラベルは前週 `5/23~5/29` と重複する疑義があり未修正。
+- [根拠・検査仕様](../data/audits/CHATGPT_C03_1_155_WEEKLY_CSV_SHA_AND_2023_MARCH_PUBLISHER_CROSSWALK_20261214.json)（GitHub保存・読戻し確認）をもとに2023-03末**公表済み累計3値と制度内訳6値に限定してC03-1 S=PASS**。155週全系列の独立原値監査・日付・全研究要求は未認定。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧七条件HOLD維持。正式QA更新直前59/109から**60/109**へ当該1項目の限定Sを追加（並行更新により変動し得る）。JPSRE v20所有者保存索引371件に原本同URL0件。JPSREの`preview_official_csv`は`INVALID_CATALOG_URL`、既存GitHub原本が検証済みなので取得し直さない。
