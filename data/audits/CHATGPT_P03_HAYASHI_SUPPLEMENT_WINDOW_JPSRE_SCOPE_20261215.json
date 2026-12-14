@@ -1,0 +1,220 @@
+{
+  "audit_id": "CHATGPT_P03_HAYASHI_SUPPLEMENT_WINDOW_BIAS_AND_JPSRE_ADAPTIVE_SEARCH_20261215",
+  "recorded_at_jst": "2026-12-15T01:14:09.840+09:00",
+  "branch": "research/acquisition-qa-r142",
+  "formal_qa_snapshot": {
+    "file": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+    "S_PASS": 82,
+    "N": 109,
+    "P03_S_PASS": 0,
+    "P03_N": 9,
+    "new_S_PASS": 0
+  },
+  "study": {
+    "title": "Assessing Public Health and Social Measures Against COVID-19 in Japan From March to June 2021",
+    "authors": "Hayashi K et al.",
+    "doi": "10.3389/fmed.2022.937732",
+    "publisher_url": "https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2022.937732/full",
+    "pmc": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9315273/",
+    "primary_original_coordinates": {
+      "PEM": "Publisher web HTML lines 401–404",
+      "SoE": "Publisher web HTML lines 427–429",
+      "sensitivity": "Publisher web HTML line 426, line 446",
+      "supplement": "PMC Supplementary material section"
+    }
+  },
+  "supplement_discovery": {
+    "primary_article_embedded_attachments": [
+      "Table_1.docx",
+      "Table_2.docx",
+      "Table_3.docx",
+      "Table_4.XLSX"
+    ],
+    "figure_files": [
+      "Image_1.TIF",
+      "Image_2.TIF",
+      "Image_3.TIFF"
+    ],
+    "status": "Identified in PMC original supplementary-material manifest, NOT DOWNLOADED or PARSED; parent article textual summaries only",
+    "expected_tables": [
+      "Supplementary Table 1 (PEM alternative durations)",
+      "Supplementary Table 2 (SoE alternative durations)"
+    ],
+    "provenance_note": "No official supplementary file byte SHA or independent table-cell validation; do not promote source S."
+  },
+  "prepost_sensitivity": {
+    "unit": "relative reduction in reproduction number Rt",
+    "estimand": "Observational comparison before and after initiation of PHSM (not policy-lifting persistence)",
+    "PEM": {
+      "main_7_day": {
+        "mean": 0.02,
+        "median": 0.09,
+        "range": [
+          -1.109,
+          0.43
+        ],
+        "n_prefectures": 16
+      },
+      "whole_intervention_duration": {
+        "mean": 0.113,
+        "median": 0.148,
+        "range": [
+          -0.159,
+          0.516
+        ]
+      },
+      "baseline_14_days": {
+        "mean": 0.194,
+        "median": 0.206,
+        "range": [
+          -0.185,
+          0.497
+        ]
+      },
+      "calculated_differences_percentage_points": {
+        "whole_minus_7d_mean": 9.3,
+        "baseline14_minus_7d_mean": 17.4,
+        "whole_minus_7d_median": 5.8,
+        "baseline14_minus_7d_median": 11.6
+      },
+      "source": "Publisher Results HTML 402–404"
+    },
+    "SoE": {
+      "main_7_day": {
+        "mean": 0.259,
+        "median": 0.315,
+        "range": [
+          -0.134,
+          0.471
+        ],
+        "n_prefectures": 10
+      },
+      "whole_intervention_duration": {
+        "mean": 0.276,
+        "median": 0.377,
+        "range": [
+          -0.282,
+          0.527
+        ]
+      },
+      "baseline_14_days": {
+        "first_summary_number": 0.387,
+        "second_summary_number": 0.486,
+        "range": [
+          -0.185,
+          0.61
+        ],
+        "mean_median_labels": "UNRESOLVED_SOURCE_EDITORIAL_AMBIGUITY: article text states 'median relative reduction ... 38.7% and 48.6%, respectively' rather than unambiguous 'mean and median'. Verify Supplementary Table 2 rather than silently correcting authors' text."
+      },
+      "calculated_differences_percentage_points": {
+        "whole_minus_7d_mean": 1.7,
+        "whole_minus_7d_median": 6.2
+      },
+      "source": "Publisher Results HTML 427–429"
+    },
+    "holiday_bias": {
+      "Mie_PEM": {
+        "main_relative": 0.3,
+        "main_CI95": [
+          0.1,
+          0.52
+        ],
+        "alternative_baseline_relative": -0.02,
+        "alternative_CI95": [
+          -0.29,
+          0.27
+        ],
+        "delta_percentage_points": -32,
+        "interpretation": "Main CI>0 but holiday-adjusted CI includes zero; sensitivity strongly reduces inference credibility."
+      },
+      "Hokkaido_PEM": {
+        "main": 0.24,
+        "alternative": 0.21
+      },
+      "Gifu_PEM": {
+        "main": 0.43,
+        "alternative": 0.44
+      },
+      "Hokkaido_SoE": {
+        "main": 0.45,
+        "alternative": 0.44
+      },
+      "source": "Publisher Table 1 note line 426 and Table 2 note line 446"
+    },
+    "limitations": [
+      "Table 1/2 point estimates and bootstrap CIs audited in previous two GitHub files; no re-audit of unchanged cells in this run.",
+      "Whole-intervention and 14-day comparisons are changed windows, not withdrawal-decay half-lives.",
+      "Changes in the sample window, holidays, epidemic stage, Alpha variant and overlapping policies may explain differences.",
+      "Raw supplementary files unarchived; summarized alternative-period values only verified at publisher prose level.",
+      "P03-9 (causal persistence after ending the first emergency on 2020-05-25) remains entirely unmeasured by this 2021 introduction study."
+    ]
+  },
+  "jpsre_v20": {
+    "capabilities_checked_jst": "2026-12-15T01:11:13.033+09:00",
+    "allowed_sources_checked": [
+      "mhlw",
+      "jihs",
+      "estat"
+    ],
+    "pdf_parser": "DISABLED",
+    "scholarly_publisher_approved": false,
+    "estat_keyword_search": {
+      "searchWord": "新型コロナウイルス感染症",
+      "first_try": {
+        "requested_page_size": 5,
+        "max_pages": 1,
+        "status": "timeout",
+        "http_status": 504,
+        "retrieved": 0
+      },
+      "adaptive_retry": {
+        "requested_page_size": 1,
+        "max_pages": 1,
+        "status": "partial",
+        "upstream_total_tables": 80,
+        "returned": 1,
+        "next_position": 2,
+        "coverage_complete": false,
+        "original_table_id": "0004025435",
+        "table_title": "新型コロナウイルス感染症入院患者等の受入実績別の損益の状況（１施設当たり損益）",
+        "survey": "第23回医療経済実態調査（医療機関等調査）",
+        "research_relevance": "Not prefecture daily infection-onset data, exclude for P03."
+      },
+      "complete_catalog_scan": false,
+      "error_reproduction": "Page size 5 search yielded 504; page size 1 same keyword succeeded. This illustrates adaptive pagination need; no evidence of systematic permanent failure."
+    },
+    "estat_official_files_search": {
+      "keyword": "新型コロナウイルス感染症",
+      "max_pages": 1,
+      "page_size": 5,
+      "status": "partial",
+      "total_catalogs": 18,
+      "scanned_catalogs": 5,
+      "next_position": 6,
+      "resources_returned": 6,
+      "relevance": "First 5 catalogs include corporate quarterly survey notification PDF and 2023 monthly vital statistics death tables; 2021 onset-by-prefecture records not established from this partial scan.",
+      "release_not_equivalent_to_observation": "2023 monthly mortality data are not the spring-2021 daily incidence used in Hayashi.",
+      "coverage_complete": false
+    },
+    "owner_index_scan": {
+      "fileName": "corona",
+      "scanned": 32,
+      "matches": 0,
+      "indexed_scan_complete": false
+    },
+    "new_official_original_downloads": 0
+  },
+  "qa_v2": {
+    "S": "HOLD",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "new_formal_adoptions": 0
+  },
+  "next_tasks": [
+    "Fetch identified publisher Supplementary Table_1.docx/Table_2.docx/Table_3.docx/Table_4.XLSX through an authorized original route; archive exact bytes, SHA256, JST, and GitHub readback, then validate every alternative-window cell.",
+    "Independently resolve paper's ambiguous SoE 'median ... 38.7 and 48.6' wording from the actual Supplementary Table 2, without guessing mean/median.",
+    "Use smaller limit 1 and exact survey/name filters in JPSRE v20 for official 2021 onset-based weekly/daily prefectural cases; do not equate e-Stat hospital expenditure tables with SARS-CoV-2 incidence.",
+    "Find direct natural-experiment / event-study of Japan's 2020 May 25 policy repeal with observed infection cases, a valid counterfactual and explicitly identified decay horizon."
+  ]
+}
