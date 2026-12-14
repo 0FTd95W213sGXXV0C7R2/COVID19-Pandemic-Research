@@ -2907,3 +2907,11 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 旧2023年参考表との比較81座標中12差異は2021Q2～Q4の公表版差として維持。統計局のメタデータは2005-10～2021-12期間の原表（公表当時値）とベンチマーク遡及補正後の長期時系列が異なることを明記。具体的な12差異の原因は未特定。旧版と現行原値は混合禁止。
 - **C02-4限定S-PASS：40/109、残存S-HOLD69/109。** C=`PARTIAL_ACQUISITION`（遡及補正値・性別/地域別・分母結合は未認定）、I=`NOT_ASSESSED`、A=`NOT_AUTHORIZED`。旧7条件歴史判定は不変、既存データを重複算入しない。
 - 独立監査：[`CHATGPT_C02_4_NATIONAL_QUARTERLY_REASON_288_BOUNDED_S_PASS_20261214.json`](../data/audits/CHATGPT_C02_4_NATIONAL_QUARTERLY_REASON_288_BOUNDED_S_PASS_20261214.json)、正式台帳：[`CODEX_ISSUE20_QA_ADOPTION_109.json`](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)。
+
+
+## 2026-12-14T22:13:50.157+09:00 — P01-20 人口分母144原値限定S-PASS、出典ID48行修正
+
+- e-Stat公式人口推計、全国・47都道府県別、総人口（男女計、単位人）、各年10月1日2020・2021・2022年の**144/144**値を、JPSRE v20現行APIとGitHub保存API応答・研究CSVで全座標照合し、一致（欠落・重複0）。2020年表`0003448222`、2021/22年表`0004001644`。
+- 追加QAで**2021年48行の研究CSV出典表IDが誤記**（旧`0003448222`→正`0004001644`）と判明。`data/processed/P01_POPULATION_DENOMINATOR_ESTAT_2020_2022_20261208.csv`の表IDのみ修正し読み戻し確認、値・各年日付・地域・他列不変。以前のR165は原値144件のみの一致判定で表IDの一致までは検査していなかった。
+- **P01-20 S-PASS限定**：全国都道府県・年次10月1日総人口の144値に限定。政策指定期間・市区町村・業種・人口曝露割合・遵守はC=`PARTIAL_ACQUISITION`、I=`NOT_ASSESSED`、A=`NOT_AUTHORIZED`。原HTTPバイト独立SHAは未実施でAPIラッパー保存と現行API原値の照合に限定。旧7条件は不変。
+- 新QA台帳：**S-PASS41/109、S-HOLD68/109**。監査：[P01-20 144値と出典ID修正](../data/audits/CHATGPT_P01_20_POPULATION_144_SOURCE_ID_CORRECTION_AND_BOUNDED_QA_20261214.json)／[109項目正式QA](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)。
