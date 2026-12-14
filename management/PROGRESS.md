@@ -1999,3 +1999,12 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - JPSRE v20で `sourceId=mhlw` 許可ホストは `www.mhlw.go.jp`、厚労省の公式CSV配布実URL `https://covid19.mhlw.go.jp/public/opendata/newly_confirmed_cases_daily.csv` は別ホストでありJPSREの当該許可集合には含まれない。直接アクセスでもDNS障害、再取得せず既存GitHub元系列を利用。所有者索引同URLの32件部分走査一致0、全走査ではない。
 - JPSRE e-Stat限定検索（2021調査年のCOVIDワード）は2カタログを完走したが35適格資料のうちレスポンス提示20・省略15件、医療従事者・介護関係の感染影響資料で**発症日別・県別陽性者の直接系列は確認できなかった**。別クエリ「感染者数」2021調査年の統計表は0件。e-Stat調査年≠2021年全ての観測期間という点にも注意。他経路の不在証明ではない。
 - 新規監査：[P03-9全国日次1,209日・解除前後4比較窓](../data/audits/CHATGPT_P03_9_MHLW_1209_DAY_REPORT_DATE_WINDOW_AUDIT_20261215.json) commit `4319b7a9453a20dc5efead50d2815ade9a451539`、JSON全量読戻し一致。**新規正式S-PASS0、全82/109・P03 0/9**。今後は既存取得artifact内の全国＋47県原本の実バイトSHA・セル照合を可能な範囲で再確認し、段階的解除地域別比較の設計と発症日系列の差異を明示。
+
+
+### 2026-12-15T01:21:00.863+09:00／P03-9・2020年解除日47都道府県コホートの全数検証と厚労省原本artifactの取得ゲート
+- 研究規程・ブランチHEAD・109項目正式S台帳・JPSRE v20の利用条件を確認。新S-PASS **82/109**、P03 **0/9**、P03-9 S HOLD/C HOLD_UNVERIFIED/I NOT_ASSESSED/A NOT_AUTHORIZED。
+- 既存政策ファイル `data/policy/staging/emergency_2020_prefecture_intervals.csv`（blob `13880e2e1e5ca312c180c75ccb2a836529a0ce54`）**47県47行・重複0**を再集計。政策の**解除決定日**は **2020-05-14:39県／2020-05-21:3府県（京都・大阪・兵庫）／2020-05-25:5都道県（北海道・埼玉・千葉・東京・神奈川）**。指定開始は4/7=7都府県、4/16=40道府県。官邸等の出典URLは元ファイルに付属。時刻・法的な効力開始日を独立原本で検証したわけではない。
+- 2020-05-25の全国一律政策終了仮定は不適当と確認。P03-9の解除後残効を比較するには、47県の報告日別ケース数・異なる解除時点・先行傾向・感染報告遅延・政策同時性の照合が不可欠。全国日次派生CSV（Date,New_cases）1,209行だけでは県別比較不可能。
+- `.github/workflows/mhlw-m1-acquisition-audit.yml` を確認：厚労省原CSV4件はGitHub Actionsの**一時artifact、保存日数14日、原本をGitへcommitしない設計**。2026-11-17取得run ID `44047413844` のartifact一覧を直接照会し**0件**、リポジトリ最新再帰tree(9435 paths)に `data/raw/mhlw/` の新規陽性者原CSVなし。現在artifact一覧（最初の100件中）は該当名一致0。既存READMEが記録した原本SHA256 `6493df56c3b46ee15bae36e69de1c176562e8535efd95b0aa15452d61e6ad9d7` は今回**独立再計算不可**。他のバックアップ不存在は断定しない。
+- JPSRE v20 `get_service_capabilities` で原本取得/保存AVAILABLE。ただし `get_source_capabilities` のmhlw許可ホストは `www.mhlw.go.jp` のみで、原CSV配信 `covid19.mhlw.go.jp` は別ホスト。元SHAによるowner index検索も**32件のみ**走査、一致0・完走なし。許可外取得や不要な原本再ダウンロードは行わない。
+- 新監査：[解除日39/3/5・MHLW一時artifact照合](../data/audits/CHATGPT_P03_9_47_PREF_STAGGERED_LIFT_RAW_ARTIFACT_GATE_20261215.json) commit `3890f6abd3db2e23cb284321ba8b288679da83ec`、JSON全文読戻し一致。初回GitHub競合409はHEAD再取得して安全に再送し解消。正式採用/QA昇格なし。今後は許可された経路で元CSVを原本SHA・全47県合計と照合し、県別コホートと報告日遅延を明示したデザインを検討。
