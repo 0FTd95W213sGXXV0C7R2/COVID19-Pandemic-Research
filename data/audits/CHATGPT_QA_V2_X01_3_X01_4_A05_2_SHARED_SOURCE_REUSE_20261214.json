@@ -1,0 +1,104 @@
+{
+  "audit_id": "CHATGPT_QA_V2_X01_3_X01_4_A05_2_SHARED_SOURCE_REUSE_20261214",
+  "recorded_at_jst": "2026-12-14T18:56:35+09:00",
+  "framework": "management/QA_STANDARD_20261214.md",
+  "decision_type": "SHARED_ORIGINAL_SOURCE_QA_A05_2",
+  "source_primary_item": "A05-2",
+  "item_ids": [
+    "X01-3",
+    "X01-4"
+  ],
+  "old_status": "HOLD",
+  "new_status": "PASS",
+  "risk": "A",
+  "risk_provisional": true,
+  "scope": "2017–2024 official Japanese population-estimate Table 10/11 archived originals: national + 47 prefectures, total/Japanese population, male/female/both, published five-year and broad age groups, census-vintage labels retained",
+  "source_table10_cells": 43776,
+  "source_table11_cells": 13824,
+  "source_originals": 10,
+  "source_sha_readback_prior_audit": true,
+  "sampled_source_cells": 5320,
+  "source_cell_matches": 5320,
+  "mismatches": 0,
+  "criteria": [
+    {
+      "id": "S1",
+      "decision": "PASS",
+      "evidence": "A05-2 fixed first-party e-Stat official population estimates original sources archived; recognized official publisher"
+    },
+    {
+      "id": "S2",
+      "decision": "PASS",
+      "evidence": "R482 original table identifiers, source URLs and revision regimes; R457/R475-R479 earlier first-party receipt timestamps in JST"
+    },
+    {
+      "id": "S3",
+      "decision": "PASS_SCOPED",
+      "evidence": "Population tables 10+11 original published source coordinates 43,776+13,824=57,600, 2017-24 national+47 prefectures; not other study datasets"
+    },
+    {
+      "id": "S4",
+      "decision": "PASS",
+      "evidence": "A05-2 archived ten source files, recorded SHA-256 and original-byte verification; reuse previous source without new download"
+    },
+    {
+      "id": "S5",
+      "decision": "PASS",
+      "evidence": "A05-2 prior GitHub stored originals read back and source hashes independently checked"
+    },
+    {
+      "id": "S6",
+      "decision": "PASS",
+      "evidence": "R480 table10 2,802/2,802; R481 table11 2,518/2,518 independent source-cell stratified samples, risk A finite-population sampling 1% error 95% detection per strata; age and sex category axes covered"
+    },
+    {
+      "id": "S7",
+      "decision": "PASS_SCOPED",
+      "evidence": "0 mismatched source cells among 5,320 sampled; no documented unresolved severe source-cell discrepancy within scoped fixed population panel"
+    }
+  ],
+  "dimensions": {
+    "age": {
+      "item": "X01-3",
+      "meaning": "published age categories only; Table10 five-year and Table11 broad intervals as independent observed categories; never treat them as individual ages",
+      "grouping": "published age groups; 2017-2024 2015/2020 census-vintage distinctions retained"
+    },
+    "sex": {
+      "item": "X01-4",
+      "meaning": "official published sex categories male, female and both; no individual gender-identity assertion",
+      "categories": [
+        "男女計",
+        "男",
+        "女"
+      ]
+    }
+  },
+  "bounded_permitted_claim": "S PASS only as reuse of previously certified A05-2 official population-estimate original source categories, NOT an independent certificate that all source datasets already contain compatible age/sex fields.",
+  "coverage_for_generic_covariate": "PARTIAL_ACQUISITION",
+  "study_scope_gap": "Other epidemiological, social, education, labor and policy source data age and sex categories, missingness and population definitions not verified. Age/sex harmonization across sources is NOT ASSESSED.",
+  "integration": "NOT_ASSESSED",
+  "analysis": "NOT_AUTHORIZED",
+  "legacy_item_status": "HOLD",
+  "legacy_counts_preserved": {
+    "PASS": 20,
+    "HOLD": 89
+  },
+  "previous_v2_source_counts": {
+    "PASS": 24,
+    "HOLD": 85
+  },
+  "new_v2_source_counts_if_applied": {
+    "PASS": 26,
+    "HOLD": 83
+  },
+  "source_audit_paths": [
+    "data/audits/R482_A05_2_ARCHIVED_VINTAGE_DENOMINATOR_COMPATIBILITY_GATES.json",
+    "data/audits/R480_A05_2_43776_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
+    "data/audits/R481_A05_2_13824_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
+    "data/audits/R457_A05_2_21432_DIRECT_XLSX_SOURCE_BRIDGE.json",
+    "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+    "management/QA_STANDARD_20261214.md"
+  ],
+  "duplicate_downloads": 0,
+  "duplicate_sampling": 0
+}
