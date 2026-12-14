@@ -1280,3 +1280,9 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 ### 2026-12-15T01:31:20.162+09:00／JPSRE #40・PR #60：同一厚労省XLSXで修正前後の隔離動作を比較
 - GitHubに保存済みの41,728 B原本（再計算SHA一致）を再利用。ローカルNode 24のワーカーで現行処理は既報 `XLSX_XML_FORBIDDEN / PROCESSING_INSTRUCTION_ARGUMENT / CUSTOM_XML_ITEM` を再現。PR候補は同一SHAを処理し、`0611T1`～`0611T4` 各639セル、計2,556セルを返した。研究側の188数値照合は重複実施せず、研究QA変更なし。
 - [固定ソース・実行結果](../data/audits/JPSRE_PR60_DOT_MHLW_202411_ARCHIVED_ORIGINAL_LOCAL_WORKER_20261215.json)。Actions 2件はrunner未割当・0ステップで継続、CIの合格ではない。Node 22の必須回帰と保護環境受入は未実施。状態TESTING、本番未変更。次は既存の安全性回帰と同一原本での受入が実行可能になった時点から再開。
+
+
+### T05／H02-11：e-Stat 2024年版死因別XLSXの全ブックXML上限（2026-12-15T01:36:16.072+09:00）
+- **調査**：JPSRE v20固定版 `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ` で公式e-Stat 2024年上巻第5-15表（353030 B、SHA256 `6fe40aad497c994d3c2e1908504fd9500b5738138cd30f928054e080c2611b7a`）を保存・所有者読戻ししたが、`parse_official_excel` は `XLSX_XML_LIMIT`（計60,001セル要素、16シート解析途中）で拒否。パーサ容量境界であり原本の破損を意味しない。記録JST 2026-12-15T01:36:16.072+09:00。
+- **実行済みの安全な代替**：元XLSX ZIP内 `xl/worksheets/sheet17.xml` と `sharedStrings.xml` のみJPSREの権限付きarchive APIで保存・読戻し、2024ブックの自殺1,080座標と公式e-Stat API 5ページの同一座標を全件照合、数値1000・原典記号80すべて一致。GitHubバイナリを独立SHA-256再計算し一致。研究側でH02-11限定S=PASS、C=PARTIAL_ACQUISITIONとした。根拠：[監査](../data/audits/CHATGPT_H02_11_2024_1080_XLSX_API_FULL_S_PASS_20261215.json)。原本再取得不要。
+- **未解消・担当境界**：JPSREの「全17シート一括XLSX読取」の上限は未修正。Dot担当のT05/Excelパーサの一般的な受入条件は、上限内の安全な分割解析・同一SHA実原本・メモリ及び時間上限・不正XML遮断・GitHub読み戻しがすべて成功すること。本研究側の限定XML抽出を全パーサ修正完了と称しない。ユーザー承認を要する研究範囲変更なし、研究全体の正式採用判定・本番配備なし。
