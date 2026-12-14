@@ -1446,3 +1446,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - P01-10（東京都の確認済み2021/2022時短公表値・通知）、P01-22（同政府公表資料の法条／命令説明）、P01-23（東京都2022年1月21日～2月13日の制度例外Q&A）を**当該東京都の保存済み公式HTMLに限ってS=PASS**に再認定。前回S PASS26/HOLD83→**PASS29/HOLD80**。他府県・他年度、制定法の歴史的全文適合、実施遵守・政策効果は認定外。全3項目C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZEDは維持。[東京都公式HTML3原本の共通S-QA監査](../data/audits/CHATGPT_QA_V2_P01_10_22_23_TOKYO_SOURCED_HTML_REUSE_20261214.json)。
 - 原典3件は既存東京アーカイブ2026-12-08取得（HTML 4,286B SHA-256 54a71bce63ea4ac57106a2ea348bd3b52a79169d4f3616218962bac104b90681／488,424B 39baa0ecf69bf06b6a6c21c8f32abfe22049bf452902fc97e29c44cc4cf7fa83／47,255B 3937c2f4884f7ebce5ec77b3e00d156c7be34b0f136672f09e9e6e0bd6db24f7）、原本SHA・読戻し監査を再利用。公式公表文の直接引用・該当箇所照合にArticle 4.3の特例を適用。今回原本再取得0、再ハッシュ0、統計分析なし。
 - 残HOLD80件：C部分69／未確認11。P1=8、P2=48、P3=24、次は既存原本監査の豊富なP01-20、H01-12、H01-2等と保存済み旧XLS解析Issue #52を進める。[残80項目のS-HOLD作業台帳](../data/audits/CHATGPT_QA_V2_HOLD80_SOURCE_GATE_QUEUE_20261214.json)。旧七条件PASS20/HOLD89保持。
+
+
+### 2026-12-14T19:10:00+09:00／H01-2：JPSRE v20公式メタデータ・既存証拠監査
+- JPSRE v20でe-Stat表0003412077（人口動態統計・厚労省）の公式メタデータを2026-12-14 19:09:54 JST照会。2024確定数の分類軸：死因150、年齢28、性別3、月13、地域71、年軸11、単位「人」。
+- 既存R530の2017–2024、5大死因、47都道府県、男女別、月次・年次サブセットにおける48,880行、3,760年次照合・3,760月次照合・24,440性別合計照合、異常0を再確認。既存公式原本台帳のH01-2関連577行を再集計。原本全セル独立再監査や全研究軸確認は実施していない。
+- [新規監査台帳](../data/audits/CHATGPT_JPSRE_V20_H01_2_SOURCE_METADATA_GATE_20261214.json)保存。S=HOLD、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。正式新QA S PASS29/HOLD80、旧QA PASS20/HOLD89を維持。既存原本再取得なし、独自統計分析なし。
