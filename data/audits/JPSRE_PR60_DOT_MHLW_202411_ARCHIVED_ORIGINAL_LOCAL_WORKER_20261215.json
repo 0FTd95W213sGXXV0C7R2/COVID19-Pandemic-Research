@@ -1,0 +1,60 @@
+{
+  "started_jst": "2026-12-15T01:29:31.745+09:00",
+  "recorded_jst": "2026-12-15T01:31:20.162+09:00",
+  "issues": [
+    40,
+    60
+  ],
+  "state": "TESTING_LOCAL_COMPATIBILITY_ONLY",
+  "release_deployment": {
+    "deploymentId": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "commitSha": "9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c",
+    "version": "v20"
+  },
+  "executed_candidate": "31f7a3136515ab50093b9650a9bf09ff228f9f30470d90e74b54c1f6b7dfa972",
+  "working_fix_source_commit": "dc8007dd291300bb7eed9eb946f5b26ca14503ed9c63e097a0a667a9885da131",
+  "source_archive": {
+    "commit": "90ed928ddf1b9d7f42d5cf362bb872a5f53ed478",
+    "path": "data/raw/research/r475_c02_15_mhlw_local_202411/0611.xlsx",
+    "bytes": 41728,
+    "sha256": "99036d18b2078a992dd3fd3170456b20aa1d312c302a85c72fe9bd6f595008cc",
+    "git_blob": "d09da7df779ec6e9ea980ebcfdae94d3cb493d94"
+  },
+  "source_blobs": {
+    "lib/v20-xlsx-worker.mjs": "a8b4a8b3a9108756f83744d04ed8a56a306b595e24ea4ff83cc43f1368503a61",
+    "lib/v20-xlsx-parser.mjs": "c8542766a2bcda1802467ca9ec71e8dcaba2704681198ae71a81ae9f1575b0fa",
+    "package.json": "7cc88e39f4a1b8b8f0058bd1cea485aa0625f33f0c0a37b22735b54a891e16a8",
+    "package-lock.json": "cec04c0b4a4d8e029e3eb2d035a8fe8e0cbd1cd6fe4d268dbe35291e12df536b",
+    "lib/v20-official-container.mjs": "281515176b2a9022f8f9bbe18ea3fc4b9c60fd871e9b1b9c2a7c7528b7b3f12f",
+    "lib/v20-parser-worker-client.mjs": "0cb499daf260fb15a383f306dcf3deb92f95c6daeb9a6441519a2b8f7ed5ebc0",
+    "lib/v20-csv-legacy-integrity.mjs": "09ed7acba55612d85b0307b4c7ffa4f6152ccc4937153369d33a7445545301c3",
+    "lib/file-format.mjs": "6e22da389335fb1482d3d3ea86519148e89afb5af470587d803f033438499441",
+    "lib/v20-csv-records.mjs": "fc05b5ab6d2c2adfccd41f769b7fc1f675bfc0c26ed0782f154b62c0e2e4bf5d",
+    "lib/v20-csv-legacy-loader.mjs": "6fc01500878c49ad0328241052b5badf4f9da3e6184fa4f8844ec0441a6a6094",
+    "lib/v20-csv-strict-legacy.mjs": "cfc07bdc3eb966f53014805897a27b90e5cf838aeadc673e8f89436fe1798287"
+  },
+  "base_worker_blob": "2814eb4f2261ff237ec4c4a0c7234c6df4490ad7ff96989f0fd654df8520c995",
+  "method": "Node worker harness using pinned normal dependencies and a local writable dependency cache with lifecycle scripts disabled. In the candidate module set, run the published normal workbook with the deployed baseline worker and then with the candidate worker; this is not a full baseline environment comparison. Source and workbook blob digests independently checked. No spreadsheet modified.",
+  "stdout": "\nadded 17 packages in 8s\nnpm notice\nnpm notice New major version of npm available! 11.21.3 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\nv24.24.0\nBASE\n{\"status\":\"REJECTED\",\"reason\":\"XLSX_XML_FORBIDDEN\",\"xml\":{\"reason\":\"PROCESSING_INSTRUCTION_ARGUMENT\",\"partCategory\":\"CUSTOM_XML_ITEM\"}}\nCANDIDATE\n{\"status\":\"RETURNED\",\"keys\":[\"stdout\",\"metrics\"],\"metrics\":{\"stage\":\"SERIALIZE\",\"heapUsedBytes\":12643568,\"externalBytes\":4888495,\"arrayBufferBytes\":1016151,\"peakHeapUsedBytes\":13224152,\"peakExternalBytes\":4888495,\"peakArrayBufferBytes\":1016151,\"expandedBytes\":163870,\"elements\":6118,\"cells\":2556,\"sheets\":4,\"elapsedMs\":106}}\n",
+  "parsed_result": "{\"sourceSha\":\"99036d18b2078a992dd3fd3170456b20aa1d312c302a85c72fe9bd6f595008cc\",\"sheets\":[{\"name\":\"0611T1\",\"cells\":639},{\"name\":\"0611T2\",\"cells\":639},{\"name\":\"0611T3\",\"cells\":639},{\"name\":\"0611T4\",\"cells\":639}],\"cellCount\":2556}\n{\"status\":\"RETURNED\",\"keys\":[\"stdout\",\"metrics\"],\"metrics\":{\"stage\":\"SERIALIZE\",\"heapUsedBytes\":12671928,\"externalBytes\":4888495,\"arrayBufferBytes\":1016151,\"peakHeapUsedBytes\":13259880,\"peakExternalBytes\":4888495,\"peakArrayBufferBytes\":1016151,\"expandedBytes\":163870,\"elements\":6118,\"cells\":2556,\"sheets\":4,\"elapsedMs\":168}}\n",
+  "actions_jobs": {
+    "49332059222": [
+      [
+        151803647844,
+        0,
+        0,
+        "failure"
+      ]
+    ],
+    "49332058935": [
+      [
+        151803691803,
+        0,
+        0,
+        "failure"
+      ]
+    ]
+  },
+  "limits": "Node v24 local compatibility only, while project targets Node 22. This checks only a legitimate existing XLSX and does not establish overall security, protected deployment acceptance, all regional data, or statistical QA. No original redownload, production calls, CI retries or deployment.",
+  "next": "Trusted Node 22 run and protected parser acceptance with existing security regressions and the same fixed official workbook. Keep release gates and research QA unchanged. Do not rehash values or alter original, whose independent extraction already exists."
+}

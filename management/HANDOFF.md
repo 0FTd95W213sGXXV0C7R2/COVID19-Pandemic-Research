@@ -3387,3 +3387,8 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - 前作業P03-9に続き、[P03-10監査](../data/audits/CHATGPT_P03_10_MHLW_ORIGINAL_RECOVERY_SECONDARY_STORAGE_GATE_20261215.json)を保存。JPSRE v20の原本SHA一致探索96索引行で該当0、全索引完了は未確認。GitHub全国派生CSV所在および記録上の1,209日県別合計一致は確認したが、原本復元・再ハッシュなし。
 - 次：①原本SHA-256 6493df56c3b46ee15bae36e69de1c176562e8535efd95b0aa15452d61e6ad9d7 の残索引・正規バックアップを確認、②原本が許可経路で見つかった場合だけ原本保存/実バイト読戻し/独立SHA・47県別全日付・ALL合計を全件検査、③解除日群別の研究記述候補を作る前に実効日および報告日の扱いを確定。39/3/5政策台帳を変更しない。
 - S-PASS 82/109、P03 S-PASS 0/9、不一致の新規発見なし、PASS増分0。正式採用・分析不可。対象ブランチ research/acquisition-qa-r142。今回取得0件。
+
+
+### 2026-12-15T01:31:20.162+09:00／JPSRE #40・PR #60：同一厚労省XLSXで修正前後の隔離動作を比較
+- GitHubに保存済みの41,728 B原本（再計算SHA一致）を再利用。ローカルNode 24のワーカーで現行処理は既報 `XLSX_XML_FORBIDDEN / PROCESSING_INSTRUCTION_ARGUMENT / CUSTOM_XML_ITEM` を再現。PR候補は同一SHAを処理し、`0611T1`～`0611T4` 各639セル、計2,556セルを返した。研究側の188数値照合は重複実施せず、研究QA変更なし。
+- [固定ソース・実行結果](../data/audits/JPSRE_PR60_DOT_MHLW_202411_ARCHIVED_ORIGINAL_LOCAL_WORKER_20261215.json)。Actions 2件はrunner未割当・0ステップで継続、CIの合格ではない。Node 22の必須回帰と保護環境受入は未実施。状態TESTING、本番未変更。次は既存の安全性回帰と同一原本での受入が実行可能になった時点から再開。
