@@ -22590,26 +22590,40 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-15T00:22:04.852+09:00",
+        "audit_reference": "data/audits/CHATGPT_X01_20_2017_2024_UNEMPLOYMENT_SOURCE_QA_20261215.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（流行前比較系列）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "全国・暦年2017～2024年の完全失業率、男女計・男性・女性の24/24原表座標のみ。X01-20における流行前対照系列の原本QA。",
+          "reason": "既存C02-2のe-Stat 0003008332公式API原典監査・指定七条件PASS（R136）を同一24座標に限り再利用。今回JPSRE v20で24/24公式値を取得し、既存保存CSVと値・座標・単位・分類の不一致0、重複0・欠落0。元原本の独立バイト再SHAは実施せず既存R136に依拠。",
           "evidence_refs": [
-            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
-          ]
+            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+            "data/audits/C02_2_SEVEN_CONDITION_QA_R136_20261208.json",
+            "data/curated/public_source_transcriptions/c02_2_estat_annual_unemployment_rate_2017_2024_verified_20261208.csv",
+            "data/audits/CHATGPT_X01_20_2017_2024_UNEMPLOYMENT_SOURCE_QA_20261215.json"
+          ],
+          "bounded_pass": {
+            "source_id": "0003008332",
+            "months": null,
+            "years": 8,
+            "sex_groups": 3,
+            "coordinates": 24,
+            "prepandemic_years": 3,
+            "unit": "％",
+            "new_downloads": 0,
+            "previous_c02_2_source_qa_reused": true
+          }
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "部分取得（流行前比較系列）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "Define observed subset, verify original and obtain only truly missing coordinates"
+          "scope": "完全失業率全国年次24値の基準系列は限定S合格。X01-20全研究アウトカムの流行前長期趨勢は未確定。",
+          "reason": "2017～2019年の流行前3年間はベースライン候補であり、長期傾向推定・他アウトカム/地域/季節性・統計改訂・構造変化の全要求範囲が未充足。",
+          "study_scope_gap": "他アウトカム流行前系列と長期トレンド、地域粒度、時系列改訂版の対応。3年の失業率のみで全研究の長期傾向を保証しない。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
           "named_use": null,
-          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+          "reason": "Named regression/outcome use and other datasets' source vintage alignment not assessed."
         },
         "analysis": {
           "status": "NOT_AUTHORIZED"
@@ -23062,7 +23076,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 67,
+    "reviewed_source_PASS_count": 68,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -23070,9 +23084,9 @@
       "HOLD": 89
     },
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
-    "latest_review_at_jst": "2026-12-15T00:21:57.602+09:00",
+    "latest_review_at_jst": "2026-12-15T00:22:04.852+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 42,
+    "reviewed_source_HOLD_count": 41,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23087,7 +23101,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_C02_17_96_PDF_288_AS_ISSUED_BOUNDED_SOURCE_PASS_20261215.json",
+    "latest_decision_audit": "data/audits/CHATGPT_X01_20_2017_2024_UNEMPLOYMENT_SOURCE_QA_20261215.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -23104,17 +23118,17 @@
       "E00-7",
       "C03-1"
     ],
-    "latest_decision_type": "C02_15_EXTEND_ALREADY_SOURCE_PASS_FROM_79PDF_237_TO_96PDF_288",
+    "latest_decision_type": "X01_20_BOUNDED_SOURCE_REUSE_24_VALUES",
     "last_bounded_update": {
-      "at_jst": "2026-12-15T00:21:57.602+09:00",
+      "at_jst": "2026-12-15T00:22:04.852+09:00",
       "items": [
-        "C02-15"
+        "X01-20"
       ],
       "source_status": "PASS",
-      "scope": "96 archived as-issued PDF months / 288 original national 3-industry source values",
-      "audit": "data/audits/CHATGPT_C02_17_96_PDF_288_AS_ISSUED_BOUNDED_SOURCE_PASS_20261215.json",
-      "s_pass": 67,
-      "s_hold": 42
+      "scope": "2017–2024 national annual unemployment-rate source panel, 8 years × 3 sex categories, 24 values",
+      "audit": "data/audits/CHATGPT_X01_20_2017_2024_UNEMPLOYMENT_SOURCE_QA_20261215.json",
+      "s_pass": 68,
+      "s_hold": 41
     },
     "latest_bounded_source_acceptance": {
       "item": "C02-15",
