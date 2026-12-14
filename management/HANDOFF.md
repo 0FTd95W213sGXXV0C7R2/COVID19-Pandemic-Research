@@ -2958,3 +2958,10 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 解析器は2021年XLSX_XML_LIMIT（WORKSHEET、セル上限60,001到達）、2023・2024年XLSX_STRUCTURE_INVALID（WORKBOOK_METADATA）により失敗。2022年の取得はRECOVERY_STATE_WRITE_FAILED→修復でORIGINAL_MISSING、2025年もRECOVERY_STATE_WRITE_FAILED。2022・2025年の永続保存を成功と認定しない。PDF原本は既存資料を再利用し、保存不能の既往ゲートを維持。
 - [今回の原本・復旧・解析障害監査](../data/audits/CHATGPT_H02_8_OFFICIAL_2021_2025_XLSX_SOURCE_PARSER_STORAGE_GATE_20261214.json)（commit 459caa1458ef8c34e12c72359ee5815af2b64200）。正式台帳に証拠のみ追記（commit 898eeb51c0c268e8f91e58e440c132761407b295）。H02-8 S=HOLD、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。別チャット並行昇格を保持し、更新直前の全109件S=45 PASS/64 HOLD、今回のS-PASS増分0。
 - 次のH02-8作業はGitHub既保存の調査結果PDFの該当ページから全国人数・回答区分・年齢別割合75値の座標原値照合。未解決年度原本の無益な再ダウンロードを避け、JPSREパーサー制限は統計品質の問題と別途管理する。
+
+
+### 2026-12-14T22:50:21.326+09:00／H02-8・内閣府孤独感2021〜2025年75公式公表値の限定S-PASS
+- 他チャットと重複しないH02-8を続行。GitHub保存済み内閣府第8回有識者会議資料1-1公式PDF `data/raw/research/original-acquisition-20261213/H02-8-siryou1-1-d5bd1e356fb5.pdf`（935,881バイト）をGitHub base64読戻しし、JS SHA-256既知テスト（abc）を経て原本SHA `d5bd1e356fb528525b665664c0a1363cfab348b87bd81d53fb89362db64801e0` を独立再計算、一致。PDFシグネチャ `%PDF-` 一致。元URL `https://www.cao.go.jp/kodoku_koritsu/torikumi/yushikisha_arikata/dai8/pdf/siryou1-1.pdf`。原本ページ（PDF 0始まり2、6）を公式Webでも画像確認。
+- 固定CSV `data/processed/H02_8_LONELINESS_2021_2025_20261207.csv` の2021～2025年5年×（有効回答者数1＋全国直接質問6区分＋年齢8階級の『しばしばある・常にある』割合8）=**75/75値**を原本図1・参考表と原値・年・区分全数照合。不一致0・欠測0・重複0。区分割合和99.9～100.1%は公表1桁丸めのまま保持、変更しない。年齢別の他回答区分・標本母数、男女別・地域別、UCLA間接質問、調査方法の変化は認定しない。
+- [監査JSON](../data/audits/CHATGPT_H02_8_NATIONAL_2021_2025_75_OFFICIAL_PDF_BOUNDED_S_PASS_20261214.json)（commit `b12db4a912f9de9625b808f468eb28dc36ac37d8`）で全75座標・公式値・原値を記録。新版109件QA台帳を競合前の最新版を再読してH02-8 **S=PASS（全国75値限定）**、C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED、旧7条件不変に更新（commit `52a250bad41c9ee428b7979dbd4592ac9d51118b`）。他チャットの同時昇格を保持し、更新直前46 PASS/63 HOLD→**47 PASS/62 HOLD**。本チャット昇格＋1。
+- JPSRE owner PDF取得の過去 `PDF_ENCRYPTED_UNSUPPORTED` および年別e-Stat XLSX 2021 XML展開制限、2023/2024構造解析、2022/2025保存障害は**未修復**。今回のGitHub原本SHA読戻しと公式PDF目視照合によって、これらの別経路失敗が直ったとは主張しない。原本再ダウンロード0、他対象の値・研究の因果解析0。次は未PASS別項目を優先、H02-8の同75値は再検証しない。
