@@ -1254,3 +1254,9 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 - 別の失敗：`inspect_official_file`と`parse_official_excel`へGitHub上の埼玉2024-11原本SHAを直接指定すると`ORIGINAL_UNAVAILABLE`。GitHub原本とJPSREの所有者別保存索引は別物であり、これを解析器本体の失敗と断定しない。
 - 暫定代替：GitHub保存済み192原本のバイト独立SHA・xls BIFF・xlsx XMLでの独立照合（[本作業スクリプト](../scripts/c02_15_r474_archive_audit_20261215.py)、[監査結果](../data/audits/CHATGPT_C02_20_R474_FULL_192_EXCEL_SOURCE_QA_20261215.json)）。公式再ダウンロード0。JPSRE本番改変・配備なし。
 - 解除条件：適切な許可根拠と公式サイトポリシーを確認し、自治体のホスト対応を追加、元のURLと同一原本SHAの保存・所有者読戻し・本番xlsx/xls解析を安全に受入検証すること。現配備の旧XLS成功を未確認のままPASSにしない。研究項目C02-15のC/I/Aや正式109項目採否には自動反映しない。
+
+
+### 2026-12-15T01:00:23.932+09:00／JPSRE #52：旧XLS起動障害のC07-9実原本を本番で受入
+- 従来の `LOCAL_LANDLOCK / LAUNCHER_MISSING` を記録した同じ保存原本SHA `b423a16054ce4ae3a304f478a531819871b653dd1609218cc4fbf6fb6a551633` を再取得せず、本番 `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ` で1回解析。 `BIFF_WASM` が1シート `A00300`・2,768セル・10分割を保存し、`durableReadbackVerified=true`。
+- 先頭・末尾各8セルを所有者経路で読戻し。原本と解析SHA一致、次offset=8・終端null。空白セルはnull、数値セルを別に保持。能力表示のXLS `UNKNOWN` は本件解析前の状態であり、解析成功と分ける。全件原値・統計意味・他原本の合格ではない。
+- [固定本番の検証証拠](../data/audits/JPSRE_ISSUE52_DOT_C07_9_PRODUCTION_BIFF_ACCEPTANCE_20261215.json)。C07-9実原本に限定して `READY_FOR_VALIDATION`。研究側確認待ち、他担当のC02-15旧XLS再試験は重複させない。原本再取得・配備・研究判定変更なし。

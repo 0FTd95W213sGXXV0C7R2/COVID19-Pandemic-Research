@@ -3301,3 +3301,9 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - 文献データメタデータの確認は進んだが、Sider詳細問い合わせにNCBI 429、別検索に内部エラーあり。JPSRE v20で学術原本は未取得、原著バイト・SHA・CI原表全数検証は未完。S-PASS全体81/109、P03 0/9維持、P03-9 S=HOLD/C=HOLD_UNVERIFIED/I=NOT_ASSESSED/A=NOT_AUTHORIZED。
 - 新監査：[P03-9 Sider Scholar候補と人流DID限界](../data/audits/CHATGPT_P03_9_SIDER_NAKAMOTO_RELEASE_DID_SCREENING_20261215.json) commit `b4eba7d18699514e05eb49b5509ccec3e54af1b6`、読戻し一致。
 - **次回**：Nakamoto原著の表・図から解除21日の数値とCIを厳密検証、同時に感染データをアウトカムとして解除後の政策効果減衰を推定した原著を探す。原本を公認ルートで保存・SHA検証し、資料単位のSだけを証拠成立時に見直す。
+
+
+### 2026-12-15T01:00:23.932+09:00／JPSRE #52：旧XLS起動障害のC07-9実原本を本番で受入
+- 従来の `LOCAL_LANDLOCK / LAUNCHER_MISSING` を記録した同じ保存原本SHA `b423a16054ce4ae3a304f478a531819871b653dd1609218cc4fbf6fb6a551633` を再取得せず、本番 `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ` で1回解析。 `BIFF_WASM` が1シート `A00300`・2,768セル・10分割を保存し、`durableReadbackVerified=true`。
+- 先頭・末尾各8セルを所有者経路で読戻し。原本と解析SHA一致、次offset=8・終端null。空白セルはnull、数値セルを別に保持。能力表示のXLS `UNKNOWN` は本件解析前の状態であり、解析成功と分ける。全件原値・統計意味・他原本の合格ではない。
+- [固定本番の検証証拠](../data/audits/JPSRE_ISSUE52_DOT_C07_9_PRODUCTION_BIFF_ACCEPTANCE_20261215.json)。C07-9実原本に限定して `READY_FOR_VALIDATION`。研究側確認待ち、他担当のC02-15旧XLS再試験は重複させない。原本再取得・配備・研究判定変更なし。
