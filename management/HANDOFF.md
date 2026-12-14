@@ -2648,3 +2648,8 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 既存R484全国4年の差（2017+212,336人、2018+305,326人、2019+388,130人、2020+437,717人）も別系列・別対象粒度の資料として引き継ぐ。両系列を同じ改訂差として合算しない。
 - JPSRE v20の保存索引を247件走査しstatInfId=000032166848は未登録、索引走査完了だが所有者索引対象外原本の不存在を意味しない。GitHubの原本は存在（219,088B）。当時2019版の追加公式Excel URL候補はHTTP404、保存0。再試行しない。
 - [新規計算監査：21行詳細・公式URL・版注意点](../data/audits/CHATGPT_A05_2_R499_VINTAGE_RATES_20261214.json)。新規原値照合0、正式QA A05-2 HOLD・全体PASS20/HOLD89不変、採用・分析なし。次は保存済み当時公表PDFとGitHub保存済み補間補正Excelを隔離解析し、地域×性別×5歳階級の同座標版差を直接計算。2026-12-14 18:11 JST記録。
+
+
+### 2026-12-14T18:13:03+09:00／次工程：Actions Issue #54→診断PR #53→XLS Issue #52
+- [C07-9 CIランナー未割当の監査記録](../data/audits/RESEARCH_C07_9_ISSUE52_CI_RUNNER_ALLOCATION_20261214.json)に、ランナー未割当4ジョブ、run 49250986607の失敗ジョブ再実行2回目、JPSRE本番不変・品質判定不変を記録。Issue [#54](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/54)でGitHub Actions起動障害を管理。PR [#53](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/53)はDraft・head b31a6c10eee702e0e5edc28004caa64a18d8b4bf35acf12d746e069ad1cd1987、source mock 5/5 PASSだがNative Node CI未実施。無料枠保護のため無根拠なリトライ禁止。
+- 次はGitHub Actions実行枠の具体障害を証拠で確認、Nodeテストと隔離回帰が合格後にProtected previewを実施。保存原本SHA b423a16054ce4ae3a304f478a531819871b653dd1609218cc4fbf6fb6a551633を再取得せず使用し、launchPhaseの本番診断から実修復へ。正式C07-9 HOLD、全体PASS20/HOLD89維持。
