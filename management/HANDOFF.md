@@ -3194,3 +3194,7 @@ S PASS 2件追加（67/109、HOLD42、当該更新時）。厚労省2023-04-14�
 - 既存[図3.3の直接原値24件監査](../data/audits/CHATGPT_C01_16_FIGURE3_3_INDEPENDENT_CHECK_20261214.json)を新規転記なしで再利用し、[固定CSV](../data/processed/C01_16_SES_ACHIEVEMENT_MIDDLE_SCHOOL_2013_2017_2021_20261207.csv)と2013/2017/2021×国語・数学×SES4層（中学校偏差値）24/24対応、一意24、欠落・重複・値不一致0。**C01-16 S=PASSはこの24値・1PDFのみ限定**。C PARTIAL_ACQUISITION（家庭SES合成指標を所得単独と混同しない、2013/2017/2021以外・2024年・別学年／地域未保証）、I NOT_ASSESSED、A NOT_AUTHORIZED、旧7条件HOLD、正式研究採用なし。
 - [新監査](../data/audits/CHATGPT_C01_16_FIG33_24_VALUES_PDF_SHA_SOURCE_PASS_20261215.json) commit `7769e13bfe9042a81acb741de9fc0950b9e90644`、[109正式台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) commit `84d0a6b4dc13610565766b5dbeab3df817e45044`。直前S 68PASS/41HOLD→**69PASS/40HOLD**（今回+1）、旧7条件20/89維持。保存後読戻し実施。今回新原表画像転記0、分析0。
 - **次の作業**：同一24値・同一SHAの再監査は不要。C01-16の研究要求と既存2024年公式資料・SES階級、対象校種・学年、地域・年度の対応を比較。既存A/C不足を維持し、他指標結合前に名指しI審査。
+
+
+### 2026-12-15T00:26:50.478+09:00 G01-15
+S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定。原本独立SHA一致、本文4/4。C/I/A/legacy変更なし。監査 data/audits/CHATGPT_G01_15_CAO_SOURCE_SHA_20261215.json、台帳 69b756f071e8f222f26898a69d284e76917ad428。
