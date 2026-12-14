@@ -1,0 +1,247 @@
+{
+  "audit_id": "CHATGPT-P03-9-NAKAMOTO-2022-TABLE2-12-PAIRS",
+  "recorded_at_jst": "2026-12-15T01:01:57.984+09:00",
+  "repo": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+  "branch": "research/acquisition-qa-r142",
+  "focus": [
+    "P03-9",
+    "P03-10",
+    "P03-12",
+    "P03-13"
+  ],
+  "prior_audit": "data/audits/CHATGPT_P03_9_SIDER_NAKAMOTO_RELEASE_DID_SCREENING_20261215.json",
+  "sources": [
+    {
+      "kind": "Sider Scholar metadata direct lookup",
+      "identifier": "doi:10.1016/j.cegh.2022.101149",
+      "openalex_work": "https://openalex.org/W4302287502",
+      "scholar_result_id": "04fe8e5d-e3dc-4cc6-880a-79eb25e6e75a",
+      "status": "DOI_TITLE_AUTHORS_PDF_LINK_MATCH",
+      "pdf_url": "https://cegh.net/article/S2213398422001919/pdf"
+    },
+    {
+      "kind": "publisher original PDF indexed table text",
+      "url": "https://cegh.net/article/S2213398422001919/pdf#page=3",
+      "coordinate": "printed page 3, Results, Table 2",
+      "status": "TEXT_EXTRACT_12_ROWS_VERIFIED_IN_INDEX; PDF_VISUAL_SCREENSHOT_FAILED_ORIGIN_NOT_ACCESSIBLE",
+      "note": "The web PDF screenshot tool returned origin inaccessible, so do not represent as independent visual/manual page-3 verification. PDF direct raw bytes not archived."
+    },
+    {
+      "kind": "peer-reviewed published primary article PMC indexed full text",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9534784/",
+      "coordinate": "Results Table 2, methods section",
+      "status": "SEARCH_INDEXED_HTML_TEXT_VERIFIED; DIRECT_HTML_OPEN_RECAPTCHA"
+    },
+    {
+      "kind": "PubMed original bibliography",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36217371/",
+      "status": "DOI_DATE_JOURNAL_AUTHOR_ABSTRACT_VERIFIED"
+    }
+  ],
+  "paper": {
+    "title": "The impact of declaring the state of emergency on human mobility during COVID-19 pandemic in Japan",
+    "authors": [
+      "Daisuke Nakamoto",
+      "Shuko Nojiri",
+      "Chie Taguchi",
+      "Yuta Kawakami",
+      "Satoshi Miyazawa",
+      "Manabu Kuroki",
+      "Yuji Nishizaki"
+    ],
+    "doi": "10.1016/j.cegh.2022.101149",
+    "journal": "Clinical Epidemiology and Global Health",
+    "published_online": "2022-10-06",
+    "citation": "17 (2022) 101149"
+  },
+  "study": {
+    "general_data": "LocationMind xPop based on consented smartphone location data, daily Japan prefectures 2020-02-01 to 2021-04-30; GPS movement aggregated and calibrated to national census.",
+    "method": "Difference-in-differences, time and treatment status; prefecture-level human mobility logarithmically transformed; coefficients reported in Table 2 as percentages; precise coefficient-to-percentage back-transformation and CI construction require supplement scrutiny.",
+    "later_lifted_group": [
+      "Kanagawa",
+      "Chiba",
+      "Saitama"
+    ],
+    "no_tokyo_comparison": "Tokyo excluded from matched comparison due extreme population/density; descriptive four Tokyo metro prefectures should not be confused with estimated three comparator prefectures.",
+    "earlier_lifted_group": [
+      "Osaka",
+      "Aichi",
+      "Hyogo",
+      "Fukuoka"
+    ],
+    "background_six_early_lifted": [
+      "Gifu",
+      "Aichi",
+      "Kyoto",
+      "Osaka",
+      "Hyogo",
+      "Fukuoka"
+    ],
+    "intervention_times": {
+      "reference_lift": "2021-03-21",
+      "earlier_lift": "2021-02-28",
+      "comparison_period": "21 days before and after 2021-03-01",
+      "not_2020_first_emergency": true
+    },
+    "outcome": "prefectural daily interprefectural human mobility; not infections, disease severity or deaths.",
+    "note": "Paper describes 84 days across two 21-day pre/post conditions, but the exact regression panel structure and sampling unit need supplementary verification before sample-size/covariance audit."
+  },
+  "table2": {
+    "coordinate": "Results, Table 2 printed page 3",
+    "n_rows": 12,
+    "units": "publisher displayed percentages (%)",
+    "rows": [
+      {
+        "reference": "Kanagawa",
+        "earlier_lifted": "Osaka",
+        "estimate_pct": 97.7,
+        "ci_lower_pct": 96.5,
+        "ci_upper_pct": 98.9,
+        "p_value": "<0.01"
+      },
+      {
+        "reference": "Kanagawa",
+        "earlier_lifted": "Aichi",
+        "estimate_pct": 97.2,
+        "ci_lower_pct": 95.8,
+        "ci_upper_pct": 98.6,
+        "p_value": "<0.01"
+      },
+      {
+        "reference": "Kanagawa",
+        "earlier_lifted": "Hyogo",
+        "estimate_pct": 96.3,
+        "ci_lower_pct": 95,
+        "ci_upper_pct": 97.5,
+        "p_value": "<0.01"
+      },
+      {
+        "reference": "Kanagawa",
+        "earlier_lifted": "Fukuoka",
+        "estimate_pct": 96.4,
+        "ci_lower_pct": 95.1,
+        "ci_upper_pct": 97.7,
+        "p_value": "<0.01"
+      },
+      {
+        "reference": "Chiba",
+        "earlier_lifted": "Osaka",
+        "estimate_pct": 97.3,
+        "ci_lower_pct": 96.2,
+        "ci_upper_pct": 98.4,
+        "p_value": "<0.01"
+      },
+      {
+        "reference": "Chiba",
+        "earlier_lifted": "Aichi",
+        "estimate_pct": 96.7,
+        "ci_lower_pct": 95.4,
+        "ci_upper_pct": 98,
+        "p_value": "<0.01"
+      },
+      {
+        "reference": "Chiba",
+        "earlier_lifted": "Hyogo",
+        "estimate_pct": 95.8,
+        "ci_lower_pct": 94.7,
+        "ci_upper_pct": 96.9,
+        "p_value": "<0.01"
+      },
+      {
+        "reference": "Chiba",
+        "earlier_lifted": "Fukuoka",
+        "estimate_pct": 95.9,
+        "ci_lower_pct": 94.7,
+        "ci_upper_pct": 97.2,
+        "p_value": "<0.01"
+      },
+      {
+        "reference": "Saitama",
+        "earlier_lifted": "Osaka",
+        "estimate_pct": 98.1,
+        "ci_lower_pct": 97,
+        "ci_upper_pct": 99.1,
+        "p_value": "<0.01"
+      },
+      {
+        "reference": "Saitama",
+        "earlier_lifted": "Aichi",
+        "estimate_pct": 97.5,
+        "ci_lower_pct": 96.3,
+        "ci_upper_pct": 98.8,
+        "p_value": "<0.01"
+      },
+      {
+        "reference": "Saitama",
+        "earlier_lifted": "Hyogo",
+        "estimate_pct": 96.6,
+        "ci_lower_pct": 95.5,
+        "ci_upper_pct": 97.7,
+        "p_value": "<0.01"
+      },
+      {
+        "reference": "Saitama",
+        "earlier_lifted": "Fukuoka",
+        "estimate_pct": 96.7,
+        "ci_lower_pct": 95.6,
+        "ci_upper_pct": 97.9,
+        "p_value": "<0.01"
+      }
+    ],
+    "internal_checks": {
+      "ci_contains_all_point_estimates": true,
+      "all_p_values_less_than_0_01": true,
+      "unique_comparison_pairs": true
+    },
+    "disambiguation": "Chiba–Osaka 97.3% [96.2,98.4] is distinct from Saitama–Osaka 98.1% [97.0,99.1]; no source contradiction.",
+    "caution": "Numerical estimates near 100% must NOT be described as percentage mobility reduction or percent infections prevented; original regression log transform and exponentiated representation needs supplementary method audit."
+  },
+  "inference": {
+    "bounded_verified_claim": "Table 2 reports statistically significant DID contrasts in modeled mobility for 12 pairs, 21 days following differential release timing.",
+    "not_proven": [
+      "Observational DiD's parallel trends, no interference or exogenous timing are independently verified",
+      "Cause-specific infection prevention persistence beyond policy lift",
+      "Policy-caused reduction of infections, hospitalizations or mortality",
+      "2020-05-25 lifting effect persistence quantified",
+      "Risk-free 2021-to-2020 transportability"
+    ],
+    "no_new_model_fit": true
+  },
+  "jpsre_v20": {
+    "service_capabilities_checked": true,
+    "source_capabilities_checked": true,
+    "PMC_CEGH_Elsevier_official_hosts_approved": false,
+    "owner_file_search": {
+      "filter": "Nakamoto",
+      "scanned": 32,
+      "matches": 0,
+      "scan_complete": false
+    },
+    "new_original_download": 0,
+    "new_original_archival_SHA": null
+  },
+  "qa_v2": {
+    "S": "HOLD",
+    "C": "HOLD_UNVERIFIED",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "S_promotions": 0,
+    "reason": "Publisher PDF source not independently archived as original bytes / sha256 / readback; secondary uncertainty interpretation and policy effect duration remain unverified."
+  },
+  "ledger_before": {
+    "all_s_pass": 81,
+    "p03_s_pass": 0,
+    "p03_n": 9
+  },
+  "ledger_after": {
+    "all_s_pass": 81,
+    "p03_s_pass": 0,
+    "p03_n": 9
+  },
+  "next": [
+    "Retrieve exact original PDF bytes in a permitted route, record URL/JST/SHA-256, push to GitHub and independently read back; do not bypass JPSRE official-host allowlist.",
+    "Fetch and audit Supplementary 2x2 DID cells, percentage back-transform, baseline, clustering/SE and parallel pre-trends; Table 2 text is verified but point-estimate causal validity is not.",
+    "Distinguish 2021-02-28 mobility policy-end effect and 2020-05-25 infection effect decay; search a paper with direct post-lift incidence outcome, counterfactual and lag-specific effect with CI.",
+    "If original acquisition unavailable, retain bounded table-level descriptive citation only and no automatic QA promotion."
+  ]
+}
