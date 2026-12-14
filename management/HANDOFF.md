@@ -2866,3 +2866,10 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - [監査証拠](../data/audits/CHATGPT_A01_1_GITHUB_ARCHIVED_XLSX_SHA256_INDEPENDENT_READBACK_20261214.json)：消防庁公式救急搬送困難事案の既存GitHub XLSX `data/raw/research/issue20-followup/A01-1.xlsx` を GitHub `fetch_file(encoding=base64)` で実際に読み、デコード済み286,999バイトのSHA-256を独立したJSアルゴリズムで再計算。**bc586c494b32dd83c8d79c1ffd736e828ca208c93a7932667c5a606e1a6a4101** は2026-12-12公式取得時記録に完全一致。ZIP形式の先頭シグネチャも確認。GitHub保存原本の完全性はPASS（公式サイトの現行版が同一バイトであること、内部の統計意味論までは認定しない）。公表原本への再アクセス0件。
 - 既存構造監査（4シート、52消防本部、43,419数値＋1原表空欄、834完全週の印字合計一致）を再利用。JPSRE現所有者索引・原本は未保存のため原本＋来歴認証読戻し `ORIGINAL_UNAVAILABLE` のまま。JPSRE保存障害とGitHubの原本完全性を混同しない。今後、原値独立標本と消防本部参加・週次公表版定義が必要。
 - 正式109項目台帳のA01-1監査証拠・S=HOLD理由を更新・読戻し。全体新S **PASS35/HOLD74**（他の並行変更を保持）、A01-1 **S=HOLD, C=PARTIAL_ACQUISITION, I=NOT_ASSESSED, A=NOT_AUTHORIZED**、旧七条件QAと研究採用の変更なし。新規取得0、分析0。
+
+
+### 2026-12-14T21:56:21.102+09:00／E00-7：全国重症者数原本SHAおよび1095日独立全数照合、S限定PASS
+- [今回の監査記録](../data/audits/CHATGPT_E00_7_NATIONAL_1095_GITHUB_ORIGINAL_REHASH_QAV2_20261214.json)をGitHub新設・読み戻し。並行A01-1は既に別作業でS-PASSになっていたため再監査せず、未PASSのE00-7へ切替え。厚労省旧公開固定CSVのGitHub原本130,329バイトを実読み戻しし独立SHA-256（`9a3947cf…`）一致。全国2020-05-09～2023-05-08日次ALL **1095/1095** と7日単純移動平均 **1089/1089** 全件原値検証、欠測重複0。旧R284結果を再利用しながら本ターンでも原本→加工値を再計算。
+- 旧CSV原本の2023-05-09全国値60は固定対象外。先行R300で47都道府県列の103日に欠測等があるためC=PARTIAL、全国ALLを47都道府県合算に置き換えない。ICU/人工呼吸器による2020-05-09以前の補助指標は異なる定義として自動接続しない。
+- JPSRE v20は旧厚労省サブドメイン `covid19.mhlw.go.jp` を `OFFICIAL_HOST_NOT_APPROVED` で通信前拒否。保存原本索引全件走査で該当SHA未登録。セキュリティ確認を伴う個別ホスト許可と原本保存受入を[Issue #56](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/56)として提出。利用者保存へのJPSRE認証読戻し未実施を明示、同URLの無益な再取得をしない。
+- 正式109項目QA台帳の**E00-7 S=PASS**（固定原本の全国1095日および算式1089日限定）に更新・読戻し、全体新版S **37 PASS/72 HOLD**。C PARTIAL、I未審査、A未許可、旧7条件20 PASS/89 HOLD、正式採用変更なし。次回E00-7の既済全国日次を再監査せず他S-HOLDへ。並行H01-2/H01-12/C02-4/C02-15/C07-9/C02-6/A01-1を重複除外。
