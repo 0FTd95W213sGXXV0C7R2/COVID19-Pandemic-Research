@@ -14747,27 +14747,32 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T22:03:12.020+09:00",
-        "audit_reference": "data/audits/CHATGPT_C04_9_C02_4_JPSRE_OFFICIAL_BOUNDED_EVIDENCE_20261214.json",
+        "reviewed_at_jst": "2026-12-14T22:09:21.380+09:00",
+        "audit_reference": "data/audits/CHATGPT_C02_4_NATIONAL_QUARTERLY_REASON_288_BOUNDED_S_PASS_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得・現行API288セル完結／版差HOLD",
-          "reason": "Official e-Stat fixed 2017Q1–2024Q4 32/32 nationally quarterly leave counts retrieved using explicit dimension filters and checked all numeric with no duplicated time codes. S remains HOLD: JPSRE API wrapper digests do not establish preserved original HTTP bytes and independent original-cell corroboration; see data/audits/CHATGPT_C04_9_C02_4_JPSRE_OFFICIAL_BOUNDED_EVIDENCE_20261214.json. Existing review reason: Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "総務省労働力調査e-Stat表0003024374（2026-11-10公開版）・全国/男女計/休業理由9分類・2017年第1四半期～2024年第4四半期、計288公表原値（単位:万人）に限定。",
+          "reason": "GitHub保存済み公式API応答R152の288座標、今回JPSRE v20の独立取得API 288座標、既存R201正規化JSONLの288座標がコード・時期・単位・原値すべて一致（0不一致、欠落・重複0）。e-Stat原表の公表当時値であり、旧参考表との2021Q2-Q4の12差分は過去の参照版差として保持。公式統計メタデータに2005-10～2021-12のベンチマーク遡及補正系列との差を明示。GitHub読み戻しは実施済みだがJPSRE側の所有者保存API生HTTP原本バイトSHAは未確認。",
           "evidence_refs": [
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
-            "data/audits/CHATGPT_C04_9_C02_4_JPSRE_OFFICIAL_BOUNDED_EVIDENCE_20261214.json"
+            "data/audits/CHATGPT_C04_9_C02_4_JPSRE_OFFICIAL_BOUNDED_EVIDENCE_20261214.json",
+            "data/audits/CHATGPT_C02_4_NATIONAL_QUARTERLY_REASON_288_BOUNDED_S_PASS_20261214.json",
+            "data/audits/R152_ABSENCE_REASON_SELECTED.json",
+            "data/audits/R153_ABSENCE_VERSION_COMPARISON.json",
+            "data/processed/R201_R188_TARGETED_ESTAT_DATA_part5.jsonl",
+            "data/processed/R201_R188_TARGETED_ESTAT_DATA_part6.jsonl"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "部分取得・現行API288セル完結／版差HOLD",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "公表時値と補正値の接続、旧参考表で差がある3期、理由別の採用版。"
+          "scope": "全国男女計、休業理由9分類×2017Q1～2024Q4の288/288公式公表値は完全照合。研究の男女別、地域別、遡及接続版、雇用者等の分母や追加期間は対象外。",
+          "reason": "公表当時版と2021年以前を遡及補正した参考系列は一致しない場合があり、旧参考9期・81座標中12差異の版接続条件未解決。既存公表版固定原値は保存しても、研究全範囲の結合条件は未確認。",
+          "study_scope_gap": "旧2023年参考表2021Q2～2021Q4の差分12座標と2021年以前ベンチマーク遡及補正の接続、男女別・地域別系列、休業率分母との整合性、実際の分析利用審査。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
           "named_use": null,
-          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+          "reason": "2005-10～2021-12のベンチマーク変更後接続値・労働力/就業者分母・政策日付との結合は未検証。"
         },
         "analysis": {
           "status": "NOT_AUTHORIZED"
@@ -14781,7 +14786,27 @@
         "evidenced_registered_paths": 1,
         "evidence_paths_verified": true,
         "evidence_refs": [
-          "data/audits/CHATGPT_C04_9_C02_4_JPSRE_OFFICIAL_BOUNDED_EVIDENCE_20261214.json"
+          "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+          "data/audits/CHATGPT_C04_9_C02_4_JPSRE_OFFICIAL_BOUNDED_EVIDENCE_20261214.json",
+          "data/audits/CHATGPT_C02_4_NATIONAL_QUARTERLY_REASON_288_BOUNDED_S_PASS_20261214.json",
+          "data/audits/R152_ABSENCE_REASON_SELECTED.json",
+          "data/audits/R153_ABSENCE_VERSION_COMPARISON.json",
+          "data/processed/R201_R188_TARGETED_ESTAT_DATA_part5.jsonl",
+          "data/processed/R201_R188_TARGETED_ESTAT_DATA_part6.jsonl"
+        ],
+        "research_scope_gap": "旧2023年参考表2021Q2～2021Q4の差分12座標と2021年以前ベンチマーク遡及補正の接続、男女別・地域別系列、休業率分母との整合性、実際の分析利用審査。",
+        "source_versions": [
+          {
+            "stats_data_id": "0003024374",
+            "official_url": "https://www.e-stat.go.jp/dbview?sid=0003024374",
+            "published": "2026-11-10",
+            "github_api_archive": "data/audits/R152_ABSENCE_REASON_SELECTED.json",
+            "github_api_blob_sha1": "4b745f19e49149d15216bfd97f5565c4b9f28502",
+            "api_response_sha256": "71b234aedb097c3bc59b6e8836d291708ca6b28ed07a410b844f45093d70b405",
+            "sha_meaning": "archived API wrapper digest, not independently raw HTTP bytes",
+            "scope": "2017Q1–2024Q4, national, total sex, nine reasons, 288 coordinates, published-time original values",
+            "owner_original_archive": "NOT_VERIFIED"
+          }
         ]
       }
     },
@@ -22613,12 +22638,12 @@
     ],
     "latest_decision_type": "E00_7_MHLW_FIXED_CSV_NATIONAL_1095_RAW_ALL_FULL_SAMPLE_SHA_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-14T22:05:57.953+09:00",
-      "item": "C04-9",
+      "at_jst": "2026-12-14T22:09:21.380+09:00",
+      "item": "C02-4",
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_C04_9_ADJUSTED_MONTHLY_165_BOUND_S_PASS_20261214.json",
-      "s_pass": 39,
-      "s_hold": 70
+      "audit": "data/audits/CHATGPT_C02_4_NATIONAL_QUARTERLY_REASON_288_BOUNDED_S_PASS_20261214.json",
+      "s_pass": 40,
+      "s_hold": 69
     }
   }
 }
