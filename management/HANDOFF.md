@@ -3424,3 +3424,11 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - 1080 → 4983 source coordinates; +3903 FY2020 occupation/industry/region. Existing evidence reused; no new acquisition. 315 repeated aggregates and 48 cross-item overlaps are not independent observations.
 - S remains PASS; C/I/A and legacy statuses unchanged. No additional item PASS counted.
 - [Formal register](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json).
+
+
+### 2026-12-15T01:46:05.668+09:00／P03-1・P03-10・P03-12・P03-13：PMC原著2本の独立SHA-256監査・限定S-PASS（研究ChatGPT）
+- 2020年Kuniya原著 `PMC7429510` GitHub既存HTML 173,257 bytes、SHA-256 `c56b714a40f8919f0f3fc2290d9618e82c77b0d450c4b7541f0512165152e10a`、2021年Jungら原著 `PMC8101538` 184,062 bytes、SHA-256 `8d28d2138dcb7318222a16ec5d3db582e0158f887cc879899a38ef24e9e3c82f` をGitHub原本から独立再計算し、2026-12-12取得記録と2/2一致。SHA-256実装は標準'abc'テストベクトル一致。原本再ダウンロード0、JPSRE v20のPMC未許可ホストに再接続せず。
+- KuniyaのSEIR/重み付き最小二乗、接触率低下モデル推定86%、Rc 0.36（95%CI 0.34–0.39）、2020-06-30の解除後Re 1.17（95%CI 1.08–1.26）を原著本文直接照合。Jungの次世代行列・ハイリスク接触10/30/50%削減**仮想シナリオ**、東京・大阪Rと95%ベイズ信用区間を原著直接照合。異なる推定対象・CI/CrIを混合しない。実施済み政策の因果効果は未認定。
+- **S-PASS新規4件**：P03-1（当該論文の初期緊急事態宣言モデル）、P03-10（Jung仮想強度別モデル）、P03-12（当該出版推定値と区間、86%に対応するCIは未確認）、P03-13（当該2原著のモデル・仮定）。各C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧七条件不変。**P03-9は解除政策の残効消失日・持続期間を原著が直接推定していないためHOLD維持**。
+- 作業中に別担当X01-13の新S-PASSを確認、最新台帳S85/H24に4件を安全併合し、最終**S89/H20**。旧七条件20 PASS/89 HOLD。正式台帳更新commit `bdff7aea6c0d668b99cfeed8b9a1a359423cbe49`。監査JSON [独立原本照合・4項目限定判定](../data/audits/CHATGPT_P03_4_ITEMS_BOUNDED_PMC_ORIGINAL_SHA_QA_20261215.json) commit `72680116a775e7d17785c973beba8e5f46d1b0e7`。
+- 未処理課題は他のP03原著保存・独立照合、解除後の政策効果の直接持続期間、他の研究全範囲。原本の重複取得・分析・因果推論は禁止。
