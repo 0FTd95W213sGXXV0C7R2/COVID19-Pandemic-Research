@@ -8048,19 +8048,20 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T19:17:43+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_H01_2_2018_AOMORI_SOURCE_195_FULL_CROSSCHECK_20261214.json",
+        "reviewed_at_jst": "2026-12-14T19:32:20+09:00",
+        "audit_reference": "data/audits/CHATGPT_H01_2_HOKKAIDO_2017_2024_FIVE_CAUSES_1560_SOURCE_CROSSCHECK_20261214.json",
         "source": {
           "status": "PASS",
-          "scope": "LIMITED_OFFICIAL_SOURCE_ONLY: Aomori Prefecture 2018, published e-Stat Table 2 cause categories 02000/09000/10000/18000/20000, 13 year/month partitions, all three sexes, all-age counts 195/195. NOT full H01-2 scope.",
-          "reason": "Prior published 2018 Aomori source original SHA-256/Git stored readback evidence reused; 195/195 official published source CSV values exactly match independently archived e-Stat API source table R507/R524 for the fixed 5 causes × 13 times × 3 sexes, full bounded selected-cell population. No other years, regions or causes certified. GitHub connector CP932 Base64 returns re-encoded bytes, so fresh raw SHA recheck is NOT claimed; prior acquisition readback and Git metadata are the saved original evidence.",
+          "scope": "2018 Aomori: official 5 cause × 13 annual/month × 3 sex = 195/195 (prior bounded S PASS); 2017–2024 Hokkaido: 8 publisher original CSVs × 5 causes × 13 annual/month × 3 sexes = 1,560/1,560 independent literal agreement with fresh JPSRE v20 e-Stat API; all ages only. NO other prefecture, cause, age strata or research-full coverage certified.",
+          "reason": "Prior published 2018 Aomori source original SHA-256/Git stored readback evidence reused; 195/195 official published source CSV values exactly match independently archived e-Stat API source table R507/R524 for the fixed 5 causes × 13 times × 3 sexes, full bounded selected-cell population. No other years, regions or causes certified. GitHub connector CP932 Base64 returns re-encoded bytes, so fresh raw SHA recheck is NOT claimed; prior acquisition readback and Git metadata are the saved original evidence. Extension confirmed 2026-12-14T19:32:20+09:00: independent primary CSV vs freshly retrieved official e-Stat API, 2017-2024 Hokkaido eight vintage CSVs: 1,560/1,560 exact literal matches, zero mismatches. Archived original SHA-256 provenance/readback reused; connector CP932 UTF-8 reencoding not treated as raw byte digest verification.",
           "evidence_refs": [
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
             "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
             "data/audits/R530_H01_2_MAJOR5_SEX_MONTH_2017_2024_FULL_EVIDENCE.json",
             "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
             "data/audits/CHATGPT_GITHUB_CP932_ORIGINAL_BASE64_TRANSPORT_QA_20261214.json",
-            "data/audits/CHATGPT_QA_V2_H01_2_2018_AOMORI_SOURCE_195_FULL_CROSSCHECK_20261214.json"
+            "data/audits/CHATGPT_QA_V2_H01_2_2018_AOMORI_SOURCE_195_FULL_CROSSCHECK_20261214.json",
+            "data/audits/CHATGPT_H01_2_HOKKAIDO_2017_2024_FIVE_CAUSES_1560_SOURCE_CROSSCHECK_20261214.json"
           ]
         },
         "coverage": {
@@ -22377,8 +22378,8 @@
       "PASS": 20,
       "HOLD": 89
     },
-    "note": "This new-source-PASS count is not the legacy full seven-condition item PASS count and does not imply integration, adoption, missing-region imputation, or analysis.",
-    "latest_review_at_jst": "2026-12-14T19:17:43+09:00",
+    "note": "This new-source-PASS count is not the legacy full seven-condition item PASS count and does not imply integration, adoption, missing-region imputation, or analysis. New H01-2 source scope extension to 8 Hokkaido year-vintage originals (1,560 exact matches) does not increment count, currently PASS31/HOLD78; legacy PASS20/HOLD89 unchanged.",
+    "latest_review_at_jst": "2026-12-14T19:32:20+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
     "reviewed_source_HOLD_count": 78,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
@@ -22395,7 +22396,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_QA_V2_H01_2_2018_AOMORI_SOURCE_195_FULL_CROSSCHECK_20261214.json",
+    "latest_decision_audit": "data/audits/CHATGPT_H01_2_HOKKAIDO_2017_2024_FIVE_CAUSES_1560_SOURCE_CROSSCHECK_20261214.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -22405,6 +22406,6 @@
       "A02-14",
       "H01-2"
     ],
-    "latest_decision_type": "H01_2_AOMORI_2018_FIVE_CAUSES_195_195_BOUNDED_S_ONLY"
+    "latest_decision_type": "H01_2_2017_2024_HOKKAIDO_1560_OF_1560_INDEPENDENT_PUBLISHED_CSV_SCOPE_EXTENSION"
   }
 }
