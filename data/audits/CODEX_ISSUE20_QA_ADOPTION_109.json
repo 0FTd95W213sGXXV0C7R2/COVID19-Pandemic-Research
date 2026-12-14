@@ -2005,23 +2005,35 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-15T00:40:19.251+09:00",
+        "audit_reference": "data/audits/CHATGPT_P02_1_FIGSHARE_V2_8225_ORIGINAL_SHA_BOUNDED_S_PASS_20261215.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（指標範囲限定）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "原著者Figshare v2の1公式配布Excel（2020-01-06〜06-28、47都道府県×175日＝8225日県、stayhome原列）。著者資料の限定版S-PASSであり、日本政府の公式e-Stat原本ではない。",
+          "reason": "原著PLOS ONEのData AvailabilityはFigshare v1を明示するが、保存GitHub実体は著者公開Figshare v2であることを旧公式API MD5/サイズ監査で確定。今回GitHub Excel731879 Bを全バイト独立復元・SHA-256再計算し公式v2既存原本SHA d89ba8080b798d26c3eb7a189d76453713c8cddea2e7612395e78a0320194f61に一致、v1とは不一致。既存v1/v2日県キー8225/8225・共通17列+改名3列全値一致の独立原本比較を再利用。一般的な人流・市区町村・他年の網羅や論文モデル再現は未認定。",
           "evidence_refs": [
+            "data/audits/CHATGPT_P02_1_FIGSHARE_V2_8225_ORIGINAL_SHA_BOUNDED_S_PASS_20261215.json",
             "docs/P02_FIGSHARE_V1_V2_AUTHOR_SOURCE_PROVENANCE_20261202.md",
-            "data/behavior/raw/covid19_japan.xlsx",
-            "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
-          ]
+            "data/metadata/p02/p02_figshare_version1_vs_version2_cell_provenance_20261202.json",
+            "data/metadata/p02/p02_figshare_v1_field_definition_register_20261201.csv"
+          ],
+          "bounded_pass": {
+            "original_edition": "Figshare 14658618.v2",
+            "saved_workbook": "data/behavior/raw/covid19_japan.xlsx",
+            "sha256": "d89ba8080b798d26c3eb7a189d76453713c8cddea2e7612395e78a0320194f61",
+            "bytes": 731879,
+            "valid_prefecture_day_coordinates": 8225,
+            "fields": 20,
+            "principal_raw_field": "stayhome",
+            "article_cites_v1": true,
+            "repo_contains_v2": true
+          }
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
           "scope": "部分取得（指標範囲限定）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "2020年後半と他年、市町村、別手法の移動指標は未確認。年初基準の外出抑制率と生の移動数を接続しない。"
+          "reason": "原著者公開v2の2020-01-06〜06-28・8225県日座標だけ原本S-PASS。他年や市町村、異なる測定方法の人流が研究要求範囲として未網羅。",
+          "study_scope_gap": "2020年6月29日以降・他年・市区町村・別測定方式。stayhomeは著者定義の外出抑制指数であり、移動実人数・Google Mobility と混同禁止。論文本文v1引用と保存v2の版を用途別管理。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
@@ -2038,7 +2050,17 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 3,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "latest_progress": {
+          "recorded_at_jst": "2026-12-15T00:40:19.251+09:00",
+          "evidence_ref": "data/audits/CHATGPT_P02_1_FIGSHARE_V2_8225_ORIGINAL_SHA_BOUNDED_S_PASS_20261215.json",
+          "source_status": "PASS_BOUNDED_FIGSHARE_V2_STAYHOME_8225",
+          "coverage_status": "PARTIAL_ACQUISITION",
+          "original_sha_match": true,
+          "publisher_original_version": "v2",
+          "author_paper_cited_original_version": "v1",
+          "primary_index": "stayhome"
+        }
       }
     },
     {
