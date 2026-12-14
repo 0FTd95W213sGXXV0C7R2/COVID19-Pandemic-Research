@@ -1214,3 +1214,9 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 - B02-11公式HTML `https://www.mhlw.go.jp/stf/corona5rui.html` をJPSRE v20で取得。原本SHA `dfbdec1bbf23cc9055bda6a39e3cd7c1bd4f28e8a6ea55702b6f612d48725cdd`、78,547 B、200、保存読戻しは取得レスポンス上成功。
 - `declaredContentType=text/html; charset=UTF-8`なのに`contentType=text/csv`, `structure.format=csv`、1,270行候補。元原本に不正なCSV構造QAを適用する危険。さらに`verify_official_file`で`FILE_VERIFICATION_UNAVAILABLE`。独立ハッシュ・実体認定未完、S HOLD。
 - 対応チケット[engine Issue #57](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/57)、原本・来歴・検査結果[監査](../data/audits/CHATGPT_B02_11_5RUI_OFFICIAL_HTML_OWNER_ORIGINAL_AND_CONTENTTYPE_GATE_20261214.json)。受入条件は保存SHAを再利用した実HTML判定、verified owner readback、CSV回帰、誤判定防止・正しいエラー分類。CodexのIssue #52 (XLS)とは別系統。業務中断ではなく研究別項目へ切り替える。
+
+
+### C03-1-WEEK-AND-SCOPE-01／週ラベルと制度別母集団の区別（2026-12-14T23:52:55.832+09:00）
+- 保存済み[週次CSV](../data/raw/research/original-acquisition-20261213/C03-1-employment_subsidy_week-a3b5d123716d.csv)は `5/23~5/29` の直後が `5/24~6/5` であり、期間ラベルが字義通りなら重複。値の累計整合は完全だが、元表の日付誤記か別周期か未確定。研究者が自動補正・二重加算してはならない。
+- 厚労省公式HTML2023年3月末の二制度合計と、同省PDF2023年9月末の雇調金単独を混同すると偽の「原値不一致」になる。原本SHA、9公表値と制度内訳、金額丸め差を[限定QA証拠](../data/audits/CHATGPT_C03_1_155_WEEKLY_CSV_SHA_AND_2023_MARCH_PUBLISHER_CROSSWALK_20261214.json)で確定。原本のバイト真正性は確認、全週独立監査は未完。
+- 解除条件：公式原表で当該週期間の実日付を確認し、2020-2023週別用途に対しリスクAの独立照合を実施。2制度の時点別・版別接続は対象が対応する時だけ認定。C03-1 Sは末時点限定PASS、C部分、I未査定、A未許可のまま。重複取得なし。
