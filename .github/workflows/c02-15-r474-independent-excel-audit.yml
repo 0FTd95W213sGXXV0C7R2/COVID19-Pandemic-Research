@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install pinned XLS reader
+        run: python -m pip install --disable-pip-version-check xlrd==2.0.2
       - name: SHA-256 and original-cell check (archived files only)
         run: python scripts/c02_15_r474_archive_audit_20261215.py
       - name: Upload source QA evidence

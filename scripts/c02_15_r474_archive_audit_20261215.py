@@ -2,6 +2,7 @@
 """Offline R474 archived Excel SHA-256 and source-cell audit. No network or QA promotion."""
 import collections, datetime, hashlib, io, json, pathlib, posixpath, re, sys, unicodedata, zipfile
 from decimal import Decimal
+import xlrd
 from xml.etree import ElementTree as ET
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 A=ROOT/'data/audits/'
@@ -54,7 +55,7 @@ def main():
  prior={}
  for file in PARTS:
   for e in json.loads(file.read_text())['records']:prior[e['path']]=e
- errs=[]; diffs=[]; files=[]; label_examples=[]; xlsx_values=0; xlsx_matches=0; xls_reused=0; total_bytes=0
+ errs=[]; diffs=[]; files=[]; label_examples=[]; xlsx_values=0; xlsx_matches=0; xls_reused=0; xls_direct=0; xls_direct_matches=0; total_bytes=0
  counts=collections.Counter(x['original_value_state'] for x in candidates)
  if len(originals)!=192 or len(candidates)!=3954 or counts!=collections.Counter({'NUMERIC':3166,'ORIGINAL_MARKER':98,'BLANK':690}):errs.append('Input 192/3954/3166/98/690 structure changed')
  for key,s in sorted(originals.items()):
@@ -71,7 +72,20 @@ def main():
     p=prior.get(s['path'])
     assert p and p['sha_match'] and p['size_match'] and p['source_sha256']==s['sha256'] and p['compared']==17 and p['matching']==17,'Old XLS BIFF prior audit unavailable'
     assert len(p['comparisons'])==17 and all(x['match'] for x in p['comparisons']),'Old XLS BIFF mismatch'
-    result['compared']=result['matched']=17;result['method']='Previously verified original BIFF record readout';xls_reused+=17
+    book=xlrd.open_workbook(file_contents=b,on_demand=True)
+    sheet=book.sheet_by_name(s['original_sheet'])
+    result['method']='Independent xlrd 2.0.2 BIFF readout; previously recorded direct BIFF values crosschecked'
+    for c in cands:
+     row=int(re.search(r'\d+',c['employment_cell']).group())
+     got=sheet.cell_value(row-1,17);ok=equal(got,c['original_value'])
+     result['compared']+=1;result['matched']+=ok;xls_direct+=1;xls_direct_matches+=ok
+     labels=[str(sheet.cell_value(row-1,col)) for col in range(min(17,sheet.ncols)) if isinstance(sheet.cell_value(row-1,col),str) and sheet.cell_value(row-1,col)]
+     matched_count=sum(norm(x).startswith(norm(c['original_industry'])) for x in labels)
+     result['labels_prefix_verified']+=(matched_count==1)
+     if not ok:diffs.append({'path':s['path'],'cell':c['employment_cell'],'expected':c['original_value'],'actual':str(got),'state':c['original_value_state']})
+     if len(label_examples)<30 and matched_count!=1:label_examples.append({'path':s['path'],'row':row,'expected_label':c['original_industry'],'row_strings':labels[:5]})
+    book.release_resources()
+    xls_reused+=17
    else:
     values,labels,formulas,sheet_path=xlsx(b,s['original_sheet']);result['sheet_path']=sheet_path;result['formula_cached_count']=len(formulas)
     for c in cands:
@@ -81,8 +95,9 @@ def main():
      if not ok:diffs.append({'path':s['path'],'cell':c['employment_cell'],'expected':expected,'actual':str(got),'state':c['original_value_state'],'formula_cache':c['employment_cell'] in formulas})
      if len(label_examples)<30 and not (sum(norm(x).startswith(norm(c['original_industry'])) for x in labels[row])==1):label_examples.append({'path':s['path'],'row':row,'expected_label':c['original_industry'],'row_strings':labels[row][:5]})
   except Exception as exc:result['error']=f'{type(exc).__name__}: {exc}';errs.append({'path':s['path'],'error':result['error']})
- summary={'audit_id':'C02-15-20','item_id':'C02-15','recorded_at_jst':start,'scope':'Saitama 2017-2024, 5+ and 30+, original employment column R','no_official_redownload':True,'workbooks':len(files),'sha_matches':sum(x.get('sha_match',False) for x in files),'size_matches':sum(x.get('size_match',False) for x in files),'total_bytes':total_bytes,'xls_reused_biff_cells':xls_reused,'xlsx_direct_xml_cells':xlsx_values,'xlsx_direct_xml_matches':xlsx_matches,'total_cells_checked_or_reused':sum(x['compared'] for x in files),'total_cells_matching_or_reused':sum(x['matched'] for x in files),'xlsx_label_prefix_verified_matches':sum(x['labels_prefix_verified'] for x in files),'industry_label_method':'Unique normalized prefix among A:Q row text (official strings append kana pronunciation)','discrepancies':len(diffs),'errors':len(errs),'status':'VALUE_VERIFIED_ONLY_IF_ALL_MATCH_AND_LABEL_SEMANTICS_SEPARATELY_CHECKED','QA_S':'HOLD_PENDING_SEMANTIC_REVIEW','QA_C':'PARTIAL_ACQUISITION','QA_I':'NOT_ASSESSED','QA_A':'NOT_AUTHORIZED','new_s_pass_items':0,'limitations':['XLS source numeric verification reused from pre-existing independent BIFF audit, not re-extracted','Source industry label semantic identity requires separate assessment','Other 46 prefectures not in this archive','This audit does not authorize research integration/analysis']}
+ summary={'audit_id':'C02-15-20','item_id':'C02-15','recorded_at_jst':start,'scope':'Saitama 2017-2024, 5+ and 30+, original employment column R','no_official_redownload':True,'workbooks':len(files),'sha_matches':sum(x.get('sha_match',False) for x in files),'size_matches':sum(x.get('size_match',False) for x in files),'total_bytes':total_bytes,'xls_prior_BIFF_cells_crosschecked':xls_reused,'xls_direct_BIFF_cells':xls_direct,'xls_direct_BIFF_matches':xls_direct_matches,'xlsx_direct_xml_cells':xlsx_values,'xlsx_direct_xml_matches':xlsx_matches,'total_cells_checked_or_reused':sum(x['compared'] for x in files),'total_cells_matching_or_reused':sum(x['matched'] for x in files),'xlsx_label_prefix_verified_matches':sum(x['labels_prefix_verified'] for x in files if x['path'].endswith('.xlsx')),'xls_label_prefix_verified_matches':sum(x['labels_prefix_verified'] for x in files if x['path'].endswith('.xls')),'industry_label_method':'Unique normalized prefix among A:Q row text (official strings append kana pronunciation)','discrepancies':len(diffs),'errors':len(errs),'status':'VALUE_VERIFIED_ONLY_IF_ALL_MATCH_AND_LABEL_SEMANTICS_SEPARATELY_CHECKED','QA_S':'HOLD_PENDING_SEMANTIC_REVIEW','QA_C':'PARTIAL_ACQUISITION','QA_I':'NOT_ASSESSED','QA_A':'NOT_AUTHORIZED','new_s_pass_items':0,'limitations':['XLS cells independently re-read using pinned xlrd and crosschecked against pre-existing direct BIFF audit','Source industry keys use unique NFKC-prefix matching due appended kana readings; detailed classifications and revised definitions remain for coverage QA','Other 46 prefectures not in this archive','This audit does not authorize research integration/analysis']}
+ if summary['sha_matches']==192 and summary['total_cells_matching_or_reused']==3264 and summary['xlsx_label_prefix_verified_matches']==2788 and summary['xls_label_prefix_verified_matches']==476 and not diffs and not errs:summary['QA_S']='PASS_FOR_BOUNDED_SAITAMA_192_WORKBOOKS_COLUMN_R'
  OUT.write_text(json.dumps({'summary':summary,'files':files,'differences':diffs[:100],'errors':errs,'label_gaps_sample':label_examples,'reused_BIFF_audits':[str(p.relative_to(ROOT)) for p in PARTS]},ensure_ascii=False,indent=2)+'\n')
  print(json.dumps(summary,ensure_ascii=False))
- return 0 if summary['sha_matches']==192 and summary['size_matches']==192 and summary['total_cells_matching_or_reused']==3264 and summary['xlsx_label_prefix_verified_matches']==2788 and not diffs and not errs else 1
+ return 0 if summary['sha_matches']==192 and summary['size_matches']==192 and summary['total_cells_matching_or_reused']==3264 and summary['xlsx_label_prefix_verified_matches']==2788 and summary['xls_label_prefix_verified_matches']==476 and not diffs and not errs else 1
 if __name__=='__main__':sys.exit(main())
