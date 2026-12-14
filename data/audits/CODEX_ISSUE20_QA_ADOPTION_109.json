@@ -14790,7 +14790,9 @@
         }
       ],
       "evidence": [
-        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CHATGPT_C02_6_GITHUB_2024_PDF_REASON_SEX_105_CELLS_20261214.json",
+        "data/audits/CHATGPT_C02_6_QAV2_LIMITED_SOURCE_PASS_2022_2024_72_20261214.json"
       ],
       "source_urls": [
         "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040248465"
@@ -14892,26 +14894,30 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "reviewed_at_jst": "2026-12-14T21:45:57.457+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（指標範囲限定）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "S=PASS ONLY: 2024年公表労働力調査詳細集計公式PDF表1の2022～2024年全国年次・男女計/男女別×非正規雇用者総数＋現職の雇用形態を選んだ主な理由7分類、計72/72セル一致。2017～2021年および四半期・地域・年齢別はこのS-PASSの対象外。",
+          "reason": "公式PDF原本127,839バイトをGitHub保存済みバイトから独立SHA-256で検証（SHA b17ba37f6bbfd9b4441bd02b92490e104c36f40c73362193adfb069dd064550b、2026-12-08 12:33:28 JST取得）。公式一次表の2022～2024年理由63セルおよび総数9セルをJPSRE v20公式APIと独立表現照合し72/72厳密一致、不一致0。2020～2021年理由23/42不一致は版差未確定のため同一認定から明示除外。別統計・分母・COVID分析は未許可。",
           "evidence_refs": [
-            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+            "data/audits/CHATGPT_C02_6_GITHUB_2024_PDF_REASON_SEX_105_CELLS_20261214.json",
+            "data/audits/CHATGPT_C02_6_QAV2_LIMITED_SOURCE_PASS_2022_2024_72_20261214.json",
+            "data/audits/ORIGINAL_SOURCE_BATCH_R144_20261208.json",
+            "data/audits/SOURCE_BATCH_R147_20261208.json"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
           "scope": "部分取得（指標範囲限定）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
+          "reason": "2022～2024年の全国年次・男女別・非正規雇用者総数/理由7種の公式PDF72セルに限りS合格。2017～2021年の公表版の接続未確定、年次全期間の同一版・他属性/地域の研究要求範囲未充足。",
           "study_scope_gap": "Reconcile saved vintage with official benchmark and worker denominator before comparing"
         },
         "integration": {
           "status": "NOT_ASSESSED",
           "named_use": null,
-          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+          "reason": "2022～2024年限定S合格から、基本集計の役員を除く雇用者など他の分母との結合適合性は自動認定しない。"
         },
         "analysis": {
           "status": "NOT_AUTHORIZED"
@@ -14924,6 +14930,26 @@
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 1,
         "evidence_paths_verified": true
+      },
+      "source_adoption_20261214": {
+        "adopted_at_jst": "2026-12-14T21:45:57.457+09:00",
+        "decision": "PASS",
+        "scope": "2022-2024 annual, nationwide, 3 sexes, 8 categories including nonregular total, 72 cells",
+        "official_source_file_sha256": "b17ba37f6bbfd9b4441bd02b92490e104c36f40c73362193adfb069dd064550b",
+        "official_file_url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040248465",
+        "comparison_cells_exact": 72,
+        "comparison_cells_total": 72,
+        "comparison_github_audit": "data/audits/CHATGPT_C02_6_QAV2_LIMITED_SOURCE_PASS_2022_2024_72_20261214.json",
+        "unresolved_outside_scope": {
+          "years": "2017-2021",
+          "reason_differences_2020_2021": 23,
+          "quarterly_source_QA": "HOLD",
+          "JPSRE_owner_storage": "ORIGINAL_UNAVAILABLE while GitHub byte verified"
+        },
+        "coverage": "PARTIAL_ACQUISITION",
+        "integration": "NOT_ASSESSED",
+        "analysis": "NOT_AUTHORIZED",
+        "legacy_qa": "HOLD"
       }
     },
     {
@@ -22456,7 +22482,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 34,
+    "reviewed_source_PASS_count": 35,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -22464,9 +22490,9 @@
       "HOLD": 89
     },
     "note": "H03-1 original XLSX source-scoped 312/312 machine-checked columns and 164/164 precommitted independent original-cell sample; owner JPSRE original+provenance SHA verified. S 34/109 PASS, HOLD75. C HOLD_UNVERIFIED, I NOT_ASSESSED, A NOT_AUTHORIZED, old seven-condition 20/89 unchanged. Current JPSRE Excel parser internal error remains unaccepted.",
-    "latest_review_at_jst": "2026-12-14T21:40:34.094+09:00",
+    "latest_review_at_jst": "2026-12-14T21:45:57.457+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 75,
+    "reviewed_source_HOLD_count": 74,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -22481,7 +22507,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_QA_V2_H03_1_ELEMENTARY_VISION_312_SOURCE_REUSE_20261214.json",
+    "latest_decision_audit": "data/audits/CHATGPT_C02_6_QAV2_LIMITED_SOURCE_PASS_2022_2024_72_20261214.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -22492,8 +22518,14 @@
       "H01-2",
       "H05-6",
       "C03-6",
-      "H03-1"
+      "H03-1",
+      {
+        "id": "C02-6",
+        "scope": "2022-2024 national 72 cells",
+        "evidence": "data/audits/CHATGPT_C02_6_QAV2_LIMITED_SOURCE_PASS_2022_2024_72_20261214.json",
+        "recorded_at_jst": "2026-12-14T21:45:57.457+09:00"
+      }
     ],
-    "latest_decision_type": "H03_1_ELEMENTARY_2017_2024_NATIONAL_312_ORIGINAL_SOURCE_SAMPLE_164_PASS"
+    "latest_decision_type": "C02-6_BOUNDED_SOURCE_PASS_2022_2024_ONLY"
   }
 }
