@@ -2082,3 +2082,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - **B02-6** DOI `10.20593/jabedit.34.1_21`、東京医科歯科大学病院のCOVID-19重症呼吸不全患者72人・家族53人＝質問紙125人、面接患者6・家族4＝10人、説明理解は「9割程度」で厳密な全体率とは扱わない。単施設調査であり全国の因果影響を推定しない。
 - 2026-12-14版QA第8節の原著直接引用・独立原本SHA規則に沿い**B02-1・B02-6の指定原著内容に限定してS=PASS**。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧七条件20PASS/89HOLD不変。正式台帳**S89→91、HOLD20→18**。その他の研究全域への一般化と解析は未承認。
 - 監査：[B02-1・B02-6 SHA-256/出典/区分](../data/audits/CHATGPT_B02_1_B02_6_JSTAGE_BOUNDED_S_PASS_20261215.json) commit `b6174d1606221b01ce5be83c29c5e7cf0f1eb69d`。109件正式台帳更新commit `153b14c4c685060d6f5ae5d7528bf2eb211603ff`。次は残18件の他の原著/母集団未確認部分を優先する。
+
+
+### 2026-12-15T08:02:50.394+09:00／P03-6：Kimura et al. 2025 原著原本完全性PASS／研究項目S-HOLD継続
+- JPSRE v20 `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ` 稼働確認。PMCは公式取得許可ホストに登録されておらず、新規取得0件。GitHubのR438既存原本 `data/raw/research/r438/f4a9a800fd7d044bfaae.html` を全202,995バイト独立SHA-256再計算し、取得台帳 `data/audits/R438_ORIGINAL_ARCHIVE.json` の `5e78640ce3d6241847b7760a69b57b2b2e9ab4a0a7d9d478d44277f9ca09538a` と一致。manifest日時2026-12-13T00:54:28.927280+09:00は個々のHTTP取得時刻と混同しない。
+- 原著出典 `https://pmc.ncbi.nlm.nih.gov/articles/PMC12358257/` / DOI `10.2188/jea.JE20240395`：2020-05-01～2022-11-30入院COVID患者58,175、院内死亡2,312(4.0%)。都道府県別病床使用率を25%未満基準に、25–50%未満 OR1.35[1.19,1.54]、50–75%未満 OR1.89[1.66,2.16]、75%以上 OR2.16[1.80,2.58]（各95%CI）。原著抄録と既存文献台帳 A05-LIT-02 が一致。
+- **P03-6 のS=HOLDを維持**。本研究の公表値は病床逼迫度と死亡の**観察上の関連**であって、特定政策により医療逼迫が減少した量・反実仮想効果ではない。原著自体の真正性と要求指標の適合性は別条件。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。正式109件台帳S-PASS91/HOLD18は不変、旧七条件20/89も不変。
+- 監査 [P03-6原著・推定対象ゲート](../data/audits/CHATGPT_P03_6_KIMURA_2025_ORIGINAL_AND_ESTIMAND_GATE_20261215.json) commit `f717ad6a0ef3602d94ab03f76ec8ece5fbd8a6aa`。追加確認H02-3は [Dot原著照合](../data/audits/DOT-AUD-20261215-189_H02_3_AKITA_PHQ9_DENOMINATORS.json) で本文対図注の2不整合と未確定1座標があり、限定合格にも再判定根拠が不足。HOLD維持。次に政策介入ごとの入院・病床占有・待機人数の比較研究、またはH02-3著者訂正・補足表S1を確認する。
