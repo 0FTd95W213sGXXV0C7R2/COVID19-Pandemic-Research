@@ -2567,3 +2567,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 15:57の失敗7件のうち、既存原本が同定できた3件を目的全数照合（N=k=3、100%、障害全体の3/7）。最新公式配布バイトと固定GitHubの実バイトは3/3完全一致、不一致・判定不能0。C04-9の確報リンク係数は[JPSREで404だった同じ公式URL](https://www.stat.go.jp/data/mbss/zuhyou/link_202501k.xlsx)が通常GETで200。C03-13の令和5年度全国集計は[厚労省現行目録](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000092189.html)の `001465170.pdf` が保存済み。旧 `001465097.pdf` の再試行は不要。
 - E00-13の公式ZIPは保存済みと同一、CRC検査も合格。ただし中身は展開約105 MBのNDJSON 1本で、JPSREの形式拒否原因は未確定。上限・認証は変更しない。別経路再取得で確認に使っただけで、3原本の二重保存・JPSRE再試行は0。
 - [SHA-256・固定原本パス・判定](../data/audits/DOT-AUD-20261214-167_EXISTING_ORIGINALS_REUSE_AFTER_JPSRE_FAILURES.json)（証拠SHA-256 `5e32371e7e0ed721a96bf526f66b7ca819b4c85051fc3af5d458593d70148803`）。この3件は保存済みとして再取得せず、未確認4件を別に扱う。研究HOLD・正式採用不変。
+
+
+### 2026-12-14T16:10:41.004+09:00／研究ChatGPT・第5バッチ、e-Stat公式カタログから原本3件保存
+- JPSRE v20の新規公式カタログ検索（`resolve_official_files`、小ページ）からC04-9のサービス産業動向調査2024年5月・6月（各速報XLSX、18,889B／18,837B）及びC07-9の2021年社会生活基本調査「趣味・娯楽」原本XLSX（35,734B）を取得。3件ともJPSRE `originalSaved=true`、`durableReadbackVerified=true`、`indexState=REGISTERED`、原本/来歴SHAと索引IDあり。今回追加73,460B、累積14原本・1,882,911B。C04-9の1ファイルは決定論的XLSXパーサでセル1080・元表題確認、レストラン産業行の統計的意味は未検証。
+- 2021年社会生活基本調査「スポーツ」原本（29,495B）は公式HTTP 200受信後 `RECOVERY_STATE_WRITE_FAILED`／`RECOVERY_PREPARATION_FAILED`。原本保存は **未確認**、再取得・修復は実行せず、原因切り分け対象とした。本番機能は設定表示でAVAILABLEだが個別の障害が存在。カタログ検索は小ページの一部のみで全数網羅ではない。
+- [取得証拠・公式sourceURL・JST・SHA-256・保存障害](../data/audits/RESEARCH_JPSRE_V20_HOLD89_CATALOG_ACQUISITION_BATCH5_20261214_1610.json)。**正式研究QAはPASS20/HOLD89のまま、分析なし、AIモデル解析・OCRなし**。次は同一失敗recIDの書込状態を読み取り専用で診断し、重複保存を避ける。
