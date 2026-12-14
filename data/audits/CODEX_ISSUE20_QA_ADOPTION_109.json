@@ -5559,8 +5559,8 @@
         {
           "id": 1,
           "criterion": "all CSV register columns are resolved (no 不明; non-applicable values explicitly marked)",
-          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "A05-2 principal register (CSV) updated 2026-12-13 JST with first-party Table10 43776 and Table11 13824 observations, 2021/2024 original and remaining-years publication sources, original SHA/receipt links and independent sampling. Other downstream denominator applicability and harmonized vintage fields not certified, so item HOLD.",
+          "status": "PASS",
+          "reason": "A05-2 principal register (CSV) updated 2026-12-13 JST with first-party Table10 43776 and Table11 13824 observations, 2021/2024 original and remaining-years publication sources, original SHA/receipt links and independent sampling. Other downstream denominator applicability and harmonized vintage fields not certified, so item HOLD. 2026-12-14 18:16 JST 独立CSV構造検査：A05-2主台帳18列18値、空欄・不明0。未確定な統計的分母接続は列に明示されており非記載ではない。追加監査CHATGPT_A05_2_FIVE_QA_GATES_20261214_1816。",
           "prior_r192_decision": "HOLD"
         },
         {
@@ -5580,29 +5580,29 @@
         {
           "id": 4,
           "criterion": "official source URL confirmed",
-          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "R479 verified three additional official e-Stat direct HTTP XLSX statInfIds (000032166849, 000040045497, 000040166083) by content, source headers/years and hash, completing official Table11 originals for 2017–24. R476 other Table11 and R457/R475/R478 Table10 original official URLs pinned.",
+          "status": "PASS",
+          "reason": "R479 verified three additional official e-Stat direct HTTP XLSX statInfIds (000032166849, 000040045497, 000040166083) by content, source headers/years and hash, completing official Table11 originals for 2017–24. R476 other Table11 and R457/R475/R478 Table10 original official URLs pinned. 2026-12-14 18:16 JST 表10・表11の全10公式XLSX statInfId・出典・版範囲・原本SHA照合をR457/R475-R479/R482で監査済み。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 5,
           "criterion": "acquisition date confirmed",
-          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "R479 source receipts and audit dated 2026-12-13T14:14:07.828+09:00 JST (direct HTTP), R475-R478 prior retrieval/readback JST preserved. Original download and cached-source re-use distinguished, acquisition provenance verified for observed sources.",
+          "status": "PASS",
+          "reason": "R479 source receipts and audit dated 2026-12-13T14:14:07.828+09:00 JST (direct HTTP), R475-R478 prior retrieval/readback JST preserved. Original download and cached-source re-use distinguished, acquisition provenance verified for observed sources. 2026-12-14 18:16 JST 全10出典原本のHTTP取得・再利用JSTとSHAはR457/R475-R479で追跡可能。後日の照合日を初回取得日と混同しない。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 6,
           "criterion": "GitHub evidence link confirmed",
-          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "R457/R475–R479 first-party originals and derived data linked in this evidence list with audit JSON/CSV and GitHub Actions run receipts; Table10 43,776, Table11 13,824 original-cell scopes.",
+          "status": "PASS",
+          "reason": "R457/R475–R479 first-party originals and derived data linked in this evidence list with audit JSON/CSV and GitHub Actions run receipts; Table10 43,776, Table11 13,824 original-cell scopes. 2026-12-14 18:16 JST 全原本、取得証拠、原値抽出台帳・独立標本監査をGitHub固定SHA参照で追跡可能。",
           "prior_r192_decision": "PASS"
         },
         {
           "id": 7,
           "criterion": "GitHub stored data readback confirmed",
-          "status": "VERIFIED_FOR_OBSERVED_SUBSET",
-          "reason": "R457/R475–R479 all official original publisher XLSX/PDF hashes and GitHub remote byte SHA checked. R480 independent Table10 2802/2802 and R481 Table11 2518/2518 original-cell stratified random source checks passed, 10 per-table separate strata and 1%-error 95%-detect design. Full cross-variable denominator eligibility is not proved by source-cell audit; item HOLD.",
+          "status": "PASS",
+          "reason": "R457/R475–R479 all official original publisher XLSX/PDF hashes and GitHub remote byte SHA checked. R480 independent Table10 2802/2802 and R481 Table11 2518/2518 original-cell stratified random source checks passed, 10 per-table separate strata and 1%-error 95%-detect design. Full cross-variable denominator eligibility is not proved by source-cell audit; item HOLD. 2026-12-14 18:16 JST 原本57,600/57,600保存・GitHub遠隔SHA読戻し、独立原Excel層化標本5,320/5,320一致（R480/R481、誤り率1%の検出力設計>=95%）。統計学的分母適合性は別で未完。",
           "prior_r192_decision": "PASS"
         }
       ],
@@ -5630,7 +5630,8 @@
         "data/audits/R481_A05_2_13824_STRATIFIED_SOURCE_SAMPLE_PLAN.json",
         "data/audits/R481_A05_2_13824_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
         "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
-        "data/audits/CHATGPT_A05_2_OFFICIAL_REVISION_BRIDGE_20261214_1815.json"
+        "data/audits/CHATGPT_A05_2_OFFICIAL_REVISION_BRIDGE_20261214_1815.json",
+        "data/audits/CHATGPT_A05_2_FIVE_QA_GATES_20261214_1816.json"
       ],
       "source_urls": [
         "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/18740403.pdf#page=13",
@@ -5782,13 +5783,8 @@
         "data/audits/DOT-AUD-20261210-36_R262_RESULT.json"
       ],
       "remaining_condition_ids": [
-        1,
         2,
-        3,
-        4,
-        5,
-        6,
-        7
+        3
       ],
       "integrated_crosscheck": {
         "recorded_at_jst": "2026-12-13T00:30:56.174911+09:00",
@@ -6008,6 +6004,26 @@
         "as_issued_original_newly_checked": 0,
         "age_sex_revision_comparison_newly_checked": 0,
         "decision": "VERIFIED_FOR_OBSERVED_SUBSET_NOT_PASS"
+      },
+      "formal_gate_review_20261214": {
+        "recorded_at_jst": "2026-12-14T18:16:14+09:00",
+        "status": "FIVE_INDIVIDUAL_GATES_PASS_ITEM_HOLD",
+        "pass_condition_ids": [
+          1,
+          4,
+          5,
+          6,
+          7
+        ],
+        "unresolved_condition_ids": [
+          2,
+          3
+        ],
+        "source": "data/audits/CHATGPT_A05_2_FIVE_QA_GATES_20261214_1816.json",
+        "official_revision_bridge": "data/audits/CHATGPT_A05_2_OFFICIAL_REVISION_BRIDGE_20261214_1815.json",
+        "no_change_to_scope": true,
+        "formal_adoption": "NOT_ADOPTED",
+        "research_analysis": "NOT_RUN"
       }
     },
     {
