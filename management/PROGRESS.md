@@ -1433,3 +1433,10 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 正式四段階QA基準を適用し、既存A05-2第10・11表の2017～2024人口推計公式原本10件／57,600セル／独立原値標本5,320一致／原本SHA・GitHub遠隔読戻し記録を再利用。**X01-3（年齢階級）・X01-4（男女別）のSのみHOLD→PASS（当該人口推計公式原本の分類軸に限定）**。他研究ソースへの同一コード適用は認めず、両項目C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZEDのまま。[X01-3/4 共有原本QA監査](../data/audits/CHATGPT_QA_V2_X01_3_X01_4_A05_2_SHARED_SOURCE_REUSE_20261214.json)。
 - **新S PASS26／HOLD83**。新Sの残HOLD83件を全件台帳から抽出し、C=PARTIAL_ACQUISITION72／HOLD_UNVERIFIED11、優先P1=11/P2=48/P3=24に分け、既存監査優先・公式公表範囲を確認して必要なものだけを取得するキューを保存。[残HOLD83原本QAの優先整理](../data/audits/CHATGPT_QA_V2_HOLD83_SOURCE_GATE_TRIAGE_20261214.json)。
 - 旧七条件項目QA **PASS20／HOLD89（不変更）**、新C・I・AのPASS数への推論なし。JPSRE v20本番Deployment dpl_39wr7hygda9xDezj6rXUostAvyui、XLS実解析はなおUNKNOWN/既往LAUNCHER_MISSING。今回JPSRE原本ダウンロード0、原値再監査0、新規統計分析なし。
+
+### 2026-12-14T19:02:38.545+09:00／新四段階QA・HOLD項目の一括処理（GitHub／JPSRE v20）
+- 最新正式S：PASS26/HOLD83（X01-3/X01-4は別作業で限定PASS）。旧七条件PASS20/HOLD89、全109項目不変。正式優先キューは [83件S原本QA優先整理](../data/audits/CHATGPT_QA_V2_HOLD83_SOURCE_GATE_TRIAGE_20261214.json) のP1=11/P2=48/P3=24。並行担当X01-19を除外し、再取得を抑制。
+- C02-15：公式地方調査96か月分は既存保存済み。今回2019～2024年の72 XLSXの解析ジョブを完了。71件成功、1件失敗（2024-11、XLSX_XML_FORBIDDEN / CUSTOM_XML_ITEM）、284シート、解析器記録182,985セル。2017～2018年の24 XLSはLAUNCHER_MISSINGで未解析。独立原値と全研究軸の整合は未確認。 [一括監査台帳](../data/audits/JPSRE_QA_V2_HOLD85_BATCH_TRIAGE_AND_C02_15_PARSE_20261214.json)。
+- P01-6/7/10/20/22/23：Dot既存の国指定177区間確認、地方初期15・移行16件の証拠を再利用。全原典の独立原本SHAと自治体・時間・法的例外の完全性は未確証につき、全6項目S=HOLDを維持。 [6項目監査](../data/audits/JPSRE_QA_V2_P01_SIX_POLICY_ITEMS_EVIDENCE_GATE_20261214.json)。
+- [正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)へC02-15および政策6項目のQA v2最新証拠を登録。 [HOLD83同期記録](../data/audits/JPSRE_QA_V2_HOLD83_LIVE_SYNC_20261214.json)は正式優先キューと照合済み。新規S PASS昇格0、原本再取得0、統計分析0、I/A許可変更0。
+- 次工程：最優先11件の具体的原典バイトSHA／版／引用座標／既存独立原値標本を突合して、公式公表版に限定したS昇格のみ実施。Cの公表不足・未取得は別ゲートに残す。
