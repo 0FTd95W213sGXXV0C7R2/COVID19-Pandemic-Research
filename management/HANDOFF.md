@@ -3659,3 +3659,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 
 ### 2026-12-15T08:32:44.390+09:00／X01-5 並行成果統合・候補経路打切り
 既存の [2014年原本・47県再現監査](../data/audits/CHATGPT_X01_5_2014_INCOME_ORIGINAL_BYTES_AND_47_REPLAY_BOUNDED_SOURCE_20261215.json) と [取得ジョブ監査](../data/audits/CHATGPT_X01_5_ESTAT_2014_47_OFFICIAL_API_COLLECTION_COMPLETION_20261215.json) を優先する。本チャットの2019物価・二人以上世帯表0003121770は原著再現入力として使用しない。JPSREメタデータ表題：{"@no":"24","$":"［二人以上の世帯］地域編第24表　世帯属性，年間収入の種類別１世帯当たり年間収入（全国，都道府県）"}。過去の補足未取得という記載は本チャットの経路に限り、研究全体では補足原本保存済み。既存記録は削除せず候補として保持。Issue #61の原HTTPバイト・取得時刻が残件。S92/HOLD17変更なし、分析なし。
+
+
+### 2026-12-15T08:33:45.417+09:00／X01-5 既存統計ジョブ原HTTP応答読戻しの実装候補・受入保留
+- [JPSRE Draft PR #62](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/62) を専用ブランチに提出。元ブランチ `codex/v20-storage-verified-20261214` に対し4ファイルのみ変更。保存済み統計取得ジョブの完了証拠とowner権限を検証し、`stat-api-page` に保存された原HTTPレスポンス**本文**のSHA-256・バイト長・認証付き分割読戻しを公開フラグで制御するコードと正負テスト候補を追加。本番デプロイなし、再取得0、既存47都道府県値の再照合0。
+- 4変更ファイルの読み戻しと構文チェック4/4合格。ただしGitHub Actions [run 49420334771](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/49420334771)は`failure`、ジョブ`steps:null`でNodeテストを実行した証拠なし。PRはDraft、本番フラグOFF、実装正式受入はHOLD。
+- 既存保存バイトの本番存在と**当時のHTTP実取得日時**は未証明。実装候補は歴史的日時・正確なリクエストURLを`null`とし推測しない。[監査JSON](../data/audits/CHATGPT_X01_5_JPSRE_STAT_ORIGINAL_READBACK_CANDIDATE_20261215.json)。JPSRE [Issue #61](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/61)を追記。X01-5=S-HOLD、S-PASS92/HOLD17は**前回確認時点から変更しない**。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。
+- 再開条件：Node22で3系統の回帰テスト、保護PreviewのOAuth正負認証、既存jobIdで原バイトの全chunk SHA独立照合、実HTTP取得日時・当時版の独立証拠。原バイト欠落時に当時原本として再合成しない。
