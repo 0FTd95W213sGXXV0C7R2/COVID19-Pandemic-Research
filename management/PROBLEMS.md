@@ -1084,3 +1084,8 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 ### 2026-12-14T18:05:28+09:00／C07-9 XLS隔離起動問題と研究原本/解析ステージの切分け
 - [Issue #52](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/52)：保存済み2016 XLS (58,368 B)は受取側独立ハッシュ一致、BIFF8限定解析でシート名・1969非空セル・男女標本/人口の加算・行動者率の加重整合を確認（[限定BIFF8構造・整合性監査](../data/audits/RESEARCH_C07_9_2016_SPORT_XLS_BIFF8_CANDIDATE_STRUCTURE_QA_20261214.json)）。これは参考候補検証であり本番XLSパーサの修復ではない。
 - 本番のPARSER_STARTUP_FAILED / LAUNCHER_MISSINGについて、Python候補探索時と子プロセス生成時のENOENTを区別できない。隔離・所有者認証・容量上限を維持した遠隔隔離ワーカー等の実行経路を対象実環境で受入試験し、保存済み同一SHAからの解析結果/読戻しを確認するまでIssue開放。文化庁PDFのGitHub原本取得は[Dot原本取得監査#168](../data/audits/DOT-AUD-20261214-168_C07_9_BUNKA_OFFICIAL_PDF_ORIGINAL.json)で成立するがJPSRE原本受入[#51](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/51)は別問題。C07-9 HOLD。
+
+
+### 2026-12-14T18:10:25+09:00／C07-9 Issue #52：XLSランチャー障害の診断パッチ（未本番）
+- [PR #53](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/53)にて、承認済みPython実行候補の探索ENOENTと子プロセスspawn ENOENTを区別する`launchPhase`を追加、許可リスト以外は公開しない。限定モック5/5 PASS、隔離/権限/解析仕様の緩和なし。[監査記録](../data/audits/RESEARCH_C07_9_ISSUE52_XLS_LAUNCH_PHASE_FIX_20261214.json)。
+- [Actions #49250986607](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/49250986607)はfailure、stepsなし・ログBlobNotFoundのため失敗原因不明。Protected preview及び同一保存XLSを使用した実隔離解析は未実施。Issue #52未解決、統計QA HOLD。
