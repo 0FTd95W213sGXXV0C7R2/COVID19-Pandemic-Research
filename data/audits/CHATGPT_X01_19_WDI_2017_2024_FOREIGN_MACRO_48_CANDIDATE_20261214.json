@@ -100,7 +100,9 @@
       "code": "GLOBAL_INFLATION_IDENTICAL_TO_US",
       "year": 2022,
       "value": 8.00279982052121,
-      "disposition": "FLAG_FOR_WEIGHTING_AND_AGGREGATION_SEMANTICS; not a definitive error"
+      "disposition": "RESOLVED_AS_PUBLISHED_MEDIAN; world 2022 equals USA 90th of 179 numeric economy observations exactly",
+      "resolved_at_jst": "2026-12-14T23:33:34.305+09:00",
+      "source_evidence": "data/audits/CHATGPT_X01_19_WDI_2022_WORLD_CPI_MEDIAN_179_SOURCE_REPRO_20261214.json"
     }
   ],
   "source_snapshots": [
@@ -1494,14 +1496,15 @@
     }
   ],
   "qa_decision": {
-    "S": "HOLD_ORIGINAL_HTTP_BYTES_NOT_ARCHIVED; candidate-only 48 visible values",
+    "S": "HOLD_ORIGINAL_HTTP_BYTES_NOT_ARCHIVED; median-method resolved, source candidate-only 48 values",
     "C": "PARTIAL_ACQUISITION",
     "I": "NOT_ASSESSED",
     "A": "NOT_AUTHORIZED",
     "source_pass_item_increment": 0,
-    "reason": "JPSRE has no approved World Bank host; officially rendered API JSON via alternate fetch is not stored as authenticated original HTTP bytes with independent SHA/metadata. WLD CPI aggregate weighting anomaly also needs semantic verification. All 48 numerical observations and unique coordinates validated from two complete API pages, but no direct original-byte authentication.",
+    "reason": "JPSRE has no approved World Bank host; officially rendered API JSON via alternate fetch is not stored as authenticated original HTTP bytes with independent SHA/metadata. 2022 WLD CPI=USA issue resolved as WDI median aggregation (USA rank 90/179); maintain distinction from a weighted average. All 48 numerical observations and unique coordinates validated from two complete API pages, but no direct original-byte authentication.",
     "international_covariate_choice": "PROVISIONAL_RESEARCHER_REVIEW_REQUIRED",
-    "no_automatic_join": true
+    "no_automatic_join": true,
+    "median_2022_resolution": "data/audits/CHATGPT_X01_19_WDI_2022_WORLD_CPI_MEDIAN_179_SOURCE_REPRO_20261214.json"
   },
   "independent_parameterized_queries": {
     "method": "World Bank WDI source 2 API via data-worldbank-org provider; alternate one-country one-year official path; same underlying publisher, not independently sourced statistics",
@@ -1531,5 +1534,21 @@
       }
     ],
     "world_2022_inflation_comment": "The independent API query reproduces WLD and USA identical 8.00279982052121 in 2022; no conclusion about aggregation quality without formula/coverage documentation"
+  },
+  "aggregation_metadata": {
+    "indicator": "FP.CPI.TOTL.ZG",
+    "officialAggregationMethod": "Median",
+    "metadataUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/FP.CPI.TOTL.ZG/~/~/~/home",
+    "methodologyUrl": "https://datahelpdesk.worldbank.org/knowledgebase/articles/198549-what-methods-are-used-to-calculate-aggregates-for",
+    "evidence": "data/audits/CHATGPT_X01_19_WDI_2022_WORLD_CPI_MEDIAN_179_SOURCE_REPRO_20261214.json",
+    "year2022": {
+      "world": 8.00279982052121,
+      "median": 8.00279982052121,
+      "usa": 8.00279982052121,
+      "rank": 90,
+      "totalObserved": 179,
+      "missing": 38
+    },
+    "warning": "This World CPI rate is an unweighted median of available economies; not consumer-expenditure-weighted world CPI inflation. Exact identity with USA is not a published-data error."
   }
 }
