@@ -1378,3 +1378,11 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 
 ### 2026-12-14T18:13:03+09:00／C07-9 XLS Issue #52・GitHub Actions実行基盤の切分け
 - JPSRE v20本番Deployment dpl_39wr7hygda9xDezj6rXUostAvyui、XLS隔離パーサーは未復旧。診断PR [#53](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/53)は誤マージ防止のためDraftへ移行。GitHub Actions run 49250986607の失敗ジョブを1回再実行したがattempt1/2ともrunner_id=0、steps=0、約2秒で失敗。別ブランチ`jpsre/v20-jobs`とPRイベントも同型。原因は未確定（課金・実行枠・基盤は仮説に留まる）。CI独立障害 [#54](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/54)を作成、[#52](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/52)へ相互リンク。[C07-9 CIランナー未割当の監査記録](../data/audits/RESEARCH_C07_9_ISSUE52_CI_RUNNER_ALLOCATION_20261214.json)。実Node CI及び安全なPreview未合格、正式PASS20/HOLD89維持。
+
+
+### 2026-12-14T18:17:20+09:00／ChatGPT・PASS最短経路：A05-2指定7条件のうち5条件を正式PASS更新
+- 109項目の正式QA現行台帳を機械集計し、A05-2が7条件すべて部分検証、C05-8が6 PASS／条件2 HOLDであることを確認。C05-8はJPSRE v20公式e-Stat統計表0002042989の2026-12-14 18:13 JST再取得メタデータで1994年兵庫県・2015年熊本県の除外注記が依然存在し、条件2の解除根拠なし。恣意的な全国対象縮小や代替値の捏造なし。
+- **A05-2を条件別判定1・4・5・6・7=PASS、2・3=VERIFIED_FOR_OBSERVED_SUBSET** に正式台帳で更新。根拠は主台帳A05-2の18/18列に空欄・不明なし、表10/11計10公式原本・全57,600セルのGitHub保存とSHA/公式URL/日時、R480 2,802/2,802とR481 2,518/2,518の層化独立標本原値照合である。**項目全体A05-2はHOLD、正式採用・分析なし**。
+- 新規原典数値検証：JPSRE v20公式e-Stat API補間補正表`0004021109`から2017/2018/2019年の都道府県別日本人人口（各48地区値）を取得し、R499の指定21座標で後年補間補正候補と**21/21一致**。全国の総人口3年も統計局の公式千人丸め値とR484改訂後正確値の丸めが**3/3一致**。当時公表率に改訂後人口を代入しない。
+- 年度・原本版8年×第10/11表＝全57,600固定座標の出典対応および人口分母を利用できない場合（年内月次曝露、異なる国籍/年齢/対象、重複年齢帯、県丸め合計の全国代用、2017–19版混用）を新たにJSON契約として保存。2017～19年補間補正版、2020年国勢調査不詳補完値、2021～24年公表版の3レジームを維持。
+- [原典24照合](../data/audits/CHATGPT_A05_2_OFFICIAL_REVISION_BRIDGE_20261214_1815.json)、[5条件PASS審査](../data/audits/CHATGPT_A05_2_FIVE_QA_GATES_20261214_1816.json)、[8年版管理・分母安全規則](../data/audits/CHATGPT_A05_2_YEAR_VINTAGE_DENOMINATOR_CONTRACT_20261214_1817.json)。109項目は**PASS20/HOLD89不変**。次は残条件2・3について研究分子ごとの母集団・参照時点・国籍・地域・年齢一致を証拠付き監査し、当時原表と補間補正表の全年齢×性×地域の版差を同キーで検証する。原本再取得なし。
