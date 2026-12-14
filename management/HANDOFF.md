@@ -2811,3 +2811,11 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - [正式採用根拠監査](../data/audits/CHATGPT_H05_6_QAV2_SOURCE_PASS_ADOPTION_20261214.json)を作成・読戻し。JPSRE v20 `verify_official_file` で保存2公式PDF原本（SHA `12e4baa1…` / `cb28c36f…`）の原本+来歴をそれぞれ検証済み。厚労省一次PDF4ページの公開値と既存CSV2020～2025年度全国24座標が24/24一致。2021～2024年度の版間共通16座標も16/16一致。新原本DL0、原本上書き0、分析0。
 - 正式109項目台帳の**H05-6 S=PASS**を全国・麻しん/風しん×第1/2期×2020～2025年度の24原値限定で反映しGitHub読戻し済み。新S **PASS32/HOLD77**。CはPARTIAL_ACQUISITION（他の定期予防接種・地域別の正確な比率未充足）、I NOT_ASSESSED、A NOT_AUTHORIZED、旧七条件PASS20/HOLD89・H05-6旧HOLD、研究正式採用状態は変更なし。
 - 2025年度は全国MR対象値として既取得であることを範囲台帳に反映。特例措置接種者の算入注記と風しん下の麻しん文言は未解決の版意味論として保持し、同母集団・同一分子での年度比較までPASSとしない。次回この24セルや既存原本SHAを再取得・再照合せず、未着手の他研究項目でS独立QAを優先。H01-2/H01-12/C02-4/C02-15/C07-9は並行担当のため継続除外。
+
+### 2026-12-14T21:30:39.922+09:00／C02-4：2020–2022年公式PDF表3の100原値照合、JPSRE PDF原本取得障害を切り分け
+- 総務省「労働力調査」[2022年3月29日追加参考表PDF・表3](https://www.stat.go.jp/data/roudou/sokuhou/tsuki/pdf/202202sankou.pdf#page=3)（2020年2月～2022年2月、25か月）から、全産業・製造業・宿泊飲食・医療福祉の4系列、**100/100掲載値**を前ターンGitHub保存済みJPSRE公式e-Stat表0003022755の同一座標と照合。差異0。前回36件を含み**追加確認64件**、二重加算なし。転記元PDFの公開テキストと表ページ画像を確認。統計効果分析は実施せず。
+- 同PDFの2020～2021年値は2020年国勢調査基準人口への遡及・補正値との出版元注記あり。2020年当時の休業者597万人と2022年PDF表の599万人の公表版差を維持。別系列への接続・因果推定は未審査。
+- JPSRE v20 `download_official_url` の元URL入力が、診断では起点 `https://www.stat.go.jp` への404（2026-12-14 21:29:46.646 JST）として報告、`originalSaved=false`。元PDFのウェブ公開は確認済みで、発行元404やURL消失と断定しない。[専用JPSRE Issue #55](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/55)を開設。既存#51（ホスト未許可）とは別問題。公式原PDFの所有者保存バイト・SHA・読戻しは**未確認**。無益な同一URL再試行なし。
+- [100座標・版・失敗診断・JSTの独立監査](../data/audits/CHATGPT_C02_4_OFFICIAL_PDF_2020_2022_FULL_TABLE_100_CELL_CROSSCHECK_20261214.json)（GitHub commit `148804418fb5c88ecb7cc5184c633415b70adb6e`）。C02-4のS=HOLD、C=PARTIAL_ACQUISITION、I未審査、A未許可、旧QA・109件の正式判定・採用変更なし。原本ダウンロード成功0、変更対象はC02-4のみ。並行担当H01-2/H01-12/H05-6/C02-15等に触れない。
+- 次の非重複工程：Issue #55の公式HTTPSパス保持・原本保存・独立SHA/認証読戻しの安全な受入、既存原本がある場合には再利用。成功時のみ四段階Sを再審査する。
+
