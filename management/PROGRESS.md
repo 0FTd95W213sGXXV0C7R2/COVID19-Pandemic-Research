@@ -1707,3 +1707,7 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 ### 2026-12-14T23:36:01.447+09:00／B03-1 限定S-PASS
 - 発行主体原典35,298 B、既存SHA一致、原本保存・完全読戻し、本文10/10確認。非拘束的提言の直接引用に限定。C PARTIAL、I未査定、A未許可。取得時刻は同ターン監査時刻でHTTP秒単位は未取得。
 - [監査](../data/audits/CHATGPT_B03_1_BOUNDED_QA_20261214.json)、正式台帳commit `cf58667aa877e2ba946de28f2500699a0ad869ca`。全体57/109、医療倫理4/12。次は未認定のB02-11等、既存証拠を優先。
+
+### 2026-12-14T23:37:03.305+09:00／C02-4：2017年XLSパーサー経路再検査
+- 2017年保存済み12原本は再取得せず、1月保存SHAのOLE/BIFF判定と認証付き原本転送を確認。JPSRE v20 `parse_official_excel` の `PARSER_STARTUP_FAILED / LOCAL_LANDLOCK / LAUNCHER_MISSING` を再現。チャンク読出しはメタデータ・ハッシュのみを返し、この経路から独立セル抽出は未完。[監査](../data/audits/CHATGPT_C02_4_2017_BIFF_LAUNCHER_REVALIDATION_20261214.json)。
+- 当該作業の新規数値一致0。原表照合288/384（原値一致249、既知版差39）、未照合2017年48＋2018年48。既存限定S-PASS、旧七条件HOLD、C部分取得、I未審査、A分析未許可に変更なし。新規正式S-PASS件数への加算なし。関連JPSRE [Issue #52](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/52) の保護付き実環境修正または独立BIFFデコード経路が次工程。原本を再取得しない。
