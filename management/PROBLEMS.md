@@ -1056,3 +1056,8 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 
 ### 2026-12-14T16:21:02.112+09:00／C07-9文化庁2024年原本の取り込み経路制限
 - 未取得[公式PDF](https://www.bunka.go.jp/tokei_hakusho_shuppan/tokeichosa/pdf/94237401_01.pdf)はJPSRE `OFFICIAL_HOST_NOT_APPROVED`（ネットワーク0）で拒否。Web一次PDFでは調査母数、Q1SQ1、Q9各ページの原値・分母を確認したが、公式原PDFバイトのSHA・GitHub原本読戻しは未実施。明示的なホスト許可と権利条件を検証してから取得。`2022 n=3000`、`2023 n=24996`、`2024 n=25000` の標本差、主観的環境満足と実際のイベント機会の混同に注意。[証拠](../data/audits/RESEARCH_C07_9_CULTURE_2024_Q1SQ1_Q9_ORIGINAL_VIEW_QA_20261214.json)。全QA維持。
+
+
+### 2026-12-14T16:22:04.626+09:00／C07-9文化庁公式PDFのJPSRE取得経路・Issue #51
+- 本番JPSRE v20は文化庁の指定公式PDFを`OFFICIAL_HOST_NOT_APPROVED`としてネットワーク0で拒否。公式原文・PDFページ画像からQ1SQ1/Q9の具体的分母と数値を限定照合済みだが、原本実バイトのGitHub/所有者保存・SHA独立再計算は未達。[JPSRE実装受入Issue #51](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/51)に、公式ホスト・狭域パス許可、著作権/配布条件、サイズ/リダイレクト安全性、所有者の原本SHA読戻し、JST記録、最小試験・認証本番検証を指定。配備・動作改善は未実施でありISSUE作成のみ。
+- 研究根拠：[文化庁FY2024調査・原PDFページ/標本差/QA](../data/audits/RESEARCH_C07_9_CULTURE_2024_Q1SQ1_Q9_ORIGINAL_VIEW_QA_20261214.json)。正式C07-9 HOLD、全109項目PASS20/HOLD89維持。研究分析未実施。
