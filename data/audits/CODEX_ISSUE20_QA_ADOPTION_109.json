@@ -16613,27 +16613,31 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T22:03:12.020+09:00",
-        "audit_reference": "data/audits/CHATGPT_C04_9_C02_4_JPSRE_OFFICIAL_BOUNDED_EVIDENCE_20261214.json",
+        "reviewed_at_jst": "2026-12-14T22:05:57.953+09:00",
+        "audit_reference": "data/audits/CHATGPT_C04_9_ADJUSTED_MONTHLY_165_BOUND_S_PASS_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（更新済み全国系列・項目HOLD）",
-          "reason": "Official e-Stat fixed 2017–2024 national restaurant monthly 96/96 and annual 8/8 retrieved in JPSRE v20 and independently internally matched 8 year/month summaries; annual published values differ from straight monthly mean by -0.67 to +1.42 million JPY in tabulated million-JPY units. S remains HOLD: JPSRE API wrapper digests do not establish preserved original HTTP bytes and independent original-cell corroboration; see data/audits/CHATGPT_C04_9_C02_4_JPSRE_OFFICIAL_BOUNDED_EVIDENCE_20261214.json. Existing review reason: Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "総務省e-Stat改訂表0004024060・全国・事業活動76飲食店月次2013年1月～2026年9月・百万円の公式公表165値のみ。2024年以前は2025年調査移行時の遡及調整値、2025年以後は新調査。",
+          "reason": "2026-12-08取得の公式API全165値をGitHub保存版から読み戻し、加工CSV月次165/165値とキー/単位が一致。2026-12-14現行JPSRE公式APIで2017～2024年96/96再照合し、研究候補CSV96/96一致。既存Dot監査では総務省公式リンク係数Excel（L32=0.84705220）原本SHAと月次144/144の算術整合、無作為112/112一致が記録されている。旧表との差は版差として保存。JPSRE原HTTPバイトの所有者原本SHA再計算は今回実施していない。年次公表表0004012604/0004024069、地域別および調査変更を跨ぐ統合可能性はこの認定外。",
           "evidence_refs": [
             "data/audits/DOT-AUD-20261211-39_R293_2024_2025_XLSX_RESULT.json",
-            "data/audits/CHATGPT_C04_9_C02_4_JPSRE_OFFICIAL_BOUNDED_EVIDENCE_20261214.json"
+            "data/audits/CHATGPT_C04_9_C02_4_JPSRE_OFFICIAL_BOUNDED_EVIDENCE_20261214.json",
+            "data/audits/CHATGPT_C04_9_ADJUSTED_MONTHLY_165_BOUND_S_PASS_20261214.json",
+            "data/audits/R286_C05_4_C04_9_OFFICIAL_VINTAGE_SOURCE_GATE_20261211.json",
+            "data/audits/DOT-AUD-20261211-32_C04_9_LINK_RESULT.json",
+            "data/audits/R291_C04_9_LINK_COEFFICIENT_OFFICIAL_112_RANDOM_SAMPLE_RESULT_20261211.json"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "部分取得（更新済み全国系列・項目HOLD）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "年次版間のリンク係数、未丸め値・改訂方式と月次接続が残る。"
+          "scope": "固定した全国・飲食店事業活動別月次2013-01～2026-09の165/165公表値は照合済み。研究全範囲の地域別・年次・版間接続は対象外。",
+          "reason": "改訂月次ソースの公表全165ヶ月は保存しているが、2025年1月の調査変更、旧版調整、年次表との変換誤差・地域別不在について研究全体の一致性は未認定。",
+          "study_scope_gap": "旧・改訂表の年次2017/2018等で月次平均との差が丸め限界を超える原因不明。2025年調査変更前後の母集団同質性、県別、研究系列への結合が未検証。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
           "named_use": null,
-          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+          "reason": "飲食店売上と政策曝露・他系列の結合、2025年調査切替・年次月次間の互換性は未検証。"
         },
         "analysis": {
           "status": "NOT_AUTHORIZED"
@@ -16647,7 +16651,26 @@
         "evidenced_registered_paths": 1,
         "evidence_paths_verified": true,
         "evidence_refs": [
-          "data/audits/CHATGPT_C04_9_C02_4_JPSRE_OFFICIAL_BOUNDED_EVIDENCE_20261214.json"
+          "data/audits/DOT-AUD-20261211-39_R293_2024_2025_XLSX_RESULT.json",
+          "data/audits/CHATGPT_C04_9_C02_4_JPSRE_OFFICIAL_BOUNDED_EVIDENCE_20261214.json",
+          "data/audits/CHATGPT_C04_9_ADJUSTED_MONTHLY_165_BOUND_S_PASS_20261214.json",
+          "data/audits/R286_C05_4_C04_9_OFFICIAL_VINTAGE_SOURCE_GATE_20261211.json",
+          "data/audits/DOT-AUD-20261211-32_C04_9_LINK_RESULT.json",
+          "data/audits/R291_C04_9_LINK_COEFFICIENT_OFFICIAL_112_RANDOM_SAMPLE_RESULT_20261211.json"
+        ],
+        "research_scope_gap": "旧・改訂表の年次2017/2018等で月次平均との差が丸め限界を超える原因不明。2025年調査変更前後の母集団同質性、県別、研究系列への結合が未検証。",
+        "source_versions": [
+          {
+            "stats_data_id": "0004024060",
+            "official_url": "https://www.e-stat.go.jp/dbview?sid=0004024060",
+            "published": "2026-11-24",
+            "github_archived_api": "data/audits/r168_api/0004024060.json",
+            "github_archive_sha1": "b67fe4568deec5c86a95978c3c842098c6e9e05e",
+            "source_sha256": "4f35f7616eeee6f2b3265fd7eef9fc418ea47d9baa1440c06079ac2a83a2d613",
+            "sha_meaning": "e-Stat API response wrapper SHA, not independently verified HTTP raw bytes",
+            "scope": "2013-01..2026-09 national 76 restaurant monthly 165",
+            "owner_archive": "NOT_ASSESSED"
+          }
         ]
       }
     },
@@ -22590,12 +22613,12 @@
     ],
     "latest_decision_type": "E00_7_MHLW_FIXED_CSV_NATIONAL_1095_RAW_ALL_FULL_SAMPLE_SHA_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-14T22:00:04.500+09:00",
-      "item": "E00-8",
+      "at_jst": "2026-12-14T22:05:57.953+09:00",
+      "item": "C04-9",
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_E00_8_NATIONAL_1095_GITHUB_SOURCE_QAV2_20261214.json",
-      "s_pass": 38,
-      "s_hold": 71
+      "audit": "data/audits/CHATGPT_C04_9_ADJUSTED_MONTHLY_165_BOUND_S_PASS_20261214.json",
+      "s_pass": 39,
+      "s_hold": 70
     }
   }
 }
