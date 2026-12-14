@@ -1,0 +1,79 @@
+{
+  "id": "CHATGPT_QA_V2_C03_6_FY2024_MONTHLY_1560_SOURCE_REUSE_20261214",
+  "recorded_at_jst": "2026-12-14T21:31:44.947+09:00",
+  "subject": {
+    "item_id": "C03-6",
+    "title": "生活保護申請件数",
+    "source": "e-Stat 被保護者調査 2024年度 月次第10表",
+    "scope": "FY2024 April–FY2025 March, national 1 + prefectures excluding designated/core cities 47 + separately listed designated cities 20 + core cities 62; application counts by month only; 130 area classifications × 12 months = 1560 saved published cells",
+    "source_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040417854&fileKind=0"
+  },
+  "original": {
+    "sha256": "a875f6932dd45d2a4ea9a688272931a2a48edc27dbaece3260dcc12181a5abd8",
+    "bytes": 35179,
+    "format": "xlsx",
+    "catalogResourceId": "000010812817",
+    "catalogId": "000001477927",
+    "publishedDate": "2026-03-04",
+    "archived_provenance_sha256": "d83279e16cedf5347e175cab507dd45347aaf89da04c2210a43374100fa34bf5",
+    "jpsre_verification": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+    "jpsre_verified_original": true,
+    "previous_github_archive": "data/raw/research/issue20-priority-five/c03-fy24-t1.xlsx",
+    "previous_download_jst": "2026-12-12T08:49:35.106+09:00"
+  },
+  "evidence": [
+    {
+      "file": "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
+      "claim": "Independent XLSX XML versus OpenPyXL-normalized values: 1560 / 1560 matches; original file sha and 12 month geographic groups; monthly national sum 259517; no mismatches."
+    },
+    {
+      "file": "data/audits/DOT-JPSRE-T03-C03_6-READBACK-20261209.json",
+      "claim": "Earlier owner archive verification; independent 3 published summary values; archived PDF summary source."
+    },
+    {
+      "file": "data/audits/DOT-AUD-20261209-37.json",
+      "claim": "2024 annual summary 3/3 source original comparisons, monthly national application total 259517, monthly average 21626 published rounded; never multiply rounded mean by 12."
+    }
+  ],
+  "new_jpsre_checks": {
+    "t10_current_index_provenance_note": "Initial verification attempt with a different historical provenance SHA returned FILE_VERIFICATION_UNAVAILABLE; owner index lookup for the same original SHA resolved canonical indexed provenance d83279…; retry verified original and provenance. This is a provenance-key mismatch, NOT an original corruption or index outage.",
+    "t10_result": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+    "t10_statisticalSemanticsVerified": false,
+    "summary_pdf_sha256": "53b1900e6aef581da50c50e34710e1bc5c247a8aa3bacb11e9a9c1c03e1f719a",
+    "summary_pdf_provenance_sha256": "e98a6ab690c0479b99fa93bba80140518bc4854b5ac37dbfcfd0aaca71e1e9d4",
+    "summary_pdf_verification": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+    "xlsx_parser_probe": {
+      "result": "XLSX_XML_FORBIDDEN",
+      "stage": "PARSER_EXECUTION",
+      "executionRoute": "NODE_XLSX_WORKER",
+      "reason": "PROCESSING_INSTRUCTION_ARGUMENT",
+      "partCategory": "CUSTOM_XML_ITEM",
+      "retryable": false,
+      "checked_at_jst": "2026-12-14T21:31:44.947+09:00",
+      "conclusion": "Known XLSX parser blocker remains. Previous independent original-XML audit remains separate evidence; do not claim current parser succeeded."
+    }
+  },
+  "qa": {
+    "source": {
+      "decision": "PASS",
+      "bounded_to": "2024 fiscal original e-Stat monthly Table 10, 130 distinct classified regional rows × 12 months, 1560 application-count cells with existing direct original XML vs normalized data full checks; no claims for other years/indicators"
+    },
+    "coverage": {
+      "decision": "PARTIAL_ACQUISITION",
+      "scope_gap": "Earlier fiscal years, 2025 fiscal year or later, full regional/monthly targets and published revision history; prefecture values explicitly exclude listed cities and must not be treated as a nationwide disjoint sum without classification checks."
+    },
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "legacy": "HOLD",
+    "formal_adoption": "NOT_ADOPTED"
+  },
+  "limitations": [
+    "Existing independent audit compares two parsing paths against one original, not two independent editions; enough for limited source-transcription QA only, not revision QA.",
+    "Current JPSRE parser rejected benign or unverified custom XML processing instruction. Do not retry this unsupported route or infer loss of stored original.",
+    "Annual/mean 259517/21626 are from older audit, not new statistical analysis. No application causal effects inferred.",
+    "e-Stat catalogue publication date is metadata of this registered source and does not prove absence of later revisions."
+  ],
+  "new_official_downloads": 0,
+  "new_normalization": 0,
+  "new_analysis": 0
+}
