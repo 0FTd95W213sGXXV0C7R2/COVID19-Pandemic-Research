@@ -21226,13 +21226,14 @@
             "data/audits/R482_A05_2_ARCHIVED_VINTAGE_DENOMINATOR_COMPATIBILITY_GATES.json",
             "data/audits/R480_A05_2_43776_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
             "data/audits/CHATGPT_X01_1_2020_CENSUS_1965_GEOGRAPHY_HIERARCHY_BOUNDED_AUDIT_20261215.json",
-            "data/provisional/X01_1_2020_CENSUS_TWO_API_1965_AREA_CODE_HIERARCHY_CROSSWALK_20261215.jsonl"
+            "data/provisional/X01_1_2020_CENSUS_TWO_API_1965_AREA_CODE_HIERARCHY_CROSSWALK_20261215.jsonl",
+            "data/raw/research/x01_1_2020_census/major_results_2020.xlsx"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
           "scope": "2020年10月1日時点の全国＋47都道府県。市区町村・境界時点は未取得。",
-          "reason": "National/prefecture 48 code/name labels are externally reconciled; municipal/JIS keys not independently checked. Additional 2020 census API geographic metadata crosscheck: 1964/1964 shared codes have same labels, hierarchy level and parent across tables 0003433219 and 0003448299, while national 00000 occurs only in the first; JIS and independent boundary certification remain unresolved.",
+          "reason": "National/prefecture 48 code/name labels are externally reconciled; municipal/JIS keys not independently checked. Additional 2020 census API geographic metadata crosscheck: 1964/1964 shared codes have same labels, hierarchy level and parent across tables 0003433219 and 0003448299, while national 00000 occurs only in the first; JIS and independent boundary certification remain unresolved. 2020 census official municipality result spreadsheet 1704465 bytes archived and linked, but parsing stopped at XML_LIMIT 60001 cells; no JIS-independent code match or new population-cell validation.",
           "study_scope_gap": "Municipal areas/wards/cities/towns/villages and boundaries are not covered by either 48-code e-Stat table. Full JIS standard certification, municipality crosswalk, and external COVID source matching are not established. No extrapolation to other dates, nor a new national sum of rounded prefectural figures."
         },
         "integration": {
@@ -21258,7 +21259,8 @@
           "data/audits/R482_A05_2_ARCHIVED_VINTAGE_DENOMINATOR_COMPATIBILITY_GATES.json",
           "data/audits/R480_A05_2_43776_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
           "data/audits/CHATGPT_X01_1_2020_CENSUS_1965_GEOGRAPHY_HIERARCHY_BOUNDED_AUDIT_20261215.json",
-          "data/provisional/X01_1_2020_CENSUS_TWO_API_1965_AREA_CODE_HIERARCHY_CROSSWALK_20261215.jsonl"
+          "data/provisional/X01_1_2020_CENSUS_TWO_API_1965_AREA_CODE_HIERARCHY_CROSSWALK_20261215.jsonl",
+          "data/raw/research/x01_1_2020_census/major_results_2020.xlsx"
         ],
         "source_versions": [
           {
@@ -21287,6 +21289,20 @@
             "originalRawHttpArchive": false,
             "sourceStatus": "METADATA_STRUCTURAL_CHECK_ONLY",
             "reviewedAtJst": "2026-12-15T08:11:39.987+09:00"
+          },
+          {
+            "date": "2020-10-01",
+            "geography": "2020 census national/prefecture/municipal publication; raw spreadsheet",
+            "statInfId": "000032143614",
+            "officialURL": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032143614&fileKind=0",
+            "originalSha256": "8971701164fe44332767f648a591a9f6398d92f019857a9341298322b2a843b4",
+            "originalBytes": 1704465,
+            "retrievedAtJst": "2026-12-15T08:15:20.948+09:00",
+            "githubOriginalBlobSha": "3bd5a6de2371e23904052eccea2cc951178b3a55",
+            "githubPath": "data/raw/research/x01_1_2020_census/major_results_2020.xlsx",
+            "sourceStatus": "ARCHIVED_ORIGINAL_ONLY_PARSER_XLSX_XML_LIMIT",
+            "parseStatus": "HOLD_CELL_LIMIT_60001",
+            "reviewedAtJst": "2026-12-15T08:19:12.048+09:00"
           }
         ]
       }
