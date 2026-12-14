@@ -2950,3 +2950,11 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 同一調査の別公表表間、全国・利用実人員の7サービス総数を**7/7原値・原表ラベル・座標一致**。療養介護17,904、生活介護344,674、就労継続支援A型111,361/B型528,926、宿泊型自立訓練2,751、就労移行支援47,162、自立生活援助1,251（いずれも人）。別の独立調査ではなく、別原本の公表セルを比較したもの。
 - 2024年9月の当該全国7サービス総数**だけ**をS=PASSと正式採用。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。旧七条件履歴不変。2024年全表の期間内訳差7行（うち昇格対象総数に関係する4行）、未照合サービス、旧BIFF-XLS長期系列、都道府県、サービス間個人重複除去はS認定範囲外。7行の差異は原因未特定で値を変更しない。
 - [監査JSON](../data/audits/CHATGPT_H04_9_2024_NATIONAL_SEVEN_USER_COUNTS_CROSS_TABLE_BOUNDED_S_PASS_20261214.json)（commit bd02340edf2318b86e3bcf693e4be9a7527373f5）、[正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)（commit f11cc1441556a9508c1e1d7ba2974fcee6195e6c）。本チャットで新版S-PASS43→44、S-HOLD66→65。旧七条件・正式分析許可は変更なし。次は第32表期間内訳の小差異の原因を公式調査票/計算定義から調べ、長期系列とは別問題として保持。原本再取得しない。
+
+
+### 2026-12-14T22:47:00+09:00／H02-8 孤独感・2021〜2025年公式表探索と原本／解析器監査
+- 他チャットのH04-5、C02-4等を避け、H02-8についてJPSRE v20公式e-Statファイルカタログの連続38件（1～20／21～38）を探索し、2021～2025年の「孤独感に関する集計」各年度の原本表IDを同定。既存研究CSVの75値（人数5＋割合70）は改めて取得・加算せず、資料との直接照合を次工程に留保。
+- 2021年度公式XLSX 1,509,668B / SHA 8bf74d305320d45e8d126a57f3ad7434b7cca15031213ed4c3b19031a06c8a62、2023年 665,273B / SHA 592c6a5d3167a43de83698f3fe6dd72ad268a00d86001e31028e1e15d3590c15、2024年 784,546B / SHA cdadfdb04a45d58b96f375274ec98cfff8575f0e09c16b721ebaaff60e098d31 をJPSRE所有者アーカイブ保存・原本/来歴SHA読戻し確認。
+- 解析器は2021年XLSX_XML_LIMIT（WORKSHEET、セル上限60,001到達）、2023・2024年XLSX_STRUCTURE_INVALID（WORKBOOK_METADATA）により失敗。2022年の取得はRECOVERY_STATE_WRITE_FAILED→修復でORIGINAL_MISSING、2025年もRECOVERY_STATE_WRITE_FAILED。2022・2025年の永続保存を成功と認定しない。PDF原本は既存資料を再利用し、保存不能の既往ゲートを維持。
+- [今回の原本・復旧・解析障害監査](../data/audits/CHATGPT_H02_8_OFFICIAL_2021_2025_XLSX_SOURCE_PARSER_STORAGE_GATE_20261214.json)（commit 459caa1458ef8c34e12c72359ee5815af2b64200）。正式台帳に証拠のみ追記（commit 898eeb51c0c268e8f91e58e440c132761407b295）。H02-8 S=HOLD、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。別チャット並行昇格を保持し、更新直前の全109件S=45 PASS/64 HOLD、今回のS-PASS増分0。
+- 次のH02-8作業はGitHub既保存の調査結果PDFの該当ページから全国人数・回答区分・年齢別割合75値の座標原値照合。未解決年度原本の無益な再ダウンロードを避け、JPSREパーサー制限は統計品質の問題と別途管理する。
