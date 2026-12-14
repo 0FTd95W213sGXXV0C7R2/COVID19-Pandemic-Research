@@ -2124,3 +2124,7 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 
 ### 2026-12-15T08:13:44.867+09:00／X01-5：47都道府県の値・原本座標付き候補JSONLを新規保存
 - [X01-5候補データ47行](../data/provisional/X01_5_2014_AUTHOR_PRICE_ADJUSTED_INCOME_47_20261215.jsonl)を作成・GitHub読み戻し。全47都道府県（01000～47000）の固有キー・0欠落・0重複、著者掲載値と再演算値47/47一致、所得群件数9/9/9/10/10。各レコードには2014年名目世帯年間所得、地域物価指数、著者調整後公表値、原著PDF SHA、公式物価PDF SHA、e-Stat表IDと選択軸、変換規則を保持。保存blob `4bb38462bf525d720fb532a0bf5c9dd05fa42baa`。根拠は[原本独立監査](../data/audits/CHATGPT_X01_5_2014_INCOME_ORIGINAL_BYTES_AND_47_REPLAY_BOUNDED_SOURCE_20261215.json)。**候補・未正式採用・分析未実施**。原著PDF HTTPの厳密な取得時刻未確定のためX01-5 S=HOLD、既存S92/HOLD17を変更せず。
+
+
+### 2026-12-15T08:14:53.666+09:00／X01-5 所得出典候補探索
+[監査記録](../data/audits/CHATGPT_X01_5_INCOME_CANDIDATE_SEARCH_20261215.json)：JPSRE候補検索を記録。原著引用18・19の同定未完了、既存58セルは補助資料のみ。S-HOLD維持、分析未実施。
