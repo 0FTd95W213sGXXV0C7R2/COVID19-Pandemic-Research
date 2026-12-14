@@ -1,0 +1,82 @@
+{
+  "schema": "C02_4_OOXML_TARGETED_EXTRACTION_BOUNDARY_V1",
+  "recorded_at_jst": "2026-12-14T22:05:34.643+09:00",
+  "recorded_at_source": "JPSRE v20 get_service_capabilities checkedAtJST; this audit compiled after that probe",
+  "item": "C02-4",
+  "source": {
+    "publisher": "総務省統計局",
+    "file": "k102030.xlsx",
+    "statInfId": "000040243252",
+    "originalSha256": "69cf09294f8b91cd824c4ddc112495c11f43260bcb115bb5e48efec36a1dc158",
+    "provenanceSha256": "2743d17790cee8be676d505516dc62bb0b63366399ac74d29ee2d001ead63731",
+    "bytes": 794663,
+    "owner_readback": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED"
+  },
+  "new_archived_members": [
+    {
+      "name": "xl/worksheets/sheet1.xml",
+      "sha256": "53e2f6be125ff52b0ed7cbf39945f69d0924b48373b76fc5ed209b731e6ecb8d",
+      "provenanceSha256": "01cd37655c650d8f4ab521694c45c3f03c748b303bf8fcf85ea96486f21c8bb1",
+      "bytes": 232813
+    },
+    {
+      "name": "xl/worksheets/sheet2.xml",
+      "sha256": "6717b0fa33c92b5e767bbd142454b10e134ec9eccdad958e5f173efa8b5f7807",
+      "provenanceSha256": "6bbdc3b357da8bbd39ee26cd69e27c9a3194ac23bebb3ac86c399f41c58543f8",
+      "bytes": 233030
+    },
+    {
+      "name": "xl/sharedStrings.xml",
+      "sha256": "b81e73cff1c01ae1d892fe38a90c3d61dbca493e766278ebfd35554686610bb3",
+      "provenanceSha256": "c00c0c66b5535a358bc7a8e72aed49244b94a015317857e8e39fdcc52391d99c",
+      "bytes": 11645
+    },
+    {
+      "name": "xl/workbook.xml",
+      "sha256": "812620248aaf4b15369f09adbb68742cf491c344d34184cda8a8a21ee77ef874",
+      "provenanceSha256": "3ef30f7427e531c58bd1d9cfb8633898a41dc2d13a13d8712a7b1b66cc35a86f",
+      "bytes": 4543
+    }
+  ],
+  "technical_checks": {
+    "authenticated_chunks": 4,
+    "combined_bytes": 794663,
+    "zip_central_directory_members": 91,
+    "worksheet_members": 24,
+    "chosen_member_compression_method": 8,
+    "archive_member_extraction_state": "DURABLE_READBACK_VERIFIED",
+    "full_workbook_parser": "XLSX_XML_LIMIT",
+    "archived_excel_cell_reader": "WORKBOOK_PARSE_UNAVAILABLE",
+    "extracted_xml_transfer": "FILE_TRANSFER_FORMAT_UNAVAILABLE",
+    "raw_deflate_expansion": "NOT_COMPLETED_IN_THIS_RUN",
+    "statistical_cell_comparison": "NOT_EXECUTED"
+  },
+  "source_quality": {
+    "sourceIndependentAuthentication": false,
+    "statisticalSemanticsVerified": false,
+    "wholeWorkbookVerified": false
+  },
+  "cumulative_crosscheck": {
+    "before_checked": 212,
+    "new_checked": 0,
+    "after_checked": 212,
+    "target": 384,
+    "number_matches": 173,
+    "published_vintage_differences": 39,
+    "uncompared": 172
+  },
+  "qa": {
+    "S": "HOLD",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "promoted": false
+  },
+  "limitations": [
+    "The four archived XML parts were extracted with JPSRE v20 and owner readback verified, but raw XML content was not independently read to classify dates, geography, or values.",
+    "An OOXML ZIP member is not a standalone XLSX. Generic owner transfer rejects unknown XML format; no cell values may be inferred from archive CRC or bytes alone.",
+    "Previously documented worksheet1 P15/P25/P82/P93 4/4 remains prior evidence and must not be counted twice.",
+    "All 172 unpaired coordinates and three missing quarterly markers remain outstanding."
+  ],
+  "next": "Implement bounded member-content readback or selective worksheet XML extraction in JPSRE; verify sheet title and exact coordinate mappings, then compare only nonoverlapping months with saved e-Stat data."
+}
