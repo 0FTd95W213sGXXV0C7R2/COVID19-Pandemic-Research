@@ -3640,3 +3640,10 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 
 ### 2026-12-15T08:28:43.726+09:00／X01-5 物価XLS独立SHA-256
 [監査](../data/audits/CHATGPT_X01_5_PRICE2019_INDEPENDENT_SHA_20261215.json)：64000バイト、独立ハッシュ一致=true。原著同一性未確定、S-HOLD。
+
+
+### 2026-12-15T08:28:46.560+09:00／X01-5 JPSRE既存統計ジョブ原HTTPバイト保持経路の実装仕様確定
+- JPSRE v20サービスは同じ本番配備 `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ`。既存ジョブ `4279dcccc578ac982d61c0d02d1b065f8ae1074fc5d8eb048dedd4325ab609f8` はCOMPLETE、1ページ47値、ページSHA既存一致を継承。新規公式再取得0、47値再監査0。
+- JPSREソースブランチ `codex/v20-storage-verified-20261214` の `lib/estat-handler.mjs` / `lib/estat-collector.mjs` / `lib/persistent-collector.mjs` を直接点検。上流HTTP原Buffer取得・SHA付き保存/読み戻しを扱う内部契約あり。ただし**実際の本番保存ジョブに原バイト及び実HTTP取得日時が存在することは未証明**。
+- [JPSRE本体 Issue #61](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/61) にowner認証付き既存ジョブ原バイト読戻し、実HTTP日時・URL・SHA、欠落時明示エラー、他所有者拒否、再取得禁止、独立再ハッシュ、Preview/認証回帰の受入を具体化。実装・本番配備・受入は**未実施**。
+- [追記済みX01-5監査JSON](../data/audits/CHATGPT_X01_5_EXISTING_COLLECTION_CAPABILITY_BOUNDARY_20261215.json) はGitHub読み戻し完全一致。X01-5 S-HOLD、正式S-PASS92/HOLD17、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED不変。次は本番既存原本が残存するかの証拠を得る。元データが無い場合は過去原応答として再構成しない。
