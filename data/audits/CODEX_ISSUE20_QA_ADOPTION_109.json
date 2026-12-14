@@ -15535,25 +15535,47 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-15T00:12:59.508+09:00",
+        "audit_reference": "data/audits/CHATGPT_C02_15_AS_ISSUED_79_PDF_237_SOURCE_S_PASS_20261215.json",
         "source": {
-          "status": "HOLD",
-          "scope": "保存労働力調査e-Stat 2017–2024年月次全国3区分288原値：公式当時PDF96月288/288独立比較（146一致・142版差）。毎月勤労統計の事業所本月末労働者数は保存公式CSVから2017–2024年の月次51,027行抽出・構造照合、地域別情報なし、版・公表対象全範囲未証明。",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "総務省労働力調査・当時公表月次PDF 2017-01〜2023-07（79か月・79原本）、全国15歳以上男女計の就業者数 全産業/製造業/宿泊業・飲食サービス業、月次各3値、計237値に限る。単位万人。後年改訂e-Stat値と区別。",
+          "reason": "GitHub保存79 PDF原本の全バイトを読み戻し、SHA-256独立再計算79/79、実バイト長79/79、PDFヘッダー79/79一致。R460/R461/R462の独立原表座標監査237/237のキーが一意で、対象全79月×3カテゴリの欠落0。既存改訂APIとの差142/201は公表版の相違として保存。PDFの新規取得・内容再抽出なし。",
           "evidence_refs": [
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
             "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST.json",
             "data/audits/CODEX_ISSUE20_ADDITIONAL_SOURCE_CHECKS.json",
             "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
             "data/audits/JPSRE_QA_V2_HOLD85_BATCH_TRIAGE_AND_C02_15_PARSE_20261214.json",
-            "data/audits/CODEX_C02_15_XLS_REUSE_20261215.json"
-          ]
+            "data/audits/CODEX_C02_15_XLS_REUSE_20261215.json",
+            "data/audits/CHATGPT_C02_15_AS_ISSUED_79_PDF_237_SOURCE_S_PASS_20261215.json"
+          ],
+          "bounded_pass": {
+            "accepted_at_jst": "2026-12-15T00:12:59.508+09:00",
+            "primary_official_index": "https://www.stat.go.jp/data/roudou/rireki/gaiyou.html",
+            "source_pdfs": 79,
+            "source_byte_sha_matches": 79,
+            "unique_official_as_issued_cells": 237,
+            "source_values_by_year": {
+              "2017": 36,
+              "2018": 36,
+              "2019": 36,
+              "2020": 36,
+              "2021": 36,
+              "2022": 36,
+              "2023_Jan_Jul": 21
+            },
+            "unit": "10,000 employed persons",
+            "geography": "Japan national",
+            "source_vintage": "contemporaneous as-issued PDF series",
+            "important_non_equivalence": "not current rebenchmarked e-Stat database and not establishments' Monthly Labour Survey end-month worker counts",
+            "full_scope_not_passed": true
+          }
         },
         "coverage": {
-          "status": "HOLD_UNVERIFIED",
+          "status": "PARTIAL_ACQUISITION",
           "scope": "保存労働力調査e-Stat 2017–2024年月次全国3区分288原値：公式当時PDF96月288/288独立比較（146一致・142版差）。毎月勤労統計の事業所本月末労働者数は保存公式CSVから2017–2024年の月次51,027行抽出・構造照合、地域別情報なし、版・公表対象全範囲未証明。",
-          "reason": "Historical register has an unresolved source-meaning, version, target-population, or time/geography coverage question; insufficient publisher metadata to classify missing scope as legitimately nonpublished.",
+          "reason": "当時版月次PDF 79/96（月2023-08〜2024-12の17か月未収録）および研究計画の地域/業種/規模/就業形態の全範囲が未確認。2017〜2023年7月分の指定原表237値のみSに合格。",
           "study_scope_gap": "全国労働力調査2017～2024年96公表当時PDF×3系列288/288独立照合完了（現保存APIと146一致・142版差）。公式長期接続Excel288/288は264一致・24差（すべて2017年）。別母集団の毎月勤労統計全国月次労働者数51,027行原表抽出・SHA/構造検査完了。地域別は埼玉県2017～2024月報96/96公式リンクを独立確認、2024年12月の事業所規模5人以上/30人以上公式原本XLSX2件取得・SHA/Git読戻し成功。ただし埼玉県以外の46都道府県、各月/産業/規模/就業形態/男女年齢の必要交差表と非公表例外、調査母集団/産業分類改訂/原値独立QAが未解決のためC02-15正式HOLD。旧R470/R471地方URLの抽出0件はHTMLパーサー制約であり非公表証明ではない。",
           "updated_source_scope_note": "Historical assertion that 46 other prefectures lacked local monthly originals was superseded by 96-month MHLW local summary archive. Sampled workbooks have 47 prefectural labels. Detailed prefecture-by-industry-by-employment-type cross-tabs, official version changes and 96-month value audits remain unresolved."
         },
@@ -23028,7 +23050,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 64,
+    "reviewed_source_PASS_count": 65,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -23036,9 +23058,9 @@
       "HOLD": 89
     },
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
-    "latest_review_at_jst": "2026-12-15T00:09:52.509+09:00",
+    "latest_review_at_jst": "2026-12-15T00:12:59.508+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 45,
+    "reviewed_source_HOLD_count": 44,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23083,11 +23105,11 @@
       "s_hold": 45
     },
     "latest_bounded_source_acceptance": {
-      "item": "C07-9",
-      "path": "data/audits/CHATGPT_C07_9_FY2021_2022_40_SURVEY_BOUNDED_SOURCE_S_PASS_20261214.json",
-      "scope": "40 survey percentages FY2021/FY2022",
+      "item": "C02-15",
+      "path": "data/audits/CHATGPT_C02_15_AS_ISSUED_79_PDF_237_SOURCE_S_PASS_20261215.json",
+      "scope": "79 official PDFs / 237 as-issued national employed monthly industry values",
       "changed": "HOLD->PASS",
-      "count_after": 62,
+      "count_after": 65,
       "legacy_unchanged": true
     }
   }
