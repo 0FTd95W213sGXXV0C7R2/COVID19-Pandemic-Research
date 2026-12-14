@@ -142,7 +142,19 @@
     ],
     "sourceNumericIndependentAudit": "NOT_ASSESSED",
     "qaStatus": "HOLD_FOR_THIS_2024_ORIGINAL",
-    "note": "2024 published sample-weighted ratios are not interchangeable with 2019 table, all 2024 cells not independently checked, no 2024 S PASS claimed."
+    "note": "2024 published sample-weighted ratios are not interchangeable with 2019 table, all 2024 cells not independently checked, no 2024 S PASS claimed.",
+    "xmlRejectionInvestigation": {
+      "verified_at_jst": "2026-12-15T01:49:15.706+09:00",
+      "member": "customXml/item2.xml",
+      "memberSha256": "5efcaf9ad70d9c29f406ee438f8f428b021a881d2c5afff0e53b00b1f67ae51e",
+      "memberBytes": 219,
+      "literalProcessingInstruction": "<?mso-contentType?>",
+      "finding": "Exact argument-less Office processing instruction in optional customXml member; consistent with worker XML rejection diagnostic. Member SHA also documented as a separate official OOXML incident in JPSRE GitHub issue #40.",
+      "developerIssue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/40",
+      "patchStatus": "NOT_TESTED_ON_THIS_2024_ORIGINAL",
+      "releaseStatus": "HOLD",
+      "risk": "No change to parser allowlist or reject rules; do not disable XML security checks"
+    }
   },
   "qa_decision": {
     "source_before": "HOLD",
@@ -163,5 +175,27 @@
     "legacy_qa_pass_count": 20,
     "formal_analysis_not_started": true
   },
-  "git_readback": "PENDING_POST_COMMIT_VERIFICATION"
+  "git_readback": "PASS_2019_AND_2024_FULL_GITHUB_RAW_EQUAL_OWNER_ARCHIVES",
+  "post_commit_independent_integrity": {
+    "verified_at_jst": "2026-12-15T01:49:15.706+09:00",
+    "algorithm": "SHA-256",
+    "method": "Read full archived GitHub XLSX binary as base64, independent in-process SHA256 with known SHA-256('abc') self-test, compare to JPSRE official owner digest and to full authenticated owner chunk byte sequence.",
+    "results": [
+      {
+        "year": 2019,
+        "bytes": 19682,
+        "sha256": "bce3cb38f98bc3e3c80b45ea92f7874313e67d7dbe8ceef0ba9c09bd53a7473d",
+        "match_owner": true,
+        "independent_sha256_match": true
+      },
+      {
+        "year": 2024,
+        "bytes": 34836,
+        "sha256": "a224f0acbfc72894b43cb578972e63a581502bd05c5c3cc54812377bcfffa7b5",
+        "match_owner": true,
+        "independent_sha256_match": true
+      }
+    ],
+    "result": "PASS"
+  }
 }
