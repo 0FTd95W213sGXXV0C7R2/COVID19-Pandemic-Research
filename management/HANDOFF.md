@@ -3412,3 +3412,8 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - 会見の大臣回答に「東京の新規感染者数が1日500人を割り込むことは一つの目安」「感染者数の減少傾向・医療提供体制を含む総合的判断」が掲載。前回Dot独立監査と直接文言照合。HTMLタイトルは令和3年1月8日、本文会見日が令和2年1月8日（金）と矛盾するため2021-01-08と注記。**発言上の非拘束的目安を法定の全国自動解除条件にしない**。2024年ガイドライン案を2021年の直接一次資料として採用しない。
 - [限定S監査](../data/audits/CHATGPT_G01_6_20210108_MHLW_BOUNDED_SOURCE_PASS_20261215.json) commit `ddd640ad3b2535865c3d05a1fe78cd51f3959fe6`、[正式109件台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) 更新 commit `2856b3436dc7c28bd533f6df9972cff2de004dcb`。**S-PASS83→84、HOLD26→25、新規PASS G01-6限定1件**。C=PARTIAL_ACQUISITION（全解除イベントと資料版の突合未完）、I=NOT_ASSESSED、A=NOT_AUTHORIZED。旧7条件20 PASS/89 HOLD不変、分析実施なし。
 - 次は2021年9月・11月解除の分科会原PDF版および全解除イベントの政府決定紐付けを追加。会見HTMLの再取得・内容監査の繰返し不要。
+
+
+### X01-13 糖尿病2019年原本300/300・S限定PASS（2026-12-15T01:45:09.284+09:00）
+- [認定監査](../data/audits/CHATGPT_X01_13_2019_DIABETES_300_XLSX_API_BOUNDED_S_PASS_20261215.json)、[全300座標](../data/provisional/X01_13_2019_DIABETES_300_XLSX_ESTAT_CROSSWALK_20261215.jsonl)、[2019公式XLSX](../data/raw/research/x01_13_diabetes_2019/53.xlsx)（SHA `bce3cb38f98bc3e3c80b45ea92f7874313e67d7dbe8ceef0ba9c09bd53a7473d`）参照。JPSRE owner原本readback、1シートExcel解析、e-Stat API `0003224456`全300座標・独立形式全一致済み。2019公表S=PASSのみ。2024[XLSX](../data/raw/research/x01_13_diabetes_2024/36.xlsx)保管済みだがパーサ`CUSTOM_XML_ITEM` PIで全ブック解析拒否、原値独立照合未了＝その版S-HOLD。
+- 最新正式109件 S-PASS **85/109**（84から+1）、S-HOLD24。X01-13 C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED。旧七条件20/109不変。次回2024版の安全なXML抽出又は隔離PIパーサ修正と別出版原値比較、2017-24複数基礎疾患の定義統合/出典を扱う。2019年300原セルは再取得・再照合しない。

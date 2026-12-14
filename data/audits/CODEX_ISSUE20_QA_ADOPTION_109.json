@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-15T01:33:14.610+09:00",
+  "recorded_at_jst": "2026-12-15T01:45:09.284+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -22081,22 +22081,25 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "reviewed_at_jst": "2026-12-15T01:45:09.284+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（研究内基礎疾患区分）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "2019 national diabetes suspected/possible categories, age x sex x respondent count/percentage, precisely 300 coordinates in publisher Table 53",
+          "reason": "2019 public original national nutrition survey Table53 XLSX (19,682 B, SHA-256 verified owner archive) read via isolated parser and independently matched all 300 2019 official API original values/keys 300/300; 2019 diabetes-only published panel, not a generic comorbidity history or nationwide individual record.",
           "evidence_refs": [
             "data/processed/non_covid_access/article_reported_aggregate_evidence.csv",
-            "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+            "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
+            "data/audits/CHATGPT_X01_13_2019_DIABETES_300_XLSX_API_BOUNDED_S_PASS_20261215.json",
+            "data/provisional/X01_13_2019_DIABETES_300_XLSX_ESTAT_CROSSWALK_20261215.jsonl",
+            "data/raw/research/x01_13_diabetes_2019/53.xlsx"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
           "scope": "部分取得（研究内基礎疾患区分）",
           "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "一般住民の基礎疾患有無の行政観測や完全な地域・年齢別個票が未取得。標本と行政分母は結合不可。"
+          "study_scope_gap": "Only diabetes indicator confirmed; full set of chronic conditions, multiple disease status, 47 prefectures and municipalities and 2017–2024 panel not established. The COVID-19 cohort comorbidity covariate and general-population survey measures do not share an established sampling frame or clinical definition. 2020/2021 survey interruptions, revised survey weighting and source versions remain to be qualified."
         },
         "integration": {
           "status": "NOT_ASSESSED",
@@ -22113,7 +22116,32 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 2,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "source_versions": [
+          {
+            "published_year": 2019,
+            "official_sha256": "bce3cb38f98bc3e3c80b45ea92f7874313e67d7dbe8ceef0ba9c09bd53a7473d",
+            "original_path": "data/raw/research/x01_13_diabetes_2019/53.xlsx",
+            "official_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032041918&fileKind=0",
+            "api_table": "0003224456",
+            "verified_coordinates": 300,
+            "source_status": "PASS",
+            "reviewed_at_jst": "2026-12-15T01:45:09.284+09:00"
+          },
+          {
+            "published_year": 2024,
+            "official_sha256": "a224f0acbfc72894b43cb578972e63a581502bd05c5c3cc54812377bcfffa7b5",
+            "original_path": "data/raw/research/x01_13_diabetes_2024/36.xlsx",
+            "source_status": "HOLD_INDEPENDENT_NUMERIC_QA",
+            "reviewed_at_jst": "2026-12-15T01:45:09.284+09:00"
+          }
+        ],
+        "evidence_refs": [
+          "data/audits/CHATGPT_X01_13_2019_DIABETES_300_XLSX_API_BOUNDED_S_PASS_20261215.json",
+          "data/provisional/X01_13_2019_DIABETES_300_XLSX_ESTAT_CROSSWALK_20261215.jsonl",
+          "data/raw/research/x01_13_diabetes_2019/53.xlsx",
+          "data/raw/research/x01_13_diabetes_2024/36.xlsx"
+        ]
       }
     },
     {
@@ -23335,7 +23363,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 84,
+    "reviewed_source_PASS_count": 85,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -23343,9 +23371,9 @@
       "HOLD": 89
     },
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
-    "latest_review_at_jst": "2026-12-15T01:40:37.378+09:00",
+    "latest_review_at_jst": "2026-12-15T01:45:09.284+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 25,
+    "reviewed_source_HOLD_count": 24,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23360,7 +23388,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_G01_6_20210108_MHLW_BOUNDED_SOURCE_PASS_20261215.json",
+    "latest_decision_audit": "data/audits/CHATGPT_X01_13_2019_DIABETES_300_XLSX_API_BOUNDED_S_PASS_20261215.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -23377,18 +23405,19 @@
       "E00-7",
       "C03-1",
       "H02-11",
-      "G01-6"
+      "G01-6",
+      "X01-13"
     ],
-    "latest_decision_type": "G01_6_20210108_MHLW_OFFICIAL_HTML_BOUNDED_SOURCE_PASS",
+    "latest_decision_type": "X01_13_DIABETES_2019_300_XLSX_API_BOUNDED_SOURCE_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-15T01:40:37.378+09:00",
+      "at_jst": "2026-12-15T01:45:09.284+09:00",
       "items": [
-        "G01-6"
+        "X01-13"
       ],
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_G01_6_20210108_MHLW_BOUNDED_SOURCE_PASS_20261215.json",
-      "s_pass": 84,
-      "s_hold": 25
+      "audit": "data/audits/CHATGPT_X01_13_2019_DIABETES_300_XLSX_API_BOUNDED_S_PASS_20261215.json",
+      "s_pass": 85,
+      "s_hold": 24
     },
     "latest_bounded_source_acceptance": {
       "item": "C02-15",
@@ -23399,8 +23428,8 @@
       "legacy_unchanged": true
     },
     "source_status_counts": {
-      "PASS": 84,
-      "HOLD": 25
+      "PASS": 85,
+      "HOLD": 24
     },
     "codex_20261215_latest_batch": "data/audits/CODEX_QA_20261215_BATCH.json"
   }
