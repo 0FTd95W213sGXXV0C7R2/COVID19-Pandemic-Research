@@ -2329,3 +2329,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - [最終統合制限監査](../data/audits/CHATGPT_X01_1_H01_2_2020_JAPANESE_DENOMINATOR_AND_UNKNOWN_AREA_FINAL_GATE_20261215.json)保存。用途別I：**地理キー47県の名称付き単純併記に限る限定PASS**、**死亡率（年次・月次）はHOLD_FOR_NAMED_USE**（日本人対象死亡の表固有注記・感染症法区分とICD対応・改訂版一致・全国不詳1人の地域未割当）。死亡率・因果分析は計算なし。研究109項目S-PASS92/HOLD17、旧20/89を維持、A=NOT_AUTHORIZED、正式項目昇格0。
 - 別件：[2020確定数調査概要PDF](https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei20/dl/01_cho.pdf)は本番HTTP200・137370B受信後`RECOVERY_STATE_WRITE_FAILED`、修復APIで`ORIGINAL_MISSING`。**所有者保存・SHA読戻し不可**につき原本合格にしない。再ダウンロード0。[JPSRE Issue #63](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63)と[問題台帳](PROBLEMS.md)に記録。本番配備・設定変更なし。
 - 次回：`0003412007`表固有の日本人・住所地・死亡計上時点・法定分類の注記と2020公表版を独立確定し、死亡率用途別Iの残ゲートを審査。不詳1人を任意の県へ配分しない。既存PDF・47県死亡データ・611座標は再取得・再検証しない。
+
+
+### 2026-12-15 08:57:42 JST／B01-11 国内PPE調査の検算・残ゲート
+- [監査](../data/audits/CHATGPT_B01_11_PPE_TABLE2_TABLE3_FULL_DOMESTIC_20261215.json)の46組を再集計：一致46/46。これは転記値の算術整合性であり独立原セル照合ではない。原本未検証のためS-HOLD維持。JPSRE保存原本検索は32件のみ、未完了。新規PASSなし。
