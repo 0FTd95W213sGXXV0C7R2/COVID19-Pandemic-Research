@@ -3053,3 +3053,8 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - [出典照合監査](../data/audits/CHATGPT_B02_4_B02_12_JSTAGE_SOURCE_QA_20261214.json)（commit `c5d818b172e9033ddb19a570d5df64f2e519f653`）を保存・読戻しし、[正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)に限定S認定2件を追加（commit `1791603dda858bd24ca54ee82a1c8b8bcf4adbc3`）。この更新の確認時点でS-PASS **56/109**、医療倫理**3/12**、疫学6/6。現行台帳を常に優先し、並行チャット更新の件数を固定値で上書きしない。
 - **B03-1**は外部独立HTTP取得（200・35,298バイト）のSHA-256 `d31c4f72be8ef03018306e64f537f31d430636a9739f8d7824e326c39f1d9708`が既存記録と完全一致。ただしJPSRE v20では対象ホスト許可外、所有者索引全範囲の同一SHA検索で保存原本なし、外部経路から原本全バイトの永続GitHub読戻し未達につき**S=HOLD維持**。[独立再検証監査](../data/audits/CHATGPT_B03_1_ORIGINAL_SHA_RECHECK_20261214.json)（commit `c2d586c7327684b6923a49a2e1f4478c7584fc02`）。有志提言であり実運用の証明に使わない。
 - Consensus検索は利用枠超過により停止、検索結果を根拠にした認定なし。一方、2026-12-14T23:34:46+09:00のJSTを記録した[Consensus医療倫理コレクション](https://consensus.app/library/30289098/)を作成し、検証済みDOI 10.11153/jaccn.18.0_81を1件保存。取得済み一次資料の照合・GitHub記録は継続可能。
+
+
+### 2026-12-14T23:36:01.447+09:00／B03-1 限定S-PASS
+- 発行主体原典35,298 B、既存SHA一致、原本保存・完全読戻し、本文10/10確認。非拘束的提言の直接引用に限定。C PARTIAL、I未査定、A未許可。取得時刻は同ターン監査時刻でHTTP秒単位は未取得。
+- [監査](../data/audits/CHATGPT_B03_1_BOUNDED_QA_20261214.json)、正式台帳commit `cf58667aa877e2ba946de28f2500699a0ad869ca`。全体57/109、医療倫理4/12。次は未認定のB02-11等、既存証拠を優先。
