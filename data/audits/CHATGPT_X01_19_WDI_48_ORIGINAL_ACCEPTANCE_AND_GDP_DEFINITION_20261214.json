@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "item_id": "X01-19",
+  "recorded_at_jst": "2026-12-14T23:46+09:00",
+  "actor": "ChatGPT",
+  "decision_type": "ACCEPT_EXISTING_INDEPENDENT_ORIGINAL_BYTE_EVIDENCE_FOR_BOUNDED_WDI_SOURCE_QA",
+  "scope": {
+    "indicators": [
+      "NY.GDP.MKTP.KD.ZG",
+      "FP.CPI.TOTL.ZG"
+    ],
+    "iso3": [
+      "USA",
+      "CHN",
+      "WLD"
+    ],
+    "years": "2017–2024",
+    "calendar": true,
+    "expected_coordinates": 48,
+    "actual_coordinates": 48,
+    "absence": 0,
+    "duplicates": 0,
+    "original_numeric_matches": 48,
+    "mismatches": 0,
+    "sourceid": "2",
+    "wdi_lastupdated": "2026-11-11"
+  },
+  "prior_owner_byte_audit": {
+    "path": "data/audits/DOT-AUD-20261214-180_X01_19_WDI_ORIGINAL_BYTES.json",
+    "acquired_at_jst": [
+      "2026-12-14T23:30:16+09:00",
+      "2026-12-14T23:30:20+09:00"
+    ],
+    "readback_checked_at_jst": "2026-12-14T23:31:38.040+09:00",
+    "method": "Dot externally received official HTTPS response bytes, independently SHA-256 hashed, persisted to GitHub and byte-by-byte matched full GitHub HTTPS readback; current task reuses that full-byte audit rather than repeating original HTTP downloads.",
+    "files": [
+      {
+        "path": "data/raw/research/dot-wdi-20261214/X01-19-WDI-GDP-2017-2024.json",
+        "bytes": 5239,
+        "raw_sha256": "2924c4fe5d94428230010ab7598b840ed44e489e22aaadb95b6195aba05d2663",
+        "blob_sha": "031abc57f977beba00feed2615f8d5fe96e32fd8"
+      },
+      {
+        "path": "data/raw/research/dot-wdi-20261214/X01-19-WDI-CPI-2017-2024.json",
+        "bytes": 5554,
+        "raw_sha256": "8773ff0db9896d63b81517b2c9bc3e133b3d317e18fc23cf4ecd678b4a2e28c6",
+        "blob_sha": "ee0c119c25a9fc4c0c5a09a413d674b79ad9199e"
+      }
+    ],
+    "github_raw_byte_readback_verified_by_dot": 2,
+    "github_raw_byte_newly_downloaded_or_hashed_in_this_turn": false
+  },
+  "candidate_csv": {
+    "path": "data/provisional/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_20261214.csv",
+    "blob_sha": "5425727733fce810cc36296029cd1383b0b5e975",
+    "rows": 48,
+    "compared_to_2_archived_official_json_sources": 48,
+    "matched": 48,
+    "missing": 0,
+    "unexpected": 0,
+    "mismatches": 0,
+    "meaning": "Independent archive-to-candidate extraction check, NOT independent third-party economic estimate."
+  },
+  "semantic_evidence": {
+    "gdp_worldbank": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NY.GDP.MKTP.KD.ZG",
+    "gdp_definition": "Annual percent GDP market prices growth based on constant local currency. Country data sourced from national accounts and OECD; WLD aggregate is not a simple country average. Cross-economy aggregation of constant GDP uses a common reference-year normalization.",
+    "cpi_worldbank": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/FP.CPI.TOTL.ZG",
+    "world_cpi_method": "Median",
+    "reproduced_world_cpi_2022": "data/audits/CHATGPT_X01_19_WDI_2022_WORLD_CPI_MEDIAN_179_SOURCE_REPRO_20261214.json",
+    "japan_gdp_official": "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263_2/gdemenuja.html",
+    "japan_e_stat": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040549102&fileKind=1",
+    "japan_gdp_qa": "data/audits/CHATGPT_X01_19_JAPAN_CY_REAL_GDP_8_ORIGINAL_QA_20261214.json",
+    "japan_gdp_source_sha256": "f51b802f6ac0624582364b1e45c1553e83ca19e050a48437e6432e74e52701c7",
+    "japan_definition": "GDP expenditure approach; real calendar-year annual percent change; 2020 calendar-year chain reference prices; printed 1 decimal; published 2026-12-08 (2026Q3 second preliminary). WDI updated 2026-11-11, so the releases are not a synchronized vintage."
+  },
+  "qa": {
+    "S": "PASS_BOUNDED_FOREIGN_48",
+    "reason": "Official source bytes and GitHub exact readback attested in pre-existing Dot audit, byte archive blobs checked again; candidate 48/48 numeric values and full source coordinates rechecked from 2 saved originals.",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "full_item_qa": "HOLD",
+    "increment_item_S_PASS": 0,
+    "independent_original_byte_sha_recomputed_this_turn": false,
+    "foreign_subset_usable_as_bounded_source_evidence": true,
+    "named_integration": "NOT_GRANTED",
+    "historical_provisional_evidence": "Retained but superseded for fixed same-vintage subset by original archive evidence; do not overwrite old audit history."
+  },
+  "unresolved": [
+    "Specific confounder variable choice and required set of countries/periods for the research is not fully defined by this 48-coordinate subset.",
+    "Japan and WDI use the same calendar-year/yearly real-GDP-growth concept, but different publication dates, country methodologies and rounding; a named integration test remains required.",
+    "World CPI is the median of countries with values; not an expenditure-weighted global price signal.",
+    "JPSRE World Bank URL allowlist remains constrained, but archived World Bank originals are already available via alternate verified path."
+  ],
+  "next": "Only assess integration I when a named research use needs these countries/yearly macro covariates, version and geography matching. Retain other original series and analysis authorization unchanged."
+}
