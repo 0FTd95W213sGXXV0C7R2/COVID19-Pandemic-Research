@@ -1535,3 +1535,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 ### 2026-12-14T21:40:34.094+09:00／H03-1：2017～2024年度小学校裸眼視力・全国312公表セルS-PASS限定認定
 - [原本・標本・来歴監査](../data/audits/CHATGPT_QA_V2_H03_1_ELEMENTARY_VISION_312_SOURCE_REUSE_20261214.json)：保存済みe-Stat公式学校保健統計XLSXの全全国小学校区分（2017～2024年×男女計/男/女×13掲載欄）312キーについて欠落・重複0。旧Codexが事前固定した非復元無作為標本164/164を原XLSXと独立照合済み（有限母集団312、誤りD=4、4誤りを1件以上検出する確率95.04%）。原本SHA `d9c4f951…` と来歴SHA `7f5f5b03…` のJPSRE v20所有者保存原本・来歴読戻しを今回検証。保管原本を再DLせず、既存標本を再取得しない。
 - 現行JPSRE `parse_official_excel` 呼出しは内部エラー、成功と扱わない。既存のCodex原本セル照合を再利用し原本Sのみ認定。正式109項目QA台帳H03-1 S=PASS（指定312公表セル限定）に更新して読み戻し、**新S PASS34/HOLD75**、旧七条件PASS20/HOLD89維持。C=HOLD_UNVERIFIED（学年別・県別、検査標本母集団と2020～2023年の調査例外・版差未検証）、I未審査、A未許可。正式研究採用・独自分析変更なし。
+
+
+### 2026-12-14T21:43:28.435+09:00／A01-1：救急搬送困難事案・52消防本部の固定公表原本構造とJPSRE保存境界
+- [A01-1非重複Sゲート監査](../data/audits/CHATGPT_A01_1_FDMA_52HQ_WEEKLY_SOURCE_STORAGE_GATE_20261214.json)：消防庁公式XLSXの既存GitHub取得記録（2026-12-12 00:17:55 JST、286,999バイト、SHA-256 `bc586c494b32dd83c8d79c1ffd736e828ca208c93a7932667c5a606e1a6a4101`）と、既存修正監査 `CODEX_ISSUE20_A01_1_FDMA_COHORT_COLUMN_CORRECTION.json` を確認。4シート・52消防本部×週次835列＝**43,419数値セル＋原表空欄1件**。全52本部で値がある834週は各シートの印字合計との不一致0。秋田市消防本部2022年3/7～3/13週の空欄をゼロ補完しない。
+- JPSRE v20現所有者保存索引で該当原本SHAを全区間（offset 0～256、最終 `indexedScanComplete=true`）検索したが登録なし。`inspect_official_file`・`parse_official_excel` は `ORIGINAL_UNAVAILABLE`（後者2026-12-14 21:43:28 JST、STORAGE/ORIGINAL_READ、非retryable）。これは**GitHub側原本の損失・破損ではなくJPSRE現所有者への未保存**として扱う。原本再ダウンロード0件、研究分析0件。
+- 109項目正式QA台帳へ監査証拠と正しい限定範囲を追記・読戻し。A01-1 **S HOLD／C PARTIAL_ACQUISITION／I NOT_ASSESSED／A NOT_AUTHORIZED**。全体新S **PASS34/HOLD75**、旧七条件PASS20/HOLD89維持。次は既存GitHub原本のバイト読出し・SHAと必要原値照合、消防本部参加と週次版対応を検査。原本再取得だけをQA代替にしない。
