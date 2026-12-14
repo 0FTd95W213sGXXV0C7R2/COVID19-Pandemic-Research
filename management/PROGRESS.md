@@ -1510,3 +1510,9 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - [100座標・版・失敗診断・JSTの独立監査](../data/audits/CHATGPT_C02_4_OFFICIAL_PDF_2020_2022_FULL_TABLE_100_CELL_CROSSCHECK_20261214.json)（GitHub commit `148804418fb5c88ecb7cc5184c633415b70adb6e`）。C02-4のS=HOLD、C=PARTIAL_ACQUISITION、I未審査、A未許可、旧QA・109件の正式判定・採用変更なし。原本ダウンロード成功0、変更対象はC02-4のみ。並行担当H01-2/H01-12/H05-6/C02-15等に触れない。
 - 次の非重複工程：Issue #55の公式HTTPSパス保持・原本保存・独立SHA/認証読戻しの安全な受入、既存原本がある場合には再利用。成功時のみ四段階Sを再審査する。
 
+
+
+### 2026-12-14T21:31:44.947+09:00／C03-6・2024年度生活保護申請件数1,560公表セルの限定S-PASS
+- [監査記録](../data/audits/CHATGPT_QA_V2_C03_6_FY2024_MONTHLY_1560_SOURCE_REUSE_20261214.json)：e-Stat被保護者調査2024年度月次第10表（2024-04～2025-03）の全国1・県47（指定・中核市除外）・指定都市20・中核市62の計130区分×12か月＝**1,560公開セル**。既存原Excel XML対OpenPyXL転記の独立全数照合1,560/1,560一致（[証拠](../data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json)）。月次全国の地理整合12/12、年間申請合計259,517と公表月平均21,626（丸め、12倍して年間値代用しない）は既往記録を再利用。
+- JPSRE v20で固定原本XLSX `a875f693…` 35,179バイトの保存SHAと**保存索引の来歴SHA `d83279e1…`** による原本・来歴読戻し成功。先行記録の別来歴SHA `790f43e7…` はこの所有者保存索引では `FILE_VERIFICATION_UNAVAILABLE` だったため、索引登録済み来歴で再試行（原本の欠損や破損を示さない）。同件の公式概要PDFも原本・来歴読戻し成功。JPSRE内蔵XLSXパーサーは今回 **XLSX_XML_FORBIDDEN（PROCESSING_INSTRUCTION_ARGUMENT、CUSTOM_XML_ITEM）** で拒否・非retryable。既知T03の技術的HOLDとして維持し、パーサーが成功したとは記録しない。
+- 正式109項目QA台帳のC03-6 **S=PASS** を上記2024年度公式第10表1,560セルに限り更新・読み戻し、全体の新S **PASS33/HOLD76**。C=PARTIAL_ACQUISITION（他年度・地域・版差）、I=NOT_ASSESSED、A=NOT_AUTHORIZED。旧七条件PASS20/HOLD89、正式研究採用は不変。公式再取得0件、研究統計分析0件。
