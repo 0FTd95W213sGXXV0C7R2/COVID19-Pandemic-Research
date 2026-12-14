@@ -1048,3 +1048,7 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 
 ### 2026-12-14T16:14:32.215+09:00／T01 C07-9スポーツExcelの実修復結果
 - source URL e-Stat statInfId `000032262796` の回復ID `1da1f198ff48c8636b3b726f8d08cf5fcd4bce46717c1b3077067da18f183cbf` を一回のみ非再ダウンロード修復。応答 `ORIGINAL_MISSING`／`originalSaved=null`／`indexState=PENDING`、revision1、originalSha256 `f59ea425210877bb7dccf3173863cd00721847ceaa16a51d8eeeb114e3074e80`、ネットワーク試行0。再取得・形式無視は未実施、C07-9研究正式HOLDとは別扱い。[診断記録](../data/audits/RESEARCH_C07_9_PASS_READINESS_AND_JPSRE_RECOVERY_20261214.json)。
+
+
+### 2026-12-14T16:16:25.487+09:00 C07-9原本保存復旧
+- スポーツExcel 000032262796 を原本不存在確認後に1回再取得。29,495 B、旧SHA一致、永続読戻し成功・索引REGISTERED。文化庁2024年度報告書は公式URL特定、JPSREホスト未承認で取得なし。既存5原本再利用、研究QA PASS20/HOLD89維持。[証拠](../data/audits/RESEARCH_C07_9_ORIGINAL_RECOVERY_20261214_1616.json)。
