@@ -1,0 +1,3498 @@
+{
+  "audit_id": "JPSRE_QA_V2_HOLD85_BATCH_TRIAGE_AND_C02_15_PARSE_20261214",
+  "recorded_at_jst": "2026-12-14T18:58:44.616+09:00",
+  "rule": "management/QA_STANDARD_20261214.md#8-リスク比例型qaへの最終改訂ユーザー承認",
+  "qa_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+  "baseline_counts": {
+    "source": {
+      "PASS": 24,
+      "HOLD": 85
+    },
+    "coverage": {
+      "COMPLETE": 19,
+      "HOLD_UNVERIFIED": 11,
+      "PARTIAL_ACQUISITION": 74,
+      "LIMITED_PUBLISHED": 5
+    },
+    "integration": {
+      "NOT_ASSESSED": 106,
+      "HOLD_FOR_NAMED_USE": 3
+    },
+    "analysis": {
+      "NOT_AUTHORIZED": 109
+    },
+    "risk": {
+      "A": 109
+    }
+  },
+  "formal_legacy_counts": {
+    "PASS": 20,
+    "HOLD": 89
+  },
+  "source_hold_total": 85,
+  "parallel_excluded": [
+    "X01-19"
+  ],
+  "triaged_count": 84,
+  "triage_priority_rule": "P1=scope UNVERIFIED and >=7 evidence paths; P2=>=3 evidence paths; P3=others. Heuristic for evidence reuse, NOT guaranteed PASS likelihood.",
+  "hold_actions": [
+    {
+      "id": "C02-15",
+      "title": "業種別雇用変化",
+      "priority": 1,
+      "source_status": "HOLD",
+      "coverage": "HOLD_UNVERIFIED",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 20,
+      "official_urls_count": 16,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/CODEX_ISSUE20_ADDITIONAL_SOURCE_CHECKS.json",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
+        "data/audits/CODEX_ISSUE20_C02_15_2017_VINTAGE_COMPARE.json",
+        "data/audits/R459_C02_15_FULL_288_ARCHIVED_LFS_AND_2017_XLSX_VINTAGE_GATE.json",
+        "data/audits/R460_C02_15_2017_12_AS_ISSUED_PDF_ORIGINAL_COMPARE.json",
+        "data/audits/R461_C02_15_2018_2023_ISSUED_ORIGINALS_VINTAGE.json",
+        "data/audits/R462_C02_15_2018_2019_EMPLOYED_INDUSTRY_BALANCE_DIRECT_QA.json",
+        "data/audits/R463_C02_15_ESTAT_2023_2024_MONTHLY_SOURCE_DISCOVERY.json",
+        "data/audits/R464_C02_15_MLS_END_MONTH_ARCHIVED_ORIGINAL_SCOPE_QA.json",
+        "data/audits/R465_C02_15_ESTAT_MONTH_QUERY_CODE_PROBES.json"
+      ],
+      "observed_scope": "保存労働力調査e-Stat 2017–2024年月次全国3区分288原値：公式当時PDF96月288/288独立比較（146一致・142版差）。毎月勤労統計の事業所本月末労働者数は保存公式CSVから2017–2024年の月次51,027行抽出・構造照合、地域別情報なし、版・公表対象全範囲未証明。",
+      "research_scope_gap": "全国労働力調査2017～2024年96公表当時PDF×3系列288/288独立照合完了（現保存APIと146一致・142版差）。公式長期接続Excel288/288は264一致・24差（すべて2017年）。別母集団の毎月勤労統計全国月次労働者数51,027行原表抽出・SHA/構造検査完了。地域別は埼玉県2017～2024月報96/96公式リンクを独立確認、2024年12月の事業所規模5人以上/30人以上公式原本XLSX2件取得・SHA/Git読戻し成功。ただし埼玉県以外の46都道府県、各月/産業/規模/就業形態/男女年齢の必要交差表と非公表例外、調査母集団/産業分類改訂/原値独立QAが未解決のためC02-15正式HOLD。旧R470/R471地方URLの抽出0件はHTMLパーサー制約であり非公表証明ではない。",
+      "next_action": "既存原本の固定範囲・版・SHA・独立原値監査を先に再検証し、Cを独立して分類"
+    },
+    {
+      "id": "P01-6",
+      "title": "緊急事態宣言の発出・適用・解除",
+      "priority": 1,
+      "source_status": "HOLD",
+      "coverage": "HOLD_UNVERIFIED",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 9,
+      "official_urls_count": 13,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/DOT-AUD-20261211-45_P01_2021_PRIORITY_TO_EMERGENCY_RESULT.json",
+        "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_PLAN.json",
+        "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_RESULT.json",
+        "data/audits/DOT-AUD-20261212-47_P01_2020_START_RESULT.json",
+        "data/audits/DOT-AUD-20261212-48_P01_2021_EMERGENCY_START_RESULT.json",
+        "data/audits/DOT-AUD-20261212-50_P01_2021_PRIORITY_START_RESULT.json",
+        "data/audits/DOT-AUD-20261212-62_P01_MAY12_TRANSITIONS_RESULT.json",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+      "research_scope_gap": "官報時刻・自治体内実施条件・行政上の発表の定義は境界資料と別。国指定の両端の確認を実施曝露へ拡張しない。",
+      "next_action": "既存原本の固定範囲・版・SHA・独立原値監査を先に再検証し、Cを独立して分類"
+    },
+    {
+      "id": "P01-7",
+      "title": "まん延防止等重点措置の発出・適用・解除",
+      "priority": 1,
+      "source_status": "HOLD",
+      "coverage": "HOLD_UNVERIFIED",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 8,
+      "official_urls_count": 14,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/DOT-AUD-20261211-45_P01_2021_PRIORITY_TO_EMERGENCY_RESULT.json",
+        "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_PLAN.json",
+        "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_RESULT.json",
+        "data/audits/DOT-AUD-20261212-49_P01_2022_PRIORITY_START_RESULT.json",
+        "data/audits/DOT-AUD-20261212-50_P01_2021_PRIORITY_START_RESULT.json",
+        "data/audits/DOT-AUD-20261212-62_P01_MAY12_TRANSITIONS_RESULT.json",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+      "research_scope_gap": "県内市町村、業種、適用時間の地方要請はDot継続。開始・終了の同一177区間を二重加算しない。",
+      "next_action": "既存原本の固定範囲・版・SHA・独立原値監査を先に再検証し、Cを独立して分類"
+    },
+    {
+      "id": "P01-20",
+      "title": "政策対象地域及び対象人口",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 18,
+      "official_urls_count": 2,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/DOT-AUD-20261211-45_P01_2021_PRIORITY_TO_EMERGENCY_RESULT.json",
+        "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_PLAN.json",
+        "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_RESULT.json",
+        "data/audits/DOT-AUD-20261212-47_P01_2020_START_RESULT.json",
+        "data/audits/DOT-AUD-20261212-51_P01_INITIAL_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-52_P01_FIRST_COHORT_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-53_P01_APRIL12_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-54_P01_APRIL12_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-55_P01_APRIL20_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-56_P01_APRIL20_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-57_P01_EHIME_LOCAL_SCOPE_RESULT.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "対象自治体・業種・適用時刻・例外・法的根拠の全期間接続を要確認。指定区域を実曝露・遵守の代理にしない。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "P01-10",
+      "title": "営業時間短縮要請",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 14,
+      "official_urls_count": 3,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/DOT-AUD-20261212-51_P01_INITIAL_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-52_P01_FIRST_COHORT_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-53_P01_APRIL12_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-54_P01_APRIL12_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-55_P01_APRIL20_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-56_P01_APRIL20_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-57_P01_EHIME_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-58_P01_EHIME_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-59_P01_MAY09_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-60_P01_MAY09_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-61_P01_MAY12_LOCAL_SCOPE_RESULT.json"
+      ],
+      "observed_scope": "部分取得（東京都公式資料）",
+      "research_scope_gap": "対象自治体・業種・適用時刻・例外・法的根拠の全期間接続を要確認。指定区域を実曝露・遵守の代理にしない。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "P01-22",
+      "title": "政策の法的拘束力",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 14,
+      "official_urls_count": 3,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/DOT-AUD-20261212-51_P01_INITIAL_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-52_P01_FIRST_COHORT_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-53_P01_APRIL12_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-54_P01_APRIL12_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-55_P01_APRIL20_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-56_P01_APRIL20_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-57_P01_EHIME_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-58_P01_EHIME_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-59_P01_MAY09_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-60_P01_MAY09_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-61_P01_MAY12_LOCAL_SCOPE_RESULT.json"
+      ],
+      "observed_scope": "部分取得（東京都公式資料）",
+      "research_scope_gap": "対象自治体・業種・適用時刻・例外・法的根拠の全期間接続を要確認。指定区域を実曝露・遵守の代理にしない。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "P01-23",
+      "title": "政策の例外規定",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 14,
+      "official_urls_count": 3,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/DOT-AUD-20261212-51_P01_INITIAL_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-52_P01_FIRST_COHORT_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-53_P01_APRIL12_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-54_P01_APRIL12_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-55_P01_APRIL20_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-56_P01_APRIL20_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-57_P01_EHIME_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-58_P01_EHIME_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-59_P01_MAY09_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-60_P01_MAY09_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-61_P01_MAY12_LOCAL_SCOPE_RESULT.json"
+      ],
+      "observed_scope": "部分取得（東京都公式資料）",
+      "research_scope_gap": "対象自治体・業種・適用時刻・例外・法的根拠の全期間接続を要確認。指定区域を実曝露・遵守の代理にしない。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "H01-12",
+      "title": "疾病負担",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 5,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/H01_WHO_GHE_INTEGRATED_AUDIT_20261207.json",
+        "data/curated/H01_WHO_GHE_JPN_2019_2023_660.csv",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
+        "data/audits/R536_H01_12_WHO_API_2019_2023_CANDIDATE_DIRECT_CHECK.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "R536: candidate-to-stored-WHO-API 660 rows / 8,580 numeric values checked exactly. Still HOLD: 2026 publisher workbook direct cell comparison (especially 2019 COVID-19 YLD), Japan/age/cause mapping, uncertainty interval level and WHO method interpretation, full required-scope equivalence.",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "A02-14",
+      "title": "医療を受けられなかった患者の割合",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 4,
+      "official_urls_count": 2,
+      "existing_evidence_paths": [
+        "data/audits/STAGE_2B_ACCESS_DIAGNOSIS_20261207.json",
+        "data/raw/research/issue20-scope/A02-14-survey-publisher.html",
+        "data/raw/research/issue20-scope/A02-14-migrant-article.html",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "部分取得（未充足医療ニーズ調査）",
+      "research_scope_gap": "日本の全住民、複数時点・地域別の対象を満たさない。二つの自己申告指標・標本の統合不可。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "H01-2",
+      "title": "死因別死亡者数",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 4,
+      "official_urls_count": 2,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
+        "data/audits/R530_H01_2_MAJOR5_SEX_MONTH_2017_2024_FULL_EVIDENCE.json",
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "全死因、他年齢・性の区分と他年度の地域月次原表の取得、及び独立した原典経路照合を要する。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "A05-13",
+      "title": "実際に稼働可能な医療資源",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "HOLD_UNVERIFIED",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 3,
+      "official_urls_count": 0,
+      "existing_evidence_paths": [
+        "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+        "data/audits/DOT-AUD-20261211-14_A04_GMIS_RESULT.json",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "関連データあり・直接対応未確認",
+      "research_scope_gap": "職員配置・勤務可能時間と当該ベッドを同一施設時点で結合できる実稼働台帳が残る。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "B02-11",
+      "title": "隔離等による権利制限",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 3,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/R235_B02_11_POLICY_EVIDENCE.json",
+        "data/raw/research/issue20/B02-11.html",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "関連データあり・直接対応未確認（制度上の権限、実施件数未取得）",
+      "research_scope_gap": "移行前の時期別法条・通知、対象者、自治体の運用と権利制約の実施件数が残る。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "B02-12",
+      "title": "人権保障のための例外措置",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "HOLD_UNVERIFIED",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 3,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/raw/research/issue20-scope/B02-12-jstage.html",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "関連データあり・直接対応未確認",
+      "research_scope_gap": "病院・時点別の例外規則と法的・手続的な保障根拠は別途必要。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "B02-9",
+      "title": "感染者及び関係者への差別",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 3,
+      "official_urls_count": 3,
+      "existing_evidence_paths": [
+        "data/provisional/workforce/covid_workforce_survey_aggregates.csv",
+        "data/raw/research/issue20-scope/JNA-report-98.pdf",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定・品質未解決）",
+      "research_scope_gap": "全感染者・関係者の母集団、地域・職種の代表性、個別行為の法的区分を欠く。家族回答との単純合算不可。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "C01-12",
+      "title": "不登校児童生徒数",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 3,
+      "official_urls_count": 6,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
+        "data/audits/DOT-AUD-20261211-38_C01_12_2024_PREFECTURE_RESULT.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "既存Dotの2024都道府県範囲を継承。県×学年の同時粒度、高校地域別全年度、訂正通知の影響座標は未確定。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "C03-13",
+      "title": "支援を受けられなかった人の割合",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 3,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/DOT-AUD-20261211-09_C03_13_RESULT.json",
+        "data/raw/research/issue20-scope/C03-13-FY2023.pdf",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "関連データあり・直接対応未確認",
+      "research_scope_gap": "対象であり支援されなかった人数と対象母集団の両方が必要。相談件数と計画件数の差は未受給者数にしない。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "C03-6",
+      "title": "生活保護申請件数",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 3,
+      "official_urls_count": 3,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
+        "data/audits/DOT-JPSRE-T03-C03_6-READBACK-20261209.json"
+      ],
+      "observed_scope": "部分取得（全国年度別申請件数・保護開始廃止）",
+      "research_scope_gap": "2025年度以降の地域月次、過年度の月次全対象は未確定。速報と確定、都市除外県欄と全県を区別。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "C07-9",
+      "title": "文化活動及びスポーツ活動への参加機会",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 3,
+      "official_urls_count": 9,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
+        "data/audits/CODEX_PRIORITY5_C07_9_SOURCE_COMPARISON.json"
+      ],
+      "observed_scope": "部分取得（文化・スポーツ参加制約・行動者率）",
+      "research_scope_gap": "文化活動の参加機会・阻害要因の複数年度原表と地域・属性の範囲が未確定。スポーツの設問間で回答母集団が異なる。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "G01-4",
+      "title": "政策決定の科学的根拠",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 3,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/raw/research/issue20-scope/G01-4-fdma-20200417.pdf",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "関連データあり・直接対応未確認",
+      "research_scope_gap": "根拠データの個別出典や比較閾値と、他の政策決定全文との対応が残る。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "H01-3",
+      "title": "超過死亡",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 3,
+      "official_urls_count": 0,
+      "existing_evidence_paths": [
+        "data/metadata/h01/h01_original_excess_mortality_papers_model_estimate_6_periods_20261203.csv",
+        "docs/H01_MHLW_2017_2024_ANNUAL_FINAL_AND_EXCESS_MORTALITY_METHOD_AUDIT_20261203.md",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "同一モデル・基準線・地域粒度の週/月系列が未確定。研究別推定の区間を観測死亡の時系列にしない。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "P02-1",
+      "title": "人流",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 3,
+      "official_urls_count": 2,
+      "existing_evidence_paths": [
+        "docs/P02_FIGSHARE_V1_V2_AUTHOR_SOURCE_PROVENANCE_20261202.md",
+        "data/behavior/raw/covid19_japan.xlsx",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "2020年後半と他年、市町村、別手法の移動指標は未確認。年初基準の外出抑制率と生の移動数を接続しない。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "P03-3",
+      "title": "入院抑制効果",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 3,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+        "data/raw/research/issue20-scope/P03-publisher-preview.pdf",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "関連データあり・直接対応未確認",
+      "research_scope_gap": "入院件数又は入院リスクを定義したアウトカムの掲載なし。全頁の該当アウトカム表又は直接研究資料を特定。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "P03-4",
+      "title": "重症化抑制効果",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 3,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+        "data/raw/research/issue20-scope/P03-publisher-preview.pdf",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "関連データあり・直接対応未確認",
+      "research_scope_gap": "重症化の分母・イベント定義・比較群を備えた直接推定が必要。死亡モデルの転用は保留。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "P03-9",
+      "title": "政策解除後の効果持続期間",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "HOLD_UNVERIFIED",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 3,
+      "official_urls_count": 2,
+      "existing_evidence_paths": [
+        "data/raw/research/issue20-scope/P03-9-pmc7429510.html",
+        "data/raw/research/issue20-scope/P03-9-pmc8101538.html",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "関連データあり・直接対応未確認",
+      "research_scope_gap": "解除後の施策効果がどの時点まで継続したかを測る寿命推定・消失基準がない。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "X01-1",
+      "title": "全国・都道府県・市区町村",
+      "priority": 2,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 3,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/metadata/p02/p02_figshare_v1_field_definition_register_20261201.csv",
+        "data/behavior/raw/covid19_japan.xlsx",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "JIS等公的コードとの対照、市区町村・全国と同一日の対応が未確定。",
+      "next_action": "既存原本と公式URL、原値監査証拠、保存読戻しを確認し、不足証拠のみ追加取得・標本検証"
+    },
+    {
+      "id": "A01-1",
+      "title": "救急搬送困難事案件数",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_ISSUE20_A01_1_FDMA_COHORT_COLUMN_CORRECTION.json"
+      ],
+      "observed_scope": "保存週次系列の起終点のみ確認・全取得範囲未確定HOLD",
+      "research_scope_gap": "今回系列の3/7～3/13週の秋田市は原表空欄。補完せず、欠測理由及び対象消防本部の全期間版を確認。52本部から全消防本部・全都道府県への外挿不可。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "A03-14",
+      "title": "診断遅延",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（肺がん診断期間の直接測定）",
+      "research_scope_gap": "大阪66施設の診断から手術までの日数は別区間。受診・発症から診断までの直接測定が未確認。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "A03-4",
+      "title": "がん検診受診者数及び受診率",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 6,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json"
+      ],
+      "observed_scope": "部分取得・全国公表値追加／定義・範囲HOLD",
+      "research_scope_gap": "2019年以外の対応版、検診ごとの適格年齢と対象期間、行政検診件数と調査率の分離。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "A03-6",
+      "title": "がん診断時の進行度",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 2,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json"
+      ],
+      "observed_scope": "部分取得（院内がん登録病期別465数値）",
+      "research_scope_gap": "Verify original scope/unit/denominator and version; publish source-specific bounded subset only",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "B01-11",
+      "title": "医療従事者の安全確保状況",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 2,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（PPE使用・不足・再使用の直接調査）",
+      "research_scope_gap": "医療者の倫理的負担・心理支援は背景資料。安全確保の定義、対象施設・装備・分母を要確認。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "B02-1",
+      "title": "面会制限実施率",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "ICUでの施設単位の報告を参照。実施率の定義・時点・回答施設分母の適用範囲を要確認。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "B02-4",
+      "title": "終末期患者への面会例外",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "ICU面会制限の背景。終末期例外の条件と権限を該当施設の資料で要確認。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "B02-6",
+      "title": "インフォームド・コンセントへの影響",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（単施設調査）",
+      "research_scope_gap": "代理意思決定の背景。説明・同意への影響を直接評価した範囲は未確認。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "B03-1",
+      "title": "トリアージ指針",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 2,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（非拘束的トリアージ提言1件）",
+      "research_scope_gap": "迅速レビューの倫理原則は背景。国内指針は対象資源・版・発行主体を候補原典で要確認。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "B03-10",
+      "title": "配分指針の実際の運用状況",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "対象期間を回顧した回答調査。ガイドラインの実施を示す観察単位・施設分母・回答選択の限界が残る。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "B03-9",
+      "title": "年齢・地域・所得・障害等による医療アクセスの差",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（地域別関連推定）",
+      "research_scope_gap": "経済困難と地域医療資源の個別研究を保持。属性横断の共通分母とアクセス定義は未確定。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "C01-7",
+      "title": "学習損失に関する効果推定値",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（公表研究の推定値・観測値）",
+      "research_scope_gap": "尼崎のコホートDiDは凍結時HOLD。学習時間と学力を別々に扱い、全国への外挿を避ける。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "E00-13",
+      "title": "ワクチン接種回数及び接種率",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 5,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json"
+      ],
+      "observed_scope": "部分取得（公式接種回数22・接種率14数値）",
+      "research_scope_gap": "日別サマリーは3月31日まで。NDJSONとの単純照合は日別2,741/7,595・県別328/329で原値差。母集団・締め時点・訂正の相違が未解明。人口分母は2023年1月1日住基、死亡者除外は厚労省注記の適用範囲に限定。率は原表値のまま。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "E00-7",
+      "title": "重症者数",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/R300_E00_7_REGIONAL_STRUCTURE_20261211.json",
+        "data/audits/CODEX_ISSUE20_HOLD93_WORKLOG_20261211.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "公表図との差、定義変更と要求範囲の解決が残る。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "E00-8",
+      "title": "死亡者数及び死亡報告増分",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "HOLD_UNVERIFIED",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_P0_16_SCOPE_AND_EVIDENCE_20261211.json"
+      ],
+      "observed_scope": "保存日次範囲確認済（1,095日）・公的原典全件照合HOLD",
+      "research_scope_gap": "死亡報告日と発生日の相違、先頭の基準日、地域と訂正値の全要求範囲。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "G01-15",
+      "title": "政策の透明性",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/raw/research/issue20/G01-15.html",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "関連データあり・直接対応未確認",
+      "research_scope_gap": "会議別の公表遅延・欠落・公開実績は議事概要本体と照合が必要。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "G01-16",
+      "title": "政策決定過程における倫理的検討",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/raw/research/issue20/G01-16.pdf",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "関連データあり・直接対応未確認",
+      "research_scope_gap": "政府決定における採否、異論、倫理審議手続の議事録との紐付けが残る。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "G01-6",
+      "title": "政策解除基準",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "HOLD_UNVERIFIED",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 0,
+      "existing_evidence_paths": [
+        "data/audits/DOT-AUD-20261211-03_G01_6_RESULT.json",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "関連データあり・直接対応未確認",
+      "research_scope_gap": "全解除イベントに対し閾値・総合判断・区域・資料版を対応させる。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "H02-3",
+      "title": "抑うつ症状の有症率",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（単一大学PHQ-9縦断研究）",
+      "research_scope_gap": "A-CHILD行動尺度は背景資料。抑うつ尺度、カットオフ、標本分母の候補原著照合が残る。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "H03-16",
+      "title": "社会性及び発達への影響",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（単一自治体出生コホート）",
+      "research_scope_gap": "幼稚園児の活動測定・児童調査は背景。社会性及び発達の直接測定と標本を要確認。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "H04-1",
+      "title": "フレイルの発生及び進行",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（公表研究の推定値・観測値）",
+      "research_scope_gap": "横断的な高齢者の身体活動は背景資料。フレイル新規発生・進行の縦断観測が未確認。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "P02-13",
+      "title": "自発的な行動変容",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（査読論文のモデル推定値4件）",
+      "research_scope_gap": "要請と情報経路を区別するモデル。全国政策への一般化には期間・識別仮定と原著照合が必要。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "P03-1",
+      "title": "政策別感染抑制効果",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 3,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "休校と旅行促進は介入・比較・推定対象が異なる。政策横断の効果へ合算しない。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "P03-10",
+      "title": "政策強度別の効果",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 2,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "介入有無の比較を共通の政策強度尺度へ換算できる根拠が未確認。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "P03-12",
+      "title": "政策別の効果量及び信頼区間",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 5,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "凍結資料の所見は参照可能。政策・アウトカム別の数値と信頼区間の原著所在が未確定。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "P03-13",
+      "title": "政策効果を推定した先行研究のモデル及び仮定",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 4,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "自治体マッチング、ベイズ局所線形トレンド、DiDの方法論を関連付け。各研究の具体的な識別仮定が残る。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "P03-5",
+      "title": "死亡抑制効果",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（公表研究の推定値・観測値）",
+      "research_scope_gap": "死亡の時系列研究は背景資料。政策別死亡抑制の比較群・推定値は未確認。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "P03-6",
+      "title": "医療逼迫軽減効果",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "資源配分の回顧調査は背景資料。政策別の逼迫軽減の推定値は未確認。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "X01-12",
+      "title": "障害の有無",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/raw/research/issue20/X01-12.html",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "関連データあり・直接対応未確認",
+      "research_scope_gap": "研究の対象者・時点にリンクする共通定義を確定し、障害者制度利用だけで置換しない。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "X01-13",
+      "title": "基礎疾患",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/processed/non_covid_access/article_reported_aggregate_evidence.csv",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "部分取得（研究内基礎疾患区分）",
+      "research_scope_gap": "一般住民の基礎疾患有無の行政観測や完全な地域・年齢別個票が未取得。標本と行政分母は結合不可。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "X01-16",
+      "title": "季節性",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "HOLD_UNVERIFIED",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/raw/research/issue20/X01-16.pdf",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "関連データあり・直接対応未確認",
+      "research_scope_gap": "対象アウトカムごとの観測時期と季節性を扱える情報が必要。CPIの季節品目を医療・疫学の代理にしない。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "X01-5",
+      "title": "所得",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 2,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "observed_scope": "代替指標のみ取得",
+      "research_scope_gap": "同一の所得概念・対象・分位・所得年の原著根拠が未取得。代替所得系列での穴埋めは保留。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "A02-1",
+      "title": "外来患者数及び延数",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 17,
+      "existing_evidence_paths": [
+        "data/audits/R299_A02_1_CITY_INTEGRATION_20261211.json"
+      ],
+      "observed_scope": "部分取得・全国病院外来患者延数2017～2024年の月次・年計を保存／実患者数・地域全範囲・独立照合HOLD；R296全国外来2017～2020年150件（過年度月次・2018/2019年計）を非重複正規化／R297同4年・47都道府県別G4各4区分752件を非重複正規化（2017～2020年188地域年×4区分）／暫定統合累積53,361件、A02-1正式採用HOLD；R298：2017–2018年の指定都市・特別区・中核市再掲576件（569数値＋7原典記号）を追加、非加算・HOLD／R299：2019–2020年都市再掲640件追加（数値633、原典記号7）",
+      "research_scope_gap": "延数と実人数、都市コード、診療科・地域・年度の範囲が残る。再掲は加算しない。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "B01-5",
+      "title": "時間外労働",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "Define observed subset, verify original and obtain only truly missing coordinates",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "B01-7",
+      "title": "心理的負担",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 5,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "Define observed subset, verify original and obtain only truly missing coordinates",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "C01-1",
+      "title": "全国学力・学習状況調査得点",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 2,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "Define observed subset, verify original and obtain only truly missing coordinates",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "C01-16",
+      "title": "家庭環境及び所得別学力格差",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（公式報告・中学校SES別偏差値24点、原本未保存）",
+      "research_scope_gap": "Verify original scope/unit/denominator and version; publish source-specific bounded subset only",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "C01-9",
+      "title": "休校日数",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 4,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得",
+      "research_scope_gap": "Define observed subset, verify original and obtain only truly missing coordinates",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "C02-4",
+      "title": "休業者数",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得・現行API288セル完結／版差HOLD",
+      "research_scope_gap": "公表時値と補正値の接続、旧参考表で差がある3期、理由別の採用版。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "C02-6",
+      "title": "非正規雇用者数",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "Reconcile saved vintage with official benchmark and worker denominator before comparing",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "C03-1",
+      "title": "雇用調整助成金支給件数及び支給額",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "Verify original scope/unit/denominator and version; publish source-specific bounded subset only",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "C04-9",
+      "title": "飲食店売上高",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 6,
+      "existing_evidence_paths": [
+        "data/audits/DOT-AUD-20261211-39_R293_2024_2025_XLSX_RESULT.json"
+      ],
+      "observed_scope": "部分取得（更新済み全国系列・項目HOLD）",
+      "research_scope_gap": "年次版間のリンク係数、未丸め値・改訂方式と月次接続が残る。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "E00-12",
+      "title": "変異株構成比",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 2,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（既存監査記録の3数値、原典再照合未実施）",
+      "research_scope_gap": "Verify original scope/unit/denominator and version; publish source-specific bounded subset only",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "E00-4",
+      "title": "検査陽性率",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 2,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（北区週別公表陽性率10値）",
+      "research_scope_gap": "Define observed subset, verify original and obtain only truly missing coordinates",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "G01-5",
+      "title": "政策発出基準",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（感染状況ステージ判断指標6数値）",
+      "research_scope_gap": "Reconcile official dates, regions, legal and actual implementation; refrain from effect attribution",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "G01-8",
+      "title": "政策の事後検証資料",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 3,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "Reconcile official dates, regions, legal and actual implementation; refrain from effect attribution",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "H01-11",
+      "title": "COVID-19後遺症",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "Verify original scope/unit/denominator and version; publish source-specific bounded subset only",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "H02-11",
+      "title": "自殺死亡数及び死亡率の公的集計",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 6,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（暦年・2020年度4表4983座標、独立監査HOLD）",
+      "research_scope_gap": "警察庁と人口動態の計上基準・暦年と年度・職業分類及び地域分母の同一性。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "H02-8",
+      "title": "孤独感",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（全国・年齢別孤独感70割合・回答者数5）",
+      "research_scope_gap": "Define observed subset, verify original and obtain only truly missing coordinates",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "H03-1",
+      "title": "小学生の裸眼視力",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "HOLD_UNVERIFIED",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "小学生データ保存範囲312セル確認済・原典定義HOLD",
+      "research_scope_gap": "学年別・地域別、検査標本分母、公表年度間の検査時期差。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "H03-7",
+      "title": "身体活動量",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "HOLD_UNVERIFIED",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 2,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "児童生徒週総運動時間112数値・調査中止16座標取得、成人歩数別系列、HOLD",
+      "research_scope_gap": "2022年以降の原表接続、対象・年齢・全国補正、運動実施率を歩数と混ぜない。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "H04-5",
+      "title": "介護サービス利用者数",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 2,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "Verify original scope/unit/denominator and version; publish source-specific bounded subset only",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "H04-9",
+      "title": "障害福祉サービス利用状況",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（2011～2024年利用実人員・2018～2024年地域別11サービス）",
+      "research_scope_gap": "複数サービス重複を人の重複除去と混同しない。全要求年・地域の版差。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "H05-6",
+      "title": "小児定期予防接種率",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 2,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（麻しん・風しん公式接種率24セル）",
+      "research_scope_gap": "2025年度・他の定期接種・自治体別の範囲。地図階級を数値に変換しない。",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "NEW-SUPPLY-01",
+      "title": "一般感染対策用品の需給バランス及び配分格差",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 2,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（供給・在庫・配布実績）",
+      "research_scope_gap": "Reconcile official dates, regions, legal and actual implementation; refrain from effect attribution",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "P01-18",
+      "title": "隔離政策",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（5類移行前後の政策条件）",
+      "research_scope_gap": "Reconcile official dates, regions, legal and actual implementation; refrain from effect attribution",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "X01-20",
+      "title": "パンデミック以前からの長期的傾向",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 1,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（流行前比較系列）",
+      "research_scope_gap": "Define observed subset, verify original and obtain only truly missing coordinates",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "X01-3",
+      "title": "年齢",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 8,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "Define observed subset, verify original and obtain only truly missing coordinates",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    },
+    {
+      "id": "X01-4",
+      "title": "性別",
+      "priority": 3,
+      "source_status": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "legacy": "HOLD",
+      "risk": "A",
+      "existing_evidence_paths_count": 1,
+      "official_urls_count": 8,
+      "existing_evidence_paths": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ],
+      "observed_scope": "部分取得（指標範囲限定）",
+      "research_scope_gap": "Define observed subset, verify original and obtain only truly missing coordinates",
+      "next_action": "原本URLの特定・保存元の探索、未取得公式原本確認、対象座標固定、Aリスク独立監査"
+    }
+  ],
+  "jpsre_c02_15": {
+    "archive_months": 96,
+    "stored_xlsx_origins": 72,
+    "parsed_xlsx": 71,
+    "failed_xlsx": 1,
+    "parsed_worksheets": 284,
+    "parsed_cells": 182985,
+    "job_results": [
+      {
+        "year": "2019",
+        "job_id": "d8772d8d48966a3c4e335543d79fcf5c19b02e9fe3d57ffa476c1579a7f64d9e",
+        "completed": 12,
+        "failed": 0,
+        "review": 0,
+        "items": [
+          {
+            "period": "2019-01",
+            "original_sha256": "a0d9c839a814d19dc57c2392b6b2f3725246c0b6838e009b2c39044f260dd7eb",
+            "state": "DONE",
+            "parsed_sha256": "22d9749aea3d84e2f77d9abe121aedade38ebf54b2a9072f916c2d57f76727fa",
+            "sheets": [
+              {
+                "name": "3101T1",
+                "cells": 689
+              },
+              {
+                "name": "3101T2",
+                "cells": 677
+              },
+              {
+                "name": "3101T3",
+                "cells": 751
+              },
+              {
+                "name": "3101T4",
+                "cells": 676
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2019-02",
+            "original_sha256": "0c29658ecb771ff893d4773b3ecd299e98a4447b4f5e19483f7c295bd3370292",
+            "state": "DONE",
+            "parsed_sha256": "83b3551a8ad806dea44ec1c42be3e10a80384391e2bd1551e7372d98b8d4c92f",
+            "sheets": [
+              {
+                "name": "3102T1",
+                "cells": 661
+              },
+              {
+                "name": "3102T2",
+                "cells": 661
+              },
+              {
+                "name": "3102T3",
+                "cells": 661
+              },
+              {
+                "name": "3102T4",
+                "cells": 661
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2019-03",
+            "original_sha256": "da155803475e03c2fd0d9715d000cc7b0e142f6e8bc76f768a580d9cb241ec21",
+            "state": "DONE",
+            "parsed_sha256": "5358a51f61ff90f4939457df9f65f94a821a60786f636510c4fc06df654a6f24",
+            "sheets": [
+              {
+                "name": "3103T1",
+                "cells": 661
+              },
+              {
+                "name": "3103T2",
+                "cells": 661
+              },
+              {
+                "name": "3103T3",
+                "cells": 661
+              },
+              {
+                "name": "3103T4",
+                "cells": 661
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2019-04",
+            "original_sha256": "ba73093b220683b366a89032c0cd711fd4ea0806977e7ca0ac3eac9f44ea3e18",
+            "state": "DONE",
+            "parsed_sha256": "392c196d50e7ae24dbe74e414ecd01d9ba85026c8bebdf751aee659fad4eed15",
+            "sheets": [
+              {
+                "name": "3104T1",
+                "cells": 661
+              },
+              {
+                "name": "3104T2",
+                "cells": 661
+              },
+              {
+                "name": "3104T3",
+                "cells": 661
+              },
+              {
+                "name": "3104T4",
+                "cells": 661
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2019-05",
+            "original_sha256": "252431f7d9a6714ffe83e1508f198b957aa47f72f33a8f8cabe5a963b6c98b8b",
+            "state": "DONE",
+            "parsed_sha256": "4d3fdcba5b17fb2d9a3953458ec049ada3a18429b1a148a22caa6d451bd91856",
+            "sheets": [
+              {
+                "name": "0105T1",
+                "cells": 661
+              },
+              {
+                "name": "0105T2",
+                "cells": 661
+              },
+              {
+                "name": "0105T3",
+                "cells": 661
+              },
+              {
+                "name": "0105T4",
+                "cells": 661
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2019-06",
+            "original_sha256": "a7b019ba1a1d30200e7b5579cc1a00d91939832f1c8ea1e27ee0fe0517d2e628",
+            "state": "DONE",
+            "parsed_sha256": "f0e0344215f90f229da116ab44b083494ad677c52504cdcbd59647ff16cad0e5",
+            "sheets": [
+              {
+                "name": "0106T1",
+                "cells": 661
+              },
+              {
+                "name": "0106T2",
+                "cells": 661
+              },
+              {
+                "name": "0106T3",
+                "cells": 661
+              },
+              {
+                "name": "0106T4",
+                "cells": 661
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2019-07",
+            "original_sha256": "e3d95cbb9ea93e7dc50fecb2369cf5760e2af9573b4fd954f893f08f6c3b38ba",
+            "state": "DONE",
+            "parsed_sha256": "d26adcebe53c929f935ba9841fa9aaf8d79690a05c684ed7ac8b5fb025aa71f4",
+            "sheets": [
+              {
+                "name": "0107T1",
+                "cells": 661
+              },
+              {
+                "name": "0107T2",
+                "cells": 661
+              },
+              {
+                "name": "0107T3",
+                "cells": 661
+              },
+              {
+                "name": "0107T4",
+                "cells": 661
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2019-08",
+            "original_sha256": "1a2f748718566df7f917be377a91a898bea2dc5e5ee8546be2a9fe3aee9e1c7b",
+            "state": "DONE",
+            "parsed_sha256": "1196e736ca7d8bd27da4a98cb59fe12e6e68508aa28036c4b235f688f32c0d06",
+            "sheets": [
+              {
+                "name": "0108T1",
+                "cells": 661
+              },
+              {
+                "name": "0108T2",
+                "cells": 661
+              },
+              {
+                "name": "0108T3",
+                "cells": 661
+              },
+              {
+                "name": "0108T4",
+                "cells": 661
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2019-09",
+            "original_sha256": "d4dc3faa22650204eebde6c7d85d268c33da458e1d9d7c6e7f19ca0c9681fa64",
+            "state": "DONE",
+            "parsed_sha256": "5bac1d4aafe8c8dff00bc444c753477aa99c10ff1f34e8ed43eb2050ab7614a0",
+            "sheets": [
+              {
+                "name": "0109T1",
+                "cells": 661
+              },
+              {
+                "name": "0109T2",
+                "cells": 661
+              },
+              {
+                "name": "0109T3",
+                "cells": 661
+              },
+              {
+                "name": "0109T4",
+                "cells": 661
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2019-10",
+            "original_sha256": "887fe0c82554f7497c8f86047d5b63ede51cb82b0f1726e2613a2b022f3afe83",
+            "state": "DONE",
+            "parsed_sha256": "56f093ffaa6fdcea6f22b414ddfd2751d10827952d454504496e160024f35d0f",
+            "sheets": [
+              {
+                "name": "0110T1",
+                "cells": 661
+              },
+              {
+                "name": "0110T2",
+                "cells": 661
+              },
+              {
+                "name": "0110T3",
+                "cells": 661
+              },
+              {
+                "name": "0110T4",
+                "cells": 661
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2019-11",
+            "original_sha256": "a7c4c2f746a66a53b4992a8a25c18ef383b3fead3ceec0f95bb319ca1af9f015",
+            "state": "DONE",
+            "parsed_sha256": "e8efb9e5892490ccdd819af759854b83724f96398ddcc2b4b2c0c85a3eacb423",
+            "sheets": [
+              {
+                "name": "0111T1",
+                "cells": 661
+              },
+              {
+                "name": "0111T2",
+                "cells": 661
+              },
+              {
+                "name": "0111T3",
+                "cells": 661
+              },
+              {
+                "name": "0111T4",
+                "cells": 661
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2019-12",
+            "original_sha256": "7340a3565ecd5de4547ae300d39af82d2616496cffe83a15bbb53c1e2413e8d2",
+            "state": "DONE",
+            "parsed_sha256": "0987ff8bb7a8de3158dec7facb4defb68efbb5a46bce52771766a121f909fa0c",
+            "sheets": [
+              {
+                "name": "0112T1",
+                "cells": 661
+              },
+              {
+                "name": "0112T2",
+                "cells": 661
+              },
+              {
+                "name": "0112T3",
+                "cells": 661
+              },
+              {
+                "name": "0112T4",
+                "cells": 661
+              }
+            ],
+            "errors": []
+          }
+        ]
+      },
+      {
+        "year": "2020",
+        "job_id": "813cc53f0d5fa19dcc07953e9751aea0074c28f1fab940a9198b8b1c7af26200",
+        "completed": 12,
+        "failed": 0,
+        "review": 0,
+        "items": [
+          {
+            "period": "2020-01",
+            "original_sha256": "b957b8e02ae270f1e6dfc0e5d571ecafaf07614a52c44063f5e2d1717003ba15",
+            "state": "DONE",
+            "parsed_sha256": "eb56df3cef9c27b98b9626c5d035b9ff78c72e9544270fb3abd00df6251e5703",
+            "sheets": [
+              {
+                "name": "0201T1",
+                "cells": 661
+              },
+              {
+                "name": "0201T2",
+                "cells": 661
+              },
+              {
+                "name": "0201T3",
+                "cells": 661
+              },
+              {
+                "name": "0201T4",
+                "cells": 661
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2020-02",
+            "original_sha256": "2ad1934ab0d825c60355f6714307f8b0c74c45516135f703b819690d9b07f9a0",
+            "state": "DONE",
+            "parsed_sha256": "98cf97bb23af1b6310e6e5a2667be7df7fd5bdc7e58004ef29fb20f0ef79fdcf",
+            "sheets": [
+              {
+                "name": "0202T1",
+                "cells": 661
+              },
+              {
+                "name": "0202T2",
+                "cells": 661
+              },
+              {
+                "name": "0202T3",
+                "cells": 661
+              },
+              {
+                "name": "0202T4",
+                "cells": 661
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2020-03",
+            "original_sha256": "a82fe65cf2fa8f018fe336ed9db6e9453f537f16f307f088c122e6566c9c684f",
+            "state": "DONE",
+            "parsed_sha256": "63169f767333c5680049b231a6138e665511c1b6d1040ca6ebff625f61a32eac",
+            "sheets": [
+              {
+                "name": "0203T1",
+                "cells": 661
+              },
+              {
+                "name": "0203T2",
+                "cells": 661
+              },
+              {
+                "name": "0203T3",
+                "cells": 661
+              },
+              {
+                "name": "0203T4",
+                "cells": 661
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2020-04",
+            "original_sha256": "33b7a81527c2020e8ca47c15455fcb9b60ca7d113c14681a4c59f2bba71da530",
+            "state": "DONE",
+            "parsed_sha256": "34a728c06a0069420c3b3fae686bc6c6057c15501b0badb5c9b403b462a4da2c",
+            "sheets": [
+              {
+                "name": "0204T1",
+                "cells": 661
+              },
+              {
+                "name": "0204T2",
+                "cells": 661
+              },
+              {
+                "name": "0204T3",
+                "cells": 661
+              },
+              {
+                "name": "0204T4",
+                "cells": 661
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2020-05",
+            "original_sha256": "2e052ca26fefab416c852f38ffd4e5a3b67586649c01eefb2bcf2453ca2d6b67",
+            "state": "DONE",
+            "parsed_sha256": "7706e6ed39df4b3893ba3b714e58d25442bb585c622f9700c8f73a3fee69b211",
+            "sheets": [
+              {
+                "name": "0205T1",
+                "cells": 681
+              },
+              {
+                "name": "0205T2",
+                "cells": 661
+              },
+              {
+                "name": "0205T3",
+                "cells": 680
+              },
+              {
+                "name": "0205T4",
+                "cells": 661
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2020-06",
+            "original_sha256": "43cdb444b5eae97d05160bb82435204d41f0ebc7e74feccd21049fd7a92dba4b",
+            "state": "DONE",
+            "parsed_sha256": "012f5826b795fa2513e35812d21163c7fd95241068d6e5f74964d25e7cf8bf82",
+            "sheets": [
+              {
+                "name": "0206T1",
+                "cells": 670
+              },
+              {
+                "name": "0206T2",
+                "cells": 670
+              },
+              {
+                "name": "0206T3",
+                "cells": 670
+              },
+              {
+                "name": "0206T4",
+                "cells": 670
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2020-07",
+            "original_sha256": "9b714b903de17fdecace3a51b49a6058d7670b0ae9488ac529554357b6324837",
+            "state": "DONE",
+            "parsed_sha256": "a75249b9b91aa1c6752806bfda41446cbd2153df6b421a440ad81bc9b204354d",
+            "sheets": [
+              {
+                "name": "0207T1",
+                "cells": 671
+              },
+              {
+                "name": "0207T2",
+                "cells": 634
+              },
+              {
+                "name": "0207T3",
+                "cells": 674
+              },
+              {
+                "name": "0207T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2020-08",
+            "original_sha256": "ffae08c53d646809035f106570d60a1716eecd6c5679848787950ce068b7affe",
+            "state": "DONE",
+            "parsed_sha256": "c59348eb19e9f35f69936d7dcef86ed8eedd7fb3dd17edb98a89fe9224a383e7",
+            "sheets": [
+              {
+                "name": "0208T1",
+                "cells": 674
+              },
+              {
+                "name": "0208T2",
+                "cells": 634
+              },
+              {
+                "name": "0208T3",
+                "cells": 674
+              },
+              {
+                "name": "0208T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2020-09",
+            "original_sha256": "914cdddec3e5bf19309b5a9d9a33f5f5c44349d4dd609dff39ac595f3830a14c",
+            "state": "DONE",
+            "parsed_sha256": "8deb28be5e0a9d7885143e254984cde2ad012e2401386538915475ae8c7328e4",
+            "sheets": [
+              {
+                "name": "0209T1",
+                "cells": 674
+              },
+              {
+                "name": "0209T2",
+                "cells": 634
+              },
+              {
+                "name": "0209T3",
+                "cells": 674
+              },
+              {
+                "name": "0209T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2020-10",
+            "original_sha256": "6b1a6a6cd492db0d9ef59d7a7cb278b7903360a26b0eb6f61dc8718a0ec1f446",
+            "state": "DONE",
+            "parsed_sha256": "4a1a235fc22158c51bf4341708b9cefd6ca1668a5fd63b45eecac036835837c0",
+            "sheets": [
+              {
+                "name": "0210T1",
+                "cells": 674
+              },
+              {
+                "name": "0210T2",
+                "cells": 634
+              },
+              {
+                "name": "0210T3",
+                "cells": 674
+              },
+              {
+                "name": "0210T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2020-11",
+            "original_sha256": "ef5bd9dac6ce305e32b79fd58a14922d72ebbf0adbc26ee4078ea7b8d6e38ac8",
+            "state": "DONE",
+            "parsed_sha256": "cdd944bbaed4d2a8e63d27402883449a69d793ff1c2dd08f8470d4fbc918f257",
+            "sheets": [
+              {
+                "name": "0211T1",
+                "cells": 674
+              },
+              {
+                "name": "0211T2",
+                "cells": 634
+              },
+              {
+                "name": "0211T3",
+                "cells": 674
+              },
+              {
+                "name": "0211T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2020-12",
+            "original_sha256": "e3194875e54f6e4ee75bdf612ff7b18c2e8a7a9185f10cbb3f7ceed3012732e2",
+            "state": "DONE",
+            "parsed_sha256": "8f9fea18a83427ca8b6f168bee7b527c3e6bb70443f636d70c1600b185930f44",
+            "sheets": [
+              {
+                "name": "0212T1",
+                "cells": 674
+              },
+              {
+                "name": "0212T2",
+                "cells": 634
+              },
+              {
+                "name": "0212T3",
+                "cells": 674
+              },
+              {
+                "name": "0212T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          }
+        ]
+      },
+      {
+        "year": "2021",
+        "job_id": "fa3bc873b1ca7688b08709af4b5f2955e1dc97c33eeb009bfeb862cd75e9cc3e",
+        "completed": 12,
+        "failed": 0,
+        "review": 0,
+        "items": [
+          {
+            "period": "2021-01",
+            "original_sha256": "217454b64bd93e1c80fd439bf996a53aab3a05f5c01829251bbbddc919079c2b",
+            "state": "DONE",
+            "parsed_sha256": "846181024cac53fc05167e7167ca3c728babfd0e4170e077bd3c67e8c905888c",
+            "sheets": [
+              {
+                "name": "0301T1",
+                "cells": 661
+              },
+              {
+                "name": "0301T2",
+                "cells": 650
+              },
+              {
+                "name": "0301T3",
+                "cells": 660
+              },
+              {
+                "name": "0301T4",
+                "cells": 654
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2021-02",
+            "original_sha256": "784f2b77d16308719e4e00aed5d96ee1bf5a9093c143be3d66d8c95f7dc98c6f",
+            "state": "DONE",
+            "parsed_sha256": "c9dea7134b664c47ff96597255231335c2b98c0c0160ae808156432ce1f77b31",
+            "sheets": [
+              {
+                "name": "0302T1",
+                "cells": 670
+              },
+              {
+                "name": "0302T2",
+                "cells": 660
+              },
+              {
+                "name": "0302T3",
+                "cells": 670
+              },
+              {
+                "name": "0302T4",
+                "cells": 660
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2021-03",
+            "original_sha256": "a2345b007a6f1d14a203fd1f294b6afea2be8a3d78dde74227ba53dc9cb360ac",
+            "state": "DONE",
+            "parsed_sha256": "1955fefbc7545e38ff42affd523c2e7b3c9c83a5b130f00921e22f37e16bcfa3",
+            "sheets": [
+              {
+                "name": "0303T1",
+                "cells": 634
+              },
+              {
+                "name": "0303T2",
+                "cells": 634
+              },
+              {
+                "name": "0303T3",
+                "cells": 634
+              },
+              {
+                "name": "0303T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2021-04",
+            "original_sha256": "3aee4eb1a6c5415142fa63799b59526bd2123a8d9fd595d8dd0b290c08f5559d",
+            "state": "DONE",
+            "parsed_sha256": "5d1bae142643bf22405bd5a7a9461ab46be5825c2d19930b01981c5a20d20383",
+            "sheets": [
+              {
+                "name": "0304T1",
+                "cells": 634
+              },
+              {
+                "name": "0304T2",
+                "cells": 634
+              },
+              {
+                "name": "0304T3",
+                "cells": 634
+              },
+              {
+                "name": "0304T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2021-05",
+            "original_sha256": "6c011ff495718aff1a1e72c568e2b643aef1689a0e32463bad6fd53f7cfb2f93",
+            "state": "DONE",
+            "parsed_sha256": "ce7651fee60fcabc188625d3292d70caa74a62d666223626d4e31623f5277321",
+            "sheets": [
+              {
+                "name": "0305T1",
+                "cells": 634
+              },
+              {
+                "name": "0305T2",
+                "cells": 634
+              },
+              {
+                "name": "0305T3",
+                "cells": 634
+              },
+              {
+                "name": "0305T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2021-06",
+            "original_sha256": "d76d7a3cf33105d9cf99f3b26b375dd26bf6b8225e8d45bc160395bb50e562bf",
+            "state": "DONE",
+            "parsed_sha256": "0e44a84b9483c4c5811db79d52f2b9a6f1cf461db22837ca6e84a59da9159658",
+            "sheets": [
+              {
+                "name": "0306T1",
+                "cells": 634
+              },
+              {
+                "name": "0306T2",
+                "cells": 634
+              },
+              {
+                "name": "0306T3",
+                "cells": 634
+              },
+              {
+                "name": "0306T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2021-07",
+            "original_sha256": "637891c986e99dc68ed29c160b1de5980d573b4b12793198237e1f84ae0a9b95",
+            "state": "DONE",
+            "parsed_sha256": "e38292723962d94576b7626a625f655c2fad9643b463126fa6225be68f28ba41",
+            "sheets": [
+              {
+                "name": "0307T1",
+                "cells": 635
+              },
+              {
+                "name": "0307T2",
+                "cells": 635
+              },
+              {
+                "name": "0307T3",
+                "cells": 635
+              },
+              {
+                "name": "0307T4",
+                "cells": 635
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2021-08",
+            "original_sha256": "445b8d0037e9732b5bf472778e96a970c7f1b5851143a5378a2e1caab6bb74df",
+            "state": "DONE",
+            "parsed_sha256": "8c3762d3b68800e3e72b939de6c61d7fbfb8594de52e486e48893eb7ce7deef4",
+            "sheets": [
+              {
+                "name": "308T1",
+                "cells": 634
+              },
+              {
+                "name": "308T2",
+                "cells": 634
+              },
+              {
+                "name": "308T3",
+                "cells": 634
+              },
+              {
+                "name": "308T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2021-09",
+            "original_sha256": "b5179897bf87b5fa2d1587d725b161204d48b48ac14adcdb55959ed9012abbc1",
+            "state": "DONE",
+            "parsed_sha256": "f0125b0778f4431da500420a06a032366f676a00ba0ec52681469fd7d4223902",
+            "sheets": [
+              {
+                "name": "0309T1",
+                "cells": 634
+              },
+              {
+                "name": "0309T2",
+                "cells": 634
+              },
+              {
+                "name": "0309T3",
+                "cells": 634
+              },
+              {
+                "name": "0309T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2021-10",
+            "original_sha256": "792da722570b3dfd95d7ff56c864ca6a27d99ad8616121cd0c0602d97c125c30",
+            "state": "DONE",
+            "parsed_sha256": "856a415f5a22a16158801b013bf039fad4aa37650934c00114a634a46492e30a",
+            "sheets": [
+              {
+                "name": "0310T1",
+                "cells": 634
+              },
+              {
+                "name": "0310T2",
+                "cells": 634
+              },
+              {
+                "name": "0310T3",
+                "cells": 634
+              },
+              {
+                "name": "0310T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2021-11",
+            "original_sha256": "d2c05456aa8b8944e016eabc7c828caae919231730b99638009a0a6239fc3ccd",
+            "state": "DONE",
+            "parsed_sha256": "80f44dcd9c6ac1d046058d3df8d6fc61d77dba2ae5270c680bb867aebc855a4a",
+            "sheets": [
+              {
+                "name": "0311T1",
+                "cells": 634
+              },
+              {
+                "name": "0311T2",
+                "cells": 634
+              },
+              {
+                "name": "0311T3",
+                "cells": 634
+              },
+              {
+                "name": "0311T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2021-12",
+            "original_sha256": "96bbeb51fc469632ce2eab0defeb1708140a1fd901e93f35f5b13afd1c46004c",
+            "state": "DONE",
+            "parsed_sha256": "d80cfd533f9199e168914a503f4aebe9b50d73b5eaa0d924757e66b8d001aaea",
+            "sheets": [
+              {
+                "name": "0312T1",
+                "cells": 634
+              },
+              {
+                "name": "0312T2",
+                "cells": 634
+              },
+              {
+                "name": "0312T3",
+                "cells": 634
+              },
+              {
+                "name": "0312T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          }
+        ]
+      },
+      {
+        "year": "2022",
+        "job_id": "45667e7a5645ae445cffea6489dd48c6777bc10544ebd9e343d0a10d2c81f69b",
+        "completed": 12,
+        "failed": 0,
+        "review": 0,
+        "items": [
+          {
+            "period": "2022-01",
+            "original_sha256": "8557465e2c8ac4daaac3549b95e5ee2e3045c5099e0f0c7b4e4c398f5e5aedb6",
+            "state": "DONE",
+            "parsed_sha256": "a8afb789cac8931a4bc7ab7fa7549edc3c4494d9eb5a9d14da5919bf7b35a571",
+            "sheets": [
+              {
+                "name": "0401T1",
+                "cells": 635
+              },
+              {
+                "name": "0401T2",
+                "cells": 635
+              },
+              {
+                "name": "0401T3",
+                "cells": 635
+              },
+              {
+                "name": "0401T4",
+                "cells": 635
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2022-02",
+            "original_sha256": "43a14a7bad2de16f606c11ba2eec77355c70d710ead4cb9c3465ad191f8893ff",
+            "state": "DONE",
+            "parsed_sha256": "c96d4f4e477f5a7e1808fa299d19f7d66c88b50f54c7fccf6e9affbc12ea9d92",
+            "sheets": [
+              {
+                "name": "0402T1",
+                "cells": 635
+              },
+              {
+                "name": "0402T2",
+                "cells": 635
+              },
+              {
+                "name": "0402T3",
+                "cells": 635
+              },
+              {
+                "name": "0402T4",
+                "cells": 635
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2022-03",
+            "original_sha256": "e092f38cd28424b85ab9b03ba6b45efdd4f7f1aca4e8e0237a1e32c84a65494e",
+            "state": "DONE",
+            "parsed_sha256": "2495e360e92d99b51edc5fae79cdda7ca8f7ebc2a7a92f7cb6a8e38dd752e57b",
+            "sheets": [
+              {
+                "name": "0403T1",
+                "cells": 634
+              },
+              {
+                "name": "0403T2",
+                "cells": 634
+              },
+              {
+                "name": "0403T3",
+                "cells": 634
+              },
+              {
+                "name": "0403T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2022-04",
+            "original_sha256": "18beea691bbe08e0d0872b7c51ad0e5784f1423115ba03b4bd33cbdc5615a8e0",
+            "state": "DONE",
+            "parsed_sha256": "e3fb00bfd8d2b69d6e19139050388d7953b09d80b1099836067132cfb8b59b37",
+            "sheets": [
+              {
+                "name": "0404T1",
+                "cells": 634
+              },
+              {
+                "name": "0404T2",
+                "cells": 634
+              },
+              {
+                "name": "0404T3",
+                "cells": 634
+              },
+              {
+                "name": "0404T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2022-05",
+            "original_sha256": "8dd92e5ae0821804cae818406004290636cb5aa35fd6329e891668f59b979cab",
+            "state": "DONE",
+            "parsed_sha256": "63c2a677086fe13f5110eb4ff490b904f446606427d41261bea18996f26e92ab",
+            "sheets": [
+              {
+                "name": "0405T1",
+                "cells": 634
+              },
+              {
+                "name": "0405T2",
+                "cells": 634
+              },
+              {
+                "name": "0405T3",
+                "cells": 634
+              },
+              {
+                "name": "0405T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2022-06",
+            "original_sha256": "c6fa8e7548c0cb7deacff9178edb9ea23946db0603923953805d1721d123a3f7",
+            "state": "DONE",
+            "parsed_sha256": "3a4f4c642c23b4b4ec971f130f93183fe487ace4df04a0475304a72906ced146",
+            "sheets": [
+              {
+                "name": "0406T1",
+                "cells": 634
+              },
+              {
+                "name": "0406T2",
+                "cells": 634
+              },
+              {
+                "name": "0406T3",
+                "cells": 634
+              },
+              {
+                "name": "0406T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2022-07",
+            "original_sha256": "5077eb06c14e07e0b58bb58a79eca3c3f3c38157f8a3efa6940a6441973807ba",
+            "state": "DONE",
+            "parsed_sha256": "248db59dc62501bbd245c0108662f7c2ab1a58869252c4b253eb6d0fa4890332",
+            "sheets": [
+              {
+                "name": "0407T1",
+                "cells": 634
+              },
+              {
+                "name": "0407T2",
+                "cells": 634
+              },
+              {
+                "name": "0407T3",
+                "cells": 634
+              },
+              {
+                "name": "0407T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2022-08",
+            "original_sha256": "efeae5743fb135f8f98ccc351337dc800292143911969b74a92103b09d83584e",
+            "state": "DONE",
+            "parsed_sha256": "49ed4d274ba005c8efbffe9cb27e289528d33b5ec9e8e08a927a4bf7d4dac23c",
+            "sheets": [
+              {
+                "name": "0408T1",
+                "cells": 641
+              },
+              {
+                "name": "0408T2",
+                "cells": 641
+              },
+              {
+                "name": "0408T3",
+                "cells": 634
+              },
+              {
+                "name": "0408T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2022-09",
+            "original_sha256": "f0767572644cee82259169f18337252187983f061aebb70bdca0ebea2a454333",
+            "state": "DONE",
+            "parsed_sha256": "57f726e3aa17d4bf35be753fbc60b3c01da70b2a3379288e4602bc25d141ef66",
+            "sheets": [
+              {
+                "name": "0409T1",
+                "cells": 640
+              },
+              {
+                "name": "0409T2",
+                "cells": 640
+              },
+              {
+                "name": "0409T3",
+                "cells": 634
+              },
+              {
+                "name": "0409T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2022-10",
+            "original_sha256": "b998d1454ef0fd905ef4c8ebcdc1cbbe1a3e11994f514b6ae1e851aacdfe3a5e",
+            "state": "DONE",
+            "parsed_sha256": "cafd62b3186b14bba85a4d358bfd2252f75ac15ddfecf3dd9817c13727c14237",
+            "sheets": [
+              {
+                "name": "0410T1",
+                "cells": 640
+              },
+              {
+                "name": "0410T2",
+                "cells": 640
+              },
+              {
+                "name": "0410T3",
+                "cells": 634
+              },
+              {
+                "name": "0410T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2022-11",
+            "original_sha256": "9d39c435ee7e1facdce0aceadc0c3e822c8bd49ffd2a4962a814f703055f221e",
+            "state": "DONE",
+            "parsed_sha256": "0ee29518dd1d2da638d6dc98ddee7b066cd12fcb484931f39e446ab57ab00586",
+            "sheets": [
+              {
+                "name": "0411T1",
+                "cells": 634
+              },
+              {
+                "name": "0411T2",
+                "cells": 634
+              },
+              {
+                "name": "0411T3",
+                "cells": 634
+              },
+              {
+                "name": "0411T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2022-12",
+            "original_sha256": "2447d47bfc7fa94d65983f5970506957a73eb65c111c42e305bcf537703a5163",
+            "state": "DONE",
+            "parsed_sha256": "0177b9a0f5ff7cdada794378e3934efdaaef4de9c8b6970bf20b396ba4aa6ab3",
+            "sheets": [
+              {
+                "name": "0412T1",
+                "cells": 634
+              },
+              {
+                "name": "0412T2",
+                "cells": 634
+              },
+              {
+                "name": "0412T3",
+                "cells": 634
+              },
+              {
+                "name": "0412T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          }
+        ]
+      },
+      {
+        "year": "2023",
+        "job_id": "4ef5a2f8385b7c602332945288c507226812e03041064ff7df8821cf6af67420",
+        "completed": 12,
+        "failed": 0,
+        "review": 0,
+        "items": [
+          {
+            "period": "2023-01",
+            "original_sha256": "59bdcf5f04544e86c2dd06845ead01b92f127f7412c6335fd3c5a387a2922238",
+            "state": "DONE",
+            "parsed_sha256": "ce562e131d2daaf3dcc764d5c8018a4d5beb9d190b6ef1eae08f093ef5cca98b",
+            "sheets": [
+              {
+                "name": "0501T1",
+                "cells": 634
+              },
+              {
+                "name": "0501T2",
+                "cells": 634
+              },
+              {
+                "name": "0501T3",
+                "cells": 634
+              },
+              {
+                "name": "0501T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2023-02",
+            "original_sha256": "4f5b863c4ba2a3dc1a0cbb3daf8ca1be3831db5009854d03625a46ae969c6314",
+            "state": "DONE",
+            "parsed_sha256": "66ff1ea322303087770395df52e6430e1737fa220bd2df1943bf4055b6bdd4f1",
+            "sheets": [
+              {
+                "name": "0502T1",
+                "cells": 634
+              },
+              {
+                "name": "0502T2",
+                "cells": 634
+              },
+              {
+                "name": "0502T3",
+                "cells": 634
+              },
+              {
+                "name": "0502T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2023-03",
+            "original_sha256": "80f320350dc430e65d373a2de8b433ae9aa5aebafee612643e7505dbe9871704",
+            "state": "DONE",
+            "parsed_sha256": "49b150d204c7db797d9c9a3846f5044379f94039097edc455d116b32414039e3",
+            "sheets": [
+              {
+                "name": "0503T1",
+                "cells": 634
+              },
+              {
+                "name": "0503T2",
+                "cells": 634
+              },
+              {
+                "name": "0503T3",
+                "cells": 634
+              },
+              {
+                "name": "0503T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2023-04",
+            "original_sha256": "af8420ceddf10e639ec700dad339c5c1ff778b629e9e99e213e4225e69bb0afd",
+            "state": "DONE",
+            "parsed_sha256": "7cfb15fd499cda6fe815fb0f948ea96ae028c76e42d6cbbe2d9607c5e73f0179",
+            "sheets": [
+              {
+                "name": "0504T1",
+                "cells": 634
+              },
+              {
+                "name": "0504T2",
+                "cells": 634
+              },
+              {
+                "name": "0504T3",
+                "cells": 634
+              },
+              {
+                "name": "0504T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2023-05",
+            "original_sha256": "49dbd8faa6e73f9e6d44d7e0049cf4d5e5f143d18dbca6f0c9a93844a30d89e4",
+            "state": "DONE",
+            "parsed_sha256": "9253d4269c22c02868383921614c2f6077e655e519fdabe026c980474399785c",
+            "sheets": [
+              {
+                "name": "0505T1",
+                "cells": 634
+              },
+              {
+                "name": "0505T2",
+                "cells": 634
+              },
+              {
+                "name": "0505T3",
+                "cells": 634
+              },
+              {
+                "name": "0505T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2023-06",
+            "original_sha256": "3c17ea68b6a1867c8a0a376219dc14138d3c7b846b3650b8eed9045152ee4d30",
+            "state": "DONE",
+            "parsed_sha256": "43974944e09aeb9cc1bb00d45816848d9bdcf4dd64f156f78e357031ab31a58f",
+            "sheets": [
+              {
+                "name": "0506T1",
+                "cells": 634
+              },
+              {
+                "name": "0506T2",
+                "cells": 634
+              },
+              {
+                "name": "0506T3",
+                "cells": 634
+              },
+              {
+                "name": "0506T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2023-07",
+            "original_sha256": "ffeeadd1f75162473868c9292e40a5d8175ff8a7bd0994f5fe2c7048d6b79ff7",
+            "state": "DONE",
+            "parsed_sha256": "3f588e359c816ddf176e55a7df49a92a50396cb66a35bbcf2947d880a995924e",
+            "sheets": [
+              {
+                "name": "0507T1",
+                "cells": 634
+              },
+              {
+                "name": "0507T2",
+                "cells": 634
+              },
+              {
+                "name": "0507T3",
+                "cells": 634
+              },
+              {
+                "name": "0507T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2023-08",
+            "original_sha256": "8ad94ecd15093b710c3df3e80a28c1c18be3935fd817b5f1279068e31621a011",
+            "state": "DONE",
+            "parsed_sha256": "592bba2e89174f50529c0b164fce9aed11e6392d8a402f3f8a9ad14732602216",
+            "sheets": [
+              {
+                "name": "0508T1",
+                "cells": 634
+              },
+              {
+                "name": "0508T2",
+                "cells": 634
+              },
+              {
+                "name": "0508T3",
+                "cells": 634
+              },
+              {
+                "name": "0508T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2023-09",
+            "original_sha256": "8b5682e4f8cddd8dd3e47bf1ab1c069e1d2eeb7d8f783581026a58c461cef9a6",
+            "state": "DONE",
+            "parsed_sha256": "dd2b555e3f62ad995bfce37a3ade23649ba061689104811f80b86bafb36db745",
+            "sheets": [
+              {
+                "name": "0509T1",
+                "cells": 634
+              },
+              {
+                "name": "0509T2",
+                "cells": 634
+              },
+              {
+                "name": "0509T3",
+                "cells": 634
+              },
+              {
+                "name": "0509T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2023-10",
+            "original_sha256": "9412e0eeafe29fdb040abc0c3090dff29fa21d734788eaebc517dd661c505f1b",
+            "state": "DONE",
+            "parsed_sha256": "e0f7e13e2a57a4ba648d357ad06f47c30124b6084bb74815e2694e3615d9885b",
+            "sheets": [
+              {
+                "name": "0510T1",
+                "cells": 634
+              },
+              {
+                "name": "0510T2",
+                "cells": 634
+              },
+              {
+                "name": "0510T3",
+                "cells": 634
+              },
+              {
+                "name": "0510T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2023-11",
+            "original_sha256": "0800d088a856a77e483dc36d30e03e11ffdf5ba45e74075f88779f764bc1c538",
+            "state": "DONE",
+            "parsed_sha256": "0b35b0abb34f7a7e9303f1fc8efce6238f9aec1173fb290819e7ff42e81c324a",
+            "sheets": [
+              {
+                "name": "0511T1",
+                "cells": 634
+              },
+              {
+                "name": "0511T2",
+                "cells": 634
+              },
+              {
+                "name": "0511T3",
+                "cells": 634
+              },
+              {
+                "name": "0511T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2023-12",
+            "original_sha256": "e378e908693f3da55cd9753428fb4a97b14a69a3dee528e3a1fd9bb490140232",
+            "state": "DONE",
+            "parsed_sha256": "fcc7655f0f9c5a02d120c32143e8b9d62c32f1d147985609af399a1810869217",
+            "sheets": [
+              {
+                "name": "0512T1",
+                "cells": 634
+              },
+              {
+                "name": "0512T2",
+                "cells": 634
+              },
+              {
+                "name": "0512T3",
+                "cells": 634
+              },
+              {
+                "name": "0512T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          }
+        ]
+      },
+      {
+        "year": "2024",
+        "job_id": "91225ef773973650d76619f45eb7f366b91c4ac0bc4acc1c28b811c2da48e0d4",
+        "completed": 11,
+        "failed": 1,
+        "review": 0,
+        "items": [
+          {
+            "period": "2024-01",
+            "original_sha256": "7df83180cb7249e5deed0ddd39140bcfcd153d7270017356b19d3eb7c2795083",
+            "state": "DONE",
+            "parsed_sha256": "dd67c3ac8e9fde1b2fe61c3e13ea87e1b253ebd7ba2cd4aa62a91b0b37182acd",
+            "sheets": [
+              {
+                "name": "0601T1",
+                "cells": 634
+              },
+              {
+                "name": "0601T2",
+                "cells": 634
+              },
+              {
+                "name": "0601T3",
+                "cells": 634
+              },
+              {
+                "name": "0601T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2024-02",
+            "original_sha256": "25cd27c8eef5e32e5afe4f7e5af2e2dd84f26e92c01c7c1374a5074998a060f1",
+            "state": "DONE",
+            "parsed_sha256": "f5b4992f8d66cf43ea4a762b6c9c6aeb7969dc61da4aaf0c3040029b0a458362",
+            "sheets": [
+              {
+                "name": "0602T1",
+                "cells": 634
+              },
+              {
+                "name": "0602T2",
+                "cells": 634
+              },
+              {
+                "name": "0602T3",
+                "cells": 634
+              },
+              {
+                "name": "0602T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2024-03",
+            "original_sha256": "2f6d6c03b693fb85e8f196e4816d01152e5126a40734c40f9a12aa760a7b9135",
+            "state": "DONE",
+            "parsed_sha256": "e06d4ac97bb11139792ac7b95c903aee3ad555efff0170c566677257e6e0720b",
+            "sheets": [
+              {
+                "name": "0603T1",
+                "cells": 634
+              },
+              {
+                "name": "0603T2",
+                "cells": 634
+              },
+              {
+                "name": "0603T3",
+                "cells": 634
+              },
+              {
+                "name": "0603T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2024-04",
+            "original_sha256": "a93ffad24698e2983965fae9520482c4219e91dfed8b7c77c89086e2ff661102",
+            "state": "DONE",
+            "parsed_sha256": "162f7114d11ec1cb385e068cda723e135e186a398b417587a60a1febf60cf772",
+            "sheets": [
+              {
+                "name": "0604T1",
+                "cells": 634
+              },
+              {
+                "name": "0604T2",
+                "cells": 634
+              },
+              {
+                "name": "0604T3",
+                "cells": 634
+              },
+              {
+                "name": "0604T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2024-05",
+            "original_sha256": "35d22e4ab2c6ade6876acdc92b983687b8466cef031526ae014f8915eb7bce45",
+            "state": "DONE",
+            "parsed_sha256": "70a4f80dc50e30eef48e28a9b0b1024385f38b2f2f9b83b47f931779911e3a39",
+            "sheets": [
+              {
+                "name": "0605T1",
+                "cells": 634
+              },
+              {
+                "name": "0605T2",
+                "cells": 634
+              },
+              {
+                "name": "0605T3",
+                "cells": 634
+              },
+              {
+                "name": "0605T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2024-06",
+            "original_sha256": "cedf5d8380b7c5407dffbeaec0c4cf3e1d3af11ebe70d80c78bf360285c0d12d",
+            "state": "DONE",
+            "parsed_sha256": "e5e5d46dbe8b218f40087ff4abe21539766ddff2f6f4660f3c673afc50f378f0",
+            "sheets": [
+              {
+                "name": "0606T1",
+                "cells": 634
+              },
+              {
+                "name": "0606T2",
+                "cells": 634
+              },
+              {
+                "name": "0606T3",
+                "cells": 634
+              },
+              {
+                "name": "0606T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2024-07",
+            "original_sha256": "abb306d6d201b427e57aa3f46cc21ce6ea2012731c597d8b6a1f7f64d3247ae0",
+            "state": "DONE",
+            "parsed_sha256": "bc12cd7b9e20e543493f7fb7068b26556233b32293ebc90a7600adb1e1990764",
+            "sheets": [
+              {
+                "name": "0607T1",
+                "cells": 634
+              },
+              {
+                "name": "0607T2",
+                "cells": 634
+              },
+              {
+                "name": "0607T3",
+                "cells": 634
+              },
+              {
+                "name": "0607T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2024-08",
+            "original_sha256": "1bdf081f24b3d74e4df3d1dd59cf9ef43193021be652298ef9abc4c99bc80f4b",
+            "state": "DONE",
+            "parsed_sha256": "3c27d7d1975a0eaf3d28020d588992a9902a868e30bd03cb35a16fb0137643a7",
+            "sheets": [
+              {
+                "name": "0608T1",
+                "cells": 640
+              },
+              {
+                "name": "0608T2",
+                "cells": 639
+              },
+              {
+                "name": "0608T3",
+                "cells": 639
+              },
+              {
+                "name": "0608T4",
+                "cells": 639
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2024-09",
+            "original_sha256": "84e051666fe3286b2f6ab4aabcbf21123d1298040ea2d0e833f62643b151da9f",
+            "state": "DONE",
+            "parsed_sha256": "5d6ec84ecf3810f3ba3aa1ac06080fa7be309f551f2b933137d23e93dbe217b5",
+            "sheets": [
+              {
+                "name": "0609T1",
+                "cells": 634
+              },
+              {
+                "name": "0609T2",
+                "cells": 634
+              },
+              {
+                "name": "0609T3",
+                "cells": 634
+              },
+              {
+                "name": "0609T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2024-10",
+            "original_sha256": "2509096f036968d47a7b7a981e56bd9e33ab5cfbaa0b551d1c335d61f11d6e48",
+            "state": "DONE",
+            "parsed_sha256": "23929a22a39704a9f78c2af1376e62dfd8164609ad8ef0d9edfd70ccb8c1dfd2",
+            "sheets": [
+              {
+                "name": "0610T1",
+                "cells": 634
+              },
+              {
+                "name": "0610T2",
+                "cells": 634
+              },
+              {
+                "name": "0610T3",
+                "cells": 634
+              },
+              {
+                "name": "0610T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          },
+          {
+            "period": "2024-11",
+            "original_sha256": "99036d18b2078a992dd3fd3170456b20aa1d312c302a85c72fe9bd6f595008cc",
+            "state": "FAILED",
+            "parsed_sha256": null,
+            "sheets": [],
+            "errors": [
+              {
+                "code": "XLSX_XML_FORBIDDEN",
+                "reason": "PROCESSING_INSTRUCTION_ARGUMENT",
+                "category": "CUSTOM_XML_ITEM"
+              }
+            ]
+          },
+          {
+            "period": "2024-12",
+            "original_sha256": "0f416050e3d16909f63dd22161d42bcc9988ec4a9cb7a772fa0e41131e3ecac8",
+            "state": "DONE",
+            "parsed_sha256": "efafa485f29a816f263be35a8dacf8b90f6608db01ebab15f12257d8fd37ed4f",
+            "sheets": [
+              {
+                "name": "0612T1",
+                "cells": 634
+              },
+              {
+                "name": "0612T2",
+                "cells": 634
+              },
+              {
+                "name": "0612T3",
+                "cells": 634
+              },
+              {
+                "name": "0612T4",
+                "cells": 634
+              }
+            ],
+            "errors": []
+          }
+        ]
+      }
+    ],
+    "failed_origins": [
+      {
+        "period": "2024-11",
+        "original_sha256": "99036d18b2078a992dd3fd3170456b20aa1d312c302a85c72fe9bd6f595008cc",
+        "state": "FAILED",
+        "parsed_sha256": null,
+        "sheets": [],
+        "errors": [
+          {
+            "code": "XLSX_XML_FORBIDDEN",
+            "reason": "PROCESSING_INSTRUCTION_ARGUMENT",
+            "category": "CUSTOM_XML_ITEM"
+          }
+        ]
+      }
+    ],
+    "qa": "Source and scope remain HOLD because successful parsing is neither independent original-value verification nor scope-complete acceptance.",
+    "risk": "A provisional; 1%/95% detection designed sample after exact source-coordinate frame fixed.",
+    "known_2017_2018_xls_blocker": "PARSER_STARTUP_FAILED/LAUNCHER_MISSING; 24 stored XLS originals were not parsed",
+    "limitations": [
+      "No originals re-downloaded",
+      "2024-11 custom XML item rejected, not silently accepted",
+      "Values, numerator/denominator, regional/industry scope not independently verified for whole 71 parsed files"
+    ]
+  },
+  "status_updates": {
+    "source_pass_promotions": 0,
+    "legacy_status_modified": false,
+    "analysis_started": false
+  },
+  "next_actions": [
+    "Apply S gate only to named source/version/coordinate sets; use existing evidence and finite-population sample at risk A",
+    "Identify official nonpublication vs missing original for 11 C HOLD_UNVERIFIED",
+    "Repair 2024-11 custom XML rejection and XLS launcher without disabling security checks",
+    "Do not alter parallel X01-19"
+  ]
+}
