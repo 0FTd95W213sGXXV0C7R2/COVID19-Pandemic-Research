@@ -1959,3 +1959,6 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - 出版社PDF検索テキスト・PMC検索索引からの独立表示経路のクロスチェックであり、**同一原著の重複表示**である。PDFスクリーンショット試行は配信元にアクセスできず失敗。原本PDF実バイト・SHA・GitHub原本読戻しは未達。JPSRE v20 PDF parser disabled、PMC/出版社ホストの許可外で新規原本取得なし。
 - 監査証拠：[二経路原著12×6比較](../data/audits/CHATGPT_P03_9_NAKAMOTO_DUAL_ORIGINAL_TEXT_RECHECK_20261215.json) commit `21d85d306b77cc6323afe736d9c66e5a8297fa9b`、JSON保存読戻し一致。
 - **QA維持**：109件S-PASS 81/109、P03 0/9、P03-9 S=HOLD／C=HOLD_UNVERIFIED／I=NOT_ASSESSED／A=NOT_AUTHORIZED。新規PASS/正式採用/新規因果分析0。次回は原本保存の認可経路と補助表の出典固定、別の感染アウトカム原著による解除後政策効果減衰・継続期間の検証。
+
+### 2026-12-15T01:04:48.841+09:00／A02-1 限定S-PASS
+2020年病院報告年間都道府県編第4表都市再掲81地域×4区分324座標のみS-PASS。原本5627 bytes、JPSRE保存読戻し・既存独立原本SHA一致、640座標二年照合の2020年部分324/324一致。2019年保存障害・実人数等は未認定。正式台帳コミット e8b868cc5c8b9612260563d626ca55318ac65377、更新時点82 PASS/27 HOLD。旧判定20/89、C/I/A据置。監査：[原本来歴](../data/audits/CHATGPT_A02_1_T04_2020_PROVENANCE_20261215.json)、[原値照合](../data/audits/CHATGPT_A02_1_CITY_640_CROSSWALK_20261215.json)。
