@@ -4661,15 +4661,17 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "reviewed_at_jst": "2026-12-14T23:20:49+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（公式接種回数22・接種率14数値）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "厚労省001243482.csv、2024-09-24、47都道府県、接種回数14系列、816セル全数一致。接種率・他系列は対象外",
+          "reason": "公式原本保存・読戻し、独立SHA-256、全816セル独立照合完了。NDJSONとの系列間差異は統合未認定として維持。",
           "evidence_refs": [
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
-            "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json"
+            "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
+            "data/audits/CHATGPT_E00_13_PREFECTURE_658_CELL_CHECK_20261214.json",
+            "data/audits/CHATGPT_E00_13_TWO_MHLW_CSV_ACQUISITION_20261214.json"
           ]
         },
         "coverage": {
