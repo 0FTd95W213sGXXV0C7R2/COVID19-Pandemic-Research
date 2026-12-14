@@ -9589,18 +9589,32 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-15T01:33:14.610+09:00",
+        "reviewed_at_jst": "2026-12-15T01:47:19.783+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
           "status": "PASS",
-          "scope": "fixed 2024 workbook historical 2017-2024 national Hi16 age/sex/cause 1080 cells",
+          "scope": "fixed 2024 workbook historical 2017-2024 national Hi16 age/sex/cause 1080 cells; additional bounded FY2020 occupation/industry/region 3903 coordinates (see bounded_extension)",
           "reason": "Official XLSX original owner-verified 353030B SHA-256; raw member sheet17 independently compared with e-Stat API for all 1080 fixed national suicide counts/rates 2017-2024: 1000 numeric and 80 explicit markers matched, no differences. Only this publisher original scope certified.",
           "evidence_refs": [
             "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
             "data/audits/CHATGPT_H02_11_2024_1080_XLSX_API_FULL_S_PASS_20261215.json",
             "data/provisional/H02_11_2024_1080_XLSX_API_SOURCE_CROSSWALK.jsonl",
-            "data/raw/research/h02_11_vital_2024_table515/mc150000.xlsx"
-          ]
+            "data/raw/research/h02_11_vital_2024_table515/mc150000.xlsx",
+            "data/audits/CHATGPT_H02_11_OCCUPATION_INDUSTRY_BOUNDED_S_PASS_20261215.json",
+            "data/audits/CHATGPT_H02_11_REGION_ARCHIVE_READBACK_20261215.json",
+            "data/audits/CHATGPT_H02_11_CALENDAR_AUTOMATED_DIGEST_GATE_20261215.json"
+          ],
+          "bounded_extension": {
+            "reviewed_at_jst": "2026-12-15T01:47:19.783+09:00",
+            "source_coordinates": 4983,
+            "additional_coordinates": 3903,
+            "scope": "2017–2024 calendar 1080; FY2020 occupation 1350, industry 2340, region 213; fixed versions in evidence; 315 repeated aggregates and 48 cross-item overlaps not independent observations",
+            "evidence_refs": [
+              "data/audits/CHATGPT_H02_11_OCCUPATION_INDUSTRY_BOUNDED_S_PASS_20261215.json",
+              "data/audits/CHATGPT_H02_11_REGION_ARCHIVE_READBACK_20261215.json",
+              "data/audits/CHATGPT_H02_11_CALENDAR_AUTOMATED_DIGEST_GATE_20261215.json"
+            ]
+          }
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
