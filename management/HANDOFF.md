@@ -3129,3 +3129,9 @@ JNA No.98 Table 58 five registered CSV rows matched publisher counts, percentage
 - JPSRE v20運用チェックJST `2026-12-15T00:03:16.159+09:00`、deployment `dpl_39wr7hygda9xDezj6rXUostAvyui`。原本保存・転送AVAILABLE、PDF解析DISABLED、XLS UNKNOWN。所有者索引2017-01照合は先頭32件のみで全検索未完了。同版の外部ダウンロードやPDF解析・新規SHA再計算を実施せず。GitHub保存2 PDFの存在・ヘッダ/長さを部分確認、79 PDF SHA全数検証は未完了。
 - 監査：[CHATGPT_C02_15_237_AS_ISSUED_CROSS_AUDIT_GATE_20261215.json](../data/audits/CHATGPT_C02_15_237_AS_ISSUED_CROSS_AUDIT_GATE_20261215.json) commit `a988219dc7b1cc72991cc26adb7adef4636d8a72`。進捗記録 commit `2e03acf26c370f86f0df44156ac5234fbba63cc0`。C02-15のS HOLD（62 PASS/47 HOLD、増分0）、C HOLD_UNVERIFIED、I NOT_ASSESSED、A NOT_AUTHORIZED、旧七条件HOLDを保持。
 - **次回**：a) 保存79公式PDF実バイトと報告SHA照合・readback検証、個別公表値と監査座標対応を証明。b) 証明できた範囲のみ版別の限定Sへ。c) 欠損2023年8月〜2024年12月の当時版公表場所の同定、PDF原本の重複ダウンロードは禁止。d) 厚労省毎月勤労統計事業所人数との異母集団結合禁止。
+
+
+### 2026-12-15T00:05:58.582+09:00／A03-6／2023版表5-4の残存18群を閉じ、原本・図表分母ゲート継続
+[証拠](../data/audits/CHATGPT_A03_6_2023_TABLE54_REMAINING18_105_OFFICIAL_CELL_CROSSCHECK_20261215.json)、国立がん研究センター[公式報告書125頁](https://ganjoho.jp/public/qa_links/report/hosp_c/pdf/2023_report.pdf#page=125)。未監査だった2018/2019/2023年×6部位の表の総数・病期数値105セルを直接照合105/105、既済Dot2020/2021/2022年105/105と併せ2023版表の210/210を二重計数なくカバー。新18群は原表自身に総数と表示病期合計の残差94〜1,757件。原因不明、病期不明セルへの変換不可。
+- JPSRE v20（確認2026-12-15T00:03:36.580+09:00）はPDFパーサDISABLED、同URL所有者索引377走査一致0。GitHub原本未取得と断定せず、既存GitHub raw PDFバイト保管の証明や2023原本SHAの独立読戻しの確認が優先。2023年版2018図の分母Nと表5-4の差は既存[Dot監査](../data/audits/DOT-AUD-20261209-28.json)に残り、公式訂正の確認までコホート連結禁止。
+- 正式109台帳に追加監査参照を記録、S HOLD/C部分/I未査定/A未許可/旧七条件HOLDのまま。2022年版255行を2023版210セルの全数監査と混同しない。記録日時2026-12-15T00:05:58.582+09:00。
