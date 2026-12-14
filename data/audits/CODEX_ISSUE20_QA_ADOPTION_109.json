@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-15T00:53:18.307079+09:00",
+  "recorded_at_jst": "2026-12-15T01:33:14.610+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -9589,21 +9589,24 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "reviewed_at_jst": "2026-12-15T01:33:14.610+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（暦年・2020年度4表4983座標、独立監査HOLD）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "fixed 2024 workbook historical 2017-2024 national Hi16 age/sex/cause 1080 cells",
+          "reason": "Official XLSX original owner-verified 353030B SHA-256; raw member sheet17 independently compared with e-Stat API for all 1080 fixed national suicide counts/rates 2017-2024: 1000 numeric and 80 explicit markers matched, no differences. Only this publisher original scope certified.",
           "evidence_refs": [
-            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+            "data/audits/CHATGPT_H02_11_2024_1080_XLSX_API_FULL_S_PASS_20261215.json",
+            "data/provisional/H02_11_2024_1080_XLSX_API_SOURCE_CROSSWALK.jsonl",
+            "data/raw/research/h02_11_vital_2024_table515/mc150000.xlsx"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
           "scope": "部分取得（暦年・2020年度4表4983座標、独立監査HOLD）",
           "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "警察庁と人口動態の計上基準・暦年と年度・職業分類及び地域分母の同一性。"
+          "study_scope_gap": "Police vs vital statistics, region/month/occupation, reporting definitions and source-vintage boundaries not reconciled"
         },
         "integration": {
           "status": "NOT_ASSESSED",
@@ -9620,7 +9623,23 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 1,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "source_versions": [
+          {
+            "original_sha256": "6fe40aad497c994d3c2e1908504fd9500b5738138cd30f928054e080c2611b7a",
+            "path": "data/raw/research/h02_11_vital_2024_table515/mc150000.xlsx",
+            "source_pub_date": "2025-09-16",
+            "api_updated_date": "2026-11-30",
+            "api_table": "0003411659",
+            "verified_coords": 1080,
+            "verified_at_jst": "2026-12-15T01:33:14.610+09:00"
+          }
+        ],
+        "evidence_refs": [
+          "data/audits/CHATGPT_H02_11_2024_1080_XLSX_API_FULL_S_PASS_20261215.json",
+          "data/provisional/H02_11_2024_1080_XLSX_API_SOURCE_CROSSWALK.jsonl",
+          "data/raw/research/h02_11_vital_2024_table515/mc150000.xlsx"
+        ]
       }
     },
     {
@@ -23300,7 +23319,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 82,
+    "reviewed_source_PASS_count": 83,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -23308,9 +23327,9 @@
       "HOLD": 89
     },
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
-    "latest_review_at_jst": "2026-12-15T01:04:48.841+09:00",
+    "latest_review_at_jst": "2026-12-15T01:33:14.610+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 27,
+    "reviewed_source_HOLD_count": 26,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23325,7 +23344,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_A02_1_T04_2020_PROVENANCE_20261215.json",
+    "latest_decision_audit": "data/audits/CHATGPT_H02_11_2024_1080_XLSX_API_FULL_S_PASS_20261215.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -23340,18 +23359,19 @@
       "C02-6",
       "A01-1",
       "E00-7",
-      "C03-1"
+      "C03-1",
+      "H02-11"
     ],
-    "latest_decision_type": "A02_1_2020_T04_CITY_324_BOUNDED_SOURCE_PASS",
+    "latest_decision_type": "H02_11_2024_VITAL_1080_BOUNDED_SOURCE_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-15T01:04:48.841+09:00",
+      "at_jst": "2026-12-15T01:33:14.610+09:00",
       "items": [
-        "A02-1"
+        "H02-11"
       ],
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_A02_1_T04_2020_PROVENANCE_20261215.json",
-      "s_pass": 82,
-      "s_hold": 27
+      "audit": "data/audits/CHATGPT_H02_11_2024_1080_XLSX_API_FULL_S_PASS_20261215.json",
+      "s_pass": 83,
+      "s_hold": 26
     },
     "latest_bounded_source_acceptance": {
       "item": "C02-15",
@@ -23362,8 +23382,8 @@
       "legacy_unchanged": true
     },
     "source_status_counts": {
-      "PASS": 82,
-      "HOLD": 27
+      "PASS": 83,
+      "HOLD": 26
     },
     "codex_20261215_latest_batch": "data/audits/CODEX_QA_20261215_BATCH.json"
   }

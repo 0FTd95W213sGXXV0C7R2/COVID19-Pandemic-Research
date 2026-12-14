@@ -2033,3 +2033,8 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 - GitHubのMASTER_01_Epidemiology/data/01_New_casesには全国集計CSVと移動平均系列のみ。READMEは過去の全国値=県別合計1,209/1,209を記録するが、今回県別原本の実バイト再計算はできていない。既知原本SHA-256は6493df56c3b46ee15bae36e69de1c176562e8535efd95b0aa15452d61e6ad9d7。
 - JPSREで許可された厚労省ホストwww.mhlw.go.jpと元CSVのcovid19.mhlw.go.jpが異なるため、未許可経路を迂回しない。今後は認証可能なバックアップまたは公式に許可された配布経路を探し、原バイト保存・独立ハッシュ・日付/47県/ALLの全件監査を行う。
 - QA前後：全体S-PASS 82/109→82/109、P03 S-PASS 0/9→0/9、新規PASS 0、正式採用・分析許可変更なし。ポリシー時点は解除決定日であり、効力発生日の確認と報告遅延の対処を要する。
+
+
+### H02-11 2024年版人口動態統計 自殺表1080/1080限定S-PASS（2026-12-15T01:33:14.610+09:00）
+- [全件監査](../data/audits/CHATGPT_H02_11_2024_1080_XLSX_API_FULL_S_PASS_20261215.json)、[原本XLSX](../data/raw/research/h02_11_vital_2024_table515/mc150000.xlsx)、[1,080座標原値表](../data/provisional/H02_11_2024_1080_XLSX_API_SOURCE_CROSSWALK.jsonl)。公式e-Stat表5-15「自殺」sheet17、2017–2024・全国・3性・年齢別・人数/率の公開1,080値をXLSX原バイトとe-Stat API表0003411659の5ページで全数照合。1000数値/80原記号「-」＝1,080/1,080一致、原値差・キー重複0。原本353030B、SHA256 `6fe40aad497c994d3c2e1908504fd9500b5738138cd30f928054e080c2611b7a`、JPSRE owner保存読戻し成功。JPSRE一括Excel解析は`XLSX_XML_LIMIT`で停止したため原ZIP XMLを限定抽出して別経路で検証。
+- **四段階S-PASS 82→83/109（+1）、S-HOLD27→26**、C=PARTIAL_ACQUISITION（警察庁/地域/月次/版接続は残存）、I=NOT_ASSESSED、A=NOT_AUTHORIZED。旧七条件PASS20/HOLD89、正式採用、分析状態は不変。2024版原本と2026年版現行APIの当該座標一致であり全過去原版の同一性は保証しない。

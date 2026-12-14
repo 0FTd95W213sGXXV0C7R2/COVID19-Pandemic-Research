@@ -3392,3 +3392,8 @@ S PASS: 70/109, HOLD 39. 2020-05-29大臣会見の行政文書関連質疑限定
 ### 2026-12-15T01:31:20.162+09:00／JPSRE #40・PR #60：同一厚労省XLSXで修正前後の隔離動作を比較
 - GitHubに保存済みの41,728 B原本（再計算SHA一致）を再利用。ローカルNode 24のワーカーで現行処理は既報 `XLSX_XML_FORBIDDEN / PROCESSING_INSTRUCTION_ARGUMENT / CUSTOM_XML_ITEM` を再現。PR候補は同一SHAを処理し、`0611T1`～`0611T4` 各639セル、計2,556セルを返した。研究側の188数値照合は重複実施せず、研究QA変更なし。
 - [固定ソース・実行結果](../data/audits/JPSRE_PR60_DOT_MHLW_202411_ARCHIVED_ORIGINAL_LOCAL_WORKER_20261215.json)。Actions 2件はrunner未割当・0ステップで継続、CIの合格ではない。Node 22の必須回帰と保護環境受入は未実施。状態TESTING、本番未変更。次は既存の安全性回帰と同一原本での受入が実行可能になった時点から再開。
+
+
+### H02-11限定原本S-PASS引継（2026-12-15T01:33:14.610+09:00）
+- [保存XLSX](../data/raw/research/h02_11_vital_2024_table515/mc150000.xlsx) SHA256 6fe40aad497c994d3c2e1908504fd9500b5738138cd30f928054e080c2611b7a、[全件照合証拠](../data/audits/CHATGPT_H02_11_2024_1080_XLSX_API_FULL_S_PASS_20261215.json)、[1,080全原値と座標](../data/provisional/H02_11_2024_1080_XLSX_API_SOURCE_CROSSWALK.jsonl)。JPSRE v20所有者保存済み。e-Stat statInfId 000040316508 / API 0003411659、API 5ページ 1,080/1,080、2024ブック sheet17 原値検査。80 '-' は欠損やゼロに変換しない。
+- 原本QA S-PASS83/109（今回+1）、旧正式七条件20/109維持、研究要求欠落はC部分取得、I/A未許可。次回はH02-11の未照合地域・警察庁/NPA、月次、各年度/版差を対象とし、済み1080座標を再監査しない。JPSRE全体Excelパーサ`XLSX_XML_LIMIT`は開発課題だが、今回の原本抽出と同じものではない。
