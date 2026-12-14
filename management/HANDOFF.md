@@ -3084,3 +3084,7 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 既存[R235](../data/audits/R235_B02_11_POLICY_EVIDENCE.json)を再利用。厚労省5類移行公式HTMLをJPSRE v20で新規原本保存（200、78,547 B、原SHA `dfbdec1bbf23cc9055bda6a39e3cd7c1bd4f28e8a6ea55702b6f612d48725cdd`、来歴 `0dad7ab9c86ab294b18f1389f759441deab9cfdce6f27c82e00df3eb`、取得JST 2026-12-14T23:45:33.062+09:00、保存読戻し報告あり）。2023-05-08後の外出自粛法定要請終了を公式本文確認。施設対応は別、実施件数は未取得。
 - HTML→CSV誤認、`FILE_VERIFICATION_UNAVAILABLE`を[Issue #57](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/57)に登録。[監査](../data/audits/CHATGPT_B02_11_5RUI_OFFICIAL_HTML_OWNER_ORIGINAL_AND_CONTENTTYPE_GATE_20261214.json)保存読戻し済。受信バイトの独立SHA未認定。B02-11 S HOLD、C PARTIAL、I NOT_ASSESSED、A NOT_AUTHORIZED、旧七条件HOLD。
 - **再開**：同一原本を再取得せず、修復後に既存SHAで形式/認証検証。別途、歴史法令時系列と地方運用の公表件数を探す（制度存在と実際の執行は別）。並行してCodexが担当するXLS修復には触れない。
+
+
+### 2026-12-14T23:46+09:00 — B01-7 / B02-9 bounded S-PASS
+JNA No.98 Table 58 five registered CSV rows matched publisher counts, percentages and denominator; Table 127 total corroborates. Archived integrity 555272e; table audit 4916b50; formal ledger 704c8f5. S PASS 59/109, HOLD 50/109; ethics 6/12. C/I/A and legacy statuses unchanged. No JPSRE reacquisition. Scope limited to five registered JNA rows; other sources not certified.
