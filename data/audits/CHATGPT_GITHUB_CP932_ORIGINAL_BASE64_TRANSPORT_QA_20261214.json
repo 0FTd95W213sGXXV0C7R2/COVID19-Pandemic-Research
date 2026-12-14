@@ -1,0 +1,63 @@
+{
+  "audit_id": "CHATGPT_GITHUB_CP932_ORIGINAL_BASE64_TRANSPORT_QA_20261214",
+  "recorded_at_jst": "2026-12-14T19:15:14+09:00",
+  "scope": "H01-2 2018 Aomori/Iwate preexisting official e-Stat CSV original byte readback through connected GitHub fetch_file encoding=base64; WHO UTF8 JSON control",
+  "method": "Read fixed GitHub blob metadata and base64-encoded fetch_file output, remove base64 line breaks and determine recovered byte length. On Aomori independently calculate SHA-256 of received bytes using a self-tested standard SHA-256 implementation. No new original acquisition, no archive mutation.",
+  "tests": [
+    {
+      "id": "H01-2_2018_AOMORI",
+      "path": "data/raw/research/original-acquisition-20261213/H01-2-000031884353-812ac42752cf.csv",
+      "original_publisher_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031884353&fileKind=1",
+      "git_blob_sha": "305d30c7344d7dbd513db98dbfa40b7b9195c3f6",
+      "github_blob_metadata_bytes": 406173,
+      "acquisition_manifest_sha256": "812ac42752cfae806a9b398b3401a9a3f57d4ad8edc6adfd2e490877d65f7924",
+      "fetch_file_encoding": "base64",
+      "base64_decoded_bytes": 441546,
+      "base64_decoded_sha256": "f2ef917beaace4764a08f01486535652d38559ae317a3f5e04af1f03c8452793",
+      "size_match": false,
+      "sha256_match": false
+    },
+    {
+      "id": "H01-2_2018_IWATE",
+      "path": "data/raw/research/h01/H01-2_2018_TABLE2_PREF03_ESTAT_000031884354_original.csv",
+      "git_blob_sha": "dc407ef7a9d63711abfe3ab0f16335a26b344382",
+      "github_blob_metadata_bytes": 405985,
+      "fetch_file_encoding": "base64",
+      "base64_decoded_bytes": 441358,
+      "size_match": false,
+      "sha256_recomputed": false
+    },
+    {
+      "id": "WHO_H01-12_JSON_UTF8_CONTROL",
+      "path": "data/raw/research/issue21-health/H01-12-2019.json",
+      "git_blob_sha": "ed4cf4c3c092bc01a2d1c272f8cdea08462c85b4",
+      "github_blob_metadata_bytes": 80641,
+      "fetch_file_encoding": "base64",
+      "base64_decoded_bytes": 80641,
+      "size_match": true,
+      "sha256_recomputed": false
+    }
+  ],
+  "sha256_implementation_selftest": {
+    "message_utf8": "abc",
+    "actual": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "expected": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "pass": true
+  },
+  "inference": "Two non-UTF8 or mixed-encoding source CSV readbacks returned Base64-decoded data with byte lengths inconsistent with the independent GitHub Git tree blob sizes. This is a transport/representation ambiguity; it does not establish Git repository byte corruption. The receiver's derived SHA-256 must NOT be compared as an authentic original-byte verification without byte-preserving retrieval.",
+  "original_integrity": "UNDETERMINED_FROM_THIS_CONNECTOR; preserve prior acquisition SHA receipts, original Git tree blob object identities, and independent source original verification evidence.",
+  "relation_to_prior": "Earlier 2026-12-14 00:02 audit DOT-AUD-20261214-135 marked Aomori as NOT_ARCHIVED, but Codex original acquisition manifest at 00:05:44 JST and current Git tree confirm corresponding Aomori Git file exists. Do not duplicate this already archived resource.",
+  "research_impact": "H01-2 S HOLD persists because source original bytes/values have not been independently verified by the GitHub text-oriented connector; do not infer missing file from this output or promote based on re-encoded Base64.",
+  "safe_next_action": "Use verified owner original-byte readback or Git object raw-byte export in an environment with binary transport, compare to manifest SHA-256, then risk-A independent cell checks. Avoid substituting decoded UTF-8 payload for raw CP932/mixed bytes.",
+  "jpsre_use": "Queried JPSRE v20 service and registered sources; CSV parser and original transfer are available on owner-owned JPSRE originals, but GitHub-saved H01-2 original was not proven to be present in JPSRE owner archive. No new e-Stat download was triggered.",
+  "qa_status": {
+    "H01_2_source": "HOLD",
+    "H01_12_source": "HOLD",
+    "total109_source_pass": 30,
+    "total109_source_hold": 79,
+    "legacy_pass": 20,
+    "legacy_hold": 89
+  },
+  "duplicate_downloads": 0,
+  "analyses_executed": 0
+}
