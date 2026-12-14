@@ -2622,3 +2622,11 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 ### 2026-12-14T18:05:28+09:00／C07-9 スポーツ2016 XLS 次工程引継ぎ
 - 保存済み公式XLSの完全受取・独立SHA一致（[独立SHA-256監査](../data/audits/RESEARCH_C07_9_SPORT_2016_INDEPENDENT_RECEIVER_SHA256_20261214.json)）。読み取り専用の限定BIFF8候補検証からA00300 / 1,969非空セル、全体・男女別行動者率68.8/73.5/64.4%、標本数/人口加算及び加重平均の一致を確認（[限定BIFF8構造・整合性監査](../data/audits/RESEARCH_C07_9_2016_SPORT_XLS_BIFF8_CANDIDATE_STRUCTURE_QA_20261214.json)）。新規原本再取得不要。
 - JPSRE v20本番隔離XLS解析はLAUNCHER_MISSINGで未稼働。[#52](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/52)でPython候補探索ENOENT対spawn ENOENTを切分け、承認済み隔離経路で同一SHAのworksheetセル読戻し・SHAを実環境で検証。文化庁2024年度PDFのGitHub原本は[Dot原本取得監査#168](../data/audits/DOT-AUD-20261214-168_C07_9_BUNKA_OFFICIAL_PDF_ORIGINAL.json)を再利用、JPSREの受入は[#51](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/51)。2019–2024期間・設問/分母差・統計意味QAは未完で正式PASS20/HOLD89維持。
+
+
+### 2026-12-14T18:10:00+09:00／ChatGPT A05-2 PASS近接条件・JPSRE owner索引実測
+- A05-2（年齢階級別人口）を優先。既存R482・R457–R481の原表57,600セル、独立原Excel標本5,320セル一致は再利用。今回の独立原値照合追加0件。
+- JPSRE v20所有者索引でe-Stat 2024年表10（statInfId 000040268918）61,267B、原本SHA `01eb89479ecfe24b072c6bd5e93a3d34efbb1bc7c1f7cba1aba0fe1ad9d14c53`、保存・来歴読戻し検証を確認。ただし索引のcoverageComplete=false、索引全体を網羅したとは扱わない。既存保存済み3原本も既存第1バッチ台帳で追跡。原本再取得なし。
+- Excel再解析の実呼出しはオーケストレーションタイムアウト、解析結果未受領のため成功扱いなし。
+- 未解決：2017–2024年当時公表版対遡及改訂版の差、2020国勢調査基準接続、研究分子ごとの年齢・性・地域・国籍・参照時点の分母適合性。七条件未充足。正式QA PASS20/HOLD89維持・A05-2 HOLD、採用・分析なし。
+- [今回の新規監査記録](../data/audits/CHATGPT_A05_2_PASS_GATE_20261214_1810.json)。次は同版原本と公式改訂通知を照合し、適合性マトリクスに根拠を結びつける。既存原本の再取得、無差分監査を避ける。
