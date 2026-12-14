@@ -18755,22 +18755,24 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-15T01:40:37.378+09:00",
+        "audit_reference": "data/audits/CHATGPT_G01_6_20210108_MHLW_BOUNDED_SOURCE_PASS_20261215.json",
         "source": {
-          "status": "HOLD",
-          "scope": "関連データあり・直接対応未確認",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "厚生労働省2021-01-08田村大臣会見HTML（東京の1日500人未満は解除判断の非拘束的目安、継続減少・医療提供体制等の総合判断の2記述）。2020–22全解除イベント・実際の政策適用を含まない。",
+          "reason": "2026-12-15T01:40:19.750+09:00 JPSRE取得公式HTML 78,746バイト、owner SHA256/取得来歴/認証付読戻し合格。既存GitHub保存バイトのGit blob SHAが再作成blobと一致し同一版を確認。原著本文の2箇所を直接確認、既存Dot監査と一致。省庁HTMLの内側の年表記不一致は注記し発言日の2021年扱いを明示。",
           "evidence_refs": [
             "data/audits/DOT-AUD-20261211-03_G01_6_RESULT.json",
-            "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+            "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
+            "data/audits/CHATGPT_G01_6_20210108_MHLW_BOUNDED_SOURCE_PASS_20261215.json",
+            "data/raw/research/codex-qa-20261215/G01-6-MHLW-20210108.html"
           ]
         },
         "coverage": {
-          "status": "HOLD_UNVERIFIED",
-          "scope": "関連データあり・直接対応未確認",
-          "reason": "Historical register has an unresolved source-meaning, version, target-population, or time/geography coverage question; insufficient publisher metadata to classify missing scope as legitimately nonpublished.",
-          "study_scope_gap": "全解除イベントに対し閾値・総合判断・区域・資料版を対応させる。"
+          "status": "PARTIAL_ACQUISITION",
+          "scope": "2021-01-08厚労大臣の東京目安と総合判断の限定引用のみ。全期間・全イベントの具体的解除要件を網羅しない。",
+          "reason": "確認した公表HTMLの定義・対象日は限定できるが、2020–2022の全政策解除イベント／区域／版／政府決定・諮問資料は収集未完。",
+          "study_scope_gap": "全解除イベントの政府決定・分科会勧告・地域・日付・適用条件・原表を対応づける。発言上の500人目安を法的自動解除閾値へ変換しない。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
@@ -18787,7 +18789,21 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 2,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "source_versions": [
+          {
+            "path": "data/raw/research/codex-qa-20261215/G01-6-MHLW-20210108.html",
+            "original_sha256": "ba77f5b374caa145bc7a7f10ad2ed92b090eee1820b15ad65873c0c4dd572ffe",
+            "git_blob_sha": "3625aa485559d97752421e88b031da7f788ac669",
+            "size_bytes": 78746,
+            "acquired_at_jst": "2026-12-15T01:40:19.750+09:00",
+            "jpsre_original_provenance_readback": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED"
+          }
+        ],
+        "evidence_refs": [
+          "data/audits/CHATGPT_G01_6_20210108_MHLW_BOUNDED_SOURCE_PASS_20261215.json",
+          "data/raw/research/codex-qa-20261215/G01-6-MHLW-20210108.html"
+        ]
       }
     },
     {
@@ -23319,7 +23335,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 83,
+    "reviewed_source_PASS_count": 84,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -23327,9 +23343,9 @@
       "HOLD": 89
     },
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
-    "latest_review_at_jst": "2026-12-15T01:33:14.610+09:00",
+    "latest_review_at_jst": "2026-12-15T01:40:37.378+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 26,
+    "reviewed_source_HOLD_count": 25,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23344,7 +23360,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_H02_11_2024_1080_XLSX_API_FULL_S_PASS_20261215.json",
+    "latest_decision_audit": "data/audits/CHATGPT_G01_6_20210108_MHLW_BOUNDED_SOURCE_PASS_20261215.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -23360,18 +23376,19 @@
       "A01-1",
       "E00-7",
       "C03-1",
-      "H02-11"
+      "H02-11",
+      "G01-6"
     ],
-    "latest_decision_type": "H02_11_2024_VITAL_1080_BOUNDED_SOURCE_PASS",
+    "latest_decision_type": "G01_6_20210108_MHLW_OFFICIAL_HTML_BOUNDED_SOURCE_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-15T01:33:14.610+09:00",
+      "at_jst": "2026-12-15T01:40:37.378+09:00",
       "items": [
-        "H02-11"
+        "G01-6"
       ],
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_H02_11_2024_1080_XLSX_API_FULL_S_PASS_20261215.json",
-      "s_pass": 83,
-      "s_hold": 26
+      "audit": "data/audits/CHATGPT_G01_6_20210108_MHLW_BOUNDED_SOURCE_PASS_20261215.json",
+      "s_pass": 84,
+      "s_hold": 25
     },
     "latest_bounded_source_acceptance": {
       "item": "C02-15",
@@ -23382,8 +23399,8 @@
       "legacy_unchanged": true
     },
     "source_status_counts": {
-      "PASS": 83,
-      "HOLD": 26
+      "PASS": 84,
+      "HOLD": 25
     },
     "codex_20261215_latest_batch": "data/audits/CODEX_QA_20261215_BATCH.json"
   }
