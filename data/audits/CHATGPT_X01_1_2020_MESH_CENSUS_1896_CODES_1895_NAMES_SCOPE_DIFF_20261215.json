@@ -1,0 +1,73 @@
+{
+  "id": "CHATGPT_X01_1_2020_MESH_CENSUS_1896_CODES_1895_NAMES_SCOPE_DIFF_20261215",
+  "recorded_at_jst": "2026-12-15T08:26:08.729+09:00",
+  "item": "X01-1",
+  "source": "https://www.stat.go.jp/data/mesh/m_itiran.htm",
+  "source_date": "2020-10-01",
+  "originals": "data/raw/research/x01_1_2020_mesh/mesh_2020_47pref_originals.zip",
+  "originals_sha256": "b1ad21155725a700dadc3c9177fd59dfdec12622fbf403a14db7669b39d4febc",
+  "number_of_original_csv_files": 47,
+  "provenance_and_hashes": "data/audits/CHATGPT_X01_1_2020_MESH_47PREF_INDEPENDENT_CODES_20261215.json",
+  "normalized_table": "data/provisional/X01_1_2020_MESH_INDEPENDENT_CODE_CROSSWALK_20261215.jsonl",
+  "normalized_table_sha256": "cadd937199c0b6ad548dd1ff1dc6a47a8772e2fd6e25dc11cc3c5bb9e1b31467",
+  "originals_verified_run_id": 49418952918,
+  "figures": {
+    "census_codes": 1965,
+    "mesh_distinct_codes": 1910,
+    "shared_5_digit_codes_exact": 1896,
+    "shared_names_exact": 1895,
+    "shared_name_variants": 1,
+    "census_only": 69,
+    "census_only_national_pref": 48,
+    "census_only_designated_city_aggregates": 20,
+    "census_only_special_ward_aggregate": 1,
+    "mesh_only": 14,
+    "mesh_only_northern_territories_villages": 6,
+    "mesh_only_undetermined_boundary_codes": 8,
+    "remaining_unexplained_code_set_diffs": 0
+  },
+  "name_discrepancy": {
+    "code": "39405",
+    "census": "檮原町",
+    "mesh": "梼原町",
+    "csv_original": "39.csv",
+    "first_line": 6586,
+    "decision": "KEEP_BOTH_LITERALS_UNTIL_AUTHORIZED_ALIAS_CROSSWALK"
+  },
+  "mesh_only": {
+    "northern_territories_codes": [
+      "01695",
+      "01696",
+      "01697",
+      "01698",
+      "01699",
+      "01700"
+    ],
+    "boundary_undetermined_codes": [
+      "12999",
+      "13199",
+      "13999",
+      "23999",
+      "30999",
+      "40999",
+      "46999",
+      "47999"
+    ]
+  },
+  "qa": {
+    "new_bounded_result": "1896_CODES_MATCHED_1895_NAMES_EXACT_1_LITERAL_VARIANT",
+    "original_source_pass_item_count_before": 92,
+    "original_source_pass_item_count_after": 92,
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "legacy": "HOLD"
+  },
+  "limitations": [
+    "Same authority but geographically distinct source material; not proof of full JIS X 0402 normative code standard.",
+    "No municipal population-cell QA pass.",
+    "City aggregates and special wards produce overlapping units. Do not interpret code counts as disjoint governments.",
+    "Name-only joins must not silently normalize 檮/梼.",
+    "Population and external epidemiology joins unassessed."
+  ]
+}
