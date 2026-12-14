@@ -3097,3 +3097,9 @@ JNA No.98 Table 58 five registered CSV rows matched publisher counts, percentage
 ### 2026-12-14T23:51+09:00／X01-19 次作業条件を7ゲートに固定
 - 研究計画README.mdと優先取得台帳X01-19行109を元に、[取得範囲ギャップ監査](../data/audits/CHATGPT_X01_19_RESEARCH_REQUIREMENT_COVERAGE_SCOPE_20261214.json)を作成。対象外国・期間、国内地域・産業粒度、名目GDP国際比較に必要な通貨単位、国内月次CPIと国外年次上昇率の対応、アウトカムに対する交絡時期、感染症前の長期趨勢、既取得版以降の年月を個別に識別。未指定条件の推測による無限取得を中止。公式非公表と未探索を混同しない。
 - X01-19は国内SとWDI海外48値Sの限定PASS、Iは実質暦年GDP32値の記述比較のみ限定PASS、C部分・A分析未許可を維持。追加原本取得0、JPSRE能力確認済。正式QA台帳に7ゲート監査参照を追加し旧記録と他項目を維持した。現在S合計59 PASS/50 HOLD。次は期限内の研究進捗を優先し、既存原本・監査のある**別のS-HOLD**へ移る。
+
+
+### 2026-12-14T23:52:55.832+09:00／C03-1 原本SHA再計算・厚労省2023-03制度別原値照合
+- [監査正本](../data/audits/CHATGPT_C03_1_155_WEEKLY_CSV_SHA_AND_2023_MARCH_PUBLISHER_CROSSWALK_20261214.json)。既存CSV（9,778 B、SHA-256 `a3b5d123716d392485ace57f67f6e4febb970cc9ffebfd43dd246848f259024a`）をGitHubから直接再構成して独立再ハッシュ一致。週次155行、件数累計310/310厳密一致、金額155/155許容精度内（最大0.0000093億円の丸め差）。JPSRE v20所有者索引371件走査、同URL0件、カタログ限定previewは`INVALID_CATALOG_URL`。再取得不要。
+- 厚労省[公式本文](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/pageL07.html)2023-03-31合計決定7,882,642件＝雇調金6,115,937＋緊急安定1,766,705件、金額63,507.44億円＝58,708.74＋4,798.70億円。厚労省2023-09資料629.9万件は**雇調金のみ、かつ別時点**。公式内訳により当初の大差疑義を解消。
+- C03-1のSは**2023-03末累計合計と制度内訳9値のみ限定PASS**、C部分、I未査定、A未許可、旧HOLD不変。全155週の研究採用は未成立、元CSVの5/24~6/5日付疑義も保持。[正式台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)参照。次は独立週次原表の有意標本、2020〜23年度境界、日付訂正、別制度・通常期との接続（用途限定）を検査。XLS修復Issue #52とは独立。
