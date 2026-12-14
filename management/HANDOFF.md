@@ -2535,3 +2535,10 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 14:58の報告を、同じ本番コミットの固定ソースとオフライン7ケースで検証。修復の最初の原本読出しで、転送枠拒否・不整合・到達不可のいずれも、原本への書込みなしで `ORIGINAL_WRITE_FAILED`、rev6→7、`originalSaved=null` を再現。原本不存在のケースでは別の `ORIGINAL_MISSING`。また `verify_official_file` は来歴を先に読むため、その失敗だけでは原本読戻しまで進んだか不明。
 - [固定ソース・再現手順・試験結果](../data/audits/DOT-AUD-20261214-165_JPSRE_READBACK_ERROR_CLASSIFICATION.json)（SHA-256 `ba2c2932124c3f7a6c500842f4dcd8a42bd94cbff18c11b313ec59b2ac905ae7`）。この実件の低レベル原因・現残量は未確認。読み出し命令自体が転送枠を予約するため、残量照会としては使わない。認可された副作用のない残量観測と同一配備の診断が得られるまで再修復・再取得はせず、SHA確認済みGitHub原本を再利用。本番変更・研究HOLD解除なし。
 - 固定後続記録 `79d5805270861a09b278943fcad1507b39670aa6` では同一配備で同じ2件が失敗し、修復履歴がrev8へ進んだ。再現の補強だが低レベル原因の追加証拠ではない。
+
+
+### 2026-12-14T15:20:32.866+09:00／研究ChatGPT・JPSRE v20修正配備の独立読み取り専用確認
+- 認証済み `get_service_capabilities` の本番応答はデプロイ `dpl_3imngaMf6yGUkvZBwzei74vPy3Nm`、Gitコミット `7feddfe3c0a93c43abd467a3ef603f0eaba2c62ee35f533a6aa9e838f018b215` を返し、Codex修正報告と一致。ストレージは `CONFIGURED` だが成功プローブなし。
+- Codex報告の32日枠は使用2,999,999,087／3,000,000,000 B、残り913 B（15:18:27 JST）。2,001 B原本の読み戻し・独立SHA-256・来歴・索引の全受入は容量不足でBLOCKED。最早2027-01-06 19:05:56 JSTは追加消費なしの条件付き予測。Issue #45継続OPEN。診断修正の存在と原本受入成功は区別する。
+- 開発側焦点試験15 PASS・1既存フィクスチャ不一致。今回の研究側実行は読み取り専用1件のみで、原本取得・保存・読み戻し・再修復0。正式研究QA・採用・分析への変更0。既存GitHub検証済み原本を再利用し、枠が充足してから1件の全経路受入を行う。
+- [独立本番照合・元報告・試験制約](../data/audits/RESEARCH_JPSRE_V20_POSTPATCH_READONLY_ACCEPTANCE_20261214_1520.json)。
