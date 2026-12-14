@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "recorded_at_jst": "2026-12-14T23:56:30.985+09:00",
+  "item": "C01-12",
+  "title": "不登校児童生徒数",
+  "decision": "SOURCE_QA_BOUNDED_PASS",
+  "scope": {
+    "school_year": "FY2024",
+    "geography": "47 prefectures plus independently published national row",
+    "school_classification": "elementary and junior high (national, public and private together)",
+    "source_table": "4-15-1 ①都道府県別（国公私立）",
+    "fields": [
+      "elementary number of nonattending pupils",
+      "per 1,000 elementary pupils",
+      "junior-high number of nonattending students",
+      "per 1,000 junior-high students",
+      "combined pupil/student count",
+      "per 1,000 elementary/junior-high students"
+    ],
+    "rows": 48,
+    "columns": 6,
+    "source_coordinates": 288,
+    "cells": "C6:H52 for 47 prefectures; C53:H53 for national",
+    "row_ids": "A6:A53",
+    "row_names": "B6:B53",
+    "unit_note": "count people; the three per-1000 columns are printed to 1 decimal",
+    "prefecture_unit": "published prefectural rows, designated cities included in respective prefectures",
+    "not_in_scope": [
+      "2023 or earlier fiscal years",
+      "2025 and future",
+      "high-school nonattendance",
+      "grade/year-in-school",
+      "national/public/private separate breakdown",
+      "designated-city additivity",
+      "revision notices after this pinned file"
+    ]
+  },
+  "e_stat_original": {
+    "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000040366363",
+    "filename": "r6-4-15-1.xlsx",
+    "bytes": 17494,
+    "source_sha256": "71ede59de3b33fb2b5204cec2b81040e6d4a7d9d31917c3ee8f560aa36a0ae86",
+    "provenance_sha256": "5386ba91da25de18009b93dbf67c4ef908127eb01e5653ea692fd74f713293f0",
+    "retrieved_at_jst": "2026-12-14T23:54:24.057+09:00",
+    "source_http_status": 200,
+    "owner_original_and_provenance_readback": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+    "existing_git_file": "data/raw/education/c01/mext_fy2024_4_15_1_prefectural_nonattendance_estat_000040366363.xlsx",
+    "existing_git_blob_sha": "54c28429b0645b405bc002eb602d3d0a5e2082f6",
+    "existing_dot_source_sha_equal": true,
+    "provider_record_citation": "data/audits/DOT-AUD-20261211-38_C01_12_2024_PREFECTURE_RESULT.json",
+    "published_release_date": "NOT_VERIFIED_EXACT_FROM_E_STAT_METADATA; version fixed by source SHA"
+  },
+  "jpsre_parse": {
+    "state": "XLSX parse saved and read back",
+    "parsed_sha256": "a93b3da831fd912fb9896f494e1dc1fbe95c6753d3f6551eded044292b29a1d6",
+    "worksheet": "小中長欠(4-15-1)",
+    "worksheet_index": 0,
+    "stored_cells": 638,
+    "readback_page_count": 4,
+    "readback_cell_totals": [
+      200,
+      200,
+      200,
+      38
+    ],
+    "source_cells_checked": 288,
+    "source_cells_matched": 288,
+    "source_cells_mismatched": 0,
+    "source_cells_missing": 0,
+    "prefecture_and_national_keys_checked": 48,
+    "prefecture_and_national_keys_matched": 48,
+    "prefecture_and_national_keys_mismatched": 0,
+    "rounding_rule": "As published to 1 decimal, XLSX binary FP cells compared tolerance 1e-8 for numeric matches, all matched",
+    "source_classification": "Source parser returns qualityState HOLD for statistical semantics, not the research QA final status"
+  },
+  "independent_publication_comparison": {
+    "previous_audit": "data/audits/DOT-AUD-20261211-38_C01_12_2024_PREFECTURE_RESULT.json",
+    "mext_pdf_url": "https://www.mext.go.jp/content/20260116-mxt_jidou02-100002753_1_3.pdf",
+    "mext_pdf_archive": "data/raw/education/c01/mext_school_guidance_absenteeism_fy2024_published_report.pdf",
+    "mext_pdf_sha256_prior": "9f66d2a56e61fa29283b21ed3bc6574c54c25c90eaa0c03cec5957902a83e278",
+    "mext_pdf_git_blob_prior": "6f0fb27c077e03fe995a2cecd27ef90af19debca",
+    "mext_pdf_git_blob_seen_this_turn": "6f0fb27c077e03fe995a2cecd27ef90af19debca",
+    "independent_excel_vs_pdf_cells_compared_prior": 288,
+    "independent_excel_vs_pdf_matches_prior": 288,
+    "independent_excel_vs_pdf_mismatches_prior": 0,
+    "independent_document_crosscheck_reused_not_redone": true,
+    "original_pdf_bytes_independently_hashed_this_turn": false,
+    "archived_junior_high_48_overlap": "Does not add 48 to independent comparisons; same FY2024 cells"
+  },
+  "national_row_values": {
+    "elementary_count": 137704,
+    "elementary_per_1000": 23,
+    "junior_high_count": 216266,
+    "junior_high_per_1000": 67.9,
+    "combined_count": 353970,
+    "combined_per_1000": 38.6,
+    "origin": "C53:H53 as stored and matched"
+  },
+  "qa": {
+    "S": "PASS_BOUNDED_2024_FY_288",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "old_seven_conditions": "HOLD_UNCHANGED",
+    "s_pass_item_increment": 1,
+    "limits": [
+      "No claim that all fiscal years / school stages / grades are complete",
+      "Both sources use same fiscal 2024 table version and 288 independent numerical cells, no mismatch",
+      "Nonspecified national per-1000 population denominators should not be reconstructed from prefectural rounded rates",
+      "Do not treat survey counts as policy effect without outcome-model QA"
+    ]
+  },
+  "next": "Use this bounded source QA for 2024 only. Other years and high-school figures remain unrecognized pending exact official source audit; do not reacquire this XLSX without a documented version issue."
+}
