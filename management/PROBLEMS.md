@@ -1203,3 +1203,8 @@ R431では435件のファイル参照は全件解決。R432は保存済み証拠
 ### 2026-12-14T23:42+09:00／X01-19 FY/CY統合ギャップの部分解消
 - JPSRE v20がe-Stat公式最新実質暦年前年比CSV（2026-12-08版）の2017〜2024年8値を原本起点取得、保存SHA・来歴・16座標照合に成功。[監査](../data/audits/CHATGPT_X01_19_JAPAN_CY_REAL_GDP_8_ORIGINAL_QA_20261214.json)。同一暦年で米中世界WDI値との**時点の年ラベル**比較が可能になったため、従来のFY国内対CY海外の時間軸不一致に対する実用的な代替を確保。FY GDPの年ラベルをCYと混同しない。
 - 残：日本2026-12-08公表GDP速報と海外WDI（lastupdated 2026-11-11）の版差・統計定義照合、WDI原本48値既済Dot監査の正式受入明文化、研究目的に応じた交絡変数と範囲C判定、I/A承認。JPSRE World Bankホスト未承認の制限は引き続き存在するが、既存Dot原本の再ダウンロードは不要。X01-19はC部分/I未査定/A未許可維持。
+
+### 2026-12-14T23:46+09:00／X01-19-WDI-HOST-01：保存バイト不足の閉鎖（限定48値）
+- [正式限定QA](../data/audits/CHATGPT_X01_19_WDI_48_ORIGINAL_ACCEPTANCE_AND_GDP_DEFINITION_20261214.json)。前回のWDI海外48候補原本「未保存・SHAなし」は事後Dot監査によって**この確定48値について解消**。2026-11-11 WDI source 2の公式原HTTP JSON2件をGitHubに保存、Dot側独立SHA/バイト読戻しが2/2成功、今回現行GitHub blob SHA同一および候補CSVとの48/48原値照合に成功（欠損・重複・不一致0）。原本取得を重複実行しない。
+- 事象を区別：`WDI_ORIGINAL_BYTE_GAP_FIXED48=RESOLVED`、`WDI_MEDIAN_SEMANTICS_2022=RESOLVED`、`JPSRE_WORLDBANK_HOST_ALLOWLIST=UNSUPPORTED`（残存する機能制限。認可拡張・本番配備なし）、`RESEARCH_C_AND_NAMED_INTEGRATION=OPEN`。
+- 内閣府日本GDP2026-12-08速報と世界銀行WDI 2026-11-11の公表版／各国推計法／丸め差、暦年・四半期など要求粒度の判定が残る。X01-19のI/A昇格なし。旧問題履歴は削除しない。
