@@ -1374,3 +1374,7 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 ### 2026-12-14T18:10:25+09:00／C07-9 Issue #52：XLS起動経路の安全な診断修正
 - [PR #53](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/53)に`EXECUTABLE_PROBE`／`PROCESS_SPAWN`の区別を3ファイルで実装。Landlock/seccomp、認証、元ファイル上限・Python承認リストは変更せず。対象関数の実GitHubソース片を用いたモック検証5/5 PASS（実Node・隔離環境テストではない）。[監査記録](../data/audits/RESEARCH_C07_9_ISSUE52_XLS_LAUNCH_PHASE_FIX_20261214.json)。
 - [Actions #49250986607](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/49250986607)はfailureだがジョブstep不明・ログ404のため原因特定不可。PR未マージ、本番配備なし。JPSRE v20本番はLAUNCHER_MISSING、C07-9 HOLDと全体PASS20/HOLD89据置。
+
+
+### 2026-12-14T18:13:03+09:00／C07-9 XLS Issue #52・GitHub Actions実行基盤の切分け
+- JPSRE v20本番Deployment dpl_39wr7hygda9xDezj6rXUostAvyui、XLS隔離パーサーは未復旧。診断PR [#53](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/53)は誤マージ防止のためDraftへ移行。GitHub Actions run 49250986607の失敗ジョブを1回再実行したがattempt1/2ともrunner_id=0、steps=0、約2秒で失敗。別ブランチ`jpsre/v20-jobs`とPRイベントも同型。原因は未確定（課金・実行枠・基盤は仮説に留まる）。CI独立障害 [#54](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/54)を作成、[#52](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/52)へ相互リンク。[C07-9 CIランナー未割当の監査記録](../data/audits/RESEARCH_C07_9_ISSUE52_CI_RUNNER_ALLOCATION_20261214.json)。実Node CI及び安全なPreview未合格、正式PASS20/HOLD89維持。
