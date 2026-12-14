@@ -1,0 +1,165 @@
+{
+  "schema": "C02_4_SEX_SUBTOTAL_SEVEN_FLAGGED_CELLS_20261214_V1",
+  "recorded_at_jst": "2026-12-14T21:37:29+09:00",
+  "research_item": "C02-4",
+  "official_sources": [
+    {
+      "url": "https://www.e-stat.go.jp/dbview?sid=0003022755",
+      "issuer": "総務省統計局/e-Stat",
+      "table": "産業・従業上の地位・月末1週間の就業時間別就業者数"
+    },
+    {
+      "url": "https://www.stat.go.jp/data/roudou/report/2022/pdf/note01-j.pdf#page=1",
+      "issuer": "総務省統計局",
+      "document": "労働力調査 統計表を見る上での注意（2022年）",
+      "notes": "表章単位未満の四捨五入、総数に分類不能・不詳を含むため、総数と内訳の合計は必ずしも一致しない。2015→2020人口基準切替で別の版値が存在。"
+    }
+  ],
+  "parent_audit_path": "data/audits/CHATGPT_C02_4_MONTHLY_INDUSTRY_SEX_2017_2024_FULL_CONSISTENCY_20261214.json",
+  "direct_api_args": {
+    "statsDataId": "0003022755",
+    "cdTab": "01",
+    "cdCat02": "00",
+    "cdCat03": "01",
+    "cdCat05": "00",
+    "cdArea": "00000",
+    "metaGetFlg": "N",
+    "limit": "10",
+    "explanation": "cdTime and cdCat04 passed per record; cdCat01 not set to retrieve all three sexes in one call"
+  },
+  "official_api_verification": {
+    "rerun_count": 7,
+    "expected_records": 21,
+    "returned_records": 21,
+    "each_status": 0,
+    "each_total_number": 3,
+    "raw_numeric_units": "万人",
+    "individually_confirmed_no_stored_transcription_disagreement": true,
+    "anomaly_rows": [
+      {
+        "time": "2020000303",
+        "industry": "00",
+        "total": "251",
+        "male": "89",
+        "female": "160",
+        "sha": "72dba39d3169f8a2cb4bcf2a93058fabfffe628db93868588e035d5914237527",
+        "at": "2026-12-14T21:36:45.722+09:00",
+        "delta": -2,
+        "confirmed_three_rows": true
+      },
+      {
+        "time": "2019000101",
+        "industry": "10",
+        "total": "17",
+        "male": "7",
+        "female": "8",
+        "sha": "d6ea787ccef0a1c4ce45c742af3155e287e190bb2b9ef661cde45fc1a3cd6d94",
+        "at": "2026-12-14T21:36:47.889+09:00",
+        "delta": -2,
+        "confirmed_three_rows": true
+      },
+      {
+        "time": "2020000101",
+        "industry": "10",
+        "total": "24",
+        "male": "9",
+        "female": "13",
+        "sha": "41df109872c02e493ffa9eb1ef04e21685192649954b8f4cb3bb8467daac2982",
+        "at": "2026-12-14T21:36:49.983+09:00",
+        "delta": -2,
+        "confirmed_three_rows": true
+      },
+      {
+        "time": "2019000404",
+        "industry": "78",
+        "total": "26",
+        "male": "2",
+        "female": "22",
+        "sha": "7e41303fc767e91336ff232afc31964c0fb65937f21a27b23bd1fb0e01f6434d",
+        "at": "2026-12-14T21:36:52.108+09:00",
+        "delta": -2,
+        "confirmed_three_rows": true
+      },
+      {
+        "time": "2019000505",
+        "industry": "78",
+        "total": "24",
+        "male": "2",
+        "female": "20",
+        "sha": "1aa48514cbdef983a199fc5aebfc0cf3c196f9a065f9d77569ff758a4be90ff",
+        "at": "2026-12-14T21:36:54.649+09:00",
+        "delta": -2,
+        "confirmed_three_rows": true
+      },
+      {
+        "time": "2019000909",
+        "industry": "78",
+        "total": "27",
+        "male": "2",
+        "female": "23",
+        "sha": "c3d59e08c7721904c5754088c2585cc34f038b8e1a698b9fb013b1684e40332a",
+        "at": "2026-12-14T21:36:57.159+09:00",
+        "delta": -2,
+        "confirmed_three_rows": true
+      },
+      {
+        "time": "2019001111",
+        "industry": "78",
+        "total": "24",
+        "male": "1",
+        "female": "21",
+        "sha": "a615910fd8f3e908720cea7a43efafb9d17f7214b3a66fa532e44ea24e9f8b1c",
+        "at": "2026-12-14T21:36:59.756+09:00",
+        "delta": -2,
+        "confirmed_three_rows": true
+      }
+    ]
+  },
+  "overall": {
+    "original_2017_2024_4_sector_96_month_male_and_female_fetched": 768,
+    "previous_aggregate_rows": 384,
+    "checked_aggregate_triplets": 384,
+    "delta_histogram": {
+      "0": 240,
+      "1": 45,
+      "-1": 92,
+      "-2": 7
+    },
+    "within_one_unit": 377,
+    "absolute_delta_two": 7,
+    "missing": 0,
+    "non_numeric": 0,
+    "direct_seven_cases_requeried": 7
+  },
+  "interpretation": {
+    "type": "documented_aggregate_vs_gender_sum_difference",
+    "risk": "UNRESOLVED_CAUSE",
+    "source_note_caveat": "General rounding or classification-unknown caveat permits non-identical totals in publications, but does not prove the specific seven differences arise from either. A 2-unit discrepancy should not be automatically normalized to a one-unit rounding tolerance.",
+    "do_not_do": [
+      "do not replace published sex total with male+female",
+      "do not treat gap as number of gender-unknown people without exact evidence",
+      "do not recode 2-unit difference as 0",
+      "do not infer COVID-19 causality"
+    ],
+    "follow_up": "Inspect corresponding fixed-edition official sex-by-industry monthly original for the seven coordinates; seek published sex-total/exclusion note or revisions; compare same vintage."
+  },
+  "qa": {
+    "C02_4_source": "HOLD",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "formal_qa_register_modified": false,
+    "new_passes": 0
+  },
+  "parallel_avoidance": {
+    "prior_independent_PDF_display_value_matches": "156/384; no update from this internal consistency check",
+    "pdf_byte_archiving_attempted": false,
+    "engine_issue55_changed": false,
+    "other_research_items_affected": false
+  },
+  "provenance_limitations": [
+    "JPSRE response SHA-256 for each query is not independently preserved upstream HTTP raw byte verification.",
+    "Gender and aggregate are from the same e-Stat table and not an independently observed source.",
+    "No original file has been downloaded, redownloaded, or SHA-verifed in this audit."
+  ]
+}
