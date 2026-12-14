@@ -3103,3 +3103,9 @@ JNA No.98 Table 58 five registered CSV rows matched publisher counts, percentage
 - [監査正本](../data/audits/CHATGPT_C03_1_155_WEEKLY_CSV_SHA_AND_2023_MARCH_PUBLISHER_CROSSWALK_20261214.json)。既存CSV（9,778 B、SHA-256 `a3b5d123716d392485ace57f67f6e4febb970cc9ffebfd43dd246848f259024a`）をGitHubから直接再構成して独立再ハッシュ一致。週次155行、件数累計310/310厳密一致、金額155/155許容精度内（最大0.0000093億円の丸め差）。JPSRE v20所有者索引371件走査、同URL0件、カタログ限定previewは`INVALID_CATALOG_URL`。再取得不要。
 - 厚労省[公式本文](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/kyufukin/pageL07.html)2023-03-31合計決定7,882,642件＝雇調金6,115,937＋緊急安定1,766,705件、金額63,507.44億円＝58,708.74＋4,798.70億円。厚労省2023-09資料629.9万件は**雇調金のみ、かつ別時点**。公式内訳により当初の大差疑義を解消。
 - C03-1のSは**2023-03末累計合計と制度内訳9値のみ限定PASS**、C部分、I未査定、A未許可、旧HOLD不変。全155週の研究採用は未成立、元CSVの5/24~6/5日付疑義も保持。[正式台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)参照。次は独立週次原表の有意標本、2020〜23年度境界、日付訂正、別制度・通常期との接続（用途限定）を検査。XLS修復Issue #52とは独立。
+
+### 2026-12-14T23:56:30.985+09:00／C01-12 FY2024原本取得・独立288原値照合でS限定PASS
+- [本ターン正式監査](../data/audits/CHATGPT_C01_12_FY2024_PREFECTURE_288_SOURCE_S_PASS_20261214.json)。JPSRE v20でe-Stat公式2024年度表4-15-1 XLSX（statInfId 000040366363、fileKind 0、17,494バイト、SHA `71ede59de3b33fb2b5204cec2b81040e6d4a7d9d31917c3ee8f560aa36a0ae86`）を元URLから直接1件取得・所有者原本/来歴保存読戻し検証。取得JST `2026-12-14T23:54:24.057+09:00`。GitHub旧XLSXとSHA一致（版変更なし）。
+- JPSRE隔離XLSX解析は成功、解析SHA `a93b3da831fd912fb9896f494e1dc1fbe95c6753d3f6551eded044292b29a1d6`。シート `小中長欠(4-15-1)`、47県＋全国の行C6:H52、C53:H53計288数値を全数取得。Dot既存監査`data/audits/DOT-AUD-20261211-38_C01_12_2024_PREFECTURE_RESULT.json`の288値・地域キー48件と全一致。Dotは独立文科省PDF照合288/288済みで、保存PDF GitHub blobも一致。今回PDF内容独立再解析はなし。
+- [正式台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)のC01-12 S HOLD→PASSに更新済（2024年度/小中・国公私立合計/全国47都道府県/人数＋千人当たり率の288値限定）。同台帳Sは61 PASS、48 HOLD（直前60/49）。C部分取得、I未査定、A分析未許可、旧七条件HOLDを維持。2024年度全国小学校137,704人・中学校216,266人・小中計353,970人は公表表の原値であり、政策影響の分析結果ではない。
+- 次はS-HOLD残48件のうち保存原本/独立照合済みの別項目を優先。今回の2024年度版を再取得しない。
