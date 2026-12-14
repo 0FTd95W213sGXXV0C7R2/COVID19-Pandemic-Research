@@ -63,5 +63,23 @@
     "management/POLICY.md",
     "data/audits/CHATGPT_X01_5_JPSRE_SAVED_API_PAGE_VS_OWNER_ORIGINAL_INDEX_20261215.json",
     "data/audits/CHATGPT_X01_5_ESTAT_2014_47_OFFICIAL_API_COLLECTION_COMPLETION_20261215.json"
-  ]
+  ],
+  "engineering_followup_20261215": {
+    "recorded_at_jst": "2026-12-15T08:28:46.560+09:00",
+    "jpsre_issue_url": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/61",
+    "issue_number": 61,
+    "inspected_source_branch": "codex/v20-storage-verified-20261214",
+    "source_inspection_not_production_attestation": true,
+    "source_evidence": {
+      "lib/estat-handler.mjs": "handler captures Buffer of original JSON HTTP body via onRaw and records retrievedAtUTC/JST on new fetch; not evidence of a past job's original timestamps",
+      "lib/estat-collector.mjs": "collectEstatData uses onRaw Buffer and passes to persistent collector",
+      "lib/persistent-collector.mjs": "adapter requires putRaw/readRaw; SHA-256 verified on read; existence of contract does not establish X01-5 archived object presence"
+    },
+    "release_status": "NO_CODE_CHANGE_OR_DEPLOYMENT",
+    "historical_original_byte_presence": "UNKNOWN",
+    "acceptance_requirement": "Read original source HTTP bytes by existing statistical job ID and page with owner authorization, exact archived acquisition timestamp, independent full-byte digest; return explicit unavailable when historical bytes missing; never silently refetch",
+    "new_official_downloads": 0,
+    "source_qa_change": "NONE",
+    "aggregate_source_qa": "S-PASS92/S-HOLD17"
+  }
 }
