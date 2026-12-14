@@ -1,0 +1,45 @@
+{
+  "recorded_at_jst": "2026-12-15T00:12:44.031+09:00",
+  "items": [
+    "P01-6",
+    "P01-7"
+  ],
+  "prior": "data/audits/CHATGPT_P01_45_46_SOURCE_INVENTORY_20261215.json",
+  "public_pdf": {
+    "url": "https://www.mlit.go.jp/kikikanri/content/001448893.pdf",
+    "pages": 3,
+    "locator": "p1 lines 4-15",
+    "priority_end_count": 6
+  },
+  "tests": [
+    {
+      "url": "https://www.mlit.go.jp/kikikanri/content/001448893.pdf",
+      "jst": "2026-12-15T00:11:49.206+09:00",
+      "http": 404,
+      "diagnostic_url": "https://www.mlit.go.jp"
+    },
+    {
+      "url": "https://www.mlit.go.jp/kikikanri/content/001416576.pdf",
+      "jst": "2026-12-15T00:12:36.972+09:00",
+      "http": 404,
+      "diagnostic_url": "https://www.mlit.go.jp"
+    },
+    {
+      "url": "https://www.pref.kyoto.jp/kanko/documents/betten3r30611.pdf",
+      "jst": "2026-12-15T00:12:38.239+09:00",
+      "error": "OFFICIAL_HOST_NOT_APPROVED",
+      "networkAttempted": false
+    }
+  ],
+  "capabilities": {
+    "sourceId": "mlit",
+    "download": "CONFIGURED",
+    "permittedFiles": [],
+    "pdfParser": "DISABLED",
+    "runtimeVerified": false,
+    "qualityState": "HOLD"
+  },
+  "root_cause": "unconfirmed; diagnostic URL differs from requested URL",
+  "original_saved": false,
+  "decision": "S HOLD unchanged; escalate URL routing and official host approval; no repeated nonretryable probes"
+}
