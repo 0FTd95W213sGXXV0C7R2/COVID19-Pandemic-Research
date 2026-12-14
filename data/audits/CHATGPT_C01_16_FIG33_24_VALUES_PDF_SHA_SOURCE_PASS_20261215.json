@@ -1,0 +1,81 @@
+{
+  "schema": "bounded_source_qa_v2",
+  "item_id": "C01-16",
+  "recorded_at_jst": "2026-12-15T00:25:02.403+09:00",
+  "branch": "research/acquisition-qa-r142",
+  "source": {
+    "publisher": "文部科学省委託事業・福岡教育大学",
+    "title": "令和4年度文部科学省委託事業 保護者に対する調査の結果を活用した家庭の社会経済的背景（SES）と学力との関係に関する調査研究",
+    "url": "https://www.mext.go.jp/content/20230605-mxt_chousa02-000029720-1-0.pdf",
+    "archived_pdf": "data/raw/research/original-acquisition-20261213/C01-16-20230605-mxt_chousa02-000029720-1-0-239852e6748a.pdf",
+    "archived_git_blob_sha1": "b92c35ae93d0a311213ae448e9840b6d728dc405",
+    "source_acquisition_jst": "2026-12-08T12:33:44.284046+09:00",
+    "acquisition_register": "data/audits/ORIGINAL_SOURCE_BATCH_R144_20261208.json",
+    "source_sha256": "239852e6748a0d159ea3343da7654749ed66e6253978fd1e39285862dc0b900c",
+    "bytes": 1006038,
+    "revision_identification": "2023-06-12 official HTTP Last-Modified noted by R144; PDF version fixed by SHA-256"
+  },
+  "this_turn_binary_independent_test": {
+    "method": "GitHub fetch_file encoding=base64, whitespace-stripped decode to byte array and independently implemented SHA-256",
+    "known_test": "SHA-256('abc') ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "test_result": "PASS",
+    "readback_bytes": 1006038,
+    "recomputed_sha256": "239852e6748a0d159ea3343da7654749ed66e6253978fd1e39285862dc0b900c",
+    "sha_matches_official_acquisition_record": true,
+    "bytes_match": true,
+    "pdf_header": "%PDF-1.7",
+    "pdf_eof": true,
+    "official_source_downloads": 0
+  },
+  "published_coordinate_validation": {
+    "figure": "図3.3",
+    "printed_page": 7,
+    "source_prior_direct_audit": "data/audits/CHATGPT_C01_16_FIGURE3_3_INDEPENDENT_CHECK_20261214.json",
+    "normalized_csv": "data/processed/C01_16_SES_ACHIEVEMENT_MIDDLE_SCHOOL_2013_2017_2021_20261207.csv",
+    "years": [
+      2013,
+      2017,
+      2021
+    ],
+    "school": "中学校",
+    "subjects": [
+      "国語",
+      "数学"
+    ],
+    "ses_levels": [
+      "Highest SES",
+      "Upper middle SES",
+      "Lower middle SES",
+      "Lowest SES"
+    ],
+    "unit": "偏差値",
+    "expected": 24,
+    "previous_direct_pdf_to_csv_matches": 24,
+    "previous_mismatches": 0,
+    "current_fixed_audit_to_csv_reconciliation_matches": 24,
+    "unique_coordinates": 24,
+    "missing_coordinates": 0,
+    "duplicates": 0,
+    "value_mismatches": 0,
+    "verification_note": "Current turn reconciled recorded source-image audit and fixed saved CSV. It did not newly interpret PDF figure image."
+  },
+  "qa_v2": {
+    "source": "PASS_24_FIG33_CELLS_ONLY",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "legacy_seven_conditions": "HOLD_UNCHANGED",
+    "formal_research_adoption": "NOT_ADOPTED"
+  },
+  "limitations": [
+    "24 standardized deviation-score observations in middle-school Japanese/mathematics by four SES groups in 2013,2017,2021 only; not an all-school or all-year SES gap series.",
+    "Cannot infer causal impact of COVID restrictions, income trajectories, grades of individuals, or 2024 values from figure 3.3.",
+    "Figures are associated with an SES constructed from parental education and household income; SES strata cannot be interpreted as income-only quartiles without evidence.",
+    "Earlier JPSRE PDF acquisition failures labeled PDF_ENCRYPTED_UNSUPPORTED do not demonstrate original absence: existing official file found in GitHub. JPSRE v20 PDF parser remains DISABLED.",
+    "Official website not re-downloaded and existing 24 graphical numeric values not re-audited visually; independent original content QA from prior bounded audit is explicitly reused."
+  ],
+  "next_actions": [
+    "Separate research C completeness from bounded S and examine school grade/year/region, SES definition and possible 2024 counterpart.",
+    "Use figure-3.3 24 original values only for bounded descriptive evidence after a named-use I review; no causal analysis authorized."
+  ]
+}
