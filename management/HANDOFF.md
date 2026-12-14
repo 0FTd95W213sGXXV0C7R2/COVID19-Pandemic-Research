@@ -3063,3 +3063,8 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 保存済み2017年1月の原本SHA `722703b1d9fec01584d3183cfb90e1b3ff2052adbc6dc3ab5e2ba6acfe73302c` を再ダウンロードせず検査。JPSRE本番 `dpl_39wr7hygda9xDezj6rXUostAvyui` で原本転送メタデータとOLE/BIFF形式を確認。認証付き読み出しは4,096バイトのチャンクSHA・offsetを返したが、原本ペイロードは当該レスポンスに露出せず、受取側の独立ハッシュ・セル抽出は未実施。
 - `parse_official_excel` は `PARSER_UNAVAILABLE / PARSER_STARTUP_FAILED / LOCAL_LANDLOCK / LAUNCHER_MISSING`（2026-12-14T23:37:03.305+09:00）を再現、非再試行性。JPSRE能力上XLSはUNKNOWN、XLSXはAVAILABLE。関連 [JPSRE Issue #52](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/52) と [Draft PR #53](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/53) の解消待ち。原本破損、版差、原値不一致を意味しない。
 - 数値照合は増分0、288/384（原値一致249・版差39）、未照合96（2017年48・2018年48）。旧七条件HOLD・C部分取得・I未審査・A未許可、既存限定S-PASS据置。原本再取得は不要。 [新規再検証監査](../data/audits/CHATGPT_C02_4_2017_BIFF_LAUNCHER_REVALIDATION_20261214.json)。
+
+### 2026-12-14T23:36+09:00／X01-19 既存WDI元バイト再利用と時系列接合ゲート
+- [Dot公式原本保存監査](../data/audits/DOT-AUD-20261214-180_X01_19_WDI_ORIGINAL_BYTES.json)を再利用し、GDP 5,239 B/CPI 5,554 Bの保存・独立SHA/読戻し済み証拠が存在すると確認。今回GitHubの元JSON2件を取得してblob SHA一致、24+24=48値、重複/欠測0を検査。[追補監査](../data/audits/CHATGPT_X01_19_WDI_ARCHIVE_REUSE_FY_CY_COMPATIBILITY_20261214.json)を作成・読戻し。新規HTTP byte-SHA試験はしていない。
+- 日本FY2017–2024のGDP（4月～翌3月、名目・実質水準・十億円）とWDI CY2017–2024のGDP成長率（1～12月・実質前年比%）を年ラベルだけで結合しない。日本の公式暦年GDP成長率を同版で確保するか、四半期から適切に期間整合する。GDP異版混合は禁止。世界CPIは国別中央値で加重世界インフレと異なる。
+- 再開：正式QA判定者がDotのWDI原本2件の既済受入証拠を評価し、日本CY実質GDP成長率と海外WDIを共通期間・意味・版で揃える。X01-19国内限定S PASS/C PARTIAL/I NOT_ASSESSED/A NOT_AUTHORIZED、旧HOLD、分析停止。項目S増分0。
