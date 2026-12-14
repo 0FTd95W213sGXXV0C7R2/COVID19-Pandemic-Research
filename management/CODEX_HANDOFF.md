@@ -20,3 +20,7 @@
 
 ## 完了報告
 Codexは変更ファイル、コミット、試験結果、配備ID、残課題、記録日時(JST)を本台帳に追記する。未確認事項をPASSとしない。
+
+
+### 2026-12-15 08:57:42 JST／研究原本取得経路の障害（Codex検討用）
+- NCCHD公式PDF、SAGE、PMCはJPSRE許可ホスト外。監査： [NCCHD](../data/audits/CHATGPT_H02_3_NCCHD_REPORT_VERSION_HOST_GATE_20261215.json)、[SAGE/PMC](../data/audits/CHATGPT_A03_14_TABLE2_ALL_PATIENTS_ORIGINAL_GATE_20261215.json)。安全な公式原本取得・所有者認証読戻し経路の検討を依頼候補とする。無条件の許可リスト解除は禁止。実装・配備・Codex実行依頼は未実施。
