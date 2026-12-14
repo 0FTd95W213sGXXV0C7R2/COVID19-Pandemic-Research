@@ -1556,3 +1556,10 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - [監査証拠](../data/audits/CHATGPT_A01_1_GITHUB_ARCHIVED_XLSX_SHA256_INDEPENDENT_READBACK_20261214.json)：消防庁公式救急搬送困難事案の既存GitHub XLSX `data/raw/research/issue20-followup/A01-1.xlsx` を GitHub `fetch_file(encoding=base64)` で実際に読み、デコード済み286,999バイトのSHA-256を独立したJSアルゴリズムで再計算。**bc586c494b32dd83c8d79c1ffd736e828ca208c93a7932667c5a606e1a6a4101** は2026-12-12公式取得時記録に完全一致。ZIP形式の先頭シグネチャも確認。GitHub保存原本の完全性はPASS（公式サイトの現行版が同一バイトであること、内部の統計意味論までは認定しない）。公表原本への再アクセス0件。
 - 既存構造監査（4シート、52消防本部、43,419数値＋1原表空欄、834完全週の印字合計一致）を再利用。JPSRE現所有者索引・原本は未保存のため原本＋来歴認証読戻し `ORIGINAL_UNAVAILABLE` のまま。JPSRE保存障害とGitHubの原本完全性を混同しない。今後、原値独立標本と消防本部参加・週次公表版定義が必要。
 - 正式109項目台帳のA01-1監査証拠・S=HOLD理由を更新・読戻し。全体新S **PASS35/HOLD74**（他の並行変更を保持）、A01-1 **S=HOLD, C=PARTIAL_ACQUISITION, I=NOT_ASSESSED, A=NOT_AUTHORIZED**、旧七条件QAと研究採用の変更なし。新規取得0、分析0。
+
+
+### 2026-12-14T21:56:21.102+09:00／E00-7：厚生労働省全国重症者数・保存原本1,095日、7日平均1,089日の限定S-PASS
+- [独立監査](../data/audits/CHATGPT_E00_7_NATIONAL_1095_GITHUB_ORIGINAL_REHASH_QAV2_20261214.json)：厚労省の旧COVID-19公開CSV `https://covid19.mhlw.go.jp/public/opendata/severe_cases_daily.csv` の既存GitHub保存原本 `data/raw/research/r143/E00-7.csv` を新たに読み戻し、130,329バイトとSHA-256 `9a3947cf629c12461978b1d847e668ef33500c354dc1892bf7727d3d0a9d5a61` を独立JSで再計算し2026-12-08公式200取得時記録と一致。正規化全国日次2020-05-09～2023-05-08の**1,095/1,095原値一致**、7日単純移動平均**1,089/1,089再計算一致**、日付欠損重複0。新規研究効果・因果分析0。
+- 原本には2023-05-09の追加ALL=60があり、固定正規化1095日範囲外。地域47列は先行構造監査で1,096日中**103日で欠測・非数値記号**を含むため、全国ALL一致を地域完全性に拡張しない。先頭2020-05-09以前のICU/人工呼吸器系列と定義同一性を主張しない。
+- JPSRE v20所有者保存SHA索引は最後まで走査して未登録、旧厚労省サブドメイン `covid19.mhlw.go.jp` を公式取得試行時 `OFFICIAL_HOST_NOT_APPROVED` で通信前拒否（2026-12-14 21:55:35.668 JST、原本保存なし）。MHLW許可ホストは `www.mhlw.go.jp` のみ。安全なホスト・URL検証を依頼する[専用JPSRE Issue #56](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/56)を作成。JPSRE owner原本読戻し成功とは扱わない。GitHub既存一次原本SHAと原値全数照合で限定原本SのみPASS認定。
+- 正式109項目QA台帳の**E00-7 S=PASS**（全国既存1095日原値＋1089日平均限定）へ更新し読み戻し。全体新版S **PASS37/HOLD72**（変更前36/73）。**C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED**、従来7条件PASS20/HOLD89と正式研究採用は維持。新たな公式ダウンロード成功0件。
