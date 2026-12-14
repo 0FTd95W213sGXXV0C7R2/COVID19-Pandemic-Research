@@ -1,0 +1,56 @@
+{
+  "id": "DOT179-JPSRE-55",
+  "deployment": {
+    "deploymentId": "dpl_39wr7hygda9xDezj6rXUostAvyui",
+    "commitSha": "70a827d18b6e8451055a0b92e1a44d6da4b5299577236ed9734fdcd808c5034d",
+    "version": "v20"
+  },
+  "researchReadHead": "411849c8c28bb91fd827acca71518bb33214f043",
+  "issue55": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/55",
+  "issue56": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/56",
+  "sources": {
+    "lib/v20-transport.mjs": "26a6f0a315e735f1a4dc2c21bb29c0d460802b2c84120ce04f63d0d1fb7d3b9b",
+    "lib/official-download.mjs": "ad66409b4abcd481627d31acd2822a6f2b42e9583e928a2121f4e69abc5f1afd",
+    "lib/v20-mhlw-weekly-inventory.mjs": "839f1aaf75b8fbdf33c2e137b88feffd61408ba9fc09a2f972d7bcf0c2ba4c8d",
+    "lib/raw-archive.mjs": "e4f3a998a9a060be6b0882ec2ff3a69c801b9b6185df487b2b60ca3d28826e5b",
+    "config/public-statistics-sources.json": "80104023ac051e1f1453a1d8e5cda6bf9c41dbf74f932a2886f7ded9a3e7f287",
+    "test/v20-transport.test.mjs": "82640b1662a4e714f52f09c7a7593733109dc648491cb3e4ca92bfcbbc50e7fc"
+  },
+  "officialPDF": "https://www.stat.go.jp/data/roudou/sokuhou/tsuki/pdf/202202sankou.pdf",
+  "independentPriorHEAD": {
+    "dateJst": "2026-12-14 21:32",
+    "status": 200,
+    "contentType": "application/pdf",
+    "contentLength": 233522,
+    "redirectObserved": false,
+    "sourceNetwork": "Dot cloud; distinct from deployed egress"
+  },
+  "productionObservation": {
+    "timeJst": "2026-12-14T21:29:46.646+09:00",
+    "status": 404,
+    "errorCode": "HTTP_ERROR",
+    "sourceUrl": "https://www.stat.go.jp",
+    "finalUrl": "https://www.stat.go.jp",
+    "originalSaved": false,
+    "source": "reported existing issue; not repeated"
+  },
+  "codeEvidence": {
+    "api/mcp-v20.mjs": "downloadWithRecovery(url) forwards url to downloadOwnedOfficialURL",
+    "lib/v20-owned-official-file.mjs": "94–110: officialURL(input).href, allowOfficialPaths:true",
+    "lib/v20-transport.mjs": "109–114,153–162: origin-only diagnostic. 165–204: requestHttps(url,…). 205–216: explicit redirect validation."
+  },
+  "finding": "A displayed origin is deliberate diagnostic minimization, not the request target. Same public hostname with path verified by direct HEAD and by offline 200/404 stubs; deployed 404 cause remains unverified.",
+  "issue56Finding": "Distinct from #55: both existing official legacy subdomain CSV URLs are rejected by the pinned config before HTTP. Existing GitHub archives should be reused; no permission/scope change.",
+  "status": "INVESTIGATING (network/actual HTTP response not reproduced here); no production retry, code/deployment/config change, official body fetch, or research decision change.",
+  "restart": "Check existing approved read-only edge evidence for request method, request-path match (boolean or fixed route tag), hop count and HTTP status; avoid exposing query or credentials. If unavailable, after safe preview and acceptance gates run a single bounded owner-approved PDF request and verify exact bytes, provenance and read-back. Do not widen host allowlist or treat the public HEAD as production GET.",
+  "jst": "2026-12-14T22:02:51+09:00",
+  "runtime": "v24.24.0",
+  "regression": {
+    "existing": 4,
+    "offlineNew": 5,
+    "passed": 9,
+    "failed": 0,
+    "testCode": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {EventEmitter} from 'node:events';\nimport {Readable} from 'node:stream';\nimport {officialTransport} from '../lib/v20-transport.mjs';\nimport {officialURL} from '../lib/official-download.mjs';\ndelete process.env.JPSRE_V20_CONNECT_PROXY;\nconst url='https://www.stat.go.jp/data/roudou/sokuhou/tsuki/pdf/202202sankou.pdf';\nfunction fixture(sequence) {\n const seen=[];\n const download=officialTransport({resolveHost:async()=>[{address:'8.8.8.8',family:4}],requestHttps:(u,opts,cb)=>{\n   assert.equal(opts.rejectUnauthorized,true);\n   seen.push(u.href);\n   const [status,headers={},body='']=sequence.shift();\n   const req=new EventEmitter();req.end=()=>{\n    const res=Readable.from(body?[Buffer.from(body)]:[]);res.headers=headers;res.statusCode=status;res.complete=true;queueMicrotask(()=>cb(res));\n   };return req;\n },wait:async()=>assert.fail('unexpected retry')});\n return {download,seen};\n}\ntest('stat.go.jp 200: the complete path and harmless query reach the request layer', async()=>{\n const {download,seen}=fixture([[200,{'content-length':'7'},'fixture']]);\n const full=url+'?edition=published';\n const out=await download(full,{allowOfficialPaths:true,maxBytes:16_000_000});\n assert.deepEqual(seen,[full]);assert.equal(out.finalURL,full);assert.equal(out.raw.toString(),'fixture');\n});\ntest('stat.go.jp HTTP 404: sent full path, diagnostic deliberately reports only the origin', async()=>{\n const {download,seen}=fixture([[404]]);\n const full=url+'?edition=published';\n await assert.rejects(download(full,{allowOfficialPaths:true,maxBytes:16_000_000}),e=>{\n  const d=e.officialDiagnostic;\n  assert.equal(d.sourceUrl,'https://www.stat.go.jp');assert.equal(d.finalUrl,d.sourceUrl);assert.equal(d.httpStatus,404);\n  assert.equal(d.failureStage,'HTTP_RESPONSE');assert.equal(d.retryable,false);assert.equal(d.originalSaved,false);\n  assert.equal(JSON.stringify(d).includes('edition'),false);\n  return true;\n });\n assert.deepEqual(seen,[full]);\n});\ntest('same approved host redirect preserves the next full path in requests', async()=>{\n const next='/data/roudou/sokuhou/tsuki/pdf/revised.pdf';\n const {download,seen}=fixture([[302,{location:next}],[200,{'content-length':'1'},'x']]);\n const out=await download(url,{allowOfficialPaths:true,maxBytes:16_000_000});\n assert.deepEqual(seen,[url,'https://www.stat.go.jp'+next]);assert.equal(out.redirectHistory.length,1);\n});\ntest('unapproved host is not followed in redirect', async()=>{\n const {download,seen}=fixture([[302,{location:'https://example.com/fixture.pdf'}]]);\n await assert.rejects(download(url,{allowOfficialPaths:true,maxBytes:16_000_000}),{message:'Unapproved official URL'});\n assert.deepEqual(seen,[url]);\n});\ntest('issue 56 uses an unapproved hostname on the pinned build', ()=>{\n for(const name of ['severe_cases_daily.csv','deaths_cumulative_daily.csv']){\n  assert.throws(()=>officialURL('https://covid19.mhlw.go.jp/public/opendata/'+name),{code:'OFFICIAL_HOST_NOT_APPROVED'});\n }\n});\n",
+    "console": "✔ stat.go.jp 200: the complete path and harmless query reach the request layer (5.545507ms)\n✔ stat.go.jp HTTP 404: sent full path, diagnostic deliberately reports only the origin (2.946043ms)\n✔ same approved host redirect preserves the next full path in requests (0.753429ms)\n✔ unapproved host is not followed in redirect (0.569218ms)\n✔ issue 56 uses an unapproved hostname on the pinned build (0.253837ms)\n✔ rejects internal, special-use, non-IPv4 and mixed DNS responses (1.531836ms)\n✔ MHLW permit is scoped to statistical file URLs (2.068755ms)\n✔ C06 preliminary evidence permit does not open neighbouring PDFs or queries (0.21684ms)\n✔ weekly workbook permit is limited to the listed originals (0.427152ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 105.885171\n"
+  }
+}
