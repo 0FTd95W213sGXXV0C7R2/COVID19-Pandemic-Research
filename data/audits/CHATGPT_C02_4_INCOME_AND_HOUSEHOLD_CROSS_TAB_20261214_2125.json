@@ -1,0 +1,187 @@
+{
+  "schema_version": "C02-4_missing_coordinate_cross_table_v1",
+  "recorded_at_jst": "2026-12-14T21:25:16+09:00",
+  "task": "C02-4: assess whether previously confirmed missing reasons-by-sex quarters reappear under household or income dimensions and document precise residual uncertainty",
+  "scope": "Official e-Stat labor-force detailed quarterly tables 0003024374 (household/relationship) and 0003024372 (annual-income), nationwide, three selected sex/reason/time intersections",
+  "previous_evidence": [
+    "data/audits/CHATGPT_C02_4_THREE_ABSENT_COORDINATES_DIRECT_ESTAT_20261214_2120.json",
+    "data/audits/CHATGPT_C02_4_MISSING_MARKER_PARENT_ADJACENT_20261214_2122.json",
+    "data/audits/CHATGPT_C02_4_CROSS_TABLE_MISSINGNESS_20261214_2122.json (parallel-audit discovered before this write; it covers different age table 0003024373)"
+  ],
+  "sources": [
+    {
+      "publisher": "総務省統計局",
+      "name": "労働力調査 詳細集計",
+      "statsDataId": "0003024374",
+      "tableNo": "2-6-12",
+      "title": "世帯の種類，世帯主との続き柄，休業の理由別休業者数",
+      "url": "https://www.e-stat.go.jp/dbview?sid=0003024374",
+      "updatedDate": "2026-11-10"
+    },
+    {
+      "publisher": "総務省統計局",
+      "name": "労働力調査 詳細集計",
+      "statsDataId": "0003024372",
+      "tableNo": "2-6-10",
+      "title": "仕事からの収入(年間)，休業の理由別休業者数",
+      "url": "https://www.e-stat.go.jp/dbview?sid=0003024372",
+      "updatedDate": "2026-11-10",
+      "metadata_request_jst": "2026-12-14T21:24:53.910+09:00"
+    },
+    {
+      "publisher": "e-Stat",
+      "name": "Archived old-benchmark detailed-result archive, 2017Q4",
+      "url": "https://www.e-stat.go.jp/stat-search/files?cycle=2&data=1&layout=datalist&metadata=1&month=24101200&page=1&result_back=1&tclass1=000001226803&tclass2=000001226806&tclass3val=0&toukei=00200531&toukei_kind=6&tstat=000001226703&year=20170",
+      "archive_published": "2018-02-16",
+      "note": "Historical results index confirmed, but no exact corresponding published literal in original file was inspected. Do not claim this archive explains the missing cells."
+    }
+  ],
+  "direct_jpsre_api_queried": [
+    {
+      "table_id": "0003024374",
+      "dimension_selection": "all household/relationship categories (cat03 omitted), education total cat04=00",
+      "coordinates": [
+        {
+          "key": "2017Q4_male_childbirth",
+          "time": "2017001012",
+          "sex": "1",
+          "reason": "006",
+          "status": 1,
+          "total_number": 0,
+          "request_jst": "2026-12-14T21:24:38.055+09:00",
+          "api_response_sha256": "0e1111ee675f7cbaab5f31b1884dd65fe46b926217dbe2a303615be084598348"
+        },
+        {
+          "key": "2018Q2_male_childbirth",
+          "time": "2018000406",
+          "sex": "1",
+          "reason": "006",
+          "status": 1,
+          "total_number": 0,
+          "request_jst": "2026-12-14T21:24:39.750+09:00",
+          "api_response_sha256": "4e199a721359ce599998aa54a3ef003216a26639bf27ca88751ade169572ea4d"
+        },
+        {
+          "key": "2023Q4_female_economic_slump",
+          "time": "2023001012",
+          "sex": "2",
+          "reason": "003",
+          "status": 1,
+          "total_number": 0,
+          "request_jst": "2026-12-14T21:24:41.452+09:00",
+          "api_response_sha256": "abc67fe7d4c3662f4bb080de27e822091b15f8f2d94939cf5b4bf149e43b929c"
+        }
+      ]
+    },
+    {
+      "table_id": "0003024372",
+      "dimension_selection": "all income and education categories (cat03 and cat04 omitted)",
+      "coordinates": [
+        {
+          "key": "2017Q4_male_childbirth",
+          "time": "2017001012",
+          "sex": "1",
+          "reason": "006",
+          "status": 1,
+          "total_number": 0,
+          "request_jst": "2026-12-14T21:25:01.168+09:00",
+          "api_response_sha256": "462ff03fbf07043955352223cba46324b8eac1eaa7e4ac42da0712cdbbec263f"
+        },
+        {
+          "key": "2018Q2_male_childbirth",
+          "time": "2018000406",
+          "sex": "1",
+          "reason": "006",
+          "status": 1,
+          "total_number": 0,
+          "request_jst": "2026-12-14T21:25:03.223+09:00",
+          "api_response_sha256": "d20ac124743a59d04568e09da0c8a7cb910e60f84ad3a1d01d14ca687d91f3dd"
+        },
+        {
+          "key": "2023Q4_female_economic_slump",
+          "time": "2023001012",
+          "sex": "2",
+          "reason": "003",
+          "status": 1,
+          "total_number": 0,
+          "request_jst": "2026-12-14T21:25:05.347+09:00",
+          "api_response_sha256": "59354803d8bba026ad2ebad34d61ba17b6453dd22982fbdea8cfb9dc43896478d"
+        }
+      ]
+    },
+    {
+      "table_id": "0003024372",
+      "dimension_selection": "income total cat03=00, education total cat04=00",
+      "positive_control_coordinates": [
+        {
+          "key": "2017Q3_male_childbirth",
+          "time": "2017000709",
+          "sex": "1",
+          "reason": "006",
+          "status": 0,
+          "total_number": 1,
+          "value": "1",
+          "unit": "万人",
+          "request_jst": "2026-12-14T21:25:12.000+09:00",
+          "api_response_sha256": "f206158e1c8b15ae4faa69abef314e47fcceab655b1729f008b5a8df7302f628"
+        },
+        {
+          "key": "2018Q3_male_childbirth",
+          "time": "2018000709",
+          "sex": "1",
+          "reason": "006",
+          "status": 0,
+          "total_number": 1,
+          "value": "1",
+          "unit": "万人",
+          "request_jst": "2026-12-14T21:25:13.852+09:00",
+          "api_response_sha256": "be7d5169ad53b0283562a4ab2f699a14c9042496b92bae3fee70b45935855d6b"
+        },
+        {
+          "key": "2023Q3_female_economic_slump",
+          "time": "2023000709",
+          "sex": "2",
+          "reason": "003",
+          "status": 0,
+          "total_number": 1,
+          "value": "1",
+          "unit": "万人",
+          "request_jst": "2026-12-14T21:25:15.667+09:00",
+          "api_response_sha256": "72b0b9b1095d56c7ca1f5bdea083b3e763a61d19139adb6747a548af14cae9af"
+        }
+      ]
+    }
+  ],
+  "results": {
+    "missing_full_category_4374": "3/3 status=1, total=0 even without household selection",
+    "missing_full_category_4372": "3/3 status=1, total=0 even without income/education selection",
+    "matched_positive_controls_4372": "3/3 status=0, total=1; value=1万人 each",
+    "relationship_to_prior": "Previously checked age-table 0003024373 missing for same three intersections in parallel audit. All three official API database tables are different cross-tabs of same survey; not independent respondent samples.",
+    "missing_value_interpretation": "API_STATUS_1_NO_MATCH is not numeric zero, '－', '…', or '***'. Literal cell marker from corresponding archived original statistical table is still unobserved. Therefore omission cause (suppression/no applicable figure/not tabulated/rounding) remains UNKNOWN.",
+    "no_original_immutable_bytes_verified": "Metadata and API response SHA hashes are transport-response hashes and do not constitute source Excel file byte-level SHA verification.",
+    "benchmark_difference": "Detailed database retains as-issued values; 2021-era long-series benchmarks may be retrospectively revised. Do not substitute series."
+  },
+  "qa_decision": {
+    "source": "HOLD",
+    "coverage": "retain prior partial/unresolved status",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "legacy_qa": "HOLD",
+    "pass_count_change": 0,
+    "formal_adoption": false
+  },
+  "work_coordination": {
+    "excluded_parallel_items": [
+      "H01-2",
+      "H01-12",
+      "C02-15",
+      "P01-6",
+      "P01-7",
+      "X01-19"
+    ],
+    "source_file_downloads": 0,
+    "shared_registry_edit": false,
+    "analysis_executed": false
+  },
+  "actual_next_step": "Find literal source markers for three exact cells from archived official 2017Q4, 2018Q2, 2023Q4 result sheets and their publication footnotes. If detailed sheets do not include sex×reason data, explicitly record lack of corresponding matrix rather than assigning a missing symbol. No repeated API search of already confirmed empty combinations."
+}
