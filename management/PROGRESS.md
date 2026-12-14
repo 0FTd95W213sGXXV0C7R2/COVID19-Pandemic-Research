@@ -1605,3 +1605,10 @@ H01-2 COVID: R501 2023–24 1222 coordinates; R502 2020–22 1833 infection clas
 - 追加QAで**2021年48行の研究CSV出典表IDが誤記**（旧`0003448222`→正`0004001644`）と判明。`data/processed/P01_POPULATION_DENOMINATOR_ESTAT_2020_2022_20261208.csv`の表IDのみ修正し読み戻し確認、値・各年日付・地域・他列不変。以前のR165は原値144件のみの一致判定で表IDの一致までは検査していなかった。
 - **P01-20 S-PASS限定**：全国都道府県・年次10月1日総人口の144値に限定。政策指定期間・市区町村・業種・人口曝露割合・遵守はC=`PARTIAL_ACQUISITION`、I=`NOT_ASSESSED`、A=`NOT_AUTHORIZED`。原HTTPバイト独立SHAは未実施でAPIラッパー保存と現行API原値の照合に限定。旧7条件は不変。
 - 新QA台帳：**S-PASS41/109、S-HOLD68/109**。監査：[P01-20 144値と出典ID修正](../data/audits/CHATGPT_P01_20_POPULATION_144_SOURCE_ID_CORRECTION_AND_BOUNDED_QA_20261214.json)／[109項目正式QA](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)。
+
+
+## 2026-12-14T22:18:26.503+09:00 — H03-7：成人歩数2017～2019年297公表セル、限定S-PASS
+
+- 厚生労働省「国民健康・栄養調査」e-Stat表 `0003224464`（公開2021-08-11）、成人20歳以上の公表年齢階級および再掲、男女別、人数・平均歩数・標準偏差、2017/2018/2019の各99セル計**297セル**について、GitHub保存R147公式API応答と現行JPSRE v20の値・座標・単位が**297/297一致**。保存済み別選択系列270/270も同じ297セルに包含、重複件数には加算せず。欠落・重複・非数値0。
+- **S-PASS 42/109、S-HOLD67/109**。限定SのみPASS。C=`PARTIAL_ACQUISITION`、I=`NOT_ASSESSED`、A=`NOT_AUTHORIZED`。パンデミック期間の成人運動量、2020～2021年の調査実施の有無、2022年以降、児童生徒週運動時間112セル・中止記号16セル、他調査との接続を認定しない。公表値の範囲での適合であって生HTTP原本独立バイトハッシュ認証ではない。旧七条件歴史判定維持。
+- 監査：[H03-7全国成人歩数297セル独立監査](../data/audits/CHATGPT_H03_7_NATIONAL_ADULT_STEPS_2017_2019_297_BOUND_S_PASS_20261214.json)、[正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)。
