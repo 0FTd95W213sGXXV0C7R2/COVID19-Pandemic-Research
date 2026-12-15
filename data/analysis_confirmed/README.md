@@ -41,3 +41,6 @@
 - [d_group_fdma_policy_weekly_20261216.csv](d_group_fdma_policy_weekly_20261216.csv)：候補74（P01-6×A01-1）、142（P01-7×A01-1）の週次結合パネル5,408行。52消防本部・47都道府県・104週。
 - [d_group_fdma_policy_weekly_qa_20261216.json](d_group_fdma_policy_weekly_qa_20261216.json)：原本Blob、政策Blob、出典不一致2週、秋田市の欠測1セルと内訳不一致1セルを保存。
 - 正式品質・論文採用はHOLD。消防本部標本を都道府県の全救急搬送件数とみなさない。観測本体observations.csvには未統合であり、別パネルとして保持。
+
+## 救急搬送困難（候補74・142）の修正候補
+2026-12-16T01:30:49.195+09:00（JST）。[固定CSV](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/b7369b52dd6e87cb82216c8630f122b9cdf29644/data/analysis_ready/DOT_A01_1_FDMA_POLICY_WEEKLY_CORRECTED_20261216.csv)は秋田市の3月7日週の原表空欄・3月14日週の1件を修正済み。[照合証拠](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/864e4fac46fa89305b4d9cf43e34a636f0841276/data/audits/DOT-AUD-20261216-218_FDMA_CORRECTED_PANEL_READBACK.json)。既存要約は両週を除外した旧入力版で、修正候補と混用しない。自動実行には未接続、HOLD維持。
