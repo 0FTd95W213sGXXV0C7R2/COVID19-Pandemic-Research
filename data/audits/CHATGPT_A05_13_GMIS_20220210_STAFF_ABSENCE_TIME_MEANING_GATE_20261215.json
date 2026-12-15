@@ -1,0 +1,120 @@
+{
+  "id": "CHATGPT_A05_13_GMIS_20220210_STAFF_ABSENCE_TIME_MEANING_GATE_20261215",
+  "item": "A05-13",
+  "recorded_at_jst": "2026-12-15T10:17:52.173+09:00",
+  "recorded_at_basis": "JPSRE get_service_capabilities checkedAtJST",
+  "purpose": "Resolve whether original G-MIS daily staff-related fields specify on-duty staffing and person-hours, rather than assuming absences are working hours.",
+  "new_primary_original": {
+    "institution": "厚生労働省",
+    "dated": "2022-02-10",
+    "document": "新型コロナウイルス感染症対策に係る人材と医療提供状況に関するG-MIS調査項目の一部変更について（依頼）＋病院向け日次・週次調査入力要領",
+    "municipality_official_archive": "https://www.city.fujisawa.kanagawa.jp/documents/25851/g-mis.pdf",
+    "mhlw_index": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00332.html",
+    "content_page_zero_based": [
+      0,
+      2,
+      10,
+      11
+    ],
+    "observation_date_for_rules": "2022-02-14 onwards; later modifications must be treated as separate versions",
+    "fetched_through": "web-readable archived official ministry document on Fujisawa city site",
+    "file_sha256": "NOT_ACQUIRED",
+    "source_original_downloaded": false
+  },
+  "verified_definitions": [
+    {
+      "field": "COVID-related absent doctors total",
+      "unit": "persons",
+      "definition": "One doctor counted for any missed scheduled duty beginning on observation day, regardless of full-time/part-time, hours, or part-shift absence; day-crossing duty assigned by start day; some local handling variation permitted.",
+      "citations": [
+        "document PDF page 11 (0-based index 10)",
+        "document PDF text sections 人材について"
+      ]
+    },
+    {
+      "field": "COVID-related absent nurses total",
+      "unit": "persons",
+      "definition": "Includes nurses, assistant nurses, midwives, public health nurses; excludes nurse aides. One staff member is counted independent of work hours or employment status even if partial-shift missed. Return mid-shift excluded; crossing-day duty assigned start day. Limited institution-specific variations allowed.",
+      "citations": [
+        "document PDF page 12 (0-based index 11)",
+        "document PDF text sections 人材について"
+      ]
+    },
+    {
+      "field": "outpatient fever-clinic operating hours",
+      "unit": "hours",
+      "definition": "Room operating hours, summed over rooms. Not physicians' or nurses' person-hours; no staff headcount multiplier.",
+      "citations": [
+        "document PDF content 開設時間"
+      ]
+    },
+    {
+      "field": "immediately available beds vs immediately prepared beds",
+      "unit": "beds",
+      "definition": "The definitions explicitly separate pre-arranged 即応病床 from actual 受入可能病床; reporting 'immediate' beds alone cannot demonstrate staff available to run them.",
+      "citations": [
+        "document PDF subsection 即応病床数",
+        "document PDF subsection 新型コロナウイルス感染症患者受入可能病床数"
+      ]
+    }
+  ],
+  "jpsre_attempt": {
+    "version": "v20",
+    "deployment_id": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "url": "https://www.city.fujisawa.kanagawa.jp/documents/25851/g-mis.pdf",
+    "time_jst": "2026-12-15T10:17:28.658+09:00",
+    "operation": "download_official_url",
+    "result": "OFFICIAL_HOST_NOT_APPROVED",
+    "http_status": null,
+    "network_attempted": false,
+    "received_bytes": 0,
+    "original_saved": false,
+    "retryable": false,
+    "interpretation": "Expected security guard; no retry, bypass, or assumption of JPSRE archival success"
+  },
+  "existing_preapproved_evidence": [
+    {
+      "path": "data/audits/CHATGPT_A05_13_2024_WORKFORCE_SOURCE_SCOPE_AND_INTEGRITY_GATE_20261215.json",
+      "finding": "G-MIS 43 public facility snapshots observed publicly: secured, immediate, inpatient; not a staff-hours series"
+    },
+    {
+      "path": "docs/A04_A05_ANALYSIS_INPUT_CONTRACT_AND_QUALITY_GATE_20261202.md",
+      "finding": "43 facility snapshots ending 2024-03-06 vs 171 prefectural weekly ending 2024-03-27, not a same date facility denominator"
+    }
+  ],
+  "conclusion": {
+    "directly_verified": "2022 G-MIS hospital staff absence variables explicitly count persons without weighting by shift duration; clinic room operating hours are not staff-hours.",
+    "scope_limit": "This is 2022 reporting instructions and is not verification that unchanged forms, per-institution staff totals, or public numeric reports existed on 2024-03-27.",
+    "derived_conversion": "PROHIBITED: do not infer actual on-duty staff = nominal staff - absentees, nor person-hours from absentees, nor multiply room operating hours by assumed staff.",
+    "official_nonpublication": "NOT_ESTABLISHED"
+  },
+  "qa_v2": {
+    "S": "HOLD",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "new_global_S_PASS": 0,
+    "reference_global_S_PASS": 92,
+    "reference_global_S_HOLD": 17,
+    "staff_cells_verified": 0,
+    "workhours_cells_verified": 0,
+    "numeric_analysis": 0
+  },
+  "research_scope_gap": [
+    "2024-03-27 facility-level on-duty clinicians",
+    "2024-03-27 facility-level person-hours",
+    "2024-03-27 same-facility operational beds or explicit link to nearest valid snapshot",
+    "Original historic numeric absence dataset public availability"
+  ],
+  "next": [
+    "Obtain an original from a JPSRE-approved official domain or request approved-source support via engineering instead of bypassing whitelist, only if archival research use requires it.",
+    "Seek 2024-03-27 facility-specific actual deployed staffing and shift-hour originals, without converting 2022 absences.",
+    "Keep existing scope-specific staff-on-duty and staff-hours HOLD; no analysis authorization."
+  ],
+  "references": [
+    "https://www.city.fujisawa.kanagawa.jp/documents/25851/g-mis.pdf",
+    "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00332.html",
+    "https://www.mhlw.go.jp/content/001024100.pdf",
+    "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/65"
+  ]
+}
