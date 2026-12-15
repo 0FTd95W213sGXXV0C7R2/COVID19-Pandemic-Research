@@ -1,0 +1,43 @@
+name: Supplement EA population
+on:
+  push:
+    paths:
+      - '.github/workflows/ea-population-supplement.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git fetch origin research/acquisition-qa-r142
+          git show FETCH_HEAD:data/processed/R457_A05_2_47PREF_2017_2024_T10_ORIGINAL_21432.csv > /tmp/pop.csv
+          python3 - <<'PY'
+          import csv, datetime, re, pathlib, hashlib, json
+          p=pathlib.Path('data/analysis_items/A05-2.csv')
+          stamp=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat()
+          with p.open(encoding='utf-8-sig',newline='') as f:
+              old=list(csv.reader(f))
+          assert len(old[0])==16
+          assert len(old)==305, 'Unexpected existing row count; refusing duplicate append'
+          with open('/tmp/pop.csv',encoding='utf-8-sig',newline='') as f:
+              src=list(csv.DictReader(f))
+          assert len(src)==21432
+          rows=[]
+          for r in src:
+              sid=re.search(r'\d{11}',r['source_xlsx']).group()
+              rows.append(['A05-2','年齢階級別人口','その他',r['reference_date'],'年次','都道府県',r['prefecture_code'],r['prefecture']+';性別コード'+r['sex_code']+';年齢コード'+r['age_code']+';総人口',r['raw_published_value'],r['unit'],'','https://www.e-stat.go.jp/stat-search/file-download?statInfId='+sid+'&fileKind=0',r['source_sheet']+'!'+r['source_cell'],'HOLD（行単位QA未確定）',r['statistical_regime']+';千人丸め・日本人人口と区別。',stamp])
+          with p.open('w',encoding='utf-8',newline='') as f:
+              csv.writer(f).writerows(old+rows)
+          with p.open(encoding='utf-8',newline='') as f:
+              assert list(csv.reader(f))==old+rows
+          pathlib.Path('data/analysis_items/A05-2_supplement_audit.json').write_text(json.dumps(dict(recorded_at_jst=stamp,added=len(rows),total=len(old)+len(rows)-1,sha256=hashlib.sha256(p.read_bytes()).hexdigest()),ensure_ascii=False))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/analysis_items/A05-2.csv data/analysis_items/A05-2_supplement_audit.json
+          git commit -m "Supplement 21432 population cells"
+          git pull --rebase origin main
+          git push origin HEAD:main
