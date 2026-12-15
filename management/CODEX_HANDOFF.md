@@ -38,3 +38,10 @@ Codexは変更ファイル、コミット、試験結果、配備ID、残課題�
 ### 2026-12-15T09:03:35.673+09:00／JPSRE Issue #63：保存・復旧台帳障害（重複実行なし）
 - [Issue #63](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63) と [PROBLEMS.md](PROBLEMS.md) の既報 `RECOVERY_LEDGER_UNAVAILABLE → ORIGINAL_MISSING` を参照。HTTP成功は原本保存成功ではない。復旧試行は既に1回で非再試行。担当の実装・実行開始は未確認。
 - Codex側の受入候補：同一の保存障害を隔離環境で検証し、所有者認証済み・実バイトが残る場合のみ修復。欠落・他所有者・ストレージ一時障害を区別し、SHAや再取得から歴史原本を作り直さない。現件は本番再取得せず、配備・権限変更なし。研究作業は影響のない原典監査を継続。
+
+
+### 2026-12-15T09:11:46.769+09:00／H01-2 2020年公式CSV CP932解析の本番制限（Codex確認候補・研究QAは迂回解消）
+- JPSRE v20 `download_official_file` でe-Statの2020年保管統計表・死亡第8表 `statInfId=000032119489` を所有者原本領域へ保存・SHA/来歴読み戻し済み（2026-12-15T09:00:05.497+09:00、307,199B、SHA-256 `3088e828ee8162e5ae399a2f09b3e911e2cb54c55a51f7396e7615bb59f813b1`）。`inspect_official_file` は `cp932`・8,213行・14列と診断。
+- `parse_official_csv({originalSha256:"3088e828ee8162e5ae399a2f09b3e911e2cb54c55a51f7396e7615bb59f813b1",encoding:"utf-8",delimiter:","})` は `PARTITION_PARSER_REJECTED/INVALID_ENCODING`（正常な拒否）。同じ原本を`encoding:"cp932"`とした解析は`ARCHIVE_DEADLINE_EXCEEDED`で拒否（原因未確認、タイムアウト/制限か不具合かは未分類）。復旧・再取得の繰り返しはしていない。
+- 研究側は保存済みオリジナルを認証チャンク2件で組み立てGitHubへ移し、Python stdlib `csv.reader(... encoding="cp932")`で独立検証した。原本SHA一致、[611原文セル](../data/audits/CHATGPT_H01_2_2020_OFFICIAL_CSV_611_CELL_ORIGINAL_QA_20261215.json)＋[39原文セル・13地域集計](../data/audits/CHATGPT_H01_2_2020_OFFICIAL_CSV_39_NONPREF_MONTHLY_GEO_QA_20261215.json)が合格。**研究上の取得・独立照合は完了しているため、同一原本の再取得は不要**。
+- 実装修正はCodex担当。隔離テストで正常なCP932 307KB/8213レコードで完遂するか、時間上限の適切な分割/再開/失敗分類を確認し、所有者分離・原本バイトSHA・無料枠と回帰を維持する。本番配備・JPSRE修正・正式109項目認定は今回実施していない。
