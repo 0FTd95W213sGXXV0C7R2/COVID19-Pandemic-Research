@@ -120,7 +120,7 @@ def main():
         "month_reconciliation":monthly,
         "months_and_year_reconciled":sum(bool(x["national_equals_47pref_plus_foreign_unknown"]) for x in monthly),
         "unallocated_death":1,
-        "unallocated_month":"2020-07",
+        "unallocated_month":"2020-08",
         "unallocated_source_code":"52000",
         "source_note_dash":"計数のない場合",
         "source_dash_never_overwritten":True,
@@ -146,6 +146,7 @@ def main():
            len(comparisons)==39 and all(x["literal_equal"] for x in comparisons) and
            len(supplementary)==21 and
            len(monthly)==13 and all(x["national_equals_47pref_plus_foreign_unknown"] for x in monthly) and
+           next(x for x in monthly if x["period_code"]=="00180")["label"]=="8月" and
            next(x for x in monthly if x["period_code"]=="00180")["unknown_literal"]=="1" and
            all(x["unknown_literal"]=="-" for x in monthly if x["period_code"] not in ("00100","00180")) and
            monthly[0]["national_literal"]=="3466" and
