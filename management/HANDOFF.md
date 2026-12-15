@@ -4216,3 +4216,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T11:05:20.772+09:00／C03-13 非Codex原本検証
 - [通常Actions](../.github/workflows/c03-13-miniren-source-check.yml) run 49443776419。原本一時取得・二方式SHA照合、公開転載なし。Codex使用0、S-HOLD維持。
+
+
+### 2026-12-15T11:06:56.785+09:00／C03-13 非Codex公式原本取得成功
+- [取得監査](../data/audits/CHATGPT_C03_13_MINIREN_ACTIONS_BYTES_20261215.json) Actions 49443776419 completed/success、HTTP200、905352B、Python/sha256sum一致 f1d8e102e49b8de2fb30ecc0dcb695a591af769fc4809723c374f8006dfe2bfc。原本は一時保存のみ、公開再配布許可未確認、永続原本と遠隔独立読戻し未達。S-HOLD維持、Codex0、JPSRE再取得0。
