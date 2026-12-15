@@ -13,7 +13,10 @@ for entry in audit["workbook_path_probe"]["results"]:
     assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest() == sha
     wb = load_workbook(io.BytesIO(raw), read_only=True, data_only=True, keep_links=False)
     notes = [[str(v) for v in row if v is not None] for row in wb["Notes"].iter_rows(max_row=40,max_col=20,values_only=True)]
-    files.append({"notes":notes,"blob":sha,"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"sheets":wb.sheetnames})
+    header_sheet=wb["All ages"]
+    header_sheet.reset_dimensions()
+    headers=[[str(v) for v in row if v is not None] for row in header_sheet.iter_rows(max_row=12,max_col=15,values_only=True)]
+    files.append({"headers":headers,"notes":notes,"blob":sha,"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"sheets":wb.sheetnames})
     for target in targets:
         year, metric, sex, age = target["key"].split("|")
         if int(year)!=entry["y"] or metric.lower()!=entry["m"]: continue
