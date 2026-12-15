@@ -1500,3 +1500,8 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 - [修正コミット](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/commit/a712f651e7a0792e7a705d3f94817de3b4259f87)／[実行証拠](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/642083e9954b75bdeb5c0671d78c33fc1b5c773d/data/audits/DOT-AUD-20261216-219_FDMA_ATOMIC_INPUT_RELEASE.json)。5,408行の修正CSV、対応QA、週フラグ検証、利用案内を非強制の1コミットで同時反映し、4ファイルの内容を読戻し一致。前回原典10,816セルの照合を再利用、新規原典照合0。
 - ローカル回帰6/6。3月7日週は51有値・空欄1として比較から除外。3月14日週は52有値・3,764。旧CSVと新版QAの混用、不正な週計を拒否。74/142は記述用のみ。追加契約・CI再実行・研究採否変更なし。
 - 保存済み要約は旧入力版であり、内容を上書きしていない。次の承認済み実行で新入力SHA・要約・比較の範囲を確認し、研究側確認まで解消確定しない。消防本部の直接曝露として読まないこと、HOLD維持。
+
+### 2026-12-16T02:31:24.904+09:00／DOT-AUD-20261216-220・DOT219追補：FDMA訂正後の記述出力を保存（READY_FOR_VALIDATION）
+- [固定実行監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/cb9b23df0a144bc7f1d35133f24b141049f3297a/data/audits/DOT-AUD-20261216-220_FDMA_CORRECTED_DESCRIPTIVE_OUTPUTS.json)／[訂正後要約](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/00140eca43414e231347f96b7e1c6012140cb9ea/data/analysis_results/methodology_v12_fdma/summary.json)。既存記述集計を訂正済み入力からローカルで再生し、コード・案内・5出力を同じ非強制コミットで保存。7/7ファイルの内容一致、週次131行、消防本部別104行、出力の入力SHA2件も一致。新規原典照合0（DOT217の10,816セルを継承）。
+- 3月7日週は空欄1で比較不可、3月14日週は52本部・3,764件。候補142のみ記述集計対象2,600→2,652行、候補74不変。週次表はこの2週以外の既存値不変。不完全週と原表不一致を別フラグに分離。旧版はGit履歴に保持。
+- Actions再実行、推論・因果評価、HOLD解除、採否変更なし。研究側の利用確認を待つ。同じ入力の再実行・再照合は不要。次の自然実行では出力の入力SHAを確認。
