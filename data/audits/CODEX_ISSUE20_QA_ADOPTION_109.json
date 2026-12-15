@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-15T08:06:09.660+09:00",
+  "recorded_at_jst": "2026-12-15T10:34:28.665+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -13643,27 +13643,31 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "reviewed_at_jst": "2026-12-15T10:34:28.665+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（指標範囲限定）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "Mori et al. (2026) BMC Medical Ethics 27:93: retrospective 2025 responses from 27/50 designated Advanced Critical Care and Emergency Centers concerning 2020–2023 allocation of ECMO and mechanical ventilation; only the original publisher PDF's published descriptive counts and rates.",
+          "reason": "Unmodified publisher 12-page PDF archived with source URL and received JST; 1,538,885 original bytes SHA-256 independently recomputed from GitHub's full base64 readback and equal to acquisition digest a29d669c27cb655ac8a1c240fee27783b1c505f607031e0f7bfe0a44ebfb8727. Direct primary tables/denominators and 14 ratios checked; all match. Direct citations qualify bounded S-PASS under QA STANDARD §8; not the full 109-item research scope.",
+          "source_url": "https://link.springer.com/content/pdf/10.1186/s12910-026-01442-2.pdf",
+          "source_sha256": "a29d669c27cb655ac8a1c240fee27783b1c505f607031e0f7bfe0a44ebfb8727",
           "evidence_refs": [
-            "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
-            "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+            "data/audits/CHATGPT_B03_10_MORI2026_27_OF_50_BOUNDED_SOURCE_S_PASS_20261215.json",
+            "data/raw/research/b03-10/mori_2026_bmc_medical_ethics_27_93_original.pdf",
+            "data/audits/CODEX_B03_10_MORI2026_PUBLISHER_ORIGINAL_SOURCE_QA_20261215.json",
+            "data/audits/CHATGPT_B03_10_MORI2026_PUBLISHER_2020_2023_DECISION_SUPPORT_SCOPE_GATE_20261215.json"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "部分取得（指標範囲限定）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "対象期間を回顧した回答調査。ガイドラインの実施を示す観察単位・施設分母・回答選択の限界が残る。"
+          "scope": "27/50 ACCECs responding in Feb–Mar 2025, physician-recalled 2020–May 2023 ECMO/MV allocation, no prefecture identifiers; 23 centers did not respond and other hospital types are out of frame.",
+          "reason": "Published descriptive source is valid for responding ACCEC physicians; it neither establishes guideline content/actual application independently nor measures all Japanese hospitals, regions or implementation during 2020-2023. Remaining study scope and possible other primary sources are not complete.",
+          "study_scope_gap": "All other hospital types, 23 nonrespondent ACCEC, geographic breakdown, contemporaneous real-world decision logs and formal guideline adoption/implementation validity remain unmeasured; 2025 recall and potential selection bias."
         },
         "integration": {
           "status": "NOT_ASSESSED",
           "named_use": null,
-          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+          "reason": "No named user-approved dataset join or causal inference; survey is retrospective and response-selected."
         },
         "analysis": {
           "status": "NOT_AUTHORIZED"
@@ -13675,7 +13679,24 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 2,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "research_scope_gap": "All other hospital types, 23 nonrespondent ACCEC, geographic breakdown, contemporaneous real-world decision logs and formal guideline adoption/implementation validity remain unmeasured; 2025 recall and potential selection bias.",
+        "source_versions": [
+          {
+            "publisher": "BMC Medical Ethics / Springer Nature",
+            "article": "Mori et al., 2026 27:93",
+            "doi": "10.1186/s12910-026-01442-2",
+            "release": "2026-04-01",
+            "version_of_record": "2026-05-12",
+            "sha256": "a29d669c27cb655ac8a1c240fee27783b1c505f607031e0f7bfe0a44ebfb8727"
+          }
+        ],
+        "evidence_refs": [
+          "data/audits/CHATGPT_B03_10_MORI2026_27_OF_50_BOUNDED_SOURCE_S_PASS_20261215.json",
+          "data/raw/research/b03-10/mori_2026_bmc_medical_ethics_27_93_original.pdf",
+          "data/audits/CODEX_B03_10_MORI2026_PUBLISHER_ORIGINAL_SOURCE_QA_20261215.json",
+          "data/audits/CHATGPT_B03_10_MORI2026_PUBLISHER_2020_2023_DECISION_SUPPORT_SCOPE_GATE_20261215.json"
+        ]
       }
     },
     {
@@ -23586,7 +23607,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 92,
+    "reviewed_source_PASS_count": 93,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -23594,9 +23615,9 @@
       "HOLD": 89
     },
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
-    "latest_review_at_jst": "2026-12-15T08:06:09.660+09:00",
+    "latest_review_at_jst": "2026-12-15T10:34:28.665+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 17,
+    "reviewed_source_HOLD_count": 16,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23611,7 +23632,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_X01_1_2020_48_GEOCODE_API_CROSSSOURCE_BOUNDED_S_PASS_20261215.json",
+    "latest_decision_audit": "data/audits/CHATGPT_B03_10_MORI2026_27_OF_50_BOUNDED_SOURCE_S_PASS_20261215.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -23636,18 +23657,19 @@
       "P03-13",
       "B02-1",
       "B02-6",
-      "X01-1"
+      "X01-1",
+      "B03-10"
     ],
-    "latest_decision_type": "X01_1_2020_OFFICIAL_48_GEOGRAPHIC_CODES_BOUNDED_S_PASS",
+    "latest_decision_type": "B03_10_MORI2026_27_OF_50_BOUNDED_PRIMARY_SOURCE_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-15T08:06:09.660+09:00",
+      "at_jst": "2026-12-15T10:34:28.665+09:00",
       "items": [
-        "X01-1"
+        "B03-10"
       ],
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_X01_1_2020_48_GEOCODE_API_CROSSSOURCE_BOUNDED_S_PASS_20261215.json",
-      "s_pass": 92,
-      "s_hold": 17
+      "audit": "data/audits/CHATGPT_B03_10_MORI2026_27_OF_50_BOUNDED_SOURCE_S_PASS_20261215.json",
+      "s_pass": 93,
+      "s_hold": 16
     },
     "latest_bounded_source_acceptance": {
       "item": "C02-15",
@@ -23658,9 +23680,22 @@
       "legacy_unchanged": true
     },
     "source_status_counts": {
-      "PASS": 92,
-      "HOLD": 17
+      "PASS": 93,
+      "HOLD": 16
     },
     "codex_20261215_latest_batch": "data/audits/CODEX_QA_20261215_BATCH.json"
+  },
+  "b03_10_20261215_bounded_evidence": {
+    "at_jst": "2026-12-15T10:34:28.665+09:00",
+    "audit": "data/audits/CHATGPT_B03_10_MORI2026_27_OF_50_BOUNDED_SOURCE_S_PASS_20261215.json",
+    "source_pdf": "data/raw/research/b03-10/mori_2026_bmc_medical_ethics_27_93_original.pdf",
+    "sha256": "a29d669c27cb655ac8a1c240fee27783b1c505f607031e0f7bfe0a44ebfb8727",
+    "source_status": "PASS",
+    "coverage_status": "PARTIAL_ACQUISITION",
+    "integration_status": "NOT_ASSESSED",
+    "analysis_status": "NOT_AUTHORIZED",
+    "legacy_item_qa": "HOLD",
+    "global_s_pass": 93,
+    "global_s_hold": 16
   }
 }
