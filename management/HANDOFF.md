@@ -3841,3 +3841,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - JPSRE v20で第8表 `0003412007` と人口動態総覧 `0003411562` を比較（2026-12-15T09:24:28.697+09:00）。調査名・機関・統計コード・期間は一致、地域・時点分類コード変更0だが、プラグイン判定**`statisticalEquivalence=unconfirmed`／`qualityState=HOLD`**。地域コード共通性だけで住所地区分・日本人対象の同一性を認定しない。
 - JPSREの公式ファイル検索は応答展開制限で途中停止（完全探索ではない）、別キーワードのgetDataCatalogは該当0（検索条件限定）。**対象第8表固有の直接集計規則は依然未確認**。既存650/650死亡原値・47/47分母を再照合せず、H01-2 **I=HOLD_FOR_NAMED_USE、C=PARTIAL_ACQUISITION、A=NOT_AUTHORIZED**。109項目S-PASS92/HOLD17維持、新規S/I-PASS0、死亡率計算・分析0、原本再取得0、コード改修・配備0。
 - 次回は2020年集計事項新旧対照表の正式採用版・第8表に直接対応する表章規則・集計実施要領を確認し、個別出典と保存原本状態を記録して用途限定Iを再審査。JPSRE [Issue #63](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63)は別管理・未解決。
+
+
+### 2026-12-15 09:25:37 JST A05-13 重点照合
+[監査](../data/audits/CHATGPT_A05_13_BED_TOTAL_KEY_CHECK_20261215.json)：地域コード47/47、公式合計F56/G56の2/2一致。独立原セル照合とは別。S-HOLD維持、再取得・分析なし。
