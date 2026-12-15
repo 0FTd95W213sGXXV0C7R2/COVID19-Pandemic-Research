@@ -1,0 +1,126 @@
+{
+  "id": "CHATGPT_A05_13_BED_ONLY_171_SOURCE_RECONCILIATION_20261215",
+  "recorded_at_jst": "2026-12-15T16:03:05+09:00",
+  "timestamp_basis": "Local JST clock observed immediately before audit construction",
+  "item": "A05-13",
+  "branch": "research/acquisition-qa-r142",
+  "policy": "Beds only first; staffing headcounts/hours deferred; do not equate beds to actual staffed capacity",
+  "method": "Reconciled three saved source registries for all 171 dated original workbooks; independently recomputed complete original-binary SHA-256 for the latest 26 originals, across 3 saved batches; no independent source bed-cell audit on the other 25 in this turn",
+  "source_paths": {
+    "manifest": "data/metadata/mhlw/weekly_inpatient_survey_manifest.json",
+    "structure_audit": "data/audits/mhlw/weekly_inpatient_survey_audit.json",
+    "source_cell_audit": "data/metadata/a04/source_cell_verification_audit.json",
+    "binary_rehash_batches": [
+      "data/audits/CHATGPT_A05_13_BED_26_HASH_BATCH1_20261215.json",
+      "data/audits/CHATGPT_A05_13_BED_26_HASH_BATCH2_20261215.json",
+      "data/audits/CHATGPT_A05_13_BED_26_HASH_BATCH3_20261215.json"
+    ]
+  },
+  "source_registry_blob_shas": [
+    {
+      "path": "data/metadata/mhlw/weekly_inpatient_survey_manifest.json",
+      "sha1": "2eff0c288792f4412ce94041983f9ca914784228"
+    },
+    {
+      "path": "data/audits/mhlw/weekly_inpatient_survey_audit.json",
+      "sha1": "bdaf1eb214f2763cf0b95ec358a095b7e38b7412"
+    },
+    {
+      "path": "data/metadata/a04/source_cell_verification_audit.json",
+      "sha1": "16b7dbc5a258fe7e127a44806469dcc2848d1577"
+    },
+    {
+      "path": "data/audits/CHATGPT_A05_13_BED_26_HASH_BATCH1_20261215.json",
+      "sha1": "7c77757d70e87e60ba68d4ac4f2086e871ca737f"
+    },
+    {
+      "path": "data/audits/CHATGPT_A05_13_BED_26_HASH_BATCH2_20261215.json",
+      "sha1": "1477f545160c811cd3230fecbb68399c2e9b72d0"
+    },
+    {
+      "path": "data/audits/CHATGPT_A05_13_BED_26_HASH_BATCH3_20261215.json",
+      "sha1": "e2cb85251d7f5559d0c9274f67be66895852aee3"
+    }
+  ],
+  "inventory": {
+    "original_workbooks": 171,
+    "first": "2020-12-23",
+    "last": "2024-03-27",
+    "prefectures_per_workbook": 47,
+    "total_prefecture_rows": 8037,
+    "schema_variant_count": 9,
+    "schema_counts": {
+      "6745ac0f25": 2,
+      "5ff08f9bbd": 10,
+      "f3472b74b1": 1,
+      "9bf2552d51": 10,
+      "72624e14af": 29,
+      "534cb4f6b8": 40,
+      "ac15de1f12": 32,
+      "910a6b6ca1": 21,
+      "5cf78895c1": 26
+    },
+    "unique_dates": {
+      "manifest": 171,
+      "structure_audit": 171,
+      "source_audit": 171
+    },
+    "triple_manifest_source_sha_and_path_matches": 171,
+    "registry_mismatches": []
+  },
+  "latest_cohort": {
+    "first": "2023-10-04",
+    "last": "2024-03-27",
+    "workbooks": 26,
+    "single_schema": "5cf78895c1",
+    "full_binary_sha_and_byte_rehash_pass": 26,
+    "full_binary_sha_and_byte_rehash_failures": 0,
+    "rehashed_dates": [
+      "2023-10-04",
+      "2023-10-11",
+      "2023-10-18",
+      "2023-10-25",
+      "2023-11-01",
+      "2023-11-08",
+      "2023-11-15",
+      "2023-11-22",
+      "2023-11-29",
+      "2023-12-06",
+      "2023-12-13",
+      "2023-12-20",
+      "2023-12-27",
+      "2024-01-03",
+      "2024-01-10",
+      "2024-01-17",
+      "2024-01-24",
+      "2024-01-31",
+      "2024-02-02",
+      "2024-02-14",
+      "2024-02-21",
+      "2024-02-28",
+      "2024-03-06",
+      "2024-03-13",
+      "2024-03-20",
+      "2024-03-27"
+    ],
+    "candidate_six_bed_cells": 7332,
+    "already_scoped_S_PASS_cells": 282,
+    "remaining_cells_for_per_date_independent_bed_source_QA": 7050
+  },
+  "qa_v2": {
+    "source": "PASS for 2024-03-27 fixed original 6 bed columns only; 25 other source bed-coordinate sets awaiting independent verification",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "new_formal_global_source_pass_increment": 0
+  },
+  "risks": [
+    "Nine schema variants; no automatic longitudinal merger or use of same-name columns across eras",
+    "2024-02-02 archive label versus 2024-02-07 linked PDF title discrepancy remains unresolved",
+    "Non-numeric dash values and true numeric zero must remain separate",
+    "October/December 2023 report revisions and affected dates need version flags",
+    "Original batch completion JST does not identify each file's individual HTTP acquisition time",
+    "Verified source file bytes do not establish true staffed/operational capacity"
+  ],
+  "analysis_performed": false
+}
