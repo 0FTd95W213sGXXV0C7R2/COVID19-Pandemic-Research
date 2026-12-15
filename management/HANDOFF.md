@@ -4032,3 +4032,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 10:11:02 JST — H01-3 Farrington source
 [Audit](../data/audits/H01-3_FARRINGTON_SOURCE_GATE_20261215.json): primary research dashboard weekly Japan/47 prefectures, 2017–2025 Dec all cause. CSV acquisition gate recorded; original coordinates not verified. S-HOLD, C partial, no analysis.
+
+### 2026-12-15 10:10 JST／A05-13：2024-03-27看護職員欠勤公表の限定探索
+- [監査](../data/audits/CHATGPT_A05_13_20240327_NURSE_ABSENCE_PUBLICATION_DISCOVERY_GATE_20261215.json)。前回原本の2022-12-14通知は2022-11-30から県別重点医療機関の看護職員欠勤者数を水曜時点で公表する方針を示した。一方2023-09-28改訂通知は入力継続の制度根拠であり2024-03-27の同日公表値の直接証拠ではない。
+- 新規に国立保健医療科学院[H-CRISISの2024-02-02 G-MISアーカイブ記事](https://h-crisis.niph.go.jp/archives/393776/)を検索結果から発見。ただしページ本文の直接取得は失敗し、案内された2022年通知を超える**2024-03-27の数値原本は未確認**。厚労省[G-MIS現行案内](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00130.html)でも当該日付の欠勤数表は確認できず。公式非公表・系列終了の確定根拠とはしない。
+- JPSRE v20: e-Stat統計表/ファイルカタログに対して「看護職員 欠勤」「重点医療機関 看護職員」「新型コロナ 看護職員」各2経路、6検索結果いずれも0件（最終検索JST 2026-12-15T10:10:30.679+09:00）。**検索語0件は存在否定ではない**。2023年9月通知の再検証は引き続き `FILE_VERIFICATION_UNAVAILABLE`、再取得なし。
+- 2024-03-27の都道府県COVID病床公表、2024-03-06の施設別病床公表、看護職員欠勤（都道府県別）を区別する。欠勤者数は施設別実働数・勤務人時の直接観測値ではない。
+- **A05-13 S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED**。既知109項目S-PASS92/HOLD17据え置き、新規昇格・分析0。次は正確な週次数値アーカイブURLが見つかる場合のみ対象日を直接確認。実働者数・人時の同一日・同施設一次原本探索が本筋。
