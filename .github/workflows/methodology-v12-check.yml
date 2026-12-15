@@ -14,7 +14,7 @@ on:
       - .github/workflows/methodology-v12-check.yml
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -25,6 +25,7 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             scripts
+            figures
             management
             data/analysis_confirmed
             data/analysis_items
@@ -49,3 +50,17 @@ jobs:
             data/analysis_results/methodology_v12_replay/
             data/analysis_results/methodology_v12_confirmed/
             figures/approved_generated/
+      - name: Save exploratory previews to selected_results
+        if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+        run: |
+          mkdir -p figures/selected_results/render_test
+          cp data/analysis_results/methodology_v12_confirmed/render_test/candidate_* figures/selected_results/render_test/
+          python -c 'from pathlib import Path; from datetime import datetime,timezone,timedelta; p=Path("figures/selected_results/render_test"); (p/"README.md").write_text("# 探索的試験描画（HOLD）\n\n更新日時（JST）: "+datetime.now(timezone(timedelta(hours=9))).isoformat()+"\n\n論文採用未承認。\n\n"+"\n\n".join("!["+f.stem+"]("+f.name+")" for f in sorted(p.glob("candidate_*.png"))),encoding="utf-8")'
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add figures/selected_results/render_test
+          if ! git diff --cached --quiet; then
+            git commit -m "Save exploratory figure previews [skip ci]"
+            git pull --rebase origin research/acquisition-qa-r142
+            git push origin HEAD:research/acquisition-qa-r142
+          fi
