@@ -1,0 +1,23 @@
+{
+  "source": "data/analysis_ready/CROSS_DOMAIN_PREFECTURE_MONTH_MASTER_CANDIDATE_20261215.csv",
+  "source_quality": "HOLD",
+  "period": [
+    "2020-01",
+    "2022-12"
+  ],
+  "source_rows": 1692,
+  "complete_outcome_rows": 1457,
+  "prefectures": 47,
+  "models": 4,
+  "recorded_outcome": "monthly net change in cumulative death count per 100,000 as supplied in source; not independently validated as monthly incident deaths",
+  "method": "Two-way fixed-effects OLS with prefecture and month indicators; standard errors clustered by prefecture; contemporaneous and one-month lagged emergency-declaration share; lower/upper policy-duration bounds reported separately.",
+  "limitations": [
+    "Source master marked HOLD; results exploratory only.",
+    "235 region-month outcome cells are missing; balanced complete-case panel has 31 months per prefecture.",
+    "The outcome definition requires validation against original mortality source before substantive interpretation.",
+    "Policy duration lower/upper bounds encode interval uncertainty and are estimated separately, not averaged.",
+    "Time-varying confounders and policy endogeneity are not controlled; association is not causation.",
+    "Only 47 prefecture clusters; cluster-robust inference should be treated cautiously.",
+    "The 2022-09-26 change concerns case notification scope; no case-count series is used here."
+  ]
+}
