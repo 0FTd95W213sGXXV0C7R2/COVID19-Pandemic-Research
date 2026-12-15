@@ -118,6 +118,25 @@ def main():
                       "status": "EXPLORATORY_HOLD", "adoption": "HOLD"}
                 rr.update(fit_model(sub, adjusted))
                 models.append(rr)
+    # M02 difference sensitivity on native consecutive months. Always compute
+    # differences before alignment and never interpolate or mix reporting regimes.
+    for cid, (xid, yid, _) in CANDIDATES.items():
+        d = source[source.candidate_id == cid].sort_values("month").copy()
+        if cid == "430":
+            d = d[d.month < LIMIT].copy()
+        transformed = d.copy()
+        transformed[["x_value", "y_value"]] = transformed[["x_value", "y_value"]].diff()
+        transformed = transformed.iloc[1:].copy()
+        if len(transformed) < 25:
+            raise ValueError("Too few complete monthly changes")
+        for adjusted in (False, True):
+            window = "first_difference_pre_break" if cid == "430" else "first_difference_full"
+            rr = {"candidate_id": cid, "x_id": xid, "y_id": yid,
+                  "window": window, "model": "DIFFERENCE_HAC_trend_month_fe" if adjusted else "DIFFERENCE_HAC",
+                  "start": transformed.month.min(), "end": transformed.month.max(),
+                  "status": "EXPLORATORY_HOLD", "adoption": "HOLD"}
+            rr.update(fit_model(transformed, adjusted))
+            models.append(rr)
     out = pd.DataFrame(models)
     for (_window, _model), idx in out.groupby(["window", "model"]).groups.items():
         out.loc[idx, "q_posthoc"] = multipletests(out.loc[idx, "p_hac"].to_numpy(),
@@ -135,12 +154,14 @@ def main():
     summary = {"recorded_at_jst": datetime.now(JST).isoformat(),
                "candidate_ids": list(CANDIDATES),
                "joined_rows": len(source), "model_rows": len(out),
+               "difference_models": int(out.model.str.startswith("DIFFERENCE_").sum()),
                "audit": audit,
                "input_sha256": {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
                                 for p in (CONFIRMED, QA, OBS)},
                "quality": "EXPLORATORY_HOLD", "formal_adoption": "NONE",
                "warnings": [
                    "Sales are nominal, not inflation-adjusted or per-store normalized.",
+                   "First differences compare month-to-month changes on actual contiguous months; not preregistered.",
                    "Candidate 430 includes months after 2022-09-26 in the full window; use pre-break as primary sensitivity.",
                    "Post-hoc BH-FDR families are exploratory and are not preregistered.",
                    "Trend and month adjustment does not address policy endogeneity, confounding, or source definition changes.",
