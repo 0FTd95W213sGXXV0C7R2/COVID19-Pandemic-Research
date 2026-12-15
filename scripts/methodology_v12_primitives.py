@@ -53,6 +53,62 @@ def regression(y,X,cov_type="HC3",groups=None,maxlags=None):
     fit=sm.OLS(y,X,missing="raise").fit(cov_type=cov_type,cov_kwds=kw,use_t=True)
     return {"n":int(fit.nobs),"covariance":cov_type,"coefficients":fit.params.tolist(),"p":fit.pvalues.tolist(),"ci95":np.asarray(fit.conf_int()).tolist()}
 
+
+def lag_correlation(frame, time, x, y, lag, freq):
+    if not isinstance(lag,int):
+        raise ValueError("Prespecify integer lag")
+    d=frame[[time,x,y]].copy()
+    d[time]=pd.PeriodIndex(d[time],freq=freq)
+    if d[time].isna().any() or d[time].duplicated().any():
+        raise ValueError("Invalid or duplicate time keys")
+    a=d[[time,x]].copy()
+    a[time]=a[time]+lag
+    b=a.merge(d[[time,y]],on=time,validate="one_to_one")
+    return dict(correlation(b[x],b[y]),lag=lag,frequency=freq)
+
+def partial_correlation(frame,x,y,controls):
+    if not controls or len(set([x,y,*controls]))!=2+len(controls):
+        raise ValueError("Distinct prespecified controls required")
+    d=frame[[x,y,*controls]].replace([np.inf,-np.inf],np.nan).dropna()
+    z=sm.add_constant(d[controls],has_constant="add")
+    df=len(d)-len(controls)-2
+    if df<=1 or np.linalg.matrix_rank(z)<z.shape[1]:
+        raise ValueError("Insufficient residual degrees of freedom")
+    a=sm.OLS(d[x],z).fit().resid
+    b=sm.OLS(d[y],z).fit().resid
+    if np.std(a)<1e-12 or np.std(b)<1e-12:
+        raise ValueError("No residual variation")
+    r=float(np.clip(stats.pearsonr(a,b).statistic,-1,1))
+    p=0.0 if abs(r)==1 else float(2*stats.t.sf(abs(r)*np.sqrt(df/(1-r*r)),df))
+    return {"n":len(d),"coefficient":r,"p_iid_only":p,"status":"descriptive_only_pending_dependence_review"}
+
+def panel_frame(frame,unit,time,columns):
+    d=frame[[unit,time,*columns]].copy()
+    if d[[unit,time]].isna().any().any() or d.duplicated([unit,time]).any():
+        raise ValueError("Invalid panel keys")
+    return d.replace([np.inf,-np.inf],np.nan).dropna()
+
+def twfe(frame,unit,time,y,x,controls=()):
+    d=panel_frame(frame,unit,time,[y,x,*controls])
+    if d[unit].nunique()<2 or d[time].nunique()<2:
+        raise ValueError("Insufficient panel dimensions")
+    z=pd.concat([d[[x,*controls]],pd.get_dummies(d[unit],prefix="unit",drop_first=True,dtype=float),pd.get_dummies(d[time],prefix="time",drop_first=True,dtype=float)],axis=1)
+    out=regression(d[y],z,cov_type="cluster",groups=d[unit])
+    return dict(out,terms=["const",*z.columns.tolist()],clusters=d[unit].nunique(),status="exploratory_pending_design_review")
+
+def did(frame,unit,time,y,treated,post,design_review=False):
+    if design_review is not True:
+        raise ValueError("Document comparison group and parallel-trend review first")
+    d=panel_frame(frame,unit,time,[y,treated,post])
+    if set(d[treated])!={0,1} or set(d[post])!={0,1}:
+        raise ValueError("Binary treatment and period required")
+    if d.groupby(unit)[treated].nunique().max()!=1 or d.groupby(time)[post].nunique().max()!=1:
+        raise ValueError("Only common-adoption two-group design supported")
+    if d.groupby([treated,post]).size().size!=4:
+        raise ValueError("Missing group-period cell")
+    d["did_interaction"]=d[treated]*d[post]
+    return twfe(d,unit,time,y,"did_interaction")
+
 if __name__=="__main__":
     assert descriptive(pd.Series([1,2,3]))["mean"]==2
     assert baseline_change(120,100)["percent_change"]==20
