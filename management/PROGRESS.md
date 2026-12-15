@@ -2761,3 +2761,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - [限定監査記録](../data/audits/CHATGPT_S_PASS_FINAL_RESEARCH_RISK_REVIEW_20261215.json)をGitHub保存・読戻し。正式109項目のS-PASS103/S-HOLD6を独立集計。S-PASS内C=COMPLETE19、LIMITED_PUBLISHED5、PARTIAL_ACQUISITION74、HOLD_UNVERIFIED5；I=NOT_ASSESSED99、HOLD_FOR_NAMED_USE3、PASS_BOUNDED_NAMED_USE1；A=NOT_AUTHORIZED103。旧七条件20/89は変更なし。
 - 優先12項目の既存監査根拠を読み、研究上のリスク9群を列挙。特にP03-5反実仮想死亡推定の実測救命への誤読、P03-3/P03-4ワクチン観察ORの政策因果解釈、H02-3原著図注の分母食い違い、C01-7公刊版と旧版の推定値・学年ラベルの不整合、A04-1/A04-3未報告3,165施設行の補完リスク、X01-19年度/暦年・WLD CPI中央値混同を優先制約に指定。
 - この作業は原本の再取得・独立数値標本再抽出・新たな原本バイト再SHAではなく、既存証拠を再利用した研究使用リスク監査。S-PASS増減0、I新規認定0、A分析0。残91件の原本別個別研究リスク抽出と高リスク原典の未解決矛盾の追査を次回優先。記録日時は作業開始時のJST基準。
+
+
+### 2026-12-15T11:20:43+09:00／X01-5 原著補足eTable2/3独立クロスリーダー47/47・S-HOLDの来歴ゲート
+- [今回の追加監査](../data/audits/CHATGPT_X01_5_20261215_CROSSREADER_PROVENANCE_GATE.json)／[2方式47原値QA](../data/audits/CHATGPT_X01_5_JAMA_SUPPLEMENT_47_CROSSREADER_SOURCE_QA_20261215.json)を保存。GitHub既存Yoshikawa・Kawachi(2021)著者補足PDF17頁・751699バイト・SHA256 `f10a68d8fe103c3ca4d7fa09ba797c36b69d605222603c52d3c47075db493a6b` のGitHub全量独立バイトSHA一致。pypdfとPoppler pdftotextの2方式でeTable2の都道府県47/47原値、eTable3の所得五分位5区間（10端点）が完全一致、区分件数9/9/9/10/10、未分類0。既存Dot原本57/57・2014年政府入力47値再現の証拠を再利用。JPSRE v20は所得公表系列検索まで、新規公的統計原本のダウンロード0、著者PDF再取得0、Codex利用0。
+- [通常GitHub Actions成功](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49445776643)。初回クロスリーダー検証は実行環境のPoppler未導入で失敗、導入後再実行で検証・コミットPASS。抽出出力は[こちら](../data/provisional/X01_5_2021_JAMA_SUPPLEMENT_EXTRACTED_TEXT_20261215.txt)。
+- **厳密な初回HTTP取得JSTが記録上不明**（2026-12-15T04:33:21+09:00はGitHub初回保存コミット時刻であり通信取得時刻ではない）。今回の11:20:43は監査実行日時であって取得日時ではない。原著に使用した政府資料の履歴版・世帯区分の対応も全ては独立認定していない。したがってX01-5は**S-HOLD維持、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED**、正式研究採用なし。並行作業のP03-5昇格後の正式S件数**103 PASS／6 HOLD**、旧七条件20/89は変更なし。
+- 次回は初回原本取得時刻の不変HTTPログだけを捜索し、存在しない時刻を推測補完しない。同一既存原本の再取得・再監査は不要。必要な場合のみ別版新規取得の独立イベントとして来歴確保しS限定再判定。新規統計分析なし。
