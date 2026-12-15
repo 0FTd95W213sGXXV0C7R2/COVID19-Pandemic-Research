@@ -4133,3 +4133,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T10:39:09.193+09:00／C03-13 回答数追加照合
 - [監査](../data/audits/CHATGPT_C03_13_MHLW_HOUSEHOLD_SUPPORT_20261215.json)：同一厚労省PDF p.29/48/49で706件を確認、認知度5制度もn=706。別版・訂正未発見、p.50の分母差未解消。原本再取得なし、S-HOLD維持。
+
+
+### 2026-12-15 10:40 JST／P03-9 限定原本S-PASS正式昇格（解除18日後の予防行動残存）
+- GitHub Actions [run 49439787644](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49439787644) completed/success。NLM BioC XML一次原著3報の原本合計435,158 Bを原版保存し、GitHub full base64全バイト独立読み戻しで3/3 SHA-256完全一致。取得監査は[こちら](../data/audits/CODEX_P03_9_POST_LIFT_PRIMARY_SOURCE_ACQUISITION_20261215.json)、独立原本QAは[こちら](../data/audits/CHATGPT_P03_9_18_DAY_POST_LIFT_BOUNDED_S_PASS_20261215.json)。独立監査原著のPMC8801907は197,259B、SHA-256 `770a627464fa25df4f0e60bd3875f7b652a4a9867bace64aa7b6c51b37f62de6`。
+- PMC8801907 Fig.1の2020-05-25解除日と2020-06-12第5回調査日（暦日18日後）、Table1の予防行動Time5=0.47（SE 0.02、***）、Time5×Treatment=0.19（SE 0.05、***）、8463観測・1699群、原著本文が述べる解除後の持続効果を直接確認。7早期宣言県対2後期宣言県の比較。**18日は残存が観測された時点までの間隔であり、効果消滅までの寿命・18日間連続して実測された効果とは解釈しない。** 公表原著の限定観測範囲のみS-PASS。感染/死亡に対する効果や効果消滅日・寿命分布/CIは未確認でC=PARTIAL_ACQUISITION。
+- 2026-12-15T10:40:10.050+09:00に[正式109項目台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)をcommit `bcb636039b66412f797f8d0b7045908731c3ae94`で更新・全文読み戻し一致、**S-PASS94→95／HOLD15→14（109固定）**、旧7条件20/89・研究分析未許可は不変、P03-9 I=NOT_ASSESSED・A=NOT_AUTHORIZED・正式採用NOT_ADOPTED。JPSRE v20は当該PMCホストを登録前拒否（OFFICIAL_HOST_NOT_APPROVED）したため原著取得はGitHub Actionsの正規経路。原本再取得は不要。
+- 次のP03-9残条件は**政策効果消滅日または寿命推定値と不確実性**、観測連続性、地域/政策別の研究要求全範囲。今回のS-PASSはそれらの充足を意味しない。
