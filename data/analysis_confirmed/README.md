@@ -1,6 +1,6 @@
 # 分析入力確定データ・管理ページ
 
-更新日時（JST）：2026-12-16T00:24:38.672+09:00
+更新日時（JST）：2026-12-16T00:26:33.817+09:00
 
 ここは分析入力として確定したデータの集約先。正式品質PASSや論文採用を意味しない。現時点の全観測はHOLD、探索分析専用。
 
@@ -8,9 +8,9 @@
 
 | ファイル | 内容 |
 |---|---|
-| [observations.csv](observations.csv) | 結合済み数値 0行 |
-| [batch.csv](batch.csv) | 実行対象 0組 |
-| [manifest.csv](manifest.csv) | A/B候補51組、未確定23組を含む |
+| [observations.csv](observations.csv) | 結合済み数値 5017行 |
+| [batch.csv](batch.csv) | 実行対象 37組 |
+| [manifest.csv](manifest.csv) | A/B候補51組、未確定14組を含む |
 
 ## 運用
 - Pythonは observations.csv と batch.csv を読み、candidate_id単位で実行する。
@@ -23,3 +23,5 @@
 - [data/analysis_ready/PRIORITY_ANALYSIS_OBSERVATIONS_20261216.csv](../../data/analysis_ready/PRIORITY_ANALYSIS_OBSERVATIONS_20261216.csv)
 - [data/analysis_items/PRIORITY_ANALYSIS_BATCH_20261216.csv](../../data/analysis_items/PRIORITY_ANALYSIS_BATCH_20261216.csv)
 - [data/analysis_items/ANALYSIS_AB_RUN_MANIFEST_51_V3_20261216.csv](../../data/analysis_items/ANALYSIS_AB_RUN_MANIFEST_51_V3_20261216.csv)
+
+追加入力：data/analysis_ready/NATIONAL_MONTH_EXTENDED_V2_20261216.csv
