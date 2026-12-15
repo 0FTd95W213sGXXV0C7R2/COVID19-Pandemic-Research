@@ -1486,3 +1486,8 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 - [固定監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/f3b6c7a25564c5ab8ae4439308791b515b156d75/data/audits/DOT-AUD-20261216-215_FIGURE_PUBLISH_AND_TWFE_READBACK.json)・[修正Workflow](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/e16cdffc7844b223c3453dc55dd194a52cc7481f/.github/workflows/generate-selected-figures.yml)。実行49566570292・49566552860は成功表示だが、ログは図を生成・コミットした後に `git reset --soft` で公開コミットを外し、pushが `Everything up-to-date`。固定参照では旧manifest/CSVのみで、係数図PNG/PDFと追加診断は未保存。
 - 公開処理をイベントSHA固定、研究ブランチ限定・通常pushに修正。ローカルGit回帰4/4合格（旧誤成功再現、固定SHAからの保存、差分なし、同時更新を非強制拒否し既存保持）。GitHubコード読み戻し済み。CI再実行・追加費用・データ変更なし。次の承認済み実行でmanifestと図2形式の実保存を固定SHAで確認するまで復旧完了としない。
 - パネル1,692/1,692キー×既存19列の転記一致（100%、固有1,692、不一致・判定不能0）。235空欄は2020年1～5月の月境界欠損フラグで、死亡ゼロ／公式未公表の認定ではない。同月の政策上下限差0、1か月ラグは2020年5月の政策→6月のアウトカム47行のみ。死亡は公開累積値の純増で、死亡日別確定数ではない。新規分析・採否・HOLD変更なし。
+
+### 2026-12-16T01:02:15.080+09:00／DOT-AUD-20261216-217・A01-1／候補74・142：消防庁原表と取込座標の独立照合（READY_FOR_VALIDATION）
+- [固定監査・修正差分](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/007c2a17d5025d08db7b6d1e6d2c3118466339cc/data/audits/DOT-AUD-20261216-217_FDMA_AKITA_COORDINATE_CORRECTION.json)。保存済み公式XLSXのSHA-256を独立再計算し既存値と一致。52本部×104週の総数と、公表期間内の内訳2列を全数照合（10,816セル、100%、固有10,816、一致10,814、不一致2、判定不能0）。秋田市消防本部の原表DA10（3/7週）は空欄、DB10（3/14週）は1。現行CSVで両者が逆。3/14週の原表52本部合計3,764は印刷合計に一致。3/7週は空欄を残し、数値の和4,209が印刷合計に一致しても完備扱いしない。
+- 旧要約は両週を除外しており、今回確認した誤値を含む集計は未確認。原表は変更せず座標・前後値・週フラグ修正を差分化。取込処理の起点は未確定。大阪府キーの重点措置日数が堺市3週にも付くが、[大阪府の公式措置一覧](https://www.pref.osaka.lg.jp/documents/4729/ikkatsu.pdf#page=82)で大阪市内に限定された要請とは別。堺市の直接曝露と解釈せず、消防本部と自治体の範囲を再照合する。
+- 次回：並行担当の版と照合後、2セルと週フラグを修正・再検証し、旧成果物を区別。記述用途のみ、HOLD・採否維持。新規分析、CI再実行なし。
