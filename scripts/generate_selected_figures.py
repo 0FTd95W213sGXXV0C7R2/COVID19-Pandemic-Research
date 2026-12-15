@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Selective paper-figure screening with HAC-robust regression for monthly data.
+Artifact publishing uses a rebase-before-push workflow to tolerate concurrent commits.
 The source master is HOLD: outputs are exploratory and not confirmatory evidence.
 """
 from pathlib import Path
