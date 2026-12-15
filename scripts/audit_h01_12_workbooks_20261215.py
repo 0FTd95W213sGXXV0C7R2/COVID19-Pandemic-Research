@@ -12,7 +12,8 @@ for entry in audit["workbook_path_probe"]["results"]:
     raw = subprocess.check_output(["git", "cat-file", "blob", sha])
     assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest() == sha
     wb = load_workbook(io.BytesIO(raw), read_only=True, data_only=True, keep_links=False)
-    files.append({"blob":sha,"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"sheets":wb.sheetnames})
+    notes = [[str(v) for v in row if v is not None] for row in wb["Notes"].iter_rows(max_row=40,max_col=20,values_only=True)]
+    files.append({"notes":notes,"blob":sha,"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"sheets":wb.sheetnames})
     for target in targets:
         year, metric, sex, age = target["key"].split("|")
         if int(year)!=entry["y"] or metric.lower()!=entry["m"]: continue
@@ -36,4 +37,5 @@ for entry in audit["workbook_path_probe"]["results"]:
     wb.close()
 out={"recorded_at_jst":datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),"files":files,"results":results,"formal_status":"HOLD","note":"Candidate coordinates require semantic review of headers and units before PASS."}
 Path("h01_12_workbook_audit_result.json").write_text(json.dumps(out,ensure_ascii=False,indent=2,default=str))
+print(json.dumps({"file_metadata":files},ensure_ascii=False,default=str))
 print(json.dumps({"files":len(files),"rows":len(results),"numeric_candidate_matches":sum(r.get("numeric_candidate_match",False) for r in results)}))
