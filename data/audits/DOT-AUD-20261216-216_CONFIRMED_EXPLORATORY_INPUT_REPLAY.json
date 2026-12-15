@@ -1,0 +1,122 @@
+{
+  "id": "DOT-AUD-20261216-216",
+  "at_jst": "2026-12-16T00:32:44.792+09:00",
+  "input_head": "b3fcc2f40af2902f6ebdb15cc4bed025c9fbcbd3",
+  "latest_head_rechecked": "2034239c5d73ffccf141cbdeadcd68dad0201d74",
+  "status": "READY_FOR_VALIDATION_INPUT_LINEAGE_ONLY",
+  "method": "Full replay against six stored source CSVs and manifest coordinates; 108 ordinal inputs recalculated from calendar-day counts. No original re-download or refit.",
+  "rows": 5017,
+  "matching": 5017,
+  "unmatched": 0,
+  "indeterminate": 0,
+  "unique": 5017,
+  "fraction": 1,
+  "derived": {
+    "229": {
+      "n": 36,
+      "match": 36
+    },
+    "244": {
+      "n": 36,
+      "match": 36
+    },
+    "292": {
+      "n": 36,
+      "match": 36
+    }
+  },
+  "batch_pairs": 37,
+  "manifest_candidates": 51,
+  "batch_count_mismatch": [],
+  "quality_routes_at_pinned_head": {
+    "EXPLORATORY_REPLAY": 16,
+    "DESCRIPTIVE_ONLY": 9,
+    "EXPLORATORY_NEW_CONDITIONAL": 21,
+    "BLOCKED_ENCODING": 1,
+    "BLOCKED_SOURCE_MAPPING": 4
+  },
+  "e00_1_cutoff": {
+    "1": {
+      "n": 140,
+      "after": 0,
+      "partial": 0
+    },
+    "205": {
+      "n": 140,
+      "after": 0,
+      "partial": 0
+    },
+    "273": {
+      "n": 140,
+      "after": 0,
+      "partial": 0
+    },
+    "393": {
+      "n": 31,
+      "after": 0,
+      "partial": 0
+    },
+    "398": {
+      "n": 31,
+      "after": 0,
+      "partial": 0
+    },
+    "406": {
+      "n": 31,
+      "after": 0,
+      "partial": 0
+    },
+    "421": {
+      "n": 31,
+      "after": 0,
+      "partial": 0
+    },
+    "430": {
+      "n": 31,
+      "after": 0,
+      "partial": 0
+    }
+  },
+  "e00_1_rows_total": 575,
+  "source_sha": {
+    "data/analysis_ready/EXPLORATORY_WEEKLY_POLICY_EPI_JOIN_20261215.csv": "c8cde80ebcef39420c909cfd59e7178c5ec237de",
+    "data/analysis_ready/EXPLORATORY_MONTHLY_POLICY_SOCIAL_JOIN_20261215.csv": "10379a0066a1b4911a133d7c574c7c9cd31d8624",
+    "data/analysis_ready/CROSS_DOMAIN_NATIONAL_MONTH_MASTER_CANDIDATE_20261215.csv": "89fc6bca2da6dc3499756212fa210ddcbf7b189d",
+    "data/analysis_ready/NATIONAL_MONTH_EXTENDED_EXPLORATORY_20261216.csv": "4cd2fd050c084bd956000fe4f0a523734627f92d",
+    "data/analysis_ready/CROSS_DOMAIN_PREFECTURE_MONTH_MASTER_CANDIDATE_20261215.csv": "01a816219c305f3450c00e27f41c8d87153e1219",
+    "data/analysis_ready/NATIONAL_MONTH_EXTENDED_V2_20261216.csv": "ecf0201601fcc4de21e2b002e13157faa4b0b057"
+  },
+  "ci": {
+    "head": "c9047df0c2efc6da03eb447c7d94c0e76494c150",
+    "run": "success",
+    "art": [
+      [
+        16897098983,
+        "methodology-input-audit",
+        false,
+        10003,
+        "2027-03-15T15:28:35Z"
+      ]
+    ],
+    "readback": "Run metadata and artifact ID/expiry verified, artifact payload not read",
+    "head_vs_audited_input_blobs": [
+      [
+        "data/analysis_confirmed/observations.csv",
+        "19528b388c4852c18713e4a005a7b56205712212",
+        "19528b388c4852c18713e4a005a7b56205712212"
+      ],
+      [
+        "data/analysis_confirmed/batch.csv",
+        "eedd3f62c3df75daa73a9b25293786ab2b060b29",
+        "eedd3f62c3df75daa73a9b25293786ab2b060b29"
+      ],
+      [
+        "data/analysis_confirmed/manifest.csv",
+        "4b49f016db150127c632009767d136ef569d72ac",
+        "4b49f016db150127c632009767d136ef569d72ac"
+      ]
+    ]
+  },
+  "decision": "420 weekly and 155 monthly E00-1 rows are pre-transition. January 2020 partial month excluded from monthly cases. All 5,017 inputs HOLD. Pinned release only; newer descriptive README/status changes not audited as part of model inputs. Pair 498 links reported COVID-death increments to finalized all-cause death counts; accounting scope may partly overlap and timing differs, so not independent outcome evidence.",
+  "next": "Review only changed blobs and semantic issues; preserve HOLD. No threshold/fitting/adoption change."
+}
