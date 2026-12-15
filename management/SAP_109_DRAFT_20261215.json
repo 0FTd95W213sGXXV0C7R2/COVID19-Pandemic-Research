@@ -1,0 +1,2118 @@
+{
+  "status": "PROPOSED_SAP_NOT_EXECUTION",
+  "recorded_at_jst": "2026-12-15T12:50+09:00 (conversation reference time; exact write time not verified)",
+  "source_register": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+  "source_blob": "b2abb2becf6d92edecdaddad8675e1273f4a630a",
+  "authorization": "User authorized analysis transition and requested SAP; acquisition completion gate not independently confirmed; no statistical execution.",
+  "common": {
+    "periods": "2017–2019 baseline; 2020-01-01–2023-05-07 main; 2023-05-08–2024 recovery; 2010–2016 and 2025+ when applicable",
+    "methods": {
+      "M01": "descriptive",
+      "M02": "rates/standardization",
+      "M03": "interrupted time series",
+      "M04": "panel regression",
+      "M05": "DiD/event study",
+      "M06": "distributed lag",
+      "M07": "subgroup/disparity",
+      "M08": "published estimates comparison",
+      "M09": "document comparison",
+      "M10": "sensitivity"
+    },
+    "rules": "No imputation across native time granularity; distinguish missing/zero/suppressed; no causal claim without identification; report effect size and uncertainty; predefine primary contrasts and multiple testing families before modeling; no single ethical score; preserve all 109 items."
+  },
+  "items": [
+    {
+      "id": "P01-2",
+      "title": "Stringency Index",
+      "methods": "M01,M06",
+      "variables": "日次指数・個別政策",
+      "confounders": "感染波・定義変更",
+      "output": "指数推移",
+      "scope": "日本全国（NAT_TOTAL）・日次",
+      "period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "P01-6",
+      "title": "緊急事態宣言の発出・適用・解除",
+      "methods": "M09,M05",
+      "variables": "発出解除日・県別曝露",
+      "confounders": "感染先行傾向・同時政策",
+      "output": "政策期間図",
+      "scope": "都道府県別・指定期間",
+      "period": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）",
+      "source_status": "PASS",
+      "coverage_status": "HOLD_UNVERIFIED",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/DOT-AUD-20261211-45_P01_2021_PRIORITY_TO_EMERGENCY_RESULT.json",
+        "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_PLAN.json",
+        "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_RESULT.json",
+        "data/audits/DOT-AUD-20261212-47_P01_2020_START_RESULT.json",
+        "data/audits/DOT-AUD-20261212-48_P01_2021_EMERGENCY_START_RESULT.json",
+        "data/audits/DOT-AUD-20261212-50_P01_2021_PRIORITY_START_RESULT.json",
+        "data/audits/DOT-AUD-20261212-62_P01_MAY12_TRANSITIONS_RESULT.json",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "P01-7",
+      "title": "まん延防止等重点措置の発出・適用・解除",
+      "methods": "M09,M05",
+      "variables": "指定期間・県別曝露",
+      "confounders": "感染先行傾向・同時政策",
+      "output": "政策期間図",
+      "scope": "都道府県別・指定期間",
+      "period": "2021-04-05～2022-03-21（89区間、既存監査範囲）",
+      "source_status": "PASS",
+      "coverage_status": "HOLD_UNVERIFIED",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/DOT-AUD-20261211-45_P01_2021_PRIORITY_TO_EMERGENCY_RESULT.json",
+        "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_PLAN.json",
+        "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_RESULT.json",
+        "data/audits/DOT-AUD-20261212-49_P01_2022_PRIORITY_START_RESULT.json",
+        "data/audits/DOT-AUD-20261212-50_P01_2021_PRIORITY_START_RESULT.json",
+        "data/audits/DOT-AUD-20261212-62_P01_MAY12_TRANSITIONS_RESULT.json",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "P01-8",
+      "title": "学校閉鎖政策",
+      "methods": "M09,M01",
+      "variables": "休校指標・対象学年",
+      "confounders": "自治体実施差",
+      "output": "政策時系列",
+      "scope": "日本全国（NAT_TOTAL）・日次",
+      "period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "P01-10",
+      "title": "営業時間短縮要請",
+      "methods": "M09",
+      "variables": "営業時間・対象業種",
+      "confounders": "地域・例外",
+      "output": "条件比較表",
+      "scope": "東京都・政策条件及び行政記録",
+      "period": "2021～2022年の一部措置期間",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/DOT-AUD-20261212-51_P01_INITIAL_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-52_P01_FIRST_COHORT_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-53_P01_APRIL12_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-54_P01_APRIL12_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-55_P01_APRIL20_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-56_P01_APRIL20_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-57_P01_EHIME_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-58_P01_EHIME_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-59_P01_MAY09_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-60_P01_MAY09_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-61_P01_MAY12_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-62_P01_MAY12_TRANSITIONS_RESULT.json",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "P01-20",
+      "title": "政策対象地域及び対象人口",
+      "methods": "M02,M01",
+      "variables": "対象人口・総人口・日数",
+      "confounders": "人口版・重複指定",
+      "output": "曝露人口表",
+      "scope": "都道府県別・指定期間；人口母数候補：全国・47都道府県、毎年10月1日",
+      "period": "2020～2022年；人口母数2020～2022年",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/DOT-AUD-20261211-45_P01_2021_PRIORITY_TO_EMERGENCY_RESULT.json",
+        "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_PLAN.json",
+        "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_RESULT.json",
+        "data/audits/DOT-AUD-20261212-47_P01_2020_START_RESULT.json",
+        "data/audits/DOT-AUD-20261212-51_P01_INITIAL_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-52_P01_FIRST_COHORT_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-53_P01_APRIL12_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-54_P01_APRIL12_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-55_P01_APRIL20_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-56_P01_APRIL20_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-57_P01_EHIME_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-58_P01_EHIME_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-59_P01_MAY09_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-60_P01_MAY09_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-61_P01_MAY12_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-62_P01_MAY12_TRANSITIONS_RESULT.json",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "P01-22",
+      "title": "政策の法的拘束力",
+      "methods": "M09",
+      "variables": "法的根拠・拘束力",
+      "confounders": "制度改正",
+      "output": "法的比較表",
+      "scope": "東京都・政策条件及び行政記録",
+      "period": "2021～2022年の一部措置期間",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/DOT-AUD-20261212-51_P01_INITIAL_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-52_P01_FIRST_COHORT_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-53_P01_APRIL12_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-54_P01_APRIL12_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-55_P01_APRIL20_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-56_P01_APRIL20_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-57_P01_EHIME_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-58_P01_EHIME_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-59_P01_MAY09_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-60_P01_MAY09_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-61_P01_MAY12_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-62_P01_MAY12_TRANSITIONS_RESULT.json",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "P01-23",
+      "title": "政策の例外規定",
+      "methods": "M09",
+      "variables": "例外対象・適用条件",
+      "confounders": "地域・時期",
+      "output": "例外一覧",
+      "scope": "東京都・政策条件及び行政記録",
+      "period": "2022-01-21～02-13",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/DOT-AUD-20261212-51_P01_INITIAL_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-52_P01_FIRST_COHORT_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-53_P01_APRIL12_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-54_P01_APRIL12_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-55_P01_APRIL20_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-56_P01_APRIL20_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-57_P01_EHIME_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-58_P01_EHIME_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-59_P01_MAY09_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-60_P01_MAY09_TRANSITIONS_RESULT.json",
+        "data/audits/DOT-AUD-20261212-61_P01_MAY12_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-62_P01_MAY12_TRANSITIONS_RESULT.json",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "P02-1",
+      "title": "人流",
+      "methods": "M01,M04,M06",
+      "variables": "人流変化率・政策・感染",
+      "confounders": "曜日・祝日・季節・自発行動",
+      "output": "県別時系列",
+      "scope": "日次・都道府県別",
+      "period": "2020年（全期間未確認）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "docs/P02_FIGSHARE_V1_V2_AUTHOR_SOURCE_PROVENANCE_20261202.md",
+        "data/behavior/raw/covid19_japan.xlsx",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "P02-13",
+      "title": "自発的な行動変容",
+      "methods": "M08",
+      "variables": "公表行動変容推定値・CI",
+      "confounders": "感染情報・モデル仮定",
+      "output": "効果比較",
+      "scope": "47都道府県モデル・東京都寄与割合",
+      "period": "2020年初期",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ]
+    },
+    {
+      "id": "P03-1",
+      "title": "政策別感染抑制効果",
+      "methods": "M08",
+      "variables": "政策別感染抑制効果の公表推定値・CI・政策定義",
+      "confounders": "感染波・同時政策・識別仮定・研究重複",
+      "output": "研究別効果表",
+      "scope": "研究別・地域別の公表推定値またはモデル概要",
+      "period": "2020～2021年（研究別、連続系列ではない）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ]
+    },
+    {
+      "id": "P03-3",
+      "title": "入院抑制効果",
+      "methods": "M08",
+      "variables": "入院抑制効果の公表推定値・CI・政策定義",
+      "confounders": "感染波・同時政策・識別仮定・研究重複",
+      "output": "研究別効果表",
+      "scope": "死亡モデルのみ・対象アウトカム未確認",
+      "period": "未確定",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+        "data/raw/research/issue20-scope/P03-publisher-preview.pdf",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
+        "data/audits/CHATGPT_P03_3_4_CAI2024_BOUNDED_SOURCE_S_PASS_20261215.json"
+      ]
+    },
+    {
+      "id": "P03-4",
+      "title": "重症化抑制効果",
+      "methods": "M08",
+      "variables": "重症化抑制効果の公表推定値・CI・政策定義",
+      "confounders": "感染波・同時政策・識別仮定・研究重複",
+      "output": "研究別効果表",
+      "scope": "死亡モデルのみ・対象アウトカム未確認",
+      "period": "未確定",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+        "data/raw/research/issue20-scope/P03-publisher-preview.pdf",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "P03-5",
+      "title": "死亡抑制効果",
+      "methods": "M08",
+      "variables": "死亡抑制効果の公表推定値・CI・政策定義",
+      "confounders": "感染波・同時政策・識別仮定・研究重複",
+      "output": "研究別効果表",
+      "scope": "modeled counterfactual deaths",
+      "period": "first three waves 2020–2021",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ]
+    },
+    {
+      "id": "P03-6",
+      "title": "医療逼迫軽減効果",
+      "methods": "M08",
+      "variables": "医療逼迫軽減効果の公表推定値・CI・政策定義",
+      "confounders": "感染波・同時政策・識別仮定・研究重複",
+      "output": "研究別効果表",
+      "scope": "研究別・地域別の公表推定値またはモデル概要",
+      "period": "2020～2021年（研究別、連続系列ではない）",
+      "source_status": "HOLD",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ]
+    },
+    {
+      "id": "P03-12",
+      "title": "政策別の効果量及び信頼区間",
+      "methods": "M08",
+      "variables": "政策別の効果量及び信頼区間の公表推定値・CI・政策定義",
+      "confounders": "感染波・同時政策・識別仮定・研究重複",
+      "output": "研究別効果表",
+      "scope": "都道府県ペア別・研究推定値",
+      "period": "2021年3月1日前後21日",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ]
+    },
+    {
+      "id": "P03-13",
+      "title": "政策効果を推定した先行研究のモデル及び仮定",
+      "methods": "M08",
+      "variables": "政策効果を推定した先行研究のモデル及び仮定の公表推定値・CI・政策定義",
+      "confounders": "感染波・同時政策・識別仮定・研究重複",
+      "output": "研究別効果表",
+      "scope": "研究別・地域別の公表推定値またはモデル概要",
+      "period": "2020～2021年（研究別、連続系列ではない）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ]
+    },
+    {
+      "id": "E00-1",
+      "title": "新規陽性者数",
+      "methods": "M01,M06",
+      "variables": "報告陽性者数",
+      "confounders": "検査・報告制度・曜日",
+      "output": "日次と7日平均",
+      "scope": "全国・報告日別・新規陽性者報告数",
+      "period": "2020-01-16～2023-05-08（保存データ1,209日・日付欠落0）",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "E00-4",
+      "title": "検査陽性率",
+      "methods": "M01",
+      "variables": "陽性数・検査数または公表率",
+      "confounders": "検査対象・地域",
+      "output": "週次率",
+      "scope": "東京都北区・週別・指定検査機関",
+      "period": "2022-06-06～2022-08-22週（2週判読保留）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "E00-7",
+      "title": "重症者数",
+      "methods": "M01",
+      "variables": "重症者数",
+      "confounders": "重症定義・報告変更",
+      "output": "日次推移",
+      "scope": "全国・日次",
+      "period": "全国公表CSV照合済み2020-05-09～2023-05-08（1,095日）；補助系列・公表末日はHOLD",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/R300_E00_7_REGIONAL_STRUCTURE_20261211.json",
+        "data/audits/CODEX_ISSUE20_HOLD93_WORKLOG_20261211.json",
+        "data/audits/CHATGPT_E00_7_NATIONAL_1095_GITHUB_ORIGINAL_REHASH_QAV2_20261214.json"
+      ]
+    },
+    {
+      "id": "E00-8",
+      "title": "死亡者数及び死亡報告増分",
+      "methods": "M01",
+      "variables": "累積死亡報告・増分",
+      "confounders": "報告遅延・訂正",
+      "output": "日次推移",
+      "scope": "全国・報告日別・累積死亡報告／日次増分／7日移動平均",
+      "period": "2020-05-09～2023-05-08（保存1,095日。初日増分は計算対象外）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_P0_16_SCOPE_AND_EVIDENCE_20261211.json"
+      ]
+    },
+    {
+      "id": "E00-12",
+      "title": "変異株構成比",
+      "methods": "M01",
+      "variables": "系統別標本数・構成比",
+      "confounders": "標本選択・検査機関",
+      "output": "構成比推移",
+      "scope": "民間検査機関ゲノム解析標本・3系統",
+      "period": "2024年第26～29週",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "E00-13",
+      "title": "ワクチン接種回数及び接種率",
+      "methods": "M01,M07",
+      "variables": "接種回数・対象人口",
+      "confounders": "年齢・接種定義",
+      "output": "接種率推移",
+      "scope": "全国・年齢4区分・接種回数別",
+      "period": "2024-03-31累積",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json"
+      ]
+    },
+    {
+      "id": "A01-1",
+      "title": "救急搬送困難事案件数",
+      "methods": "M01,M02,M03",
+      "variables": "困難件数・同一消防本部搬送分母",
+      "confounders": "感染波・消防本部範囲",
+      "output": "週次件数・適合時のみ率",
+      "scope": "週次・消防本部／都道府県別、コロナ疑い区分を含む候補",
+      "period": "先頭2020-03-30、最後に確認した非コロナ疑い系列2024-03-31（全指標の最終観測日未確定）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_ISSUE20_A01_1_FDMA_COHORT_COLUMN_CORRECTION.json",
+        "data/audits/CHATGPT_A01_1_FDMA_52HQ_WEEKLY_SOURCE_STORAGE_GATE_20261214.json",
+        "data/audits/CHATGPT_A01_1_GITHUB_ARCHIVED_XLSX_SHA256_INDEPENDENT_READBACK_20261214.json",
+        "data/audits/CHATGPT_A01_1_FDMA_44308_INDEPENDENT_FULL_XML_CSV_20261214.json"
+      ]
+    },
+    {
+      "id": "A01-3",
+      "title": "救急搬送人員",
+      "methods": "M01,M02",
+      "variables": "搬送人員・人口",
+      "confounders": "年齢・傷病構成",
+      "output": "年次搬送率",
+      "scope": "全国・暦年・救急自動車搬送人員（人）／出動件数（件）",
+      "period": "2017～2024年8年",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "A01-6",
+      "title": "病院収容所要時間",
+      "methods": "M01",
+      "variables": "平均収容時間",
+      "confounders": "傷病構成・地域",
+      "output": "年次時間",
+      "scope": "全国・暦年・119番通報から現場到着/医師引継ぎまでの平均所要時間（分）",
+      "period": "2017～2024年8年",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "A02-1",
+      "title": "外来患者数及び延数",
+      "methods": "M01,M03,M04",
+      "variables": "外来延数・病院区分",
+      "confounders": "季節・人口・再掲",
+      "output": "月次推移・県別比較",
+      "scope": "病院外来患者延数・全国及び47都道府県年次、全国月次；R296全国・年次/月次3病院区分、R297 47都道府県別・各年・総数/精神科/一般/地域医療支援（再掲、非加算）；R298：2017/2018年G4の指定都市・東京都区部・中核市144地域年、各4病院区分（地域の再掲・医療支援病院の再掲は非加算）；R299：2019/2020年G4の都市再掲160地域年×4病院区分、非加算",
+      "period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/R299_A02_1_CITY_INTEGRATION_20261211.json"
+      ]
+    },
+    {
+      "id": "A02-2",
+      "title": "新入院患者数",
+      "methods": "M01,M03",
+      "variables": "新入院患者数",
+      "confounders": "季節・病床区分",
+      "output": "月次推移",
+      "scope": "全国・暦年／月次・病院報告の新入院患者総数（人）・病院／病床別原資料は保持（横断比較は別途HOLD）",
+      "period": "2017～2024年の全国総数（各年12か月＋年計、8年104値）。2017～2020年原本CSV・2021～2024年公式e-Stat API",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "A02-14",
+      "title": "医療を受けられなかった患者の割合",
+      "methods": "M08,M07",
+      "variables": "未充足医療回答割合",
+      "confounders": "標本選択・所得・疾病",
+      "output": "調査別比較",
+      "scope": "日本オンライン調査・在日ベトナム人別標本",
+      "period": "2023年・別標本調査時期未確認",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/STAGE_2B_ACCESS_DIAGNOSIS_20261207.json",
+        "data/raw/research/issue20-scope/A02-14-survey-publisher.html",
+        "data/raw/research/issue20-scope/A02-14-migrant-article.html",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "A03-4",
+      "title": "がん検診受診者数及び受診率",
+      "methods": "M01,M07",
+      "variables": "検診人数・対象者数",
+      "confounders": "がん種・年齢・性・受診定義",
+      "output": "受診率比較",
+      "scope": "調査年・地域コード・がん種・年齢・性別・受診区分別（コード意味未確定）",
+      "period": "2019・2022年（国民生活基礎調査）；2021年度（地域保健・健康増進事業報告）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json"
+      ]
+    },
+    {
+      "id": "A03-6",
+      "title": "がん診断時の進行度",
+      "methods": "M01,M07",
+      "variables": "病期別件数・同一施設全件数",
+      "confounders": "がん種・施設構成・不明病期",
+      "output": "病期構成",
+      "scope": "全国・継続参加施設別集計・がん種別・病期別",
+      "period": "2018～2022年（749施設）、2018～2023年（738施設）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json"
+      ]
+    },
+    {
+      "id": "A03-14",
+      "title": "診断遅延",
+      "methods": "M08",
+      "variables": "診断遅延・比較群",
+      "confounders": "単施設・患者構成",
+      "output": "原著効果表",
+      "scope": "単一病院・82人対75人",
+      "period": "2018年3月～2019年3月・2020年3月～2021年3月",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ]
+    },
+    {
+      "id": "A04-1",
+      "title": "COVID-19実入院患者数",
+      "methods": "M01,M04",
+      "variables": "実入院患者数",
+      "confounders": "報告施設・感染波",
+      "output": "地域推移",
+      "scope": "医療機関別・都道府県別・公表スナップショット（COVID-19入院候補）",
+      "period": "2021-12-01～2024-03-06（43公表時点の候補セル）",
+      "source_status": "PASS",
+      "coverage_status": "LIMITED_PUBLISHED",
+      "integration_status": "HOLD_FOR_NAMED_USE",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/R456_GMIS_43_SNAPSHOT_348642_INDEPENDENT_DIRECT_COMPARE.json"
+      ]
+    },
+    {
+      "id": "A04-3",
+      "title": "即応病床数",
+      "methods": "M01,M04",
+      "variables": "即応病床数",
+      "confounders": "施設報告・定義",
+      "output": "地域推移",
+      "scope": "医療機関別・都道府県別・公表スナップショット（即応病床候補）",
+      "period": "2021-12-01～2024-03-06（43公表時点の候補セル）",
+      "source_status": "PASS",
+      "coverage_status": "LIMITED_PUBLISHED",
+      "integration_status": "HOLD_FOR_NAMED_USE",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/R456_GMIS_43_SNAPSHOT_348642_INDEPENDENT_DIRECT_COMPARE.json"
+      ]
+    },
+    {
+      "id": "A05-1",
+      "title": "全国及び都道府県別人口",
+      "methods": "M01,M02",
+      "variables": "総人口・地域年",
+      "confounders": "人口版・国籍範囲",
+      "output": "分母台帳",
+      "scope": "年次・全国及び都道府県・男女計総人口・千人",
+      "period": "2017～2024年各年10月1日（全国＋47都道府県、384セル）",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "A05-2",
+      "title": "年齢階級別人口",
+      "methods": "M01,M02,M07",
+      "variables": "年齢性別人口",
+      "confounders": "国籍・年齢区分・補正前後",
+      "output": "分母台帳",
+      "scope": "全国・男女2区分・19年齢階級・年次（日本人人口、直接確認範囲）；R246～R249追加は北海道・青森・岩手・宮城・秋田・山形・福島・茨城×2017～2020年各10月1日×男女3区分×年齢19公表区分・千人・総人口（既存日本人人口とは別系列）；R250追加：栃木・群馬×2017～2020年各10月1日×男女3×年齢19公表区分、総人口・千人（日本人人口とは別系列）；R251追加：埼玉・千葉・東京・神奈川×2017～2020年10月1日×男女3×年齢19公表区分、総人口・千人。2021以降の別版・別統計と合算しない；R252追加：大阪・兵庫×2017～2020年各10月1日×男女3×年齢19公表区分、総人口・千人。既存日本人人口と別系列；R253追加：奈良・和歌山2017～2020年10月1日・総人口、性3×年齢19・千人；R254追加：鳥取・島根2017～2020年10月1日・総人口、男女3×年齢19・千人；R255追加：岡山・広島2017～2020年10月1日・総人口、男女3×年齢19・千人；R256追加：山口・徳島・香川・愛媛各2017～2020年10月1日・総人口、男女3×年齢19・千人（日本人人口は別系列）；R257追加：高知・福岡・佐賀・長崎の2017～2020年10月1日、総人口・男女3×年齢19、千人（別年・日本人人口は含まない）；R258追加：熊本・大分・宮崎・鹿児島の2017～2020年10月1日、総人口・男女3×年齢19、千人（別年・日本人人口は含まない）；R259追加：沖縄2017～2020年10月1日総人口、男女3×年齢19、千人。三重など既存他系列との意味重複を調査まで取得対象外；R261保存済みR147表0004021109三重県228座標、総人口・千人・2017～2020年、二重取得せず正規化。2017～2019年補間補正及び2020年接続点は別年と区別",
+      "period": "2017～2024年",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/R264_A05_2_2021_2024_T10_T11_VERIFICATION.json",
+        "data/audits/DOT-AUD-20261210-34_A05_2_TABLE10_SERIES_BRIDGE.json",
+        "data/audits/R457_A05_2_21432_DIRECT_XLSX_SOURCE_BRIDGE.json",
+        "data/processed/R457_A05_2_47PREF_2017_2024_T10_ORIGINAL_21432.csv",
+        "data/audits/R475_A05_2_JAPANESE_21432_DIRECT_XLSX_SOURCE_QA.json",
+        "data/provisional/R475_A05_2_JAPANESE_47PREF_2017_2024_T10_21432.csv",
+        "data/audits/R476_A05_2_2021_2024_T11_DIRECT_XLSX_JAPANESE_TOTAL_QA.json",
+        "data/provisional/R476_A05_2_2021_2024_T11_TOTAL_JAPANESE_SOURCE_CELLS.csv",
+        "data/audits/R477_A05_2_2017_2024_NATIONAL_8_DIRECT_OFFICIAL_PDF_TABLE1.json",
+        "data/raw/research/r477_a05_2_2024_population_annual_firstparty.pdf",
+        "data/audits/R478_A05_2_2017_2024_NATIONAL_912_ORIGINAL_T10_QA.json",
+        "data/provisional/R478_A05_2_NATIONAL_TOTAL_JAPANESE_2017_2024_T10_SOURCE_CELLS.csv",
+        "data/audits/R479_A05_2_SIX_REMAINING_YEARS_T11_OFFICIAL_SOURCE_QA.json",
+        "data/provisional/R479_A05_2_2017_2020_2022_2023_T11_DIRECT_ORIGINAL_CELLS.csv",
+        "data/raw/a05/estat/000032166849_fileKind0.xlsx",
+        "data/raw/a05/estat/000040045497_fileKind0.xlsx",
+        "data/raw/a05/estat/000040166083_fileKind0.xlsx",
+        "data/audits/R480_A05_2_43776_STRATIFIED_SOURCE_SAMPLE_PLAN.json",
+        "data/audits/R480_A05_2_43776_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
+        "data/audits/R481_A05_2_13824_STRATIFIED_SOURCE_SAMPLE_PLAN.json",
+        "data/audits/R481_A05_2_13824_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
+        "data/audits/CHATGPT_A05_2_OFFICIAL_REVISION_BRIDGE_20261214_1815.json",
+        "data/audits/CHATGPT_A05_2_FIVE_QA_GATES_20261214_1816.json",
+        "data/audits/CHATGPT_A05_2_YEAR_VINTAGE_DENOMINATOR_CONTRACT_20261214_1817.json",
+        "data/audits/CHATGPT_A05_2_2020_CENSUS_PIVOT_FULL_API_CROSSWALK_20261214.json"
+      ]
+    },
+    {
+      "id": "A05-13",
+      "title": "実際に稼働可能な医療資源",
+      "methods": "M01,M02",
+      "variables": "即応病床・確保病床",
+      "confounders": "同日同施設・定義",
+      "output": "即応割合",
+      "scope": "都道府県別・即応病床/確保病床",
+      "period": "2024-03-27（ファイル名記載）",
+      "source_status": "HOLD",
+      "coverage_status": "HOLD_UNVERIFIED",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+        "data/audits/DOT-AUD-20261211-14_A04_GMIS_RESULT.json",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "H01-1",
+      "title": "全死因死亡者数",
+      "methods": "M01,M03",
+      "variables": "月次全死因死亡数",
+      "confounders": "季節・高齢化・長期傾向",
+      "output": "観測予測差",
+      "scope": "全国・暦年月次・男女総数・全死因死亡数（人）",
+      "period": "2017年1月～2024年12月（連続96カ月、欠損0）",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "H01-2",
+      "title": "死因別死亡者数",
+      "methods": "M01,M07",
+      "variables": "死因別死亡数・粗率",
+      "confounders": "ICD・年齢・性",
+      "output": "死因別推移",
+      "scope": "全国、男女計・男性・女性、死因簡単分類139コード、暦年別死亡数・公表粗死亡率（10万人対）",
+      "period": "2017～2024暦年（年次8観測×男女計・男性・女性、死因ごと）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
+        "data/audits/R530_H01_2_MAJOR5_SEX_MONTH_2017_2024_FULL_EVIDENCE.json",
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
+        "data/audits/CHATGPT_H01_2_2019_FIVE_PREFS_975_DIRECT_CSV_API_20261214.json",
+        "data/audits/CHATGPT_H01_2_2020_2021_FIVE_PREFS_1950_DIRECT_CSV_API_20261214.json",
+        "data/audits/CHATGPT_H01_2_2017_AND_2022_2024_FIVE_PREFS_3120_DIRECT_CSV_API_20261214.json"
+      ]
+    },
+    {
+      "id": "H01-3",
+      "title": "超過死亡",
+      "methods": "M08",
+      "variables": "公表超過死亡推定・区間",
+      "confounders": "基準モデル・期間",
+      "output": "推定比較",
+      "scope": "全国・研究設定期間別のモデル推定値（6期間）",
+      "period": "不明",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/metadata/h01/h01_original_excess_mortality_papers_model_estimate_6_periods_20261203.csv",
+        "docs/H01_MHLW_2017_2024_ANNUAL_FINAL_AND_EXCESS_MORTALITY_METHOD_AUDIT_20261203.md",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "H01-8",
+      "title": "年齢別・性別死亡率",
+      "methods": "M02,M07",
+      "variables": "年齢性別死亡率",
+      "confounders": "年齢区分・標準人口",
+      "output": "年齢別死亡率",
+      "scope": "全国・暦年・全死因・男女別・公表年齢21区分及び総数・人口10万対",
+      "period": "2017～2024年（各年・男女別22公表区分、352値）",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "H01-11",
+      "title": "COVID-19後遺症",
+      "methods": "M08,M07",
+      "variables": "罹患後症状割合・追跡時点",
+      "confounders": "感染時期・脱落・自己申告",
+      "output": "追跡比較",
+      "scope": "八尾市・札幌市、成人・小児別、感染後3・12・24か月、自己申告罹患後症状割合（%）",
+      "period": "令和6年度調査、12公表値（暦年系列ではない）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "H01-12",
+      "title": "疾病負担",
+      "methods": "M01,M08",
+      "variables": "DALY・YLL・YLD・区間",
+      "confounders": "推定モデル・年齢・疾病",
+      "output": "疾病負担表",
+      "scope": "日本全国・年次・22年齢コード・男女別及び合計・全疾病/COVID-19・DALY/YLL/YLD総量/人口10万人当たり/上下限/人口",
+      "period": "2019–2023",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/H01_WHO_GHE_INTEGRATED_AUDIT_20261207.json",
+        "data/curated/H01_WHO_GHE_JPN_2019_2023_660.csv",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
+        "data/audits/R536_H01_12_WHO_API_2019_2023_CANDIDATE_DIRECT_CHECK.json"
+      ]
+    },
+    {
+      "id": "H02-3",
+      "title": "抑うつ症状の有症率",
+      "methods": "M08",
+      "variables": "PHQ-9閾値割合・追跡分母",
+      "confounders": "選択・脱落・単一大学",
+      "output": "原著比較",
+      "scope": "秋田県内単一大学・追跡985人",
+      "period": "2020年5～6月・2021年3～5月",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json",
+        "data/audits/CHATGPT_H02_3_NOMURA_PUBLISHED_PHQ9_THRESHOLD_BOUNDED_SOURCE_S_PASS_20261215.json"
+      ]
+    },
+    {
+      "id": "H02-8",
+      "title": "孤独感",
+      "methods": "M01,M07",
+      "variables": "孤独感回答割合",
+      "confounders": "設問・年齢・調査方式",
+      "output": "年齢別推移",
+      "scope": "全国・年次・年齢8階級",
+      "period": "2021～2025年",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "H02-11",
+      "title": "自殺死亡数及び死亡率の公的集計",
+      "methods": "M01,M02,M07",
+      "variables": "自殺死亡数・率",
+      "confounders": "年齢・性・長期傾向・定義",
+      "output": "属性別推移",
+      "scope": "全国年齢・性別死亡数・死亡率、2020年度職業・産業・地域別",
+      "period": "暦年2017～2024（既存警察庁資料）、e-Stat暦年取得範囲はR225参照、2020年度",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "H03-1",
+      "title": "小学生の裸眼視力",
+      "methods": "M01,M07",
+      "variables": "裸眼視力区分割合",
+      "confounders": "学年・性・調査時期",
+      "output": "年度推移",
+      "scope": "年度別・小学校・性別・視力区分別、原表数値単位はpercentage_points",
+      "period": "2017～2024年度（小学生312公表候補セル、共通4校種1,248セル）",
+      "source_status": "PASS",
+      "coverage_status": "HOLD_UNVERIFIED",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CHATGPT_QA_V2_H03_1_ELEMENTARY_VISION_312_SOURCE_REUSE_20261214.json"
+      ]
+    },
+    {
+      "id": "H03-7",
+      "title": "身体活動量",
+      "methods": "M01,M07",
+      "variables": "運動時間区分・歩数別系列",
+      "confounders": "学年・性・季節",
+      "output": "分布推移",
+      "scope": "全国・小学5年／中学2年・男女別・週総運動時間4区分；成人歩数別系列",
+      "period": "児童生徒2017～2024年度（2020中止）；成人歩数既存期間維持",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "H04-1",
+      "title": "フレイルの発生及び進行",
+      "methods": "M08",
+      "variables": "フレイル発生割合・追跡分母",
+      "confounders": "定義・脱落・重複コホート",
+      "output": "研究別比較",
+      "scope": "percent",
+      "period": "2020 May–2021 January",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ]
+    },
+    {
+      "id": "H04-5",
+      "title": "介護サービス利用者数",
+      "methods": "M01,M03",
+      "variables": "介護利用者数",
+      "confounders": "認定者数・サービス区分",
+      "output": "利用推移",
+      "scope": "全国・年度別、一部月次・介護区分別",
+      "period": "2021～2024年度",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "H04-9",
+      "title": "障害福祉サービス利用状況",
+      "methods": "M01,M04",
+      "variables": "障害福祉利用者数",
+      "confounders": "制度・サービス区分",
+      "output": "地域推移",
+      "scope": "全国・サービス別、2018～2024年都道府県別",
+      "period": "2011～2024年各9月",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "H05-5",
+      "title": "乳幼児健診受診率",
+      "methods": "M01,M07",
+      "variables": "健診対象・受診実人数・公表率",
+      "confounders": "不詳自治体・年齢・年度",
+      "output": "受診率比較",
+      "scope": "年度・全国公表率（7年齢群／年）、全国47県・8年齢群別対象/受診実人員、47県・7年齢群の原典基準派生受診率。不詳自治体除外は別属性。",
+      "period": "2017–2024年度（公表受診率56件、全国47県×8年齢区分×対象/受診者2系列6144元座標、47県×7公表率年齢群×8年の2632派生率）",
+      "source_status": "PASS",
+      "coverage_status": "LIMITED_PUBLISHED",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_P0_16_SCOPE_AND_EVIDENCE_20261211.json",
+        "data/audits/CODEX_ISSUE20_ADDITIONAL_SOURCE_CHECKS.json",
+        "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V2.json",
+        "data/audits/CODEX_ISSUE20_H05_5_SCOPE_AND_RATE_BRIDGE.json",
+        "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V3.json",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
+        "data/audits/CODEX_ISSUE20_H05_5_DENOMINATOR_AND_REMAINING_YEARS.json",
+        "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V4.json",
+        "data/audits/R452_H05_5_INDEPENDENT_SEVEN_CONDITION_ADOPTION_GATE.json",
+        "data/audits/R449_H05_5_2017_2019_MUNICIPAL_EXCLUSIONS.json",
+        "data/audits/R450_H05_5_MUNICIPAL_EXCLUSION_RATE_21_OF_21.json",
+        "data/audits/R451_H05_5_8YEAR_47PREF_RATE_COVERAGE.json",
+        "data/processed/H05_5_PREFECTURE_RATES_FROM_OFFICIAL_MUNICIPAL_2017_2024_R451.csv"
+      ]
+    },
+    {
+      "id": "H05-6",
+      "title": "小児定期予防接種率",
+      "methods": "M01",
+      "variables": "接種率・疾病・接種期",
+      "confounders": "対象年齢・制度",
+      "output": "接種率推移",
+      "scope": "全国・疾病2・接種期2",
+      "period": "2020～2025年度",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CHATGPT_H05_6_MR_24_DIRECT_PDF_CSV_20261214.json",
+        "data/audits/CHATGPT_H05_6_QAV2_SOURCE_PASS_ADOPTION_20261214.json"
+      ]
+    },
+    {
+      "id": "H06-1",
+      "title": "インフルエンザ患者報告数",
+      "methods": "M01",
+      "variables": "定点報告数・定点当たり",
+      "confounders": "定点数・受診行動",
+      "output": "年次推移",
+      "scope": "全国・暦年・インフルエンザ定点の報告数・定点当たり・定点数",
+      "period": "2017～2024年8年（対象年次・報告数8、定点当たり8、定点数8）",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "H06-2",
+      "title": "RSウイルス感染症",
+      "methods": "M01",
+      "variables": "RS定点報告数・定点当たり",
+      "confounders": "定点数・受診行動",
+      "output": "年次推移",
+      "scope": "全国・暦年・RSウイルス小児科定点報告数（2017～2024年）・定点当たり（2018～2024年）・定点数",
+      "period": "2017～2024年8年（報告数8、定点数8、定点当たり7。2017年は公式原表で非掲載）",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "B01-5",
+      "title": "時間外労働",
+      "methods": "M08,M07",
+      "variables": "時間外労働の原文または回答数・適合分母",
+      "confounders": "対象施設・標本選択・設問・時期",
+      "output": "文書／調査別比較表",
+      "scope": "全国・回答病院常勤医・上位10%境界の年換算",
+      "period": "2019年9月（調査週）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "B01-7",
+      "title": "心理的負担",
+      "methods": "M08,M07",
+      "variables": "心理的負担の原文または回答数・適合分母",
+      "confounders": "対象施設・標本選択・設問・時期",
+      "output": "文書／調査別比較表",
+      "scope": "回答者・回答病院別集計",
+      "period": "2020～2021年（保存調査対象期間）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "B01-11",
+      "title": "医療従事者の安全確保状況",
+      "methods": "M08,M07",
+      "variables": "医療従事者の安全確保状況の原文または回答数・適合分母",
+      "confounders": "対象施設・標本選択・設問・時期",
+      "output": "文書／調査別比較表",
+      "scope": "ICU医療従事者460人・施設調査",
+      "period": "2020年4～5月",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json",
+        "data/audits/CHATGPT_B01_11_UNOKI_PPE_DOMESTIC_460_BOUNDED_SOURCE_S_PASS_20261215.json"
+      ]
+    },
+    {
+      "id": "B02-1",
+      "title": "面会制限実施率",
+      "methods": "M08,M07",
+      "variables": "面会制限実施率の原文または回答数・適合分母",
+      "confounders": "対象施設・標本選択・設問・時期",
+      "output": "文書／調査別比較表",
+      "scope": "回答緩和ケア病棟別集計",
+      "period": "2021年3月・11月",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ]
+    },
+    {
+      "id": "B02-4",
+      "title": "終末期患者への面会例外",
+      "methods": "M08,M07",
+      "variables": "終末期患者への面会例外の原文または回答数・適合分母",
+      "confounders": "対象施設・標本選択・設問・時期",
+      "output": "文書／調査別比較表",
+      "scope": "救急・集中治療領域の回答施設集計",
+      "period": "2021年6～7月",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ]
+    },
+    {
+      "id": "B02-6",
+      "title": "インフォームド・コンセントへの影響",
+      "methods": "M08,M07",
+      "variables": "インフォームド・コンセントへの影響の原文または回答数・適合分母",
+      "confounders": "対象施設・標本選択・設問・時期",
+      "output": "文書／調査別比較表",
+      "scope": "単施設・患者/家族・項目別",
+      "period": "2020年12月～2021年3月、2021年12月～2022年8月（調査記録）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ]
+    },
+    {
+      "id": "B02-11",
+      "title": "隔離等による権利制限",
+      "methods": "M09",
+      "variables": "隔離等による権利制限の原文または回答数・適合分母",
+      "confounders": "対象施設・標本選択・設問・時期",
+      "output": "文書／調査別比較表",
+      "scope": "全国・感染労働者に対する制度上の措置",
+      "period": "歴史的適用期間未確定",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/R235_B02_11_POLICY_EVIDENCE.json",
+        "data/raw/research/issue20/B02-11.html",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "B02-12",
+      "title": "人権保障のための例外措置",
+      "methods": "M08,M07",
+      "variables": "人権保障のための例外措置の原文または回答数・適合分母",
+      "confounders": "対象施設・標本選択・設問・時期",
+      "output": "文書／調査別比較表",
+      "scope": "終末期面会・施設別調査",
+      "period": "不明",
+      "source_status": "PASS",
+      "coverage_status": "HOLD_UNVERIFIED",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/raw/research/issue20-scope/B02-12-jstage.html",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "B03-1",
+      "title": "トリアージ指針",
+      "methods": "M09",
+      "variables": "トリアージ指針の原文または回答数・適合分母",
+      "confounders": "対象施設・標本選択・設問・時期",
+      "output": "文書／調査別比較表",
+      "scope": "提言文書単位",
+      "period": "2020年3～4月（保存版）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ]
+    },
+    {
+      "id": "B03-9",
+      "title": "年齢・地域・所得・障害等による医療アクセスの差",
+      "methods": "M08,M07",
+      "variables": "年齢・地域・所得・障害等による医療アクセスの差の原文または回答数・適合分母",
+      "confounders": "対象施設・標本選択・設問・時期",
+      "output": "文書／調査別比較表",
+      "scope": "全国インターネット標本・都道府県感染規模四分位",
+      "period": "2020年4～5月",
+      "source_status": "HOLD",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ]
+    },
+    {
+      "id": "B03-10",
+      "title": "配分指針の実際の運用状況",
+      "methods": "M08,M07",
+      "variables": "配分指針の実際の運用状況の原文または回答数・適合分母",
+      "confounders": "対象施設・標本選択・設問・時期",
+      "output": "文書／調査別比較表",
+      "scope": "回答高度救命救急センター集計",
+      "period": "2020～2023年（2025年回顧調査）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ]
+    },
+    {
+      "id": "C01-1",
+      "title": "全国学力・学習状況調査得点",
+      "methods": "M01,M07",
+      "variables": "平均正答率・科目・学年",
+      "confounders": "問題難度・調査中止",
+      "output": "年度別比較（尺度同等時のみ差）",
+      "scope": "全国・小中学校・国語数学等の平均正答数/率",
+      "period": "2019・2021年度",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "C01-7",
+      "title": "学習損失に関する効果推定値",
+      "methods": "M08",
+      "variables": "標準化得点効果・CI",
+      "confounders": "学年ラベル・識別仮定",
+      "output": "原著効果表",
+      "scope": "SD",
+      "period": "2018–2021",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json",
+        "data/audits/CHATGPT_C01_7_ASAKAWA2024_SPRINGER_VOR_BOUNDED_S_PASS_20261215.json"
+      ]
+    },
+    {
+      "id": "C01-9",
+      "title": "休校日数",
+      "methods": "M01,M09",
+      "variables": "休業日数分布・事象平均",
+      "confounders": "設置者・期間重複",
+      "output": "休業分布",
+      "scope": "学校設置者別休業日数分布・休業事象別平均日数",
+      "period": "2020-04-01～06-23、2022-01-01～01-31",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "C01-12",
+      "title": "不登校児童生徒数",
+      "methods": "M01,M02,M07",
+      "variables": "不登校人数・在籍者数",
+      "confounders": "学校種・定義・年度",
+      "output": "人数と千人率",
+      "scope": "2017・2018年度：全国・47都道府県・小中合計；2024年度：全国・小中別；高校全国・年度・人数/千人当たり/新規/継続",
+      "period": "高校2017～2024年度；小中2017・2018・2024年度（不登校）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
+        "data/audits/DOT-AUD-20261211-38_C01_12_2024_PREFECTURE_RESULT.json"
+      ]
+    },
+    {
+      "id": "C01-16",
+      "title": "家庭環境及び所得別学力格差",
+      "methods": "M01,M07",
+      "variables": "SES別正答率",
+      "confounders": "問題難度・SES定義",
+      "output": "階層格差",
+      "scope": "2013・2017・2021年、中学校・国語/数学・SES4階層",
+      "period": "2013・2017・2021年度",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "C02-2",
+      "title": "完全失業率",
+      "methods": "M01,M07",
+      "variables": "完全失業率",
+      "confounders": "性・労働力人口・長期傾向",
+      "output": "年次推移",
+      "scope": "全国・暦年・性別（総数・男性・女性）・完全失業率（％）",
+      "period": "2017～2024年（取得済み対象範囲8年、年次24値。公式原典の全提供期間とは区別）",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "C02-4",
+      "title": "休業者数",
+      "methods": "M01,M07",
+      "variables": "休業者数・理由",
+      "confounders": "季節・雇用構成",
+      "output": "四半期推移",
+      "scope": "全国・四半期・男女計・理由別",
+      "period": "2017Q1～2024Q4（現行API）；2021Q2～2023Q2（旧参考表）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CHATGPT_C02_4_2024_JUN_NOV_24_OOXML_INDEPENDENT_CELLS_AND_ANNUAL48_20261214.json",
+        "data/audits/CHATGPT_C02_4_2023_MAY_DEC_32_OFFICIAL_OOXML_CROSSCHECK_20261214.json"
+      ]
+    },
+    {
+      "id": "C02-6",
+      "title": "非正規雇用者数",
+      "methods": "M01,M07",
+      "variables": "非正規雇用者数",
+      "confounders": "性・分類変更",
+      "output": "年次推移",
+      "scope": "全国・年次・男女別",
+      "period": "2020～2024年",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CHATGPT_C02_6_GITHUB_2024_PDF_REASON_SEX_105_CELLS_20261214.json",
+        "data/audits/CHATGPT_C02_6_QAV2_LIMITED_SOURCE_PASS_2022_2024_72_20261214.json"
+      ]
+    },
+    {
+      "id": "C02-15",
+      "title": "業種別雇用変化",
+      "methods": "M01,M04,M07",
+      "variables": "産業別雇用数",
+      "confounders": "産業分類・改訂版・規模",
+      "output": "産業別推移",
+      "scope": "産業分類×暦年/月次×規模×就業形態候補。採用時の系列分類は未確定",
+      "period": "2017～2024年（既存監査による候補55,279行・数値751,425・空欄22,481）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/CODEX_ISSUE20_ADDITIONAL_SOURCE_CHECKS.json",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
+        "data/audits/CODEX_ISSUE20_C02_15_2017_VINTAGE_COMPARE.json",
+        "data/audits/R459_C02_15_FULL_288_ARCHIVED_LFS_AND_2017_XLSX_VINTAGE_GATE.json",
+        "data/audits/R460_C02_15_2017_12_AS_ISSUED_PDF_ORIGINAL_COMPARE.json",
+        "data/audits/R461_C02_15_2018_2023_ISSUED_ORIGINALS_VINTAGE.json",
+        "data/audits/R462_C02_15_2018_2019_EMPLOYED_INDUSTRY_BALANCE_DIRECT_QA.json",
+        "data/audits/R463_C02_15_ESTAT_2023_2024_MONTHLY_SOURCE_DISCOVERY.json",
+        "data/audits/R464_C02_15_MLS_END_MONTH_ARCHIVED_ORIGINAL_SCOPE_QA.json",
+        "data/audits/R465_C02_15_ESTAT_MONTH_QUERY_CODE_PROBES.json",
+        "data/audits/R466_C02_15_2023AUG_2024DEC_17_OFFICIAL_MONTHLY_PDF_VINTAGE_QA.json",
+        "data/audits/R467_C02_15_ARCHIVED_CONNECTED_WORKBOOK_AXIS_PROBE.json",
+        "data/audits/R468_C02_15_FULL_288_CONNECTED_WORKBOOK_TO_ARCHIVED_API_VINTAGE_GATE.json",
+        "data/audits/R469_C02_15_NATIONAL_REGIONAL_MLS_PUBLICATION_SCOPE_GATE.json",
+        "data/audits/R470_C02_15_2020_2024_PREFECTURAL_MLS_MONTHLY_PUBLICATION_INDEX.json",
+        "data/audits/R471_C02_15_2017_2024_REGIONAL_96_MONTH_PUBLICATION_COVERAGE.json",
+        "data/audits/R472_C02_15_SAITAMA_PREFECTURAL_2017_2024_96_MONTH_OFFICIAL_INDEX.json",
+        "data/audits/R473_C02_15_SAITAMA_2024DEC_INDEPENDENT_PREF_MLS_XLSX_TABLE_QA.json",
+        "data/audits/CHATGPT_C02_20_R474_FULL_192_EXCEL_SOURCE_QA_20261215.json",
+        "data/audits/CHATGPT_C02_21_MHLW_202411_INDEPENDENT_FOUR_SHEET_SOURCE_AUDIT_20261215.json"
+      ]
+    },
+    {
+      "id": "C03-1",
+      "title": "雇用調整助成金支給件数及び支給額",
+      "methods": "M01",
+      "variables": "支給件数・金額・累計",
+      "confounders": "集計時点・制度変更",
+      "output": "累計推移",
+      "scope": "全国・公表時点累計",
+      "period": "2023-09-22公表（累計終期不明）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "C03-6",
+      "title": "生活保護申請件数",
+      "methods": "M01",
+      "variables": "生活保護申請件数",
+      "confounders": "年度・制度・人口",
+      "output": "申請推移",
+      "scope": "全国・年度・月平均及び年度累計",
+      "period": "1956～2023年度（申請1956欠測、1957部分年度）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
+        "data/audits/DOT-JPSRE-T03-C03_6-READBACK-20261209.json",
+        "data/audits/CHATGPT_QA_V2_C03_6_FY2024_MONTHLY_1560_SOURCE_REUSE_20261214.json"
+      ]
+    },
+    {
+      "id": "C03-13",
+      "title": "支援を受けられなかった人の割合",
+      "methods": "M01",
+      "variables": "新規相談件数のみ",
+      "confounders": "相談と未受給の区別",
+      "output": "相談推移・未受給率は不可",
+      "scope": "全国・年度別新規相談件数（未受給率の分子・分母なし）",
+      "period": "2019～2023年度",
+      "source_status": "HOLD",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/DOT-AUD-20261211-09_C03_13_RESULT.json",
+        "data/raw/research/issue20-scope/C03-13-FY2023.pdf",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "C04-1",
+      "title": "全国企業倒産件数",
+      "methods": "M01",
+      "variables": "倒産件数",
+      "confounders": "負債閾値・支援制度",
+      "output": "年次推移",
+      "scope": "全国×暦年×企業倒産件数・負債総額1000万円以上（件）",
+      "period": "2017～2024暦年（年次8値）",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_ISSUE20_ADDITIONAL_SOURCE_CHECKS.json",
+        "data/audits/R453_C04_1_TSR_OFFICIAL_8YEAR_DIRECT_COMPARE_20261213.json",
+        "data/metadata/c04/c04_2017_2024_annual_source_cell_transcriptions_20261201.csv",
+        "data/audits/R454_C04_1_OFFICIAL_RAW_BYTES_AND_8_VALUES.json",
+        "data/raw/c04/tsr/r454/annual_transition_original.html",
+        "data/raw/c04/tsr/r454/statistical_definition_original.html",
+        "data/audits/R455_C04_1_SEVEN_CONDITION_ADOPTION.json"
+      ]
+    },
+    {
+      "id": "C04-4",
+      "title": "業種別倒産件数",
+      "methods": "M01,M03,M07",
+      "variables": "産業別倒産件数",
+      "confounders": "産業分類・季節・支援",
+      "output": "月次産業推移",
+      "scope": "全国・10産業・暦年／月次",
+      "period": "年間・月次2017～2024",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_P0_C04_4_SEVEN_CONDITIONS_20261211.json"
+      ]
+    },
+    {
+      "id": "C04-9",
+      "title": "飲食店売上高",
+      "methods": "M01,M03",
+      "variables": "飲食店売上",
+      "confounders": "標本構成・季節・物価",
+      "output": "月次売上",
+      "scope": "全国・76飲食店・月次／年次・百万円",
+      "period": "2013～2026年9月（月次）；2013～2025年（年平均）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/DOT-AUD-20261211-39_R293_2024_2025_XLSX_RESULT.json"
+      ]
+    },
+    {
+      "id": "C05-4",
+      "title": "世帯所得",
+      "methods": "M01,M07",
+      "variables": "世帯所得",
+      "confounders": "世帯構成・所得年・物価",
+      "output": "所得推移",
+      "scope": "全国・年次・9指標",
+      "period": "2017～2024所得対象年",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "C05-8",
+      "title": "貧困率",
+      "methods": "M01,M07",
+      "variables": "貧困率",
+      "confounders": "等価所得・世帯類型・所得年",
+      "output": "貧困率比較",
+      "scope": "全国・所得年・世帯類型別",
+      "period": "1985～2024年（3年間隔、2018年新旧基準）",
+      "source_status": "PASS",
+      "coverage_status": "LIMITED_PUBLISHED",
+      "integration_status": "HOLD_FOR_NAMED_USE",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json"
+      ]
+    },
+    {
+      "id": "C06-1",
+      "title": "DV相談件数",
+      "methods": "M01",
+      "variables": "DV相談件数",
+      "confounders": "相談経路・制度・認知",
+      "output": "年度推移（発生率ではない）",
+      "scope": "全国・年度・配偶者暴力相談支援センターの相談件数、来所/電話/その他",
+      "period": "2017～2024年度8年",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "C06-2",
+      "title": "児童虐待相談対応件数",
+      "methods": "M01,M07",
+      "variables": "虐待相談対応件数",
+      "confounders": "通報経路・類型・制度",
+      "output": "年度推移（発生率ではない）",
+      "scope": "全国・年度・児童相談所虐待相談対応件数、虐待4類型、学校/警察経路",
+      "period": "2017～2024年度8年",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "C07-9",
+      "title": "文化活動及びスポーツ活動への参加機会",
+      "methods": "M01,M07",
+      "variables": "文化参加・スポーツ行動率",
+      "confounders": "設問・標本・年齢・性",
+      "output": "別系列比較",
+      "scope": "全国成人文化鑑賞・参加制約、全国及び都道府県・男女・年齢スポーツ行動者率、全国成人スポーツ阻害理由；2021年度Q16/Q30・2022年度Q29総数/男女の暫定転記40割合",
+      "period": "文化2019～2024年度；スポーツ2016・2021年；阻害要因2020・2021年度；暫定候補2021・2022年度",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
+        "data/audits/CODEX_PRIORITY5_C07_9_SOURCE_COMPARISON.json"
+      ]
+    },
+    {
+      "id": "G01-4",
+      "title": "政策決定の科学的根拠",
+      "methods": "M09",
+      "variables": "政策決定の科学的根拠の文書・日付・判断基準",
+      "confounders": "文書版・決定主体・当時の情報",
+      "output": "政策証拠比較表",
+      "scope": "政策関連専門家提言・政府決定資料、個別政策対応未照合",
+      "period": "2020～2023年（資料群）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/raw/research/issue20-scope/G01-4-fdma-20200417.pdf",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "G01-5",
+      "title": "政策発出基準",
+      "methods": "M09",
+      "variables": "政策発出基準の文書・日付・判断基準",
+      "confounders": "文書版・決定主体・当時の情報",
+      "output": "政策証拠比較表",
+      "scope": "全国・分科会提言の判断指標",
+      "period": "2021-04-15",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "G01-6",
+      "title": "政策解除基準",
+      "methods": "M09",
+      "variables": "政策解除基準の文書・日付・判断基準",
+      "confounders": "文書版・決定主体・当時の情報",
+      "output": "政策証拠比較表",
+      "scope": "政策イベント別・決定日",
+      "period": "2020～2022年",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/DOT-AUD-20261211-03_G01_6_RESULT.json",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "G01-8",
+      "title": "政策の事後検証資料",
+      "methods": "M09",
+      "variables": "政策の事後検証資料の文書・日付・判断基準",
+      "confounders": "文書版・決定主体・当時の情報",
+      "output": "政策証拠比較表",
+      "scope": "監査報告・事業・指標別",
+      "period": "2020～2024年（監査対象時点）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "G01-15",
+      "title": "政策の透明性",
+      "methods": "M09",
+      "variables": "政策の透明性の文書・日付・判断基準",
+      "confounders": "文書版・決定主体・当時の情報",
+      "output": "政策証拠比較表",
+      "scope": "会議資料・議事概要・公文書管理に関する政府説明",
+      "period": "2020年以降（資料群）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/raw/research/issue20/G01-15.html",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "P03-10",
+      "title": "政策強度別の効果",
+      "methods": "M08",
+      "variables": "政策強度別の効果の公表推定値・CI・政策定義",
+      "confounders": "感染波・同時政策・識別仮定・研究重複",
+      "output": "研究別効果表",
+      "scope": "研究別・地域別の公表推定値またはモデル概要",
+      "period": "2020～2021年（研究別、連続系列ではない）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ]
+    },
+    {
+      "id": "G01-16",
+      "title": "政策決定過程における倫理的検討",
+      "methods": "M09",
+      "variables": "政策決定過程における倫理的検討の文書・日付・判断基準",
+      "confounders": "文書版・決定主体・当時の情報",
+      "output": "政策証拠比較表",
+      "scope": "2023-01-11アドバイザリーボードELSI専門家提言・7提案",
+      "period": "2023年1月11日",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/raw/research/issue20/G01-16.pdf",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "P01-12",
+      "title": "外出自粛要請",
+      "methods": "M09,M01",
+      "variables": "外出自粛指数",
+      "confounders": "自発行動・感染波",
+      "output": "政策推移",
+      "scope": "日本全国（NAT_TOTAL）・日次",
+      "period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "P01-18",
+      "title": "隔離政策",
+      "methods": "M09",
+      "variables": "隔離対象・期間",
+      "confounders": "制度改正・例外",
+      "output": "制度比較",
+      "scope": "全国・対象者別政策条件",
+      "period": "2023-05-08前後（旧制度開始日未確定）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "B02-9",
+      "title": "感染者及び関係者への差別",
+      "methods": "M08,M07",
+      "variables": "感染者及び関係者への差別の原文または回答数・適合分母",
+      "confounders": "対象施設・標本選択・設問・時期",
+      "output": "文書／調査別比較表",
+      "scope": "看護職調査回答者集計",
+      "period": "2020年3月～2021年9月",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/provisional/workforce/covid_workforce_survey_aggregates.csv",
+        "data/raw/research/issue20-scope/JNA-report-98.pdf",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "H03-16",
+      "title": "社会性及び発達への影響",
+      "methods": "M08",
+      "variables": "発達指標・出生群",
+      "confounders": "健診選択・出生背景",
+      "output": "原著比較",
+      "scope": "神戸市・18か月健診・出生群",
+      "period": "2014～2020年出生",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+      ]
+    },
+    {
+      "id": "P03-9",
+      "title": "政策解除後の効果持続期間",
+      "methods": "M08",
+      "variables": "政策解除後の効果持続期間の公表推定値・CI・政策定義",
+      "confounders": "感染波・同時政策・識別仮定・研究重複",
+      "output": "研究別効果表",
+      "scope": "研究別・地域別の公表推定値またはモデル概要",
+      "period": "2020～2021年（研究別、連続系列ではない）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/raw/research/issue20-scope/P03-9-pmc7429510.html",
+        "data/raw/research/issue20-scope/P03-9-pmc8101538.html",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
+        "data/audits/CHATGPT_P03_9_18_DAY_POST_LIFT_BOUNDED_S_PASS_20261215.json",
+        "data/raw/research/p03-9/PMC8801907_preventive_behaviors_post_lifting_original_bioc.xml"
+      ]
+    },
+    {
+      "id": "C05-9",
+      "title": "所得格差",
+      "methods": "M01,M07",
+      "variables": "所得格差指標",
+      "confounders": "所得定義・世帯員単位",
+      "output": "格差比較",
+      "scope": "全国・世帯単位及び等価所得世帯員単位・4所得定義",
+      "period": "2017・2021・2023調査年",
+      "source_status": "PASS",
+      "coverage_status": "LIMITED_PUBLISHED",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "NEW-SUPPLY-01",
+      "title": "一般感染対策用品の需給バランス及び配分格差",
+      "methods": "M01,M07",
+      "variables": "物資別供給需要・施設群",
+      "confounders": "物資定義・回答施設",
+      "output": "需給比較",
+      "scope": "全国・四半期・物資別・施設群別",
+      "period": "2019Q1～2020Q3；2020年6～12月の配布",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "X01-1",
+      "title": "全国・都道府県・市区町村",
+      "methods": "M09",
+      "variables": "地域コード・境界・版",
+      "confounders": "自治体変更",
+      "output": "地域対応表",
+      "scope": "都道府県別・日次（市区町村未確認）",
+      "period": "2020-01-06～2020-06-28（定義台帳記載）",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/metadata/p02/p02_figshare_v1_field_definition_register_20261201.csv",
+        "data/behavior/raw/covid19_japan.xlsx",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "X01-3",
+      "title": "年齢",
+      "methods": "M02,M07",
+      "variables": "年齢階級",
+      "confounders": "人口範囲・階級境界",
+      "output": "年齢対応表",
+      "scope": "全国・年次・性別・19年齢階級（日本人人口）",
+      "period": "2017～2024年",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "X01-4",
+      "title": "性別",
+      "methods": "M02,M07",
+      "variables": "性別",
+      "confounders": "分類・人口範囲",
+      "output": "性別対応表",
+      "scope": "全国・年次・性別・19年齢階級（日本人人口）",
+      "period": "2017～2024年",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    },
+    {
+      "id": "X01-5",
+      "title": "所得",
+      "methods": "M08,M07",
+      "variables": "所得群別推定・地域所得",
+      "confounders": "個人と地域の区別・物価",
+      "output": "所得格差比較",
+      "scope": "47都道府県を対象とした所得群別研究推定値（個票なし）",
+      "period": "2021-02-13まで（研究対象終期）",
+      "source_status": "HOLD",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "X01-12",
+      "title": "障害の有無",
+      "methods": "M01,M07",
+      "variables": "障害定義別集計",
+      "confounders": "WG・ES・制度利用の違い",
+      "output": "定義別比較",
+      "scope": "2019年WG・ES・制度利用有無別サンプルクロス集計",
+      "period": "2019年",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/raw/research/issue20/X01-12.html",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "X01-13",
+      "title": "基礎疾患",
+      "methods": "M08,M07",
+      "variables": "基礎疾患別推定",
+      "confounders": "選択・年齢・併存疾患",
+      "output": "原著比較",
+      "scope": "全国インターネット標本・疾患別推定",
+      "period": "2020年4～5月",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/processed/non_covid_access/article_reported_aggregate_evidence.csv",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "X01-16",
+      "title": "季節性",
+      "methods": "M09,M10",
+      "variables": "季節性規則・月週指標",
+      "confounders": "CPI規則を他指標へ転用しない",
+      "output": "季節調整仕様",
+      "scope": "CPI季節品目の重み規則",
+      "period": "2020年基準",
+      "source_status": "PASS",
+      "coverage_status": "HOLD_UNVERIFIED",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/raw/research/issue20/X01-16.pdf",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "X01-19",
+      "title": "国内外の経済情勢",
+      "methods": "M01,M04",
+      "variables": "GDP・CPI",
+      "confounders": "実質名目・年度暦年",
+      "output": "背景系列",
+      "scope": "全国・年度GDP（名目・実質）、月次季節調整済CPI",
+      "period": "GDP 2017～2024年度；CPI 2010年1月～2026年10月",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "PASS_BOUNDED_NAMED_USE",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CHATGPT_X01_19_GDP_2017_2024_VINTAGE_DIFFERENCES_20261214.json",
+        "data/audits/CHATGPT_X01_19_GDP_2017_2024_16_XLSX_API_BOUND_S_PASS_20261214.json",
+        "data/audits/CHATGPT_X01_19_GDP_20260608_VS_20240130_VINTAGE_16_20261214.json",
+        "data/audits/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_CANDIDATE_20261214.json",
+        "data/provisional/CHATGPT_X01_19_WDI_2017_2024_FOREIGN_MACRO_48_20261214.csv",
+        "data/audits/CHATGPT_X01_19_WDI_2022_WORLD_CPI_MEDIAN_179_SOURCE_REPRO_20261214.json"
+      ]
+    },
+    {
+      "id": "X01-20",
+      "title": "パンデミック以前からの長期的傾向",
+      "methods": "M01,M10",
+      "variables": "流行前失業率",
+      "confounders": "長期傾向・構造変化",
+      "output": "基準感度",
+      "scope": "全国・年次・失業率",
+      "period": "2017～2024年",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "gate": "S/Cの対象範囲・正式採否を確認、結合時I確認、全体取得完遂条件の扱いを確認後に実行。原著の推定は独自推定と区別。",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+      ]
+    }
+  ]
+}
