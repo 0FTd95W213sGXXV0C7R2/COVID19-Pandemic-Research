@@ -2538,10 +2538,12 @@
       "evidence": [
         "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
         "data/raw/research/issue20-scope/P03-publisher-preview.pdf",
-        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
+        "data/audits/CHATGPT_P03_3_4_CAI2024_BOUNDED_SOURCE_S_PASS_20261215.json"
       ],
       "source_urls": [
-        "https://doi.org/10.1017/S0950268826102234"
+        "https://doi.org/10.1017/S0950268826102234",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10962621/"
       ],
       "current_official_probes": [],
       "remaining": "入院件数又は入院リスクを定義したアウトカムの掲載なし。全頁の該当アウトカム表又は直接研究資料を特定。",
@@ -2648,23 +2650,25 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-15T11:04:19.954+09:00",
+        "audit_reference": "data/audits/CHATGPT_P03_3_4_CAI2024_BOUNDED_SOURCE_S_PASS_20261215.json",
         "source": {
-          "status": "HOLD",
-          "scope": "関連データあり・直接対応未確認",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "限定一次原著：Cai et al. (2024) 長崎県のCOVID-19検査陽性患者のワクチン接種状況と入院の有無（41,382人）の観察研究、ロジスティック回帰で直接公表された調整オッズ比と95%CIのみ。一次接種OR0.759[0.654,0.881]、追加接種OR0.261[0.207,0.328]。",
+          "reason": "原著PMC10962621／DOI 10.1080/21645515.2024.2322795の公式NLM BioC XML84,269バイト・取得JST・SHA256(596b080e216d7d38e2044de5c0296084c47a8371f7cc3feb3f39b69ae3746823)を保存し、GitHub全量base64の独立SHA256と完全一致。本文で直接出版OR/95%CI/ケース定義と解析母集団を照合。観察研究の接種状況別関連であり、政策導入・義務化の因果効果や実際の防止件数ではない。重症度には原著レベル2の中等症を含む。",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10962621/",
+          "source_sha256": "596b080e216d7d38e2044de5c0296084c47a8371f7cc3feb3f39b69ae3746823",
           "evidence_refs": [
-            "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
-            "data/raw/research/issue20-scope/P03-publisher-preview.pdf",
-            "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+            "data/audits/CHATGPT_P03_3_4_CAI2024_BOUNDED_SOURCE_S_PASS_20261215.json",
+            "data/audits/CODEX_P03_3_4_CAI2024_NAGASAKI_VACCINATION_PRIMARY_ORIGINAL_20261215.json",
+            "data/raw/research/p03-3-4/cai_2024_nagasaki_vaccination_hospital_severity_pmc10962621_original_bioc.xml"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "関連データあり・直接対応未確認",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "入院件数又は入院リスクを定義したアウトカムの掲載なし。全頁の該当アウトカム表又は直接研究資料を特定。"
+          "scope": "長崎県2020-03-14～2022-08-31の検査陽性患者のワクチン接種状況と入院の有無（41,382人）の公表調整ORと95%CIのみ。",
+          "reason": "ワクチン接種状況の観察研究と政府の政策実施の因果効果は異なる。地域・期間・未確認感染・接種選択の交絡、政策種別、効果推定対象を網羅していない。",
+          "study_scope_gap": "全国47都道府県の政策別入院/重症化抑制の反事実推定、他種NPI、実際の防止件数、絶対リスク、適切な対照群、期間・属性別の研究要求全範囲は未確認。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
@@ -2681,7 +2685,17 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 3,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "research_scope_gap": "全国47都道府県の政策別入院/重症化抑制の反事実推定、他種NPI、実際の防止件数、絶対リスク、適切な対照群、期間・属性別の研究要求全範囲は未確認。",
+        "source_versions": [
+          {
+            "format": "official NLM BioC XML",
+            "path": "data/raw/research/p03-3-4/cai_2024_nagasaki_vaccination_hospital_severity_pmc10962621_original_bioc.xml",
+            "sha256": "596b080e216d7d38e2044de5c0296084c47a8371f7cc3feb3f39b69ae3746823",
+            "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC10962621/unicode",
+            "acquired_at_jst": "2026-12-15T11:03:49.719069+09:00"
+          }
+        ]
       }
     },
     {
@@ -23724,7 +23738,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 100,
+    "reviewed_source_PASS_count": 101,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -23734,7 +23748,7 @@
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
     "latest_review_at_jst": "2026-12-15T11:05:00+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 9,
+    "reviewed_source_HOLD_count": 8,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23749,7 +23763,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_P03_4_MOTIVATE2023_BOUNDED_SOURCE_SHA256_S_PASS_20261215.json",
+    "latest_decision_audit": "data/audits/CHATGPT_P03_3_4_CAI2024_BOUNDED_SOURCE_S_PASS_20261215.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -23782,16 +23796,16 @@
       "A03-14",
       "P03-4"
     ],
-    "latest_decision_type": "P03_4_MOTIVATE2023_BOUNDED_SOURCE_SHA256_PASS",
+    "latest_decision_type": "P03_3_4_CAI2024_NAGASAKI_VAX_STATUS_CLINICAL_OR_BOUNDED_SOURCE_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-15T11:05:00+09:00",
+      "at_jst": "2026-12-15T11:04:19.954+09:00",
       "items": [
-        "P03-4"
+        "P03-3"
       ],
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_P03_4_MOTIVATE2023_BOUNDED_SOURCE_SHA256_S_PASS_20261215.json",
-      "s_pass": 100,
-      "s_hold": 9
+      "audit": "data/audits/CHATGPT_P03_3_4_CAI2024_BOUNDED_SOURCE_S_PASS_20261215.json",
+      "s_pass": 101,
+      "s_hold": 8
     },
     "latest_bounded_source_acceptance": {
       "item": "C02-15",
@@ -23802,8 +23816,8 @@
       "legacy_unchanged": true
     },
     "source_status_counts": {
-      "PASS": 100,
-      "HOLD": 9
+      "PASS": 101,
+      "HOLD": 8
     },
     "codex_20261215_latest_batch": "data/audits/CODEX_QA_20261215_BATCH.json",
     "last_bounded_source_acceptance": {
