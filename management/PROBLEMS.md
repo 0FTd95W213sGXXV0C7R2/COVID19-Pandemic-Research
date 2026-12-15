@@ -1354,3 +1354,9 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 - 対象：厚労省公式[分割版 V 比率の解説](https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/houkoku20/dl/05.pdf)（1,570,689B）。HTTP200受信後 `RECOVERY_STATE_WRITE_FAILED`、理由 `RECOVERY_PREPARATION_FAILED`。復旧ID `54c2250a3da2ee10502fc03333d287362157c2989a845823babf4fc55d85dda1`。JST 09:31:05→09:31:40、`repair_official_acquisition`を再取得なし1回実行、`ORIGINAL_MISSING`・`originalSaved=null`、保存原本・SHA読戻し**HOLD**。
 - 対照：同一厚労省・同一報告書の`maegaki.pdf`、`01.pdf`、`07.pdf`は実バイト・来歴読戻し3/3 PASS。既存#63の断続的復旧台帳/オブジェクト保存障害系列として、[Issueコメント](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63#issuecomment-7718815871)に再現条件・Codex向け受入条件を追記済み。原本実在をSHA文字列だけから推定しない。研究監査： [H01-2章別PDF監査](../data/audits/CHATGPT_H01_2_2020_SPLIT_REPORT_OWNER_ORIGINAL_ARCHIVE_QA_20261215.json)。
 - 課題解消条件：Codex側で`RECOVERY_PREPARATION_FAILED`を隔離再現→競合/永続書込の修正→owner認証/原本存在と独立SHA照合→欠落時非成功→Preview試験・無料枠・ロールバック→承認済み統合本番配備。研究側では再DL・修正・配備未実施。#63および05.pdf保存HOLD継続。
+
+
+### 2026-12-15 09:53 JST／JPSRE #65：令和6年度病床機能報告・施設票XLSXの原本整合性拒否
+- 公式URL: https://www.mhlw.go.jp/content/10800000/001299890.xlsx 、報告書一覧 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/open_data_00018.html 。本番v20で`download_official_url`を1回試行、**HTTP200／受信・想定6,612,551B／`INTEGRITY_MISMATCH` (`FILE_STRUCTURE_UNVERIFIED`)／保存0**。上限16MB以下でのINTEGRITY段階失敗。JST 2026-12-15T09:52:12.104+09:00。再試行なし、外部経路DNS失敗。ZIP形式や真正HTTP原本バイトが未検証なので不正な拡張子や誤検知のどちらかも不明。
+- [技術課題#65](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/65)へ再現・原因未確定・保護Preview回帰・構造チェック保持・owner読戻しSHA受入条件を登録。既存#63はSTORAGE/RECOVERY障害であり、今回はINTEGRITY障害。
+- 研究の[限定監査](../data/audits/CHATGPT_A05_13_2024_WORKFORCE_SOURCE_SCOPE_AND_INTEGRITY_GATE_20261215.json)。対象2024年度職員数は2024年7月1日報告時点で、2024年3月27日COVID病床との同時点実働スタッフ・人時の代替ではない。A05-13 S-HOLDを継続。**プラグイン改修・本番配備0、再取得0、根拠なしPASS0**。
