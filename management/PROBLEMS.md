@@ -1372,3 +1372,9 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 - 再現：2026-12-15 11:22–11:25 JST、v20固定配備 dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ で保存済4原本を原本SHA+partition manifest+attestation SHA指定で read_official_csv_page 各1回→4/4 ARCHIVE_EGRESS_DENIED。同じ四組で read_official_file_verification 各1回→4/4 VERIFICATION_UNAVAILABLE。H32-01 verify_official_file は FILE_VERIFICATION_UNAVAILABLE。search_saved_files は最初の32記録のみ走査し該当なし、coverageComplete=false（不存在の証明ではない）。新規owner原本DLなし。
 - 一方、JPSRE preview_official_csv で5つの公式掲載CSVの現行原バイトSHAが既存監査5 SHAと全件一致、候補previewは成功。したがって通信拒否を公的掲載消失・過去の誤SHAと混同しない。研究監査は[今回H04-9](../data/audits/CHATGPT_H04_9_2024_PUBLISHED_ROUNDING_RECONCILIATION_20261215.json)。
 - 解除条件：所有者認可を保持した既存4原本のowner readback、原本+来歴SHA整合、区画読み出し正常化、拒否時明示的非成功、保護Previewでの再現・回帰と無料枠/ロールバック確認。原本再取得や認可緩和による回避はしない。Codex起動禁止は維持。研究上の限定S=PASSは保持するが、**今回のJPSRE原本読戻し検査自体はHOLD**。
+
+### 2026-12-15T11:30:23.273+09:00／C04-9：月次/年次統計の版接続未検証（既存R292問題の範囲拡張）
+- 現象：総務省e-Statの飲食店売上高(百万円・全国・76飲食店)を4系列で照合。改訂年次と改訂月次12か月平均の差が必要丸め上限1百万円を超える年は2013～2021年の9年。旧年次と旧月次12か月平均も2013/14/15/16/17/19年の6年で超過し、特に2013～15年は双方で数十百万円の差。2022～2025年の改訂年次は上限内。詳細は[今回の334公表値監査](../data/audits/CHATGPT_C04_9_FOUR_OFFICIAL_SERIES_2013_2025_VINTAGE_ARITHMETIC_20261215.json)。
+- 公式根拠：[統計局の調査結果用語](https://www.stat.go.jp/data/mbss/yougo.html)は年次値を四捨五入前の月次推計値の平均を四捨五入して作成すると記す。ただし同一公表版の年次・月次推計であることを本件4系列について証明していないため、計算残差だけで元統計の誤記と断定しない。異なる版の混在や訂正・基準変更の影響が未確定。
+- 重大度：高（版間集計変数）。影響：2013～2021年の年次政策・飲食産業の基準系列へ月次平均を代入してはいけない。保全：既存4表の原値・公表版・暫定符号を保持、研究用分析は未許可。解決条件：各表のデータ公表版/年次算定対象の月次確報版/改訂履歴を一次資料で照合し、2013～15年と2017～21年差の原因を特定。版不明ではI=NOT_ASSESSED、データ選択を固定しない。
+- 分類：既存R292の同一問題の重点監査延長として扱い、別途問題IDや技術Issueは新設しない。JPSREで4 e-Stat API対象ページ正常取得（165+13+144+12=334件）。owner原本全バイト読み戻しはこのターン未実施、Codex0、S判定変更なし。
