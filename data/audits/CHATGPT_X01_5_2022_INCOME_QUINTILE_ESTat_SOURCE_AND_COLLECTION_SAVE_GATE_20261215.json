@@ -1,0 +1,66 @@
+{
+  "id": "CHATGPT_X01_5_2022_INCOME_QUINTILE_ESTat_SOURCE_AND_COLLECTION_SAVE_GATE_20261215",
+  "item": "X01-5",
+  "recorded_at_jst": "2026-12-15T10:28+09:00",
+  "recording_time_precision": "minute estimated from session tool chronology",
+  "target": "source-identification and bounded acquisition gate, not complete X01-5 income covariate",
+  "source": {
+    "publisher": "厚生労働省 / e-Stat",
+    "statsDataId": "0002042789",
+    "title": "令和4年国民生活基礎調査 所得五分位値－中央値，年次別",
+    "survey_year": 2022,
+    "release_date": "2024-03-25",
+    "retrieved_metadata_at_jst": "2026-12-15T10:27:35.422+09:00",
+    "metadata_response_sha256": "0aa4aa75ebec3d939292a20bdc0e28d83868092f35485029008a7e072f21fce0",
+    "units": "万円",
+    "table_dimensions": {
+      "group": "五分位値4境界+中央値",
+      "historical_year_axis": "1985–2021",
+      "reported_table_cells": 185
+    },
+    "notes": [
+      "2019 income not surveyed in 2020",
+      "1994 Hyogo excluded",
+      "2010 Iwate/Miyagi/Fukushima excluded",
+      "2011 Fukushima excluded",
+      "2015 Kumamoto excluded"
+    ],
+    "scope_limitation": "National household income quantile boundaries and median are not the prefecture/individual-specific same-cohort income needed for the existing 47-prefecture research estimate; not interchangeable."
+  },
+  "jpsre": {
+    "version": "v20",
+    "checked_at_jst": "2026-12-15T10:26:45.374+09:00",
+    "metadata_retrieval": "PASS metadata only",
+    "candidate_api_values_page": {
+      "rows": 10,
+      "total": 185,
+      "pagination_complete": false,
+      "api_response_sha256": "b2272b6a7b80b6aa55708d91ea4480029c5d8a0761301ac231d9ffedf43a6e8d"
+    },
+    "collection_job_id": "4e1ba6405e60f943ee0ccbe3de338d3d4590174c6bdc9bdc17f75d69f6f13146",
+    "job_query_sha256": "6387f86ef9b54a6b30c75243bbba6c3030814e00c9fae6190b5cfbfeb3addad1",
+    "job_state": "PAUSED",
+    "job_reason": "save_failed",
+    "verified_pages": 0,
+    "verified_rows": 0,
+    "attempted_resume_calls": 5,
+    "subsequent_calls_repeated_paused_revision_2": true,
+    "archive_success": false
+  },
+  "qa": {
+    "S": "HOLD",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "new_item_pass": 0,
+    "global_S_PASS_last_known": 92,
+    "global_S_HOLD_last_known": 17,
+    "legacy_PASS": 20,
+    "legacy_HOLD": 89
+  },
+  "next": [
+    "Codex handles durable JPSRE collection save_failed with safe Preview and owner-scoped readback; do not flood retries.",
+    "For X01-5, locate primary 47-prefecture income-strata/covariate definition in exact study (JAMA publisher 403 historically) and verify sample and income year before acceptance.",
+    "Do not promote household national quantiles into prefectural respondent group covariates."
+  ]
+}
