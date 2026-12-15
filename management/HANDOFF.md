@@ -4522,3 +4522,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T14:43:29.851+09:00／P03-6 Hayashi原著のUndermind全文検証
 - [新規監査](../data/audits/P03-6_HAYASHI_FULLTEXT_FORMAL_SOURCE_REVIEW_20261215.json)：全文Methods §2.3/2.4、Table1、Fig2/3を確認。予測ピーク入院2088/2650/4272、遅延1/3/7日、入院仮定のFig2図注と本文/補足表の不一致を記録。原本2件SHA、2592組数値一致は既存GitHub証拠を再利用。原本取得HTTPの正確なJSTは未確認（GitHub初回コミットは13:02:26 JST）。Sugishita全文はUndermindでも取得不可。限定原本忠実度PASS、正式P03-6 S-HOLD、新規昇格0。I/A移行なし。Undermind記録：https://app.undermind.ai/projects/8c0e3d60-1a7d-4dae-a7cf-0bf1c6599e47?path=/P03-6_Hayashi2020_fulltext_source_QA_20261215.md
+
+
+## 2026-12-15T14:44:46.406+09:00／政策・便益・損失対応109項目マトリクス
+- 成果：[109項目政策・便益・損失対応マトリクス](POLICY_BENEFIT_HARM_MATRIX_20261215.md)、[機械可読109行・341候補リンク](../data/metadata/POLICY_BENEFIT_HARM_109_MATRIX_20261215.json)。109項目すべて保持、11政策系統との341検証候補リンク、既存SAPと項目ID集合一致、GitHub保存・読み戻し一致。
+- 重要：リンクは仮説。特定政策の実際の曝露・便益・損失・因果効果は未測定。政策強度指数、施設独自措置、資源配分指針、支援給付の制度/実績を区別。先行論文の推定値と観測値も別管理。
+- 基準原台帳2026-12-15T11:45:06+09:00、S=PASS104/HOLD5。新規QA昇格0、新規推定0。次に、結果を左右する政策とアウトカムの「named use」I-QAと個別分析仕様を詰める。正式台帳は改変しない。
