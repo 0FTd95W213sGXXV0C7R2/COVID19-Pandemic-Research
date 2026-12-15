@@ -2549,3 +2549,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 10:06:42 JST — A05-13 bed function report
 [Audit](../data/audits/A05-13_BED_FUNCTION_REPORT_SCOPE_20261215.json): official annual 2017–2024 pages and staffing/operating-bed fields identified. 2024 July 1 reference date. Daily staff availability and hours not verified; annual originals not yet acquired. S-HOLD; no analysis authorization.
+
+
+### 2026-12-15 10:08:10 JST — A05-13 FY2023 facility report
+[Receipt](../data/audits/A05-13_FY2023_FACILITY_RECEIPT_20261215.json): official facility XLSX acquisition attempted; receipt and archive probe recorded. Seven ward files remain; missing reporting and prefectural revisions retained. Independent hash and source values not verified; S-HOLD.
