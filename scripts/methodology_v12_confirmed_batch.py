@@ -136,8 +136,13 @@ def run():
         "region_code": str, "model": str, "quality": str, "source_path": str
     })
     manifest = pd.read_csv(SOURCE / "manifest.csv", dtype=str, keep_default_na=False)
-    if len(batch) != 37 or len(manifest) != 51 or len(obs) != 5017:
-        fail(f"Input snapshot differs from verified README: batch={len(batch)}, manifest={len(manifest)}, observations={len(obs)}")
+    # Follow newly added confirmed input candidates without silently accepting partial batches.
+    if not len(batch) or not len(manifest) or not len(obs):
+        fail("Empty batch, manifest or observations")
+    if not batch["n"].str.fullmatch(r"\\d+").all():
+        fail("Non-integer expected observation counts")
+    if int(batch["n"].astype(int).sum()) != len(obs):
+        fail("Batch declared observation counts do not equal observation rows")
     if any(t.candidate_id.duplicated().any() for t in (batch, manifest)):
         fail("Duplicate candidate_id in catalog")
     if not set(batch.candidate_id).issubset(set(manifest.candidate_id)):
