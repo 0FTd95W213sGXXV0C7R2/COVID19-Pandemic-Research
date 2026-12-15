@@ -1,0 +1,218 @@
+{
+  "audit_id": "DOT-AUD-20261215-204",
+  "recorded_at_jst": "2026-12-15T18:31:02.168+09:00",
+  "head_before_write": "ac717ec5399e5083b5f4de5cabe406d632cc46e5",
+  "method": "新規候補2ファイルの目的全件。既存のe-Stat保存応答を値・地域・時点・男女計・総人口・人・表IDで直接突合し、基礎候補の分子と人口から×100,000を独立再計算。許容絶対差1e-8。空欄は空欄、ゼロはゼロを確認。",
+  "coverage": {
+    "rows": 1833,
+    "checked": 1833,
+    "match": 1833,
+    "mismatch": 0,
+    "indeterminate": 0,
+    "sampling_rate": 1,
+    "new_unique_official_population_coordinates": 0,
+    "distinct_official_population_coordinates_in_this_join": 141,
+    "recalculated": 1692,
+    "blank_outputs": 282
+  },
+  "official_archives": [
+    {
+      "path": "data/audits/r165_api/0003448222.json",
+      "blob": "678dcddbce7fa9305c26e23422bec7e63d5b0283",
+      "source": "https://www.e-stat.go.jp/dbview?sid=0003448222",
+      "reported_upstream_sha256": "557c3a0a0b973dfd76177936ede87b48bcfd60749abd5af3d44c8282adfa1446"
+    },
+    {
+      "path": "data/audits/r165_api/0004001644.json",
+      "blob": "bf26c0844dfb04a0249a9ae4be752c9a5c025054",
+      "source": "https://www.e-stat.go.jp/dbview?sid=0004001644",
+      "reported_upstream_sha256": "58f0915e441b25ceda4aa7d46294176733a7dfcb5f2cfbfc1069e26226a1effa"
+    }
+  ],
+  "scope_limit": "保存した公開統計応答の照合で、上流HTTP原バイトSHAの再計算ではない。数値転記・分母由来・変換のみ。10/1人口は月次実測人口ではない。死亡は公表累積の月境界差で発生日別死亡ではない。病院報告の患者延数・延べ受診は実人数やリスクではない。政策対象の分母・年齢調整・時差・交絡・研究分析を検証していない。全行HOLDを維持。",
+  "next": "対象版が変わった場合だけ再検証。研究側による用途別I判定がない限り分析へ進めない。",
+  "head": "1eeb03d8b3c49ca9dd2f0013b0336a0c98c483aa",
+  "population_keys": 144,
+  "tests": [
+    {
+      "base": "data/analysis_ready/P_A02_ANNUAL_JOIN_CANDIDATE_20261215.csv",
+      "out": "data/analysis_ready/P_A02_ANNUAL_POPULATION_RATE_CANDIDATE_20261215.csv",
+      "base_blob": "55a73c16906c09beb9019d86de2fca539fc460af",
+      "out_blob": "2799357ee625fc6186ed9598fe2be7d31e67024c",
+      "rows": 141,
+      "unique_keys": 141,
+      "base_rows": 141,
+      "contexts": 141,
+      "denominators": 141,
+      "metrics": [
+        {
+          "source": "inpatient_metric100_annual",
+          "result": "inpatient_metric100_per100k",
+          "number": 94,
+          "zero": 0,
+          "blank": 47,
+          "negative": [],
+          "max_abs_difference": 1.1641532182693481e-10
+        },
+        {
+          "source": "outpatient_extended_visits_annual",
+          "result": "outpatient_extended_visits_per100k",
+          "number": 141,
+          "zero": 0,
+          "blank": 0,
+          "negative": [],
+          "max_abs_difference": 1.1641532182693481e-10
+        }
+      ],
+      "quality": {
+        "HOLD": 141
+      },
+      "pop_table_by_year": {
+        "2020": "0003448222",
+        "2021": "0004001644",
+        "2022": "0004001644"
+      },
+      "archive_direct_matches": 141,
+      "distinct_archive_coordinates": 141
+    },
+    {
+      "base": "data/analysis_ready/P_E_DEATH_MONTH_JOIN_CANDIDATE_20261215.csv",
+      "out": "data/analysis_ready/P_E_DEATH_MONTH_POPULATION_RATE_CANDIDATE_20261215.csv",
+      "base_blob": "788a82974641bf929db78507d1a83b2ae9bcf2d6",
+      "out_blob": "ab8e9af2b029b51af3397f04857a6e6492736820",
+      "rows": 1692,
+      "unique_keys": 1692,
+      "base_rows": 1692,
+      "contexts": 1692,
+      "denominators": 1692,
+      "metrics": [
+        {
+          "source": "death_net_cumulative_change",
+          "result": "death_net_change_per100k",
+          "number": 1457,
+          "zero": 282,
+          "blank": 235,
+          "negative": [],
+          "max_abs_difference": 1.7763568394002505e-15
+        }
+      ],
+      "quality": {
+        "HOLD": 1692
+      },
+      "pop_table_by_year": {
+        "2020": "0003448222",
+        "2021": "0004001644",
+        "2022": "0004001644"
+      },
+      "archive_direct_matches": 1692,
+      "distinct_archive_coordinates": 141
+    }
+  ],
+  "errors": [],
+  "archive_axes": [
+    [
+      "0003448222",
+      "tab",
+      [
+        [
+          "008",
+          "人口"
+        ]
+      ]
+    ],
+    [
+      "0003448222",
+      "cat01",
+      [
+        [
+          "204",
+          "人口"
+        ]
+      ]
+    ],
+    [
+      "0003448222",
+      "cat02",
+      [
+        [
+          "000",
+          "男女計"
+        ]
+      ]
+    ],
+    [
+      "0003448222",
+      "cat03",
+      [
+        [
+          "001",
+          "総人口"
+        ]
+      ]
+    ],
+    [
+      "0003448222",
+      "time",
+      [
+        [
+          "2020001001",
+          "2020年10月1日現在"
+        ]
+      ]
+    ],
+    [
+      "0004001644",
+      "tab",
+      [
+        [
+          "008",
+          "人口"
+        ]
+      ]
+    ],
+    [
+      "0004001644",
+      "cat01",
+      [
+        [
+          "204",
+          "人口"
+        ]
+      ]
+    ],
+    [
+      "0004001644",
+      "cat02",
+      [
+        [
+          "000",
+          "男女計"
+        ]
+      ]
+    ],
+    [
+      "0004001644",
+      "cat03",
+      [
+        [
+          "001",
+          "総人口"
+        ]
+      ]
+    ],
+    [
+      "0004001644",
+      "time",
+      [
+        [
+          "2021001001",
+          "2021年10月1日現在"
+        ],
+        [
+          "2022001001",
+          "2022年10月1日現在"
+        ]
+      ]
+    ]
+  ]
+}
