@@ -2452,3 +2452,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 「持家の帰属家賃を除く総合」と「家賃を除く総合」は48地域中46地域で数値が異なる。原著で採用した列は未確定、所得系列は二人以上の世帯に限られ、原著の**地域物価差調整済み平均世帯所得**と直接同一視しない。派生した調整済み所得・五分位は計算していない。
 - [監査JSON](../data/audits/CHATGPT_X01_5_2014_PRICE_PARITY_XLS_48_ORIGINAL_CELL_AND_INCOME_KEY_RECONCILIATION_20261215.json) commit `23e1219fdbd25170922d2d6d9eb6af568490792a` 保存・全文読戻し一致。新規原本取得0、コード修正0。**X01-5 S-HOLD、全109件S-PASS92/S-HOLD17（新規昇格0）**、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。
 - 次は[原著](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2781935)の補足資料で世帯範囲・物価指数の列・所得年・地域物価差調整式・所得五分位の境界を直接確定する。現在のキー一致をモデル再現性の証明とはせず、原本の重複取得をしない。
+
+
+### 2026-12-15 09:39 JST／H01-2：保存済み分割PDFの無再取得再検証、05.pdf HOLD固定
+- [独立再検証監査](../data/audits/CHATGPT_H01_2_2020_SPLIT_PDF_NONREFETCH_RECOVERY_GATE_20261215.json)をGitHub保存・読戻しPASS。JPSRE v20の`verify_official_file`で既保存2020年人口動態統計`maegaki.pdf`、`01.pdf`、`07.pdf`の**原本・来歴実バイト読戻し3/3再PASS**。各SHAは前回監査の`a4956dae...`、`c16f754f...`、`03f5181a...`と一致。新規取得・元データ再取得は0。
+- 失敗済み`05.pdf`（比率の解説）のSHA `bdbf3590...`に対する`inspect_official_file`は**`ORIGINAL_UNAVAILABLE`**、保存完了を証明できず引き続きS-HOLD。既存復旧ID`54c2250a3da2ee10502fc03333d287362157c2989a845823babf4fc55d85dda1`の修復再実行・原本再DLなし。[本体Issue #63](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63)で実装修正を待つ。
+- `07.pdf`に対するPDF転送準備では1,271,423B・SHA一致・5チャンクを確認。ただしチャット添付未確認、OCR未実行。`read_official_file_chunk`一試行は`FILE_TRANSFER_CHUNK_RANGE`となり、**追加チャンク読込の成功を主張しない**。保存原本自体の既存認証PASSは別の`verify_official_file`結果による。
+- 進捗指標：2020年の用途限定I=`PASS_FOR_NAMED_USE`（定義適合のみ）を継承、C=`PARTIAL_ACQUISITION`、A=`NOT_AUTHORIZED`、109件S-PASS92/HOLD17のまま。新規原本0、新規全体PASS0、率計算0・分析0・配備0。次回は#63の隔離修正・Preview受入証拠が出た場合に限り05保存復旧と原本/来歴SHA照合を行う。同一失敗の反復探索は禁止。
