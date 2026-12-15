@@ -28,3 +28,7 @@ After each packet commit actual artifacts and update the existing results JSON a
 
 ### 2026-12-15 09:51:52 JST — P03-3 archive egress blocker
 [Audit](../data/audits/P03-3_CHUNK_EGRESS_BLOCK_20261215.json). MHLW PDF 7,382,526 bytes, SHA256 1e3b85e0bba9c8f973b62eae50f73f5def7f09ccb6cbf859c936430dfb042d9a; durable archive receipt verified, independent full-byte hash pending. Four of 29 chunk receipts confirmed. Later batch returned ARCHIVE_EGRESS_DENIED; runtime call limit also encountered. Codex: diagnose authorized egress policy/quota, reproduce with bounded sequential calls, preserve owner authentication, do not bypass limits or redownload unchanged source. Independently hash full original and record evidence; no PASS until gate met. P03-3 S-HOLD; analysis prohibited. Codex execution not yet confirmed.
+
+
+### 2026-12-15 09:56:15 JST — P03-4
+[Host blocker](../data/audits/P03-4_MOTIVATE_HOST_BLOCK_20261215.json): LSHTM PDF host not approved; no network attempted. Codex to obtain authorized original, verify SHA256 and resolve CI discrepancies against publisher tables; do not bypass policy. S-HOLD.
