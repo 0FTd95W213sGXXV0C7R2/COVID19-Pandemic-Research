@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-15T19:07:00+09:00",
+  "recorded_at_jst": "2026-12-15T19:08:00+09:00",
   "item_id": "H01-12",
   "title": "WHO GHE 2019 COVID-19 cause code 395: methodology and research-use eligibility assessment",
   "evidence_basis": {
@@ -11,7 +11,8 @@
       "https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/ghe2021_daly_methods.pdf",
       "https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/ghe2021_cod_methods.pdf",
       "https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/global-health-estimates-leading-causes-of-dalys"
-    ]
+    ],
+    "api_blob_sha": "ed4cf4c3c092bc01a2d1c272f8cdea08462c85b4"
   },
   "confirmed_methodological_facts": [
     "WHO GHE 2021 added COVID-19 and other pandemic-related mortality (OPRM) as cause categories to account for the emerging disease burden of the COVID-19 pandemic.",
@@ -19,20 +20,23 @@
     "For GHE 2021, YLLs are calculated from WHO estimates of deaths by region, cause, age and sex; YLD estimates for most causes draw on GBD 2021 country estimates.",
     "The GHE 2021 DALY is YLL + YLD; its methods use prevalence-based YLDs, omit age weighting and time discounting, and adjust YLDs for comorbidity.",
     "WHO states that GHE 2021 estimates for 2000-2021 are not directly comparable with previous WHO estimates because of data and methodological revisions.",
-    "WHO's current GHE page publishes a 2019 time point alongside 2020-2023 in the same revised series; the existence of a 2019 record is a retrospective statistical classification/time-series fact, not evidence by itself of a Japan COVID-19 pandemic burden in 2019."
+    "WHO's current GHE page publishes a 2019 time point alongside 2020-2023 in the same revised series; the existence of a 2019 record is a retrospective statistical classification/time-series fact, not evidence by itself of a Japan COVID-19 pandemic burden in 2019.",
+    "The archived 2019 Japan all-age, both-sex COVID-19 API point estimates are YLD 346.63, YLL 0 and DALY 346.63 years. These are modelled estimates in a retrospectively revised series, not proof of contemporaneous observed COVID-19 burden."
   ],
   "research_interpretation": {
     "2019_temporal_role": "PRE_PANDEMIC_REFERENCE_YEAR",
     "eligible_as_covid_policy_outcome": "NO",
     "eligible_as_policy_exposure_period": "NO",
-    "possible_use": "At most, a clearly labelled pre-pandemic reference/baseline after confirming the exact release vintage, numeric values, estimation metadata and uncertainty intervals. Do not interpret the code label alone as observed COVID-19 cases, deaths, or disability in Japan during 2019.",
+    "possible_use": "Do not use as an observed COVID-19 outcome or as a 2019 policy effect. It may be retained only as a WHO-reported retrospective model estimate with an explicit pre-pandemic temporal label, pending explanation of the non-zero YLD and uncertainty-interval construction.",
     "causal_or_correlational_analysis": "Do not combine 2019 as a pandemic-period outcome with post-2020 policy variables. Any use as a baseline must preserve the distinction between retrospective modelled estimates and contemporaneous observed burden."
   },
   "unresolved_checks": [
-    "The saved API and CSV row values for Japan, year 2019, cause 395 must be inspected to determine whether the relevant YLD/YLL/DALY point estimates are zero, non-zero, missing, or suppressed; this assessment does not assert their numeric values.",
     "The exact WHO release/vintage and API metadata attached to the 2019 records must be established.",
     "The uncertainty intervals and any GBD 2021 model outputs underlying the COVID-19 2019 records must be verified.",
-    "The original workbook cells must still be independently mapped to the 180 component rows; API-to-CSV agreement does not complete that check."
+    "The original workbook cells must still be independently mapped to the 180 component rows; API-to-CSV agreement does not complete that check.",
+    "The 2019 Japan all-age, both-sex point estimates have now been read from the archived API: YLD 346.63, YLL 0, DALY 346.63. Determine the exact GBD 2021 estimation mechanism that yields non-zero pre-pandemic YLD.",
+    "The reported lower uncertainty bound differs between YLD (180.94) and DALY (109.62), although their point estimates are equal and YLL point/limits are zero. Verify whether this reflects independently calculated marginal uncertainty intervals, output transformation, or a data/metadata inconsistency; do not assume an error or equivalence.",
+    "Independently confirm these values against the full curated 2019-2023 WHO source workbook/file and inspect all relevant age/sex strata before formal adoption."
   ],
   "decision": {
     "formal_item_adoption": "NOT_ADOPTED",
@@ -45,5 +49,31 @@
   "source_notes": {
     "WHO_GHE_2021_DALY_Methods": "Section 1.2 and 1.4; Section 2; Section 4.1-4.2; Annex Table A.",
     "WHO_GHE_2023_page": "States that country-level DALY, YLL and YLD estimates are available for 2019 and later listed years, and that the revised 2000-2023 estimates are not comparable with previous WHO releases."
+  },
+  "observed_values": {
+    "geography": "Japan (JPN)",
+    "year": 2019,
+    "age_group": "TOTAL",
+    "sex": "TOTAL",
+    "cause": "COVID-19",
+    "yld": {
+      "point_estimate": 346.63,
+      "low": 180.94,
+      "high": 583.64,
+      "unit": "years"
+    },
+    "yll": {
+      "point_estimate": 0,
+      "low": 0,
+      "high": 0,
+      "unit": "years"
+    },
+    "daly": {
+      "point_estimate": 346.63,
+      "low": 109.62,
+      "high": 583.64,
+      "unit": "years"
+    },
+    "source": "Saved WHO GHE_FULL API response, archived as data/raw/research/issue21-health/H01-12-2019.json; original blob SHA ed4cf4c3c092bc01a2d1c272f8cdea08462c85b4."
   }
 }
