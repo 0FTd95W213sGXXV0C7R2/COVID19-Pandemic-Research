@@ -3762,3 +3762,8 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 既存[第三者表示からの転記CSV](../data/curated/public_source_transcriptions/h01_mhlw_eStat_table5_4_2017_2024_monthly_final_96_cells_transcribed_20261203.csv)と公式APIの年×月96座標全件が**96/96一致、不一致0**。月12件の合計と同表の年計が**8/8一致**。年計2017～2024順に1,340,567 / 1,362,470 / 1,381,093 / 1,372,755 / 1,439,856 / 1,569,050 / 1,576,016 / 1,605,378。新規JPSRE原典バイト認証SHAは未検証（保存APIページのSHAのみ）。
 - [一次API原値照合監査JSON](../data/audits/CHATGPT_H01_3_ESTAT_MONTHLY_MORTALITY_BASELINE_INDEPENDENT_API_CROSSCHECK_20261215.json)をcommit `645512ff263988757e684e21856a3b336d0b5059` で保存し全文読み戻し一致。別モデルの超過死亡（期待死亡と観測死亡の差）を月次96セルの観測死亡と混同しない。H01-3 **S-HOLD維持**、新規項目PASS0、S-PASS92/HOLD17維持、I未評価、分析未認可。H02-3のPMC補足PDFはJPSREが`OFFICIAL_HOST_NOT_APPROVED`で通信前拒否、再試行なし。
 - 次の解消条件：実際の超過死亡の同一モデル・同一基準線の月/週系列の出版社原本・原バイトSHA・版・時間粒度の検証。政府観測死亡の確定値と推計を明示的に別系列とする。原本HTTPバイトの認証なしにSOURCE完全PASSへ昇格しない。
+
+### 2026-12-15T09:03:35.673+09:00／DOT-AUD-20261215-190：H02-3補足S1の公開原本を初取得
+- [NIH/NLMの公開PMC原本](https://pmc-oa-opendata.s3.amazonaws.com/PMC9454255.1/Data_Sheet_1.PDF)（CC BY、104,657 B、1頁、SHA-256 `754d9cf6a3700bdaf23c6188eaeeb5c904e989451bdabd352a955bf1423af699`）を無改変で[保存](../data/raw/research/h02-3/nomura_et_al_2022_supplement_s1_pmc9454255v1.pdf)。Nomuraほか（2022）・DOI `10.3389/fpsyg.2022.863300` の版 `PMC9454255.1`、公式メタデータのMD5とも一致。本論文PDFは再取得なし。
+- S1 p.1、All／2021年3～5月（T2）。目的検査3/3（100%、無作為ではない。189との別検査通算14）：見出しの対応者985人、PHQ-9 ≥10の16.6%（95% CI 14.4～19.1）は本論文と一致2、不一致0。S1は割合と区間のみで、閾値の正確な人数は非掲載のため判定不能1。丸め済み区分の合算や逆算を原値としない。症状閾値であり臨床診断・全国有症率ではない。
+- [証拠・チェック座標](../data/audits/DOT-AUD-20261215-190_H02_3_PMC_SUPPLEMENT_S1.json)。H02-3 S-HOLD、採否、分析は変更なし。次は著者公表の実数または図1正式訂正が新たに得られた場合のみ確認し、同じS1は再取得しない。

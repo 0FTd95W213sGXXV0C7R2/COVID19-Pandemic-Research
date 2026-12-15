@@ -34,3 +34,7 @@ Codexは変更ファイル、コミット、試験結果、配備ID、残課題�
 - 最終コミットのPreview `dpl_2JJJG2o7sPrWZ5TpGRFhiapEaRVE` は2026-12-15 08:57:25 JSTにREADY。未認証のアクセスはVercelで401。本番は既存配備 `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ`。
 - 本番の所有者認証付き既存ジョブ照会は `COMPLETE`、rev. 2、1ページ、47行（対象47/47）。page 1の報告SHA-256は引き継ぎ記載値と一致。保存原本のバイト長、独立SHA-256、取得時点のURLと日時はUNKNOWN。e-Stat再取得は0件。
 - 実OAuthでのリリース判定は保留。公開済み本番コネクタに原本読戻しツールがなく、Previewには所有者ジョブ用ストレージおよび原本転送の設定がない。分離環境で実認証、取得禁止、保存原本全チャンクの照合が必要。X01-5の研究判定はHOLD。
+
+### 2026-12-15T09:03:35.673+09:00／JPSRE Issue #63：保存・復旧台帳障害（重複実行なし）
+- [Issue #63](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63) と [PROBLEMS.md](PROBLEMS.md) の既報 `RECOVERY_LEDGER_UNAVAILABLE → ORIGINAL_MISSING` を参照。HTTP成功は原本保存成功ではない。復旧試行は既に1回で非再試行。担当の実装・実行開始は未確認。
+- Codex側の受入候補：同一の保存障害を隔離環境で検証し、所有者認証済み・実バイトが残る場合のみ修復。欠落・他所有者・ストレージ一時障害を区別し、SHAや再取得から歴史原本を作り直さない。現件は本番再取得せず、配備・権限変更なし。研究作業は影響のない原典監査を継続。
