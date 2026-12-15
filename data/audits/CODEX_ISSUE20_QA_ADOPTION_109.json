@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-15T11:11:55.977+09:00",
+  "recorded_at_jst": "2026-12-15T11:45:06+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -8560,23 +8560,60 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-15T11:45:06+09:00",
+        "audit_reference": "data/audits/CHATGPT_H01_3_EXDEATHS_FARRINGTON_3_ORIGINALS_BOUNDED_S_PASS_20261215.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（指標範囲限定）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "研究班『日本の超過および過少死亡数ダッシュボード』の2026年12月15日現在公開版Farrington法の全死因48地域（47都道府県＋全国）・2017年1月1日～2025年12月28日の470週、Observed／Estimated／95Upper／95Lowerの各公表原値。補正あり／なし推定ファイル計2本、別途歴史的観測65088行。公表時点版に限定し、他原著の超過死亡モデルを含まない。",
+          "reason": "研究班公開CSV原バイト3本（2,779,744B / 389,020B / 389,021B）をHTTP200で取得しJST・URL・SHA256を保持、GitHub保存後の別Actions実行で3/3原バイト再SHA256一致。Observed.csv 48地域×1356週=65088ユニーク行、2種の推定ファイル各48地域×470週×4公表列=90240セル。各モデル全90240数値セルに欠測/非数値/負値0、各22560地域週のObserved列は同一版Observed.csvの補正別該当列22560/22560一致。95上下限・推定値の不整合0。別のGitHub取得読み取りでも推定CSV各90240数値セルの座標・値型を確認した。推定モデル計算の再現性やモデル正しさは未証明。",
+          "source_url": "https://exdeaths-japan.org/en/",
+          "source_versions": [
+            {
+              "format": "research-consortium published CSV (unweighted/weighted historical observed)",
+              "path": "data/raw/research/h01-3-exdeaths-dashboard/Observed.csv",
+              "sha256": "06b5554c04ceb4cb926dc3791fa1b448cbc81b67b5677289d400858a194fdf95",
+              "bytes": 2779744,
+              "acquired_at_jst": "2026-12-15T11:42:11.446747+09:00",
+              "source_url": "https://exdeaths-japan.org/data/Observed.csv"
+            },
+            {
+              "format": "research-consortium published weekly model CSV (unweighted)",
+              "path": "data/raw/research/h01-3-exdeaths-dashboard/Estimates.csv",
+              "sha256": "a8dfd6f3d9b044ebef63c0b73a47c757f9f2b12cfaaef4b1bb5cbc4f0e6dd019",
+              "bytes": 389020,
+              "acquired_at_jst": "2026-12-15T11:42:12.824124+09:00",
+              "source_url": "https://exdeaths-japan.org/data/Estimates.csv"
+            },
+            {
+              "format": "research-consortium published weekly model CSV (weighted)",
+              "path": "data/raw/research/h01-3-exdeaths-dashboard/Estimates_weighted.csv",
+              "sha256": "1c2aeb550a1d4c26016698c17447c9a6d448b93e9cdd5367bc342bdd32314582",
+              "bytes": 389021,
+              "acquired_at_jst": "2026-12-15T11:42:14.263202+09:00",
+              "source_url": "https://exdeaths-japan.org/data/Estimates_weighted.csv"
+            }
+          ],
+          "source_sha256s": [
+            "06b5554c04ceb4cb926dc3791fa1b448cbc81b67b5677289d400858a194fdf95",
+            "a8dfd6f3d9b044ebef63c0b73a47c757f9f2b12cfaaef4b1bb5cbc4f0e6dd019",
+            "1c2aeb550a1d4c26016698c17447c9a6d448b93e9cdd5367bc342bdd32314582"
+          ],
           "evidence_refs": [
+            "data/audits/CHATGPT_H01_3_EXDEATHS_FARRINGTON_3_ORIGINALS_BOUNDED_S_PASS_20261215.json",
+            "data/audits/CHATGPT_H01_3_EXDEATHS_3_PUBLISHED_ORIGINALS_20261215.json",
+            "data/audits/CHATGPT_H01_3_EXDEATHS_ARCHIVED_THREE_SOURCE_CROSSCHECK_20261215.json",
+            "data/audits/CHATGPT_H01_3_EXDEATHS_FARRINGTON_PUBLISHED_DATA_ASSET_SCOPE_AND_VERSION_GATE_20261215.json",
             "data/metadata/h01/h01_original_excess_mortality_papers_model_estimate_6_periods_20261203.csv",
             "docs/H01_MHLW_2017_2024_ANNUAL_FINAL_AND_EXCESS_MORTALITY_METHOD_AUDIT_20261203.md",
             "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
-          ]
+          ],
+          "passed_at_jst": "2026-12-15T11:45:06+09:00"
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "部分取得（指標範囲限定）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "同一モデル・基準線・地域粒度の週/月系列が未確定。研究別推定の区間を観測死亡の時系列にしない。"
+          "scope": "本研究班の全死因Farrington公表版は48地域・470週×2モデルCSV固定座標が取得・監査済み。他研究の方法・死亡原因別・リビジョン・研究全要求への接続は未取得/未監査。",
+          "reason": "超過死亡は観測死亡−Farrington法による推定死亡と予測区間に依存するモデル量。生の死亡観測数、政策で回避された死亡数、他研究のITS推計との混同を避ける。",
+          "study_scope_gap": "他2原著Onozuka・Devanathanの同一モデル定義/出版値の完全性、2022年モデル算出法変更前の版、2024年確定人口動態月次への母集団接続、属性/死因別の全要求範囲、地域・週/月推定値の年次集約および政策因果影響は本限定認定の対象外。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
@@ -8593,7 +8630,34 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 3,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "research_scope_gap": "他2原著Onozuka・Devanathanの同一モデル定義/出版値の完全性、2022年モデル算出法変更前の版、2024年確定人口動態月次への母集団接続、属性/死因別の全要求範囲、地域・週/月推定値の年次集約および政策因果影響は本限定認定の対象外。",
+        "source_versions": [
+          {
+            "format": "research-consortium published CSV (unweighted/weighted historical observed)",
+            "path": "data/raw/research/h01-3-exdeaths-dashboard/Observed.csv",
+            "sha256": "06b5554c04ceb4cb926dc3791fa1b448cbc81b67b5677289d400858a194fdf95",
+            "bytes": 2779744,
+            "acquired_at_jst": "2026-12-15T11:42:11.446747+09:00",
+            "source_url": "https://exdeaths-japan.org/data/Observed.csv"
+          },
+          {
+            "format": "research-consortium published weekly model CSV (unweighted)",
+            "path": "data/raw/research/h01-3-exdeaths-dashboard/Estimates.csv",
+            "sha256": "a8dfd6f3d9b044ebef63c0b73a47c757f9f2b12cfaaef4b1bb5cbc4f0e6dd019",
+            "bytes": 389020,
+            "acquired_at_jst": "2026-12-15T11:42:12.824124+09:00",
+            "source_url": "https://exdeaths-japan.org/data/Estimates.csv"
+          },
+          {
+            "format": "research-consortium published weekly model CSV (weighted)",
+            "path": "data/raw/research/h01-3-exdeaths-dashboard/Estimates_weighted.csv",
+            "sha256": "1c2aeb550a1d4c26016698c17447c9a6d448b93e9cdd5367bc342bdd32314582",
+            "bytes": 389021,
+            "acquired_at_jst": "2026-12-15T11:42:14.263202+09:00",
+            "source_url": "https://exdeaths-japan.org/data/Estimates_weighted.csv"
+          }
+        ]
       }
     },
     {
@@ -23768,7 +23832,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 103,
+    "reviewed_source_PASS_count": 104,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -23776,9 +23840,9 @@
       "HOLD": 89
     },
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
-    "latest_review_at_jst": "2026-12-15T11:11:55.977+09:00",
+    "latest_review_at_jst": "2026-12-15T11:45:06+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 6,
+    "reviewed_source_HOLD_count": 5,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23793,7 +23857,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_P03_5_SWE2026_CAMBRIDGE_BOUNDED_S_PASS_20261215.json",
+    "latest_decision_audit": "data/audits/CHATGPT_H01_3_EXDEATHS_FARRINGTON_3_ORIGINALS_BOUNDED_S_PASS_20261215.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -23825,18 +23889,19 @@
       "H04-1",
       "A03-14",
       "P03-4",
-      "P03-5"
+      "P03-5",
+      "H01-3"
     ],
-    "latest_decision_type": "P03_5_SWE2026_CAMBRIDGE_COUNTERFACTUAL_MORTALITY_POINT_ESTIMATES_BOUNDED_SHA256_PASS",
+    "latest_decision_type": "H01_3_EXDEATHS_FARRINGTON_48_REGIONS_470_WEEK_TWO_ESTIMATE_CSV_BOUNDED_S_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-15T11:11:55.977+09:00",
+      "at_jst": "2026-12-15T11:45:06+09:00",
       "items": [
-        "P03-5"
+        "H01-3"
       ],
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_P03_5_SWE2026_CAMBRIDGE_BOUNDED_S_PASS_20261215.json",
-      "s_pass": 103,
-      "s_hold": 6
+      "audit": "data/audits/CHATGPT_H01_3_EXDEATHS_FARRINGTON_3_ORIGINALS_BOUNDED_S_PASS_20261215.json",
+      "s_pass": 104,
+      "s_hold": 5
     },
     "latest_bounded_source_acceptance": {
       "item": "C02-15",
@@ -23847,8 +23912,8 @@
       "legacy_unchanged": true
     },
     "source_status_counts": {
-      "PASS": 103,
-      "HOLD": 6
+      "PASS": 104,
+      "HOLD": 5
     },
     "codex_20261215_latest_batch": "data/audits/CODEX_QA_20261215_BATCH.json",
     "last_bounded_source_acceptance": {
