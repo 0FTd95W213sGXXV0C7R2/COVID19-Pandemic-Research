@@ -4295,4 +4295,4 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T11:45:56.828+09:00／H01-3原著全文照合・2論文6期間（ChatGPT/Undermind）
 - 起点：2026-12-15正式109項目S=PASS103/HOLD6。GitHub[監査記録](../data/audits/CHATGPT_H01_3_UNDERMIND_FULLTEXT_TABLE1_CHECK_20261215.json)と[Undermind全文記録](https://app.undermind.ai/projects/8c0e3d60-1a7d-4dae-a7cf-0bf1c6599e47?path=/H01-mortality/H01_2026-12-15_Dev25_Ono21_fulltext_Table1_QA.md)を保存・読戻し。Devanathan Table 1の5行、Onozuka Table 1の1行を既存6行CSVと照合、点推計・95% eCI・対象期間6/6一致。不一致0。観測死亡5,927,372はDevanathan全期間、1,190,409はOnozuka 2020-02-13以降。両研究の起点と死亡データ版を混合しない。
-- PDF所在はUndermindで確認したがバイト取得・SHA256・永続保存・読み戻し未実施。JPSREは学術ホスト未対応、修復Genspark担当につき再取得・復旧0。正式H01-3 S-HOLD、I=NOT_ASSESSED、A=NOT_AUTHORIZED維持。次回の直接不足条件は正規バイト保存と独立読み戻し照合。新規S-PASS0。Codex利用0。
+- PDF所在はUndermindで確認したがバイト取得・SHA256・永続保存・読み戻し未実施。JPSREは学術ホスト未対応、修復Genspark担当につき再取得・復旧0。本2本の論文自体は原本バイト検証HOLD。一方、同時進行で確認したFarrington公表ダッシュボード3原本の[限定S-PASS](../data/audits/CHATGPT_H01_3_EXDEATHS_FARRINGTON_3_ORIGINALS_BOUNDED_S_PASS_20261215.json)により、H01-3**項目S=PASS**、正式総数104/109（残5）。I=NOT_ASSESSED、A=NOT_AUTHORIZED維持。次回の直接不足条件は正規バイト保存と独立読み戻し照合。新規S-PASS0。Codex利用0。
