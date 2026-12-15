@@ -4109,3 +4109,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 正式[109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)を更新：B03-10 S=PASS（公開原著の回答27施設に関する公表件数・割合に限定）／C=PARTIAL_ACQUISITION／I=NOT_ASSESSED／A=NOT_AUTHORIZED。全体S-PASS92→93、S-HOLD17→16、109不変。旧七条件20/89不変、分析0。新規原本1件、既存原本の重複取得0。
 - 限界：非回答23施設、対象外病院、都道府県別（原著識別子なし）、同時点の現場原記録や院内ルールの内容・遵守実績は未検証。ルールあり7/10対なし3/17の記述割合を因果効果とみなさない。JPSRE v20は出版社ドメインをOFFICIAL_HOST_NOT_APPROVEDで登録前拒否（通信0B）。許可制限を迂回せず、GitHub Actionsで出版社公式URLから取得・保存。
 - 次：残16件の他項目へ。同一PDFの再取得・重複監査はしない。研究要求上の未観測施設・時点別実運用は独立一次出典が得られたときに別監査。
+
+
+### 2026-12-15T10:36:32.783+09:00／C03-13 家計支援未受給調査
+- [監査](../data/audits/CHATGPT_C03_13_MHLW_HOUSEHOLD_SUPPORT_20261215.json)：厚労省PDF p.50に申請したが不給付・窓口相談後申請不能の回答割合を発見。適格者分母ではない。HTTP200 5,652,045B取得、保存読戻しARCHIVE_EGRESS_DENIED、既存recoveryをCodex修復後再開。S-HOLD維持、分析なし。
