@@ -1,0 +1,71 @@
+name: B01-11 Unoki 2020 primary PPE source QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - '.github/workflows/b01-11-unoki-primary-ppe.yml'
+permissions:
+  contents: write
+concurrency:
+  group: b01-11-unoki-ppe-2020
+  cancel-in-progress: false
+jobs:
+  original:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - name: Acquire exact Unoki 2020 PMC fulltext and verify bounded PPE source values
+        run: |
+          python - <<'PY'
+          import datetime, hashlib, json, pathlib, urllib.request, urllib.parse, xml.etree.ElementTree as ET, html
+          source='https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC7537292/unicode'
+          root=pathlib.Path('data/raw/research/b01-11')
+          audit=pathlib.Path('data/audits')
+          root.mkdir(parents=True,exist_ok=True);audit.mkdir(parents=True,exist_ok=True)
+          target=root/'unoki_2020_ams2_584_pmc7537292_original_bioc.xml'
+          manifest=audit/'CODEX_B01_11_UNOKI2020_PMC_ORIGINAL_PPE_QA_20261215.json'
+          jst=datetime.timezone(datetime.timedelta(hours=9))
+          out={'item':'B01-11','recorded_at_jst':datetime.datetime.now(jst).isoformat(),'source_url':source,'doi':'10.1002/ams2.584','pmcid':'PMC7537292','source_format':'NLM BioC XML','publisher_pdf_binary_identity':'NOT_ESTABLISHED','license':'CC BY-NC 4.0 attribution/noncommercial; original unmodified XML','status':'HOLD','qa_v2':{'S':'HOLD','C':'PARTIAL_ACQUISITION','I':'NOT_ASSESSED','A':'NOT_AUTHORIZED'}}
+          try:
+              req=urllib.request.Request(source,headers={'User-Agent':'COVID19-Pandemic-Research/1.0 (OA-original-source-QA)','Accept':'application/xml'})
+              with urllib.request.urlopen(req,timeout=35) as res:
+                  final=res.geturl()
+                  host=urllib.parse.urlparse(final)
+                  if host.scheme!='https' or host.hostname!='www.ncbi.nlm.nih.gov':raise ValueError('untrusted redirect')
+                  original=res.read(3000001)
+                  out.update(http_status=res.status,final_url=final,content_type=res.headers.get('content-type'))
+                  if res.status!=200 or not 1000<len(original)<=3000000:raise ValueError('size/http invalid')
+              parsed=ET.fromstring(original)
+              text=' '.join(html.unescape(x).strip() for x in parsed.itertext() if x and x.strip())
+              checks={'exact_title':'Personal protective equipment use' in text and 'PPE' in text,'japan':'Japan' in text,'sample_460':'460' in text,'n95_353':'353' in text,'n95_reuse_185':'185' in text,'n95_reuse_pct':'52.4' in text,'heat_pct':'75.2' in text,'adverse_pct':'93.5' in text}
+              if not all(checks.values()):raise ValueError('wrong article or source table absent: '+str(checks))
+              ratio=[('sample_n95_use',353,460,76.7),('n95_reuse_user_denominator',185,353,52.4),('n95_shortage_user_denominator',41,353,11.6),('waterproof_gown_use',389,460,84.6),('goggles_use',122,460,26.5),('goggles_reuse',58,122,47.5),('any_ppe_adverse',430,460,93.5),('heat_adverse',346,460,75.2)]
+              numeric=[{'id':k,'n':n,'d':d,'published_pct':p,'recomputed_pct':round(n/d*100,4),'match':abs(n/d*100-p)<0.06} for k,n,d,p in ratio]
+              if not all(v['match'] for v in numeric):raise ValueError('printed ratio check failed')
+              digest=hashlib.sha256(original).hexdigest()
+              target.write_bytes(original)
+              verify=target.read_bytes()
+              if verify!=original or hashlib.sha256(verify).hexdigest()!=digest:raise ValueError('source byte readback mismatch')
+              out.update(status='ORIGINAL_SAVED_LOCAL_SHA_PASS',source_bytes=len(original),source_sha256=digest,source_path=str(target),article_checks=checks,table_checks=numeric,readback_sha256=hashlib.sha256(verify).hexdigest(),source_qa='HOLD_PENDING_INDEPENDENT_REMOTE_READBACK_AND_SOURCE_SCOPE',scope='Japan ICU respondents n=460, directly published PPE shortages, reuse and adverse events only; no all-healthcare-worker or population inference')
+          except Exception as e:
+              if target.exists():target.unlink()
+              out.update(status='ORIGINAL_VALIDATION_FAILED',error=f'{type(e).__name__}: {e}')
+          out['recorded_at_jst']=datetime.datetime.now(jst).isoformat()
+          manifest.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps({'status':out['status'],'source_bytes':out.get('source_bytes'),'sha256':out.get('source_sha256'),'error':out.get('error'),'recorded_at_jst':out['recorded_at_jst']},ensure_ascii=False))
+          PY
+      - name: Save immutable source and audit or precise failure record
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/raw/research/b01-11/unoki_2020_ams2_584_pmc7537292_original_bioc.xml data/audits/CODEX_B01_11_UNOKI2020_PMC_ORIGINAL_PPE_QA_20261215.json || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "archive(B01-11): correct Unoki 2020 original PPE data with bounded QA"
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
