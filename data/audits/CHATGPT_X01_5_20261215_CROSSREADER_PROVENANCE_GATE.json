@@ -1,0 +1,86 @@
+{
+  "audit_id": "CHATGPT_X01_5_20261215_CROSSREADER_PROVENANCE_GATE",
+  "recorded_at_jst": "2026-12-15T11:20:43+09:00",
+  "record_datetime_kind": "timestamp of successful GitHub Actions cross-reader audit, not HTTP original acquisition timestamp",
+  "item_id": "X01-5",
+  "actor": "ChatGPT + normal GitHub Actions, Codex not used",
+  "source": "Yoshikawa Y, Kawachi I. Association of Socioeconomic Characteristics With Disparities in COVID-19 Outcomes in Japan. JAMA Network Open 2021. DOI 10.1001/jamanetworkopen.2021.17060",
+  "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8281007/supplementaryFiles",
+  "source_member": "jamanetwopen-e2117060-s001.pdf",
+  "saved_source": "data/raw/research/x01-5/yoshikawa_kawachi_2021_supplement1.pdf",
+  "original_pdf": {
+    "bytes": 751699,
+    "pages": 17,
+    "sha256": "f10a68d8fe103c3ca4d7fa09ba797c36b69d605222603c52d3c47075db493a6b",
+    "github_blob_sha1": "9f03a381976f9f287d350dd842a54bccc1a23a3d",
+    "independent_github_full_byte_sha256": "PASS",
+    "new_original_downloads_this_turn": 0,
+    "initial_source_acquisition_at_jst": null,
+    "git_initial_commit_at_jst": "2026-12-15T04:33:21+09:00",
+    "archival_audit_window_jst": [
+      "2026-12-15T04:32:03+09:00",
+      "2026-12-15T04:33:16.446+09:00"
+    ],
+    "provenance_limit": "Git commit or audit session time is not actual HTTP retrieval time."
+  },
+  "original_coordinate_scope": {
+    "table1_page": 2,
+    "table2_page": 3,
+    "table3_page": 5,
+    "variable": "2014 mean annual household income adjusted by regional price parities",
+    "unit": "thousand JPY",
+    "prefectures": 47,
+    "values_47_matched_by_two_independent_readers": true,
+    "reader_methods": [
+      "pypdf layout",
+      "Poppler pdftotext -layout"
+    ],
+    "original_income_numeric_values": 47,
+    "original_income_matches": 47,
+    "quintile_intervals": 5,
+    "quintile_interval_endpoints": 10,
+    "quintile_counts": [
+      9,
+      9,
+      9,
+      10,
+      10
+    ],
+    "unassigned": 0,
+    "mismatched_reader_values": 0,
+    "source_match_status": "PASS_BOUNDED"
+  },
+  "reusable_prior_evidence": [
+    "data/audits/DOT-AUD-20261215-182_X01_5_YOSHIKAWA_KAWACHI_INCOME.json",
+    "data/audits/DOT-AUD-20261215-184_X01_5_2014_GOVERNMENT_INPUT_REPLAY_47.json",
+    "data/audits/CHATGPT_X01_5_SOURCE_ACQUISITION_PROVENANCE_GATE_20261215.json"
+  ],
+  "actions": {
+    "initial_extract": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49445227596",
+    "crossreader_first_failed_missing_poppler": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49445551490",
+    "crossreader_after_fix_succeeded": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49445776643",
+    "source_crossreader_file": "data/audits/CHATGPT_X01_5_JAMA_SUPPLEMENT_47_CROSSREADER_SOURCE_QA_20261215.json",
+    "workflow": ".github/workflows/x01-5-supplement-existing-source-qa.yml"
+  },
+  "assessment": {
+    "source": "HOLD",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "research_adoption": "NOT_ADOPTED",
+    "source_bounded_values_complete": true,
+    "full_item_source_qa_promoted": false,
+    "main_blocker": "Exact JST of original HTTP acquisition event not in archived evidence; historical 2014 raw source population and version remain separate; cannot infer download time from archive commit.",
+    "new_direct_value_source_claim": "Published author eTable 2/3 source values and quintile boundaries only, not individual income and not COVID outcomes or policy causal estimates"
+  },
+  "formal_ledger_snapshot": {
+    "s_pass": 103,
+    "s_hold": 6,
+    "old_seven_condition_pass": 20,
+    "old_seven_condition_hold": 89,
+    "other_agent_p03_5_promoted_before_this_record": true
+  },
+  "follow_up": "Recover actual first source HTTP acquisition JST from immutable source request log if present; do not invent it; only if impossible and essential consider controlled re-acquisition preserving both events and verify identical version; apply bounded S-PASS only after independent full requirements; do not re-audit 47 already matched values.",
+  "analytical_model_run": false,
+  "additional_stats_downloads": 0
+}
