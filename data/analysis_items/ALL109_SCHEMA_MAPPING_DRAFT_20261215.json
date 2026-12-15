@@ -1,0 +1,4101 @@
+{
+  "recorded_at_jst": "2026-12-15T22:13:57.823+09:00",
+  "target_schema": [
+    "項目ID",
+    "指標名",
+    "変数分類",
+    "観測期間",
+    "時間粒度",
+    "地域粒度",
+    "地域コード",
+    "属性",
+    "実測値",
+    "単位",
+    "分母",
+    "出典",
+    "原本内位置",
+    "品質判定",
+    "研究上の注意点",
+    "記録日時"
+  ],
+  "scope": "candidate mapping only; exact header does not prove semantics; no conversion authorized",
+  "rules": [
+    "Never infer missing values or quality",
+    "Preserve original rows and all source fields in sidecar",
+    "Multi-measure rows require explicit metric-specific unpivot and unit review",
+    "Do not treat adoption as quality or analysis permission",
+    "Keep analysis permission and missing reason as sidecar fields when present",
+    "Resolve NEW-SUPPLY-01 blob change before conversion"
+  ],
+  "groups": [
+    {
+      "group": 0,
+      "ids": [
+        "P01-2",
+        "P01-8",
+        "P01-12"
+      ],
+      "source_header": [
+        "item_id",
+        "date",
+        "geography",
+        "time_grain",
+        "metric",
+        "value",
+        "flag",
+        "source_path",
+        "source_row",
+        "source_url",
+        "research_note",
+        "adoption",
+        "recorded_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "metric"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "観測期間": {
+          "candidates": [
+            "date"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "time_grain"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "value"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_url",
+            "source_path"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [
+            "source_row"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "品質判定": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_note"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "recorded_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": null,
+      "conversion_allowed": false
+    },
+    {
+      "group": 1,
+      "ids": [
+        "P01-6",
+        "P01-7"
+      ],
+      "source_header": [
+        "series",
+        "prefecture",
+        "start_date",
+        "end_date",
+        "source_id",
+        "locator",
+        "interval_id",
+        "start_decision_date",
+        "start_decision_source",
+        "announcement_date",
+        "release_decision_date",
+        "release_decision_source",
+        "date_of_first_non_designation",
+        "end_semantics",
+        "geographic_scope",
+        "item_id",
+        "time_grain",
+        "source_path",
+        "research_note",
+        "adoption",
+        "recorded_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "変数分類": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "観測期間": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "時間粒度": {
+          "candidates": [
+            "time_grain"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [
+            "geographic_scope"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "単位": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_path",
+            "source_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [
+            "locator"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "品質判定": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_note"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "recorded_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [
+        "start_date",
+        "end_date"
+      ],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": null,
+      "conversion_allowed": false
+    },
+    {
+      "group": 2,
+      "ids": [
+        "P01-10"
+      ],
+      "source_header": [
+        "id",
+        "region",
+        "start",
+        "end",
+        "days",
+        "source",
+        "note",
+        "certified",
+        "open",
+        "close",
+        "alcohol",
+        "observations",
+        "closed_after_20",
+        "difference",
+        "computed_percent",
+        "unit",
+        "source_path",
+        "grain",
+        "research_note",
+        "quality",
+        "migration_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "変数分類": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "観測期間": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "時間粒度": {
+          "candidates": [
+            "grain"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "単位": {
+          "candidates": [
+            "unit"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source",
+            "source_path"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_note",
+            "note"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "migration_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [
+        "start",
+        "end"
+      ],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": null,
+      "conversion_allowed": false
+    },
+    {
+      "group": 3,
+      "ids": [
+        "P01-20"
+      ],
+      "source_header": [
+        "interval_id",
+        "series",
+        "prefecture",
+        "start_date",
+        "end_date",
+        "population_reference_year",
+        "population_as_of_date",
+        "population_persons",
+        "area_code",
+        "e_stat_stats_data_id",
+        "e_stat_official_response_sha256",
+        "policy_intervals_blob_sha",
+        "population_denominator_blob_sha",
+        "method",
+        "quality_state",
+        "item_id",
+        "source_path",
+        "research_note",
+        "recorded_migration_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "変数分類": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "観測期間": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "時間粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域コード": {
+          "candidates": [
+            "area_code"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "population_persons"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_path"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality_state"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_note"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "recorded_migration_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [
+        "start_date",
+        "end_date"
+      ],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": null,
+      "conversion_allowed": false
+    },
+    {
+      "group": 4,
+      "ids": [
+        "P01-22"
+      ],
+      "source_header": [
+        "id",
+        "region",
+        "individual_requests",
+        "orders",
+        "periods",
+        "legal_basis",
+        "source",
+        "start",
+        "end",
+        "locator",
+        "hours_alcohol",
+        "group_size",
+        "source_path",
+        "grain",
+        "research_note",
+        "quality",
+        "migration_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "変数分類": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "観測期間": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "時間粒度": {
+          "candidates": [
+            "grain"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "単位": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source",
+            "source_path"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [
+            "locator"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_note"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "migration_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [
+        "start",
+        "end"
+      ],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": null,
+      "conversion_allowed": false
+    },
+    {
+      "group": 5,
+      "ids": [
+        "P01-23"
+      ],
+      "source_header": [
+        "id",
+        "region",
+        "start",
+        "end",
+        "exception",
+        "source",
+        "locator",
+        "source_path",
+        "grain",
+        "research_note",
+        "quality",
+        "migration_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "変数分類": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "観測期間": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "時間粒度": {
+          "candidates": [
+            "grain"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "単位": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source",
+            "source_path"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [
+            "locator"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_note"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "migration_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [
+        "start",
+        "end"
+      ],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": null,
+      "conversion_allowed": false
+    },
+    {
+      "group": 6,
+      "ids": [
+        "P02-1"
+      ],
+      "source_header": [
+        "item_id",
+        "date",
+        "prefecture",
+        "prefecture_id",
+        "metric",
+        "value",
+        "grain",
+        "source_url",
+        "original_path",
+        "source_cell",
+        "research_note",
+        "quality",
+        "migration_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "metric"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "観測期間": {
+          "candidates": [
+            "date"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "grain"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域コード": {
+          "candidates": [
+            "prefecture_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "value"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_url"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [
+            "source_cell"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_note"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "migration_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": null,
+      "conversion_allowed": false
+    },
+    {
+      "group": 7,
+      "ids": [
+        "P02-13"
+      ],
+      "source_header": [
+        "item_id",
+        "metric",
+        "value",
+        "grain",
+        "source_url",
+        "source_path",
+        "research_note",
+        "quality",
+        "migration_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "metric"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "観測期間": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "時間粒度": {
+          "candidates": [
+            "grain"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "value"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_url",
+            "source_path"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_note"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "migration_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": null,
+      "conversion_allowed": false
+    },
+    {
+      "group": 8,
+      "ids": [
+        "P03-1",
+        "P03-13",
+        "P03-10"
+      ],
+      "source_header": [
+        "study",
+        "geography",
+        "period",
+        "metric",
+        "estimate",
+        "lower",
+        "upper",
+        "interval_type",
+        "model",
+        "source_url",
+        "recorded_jst",
+        "item_id",
+        "source_path",
+        "time_grain",
+        "research_note",
+        "adoption",
+        "recorded_migration_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "metric"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "観測期間": {
+          "candidates": [
+            "period"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "time_grain"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "estimate"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_url",
+            "source_path"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "品質判定": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_note"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "recorded_jst",
+            "recorded_migration_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": null,
+      "conversion_allowed": false
+    },
+    {
+      "group": 9,
+      "ids": [
+        "P03-3",
+        "P03-4",
+        "P03-5",
+        "P03-6",
+        "P03-9"
+      ],
+      "source_header": [
+        "item_id",
+        "geography",
+        "period",
+        "metric",
+        "value",
+        "unit",
+        "source_url",
+        "source_path",
+        "research_note",
+        "quality",
+        "migration_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "metric"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "観測期間": {
+          "candidates": [
+            "period"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "value"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [
+            "unit"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_url",
+            "source_path"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_note"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "migration_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": null,
+      "conversion_allowed": false
+    },
+    {
+      "group": 10,
+      "ids": [
+        "P03-12"
+      ],
+      "source_header": [
+        "paper_id",
+        "treated_prefecture",
+        "comparator_prefecture",
+        "published_estimate_percent",
+        "ci95_lower_percent",
+        "ci95_upper_percent",
+        "reported_p_value",
+        "window",
+        "original_outcome",
+        "numeric_interpretation",
+        "source",
+        "source_locator",
+        "visual_pdf_review",
+        "research_adoption",
+        "recorded_at_jst",
+        "item_id",
+        "source_path",
+        "research_note",
+        "recorded_migration_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "変数分類": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "観測期間": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "時間粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "published_estimate_percent"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source",
+            "source_path"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [
+            "source_locator"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "品質判定": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_note"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "recorded_at_jst",
+            "recorded_migration_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [
+        "window"
+      ],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": null,
+      "conversion_allowed": false
+    },
+    {
+      "group": 11,
+      "ids": [
+        "E00-1",
+        "E00-4",
+        "E00-7",
+        "E00-8",
+        "E00-12",
+        "E00-13",
+        "A01-1",
+        "A01-3",
+        "A01-6",
+        "A02-1",
+        "A02-2",
+        "A02-14",
+        "A03-4",
+        "A03-6",
+        "A03-14",
+        "A04-1",
+        "A04-3",
+        "A05-1",
+        "A05-2",
+        "A05-13",
+        "H01-1",
+        "H01-2",
+        "H01-3",
+        "H01-8",
+        "H01-11",
+        "H01-12",
+        "H02-3",
+        "H02-8",
+        "H02-11",
+        "H03-1",
+        "H03-7",
+        "H04-1",
+        "H04-5",
+        "H04-9",
+        "H05-5",
+        "H05-6",
+        "H06-1",
+        "H06-2",
+        "B01-5",
+        "B01-7",
+        "B01-11",
+        "B02-1",
+        "B02-4",
+        "B02-6",
+        "B02-11",
+        "B02-12",
+        "B03-1",
+        "B03-9",
+        "B03-10",
+        "G01-4",
+        "G01-5",
+        "G01-6",
+        "G01-8",
+        "G01-15",
+        "G01-16",
+        "B02-9",
+        "H03-16",
+        "NEW-SUPPLY-01",
+        "X01-1",
+        "X01-3",
+        "X01-4",
+        "X01-5",
+        "X01-12",
+        "X01-13",
+        "X01-16",
+        "X01-19",
+        "X01-20"
+      ],
+      "source_header": [
+        "項目ID",
+        "指標名",
+        "変数分類",
+        "観測期間",
+        "時間粒度",
+        "地域粒度",
+        "地域コード",
+        "属性",
+        "実測値",
+        "単位",
+        "分母",
+        "出典",
+        "原本内位置",
+        "品質判定",
+        "研究上の注意点",
+        "記録日時"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "項目ID"
+          ],
+          "status": "exact_header"
+        },
+        "指標名": {
+          "candidates": [
+            "指標名"
+          ],
+          "status": "exact_header"
+        },
+        "変数分類": {
+          "candidates": [
+            "変数分類"
+          ],
+          "status": "exact_header"
+        },
+        "観測期間": {
+          "candidates": [
+            "観測期間"
+          ],
+          "status": "exact_header"
+        },
+        "時間粒度": {
+          "candidates": [
+            "時間粒度"
+          ],
+          "status": "exact_header"
+        },
+        "地域粒度": {
+          "candidates": [
+            "地域粒度"
+          ],
+          "status": "exact_header"
+        },
+        "地域コード": {
+          "candidates": [
+            "地域コード"
+          ],
+          "status": "exact_header"
+        },
+        "属性": {
+          "candidates": [
+            "属性"
+          ],
+          "status": "exact_header"
+        },
+        "実測値": {
+          "candidates": [
+            "実測値"
+          ],
+          "status": "exact_header"
+        },
+        "単位": {
+          "candidates": [
+            "単位"
+          ],
+          "status": "exact_header"
+        },
+        "分母": {
+          "candidates": [
+            "分母"
+          ],
+          "status": "exact_header"
+        },
+        "出典": {
+          "candidates": [
+            "出典"
+          ],
+          "status": "exact_header"
+        },
+        "原本内位置": {
+          "candidates": [
+            "原本内位置"
+          ],
+          "status": "exact_header"
+        },
+        "品質判定": {
+          "candidates": [
+            "品質判定"
+          ],
+          "status": "exact_header"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "研究上の注意点"
+          ],
+          "status": "exact_header"
+        },
+        "記録日時": {
+          "candidates": [
+            "記録日時"
+          ],
+          "status": "exact_header"
+        }
+      },
+      "period_components": [],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": null,
+      "conversion_allowed": false
+    },
+    {
+      "group": 12,
+      "ids": [
+        "C01-1"
+      ],
+      "source_header": [
+        "item_id",
+        "year",
+        "school_type",
+        "subject",
+        "mean_correct",
+        "questions",
+        "mean_correct_pct",
+        "source_url",
+        "status",
+        "variable_class",
+        "temporal_granularity",
+        "geographic_granularity",
+        "quality",
+        "analysis_permission",
+        "research_notes"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "year"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "temporal_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [
+            "geographic_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "単位": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_url"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [],
+          "status": "unmapped"
+        }
+      },
+      "period_components": [
+        "year"
+      ],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 13,
+      "ids": [
+        "C01-7"
+      ],
+      "source_header": [
+        "item_id",
+        "indicator",
+        "variable_class",
+        "period",
+        "temporal_granularity",
+        "geography",
+        "region_code",
+        "subject",
+        "baseline_grade",
+        "months_after_closure",
+        "value",
+        "unit",
+        "method",
+        "standard_error",
+        "ci_lower",
+        "ci_upper",
+        "source_url",
+        "source_locator",
+        "prior_audit",
+        "quality",
+        "analysis_permission",
+        "notes",
+        "recorded_at_jst",
+        "score_quartile",
+        "percentile_range"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "indicator"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "period"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "temporal_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域コード": {
+          "candidates": [
+            "region_code"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "value"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [
+            "unit"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_url"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [
+            "source_locator"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "recorded_at_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 14,
+      "ids": [
+        "C01-9"
+      ],
+      "source_header": [
+        "item_id",
+        "indicator",
+        "variable_class",
+        "start",
+        "end",
+        "temporal_granularity",
+        "geography",
+        "region_code",
+        "unit_of_observation",
+        "group",
+        "days_band",
+        "value",
+        "unit",
+        "denominator",
+        "source_url",
+        "source_csv",
+        "source_recorded_at_jst",
+        "quality",
+        "analysis_permission",
+        "notes",
+        "recorded_at_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "indicator"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "時間粒度": {
+          "candidates": [
+            "temporal_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域コード": {
+          "candidates": [
+            "region_code"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "value"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [
+            "unit"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "分母": {
+          "candidates": [
+            "denominator"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "出典": {
+          "candidates": [
+            "source_url"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "recorded_at_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [
+        "start",
+        "end"
+      ],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 15,
+      "ids": [
+        "C01-12"
+      ],
+      "source_header": [
+        "item_id",
+        "indicator",
+        "variable_class",
+        "fiscal_year",
+        "temporal_granularity",
+        "geography",
+        "region_code",
+        "region_name",
+        "school_scope",
+        "metric",
+        "value",
+        "unit",
+        "source_url",
+        "source_locator",
+        "source_csv",
+        "source_ref",
+        "quality",
+        "analysis_permission",
+        "notes",
+        "recorded_at_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "indicator",
+            "metric"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "fiscal_year"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "temporal_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域コード": {
+          "candidates": [
+            "region_code"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "value"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [
+            "unit"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_url"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [
+            "source_locator"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "recorded_at_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 16,
+      "ids": [
+        "C01-16"
+      ],
+      "source_header": [
+        "item_id",
+        "indicator",
+        "variable_class",
+        "year",
+        "temporal_granularity",
+        "geography",
+        "region_code",
+        "school",
+        "subject",
+        "ses_group",
+        "value",
+        "unit",
+        "source_url",
+        "source_locator",
+        "method",
+        "source_csv",
+        "quality",
+        "analysis_permission",
+        "notes",
+        "recorded_at_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "indicator"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "year"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "temporal_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域コード": {
+          "candidates": [
+            "region_code"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "value"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [
+            "unit"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_url"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [
+            "source_locator"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "recorded_at_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [
+        "year"
+      ],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 17,
+      "ids": [
+        "C02-2"
+      ],
+      "source_header": [
+        "item_id",
+        "indicator",
+        "variable_class",
+        "year",
+        "temporal_granularity",
+        "geography",
+        "region_code",
+        "sex_code",
+        "sex",
+        "value",
+        "unit",
+        "tab_code",
+        "industry_code",
+        "employment_status_code",
+        "time_code",
+        "stats_data_id",
+        "source_retrieved_at_jst",
+        "api_response_sha256",
+        "source_url",
+        "source_csv",
+        "prior_source_qa",
+        "quality",
+        "analysis_permission",
+        "notes",
+        "recorded_at_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "indicator"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "year"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "temporal_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域コード": {
+          "candidates": [
+            "region_code"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "value"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [
+            "unit"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_url"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "recorded_at_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [
+        "year"
+      ],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 18,
+      "ids": [
+        "C02-4"
+      ],
+      "source_header": [
+        "item_id",
+        "indicator",
+        "variable_class",
+        "period",
+        "temporal_granularity",
+        "geography",
+        "region_code",
+        "sex",
+        "metric",
+        "value",
+        "unit",
+        "series",
+        "source_url",
+        "source_locator",
+        "quality",
+        "analysis_permission",
+        "notes",
+        "recorded_at_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "indicator",
+            "metric"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "period"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "temporal_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域コード": {
+          "candidates": [
+            "region_code"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "value"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [
+            "unit"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_url"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [
+            "source_locator"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "recorded_at_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 19,
+      "ids": [
+        "C02-6"
+      ],
+      "source_header": [
+        "item_id",
+        "indicator",
+        "variable_class",
+        "year",
+        "temporal_granularity",
+        "geography",
+        "region_code",
+        "sex",
+        "value",
+        "unit",
+        "series",
+        "source_url",
+        "source_locator",
+        "source_csv",
+        "quality",
+        "analysis_permission",
+        "notes",
+        "recorded_at_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "indicator"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "year"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "temporal_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域コード": {
+          "candidates": [
+            "region_code"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "value"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [
+            "unit"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_url"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [
+            "source_locator"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "recorded_at_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [
+        "year"
+      ],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 20,
+      "ids": [
+        "C02-15"
+      ],
+      "source_header": [
+        "item_id",
+        "year",
+        "month",
+        "industry_code",
+        "size_code",
+        "employment_type_code",
+        "end_of_month_workers",
+        "temporal_granularity",
+        "quality",
+        "analysis_permission",
+        "indicator_name",
+        "variable_class",
+        "geographic_granularity",
+        "region_code",
+        "source_file_id",
+        "source_url",
+        "metadata_recorded_jst",
+        "research_notes"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "indicator_name"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "year"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "temporal_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [
+            "geographic_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域コード": {
+          "candidates": [
+            "region_code"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "end_of_month_workers"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_url"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "metadata_recorded_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [
+        "year",
+        "month"
+      ],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 21,
+      "ids": [
+        "C03-1"
+      ],
+      "source_header": [
+        "item_id",
+        "record_id",
+        "meeting_date",
+        "measurement_period_end_status",
+        "program",
+        "metric",
+        "value",
+        "unit",
+        "precision",
+        "source_url",
+        "source_location",
+        "review_level",
+        "recorded_jst",
+        "variable_class",
+        "temporal_granularity",
+        "geographic_granularity",
+        "quality",
+        "analysis_permission",
+        "research_notes"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "metric"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "時間粒度": {
+          "candidates": [
+            "temporal_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [
+            "geographic_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "value"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [
+            "unit"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_url"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [
+            "source_location"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "recorded_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 22,
+      "ids": [
+        "C03-6"
+      ],
+      "source_header": [
+        "item_id",
+        "fiscal_year",
+        "applications_monthly_mean",
+        "starts_households_monthly_mean",
+        "starts_people_monthly_mean",
+        "ends_households_monthly_mean",
+        "ends_people_monthly_mean",
+        "applications_annual",
+        "starts_households_annual",
+        "starts_people_annual",
+        "ends_households_annual",
+        "ends_people_annual",
+        "source_row",
+        "recorded_at_jst",
+        "variable_class",
+        "temporal_granularity",
+        "geographic_granularity",
+        "source_path",
+        "quality",
+        "analysis_permission",
+        "research_notes"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "fiscal_year"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "temporal_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [
+            "geographic_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "単位": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_path"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [
+            "source_row"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "recorded_at_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 23,
+      "ids": [
+        "C03-13"
+      ],
+      "source_header": [
+        "item_id",
+        "fiscal_year",
+        "indicator_name",
+        "value",
+        "unit",
+        "variable_class",
+        "temporal_granularity",
+        "geographic_granularity",
+        "source_url",
+        "source_path",
+        "evidence_role",
+        "quality",
+        "analysis_permission",
+        "research_notes"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "indicator_name"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "fiscal_year"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "temporal_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [
+            "geographic_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "value"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [
+            "unit"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_url",
+            "source_path"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [],
+          "status": "unmapped"
+        }
+      },
+      "period_components": [],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 24,
+      "ids": [
+        "C04-1"
+      ],
+      "source_header": [
+        "item_id",
+        "year",
+        "concept",
+        "count",
+        "unit",
+        "region",
+        "period_type",
+        "source",
+        "source_sha256",
+        "source_sheet",
+        "source_cell",
+        "header_cell",
+        "definition",
+        "status",
+        "recorded_at_jst",
+        "variable_class",
+        "geographic_granularity",
+        "quality",
+        "analysis_permission",
+        "research_notes"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "concept"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "year"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "period_type"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [
+            "geographic_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "count"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [
+            "unit"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [
+            "source_cell"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "recorded_at_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [
+        "year"
+      ],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 25,
+      "ids": [
+        "C04-4"
+      ],
+      "source_header": [
+        "item_id",
+        "year",
+        "industry",
+        "count",
+        "status",
+        "source",
+        "recorded_at_jst",
+        "variable_class",
+        "geographic_granularity",
+        "quality",
+        "analysis_permission",
+        "research_notes"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "year"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域粒度": {
+          "candidates": [
+            "geographic_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "count"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "recorded_at_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [
+        "year"
+      ],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 26,
+      "ids": [
+        "C04-9"
+      ],
+      "source_header": [
+        "item_id",
+        "statInfId",
+        "code",
+        "metric",
+        "areaCode",
+        "period",
+        "periodType",
+        "value",
+        "unit",
+        "retrievedJST",
+        "variable_class",
+        "geographic_granularity",
+        "quality",
+        "analysis_permission",
+        "research_notes"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "metric"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "period"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "periodType"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [
+            "geographic_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域コード": {
+          "candidates": [
+            "areaCode"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "value"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [
+            "unit"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "原本内位置": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "retrievedJST"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 27,
+      "ids": [
+        "C05-4"
+      ],
+      "source_header": [
+        "item_id",
+        "income_year",
+        "indicator_code",
+        "indicator",
+        "unit",
+        "value",
+        "raw_value",
+        "missing_reason",
+        "source_id",
+        "retrieved_at_jst",
+        "variable_class",
+        "temporal_granularity",
+        "geographic_granularity",
+        "quality",
+        "analysis_permission",
+        "research_notes",
+        "metadata_recorded_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "indicator"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "income_year"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "temporal_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [
+            "geographic_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "value"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [
+            "unit"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "metadata_recorded_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 28,
+      "ids": [
+        "C05-8"
+      ],
+      "source_header": [
+        "item_id",
+        "year_code",
+        "year_label",
+        "indicator_code",
+        "indicator",
+        "value_raw",
+        "unit",
+        "survey_code",
+        "source_id",
+        "variable_class",
+        "temporal_granularity",
+        "geographic_granularity",
+        "quality",
+        "analysis_permission",
+        "research_notes",
+        "metadata_recorded_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [
+            "indicator"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "year_label"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "temporal_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [
+            "geographic_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [
+            "value_raw"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "単位": {
+          "candidates": [
+            "unit"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "metadata_recorded_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [
+        "year_code"
+      ],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 29,
+      "ids": [
+        "C06-1"
+      ],
+      "source_header": [
+        "item_id",
+        "fiscal_year",
+        "consultation_events_total",
+        "consultation_events_in_person",
+        "consultation_events_phone",
+        "consultation_events_other",
+        "unique_people",
+        "reporting_centers",
+        "source_scope",
+        "source_url",
+        "verification_stage",
+        "notes",
+        "variable_class",
+        "temporal_granularity",
+        "geographic_granularity",
+        "quality",
+        "analysis_permission",
+        "research_notes"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "fiscal_year"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "temporal_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [
+            "geographic_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "単位": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_url"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_notes",
+            "notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [],
+          "status": "unmapped"
+        }
+      },
+      "period_components": [],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 30,
+      "ids": [
+        "C06-2"
+      ],
+      "source_header": [
+        "item_id",
+        "fiscal_year",
+        "source_revision_asof_jst",
+        "child_guidance_centers_handled_abuse_cases",
+        "physical_abuse_cases",
+        "neglect_cases",
+        "sexual_abuse_cases",
+        "psychological_abuse_cases",
+        "school_report_channel_cases",
+        "police_report_channel_cases",
+        "principal_abuse_categories_sum_equals_total",
+        "original_source_pdf",
+        "original_pdf_figure_pages",
+        "verification_type",
+        "analysis_status",
+        "variable_class",
+        "temporal_granularity",
+        "geographic_granularity",
+        "quality",
+        "analysis_permission",
+        "research_notes"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "fiscal_year"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "temporal_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [
+            "geographic_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "単位": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "original_source_pdf"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [],
+          "status": "unmapped"
+        }
+      },
+      "period_components": [],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 31,
+      "ids": [
+        "C07-9"
+      ],
+      "source_header": [
+        "item_id",
+        "source_dataset",
+        "source_row",
+        "year",
+        "variable_class",
+        "temporal_granularity",
+        "geographic_granularity",
+        "region_code",
+        "source_url",
+        "quality",
+        "analysis_permission",
+        "research_notes",
+        "source_record_json"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "year"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "temporal_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [
+            "geographic_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域コード": {
+          "candidates": [
+            "region_code"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "単位": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_url"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [
+            "source_row"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [],
+          "status": "unmapped"
+        }
+      },
+      "period_components": [
+        "year"
+      ],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    },
+    {
+      "group": 32,
+      "ids": [
+        "P01-18"
+      ],
+      "source_header": [
+        "id",
+        "period",
+        "effective_from",
+        "effective_until",
+        "population",
+        "type",
+        "days",
+        "day_zero",
+        "condition",
+        "source_lines",
+        "source",
+        "recorded_at_jst",
+        "source_path",
+        "geography",
+        "grain",
+        "research_note",
+        "quality",
+        "migration_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "変数分類": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "観測期間": {
+          "candidates": [
+            "period"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "grain"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "単位": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source",
+            "source_path"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [
+            "source_lines"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_note"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "recorded_at_jst",
+            "migration_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [
+        "effective_from",
+        "effective_until"
+      ],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": null,
+      "conversion_allowed": false
+    },
+    {
+      "group": 33,
+      "ids": [
+        "C05-9"
+      ],
+      "source_header": [
+        "item_id",
+        "survey_year",
+        "unit",
+        "initial",
+        "after_cash_benefits_social_insurance",
+        "disposable",
+        "redistributed",
+        "table",
+        "source_url",
+        "recorded_at_jst",
+        "variable_class",
+        "temporal_granularity",
+        "geographic_granularity",
+        "quality",
+        "analysis_permission",
+        "research_notes",
+        "metadata_recorded_jst"
+      ],
+      "mapping": {
+        "項目ID": {
+          "candidates": [
+            "item_id"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "指標名": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "変数分類": {
+          "candidates": [
+            "variable_class"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "観測期間": {
+          "candidates": [
+            "survey_year"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "時間粒度": {
+          "candidates": [
+            "temporal_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域粒度": {
+          "candidates": [
+            "geographic_granularity"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "地域コード": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "属性": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "実測値": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "単位": {
+          "candidates": [
+            "unit"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "分母": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "出典": {
+          "candidates": [
+            "source_url"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "原本内位置": {
+          "candidates": [],
+          "status": "unmapped"
+        },
+        "品質判定": {
+          "candidates": [
+            "quality"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "研究上の注意点": {
+          "candidates": [
+            "research_notes"
+          ],
+          "status": "candidate_requires_semantic_review"
+        },
+        "記録日時": {
+          "candidates": [
+            "recorded_at_jst",
+            "metadata_recorded_jst"
+          ],
+          "status": "candidate_requires_semantic_review"
+        }
+      },
+      "period_components": [],
+      "preserve_all_source_columns": true,
+      "analysis_permission_source": "analysis_permission",
+      "conversion_allowed": false
+    }
+  ]
+}
