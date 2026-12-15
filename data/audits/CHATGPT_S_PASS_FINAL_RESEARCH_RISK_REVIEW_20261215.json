@@ -1,0 +1,178 @@
+{
+  "audit_id": "CHATGPT_FINAL_REVIEW_S_PASS_RESEARCH_RISKS_20261215",
+  "recorded_at_jst": "2026-12-15 11:16 JST (session reference; exact write-time not independently measured)",
+  "branch": "research/acquisition-qa-r142",
+  "source_registry": {
+    "path": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+    "blob_sha": "75ab76bf7e2d6e60e3f0b9e889608f8e9935a433",
+    "registered_at_jst": "2026-12-15T11:11:55.977+09:00",
+    "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821"
+  },
+  "qa_standard": "management/QA_STANDARD_20261214.md",
+  "objective": "Independent desk review of research-use risks in newly S-PASS items, without modifying original S decisions, source bytes, or analysis permissions.",
+  "method": "Read current 109-item ledger, QA standard, primary-source verification audit reports and selected anomaly records. Reuse previous source-byte/cell comparisons; no new primary raw-byte hash or newly drawn numeric sample. Research-risk judgments are independent interpretive review of documented scope and problems, not fresh original-cell independent verification.",
+  "counts": {
+    "registered_items": 109,
+    "s_pass": 103,
+    "s_hold": 6,
+    "s_pass_coverage": {
+      "COMPLETE": 19,
+      "HOLD_UNVERIFIED": 5,
+      "PARTIAL_ACQUISITION": 74,
+      "LIMITED_PUBLISHED": 5
+    },
+    "s_pass_i": {
+      "not_assessed": 99,
+      "hold_for_named_use": 3,
+      "pass_bounded": 1
+    },
+    "s_pass_a_not_authorized": 103,
+    "legacy": {
+      "PASS": 20,
+      "HOLD": 89
+    }
+  },
+  "reviewed_select_ids": [
+    "P02-1",
+    "P03-3",
+    "P03-4",
+    "P03-5",
+    "A04-1",
+    "A04-3",
+    "H02-3",
+    "C01-7",
+    "C05-8",
+    "H03-16",
+    "P03-9",
+    "X01-19"
+  ],
+  "risk_findings": [
+    {
+      "id": "RISK-01",
+      "items": [
+        "P03-5"
+      ],
+      "severity": "CRITICAL",
+      "issue": "Counterfactual predicted deaths in 2019-mobility/no-PHSM model are NOT observed deaths or empirically identified averted deaths; estimates depend on fixed 25% ascertainment, no between-wave immunity, fixed cCFR, 3.5-day generation interval. Six point predictions only.",
+      "consequence": "Attributing those numbers to policies as lives saved would be a category/causal error.",
+      "gate": "Allow only explicitly named modeled scenario with assumptions; no prevented-death causal claim or policy-specific share without sensitivity/CI and model validation.",
+      "evidence": [
+        "data/audits/CHATGPT_P03_5_SWE2026_CAMBRIDGE_BOUNDED_S_PASS_20261215.json"
+      ]
+    },
+    {
+      "id": "RISK-02",
+      "items": [
+        "P03-3",
+        "P03-4"
+      ],
+      "severity": "CRITICAL",
+      "issue": "Adjusted hospitalization odds ratios from Nagasaki PCR-positive observational cases, and progression conditional on oxygen-requiring hospitalized subjects, are not population policy-effect estimates; OR is not RR, and conditioning on being infected/hospitalized may introduce selection/collider bias.",
+      "consequence": "Can't translate OR directly to percentage risk reduction, preventable hospitalizations or all-population fatal/severe-disease effects; generalizability limited.",
+      "gate": "Retain original adjusted OR/CI and enrolled denominators; separate vaccine association from mandate/policy causality; only evaluate matched numerator/denominator and confounding with named model.",
+      "evidence": [
+        "data/audits/CHATGPT_P03_3_4_CAI2024_BOUNDED_SOURCE_S_PASS_20261215.json",
+        "data/audits/CHATGPT_P03_4_MOTIVATE2023_BOUNDED_SOURCE_SHA256_S_PASS_20261215.json"
+      ]
+    },
+    {
+      "id": "RISK-03",
+      "items": [
+        "H02-3"
+      ],
+      "severity": "HIGH",
+      "issue": "Publisher Figure 1 caption interchanges PHQ-9 missing waves (T1/T2 80/83 versus methods 83/80), and interchanges at-risk denominators for incident PHQ-9 (872) and another outcome (928). No author correction verified.",
+      "consequence": "Difficult to independently certify numerator/denominator of new-onset depression; extrapolating 985 one-university repeated respondents to national prevalence is invalid.",
+      "gate": "S-PASS stays restricted to original published T1/T2 prevalence values 11.5%/16.6% and intervals; incidence and Figure 1 denominators are excluded until corrected primary report or auditable supplementary values.",
+      "evidence": [
+        "data/audits/CHATGPT_H02_3_NOMURA_FIGURE_CAPTION_AND_SUPPLEMENT_LOCATOR_20261215.json"
+      ]
+    },
+    {
+      "id": "RISK-04",
+      "items": [
+        "C01-7"
+      ],
+      "severity": "HIGH",
+      "issue": "Published Springer article and RIETI working paper differ in some mathematical effects; published conclusion/Appendix A1 grade labels and one '9 months' reference conflict with period-defined 7/19-month specifications; 16/16 coefficient matching between figure and appendix does not prove matched grade labels.",
+      "consequence": "Mixing version-specific estimates or incorrectly attributing grades/periods will misstate learning loss; Amagasaki pandemic cohort DiD cannot prove national school-closure-only effect.",
+      "gate": "Use only dated 2024 publisher fixed abstract values with explicit grade-group/time definitions; flag uncorrected inconsistency and do not merge RIETI figures; separately audit label discrepancy if quoted.",
+      "evidence": [
+        "data/audits/CHATGPT_C01_7_PUBLISHED_VERSION_CITY_CROSSCHECK_20261215.json",
+        "data/audits/DOT-AUD-20261215-193_C01_7_PUBLISHED_FIG3_APPENDIX_A1.json"
+      ]
+    },
+    {
+      "id": "RISK-05",
+      "items": [
+        "H03-16"
+      ],
+      "severity": "HIGH",
+      "issue": "Kobe City pediatric cohort groups with different pandemic exposure timing; social-skill outcome 'no social skills' OR 0.92 (99%CI 0.56–1.52, p=.775) is not evidence for clear deterioration in that outcome, despite other language outcomes having differences.",
+      "consequence": "Uniform claim that all social development measures deteriorated would contradict the reported nonsignificant social outcome.",
+      "gate": "Report outcomes separately, cohort definitions and 99%CI exactly, and refrain from causal restriction attribution or national extrapolation.",
+      "evidence": [
+        "data/audits/CHATGPT_H03_16_KYONO2026_KOBE_BOUNDED_SOURCE_S_PASS_20261215.json"
+      ]
+    },
+    {
+      "id": "RISK-06",
+      "items": [
+        "A04-1",
+        "A04-3"
+      ],
+      "severity": "CRITICAL",
+      "issue": "43 irregular G-MIS snapshots include 3165 未報告 facility rows (9495 metric coordinates) and 50 missing facility codes; Ibaraki non-reporting in last five snapshots. Source-to-candidate 348642 matching cells proves faithful transcription, not actual staffed capacity or continuous current observations.",
+      "consequence": "Carry-forward or treating nonreports as zero or staffed beds biases regional occupancy/capacity; named-use integration is on HOLD.",
+      "gate": "Preserve nonreporting as distinct, do not carry forward / impute as current; use only observed exact snapshot, report missingness, and require I named-use approval before occupancy estimation.",
+      "evidence": [
+        "data/audits/R456_GMIS_43_SNAPSHOT_348642_INDEPENDENT_DIRECT_COMPARE.json"
+      ]
+    },
+    {
+      "id": "RISK-07",
+      "items": [
+        "C05-8"
+      ],
+      "severity": "HIGH",
+      "issue": "1994 Hyogo and 2015 Kumamoto are explicitly excluded from published poverty series; 2018 and later methodology/base definitions differ.",
+      "consequence": "As-if homogeneous all-47-prefecture national time series or direct cross-version trend is invalid.",
+      "gate": "Label excluded prefectures and methodological series; I held for strict same-population comparison, no synthetic zeros or population imputation.",
+      "evidence": [
+        "data/audits/R439_C05_8_OFFICIAL_METADATA_SCOPE_20261213.json"
+      ]
+    },
+    {
+      "id": "RISK-08",
+      "items": [
+        "X01-19"
+      ],
+      "severity": "HIGH",
+      "issue": "Japan FY national accounts snapshots differ by five genuine official-vintage values; FY-year labels must not be joined to WDI CY GDP; WDI WLD CPI is median of available countries, not consumption-weighted global inflation. Only limited descriptive CY real GDP comparison has named I PASS.",
+      "consequence": "Improper version/time alignment or World-CPI weighting misdescription creates comparability bias and invalid economic confounder adjustment.",
+      "gate": "Retain release date, FY/CY, base, rounding, aggregation metadata; isolate named descriptive I-PASS from causal/inferential joins.",
+      "evidence": [
+        "data/audits/CHATGPT_X01_19_GDP_20260608_VS_20240130_VINTAGE_16_20261214.json",
+        "data/audits/CHATGPT_X01_19_CY_GDP_DESCRIPTIVE_COMPATIBILITY_I_QA_20261214.json",
+        "data/audits/CHATGPT_X01_19_WDI_2022_WORLD_CPI_MEDIAN_179_SOURCE_REPRO_20261214.json"
+      ]
+    },
+    {
+      "id": "RISK-09",
+      "items": [
+        "P02-1",
+        "P03-9"
+      ],
+      "severity": "HIGH",
+      "issue": "2020 Jan-Jun study-author stayhome indicator (Figshare v2; published article cited v1) is not observed headcount mobility; post-lifting 18-day snapshot shows persistent preventive behavior but does NOT identify total effect lifetime.",
+      "consequence": "Mislabelled exposure or 18-day longevity estimate could invalidate mechanistic interpretation.",
+      "gate": "Preserve index construct, versions, observation window and distinguish persistent behavior from duration-to-extinction.",
+      "evidence": [
+        "data/audits/CHATGPT_P02_1_FIGSHARE_V2_8225_ORIGINAL_SHA_BOUNDED_S_PASS_20261215.json",
+        "data/audits/CHATGPT_P03_9_18_DAY_POST_LIFT_BOUNDED_S_PASS_20261215.json"
+      ]
+    }
+  ],
+  "final_decision": "No new S-PASS changes and no original S downgrade on review alone. All listed high-risk causal or unmatched join uses remain not authorized / not assessed, with existing I holds preserved. This is a risk audit and source-review, not whole-population numerical independent re-audit.",
+  "next": "Verify unresolved high-risk contradictory primary source coordinates and author corrections, then define named outcomes/joins before I and A gates. Extend source-risk scan to remaining 91 S-PASS items with item-specific evidence without reacquiring already verified originals."
+}
