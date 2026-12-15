@@ -1,0 +1,90 @@
+{
+  "audit_id": "CHATGPT_P03_4_MOTIVATE2023_BOUNDED_SOURCE_SHA256_S_PASS_20261215",
+  "recorded_at_jst": "2026-12-15T11:05:00+09:00",
+  "item": "P03-4",
+  "framework": "management/QA_STANDARD_20261214.md section 8",
+  "original": {
+    "title": "COVID-19 vaccine effectiveness against severe COVID-19 among hospitalized oxygen-requiring patients (MOTIVATE)",
+    "authors": "Arashiro et al.",
+    "doi": "10.1016/j.vaccine.2023.12.033",
+    "source_url": "https://researchonline.lshtm.ac.uk/id/eprint/4671639/1/Arashiro-etal-2023-COVID-19-vaccine-effectiveness-against-severe-COVID-19.pdf",
+    "source_type": "Publisher-formatted OA PDF via London School of Hygiene and Tropical Medicine repository",
+    "license": "CC BY 4.0",
+    "raw_path": "data/raw/research/codex-batch-followup-20261215/P03-4_MOTIVATE_LSHTM.pdf",
+    "source_acquisition_jst": "2026-12-15T10:04:52.121899+09:00",
+    "bytes": 706729,
+    "git_blob_sha": "3cc46227b4152ed424b23cc5d497a62c03f4f41e",
+    "acquisition_sha256": "485b12091b76df9ae0c64603c91a20e9b3b3cdb525f8e85afc8e107913c950d3"
+  },
+  "original_independent_verification": {
+    "readback_from": "Entire saved GitHub PDF via base64 fetch_file, independently decoded and hashed with pure JS SHA-256",
+    "bytes_read": 706729,
+    "sha256_independently_recomputed": "485b12091b76df9ae0c64603c91a20e9b3b3cdb525f8e85afc8e107913c950d3",
+    "matches_acquisition": true,
+    "sha256_self_test_empty": true,
+    "sha256_self_test_abc": true,
+    "pdf_header": "%PDF-1.7",
+    "pdf_eof": true,
+    "new_external_downloads": 0
+  },
+  "published_value_validation": {
+    "existing_original_audit": "data/audits/CODEX_BATCH_20261215_ADDENDUM_ORIGINAL_QA.json",
+    "table": "Table 9A/B, p.10",
+    "compared_values": 20,
+    "matched": 20,
+    "definition": "Progression to intubation and/or death among patients with oxygen-requiring COVID-19, contrasts stratified by dominant Delta and early Omicron periods. Reported adjusted odds ratio and corresponding vaccine effectiveness are fixed published estimates, not a newly calculated policy effect.",
+    "fixed_examples": [
+      {
+        "period": "Delta-dominant",
+        "vaccinations": "2 doses",
+        "aor": 0.095,
+        "ci": [
+          0.026,
+          0.346
+        ],
+        "ve_pct": 90.5,
+        "ve_ci_pct": [
+          65.4,
+          97.4
+        ]
+      },
+      {
+        "period": "early Omicron-dominant",
+        "vaccinations": "3 doses",
+        "aor": 0.345,
+        "ci": [
+          0.069,
+          1.733
+        ],
+        "ve_pct": 65.5,
+        "ve_ci_pct": [
+          -73.3,
+          93.1
+        ]
+      }
+    ],
+    "table6b_warning": "Early Omicron 3rd-dose 14-days-to-6-months fatal COVID VE 99.6% CI 95.2–99.97%, not previous 99.7/99.9 upper; mortality-specific endpoint separate from progression to intubation/death."
+  },
+  "decision": {
+    "S": "PASS",
+    "scope": "Only Table 9A/B fixed COVID-19 vaccine effectiveness on progression to intubation and/or death in the explicitly included oxygen-requiring hospitalized patient groups and Delta/early Omicron strata in this 2023 archived original.",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "formal_adoption": "NOT_ADOPTED",
+    "legacy_item_qa": "HOLD",
+    "risk": "A",
+    "research_scope_gap": [
+      "Cannot generalize to all infections or national severe-case incidence from a study restricted to hospitalized oxygen-requiring patients",
+      "Vaccine VE association is not a verified causal estimate of emergency declaration or lockdown policy",
+      "Table 6B death-only endpoint cannot be pooled silently with Table 9 intubation-or-death progression",
+      "Epoch, dose, endpoints, denominators and confidence intervals must stay stratified"
+    ],
+    "basis": "Exact archived original independent full-byte digest matches acquisition record and publication Table9 20/20 key values from existing QA, no unexplained discrepancies within bounded direct-citation scope."
+  },
+  "references": [
+    "data/audits/CODEX_BATCH_20261215_ADDENDUM_ORIGINAL_QA.json",
+    "data/raw/research/codex-batch-followup-20261215/P03-4_MOTIVATE_LSHTM.pdf",
+    "management/QA_STANDARD_20261214.md"
+  ]
+}
