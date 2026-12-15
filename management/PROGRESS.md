@@ -2351,3 +2351,11 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 表S9で男性3,030,372／女性2,897,000の観測死亡和は5,927,372で一致する一方、性別超過死亡推定121,862＋97,840＝**219,702（全体との差+186）**。年齢5区分の観測死亡合計も5,927,372一致だが、超過死亡推定の5区分合計は173,413（全体との差-46,103）。推定値はモデル・集約方法未確認のまま全体値に強制一致させない。表S7は都道府県×年の最終モデル感度分析であり、週次/月次推定系列の完全取得ではない。
 - JPSRE v20で出版社補足PDFを取得試行したが`OFFICIAL_HOST_NOT_APPROVED`（検証段階、通信0、保存0）。PDFページ画像取得も失敗したため公開テキストの確認にとどまり、原本PDFバイト・SHA・画像による表S7/S9の独立照合は未達。旧[月次観測死亡96/96照合](../data/audits/CHATGPT_H01_3_ESTAT_MONTHLY_MORTALITY_BASELINE_INDEPENDENT_API_CROSSCHECK_20261215.json)は再試行していない。
 - [今回の監査](../data/audits/CHATGPT_H01_3_DEVANATHAN_2025_SUPPLEMENT_S9_STRATA_AGGREGATION_GATE_20261215.json) commit `ed09e0297c9f7ac0645a1c4faee4d8013f222e7b` 保存・全文読み戻し一致。H01-3 **S-HOLD継続**、新規S-PASS0、S-PASS92/S-HOLD17、C部分、I未評価、分析未許可。次は補足資料正式原本のバイト保存・モデル集約仕様の説明確認・モデル同一版の週/月系列取得を要する。JPSREコード修正なし。
+
+
+### 2026-12-15 09:09:55 JST／H01-3：著者グループの週次超過死亡公開CSVを別モデルとして同定
+- [Excess and Exiguous Deaths Dashboard in Japan](https://exdeaths-japan.org/en/) は2026-07-07更新告知（全死因2025-12まで、主要死因2025-10まで）。サイト上に全死因 `Observed.csv`・`Estimates.csv`・`Estimates_weighted.csv`・`R_code.R` の公開リンクあり。実URLは `https://exdeaths-japan.org/data/Estimates_weighted.csv` 等。週次モデルデータの**公開先を新たに特定**したが、実CSV原本の取得・SHA・原値照合は未実施。
+- 同ダッシュボードは**Farrington法、閾値1（予測点推定）・閾値2（片側95%予測区間）**を利用。一方、既存のDevanathanら（2025）は**二段階中断時系列・95% empirical CI**であり、**モデル・推定基準線・区間解釈が異なる**。著者が一部重複しても同一系列として足したり、BMJ原著の未公開月/週結果の欠測を埋めたりしない。BMJ原著のデータ公開方針は「合理的な要求に応じて利用可能」。
+- JPSRE v20の `download_official_url` で `Estimates_weighted.csv` を1回検査したところ `OFFICIAL_HOST_NOT_APPROVED`（通信なし、保存なし）。`search_saved_files(fileName=Estimates_weighted.csv)` は32件走査で一致0・`nextOffset=32`・`indexedScanComplete=false`。保存ファイル不存在は断定しない。外部webから直接CSVも取得不可。認証・許可ホスト制約を迂回しない。
+- [H01-3原著補足監査](../data/audits/CHATGPT_H01_3_DEVANATHAN_2025_SUPPLEMENT_S9_STRATA_AGGREGATION_GATE_20261215.json)に個別モデルの原本取得ゲートを追記しcommit `c1dc9d3efd95848ba331993d6b513f39c3a9364e` で保存・全文読戻し一致。**H01-3 S-HOLD、全109件 S-PASS92/S-HOLD17、新規S-PASS0**、原本新規保存0、分析なし。本発見は新たなデータ公開先と比較不能条件の特定であり、原本QA合格ではない。
+- 次回：許可された正式経路で原CSV・Rコード原バイトの版とSHA/保存読戻しを確定し、週次・地域軸を検証。Farrington系列は独立した別研究として記録し、Devanathan原著の公開済み数値と混同しない。並行して、同論文の著者に原モデル系列を求める場合は研究者への適法なデータ利用申請が必要。
