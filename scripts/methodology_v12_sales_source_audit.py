@@ -38,7 +38,9 @@ def fit_model(d: pd.DataFrame, adjusted: bool) -> dict:
     ys = (y - y.mean()) / y.std()
     X = pd.DataFrame({"x": xs})
     if adjusted:
-        X["linear_time"] = np.arange(len(d), dtype=float)
+        periods = pd.PeriodIndex(d.month, freq="M")
+        X["linear_time"] = (periods.year * 12 + periods.month
+                            - (periods[0].year * 12 + periods[0].month)).astype(float)
         month_no = pd.PeriodIndex(d.month, freq="M").month
         month_fe = pd.get_dummies(pd.Series(month_no), prefix="month",
                                   drop_first=True, dtype=float)
@@ -137,6 +139,22 @@ def main():
                   "status": "EXPLORATORY_HOLD", "adoption": "HOLD"}
             rr.update(fit_model(transformed, adjusted))
             models.append(rr)
+    # Post-hoc first-wave influence diagnostic: omit 2020-04 and 2020-05
+    # without collapsing the calendar trend over the gap.
+    omitted_months = {"2020-04", "2020-05"}
+    for cid, (xid, yid, _) in CANDIDATES.items():
+        sub = source[source.candidate_id == cid].copy()
+        if cid == "430":
+            sub = sub[sub.month < LIMIT]
+        sub = sub[~sub.month.isin(omitted_months)].sort_values("month").copy()
+        for adjusted in (False, True):
+            rr = {"candidate_id": cid, "x_id": xid, "y_id": yid,
+                  "window": "posthoc_exclude_2020_apr_may_prebreak" if cid == "430" else "posthoc_exclude_2020_apr_may",
+                  "model": "OLS_HAC_exclusion_trend_month_fe" if adjusted else "OLS_HAC_exclusion_unadjusted",
+                  "start": sub.month.min(), "end": sub.month.max(),
+                  "status": "EXPLORATORY_HOLD", "adoption": "HOLD"}
+            rr.update(fit_model(sub, adjusted))
+            models.append(rr)
     out = pd.DataFrame(models)
     for (_window, _model), idx in out.groupby(["window", "model"]).groups.items():
         out.loc[idx, "q_posthoc"] = multipletests(out.loc[idx, "p_hac"].to_numpy(),
@@ -155,6 +173,7 @@ def main():
                "candidate_ids": list(CANDIDATES),
                "joined_rows": len(source), "model_rows": len(out),
                "difference_models": int(out.model.str.startswith("DIFFERENCE_").sum()),
+               "first_wave_exclusion_models": int(out.model.str.startswith("OLS_HAC_exclusion_").sum()),
                "audit": audit,
                "input_sha256": {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
                                 for p in (CONFIRMED, QA, OBS)},
@@ -162,6 +181,7 @@ def main():
                "warnings": [
                    "Sales are nominal, not inflation-adjusted or per-store normalized.",
                    "First differences compare month-to-month changes on actual contiguous months; not preregistered.",
+                   "2020-Apr/May exclusion is a post-hoc influence diagnostic, not a preregistered analysis.",
                    "Candidate 430 includes months after 2022-09-26 in the full window; use pre-break as primary sensitivity.",
                    "Post-hoc BH-FDR families are exploratory and are not preregistered.",
                    "Trend and month adjustment does not address policy endogeneity, confounding, or source definition changes.",
