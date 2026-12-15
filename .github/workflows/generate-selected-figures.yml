@@ -5,6 +5,7 @@ on:
     branches: [research/acquisition-qa-r142]
     paths:
       - 'scripts/generate_selected_figures.py'
+      - 'scripts/run_prefecture_twfe_exploratory.py'
       - 'data/analysis_ready/CROSS_DOMAIN_NATIONAL_MONTH_MASTER_CANDIDATE_20261215.csv'
       - 'requirements-figures.txt'
       - '.github/workflows/generate-selected-figures.yml'
@@ -23,11 +24,12 @@ jobs:
       - run: pip install -r requirements-figures.txt
       - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
       - run: python scripts/generate_selected_figures.py
+      - run: python scripts/run_prefecture_twfe_exploratory.py
       - name: Commit generated figures and statistical screening
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add figures/selected_results
+          git add figures/selected_results data/analysis_results/prefecture_twfe
           git diff --cached --quiet || git commit -m "Generate selectively reportable research figures"
           git pull --rebase origin research/acquisition-qa-r142
           git push
