@@ -4005,3 +4005,8 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 10:06:42 JST — A05-13 bed function report
 [Audit](../data/audits/A05-13_BED_FUNCTION_REPORT_SCOPE_20261215.json): official annual 2017–2024 pages and staffing/operating-bed fields identified. 2024 July 1 reference date. Daily staff availability and hours not verified; annual originals not yet acquired. S-HOLD; no analysis authorization.
+
+### 2026-12-15 10:08:26 JST／Codex追加3件の原本QA
+- [原本・照合・再開記録](../data/audits/CODEX_BATCH_20261215_ADDENDUM_ORIGINAL_QA.json)。P03-4はLSHTM保存のElsevier PDFを取得。表9の対象20値が既報と一致。表6Bの早期オミクロン死亡アウトカムの上限は99.97%（14日〜6か月、3回目接種、VE 99.6%、95% CI 95.2–99.97）。旧抽出値99.7と別表示99.9をこの固定版の引用に使わない。
+- A03-14はNLM PMC OAの出版社PDFを取得。表2の全患者3区間の15値と群別2件数が既報と一致。診断前区間は初診から病理診断まで。両資料のS合格は明記した版・直接引用範囲に限る。109項目全体の認定には加算せず、研究範囲の不足を保持する。
+- P03-3は所有者認証付きの逐次読戻しを試行。残り先頭のoffset 1048576で縮小要求も `ARCHIVE_EGRESS_DENIED`。版違いの再取得や制限回避は行わず、独立全文SHA未確定につきS-HOLD。分析なし。
