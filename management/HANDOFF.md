@@ -4433,3 +4433,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 2013年の年平均は2019-02-28版1,553,367→2019-04-01版1,527,510（-25,857）、2019-05-31版1,527,510→2019-06-28版1,669,577（+142,067）。2020-02-28版および2021-02-26版でも1,669,577。全6年の変更量を原値付きJSONで保存。2019年1月標本交替の公表注記はあるが、この2段階変化の具体的機構・係数は未解明。
 - JPSRE v20で未取得だった2017-05-31公表XLS（resourceId 000007953436）の原本候補128,000B・SHA256 44ebdc46822ccc87ca833b45f8421c25cf4192a0d7567338fe6bda9e37c707caを受信するも、originalSaved=null。READBACK_ORIGINAL→EGRESS_RESERVATION DENIED（HTTP200・writeAcknowledged=true）により読戻し未完。復旧ID ac3f7831a144c8e9a9c65d586aa91c696e3021e25847841003d7fe12e86478be の非再取得repair1回もREAD_ORIGINAL同拒否、revision2、再DLなし。以後再試行停止。
 - 新規監査：data/audits/CHATGPT_C04_9_2019_TWO_RETROSPECTIVE_ANNUAL_BREAKS_AND_2017_XLS_EGRESS_20261215.json（GitHub保存・読み戻し済み）。2013年当時月次12値は未取得、2024更新e-Stat DBとの差も完全説明できず、S-HOLD/C-PARTIAL_ACQUISITION/I-NOT_ASSESSED/A-NOT_AUTHORIZED維持。新規S-PASS0、Codex・分析なし。
+
+### 2026-12-15T12:31:33.290+09:00／JPSRE #66：稼働表示は原本転送の復旧を意味しない
+- [本番の読み取り確認＋固定ソース照合](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/4add3737e87e45b3d1fcd449308f276d06947cbe/data/audits/DOT-JPSRE-66_CAPABILITY_STATUS_NOT_LIVE_READBACK_20261215.json)：転送・保存は `AVAILABLE/FRESH` だが、最終成功は09:21～09:52 JST。11:22以降の既報 `ARCHIVE_EGRESS_DENIED` より前。呼び出しは過去24時間の記録を読み、原本は読まない。統計ページ経路はこの成功記録を更新せず、チャンクの成功記録も転送準備完了後だけ。
+- `AVAILABLE` や最大チャンクサイズを、現在の転送許可や無料枠残量の証拠としない。状態表示を理由に再試行せず、認可済み保守経路で新しい転送許可の証拠が出た場合のみ既存オブジェクトで再開。研究HOLD、配備・権限は変更なし。
