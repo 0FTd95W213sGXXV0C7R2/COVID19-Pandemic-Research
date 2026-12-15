@@ -1,0 +1,44 @@
+{
+  "recorded_at_jst": "2026-12-15T19:00:33.320+09:00",
+  "source_blobs": [
+    {
+      "path": "data/analysis_items/X01-5.csv",
+      "sha": "354564c55a21d6d3b16ca4607c3c2c81649fb5ec"
+    },
+    {
+      "path": "data/analysis_items/X01-19.csv",
+      "sha": "1b9780e416b2c8d5af9588649f1bf2f38cb0587b"
+    },
+    {
+      "path": "data/policy/verified/policy_intervals.csv",
+      "sha": "cb070fc3f37f8b1988c8e0101f7cf89b80174cb7"
+    }
+  ],
+  "master_blob": "39e4c0845bdbe3046141a2d5b7251d3a1cd7359a",
+  "rows": 141,
+  "unique_keys": 141,
+  "missing_values": 0,
+  "baseline": "FY2019",
+  "formulae": {
+    "income_yoy": "(FYt/FYt-1 - 1)*100",
+    "real_gdp_yoy": "(FYt/FYt-1 - 1)*100",
+    "real_gdp_vs_2019": "(FYt/FY2019 - 1)*100",
+    "policy_share": "policy designation prefecture-days / fiscal year days * 100"
+  },
+  "readback": true,
+  "limitations": [
+    "Only 2019-2021 fiscal years; two post-baseline observations",
+    "2019 base must be same vintage and benchmark as 2020-21",
+    "Per capita prefectural income is not household wage or disposable income",
+    "GDP nominal and real units separately maintained",
+    "Policy designation days are prefecture-days, not population weighted",
+    "2020 release date boundary sensitivity; alternate column retained",
+    "Policy days are not causal exposure measure",
+    "Formal analysis adoption HOLD"
+  ],
+  "summary": {
+    "incomeYoyMean": -2.9174363627342856,
+    "realGdpYoyMean": -2.3039514562385595,
+    "policyExposureMean": 9.777128495730823
+  }
+}
