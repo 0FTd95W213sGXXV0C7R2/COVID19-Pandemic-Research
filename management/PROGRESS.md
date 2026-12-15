@@ -2986,3 +2986,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - ユーザーの分析段階移行承認に基づき、[共通データ基盤の設計](ANALYSIS_COMMON_BASE_20261215.md)・[5ファミリー/14中核候補/10用途別I-QA契約](../data/metadata/ANALYSIS_COMMON_BASE_SCHEMA_20261215.json)・[109項目全件の分析可能性ゲート](../data/metadata/ANALYSIS_READINESS_GATE_109_20261215.json)を保存し、各ファイル保存後読み戻し全文一致。記録日2026-12-15 JST、正確な書込時刻は独立検証していない。
 - 固定ソース台帳時点2026-12-15T11:45:06+09:00：S-PASS104/HOLD5、C COMPLETE19/LIMITED5/PARTIAL79/HOLD_UNVERIFIED6、I NOT_ASSESSED105/HOLD3/既存限定PASS1、旧七条件PASS20/HOLD89。A NOT_AUTHORIZED109はユーザー新許可前の台帳値。今回新しいI/A-PASS昇格0、実データ統合0、統計モデル0、原本再取得0。Codex新規呼出なし。
 - 次：既存原本の版・座標を確認した後、全国日次のP01-2/E00-1のnamed-use I-QAを行う。条件適合時のみ再現可能な分析実施へ進む。未合格の結合をモデルへ使用しない。
+
+
+### 2026-12-15T14:34:53.392+09:00／P03-6 登録済みSugishita原著抄録照合
+- [監査](../data/audits/P03-6_SUGISHITA_PUBLISHER_ABSTRACT_CROSSCHECK_20261215.json)：出版社抄録と既存登録の反実仮想枯渇日・外出抑制閾値2/2一致。R0、入力期間、仮想介入開始日を追記。実測政策効果ではない。PDF原本未検証、S-HOLD、昇格0。JPSRE稼働情報のみ、転送なし、Codexなし。
