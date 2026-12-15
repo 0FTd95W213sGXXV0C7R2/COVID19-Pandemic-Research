@@ -1,0 +1,65 @@
+name: Confirmed national sales source and sensitivity audit
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - data/analysis_confirmed/national_month_sales_pair_join_20261216.csv
+      - data/analysis_confirmed/national_month_sales_pair_join_20261216_qa.json
+      - data/analysis_confirmed/observations.csv
+      - scripts/methodology_v12_sales_source_audit.py
+      - .github/workflows/methodology-v12-sales-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: methodology-v12-sales-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            scripts/methodology_v12_sales_source_audit.py
+            data/analysis_confirmed/national_month_sales_pair_join_20261216.csv
+            data/analysis_confirmed/national_month_sales_pair_join_20261216_qa.json
+            data/analysis_confirmed/observations.csv
+            data/analysis_results/methodology_v12_sales_audit
+            .github/workflows/methodology-v12-sales-audit.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26' 'pandas>=2.2' 'statsmodels>=0.14'
+      - run: python scripts/methodology_v12_sales_source_audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sales-source-reconciliation-and-hac-sensitivity
+          path: data/analysis_results/methodology_v12_sales_audit/
+      - name: Persist verified results
+        run: |
+          set -euo pipefail
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          tmp=$(mktemp -d)
+          tar -cf "$tmp/results.tar" data/analysis_results/methodology_v12_sales_audit
+          sha256sum data/analysis_confirmed/national_month_sales_pair_join_20261216.csv data/analysis_confirmed/national_month_sales_pair_join_20261216_qa.json data/analysis_confirmed/observations.csv > "$tmp/input.sha256"
+          for attempt in 1 2 3 4 5; do
+            git fetch --no-tags origin research/acquisition-qa-r142
+            git reset --hard FETCH_HEAD
+            sha256sum -c "$tmp/input.sha256"
+            tar -xf "$tmp/results.tar"
+            git add data/analysis_results/methodology_v12_sales_audit/
+            if git diff --cached --quiet; then
+              echo "Verified results are already saved"
+              exit 0
+            fi
+            git commit -m "Save sales source and sensitivity audit [skip ci]"
+            if git push origin HEAD:research/acquisition-qa-r142; then
+              echo "Sales analysis saved"
+              exit 0
+            fi
+          done
+          exit 1
