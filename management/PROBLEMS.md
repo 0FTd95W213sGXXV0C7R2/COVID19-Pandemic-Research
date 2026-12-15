@@ -1412,3 +1412,7 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 - JPSRE技術Issue [#61](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/61#issuecomment-7721867629) と [#66](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/66#issuecomment-7721868592) に同時に根拠を記録。保守は既存ジョブの所有者認証付き転送予約の正規診断を先行し、拒否が解けるまで再ダウンロード・読み戻し再試行を行わない。
 - B03-9 Abel (2024) の公開出版社PDFはWebページとして参照できたが、研究コンテナから出版社ドメインのDNS解決不可でPDFと補足DOCXの原バイト保存はできず、既存版をPASS扱いしない。一次出典：https://link.springer.com/content/pdf/10.1186/s12889-024-20147-y.pdf 。JPSRE v20の公式取得許可ホストに含まれないため別ルートに無断変更しない。
 - 判定：**X01-5とB03-9のS-HOLD維持、正式104/109 S-PASS・5 S-HOLD、旧20/89不変**。C/I/A移行なし。統計的解析・Codex・本番配備なし。
+
+### 2026-12-15T12:31:33.290+09:00／JPSRE #66：稼働表示は原本転送の復旧を意味しない
+- [本番の読み取り確認＋固定ソース照合](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/4add3737e87e45b3d1fcd449308f276d06947cbe/data/audits/DOT-JPSRE-66_CAPABILITY_STATUS_NOT_LIVE_READBACK_20261215.json)：転送・保存は `AVAILABLE/FRESH` だが、最終成功は09:21～09:52 JST。11:22以降の既報 `ARCHIVE_EGRESS_DENIED` より前。呼び出しは過去24時間の記録を読み、原本は読まない。統計ページ経路はこの成功記録を更新せず、チャンクの成功記録も転送準備完了後だけ。
+- `AVAILABLE` や最大チャンクサイズを、現在の転送許可や無料枠残量の証拠としない。状態表示を理由に再試行せず、認可済み保守経路で新しい転送許可の証拠が出た場合のみ既存オブジェクトで再開。研究HOLD、配備・権限は変更なし。
