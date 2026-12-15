@@ -1,0 +1,46 @@
+name: EA20 classification and inventory
+on:
+  push:
+    paths:
+      - '.github/workflows/ea20-classification.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git fetch origin research/acquisition-qa-r142
+          git show FETCH_HEAD:management/VARIABLE_CLASSIFICATION_109_20261215.json > /tmp/classes.json
+          python3 - <<'PY'
+          import csv,json,pathlib,datetime,hashlib,collections
+          ids='E00-1 E00-4 E00-7 E00-8 E00-12 E00-13 A01-1 A01-3 A01-6 A02-1 A02-2 A02-14 A03-4 A03-6 A03-14 A04-1 A04-3 A05-1 A05-2 A05-13'.split()
+          cfg=json.load(open('/tmp/classes.json'))
+          mapping={x['id']:k for k,v in cfg['groups'].items() for x in v}
+          labels={'E':'疫学','P':'政策','S':'社会','B':'その他'}
+          stamp=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat()
+          report=[]
+          for id in ids:
+              p=pathlib.Path('data/analysis_items')/(id+'.csv')
+              with p.open(encoding='utf-8-sig',newline='') as f: rows=list(csv.reader(f))
+              assert len(rows[0])==16 and rows[0][2]=='変数分類'
+              assert all(len(r)==16 and r[0]==id for r in rows[1:]),id
+              before=collections.Counter(r[2] for r in rows[1:])
+              changed=0
+              for r in rows[1:]:
+                  if r[2]!=labels[mapping[id]]:
+                      r[2]=labels[mapping[id]]
+                      changed+=1
+              with p.open('w',encoding='utf-8',newline='') as f: csv.writer(f).writerows(rows)
+              with p.open(encoding='utf-8',newline='') as f: assert list(csv.reader(f))==rows
+              report.append(dict(id=id,classification=mapping[id],rows=len(rows)-1,changed=changed,before=before,qa=dict(collections.Counter(r[13] for r in rows[1:])),blank_value=sum(not r[8] for r in rows[1:]),sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
+          pathlib.Path('data/analysis_items/EA20_classification_inventory_20261215.json').write_text(json.dumps(dict(recorded_at_jst=stamp,classification_source=cfg['source'],total_rows=sum(x['rows'] for x in report),changed_rows=sum(x['changed'] for x in report),items=report),ensure_ascii=False,indent=2))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/analysis_items/{E00-1,E00-4,E00-7,E00-8,E00-12,E00-13,A01-1,A01-3,A01-6,A02-1,A02-2,A02-14,A03-4,A03-6,A03-14,A04-1,A04-3,A05-1,A05-2,A05-13}.csv data/analysis_items/EA20_classification_inventory_20261215.json
+          git commit -m "Standardize EA20 official variable classes and recount"
+          git pull --rebase origin main
+          git push origin HEAD:main
