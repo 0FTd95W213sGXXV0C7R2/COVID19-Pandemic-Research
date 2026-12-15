@@ -1,0 +1,43 @@
+name: A05-13 independent bed original source QA (risk A)
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - scripts/research_management/audit_a05_13_weekly_bed_source_qa.py
+      - .github/workflows/a05-13-bed-source-risk-a.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: a05-13-bed-risk-a-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run offline original hash and independent XML audit
+        id: original_audit
+        run: python scripts/research_management/audit_a05_13_weekly_bed_source_qa.py
+      - name: Save auditable report even on HOLD
+        if: always()
+        run: |
+          if [ -f data/audits/A05_13_171_WEEKLY_BED_ORIGINAL_XML_QA_20261215.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/audits/A05_13_171_WEEKLY_BED_ORIGINAL_XML_QA_20261215.json
+            if ! git diff --cached --quiet; then
+              git commit -m "audit(A05-13): record 171-source bed XML QA results"
+              git pull --rebase origin "${GITHUB_REF_NAME}"
+              git push origin "HEAD:${GITHUB_REF_NAME}"
+            fi
+          fi
