@@ -1,0 +1,105 @@
+{
+  "item": "NEW-SUPPLY-01",
+  "stage": "turn2_of_5",
+  "recorded_at_jst": "2026-12-15T21:02:00+09:00",
+  "source_kind": "newly_identified_public_primary_and_official_republication_not_repository_archived",
+  "original_csv_unmodified": true,
+  "c_region_unmodified": true,
+  "existing_verified_cells": 17,
+  "scope": "demand household spending prices",
+  "source_status": "candidate audit only; not added to S-PASS data",
+  "candidates": [
+    {
+      "series": "2018 mask demand baseline",
+      "metric": "一般用マスク需要（2018年推計）",
+      "value": 4300000000,
+      "unit": "枚/年",
+      "year": "2018",
+      "source": "https://www.mhlw.go.jp/content/10900000/000594799.pdf",
+      "position": "PDF physical p27 (display page 1)",
+      "quality": "SOURCE_CONFIRMED_NOT_ORIGINAL_RAW",
+      "warning": "2018年平時の概数。2020年の需要量ではない。月3.6億枚は丸め値であり年43億枚との厳密一致を前提としない"
+    },
+    {
+      "series": "household sanitary consumables spending",
+      "metric": "保健用消耗品・二人以上世帯・年支出",
+      "values": {
+        "2019": 9406,
+        "2020": 17036,
+        "2021": 14080
+      },
+      "unit": "円/世帯・年",
+      "source": "https://www.stat.go.jp/info/kenkyu/skenkyu/pdf/20231120_01.pdf",
+      "position": "PDF physical p7, figure 1(1)",
+      "quality": "SOURCE_CONFIRMED_NOT_ORIGINAL_RAW",
+      "warning": "マスク以外のばんそうこう、生理用ナプキン、入浴剤等を含む。マスク単独支出・数量・需要量とみなさない"
+    },
+    {
+      "series": "household sanitary consumables spending single household",
+      "metric": "保健用消耗品・単身世帯・年支出",
+      "values": {
+        "2019": 3903,
+        "2020": 7674,
+        "2021": 6202
+      },
+      "unit": "円/世帯・年",
+      "source": "https://www.stat.go.jp/info/kenkyu/skenkyu/pdf/20231120_01.pdf",
+      "position": "PDF physical p7, figure 1(1)",
+      "quality": "SOURCE_CONFIRMED_NOT_ORIGINAL_RAW",
+      "warning": "二人以上世帯と別母集団。マスク単独支出ではない"
+    },
+    {
+      "series": "mask retail POS unit price",
+      "metric": "マスク小売平均単価",
+      "values": {
+        "2019-03": 18,
+        "2020-03": 29
+      },
+      "unit": "円/枚",
+      "source": "https://www.caa.go.jp/policies/policy/consumer_policy/pdf/notice_200422_0002.pdf",
+      "position": "PDF physical p1, 2. 一般小売店舗でのマスク販売動向",
+      "quality": "SOURCE_TEXT_CONFIRMED_SCREENSHOT_UNAVAILABLE",
+      "warning": "インテージSRI 約4,000店舗POS（3月の4週間）、ECと直販除外。厳密な全国平均販売価格ではない"
+    },
+    {
+      "series": "mask imported wholesale procurement price",
+      "metric": "使い捨てマスクの仕入単価（ヒアリング）",
+      "range_before": [
+        5,
+        7
+      ],
+      "range_2020": [
+        35,
+        50
+      ],
+      "reported_median_2020": 44,
+      "unit": "円/枚",
+      "source": "https://www.caa.go.jp/policies/policy/consumer_policy/pdf/notice_200422_0002.pdf",
+      "position": "PDF physical p1, 1. マスク生産・調達動向",
+      "quality": "SOURCE_TEXT_CONFIRMED_SCREENSHOT_UNAVAILABLE",
+      "warning": "事業者ヒアリング値、調達価格・小売予定販売価格の区別が必要。POS小売平均単価と結合不可"
+    },
+    {
+      "series": "mask spending share 2018 2020 2021",
+      "metric": "マスク家計支出構成比（特別集計）",
+      "values": {
+        "2018": 3.2,
+        "2020": 26.5,
+        "2021": 16.4
+      },
+      "unit": "万分比",
+      "source": "https://www.stat.go.jp/info/guide/public/cpi/pdf/221006_3.pdf",
+      "position": "PDF physical p1",
+      "quality": "SOURCE_CONFIRMED_NOT_ORIGINAL_RAW",
+      "warning": "2019年の値なし。家計支出構成比であってマスク需要枚数・CPI物価指数ではない"
+    }
+  ],
+  "checks": {
+    "existing_csv": "17 rows x16 columns from repository read",
+    "reference_values": "verified against official public document page text and visually available screenshots",
+    "raw_archival": "not performed",
+    "independent_original_reproduction": "not yet performed",
+    "new_values_certified_S_PASS": 0
+  },
+  "gate": "Keep previous 17-value S-PASS LIMITED, coverage PARTIAL. Candidate values are not eligible for S-PASS until source original archived, SHA256/readback and extraction audited."
+}
