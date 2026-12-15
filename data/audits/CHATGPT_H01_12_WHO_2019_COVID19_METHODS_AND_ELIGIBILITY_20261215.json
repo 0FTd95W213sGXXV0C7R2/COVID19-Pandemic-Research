@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-15T19:08:00+09:00",
+  "recorded_at_jst": "2026-12-15T19:09:00+09:00",
   "item_id": "H01-12",
   "title": "WHO GHE 2019 COVID-19 cause code 395: methodology and research-use eligibility assessment",
   "evidence_basis": {
@@ -42,7 +42,7 @@
     "formal_item_adoption": "NOT_ADOPTED",
     "analysis": "NOT_AUTHORIZED",
     "S_PASS": "NOT_GRANTED",
-    "recommended_status": "METHODOLOGY_REVIEW_RECORDED; DATA_VALUE_AND_ORIGINAL_CELL_VALIDATION_PENDING",
+    "recommended_status": "METHODOLOGY_REVIEW_RECORDED; 2019 COVID-19 YLD EXCLUDED FROM POLICY-OUTCOME ANALYSIS; EXACT HISTORICAL MODEL MECHANISM UNRESOLVED",
     "scope_change": "NONE"
   },
   "notes": "This record assesses methodological interpretation only. It does not upgrade original-source quality, acquisition completeness, formal adoption, or analysis authorization.",
@@ -75,5 +75,41 @@
       "unit": "years"
     },
     "source": "Saved WHO GHE_FULL API response, archived as data/raw/research/issue21-health/H01-12-2019.json; original blob SHA ed4cf4c3c092bc01a2d1c272f8cdea08462c85b4."
+  },
+  "methodology_followup": {
+    "findings": [
+      {
+        "source": "GBD 2021 COVID-19 Level 3 cause factsheet, IHME",
+        "url": "https://www.healthdata.org/sites/default/files/disease_and_injury/gbd_2021/topic_pdf/cause/1048.pdf",
+        "finding": "GBD 2021 describes COVID-19 as a fatal residual modelled as a shock event and a non-fatal residual modelled as long COVID. It states that the study quantifies health impacts during 2020 and 2021. Its ranking table nevertheless reports a global YLD rank for this cause in 1990 and 2010 (171st in both years), while deaths and YLLs rank 137th. This demonstrates historical-year YLD outputs in the GBD cause series, but does not explain their epidemiological interpretation or establish that the 2019 Japan estimate is observed disease burden."
+      },
+      {
+        "source": "GBD 2021 Japan subnational analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11959113/",
+        "finding": "The Japan analysis describes COVID-19 burden estimation using multiple sources, a susceptible-exposed-infectious transmission model for deaths and morbidity, daily infections and hospital admissions for acute-sequela YLDs, and DisMod-MR 2.1 for long-COVID prevalence. It calculates YLDs from sequela prevalence multiplied by disability weights. It does not directly explain the WHO API's 2019 Japan point estimate."
+      },
+      {
+        "source": "GBD 2021 global diseases and injuries analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122111/",
+        "finding": "GBD 2021 estimates are annual from 1990 to 2021, while the article's discussion of COVID-19 incidence and long-COVID burden explicitly reports 2020 and 2021. A modelled historical series year must not automatically be read as contemporaneous observed infection."
+      },
+      {
+        "source": "WHO GHE 2021 DALY methods",
+        "url": "https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/ghe2021_daly_methods.pdf",
+        "finding": "WHO GHE DALYs combine WHO YLL estimates with YLD estimates drawing on GBD 2021, with selected revisions. WHO cautions that the 2000-2021 estimates are not directly comparable with earlier WHO releases."
+      }
+    ],
+    "interpretation_update": {
+      "historical_yld_series": "GBD factsheet reports non-zero ranking positions for YLDs in 1990 and 2010; this is evidence of historical-year model outputs, not evidence of COVID-19 infection before the pandemic.",
+      "likely_mechanism_status": "Available methods identify the non-fatal component as long-COVID residual and identify DisMod-MR 2.1 as a model for long-COVID prevalence in Japan, but the exact reason why the Japan 2019 estimate is non-zero remains unverified. Do not state that temporal smoothing/backcasting is confirmed.",
+      "2019_value_status": "346.63 YLD years remains an archived API point estimate. It cannot be interpreted as observed 2019 COVID-19 morbidity.",
+      "research_decision": "Exclude the 2019 COVID-19 row from pandemic-period policy-outcome analyses. Retain only as a model-vintage diagnostic / pre-pandemic anomaly requiring clarification."
+    },
+    "unresolved_checks": [
+      "Obtain the underlying GBD 2021 non-fatal COVID-19 model appendix/source code or model output metadata to establish whether historical-year estimates reflect backcasting, temporal smoothing, model priors, or a classification artifact.",
+      "Identify the exact Japan 2019 GBD draw-level YLD estimates and compare them with WHO GHE API values; establish whether the WHO 346.63 is sourced directly from GBD 2021 or modified in GHE.",
+      "Resolve why the YLD lower uncertainty bound (180.94) and DALY lower uncertainty bound (109.62) differ when their point estimates are equal and YLL point estimate and limits are zero.",
+      "Independently map original workbook cells to the 180 component rows."
+    ]
   }
 }
