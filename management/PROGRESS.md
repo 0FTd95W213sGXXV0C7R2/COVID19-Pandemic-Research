@@ -2433,3 +2433,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 09:27:06 JST A05-13 既存原セル証拠再利用
 [監査](../data/audits/CHATGPT_A05_13_EXISTING_DEBUG_CELL_CROSSCHECK_20261215.json)：11/19別時点監査のF/G先頭10行20/20一致。重点照合であり無作為標本0/178。S-HOLD。JPSRE既知障害の反復なし。次は別実装全数照合をCodexへ引き継ぐ。
+
+
+### 2026-12-15 09:29:32 JST P03-5 出版社原著確認
+[監査](../data/audits/CHATGPT_P03_5_SWE_PUBLISHER_SCOPE_20261215.json)：Swe 2026抄録6推定値、2019夜間人口反実仮想・52週モデル。JPSRE検索0件。原本・表1・補足資料未検証、個別政策効果と区別、S-HOLD。分析なし。
