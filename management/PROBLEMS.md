@@ -1400,3 +1400,7 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 - e-Stat複合検索「生活困窮者自立支援制度 支援状況」「病床機能報告 病棟 職員数 稼働」「所得階級 医療機関 受診」は各API・カタログ0候補。e-Stat限定検索であり厚労省・民間・原著の不存在を証明しない。
 - [既存Dot監査](../data/audits/DOT-AUD-20261211-09_C03_13_RESULT.json)の2019～2023年度の相談件数／プラン件数を再利用。**未受給の適格者分子・適格者分母はどちらも確認されず**、件数差を未受給者率に使わない。今回C03-13 `S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED` 維持。正式新S-PASS104／S-HOLD5、旧20/89不変。統計分析・Codex実行なし。
 - 再開条件：既存復旧IDを権限付き保守経路で復旧し原本SHAと来歴を読戻し。別途、適格者と未受給者の同一定義・同母集団での直接測定資料を確認する。再DLによる保存拒否の反復をしない。
+
+### 2026-12-15T12:01:58.180+09:00／JPSRE #66・C03-13：保存処理内の書込前拒否を確認
+- 本番の `READ_ORIGINAL`・`writeAcknowledged=false` は既存原本照会で止まり、この実行では原本PUTに未到達。書込枠の拒否・原本不存在・他のXLSの同段階は未確認。[固定ソースの隔離試験3/3](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/f9a763667050a04c29c7f4a5362eebde1c6f4513/data/audits/DOT-JPSRE-66_C03_13_PREWRITE_DENIAL_20261215.json)：書込前拒否と再開、未保存時の `ORIGINAL_MISSING`、対照の書込後拒否と原本の再書込なし修復を区別。 `RECOVERY_PREPARED` は原本保存ではない。
+- 既存の権限付き転送予約診断または制限解除の証拠待ち。原本再取得・本番再試行・配備・Codex利用なし。技術BLOCKED、研究HOLDを維持。
