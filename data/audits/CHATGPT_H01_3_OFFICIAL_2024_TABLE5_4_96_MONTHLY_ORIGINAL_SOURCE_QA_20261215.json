@@ -128,9 +128,20 @@
   ],
   "additional_checks_not_claimed": [
     "no excess mortality model computed",
-    "no independent source-origin HTTP-byte checksum beyond owner-scope JPSRE readback and GitHub byte comparison",
-    "no regional or age-sex deaths checked"
+    "no regional or age-sex deaths checked",
+    "No separate second HTTP retrieval of official source; official origin is documented in JPSRE owner provenance."
   ],
   "deployment_or_analysis": "none",
-  "candidate_record_count": 96
+  "candidate_record_count": 96,
+  "integrity_verification": {
+    "completed_at_jst": "2026-12-15T09:56:07.411+09:00",
+    "original_sha256_independently_recomputed": "f05e4b8f7780e77fd085de0ebdd8cd1bd3029638caf8560fad31a33aded09394",
+    "recalculated_sha256_matches": true,
+    "github_git_blob_sha1": "1d607d17088966684aa5b861cb5282226e0f77a7",
+    "recalculated_git_blob_sha1_on_raw_bytes": "1d607d17088966684aa5b861cb5282226e0f77a7",
+    "git_binary_object_byte_identity_matches": true,
+    "raw_bytes": 5889,
+    "git_commit": "14b604d8ad6c1ba291e60fd7c5f8d279a4d8c261",
+    "caveat": "fetch_file encoding=base64 transcodes cp932 decoded content to UTF8, so its displayed base64 is not the raw blob bytes. Full authenticated raw bytes from JPSRE independently produce the same Git blob SHA-1 as stored blob; Git REST raw blob fetch blocked on non-UTF8. SHA256 independently recomputed from actual 5889 original bytes."
+  }
 }
