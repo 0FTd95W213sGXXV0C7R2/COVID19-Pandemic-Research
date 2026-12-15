@@ -1,0 +1,21 @@
+name: Audit H analysis CSVs
+on:
+  push:
+    paths:
+      - '.github/workflows/audit-h-analysis-items-20261215.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/audit_h_analysis_items_20261215.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/analysis_items/H_cross_item_audit_20261215.json
+          git commit -m "Record H cross-item structural audit"
+          git pull --rebase origin main
+          git push origin HEAD:main
