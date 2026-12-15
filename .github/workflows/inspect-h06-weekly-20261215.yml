@@ -1,0 +1,31 @@
+name: Inspect H06 weekly and refresh policy audit
+on:
+  push:
+    paths:
+      - '.github/workflows/inspect-h06-weekly-20261215.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: pip install openpyxl xlrd
+      - run: |
+          for i in $(seq 1 20); do
+            git pull --ff-only origin main
+            test ! -f data/raw/h06/weekly_2024_annual/manifest.json || break
+            sleep 15
+          done
+          python scripts/inspect_h06_weekly_20261215.py
+      - run: python scripts/audit_h_policy_join_20261215.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/analysis_items/H06_weekly_structure_audit_20261215.json data/analysis_items/H_policy_join_audit_20261215.json
+          git commit -m "Inspect H06 original workbook and refresh H policy audit"
+          git pull --rebase origin main
+          git push origin HEAD:main
