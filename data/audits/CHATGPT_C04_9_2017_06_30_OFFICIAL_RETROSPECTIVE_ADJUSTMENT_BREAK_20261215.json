@@ -1,0 +1,123 @@
+{
+  "audit_id": "CHATGPT_C04_9_2017_06_30_OFFICIAL_RETROSPECTIVE_ADJUSTMENT_BREAK_20261215",
+  "recorded_at_jst": "2026-12-15T12:05:35+09:00",
+  "qa_item": "C04-9",
+  "purpose": "Locate first documented change in historical 2013 annual 76飲食店 value between consecutive official monthly release issues and verify contemporary official explanation, without conflating this with current cross-vintage annual-month mismatch.",
+  "governing_qa": "management/QA_STANDARD_20261214.md",
+  "sources": [
+    {
+      "url": "https://www.stat.go.jp/data/mssi/kekka/pdf/m1703.pdf",
+      "publication_date": "2017-05-31",
+      "report_month": "2017-03",
+      "pdf_page_index": 8,
+      "printed_page": 9,
+      "table": "時系列 第1表 事業活動の産業（中分類）別売上高（2/3）",
+      "column": "76 飲食店",
+      "row": "平成25-28年 年平均",
+      "method": "visual web PDF screenshot page index 8 compared to publisher text extraction",
+      "original_bytes_archived": false
+    },
+    {
+      "url": "https://www.stat.go.jp/data/mssi/kekka/pdf/m1704.pdf",
+      "publication_date": "2017-06-30",
+      "report_month": "2017-04",
+      "pdf_page_index": 8,
+      "printed_page": 9,
+      "table": "時系列 第1表 事業活動の産業（中分類）別売上高（2/3）",
+      "column": "76 飲食店",
+      "row": "平成25-28年 年平均",
+      "method": "visual web PDF screenshot page index 8 compared to publisher text extraction",
+      "original_bytes_archived": false
+    },
+    {
+      "url": "https://www.stat.go.jp/data/mssi/kekka/pdf/m1704.pdf",
+      "publication_date": "2017-06-30",
+      "pdf_page_index": 9,
+      "printed_page": 10,
+      "table": "時系列 第1表 事業活動の産業（中分類）別売上高（3/3） footer",
+      "official_note_literal": "平成28年以前の実数は、平成29年１月の標本交替により生じた変動を調整した値である。",
+      "method": "visual screenshot and publisher text"
+    }
+  ],
+  "revision_cells": [
+    {
+      "observation_year": 2013,
+      "before_2017_05_31_million_jpy": 1581677,
+      "after_2017_06_30_million_jpy": 1553367,
+      "revision_million_jpy": -28310
+    },
+    {
+      "observation_year": 2014,
+      "before_2017_05_31_million_jpy": 1594964,
+      "after_2017_06_30_million_jpy": 1566416,
+      "revision_million_jpy": -28548
+    },
+    {
+      "observation_year": 2015,
+      "before_2017_05_31_million_jpy": 1485189,
+      "after_2017_06_30_million_jpy": 1605899,
+      "revision_million_jpy": 120710
+    },
+    {
+      "observation_year": 2016,
+      "before_2017_05_31_million_jpy": 1491171,
+      "after_2017_06_30_million_jpy": 1612367,
+      "revision_million_jpy": 121196
+    }
+  ],
+  "comparison": {
+    "matched_series": "Monthly survey, activity industry code 76飲食店, nationwide displayed annual monthly-sales average, million JPY",
+    "same_consecutive_published_issue": true,
+    "older_release": "2017-05-31",
+    "newer_release": "2017-06-30",
+    "changed_years": 4,
+    "all_four_changes_nonzero": true,
+    "first_detected_publication_2013_annual": "2017-06-30 within adjacent monthly publication sequence",
+    "cause_documented": "2017 January sample rotation retrospective linkage adjustment of all data before 2017, explicitly stated in June bulletin",
+    "first_cross_vintage_annual_month_mismatch": "NOT_ESTABLISHED",
+    "precise_link_factor": "NOT_CALCULATED",
+    "month_level_2013_values_for_revised_june_issue": "NOT_READ",
+    "quality_assurance": "VISUAL_ORIGINAL_PDF_CELL_CHECK_ONLY; NO SAVED SHA256 VERIFIED ORIGINAL"
+  },
+  "jpsre_v20_catalog_check": {
+    "query_1": {
+      "openYears": "201705",
+      "catalog_count": 12,
+      "complete": true,
+      "retrieved_at_jst": "2026-12-15T12:04:58.166+09:00",
+      "dated_time_series_xls": {
+        "publication_date": "2017-05-31",
+        "catalog_id": "000001182264",
+        "resource_id": "000007953436",
+        "statInfId": "000031583791"
+      }
+    },
+    "query_2": {
+      "openYears": "201706",
+      "catalog_count": 5,
+      "complete": true,
+      "retrieved_at_jst": "2026-12-15T12:05:08.212+09:00",
+      "dated_time_series_xls": {
+        "publication_date": "2017-06-30",
+        "catalog_id": "000001185155",
+        "resource_id": "000007971759",
+        "statInfId": "000031596574"
+      }
+    },
+    "note": "Catalog resources discovered, their dated historical XLS source bytes were not stored/extracted; no new attempts under owner archive egress fault."
+  },
+  "existing_standards": [
+    "management/POLICY.md",
+    "management/QA_STANDARD_20261214.md"
+  ],
+  "qa_v2": {
+    "source": "HOLD",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "research_scope_gap": "Full original monthly sales series for target industry and full requested research vintage not preserved; current 2024+ e-Stat revision provenance and cross-vintage mismatch still unresolved."
+  },
+  "formal_pass_delta": 0,
+  "can_promote": false,
+  "follow_up": "After authenticated original archive access is available, compare exact 2017-05-31 and 2017-06-30 dated original XLS per-year 2013 monthly 12 values and official annual values, independently archive and read back SHA256. Determine whether sum/12 changed in proportion to annual revision, identify original published link factors; keep 2024 DB separate."
+}
