@@ -40,3 +40,7 @@ After each packet commit actual artifacts and update the existing results JSON a
 
 ### 2026-12-15 10:09:16 JST — A05-13 XLSX blocker
 [Receipt](../data/audits/A05-13_FY2023_FACILITY_RECEIPT_20261215.json): HTTP 200, 6606634 bytes, FILE_STRUCTURE_UNVERIFIED, no saved original. Codex verify archive first and authorized original ZIP structure/hash/readback. No bypass. S-HOLD.
+
+
+### 2026-12-15 10:14:41 JST — H01-3 source acquisition
+[Gate](../data/audits/H01-3_FARRINGTON_SOURCE_GATE_20261215.json). JPSRE OFFICIAL_HOST_NOT_APPROVED. Verify actual publisher download links and archive first; authorized acquisition, independent hash/readback, scope and model definitions, risk A sampling only for extracted values. No analysis.
