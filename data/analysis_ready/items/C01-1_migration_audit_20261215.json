@@ -1,0 +1,27 @@
+{
+  "audit_id": "C01_1_INDIVIDUAL_CSV_MIGRATION_20261215",
+  "recorded_at_jst": "2026-12-15T19:22:00+09:00",
+  "branch": "research/acquisition-qa-r142",
+  "source_path": "data/audits/rebuild_2026/economy_education_20261127/education_achievement_2019_2021_provisional.csv",
+  "source_branch": "audit/education-foundation-20261128",
+  "source_blob_sha": "8bdfb80b8db0cb5ab45e5c58ca8ff6bc5b6218b6",
+  "target_path": "data/analysis_ready/items/C01-1.csv",
+  "target_blob_sha": "4684cef9272f85ac5112ed82f1436fb08b1642a0",
+  "data_rows": 8,
+  "source_fields_compared": 8,
+  "field_comparisons": 64,
+  "mismatches": 0,
+  "readback": "PASS",
+  "original_values_preserved": true,
+  "source_status": "HOLD_PROVISIONAL_VALUES_NOT_CELL_VERIFIED",
+  "coverage": "PARTIAL_ACQUISITION",
+  "formal_adoption": "HOLD",
+  "analysis_permission": "NOT_AUTHORIZED",
+  "limitations": [
+    "All eight rows remain provisional; the source CSV labels them provisional_web.",
+    "The cited PDF is a 2021 result document. Its use as the source for 2019 rows is not established; those rows have an explicit year/source mismatch warning.",
+    "The saved PDF SHA-256 and byte count are available in the existing cache record, but this migration did not re-interpret PDF tables or independently re-check the eight values against original coordinates.",
+    "A separate 2025 national-average source QA PASS (six values) exists but is outside the registered 2019/2021 scope and was not mixed into this file."
+  ],
+  "next_action": "Locate and archive the original 2019 national achievement survey tables; independently map all 2019/2021 cells and record table/page/coordinate references before considering PASS."
+}
