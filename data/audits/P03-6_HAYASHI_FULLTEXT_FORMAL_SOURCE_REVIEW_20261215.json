@@ -1,0 +1,83 @@
+{
+  "recorded_at_jst": "2026-12-15T14:43:29.851+09:00",
+  "item": "P03-6",
+  "target": "Hayashi et al 2020 original PDF and supplementary XLSX PMC7598167.1",
+  "article_doi": "10.3390/jcm9103065",
+  "git_original_commit": "d102d5438683bc20f64189ffd6f191d8d02b83b2",
+  "git_original_commit_created_at_utc": "2026-12-15T04:02:26Z",
+  "originals": [
+    {
+      "path": "data/raw/research/p03-6/hayashi_et_al_2020_pmc7598167v1.pdf",
+      "bytes": 857091,
+      "sha256": "0488274810d45f56e38f2beeb4b5e80af12c89748532e52a10d1d3a23f1eb4b4"
+    },
+    {
+      "path": "data/raw/research/p03-6/hayashi_et_al_2020_pmc7598167v1_supplement.xlsx",
+      "bytes": 76448,
+      "sha256": "2b8cd5b075eda7c258319ebf4e9cff08b4344a3b5d79a65043b9a4ddf1cc7a0a"
+    }
+  ],
+  "prior_full_raw_sha_two_of_two": true,
+  "prior_supplement_numeric_2592_of_2592": true,
+  "prior_label_mismatch": "Total!A31 OsakaA31:G31 vs ThreeAgeGroups!A31 Osaka",
+  "undermind": {
+    "workspace": "8c0e3d60-1a7d-4dae-a7cf-0bf1c6599e47",
+    "cite_key": "Hay20",
+    "full_text_available": true,
+    "audit_file": "/P03-6_Hayashi2020_fulltext_source_QA_20261215.md",
+    "sugishita_cite_key": "Sug21",
+    "sugishita_pdf_available": false
+  },
+  "fulltext_crosscheck": {
+    "Methods_2_3": {
+      "trigger": "2.5 cases/100000 population in preceding week",
+      "delays_days": [
+        1,
+        3,
+        7
+      ],
+      "hospitalization_assumption": "100% elderly and 30% other confirmed cases"
+    },
+    "Methods_2_4": {
+      "baseline_R": [
+        1.4,
+        1.7,
+        2
+      ]
+    },
+    "Figure_3": {
+      "peak_admissions": [
+        2088,
+        2650,
+        4272
+      ],
+      "emergency_duration_days": [
+        85,
+        90,
+        101
+      ],
+      "source": "model forecasts, not observed occupied bed counts"
+    },
+    "Figure_2_discrepancy": "Caption assumes all confirmed cases hospitalized; Methods and supplement state 100% elderly, 30% others. Do not merge these conditions."
+  },
+  "acquisition_time": {
+    "publisher_publication": "2020-09-23",
+    "git_first_archival_commit": "2026-12-15T13:02:26+09:00",
+    "precise_original_http_get_time_jst": null,
+    "rule": "Git commit not equivalent to actual retrieval time"
+  },
+  "decision": {
+    "bounded_original_integrity": "PASS",
+    "formal_item_S": "HOLD",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "reason": "No authenticated precise HTTP acquisition timestamp, model-only publication cannot establish observed policy-specific congestion relief, separate Sugishita PDF unavailable; no unqualified global item promotion",
+    "new_formal_S_PASS": 0
+  },
+  "primary_sources": [
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC7598167.1/PMC7598167.1.json",
+    "https://doi.org/10.3390/jcm9103065"
+  ],
+  "notes": "Full text via Undermind; prior GitHub raw hash and workbook audit reused not repeated. No original transfer via JPSRE because quota reportedly exhausted. The actual fulltext text parser provides citation coordinates, not substitute for HTTP binary archive."
+}
