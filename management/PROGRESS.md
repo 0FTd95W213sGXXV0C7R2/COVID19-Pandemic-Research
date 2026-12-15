@@ -2722,3 +2722,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 原著Table9A/Bの重症化（酸素投与が必要な入院症例が気管挿管または死亡へ進展）固定座標、デルタ優勢期2回接種と初期オミクロン3回接種など既存原著照合20/20一致。デルタ2回接種VE90.5% (95%CI65.4–97.4)、オミクロン3回接種VE65.5% (95%CI−73.3–93.1)。表6Bの死亡単独アウトカムとは混用しない。
 - [正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) commit `878f483570c35a46ac839021ca9155ae9a34a04f`、全量読戻し一致、S-PASS99→100／S-HOLD10→9。P03-4限定S-PASS、C=PARTIAL_ACQUISITION／I=NOT_ASSESSED／A=NOT_AUTHORIZED。旧7条件PASS20/HOLD89、研究全範囲未認定・分析未許可は維持。
 - JPSRE v20稼働確認2026-12-15T11:03:33.770+09:00、原本取得AVAILABLE、PDF parser DISABLED。既存GitHub原本を用い、PDFの重複取得・制限回避はしない。
+
+
+### 2026-12-15T11:05:20.772+09:00／C03-13 非Codex原本検証
+- [通常Actions](../.github/workflows/c03-13-miniren-source-check.yml)追加、読戻し一致。公式PDFの一時取得・Python/sha256sum照合・監査JSONのみ保存。再配布許可未確認のためPDF公開コミットなし。実行結果未確定ならS-HOLD維持。Codex使用0。
