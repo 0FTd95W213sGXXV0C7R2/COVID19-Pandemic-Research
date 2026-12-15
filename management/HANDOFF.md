@@ -3955,3 +3955,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 厚労省[医療機関別G-MIS病床公開ページ](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00327.html)の最終掲載は**2024-03-06実績日**。既存施設別43CSV（2021-12-01～2024-03-06）と一致。都道府県別最終調査日2024-03-27とは**21日間異なる**。同日施設別実績とみなして病床や実働職員・勤務時間を結合することは禁止。施設別一覧は病床確保計画にある医療機関を対象とし、疑い例の病床・臨時施設など除外。全国・県の公表集計と自動一致しない。施設別公表ページにはG-MIS全情報の調査終了は明示されていない。
 - [直接公式ページと既存原本の境界監査](../data/audits/CHATGPT_A05_13_2024_GMIS_WEEKLY_OFFICIAL_END_BOUNDARY_20261215.json) を新規保存・GitHub読戻しPASS。JPSRE v20稼働2026-12-15T09:57:21.332+09:00、deployment `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ`を確認。[本体Issue #65](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/65)は引き続きOPEN、バイト取得・復旧・重複再試行なし。別の2024-07-01年次職員データと2024-03-27のCOVID病床データの96日差も維持。
 - **A05-13全体S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED**、109件 S-PASS92/HOLD17の全体件数は不変、新規項目PASS0。新規資料S-PASSはなく、**公表終了後の特定系列C境界を新規に確定**。次回は同日・同施設の実働医療スタッフと勤務時間の別一次資料を捜索し、見つからない場合も非公表と未発見を区別する。2024-03-27以降の終了した調査内の取得探索は、公表の改訂・再開情報がない限り不要。分析は禁止。
+
+
+### 2026-12-15 09:58:38 JST — P03-6 official endpoint reuse
+[Audit](../data/audits/P03-6_OFFICIAL_ENDPOINT_REUSE_20261215.json): reuse A01-1 fixed 52-HQ 44,308 cells and A04-3 43 G-MIS snapshots 348,642 matched cells. No duplicate acquisition. G-MIS missing Ibaraki final five dates, 3165 unreported rows, 50 blank facility IDs; no all-prefecture daily inference. P03-6 policy causal effect remains S-HOLD; no new PASS or analysis authorization.
