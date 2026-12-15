@@ -1,0 +1,41 @@
+{
+  "recorded_jst": "2026-12-15",
+  "time_precision": "date only",
+  "version": "1.0",
+  "scope": "C21",
+  "columns": [
+    "item_id",
+    "indicator",
+    "variable_class",
+    "period_start",
+    "period_end",
+    "temporal_granularity",
+    "geographic_granularity",
+    "region_code",
+    "attributes",
+    "value_raw",
+    "value",
+    "unit",
+    "missing_reason",
+    "source_path",
+    "source_row",
+    "source_url",
+    "quality",
+    "analysis_permission",
+    "research_notes"
+  ],
+  "rules": {
+    "source_immutable": true,
+    "variable_class": "social",
+    "national_code": "JP",
+    "prefecture_code": "JIS two-digit only when verified",
+    "unknown_period": "blank; never infer",
+    "missing": "blank not zero",
+    "quality": "preserve source",
+    "analysis_permission": "STOPPED unless formally authorized",
+    "numeric": "preserve raw and parse only verified numeric fields",
+    "attributes": "JSON object",
+    "derived": "separate from observed",
+    "join": "match actual observation interval and geography; no causal inference"
+  }
+}
