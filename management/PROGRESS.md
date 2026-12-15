@@ -2466,3 +2466,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - H01-2：`05.pdf`は旧`ORIGINAL_MISSING`、[JPSRE Issue #63](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63) OPEN、ソース原本S-HOLD継続。既保存`maegaki.pdf`、`01.pdf`、`07.pdf`各原本の過去PASSは維持。2020年の用途限定I=`PASS_FOR_NAMED_USE`（定義のみ）も不変。
 - A05-13：既存[リスクA標本設計](../data/audits/CHATGPT_A05_13_RISK_A_BED_CELL_GATE_20261215.json)で候補282座標、必要178セル、照合済み0。原本索引一致0なのでS-HOLD維持。次は**既存GitHub上の2024-03-27原本をバイトSHAで独立に探索**し、真正原本が確認できた場合に限り必要セル178以上の独立原値監査へ進める。実データの不足を管理メモの追加だけでPASSに昇格させない。
 - 今回、新規原本取得・重複DL・コード修正・復旧再実行・統計分析0、新規109件S-PASS0。**全109件 S-PASS92 / HOLD17、A=NOT_AUTHORIZEDを維持**。同一条件の索引再走査は新しい保存成功・修正証拠が出るまで不要。
+
+
+### 2026-12-15 09:47 JST／A05-13：GitHub原本独立SHA・病床数282セルの既存二方式監査を統合
+- GitHub研究ブランチ9,629エントリを追跡し、従前JPSRE所有者索引に未登録だった**2024-03-27厚労省週次入院調査**の既存公式XLSX原本 [001238244.xlsx](../data/raw/mhlw/weekly_inpatient_survey/2024-03-27_unknown_unknown_001238244.xlsx) を特定。原本25,689バイト、Git blob `e37c56838806e45d8a81539da29dd0450c4aa939`、SHA-256 `e060effe433db80cfd1d6ff3bf3910f1275fc5860fd4cebd93b9ec5f72abf9af`。このターンにGitHub Base64原本全量を読み戻し、バイト数・ZIP形式・SHA-256を**独立に再計算して一致**。公式URL https://www.mhlw.go.jp/content/001238244.xlsx、3月27日0時時点・3月29日公表。取得時刻はバッチ完了2026-11-19T15:13:29.718445+09:00で、個別HTTP取得時刻は不明のまま明記。
+- 既存[Codex OpenPyXL 全282セル独立監査](../data/audits/CODEX_A05_13_OPENPYXL_ALL_282_CELL_QA_20261215.json)と[ChatGPT生XML/DEFLATE抽出](../data/audits/CHATGPT_A05_13_DIRECT_XML_BED_EXTRACTION_20261215.json)を**47県×6列＝282/282再照合**し不一致0。数値108セル、文字記号174セルを原文どおり保持（`－`は数値ゼロではない）。F/G・L/M・R/S列は全体・中等症Ⅱ・重症の各即応病床数／確保病床数。A59注2・A60注3の定義も[現物メタデータ監査](../data/audits/CHATGPT_A05_13_SNAPSHOT_SCOPE_CORRECTION_20261215.json)で確認済み。
+- [今回の監査](../data/audits/CHATGPT_A05_13_20240327_ORIGINAL_282_BED_CELLS_SCOPED_SOURCE_PASS_20261215.json)作成・読戻しPASS。**2024-03-27の47県・病床数6列だけをS=PASS**と新規限定認定（先行全件値監査を再利用）。**A05-13全体は職員数・勤務時間・同施設同時点・時系列の未充足がありS=HOLD、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。109項目S-PASS92/HOLD17の全体件数は不変**。新規原本取得、率計算・分析、コード変更・配備0。JPSRE所有者登録索引に無いことはGitHub保存原本不存在の証明ではない。
+- 次回：病床数の新規取得・再監査は不要。A05-13残条件は同時点の人員実稼働・勤務時間原本と、施設単位/期間の公表範囲・非公表を調べ、原本/国籍/単位/欠測の独立QAに限定。代替利用・未公表値創作は禁止。
