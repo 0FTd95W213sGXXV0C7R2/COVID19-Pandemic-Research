@@ -2748,3 +2748,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - [追加監査](../data/audits/CHATGPT_C03_13_SOURCE_EVIDENCE_RECONCILIATION_20261215.json) で既存のFY2023厚労省PDF（Git blob `a06de4869687759f52a6a344695d887ae0235b2d`、取得済み）と全日本民医連PDFの一時取得記録を明確に区別。既存PDFのGitHub実体を確認したが、今回SHA-256・原値全座標の独立再監査はしていない。民医連PDF 905352B・SHA-256 `f1d8e102e49b8de2fb30ecc0dcb695a591af769fc4809723c374f8006dfe2bfc` は取得監査によるローカル照合のみで、原本永続保存・遠隔読戻しは未実施。
 - Dot既存監査5年度10座標の相談・プラン件数一致を再利用。適格であるのに支援されなかった人の分子・対象母集団の分母はどちらも確認できない。相談件数−プラン件数は未受給者ではない。**C03-13 S-HOLD／C-PARTIAL_ACQUISITION／I-NOT_ASSESSED／A-NOT_AUTHORIZEDを維持**。正式S 102 PASS／7 HOLD、旧七条件20 PASS／89 HOLD、分析未許可は変更なし。
 - 次回：同一制度・適格条件・観測期間について未受給者と適格母集団を直接測る一次原本を特定し、公開権利条件を守って原本保存・独立SHA読戻し・原値照合する。Codexは使用しない。
+
+
+### 2026-12-15T11:11:55.977+09:00／P03-5 Cambridge 2026反実仮想死亡モデル原著・限定S-PASS
+- [固定S-PASS監査](../data/audits/CHATGPT_P03_5_SWE2026_CAMBRIDGE_BOUNDED_S_PASS_20261215.json) commit `71f948a45aaf6b943e64a6fc62454f54d0b3de53`・全量読み戻し一致。出版社2026-10-26公表 Swe/Nagata/Okada/Nishiura DOI 10.1017/S0950268826102234。Cambridge原著PDF 9頁・1,746,443バイトをGitHub Actionsで保存し、保存原本を独立JS SHA256全量再計算、元取得値 `2e22288b14e91a6300a1556ba8d2029eea48171ea9114c546edf5165e712800b` と完全一致。SHA検証標準テスト2/2 PASS。独立QA時原本再ダウンロード0。
+- 出版社公式Abstract・Resultsと原著PDFの固定6座標を照合：モデル上の2019年相当夜間移動・PHSMなし反実仮想死亡の点推定、大阪第1/2/3波 71,525/13,589/18,814、東京57,018/4,361/17,100。**実測死亡・政策による救命人数と解釈しない**。個別政策に分解不可、Table1の観測値全数と詳細CIは今回未監査でS-PASS範囲外。2019夜間人口、世代時間3.5日、観測cCFR固定、波間免疫なし、報告率25%等の前提に依存。
+- [正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) commit `beaac15ae0181e7d0230b22ca51dc9b2831376f8`、保存後全文読み戻し一致。P03-5をモデル6公表点推定限定S=PASSへ昇格、**S-PASS102→103／HOLD7→6**、C=PARTIAL_ACQUISITION／I=NOT_ASSESSED／A=NOT_AUTHORIZED、旧七条件20 PASS／89 HOLDを保存。新規分析0。
+- JPSRE v20はCambridgeホストで `OFFICIAL_HOST_NOT_APPROVED`（通信0B）、無断解除せずGitHub Actions正規経路取得。JPSRE PDF parser=DISABLEDのため保存原本独立確認はGitHub経由で実施。
