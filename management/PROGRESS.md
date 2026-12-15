@@ -2736,3 +2736,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T11:06:56.785+09:00／C03-13 非Codex公式原本取得成功
 - [取得監査](../data/audits/CHATGPT_C03_13_MINIREN_ACTIONS_BYTES_20261215.json) Actions 49443776419 completed/success、HTTP200、905352B、Python/sha256sum一致 f1d8e102e49b8de2fb30ecc0dcb695a591af769fc4809723c374f8006dfe2bfc。原本は一時保存のみ、公開再配布許可未確認、永続原本と遠隔独立読戻し未達。S-HOLD維持、Codex0、JPSRE再取得0。
+
+
+### 2026-12-15T11:08:06.462+09:00／C01-7 尼崎市学習損失・正式版原著の独立SHAと限定S-PASS
+- Springer正式公開版（2024-06-19公開、2025巻）DOI https://doi.org/10.1007/s11150-024-09715-8、[出版社PDF原本](../data/raw/research/c01-7/asakawa_ohtake_sano_2024_amagasaki_publisher_vor.pdf) をGitHub Actions [run #49443965452](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49443965452)で初回保存。38頁、3,735,014B、SHA256 `c442e007275550ab9e4b237d0b41f7312be0d60fff40b8e68f41ed4bc6f7120c`、GitHub full base64バイトの独立JS SHA256完全一致・PDFヘッダ/末尾、p.1 PDF目視確認、原著著者・DOI一致。CC BY4.0原著。[取得監査](../data/audits/CODEX_C01_7_ASAKAWA2024_SPRINGER_VOR_ORIGINAL_QA_20261215.json)、[限定QA](../data/audits/CHATGPT_C01_7_ASAKAWA2024_SPRINGER_VOR_BOUNDED_S_PASS_20261215.json) commit `6ed4640fe59b9b5337750e77d57850a77c8e3870`保存・全文読戻し一致。
+- 公式Abstractと尼崎市の公表Figure3の固定座標：数学のDID学力変化7か月後−0.133 SD、19か月後−0.249 SD、国語19か月後−0.113 SD、国語7か月後は有意差なし。2023年RIETI working版の数学−0.129/−0.251と混用しない。出版社版内部の結論に古い値（−0.251/−0.062）の記載が残り、1か所19→9か月表記も不一致。これらは正式認定対象の出版社Abstract座標から除外、訂正有無は未確認。行政個票未収録。
+- [正式109件QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) commit `38118851abf4776c34f6166a800d883541377db2`を全文読み戻し・状態全件再集計一致、**C01-7限定S=PASS、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED**、累計**101 PASS/8 HOLD→102 PASS/7 HOLD**。旧七条件20/89、109母数、正式研究採用NOT_ADOPTED、不許可独自分析0。学校閉鎖単独の因果効果や全国外挿ではなく、尼崎市のパンデミックに伴うコホートDIDという原著定義を保持。JPSRE v20はPDF解析DISABLED、原著取得0でGitHub Actions正規取得経路を使用。
