@@ -3981,3 +3981,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 10:01:05 JST — A03-14 section 8 QA
 [Audit](../data/audits/A03-14_DIRECT_CITATION_GATE_20261215.json): direct citation scope only; no unused table extraction. PMC CAPTCHA and JPSRE acquisition result recorded; no new independent numeric matches or S-PASS. S-HOLD; C partial; I not assessed; A not authorized.
+
+
+### 2026-12-15T10:02:10.261+09:00／H01-3 Farringtonダッシュボード別モデルの公開原本候補4件
+- 証拠：[今回の出版資料/版差/障害監査](../data/audits/CHATGPT_H01_3_EXDEATHS_FARRINGTON_PUBLISHED_DATA_ASSET_SCOPE_AND_VERSION_GATE_20261215.json)、commit `bfa109f71aa530c0ea8a4db3aa84913947c812e5`、GitHub全文読戻しPASS。公開ホーム https://exdeaths-japan.org/en/ 。全死因：`https://exdeaths-japan.org/data/Observed.csv`、`.../Estimates.csv`、`.../Estimates_weighted.csv`、`.../R_code.R`。**全ファイル今回取得0B**、列・行・元データ日付未査定。JPSRE v20は10:01:19.826 JSTに対象外ホスト `OFFICIAL_HOST_NOT_APPROVED`（通信実行0）、再試行しない。
+- この研究班の第三モデルは**Farrington・片側95%予測閾値の超過/過少範囲表示**で、既存Onozuka 2022/Devanathan 2025（2段階ITS・empirical CI）とは別系列。2022-06-09と2022-10-20に全国集計方法更新の公式告知。現在サイトは2026-07-07更新で全死因2025-12まで公表。版差を解消せずに旧・新データの加算、月次確定死亡数から超過死亡算定、政策因果帰属をしてはいけない。
+- **H01-3全体S-HOLD/C-PARTIAL/I未査定/A未許可、109件 S92/HOLD17。** 原本取得条件が変われば許可経路から一回だけ4公開原本の必要資料を保管・SHA/読戻し後、年・週・都道府県・人口定義・点予測・片側閾値の軸を実照合。同条件の不許可ネットワーク再試行禁止。
