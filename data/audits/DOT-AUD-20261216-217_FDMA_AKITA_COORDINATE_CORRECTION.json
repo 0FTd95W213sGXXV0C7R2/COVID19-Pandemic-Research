@@ -1,0 +1,91 @@
+{
+  "id": "DOT-AUD-20261216-217",
+  "recorded_at_jst": "2026-12-16T01:02:15.080+09:00",
+  "status": "READY_FOR_VALIDATION_CORRECTION_OVERLAY",
+  "pinned_head": "4ecdba960863a0785c42ae20dd036ff8e0f3d815",
+  "latest_head_checked": "d661da8d8c4640e1cd8c168fbbf34b5ff2c50341",
+  "panel": {
+    "path": "data/analysis_confirmed/d_group_fdma_policy_weekly_20261216.csv",
+    "blob": "1d1dc49fa3569e2c949b8291070386ac45b5a281"
+  },
+  "official_archive": {
+    "path": "data/raw/fdma/emergency_transport/coronavirus_data.xlsx",
+    "blob": "6082563b37d2cde972b5e1f5a1f9094d476157a7",
+    "url": "https://www.fdma.go.jp/disaster/coronavirus/items/coronavirus_data.xlsx",
+    "sha256_recomputed": "bc586c494b32dd83c8d79c1ffd736e828ca208c93a7932667c5a606e1a6a4101"
+  },
+  "method": "Full direct openpyxl readback from already archived official workbook. Calendar/coordinate alignment from printed row 4. One parser header flag is formatting only (full-width parentheses around Sunday in confirmed 3/29–4/4 header). No publisher re-download or new modeling.",
+  "coverage": {
+    "rows": 5408,
+    "compared_test_cells": 10816,
+    "matched": 10814,
+    "mismatched": 2,
+    "indeterminate": 0,
+    "sampling_fraction": 1,
+    "unique_raw_cell_coordinates": 10816,
+    "totals_incomplete": [
+      [
+        "2022-03-07",
+        105,
+        4209,
+        4209,
+        1
+      ]
+    ]
+  },
+  "correction_manifest": [
+    {
+      "key": [
+        "2022-03-07",
+        "秋田市消防本部"
+      ],
+      "cell": "DA10",
+      "old": "1",
+      "new": null,
+      "cell_flag": "MISSING_TOTAL",
+      "component_reconciliation": "MISSING_TOTAL",
+      "week_flag": "SOURCE_INCOMPLETE",
+      "printed_week_total": 4209,
+      "body_numeric_sum": 4209,
+      "blanks": 1,
+      "compare": false
+    },
+    {
+      "key": [
+        "2022-03-14",
+        "秋田市消防本部"
+      ],
+      "cell": "DB10",
+      "old": null,
+      "new": 1,
+      "cell_flag": "NUMERIC",
+      "component_reconciliation": "PASS",
+      "week_flag": "PASS",
+      "printed_week_total": 3764,
+      "body_numeric_sum": 3764,
+      "blanks": 0,
+      "compare": "ONLY_AFTER_REGEN_AND_REVIEW"
+    }
+  ],
+  "impact": "Original CSV mapped Akita's 1 and blank to opposite dates. Exact generating step unknown. Existing descriptive result excluded both weeks, so not an incorrect included count; March 14 may be reconsidered after regeneration but no inference approval. No change to source or active outputs; overlay applies only to fixed SHA and correction must propagate to all 52 rows per week for week-level flags.",
+  "policy_geo_guard": {
+    "prior_audit": "DOT-AUD-20261215-197",
+    "official_osaka_scope": "https://www.pref.osaka.lg.jp/documents/4729/ikkatsu.pdf#page=82",
+    "sakai_priority_rows": [
+      [
+        "2021-04-05",
+        7
+      ],
+      [
+        "2021-04-12",
+        7
+      ],
+      [
+        "2021-04-19",
+        6
+      ]
+    ],
+    "action": "These are prefecture-key national designation flags, not demonstrated local legal exposure. Keep prefecture-level signal; for local exposure mark Sakai unverified/exclude until jurisdiction and separate requests are mapped. On Apr19–25 distinguish both measures rather than recode as one."
+  },
+  "next": "Before regenerating current descriptive outputs, patch exactly two cells from raw archive, leave DA10 blank, recompute original-total flags, validate all keys/units and retain geographic guards and HOLD. Do not rerun CI or overwrite concurrent work in this audit."
+}
