@@ -2407,3 +2407,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 09:22:32 JST A05-13 第8節適用
 [監査](../data/audits/CHATGPT_A05_13_RISK_A_BED_CELL_GATE_20261215.json)：既存SHA一致再利用、候補282座標、リスクA最小標本178。JPSRE ORIGINAL_UNAVAILABLE、独立照合0件、S-HOLD。次はGitHub原本の別解析経路。再取得・分析なし。
+
+
+### 2026-12-15 09:24:15 JST A05-13 GitHub直接XML抽出
+[監査](../data/audits/CHATGPT_A05_13_DIRECT_XML_BED_EXTRACTION_20261215.json)：原本再取得なし。282/282座標抽出、数値108・文字列174、47地域。独立比較未実施。共有文字列のふりがな混入を検出、地域表示名の正規化が必要。S-HOLD、次は別実装による照合。分析なし。
