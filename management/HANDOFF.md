@@ -3991,3 +3991,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 10:02:47 JST — A03-14 Codex handoff
 [Acquisition gate](../data/audits/A03-14_DIRECT_CITATION_GATE_20261215.json). Obtain authorized publisher original for DOI 10.1177/03000605221097375; JPSRE host not approved. Verify original bytes, SHA256 and readback; section 8 direct citation scope (table 2 diagnostic interval and relevant definitions), no unused full-table extraction. Prior numeric claims require original confirmation. S-HOLD; no analysis authorization.
+
+### 2026-12-15 10:03 JST／A05-13：2022年G-MIS看護職員欠勤報告の公式原本保存と2024年職員人時との範囲分離
+- [監査JSON](../data/audits/CHATGPT_A05_13_GMIS_NURSE_ABSENCE_2022_OFFICIAL_PDF_SCOPE_GATE_20261215.json)。厚労省[2022-12-14事務連絡](https://www.mhlw.go.jp/content/001024100.pdf)をJPSRE v20で1回取得。HTTP200、100,896バイト、2ページ、原本SHA-256 `ec5ec4d193b9cc81edd9818e75988616f649d84f10549cded043fc4dc59f8c79`、来歴SHA-256 `274681ab9fd765f07aff483ef4d14489e016d83dfb064e7fe8af440c56fb041d`。保存後 `ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED`。取得2026-12-15T10:03:25.985+09:00、記録基準2026-12-15T10:03:43.576+09:00。
+- 同通知：2022-02-14からG-MISで医療従事者の欠勤状況を報告。2022-11-30から各県重点医療機関の水曜時点看護職員欠勤者数を公表。2022-12-15に日次調査項目変更。**欠勤者数と2024-03-27の施設別実働人数・勤務人時は別指標**。制度存在の原典であって当該値を提供しない。
+- JPSRE e-Stat統計表・ファイル検索で3検索語×2経路は0件。検索語一致0であり非公表・不存在の証明ではない。[#65](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/65)はOPEN。6.6MB施設票の保存失敗を再試行・成功扱いしない。
+- **新規2024-03-27スタッフ/勤務人時S-PASS0、A05-13 S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED。109件S-PASS92/HOLD17維持。** 新規統計分析なし。
