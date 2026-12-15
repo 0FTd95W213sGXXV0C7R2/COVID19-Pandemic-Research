@@ -1,0 +1,141 @@
+{
+  "audit_id": "CHATGPT_C04_9_2013_CURRENT_ESTAT_FOUR_TABLE_FRESH_RECHECK_EXACT_INTEGER_20261215",
+  "recorded_at_jst": "2026-12-15T12:56:02+09:00",
+  "item_id": "C04-9",
+  "standard": "management/QA_STANDARD_20261214.md",
+  "series": [
+    {
+      "id": "0004012600",
+      "kind": "legacy_monthly",
+      "times": "2013000101..2013001212",
+      "retrieved": "2026-12-15T12:55:30.185+09:00",
+      "api_sha256": "1d77587f3d3ebb34ec74fafc7ecefe514d687a4d0ce084eebd1460b1e99feaf0",
+      "values": [
+        1943160,
+        1813368,
+        2159507,
+        1989838,
+        2080982,
+        1995107,
+        2091620,
+        2216358,
+        1963624,
+        1976951,
+        2010198,
+        2315577
+      ]
+    },
+    {
+      "id": "0004012604",
+      "kind": "legacy_annual",
+      "times": "2013000000",
+      "retrieved": "2026-12-15T12:55:33.517+09:00",
+      "api_sha256": "9621efc1c584718a4378e8d5470855aaff37221c1235db4d387ca8f2413e5094",
+      "value": 2046408
+    },
+    {
+      "id": "0004024060",
+      "kind": "adjusted_monthly",
+      "times": "2013000101..2013001212",
+      "retrieved": "2026-12-15T12:55:36.944+09:00",
+      "api_sha256": "b2f8bfb003819755a4d01eaf5a3a0be2752f57af01a581b097138489b32109f9",
+      "values": [
+        1645958,
+        1536017,
+        1829215,
+        1685497,
+        1762700,
+        1689960,
+        1771711,
+        1877371,
+        1663292,
+        1674581,
+        1702743,
+        1961415
+      ]
+    },
+    {
+      "id": "0004024069",
+      "kind": "adjusted_annual",
+      "times": "2013000000",
+      "retrieved": "2026-12-15T12:55:40.069+09:00",
+      "api_sha256": "0b8274c7f00fb51d4bdb35067330c381c0c69e416625ac57f82bcd98284dbe7a",
+      "value": 1733415
+    }
+  ],
+  "scope": {
+    "agency": "総務省統計局・統計センター",
+    "source": "e-Stat",
+    "industry": "76飲食店",
+    "industry_axis": "事業活動",
+    "area": "00000:全国",
+    "tab": "001",
+    "cat01": "06020",
+    "year": 2013,
+    "unit": "百万円",
+    "meaning": "暦年平均の月次売上高（12か月合計ではない）",
+    "table_vintage_caveat": "2025-05-26 published earlier survey DB versus 2026-11-17 latest updated adjusted DB; older/adjusted distinct methods and non-exchangeable.",
+    "dimensions": [
+      "2013 annual 1 value each of legacy and adjusted",
+      "2013 Jan-Dec monthly 12 values each legacy and adjusted"
+    ]
+  },
+  "calculations": {
+    "legacy": {
+      "monthly_count": 12,
+      "monthly_sum": 24556290,
+      "monthly_mean": 2046357.5,
+      "annual": 2046408,
+      "exact_numerator_12x_annual_minus_sum": 606,
+      "annual_minus_mean": 50.5,
+      "rounding_exceeded": true
+    },
+    "adjusted": {
+      "monthly_count": 12,
+      "monthly_sum": 20800460,
+      "monthly_mean": 1733371.6666666667,
+      "annual": 1733415,
+      "exact_numerator_12x_annual_minus_sum": 520,
+      "annual_minus_mean": 43.33333333325572,
+      "rounding_exceeded": true
+    },
+    "annual_difference_legacy_minus_adjusted": 312993,
+    "monthly_sum_difference": 3755830
+  },
+  "validation": {
+    "all_four_filtered_official_page_complete": true,
+    "rows_in_monthly_pages": [
+      12,
+      12
+    ],
+    "annual_filter_contains_2013_each": true,
+    "e_stat_current_values_match_preexisting_audit": true,
+    "api_response_hash_is_not_official_raw_original_sha": true,
+    "exceeds_display_rounding_if_matched_same_vintage": true,
+    "same_release_vintage_unproven": true,
+    "cause": "NOT_DETERMINED",
+    "reasons_not_valid_to_infer": "Annual and monthly tables could have been revised at different times, methodological or survey link changes; publisher archived XLS originals not obtainable via current JPSRE owner storage path."
+  },
+  "existing_evidence": [
+    "data/audits/CHATGPT_C04_9_FOUR_OFFICIAL_SERIES_2013_2025_VINTAGE_ARITHMETIC_20261215.json",
+    "data/audits/CHATGPT_C04_9_2013_2015_FOUR_SERIES_INDEPENDENT_INTEGER_RECONCILIATION_20261215.json",
+    "data/audits/CHATGPT_C04_9_2017_06_30_OFFICIAL_RETROSPECTIVE_ADJUSTMENT_BREAK_20261215.json",
+    "data/audits/CHATGPT_C04_9_2019_TWO_RETROSPECTIVE_ANNUAL_BREAKS_AND_2017_XLS_EGRESS_20261215.json"
+  ],
+  "qa": {
+    "source": "HOLD",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "new_formal_s_pass": 0,
+    "global_formal_s_pass_latest_known": 104,
+    "global_formal_s_hold_latest_known": 5
+  },
+  "action": {
+    "new_original_downloads": 0,
+    "codex_started": 0,
+    "statistical_model_executed": 0,
+    "official_api_queries": 4
+  },
+  "next_gate": "Read an authentic as-issued annual and monthly pair, ideally 2017-05-31 and 2017-06-30 historical XLS, preserve primary raw bytes with SHA256 independent readback and check January–December 2013 exact same edition values before attributing mismatch."
+}
