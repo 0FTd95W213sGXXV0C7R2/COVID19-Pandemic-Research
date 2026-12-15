@@ -4113,3 +4113,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T10:36:32.783+09:00／C03-13 家計支援未受給調査
 - [監査](../data/audits/CHATGPT_C03_13_MHLW_HOUSEHOLD_SUPPORT_20261215.json)：厚労省PDF p.50に申請したが不給付・窓口相談後申請不能の回答割合を発見。適格者分母ではない。HTTP200 5,652,045B取得、保存読戻しARCHIVE_EGRESS_DENIED、既存recoveryをCodex修復後再開。S-HOLD維持、分析なし。
+
+
+### 2026-12-15 10:35 JST以降／P03-9 解除後の効果持続を直接検討する一次研究の追加
+- [原著3報の数値・アウトカム監査](../data/audits/CHATGPT_P03_9_POST_LIFT_EMPIRICAL_PRIMARY_GATE_20261215.json)を保存、全文読み戻し一致（commit `3d4a4bc981a411b75c2cc8a11c6cc19539e49315`）。新規原著：PMC8801907（解除後も予防行動効果の残存、Table 1 Time5）、PMC7502807（47県の日次人流、解除後28日までの観測、Table2の解除後係数）、PMC7833687（宣言解除後の移動回復は緩慢）。いずれも効果消失までの実測日数を確定できず、観測窓・時点係数を寿命推定値として使用しない。
+- JPSRE v20：capabilities checked at 2026-12-15T10:35:46.698+09:00、PMC2 URLの登録前検証は共に`OFFICIAL_HOST_NOT_APPROVED`、原本保存0。迂回しない。[原著取得GitHub Actions](../.github/workflows/p03-9-post-lift-primary-source.yml)をcommit `e1ab0fdd808e198e255175e901268edb4e99a270`で追加し全文読み戻し一致。GitHub Actionsの原本取得実行完了・原本SHA-256・監査結果は未確認、動作PASSと報告しない。
+- 正式登録で確認した最新累積値はS-PASS93/HOLD16（B03-10別担当が昇格）。**P03-9 S-HOLD/C-PARTIAL_ACQUISITION/I-NOT_ASSESSED/A-NOT_AUTHORIZED**を維持。原著の正式保存、独立原値照合、解除から効果消失までの直接推定値を検証できた時点でのみ昇格する。研究対象109、旧7条件20/89、分析停止を維持。
