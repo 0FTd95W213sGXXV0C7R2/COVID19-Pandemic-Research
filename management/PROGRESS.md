@@ -2587,3 +2587,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 ### 2026-12-15 10:11:39 JST／A05-13 令和5年度施設票原本の構造確認
 - 厚労省の令和5年度病床機能報告・施設票XLSXを公式公表URLから取得し、6,606,634B、ZIP 20部品のCRC、openpyxlでのシート読取りを確認。[取得・構造監査](../data/audits/CODEX_A05_13_FY2023_FACILITY_ORIGINAL_READBACK_20261215.json)
 - 非必須のOfficeカスタムXMLに空の `mso-contentType` 処理命令を確認し、原本は無改変で保存。施設全体の常勤・非常勤の職種別職員数を確認した。2024-03-27同日・同施設の実働人数及び勤務人時を満たさないため、研究項目はS-HOLD。公式原本の範囲説明に限る。
+
+
+### 2026-12-15 10:15:40 JST — H02-3 PHQ9 direct citation
+[Audit](../data/audits/H02-3_NOMURA_PHQ9_DIRECT_CITATION_20261215.json): Nomura primary article checked, 985 paired students, PHQ9 >=10, 11.5/16.6%, incident 103/872. Methods vs figure missing counts reversed. Single university, original binary not verified; S-HOLD, C partial, no analysis.
