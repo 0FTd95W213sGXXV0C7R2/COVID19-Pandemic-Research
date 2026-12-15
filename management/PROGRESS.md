@@ -2956,3 +2956,8 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - [本監査](../data/audits/CHATGPT_C04_9_2024_2025_EXISTING_XLSX_ORIGINAL_INDEPENDENT_SHA_AND_ESTAT_CELLS_20261215.json)で既存Dotの[原本・座標QA](../data/audits/DOT-AUD-20261211-39_R293_2024_2025_XLSX_RESULT.json)を再利用。GitHub保存の元XLSX2件をbase64で全量読戻し、独立JS SHA-256実装で全バイト再計算。2024年19,955Bではなく**18,955B**、SHA `a9e888be2807dc7155bc98f5ac6345dcac42950026a6db0dd0d7960f81ad4ebd`、Git blob `386159d9cdbbeb3e9d4c059c3906a7adae43eece`；2025年15,237B、SHA `908552616e790e70a92a1b80b6c0c7a378e93ed97fac414d9449d1f724b1344f`、Git blob `fdbf902184f805a2e2b4ceb176aba6cc6e7b2f94`、各々既存監査SHA完全一致（2/2）。
 - JPSRE v20公式e-Stat年次表を条件固定で再読：事業活動・全国・76飲食店・2024年 `0004012604` =1,774,186百万円、2025年 `0004024069` =1,629,957百万円。両方1件/1ページで完走、過去Dot監査の実原本セル `A010meta!K36`／`m010!E46` と**2/2一致**。事業所・企業等別L36/F46は別軸なので誤接合しない。
 - **当該2版・2原値の限定Source QA=PASS**（元XLSX2件の実体SHA+GitHub原本読戻し、既存原セルの独立QA、今回の公式API値確認に限定）。原本セルを本ターンに再パースしたと主張しない。2013～2019年の改訂系列と研究要求全体は未完成。既知の2017版はJPSRE `ARCHIVE_EGRESS_DENIED` のため取得反復を停止。全項目C04-9は **S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED、正式109項目S-PASS104・S-HOLD5維持（新規昇格0）**。原本再DL0、Codex0、新規分析0。
+
+
+### 2026-12-15T12:55:46.851+09:00／C03-13 FY2023公式PDF原本SHA照合
+- [監査](../data/audits/C03-13_FY2023_GITHUB_RAW_SHA_CROSSCHECK_20261215.json)：既存GitHub原本54,165Bをbase64から復元し独立SHA256再計算、JPSRE公式HTTP受信2026-12-15T11:52:35.050+09:00の候補SHAと完全一致。NIST abcテスト一致。再DL0。原本保存障害そのものは未解消。
+- 既存Dot公表値監査の2023年度相談293455件・プラン93282件は関連指標のみ、適格未受給者率ではない。限定原本完全性PASS、項目S-HOLD据置、正式昇格0。次は対象指標との直接適合を確認。B03-9対象外、Codexなし。
