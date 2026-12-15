@@ -4268,3 +4268,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 開始HEAD 3ef943c6c02cffc321a57344d55df49eabedd515。JPSRE v20で4表（月次新165・年次新13・月次旧144・年次旧12）334値を全数取得し、原典表ID・月次12件・年次値・月平均差・公表版・JST/APIレスポンスSHAを[監査記録](../data/audits/CHATGPT_C04_9_FOUR_OFFICIAL_SERIES_2013_2025_VINTAGE_ARITHMETIC_20261215.json)に保存、コミット61ee18a861e1a58d4f7ac09f946d6c6b7ebd3ad8、再読込成功。
 - 公表年次の丸め前月次平均ルールが同一版に適用される条件なら、1百万円超は表示値丸めだけで説明できない。改訂版2013～2021年の9年、旧版2013/14/15/16/17/19年の6年で必要上限超過。2013～15年は両版で数十百万円超過。版対応と年次集計原典が未確定であるため誤記・改訂理由は断定禁止。2022～25年改訂版は上限内。2026年7～9月の公表値はp暫定標記。
 - 研究QAはC04-9限定S=PASS（現行改訂月次165値）、C=PARTIAL、I=NOT_ASSESSED、A=NOT_AUTHORIZED、旧HOLD維持。研究管理の変更は[PROGRESS](PROGRESS.md)と[PROBLEMS](PROBLEMS.md)に記録。月次・年次間のIゲートを勝手に昇格させない。次作業は2013～15年の当時版一次原表/訂正履歴、2017～21年の版接続を個別照合。4表の公表API原値取得・照合のみで新規原HTTPバイト保存・分析・Codex使用なし。
+
+### 2026-12-15T11:31:29.314+09:00／JPSRE #66・H04-9：転送拒否の発生段階を隔離確認
+- 本番ソース固定版 [転送枠の予約](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c/lib/v20-archive-config.mjs#L39-L48) を隔離環境で検査。 `ARCHIVE_EGRESS_DENIED` はストレージのGETより前、予約RPCの `DENIED` で発生する。 `MISSING`、`INCONSISTENT`、RPC応答不能は別経路。予約が通らない5条件ではストレージGET 0、予約成功時のみGET、取得後の改変バイトも拒否。Node 24.24.0、模擬7/7合格。[模擬7件の実行証拠](../data/audits/DOT-JPSRE-66_H04_9_EGRESS_BOUNDARY_20261215.json)。
+- CSVページは検証票、マニフェスト、必要な区画を順に読む。検証票APIは各種エラーを `VERIFICATION_UNAVAILABLE` にまとめるため、今回どのオブジェクトで止まったか、枠不足・障害の根因、原本の現存は未確定。次は権限を持つ保守経路で既存4原本の転送枠と許可済み診断を確認し、根拠が新たに得られたときに再検証。再取得・再試行・権限変更・本番配備・Codex利用なし。技術BLOCKED、研究判定維持。
