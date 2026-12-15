@@ -1360,3 +1360,6 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 - 公式URL: https://www.mhlw.go.jp/content/10800000/001299890.xlsx 、報告書一覧 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/open_data_00018.html 。本番v20で`download_official_url`を1回試行、**HTTP200／受信・想定6,612,551B／`INTEGRITY_MISMATCH` (`FILE_STRUCTURE_UNVERIFIED`)／保存0**。上限16MB以下でのINTEGRITY段階失敗。JST 2026-12-15T09:52:12.104+09:00。再試行なし、外部経路DNS失敗。ZIP形式や真正HTTP原本バイトが未検証なので不正な拡張子や誤検知のどちらかも不明。
 - [技術課題#65](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/65)へ再現・原因未確定・保護Preview回帰・構造チェック保持・owner読戻しSHA受入条件を登録。既存#63はSTORAGE/RECOVERY障害であり、今回はINTEGRITY障害。
 - 研究の[限定監査](../data/audits/CHATGPT_A05_13_2024_WORKFORCE_SOURCE_SCOPE_AND_INTEGRITY_GATE_20261215.json)。対象2024年度職員数は2024年7月1日報告時点で、2024年3月27日COVID病床との同時点実働スタッフ・人時の代替ではない。A05-13 S-HOLDを継続。**プラグイン改修・本番配備0、再取得0、根拠なしPASS0**。
+
+### 2026-12-15T10:14:38.043+09:00／B01-11：図6・図8の既知の問題が英語原著にも存在（DOT191）
+- TESTING。日本語二次出版固有の転記ではない。図8の原著記載35/95と35%は不整合、図6の72施設に対する50%は分母不明。原本を保持し、正式訂正／設問別一次集計まで割合を置換しない。[証拠](../data/audits/DOT-AUD-20261215-191_B01_11_JAAM_ENGLISH_PRIMARY_PPE_DENOMINATORS.json)。
