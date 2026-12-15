@@ -1,0 +1,90 @@
+{
+  "id": "CHATGPT_H01_2_2020_SPLIT_PDF_NONREFETCH_RECOVERY_GATE_20261215",
+  "item": "H01-2",
+  "recorded_at_jst": "2026-12-15T09:39:34.354+09:00",
+  "timestamp_source": "JPSRE get_service_capabilities checkedAtJST, a session anchor; subsequent checks and GitHub commit occur later",
+  "prior_audit": "data/audits/CHATGPT_H01_2_2020_SPLIT_REPORT_OWNER_ORIGINAL_ARCHIVE_QA_20261215.json",
+  "purpose": "Check existing 2020 MHLW report owner originals without downloading again; independently distinguish lost 05.pdf from 3 persistent originals.",
+  "jpsre_deployment": {
+    "version": "v20",
+    "checkedAtJST": "2026-12-15T09:39:34.354+09:00",
+    "maxDownloadBytes": 16000000,
+    "durableStorageStatus": "AVAILABLE",
+    "note": "service capability alone is not evidence for a particular failed original"
+  },
+  "originals": [
+    {
+      "file": "maegaki.pdf",
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/houkoku20/dl/maegaki.pdf",
+      "originalSha256": "a4956daed4fe272d51cb7c2353e9f986d5f59e3d1fa3a09eae330fcac6b5fdf1",
+      "provenanceSha256": "d08867ce630e21f4e92d9750888d586a40f7c17a97c8baa19d0e4c4ed7c5401a",
+      "state": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+      "qualityState": "HOLD",
+      "sourceContentMatchesPreviouslyAudited": true
+    },
+    {
+      "file": "01.pdf",
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/houkoku20/dl/01.pdf",
+      "originalSha256": "c16f754ff88d1b2910a79a8654c7fcf3decf6f41a128cccc24ebcdc4450f342c",
+      "provenanceSha256": "0ee03e6dd1e708319c007160dee7d0cc6eb239f00590ec774a81c365ad7edceb",
+      "state": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+      "qualityState": "HOLD",
+      "sourceContentMatchesPreviouslyAudited": true
+    },
+    {
+      "file": "07.pdf",
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/houkoku20/dl/07.pdf",
+      "originalSha256": "03f5181a20a7a9568245a7f51be97429607318d70ee09dab3990b208035b0d21",
+      "provenanceSha256": "65bbfe6f6a085d30c73daa5855dd7875aad6bb840d4d111124137eb219f69ba8",
+      "state": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+      "qualityState": "HOLD",
+      "pdfTransferPrepared": true,
+      "pdfTransferStatus": {
+        "totalBytes": 1271423,
+        "sha256": "03f5181a20a7a9568245a7f51be97429607318d70ee09dab3990b208035b0d21",
+        "chunkCount": 5,
+        "chatAttachmentVerified": false,
+        "ocrQuality": "NOT_EVALUATED"
+      },
+      "sourceContentMatchesPreviouslyAudited": true
+    }
+  ],
+  "failedOriginal": {
+    "file": "05.pdf",
+    "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/houkoku20/dl/05.pdf",
+    "originalSha256": "bdbf35900085164d8b84345c73945db200d5ffac5371125bd7978504d298a6d5",
+    "previousRecoveryId": "54c2250a3da2ee10502fc03333d287362157c2989a845823babf4fc55d85dda1",
+    "diagnosticTool": "inspect_official_file",
+    "result": "ORIGINAL_UNAVAILABLE",
+    "canVerifyOriginalStorage": false,
+    "issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63",
+    "repairRerun": false,
+    "sourceRefetch": false
+  },
+  "diagnosticFailures": [
+    {
+      "operation": "read_official_file_chunk",
+      "file": "07.pdf",
+      "error": "FILE_TRANSFER_CHUNK_RANGE",
+      "effect": "No additional byte chunk accepted; no alteration of prior owner-original verified state."
+    }
+  ],
+  "qaDecision": {
+    "S": "Three source chapter originals preserve previous original+provenance byte-readback PASS; 05.pdf source remains HOLD",
+    "C": "PARTIAL_ACQUISITION unchanged",
+    "I": "PASS_FOR_NAMED_USE retained only for 2020 In603 Japanese annual rate *definition*; no output calculation",
+    "A": "NOT_AUTHORIZED",
+    "overall_109": "92/109 S PASS inherited, no net increase",
+    "newOriginalDownloaded": 0,
+    "newIndependentSOriginals": 0,
+    "newPass109": 0,
+    "newRateDataGenerated": 0,
+    "sourceOriginalRefetches": 0
+  },
+  "next": "Do not re-download 05.pdf while Issue #63 remains unresolved. After isolation tests and Codex-authorized repair, inspect recovery and verify bytes+provenance SHA; check applicable ratio rule directly against an original PDF or accepted independent source path. Preserve 2020 report split sections as distinct originals; do not infer the 20 MB all.pdf is archived.",
+  "sources": [
+    "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/houkoku20/index.html",
+    "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/houkoku20/dl/05.pdf",
+    "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/audits/CHATGPT_H01_2_2020_SPLIT_REPORT_OWNER_ORIGINAL_ARCHIVE_QA_20261215.json"
+  ]
+}
