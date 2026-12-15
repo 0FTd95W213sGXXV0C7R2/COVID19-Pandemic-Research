@@ -1,0 +1,45 @@
+{
+  "id": "DOT-AUD-20261216-218",
+  "recorded_at_jst": "2026-12-16T01:30:49.195+09:00",
+  "state": "READY_FOR_VALIDATION",
+  "fixed_input": {
+    "p": "data/analysis_ready/DOT_A01_1_FDMA_POLICY_WEEKLY_CORRECTED_20261216.csv",
+    "c": "b7369b52dd6e87cb82216c8630f122b9cdf29644",
+    "sha": "f06353e0776f9a12298548f39cab0f684192c073"
+  },
+  "old_input_blob": "1d1dc49fa3569e2c949b8291070386ac45b5a281",
+  "source_evidence": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/007c2a17d5025d08db7b6d1e6d2c3118466339cc/data/audits/DOT-AUD-20261216-217_FDMA_AKITA_COORDINATE_CORRECTION.json",
+  "validation": {
+    "rows": 5408,
+    "keys_read_back": 5408,
+    "sampling_fraction": 1,
+    "cells_independently_checked_in_preceding_audit": 10816,
+    "previous_mismatches_corrected": 2,
+    "remaining_mismatches_in_same_fixed_source_projection": 0,
+    "indeterminate": 0,
+    "changed_rows": 104,
+    "changed_fields": {
+      "numeric": 2,
+      "weekFlags": 104,
+      "componentFlags": 2,
+      "cellFlags": 2
+    },
+    "week_controls": {
+      "2022-03-07": {
+        "n": 52,
+        "blank": 1,
+        "sum": 4209,
+        "components_bad": 0
+      },
+      "2022-03-14": {
+        "n": 52,
+        "blank": 0,
+        "sum": 3764,
+        "components_bad": 0
+      }
+    },
+    "checks": "Changed only specified two raw cells and routine flags. 52 selected headquarters per target week, unique week/HQ, entire generated candidate compared byte-for-byte to committed GitHub response. No re-download of official XLSX after preceding source audit."
+  },
+  "scope": "This is not an active input replacing the running workflow, not a new regression/descriptive execution, and not a formal adoption. Existing output uses previous input, excluded both dates; do not cite the two weeks as source discrepancies. March 7 remains excluded as incomplete; March 14 completed source check but not promoted to an inferential result. Prefecture designation is not local jurisdictional exposure.",
+  "next": "If adopting the replacement, bind new CSV and separate QA revision atomically in workflow, use March 7 as incomplete, review March 14 with geographic guards, rerun only within the authorized scope, verify result source SHA and keep legacy output distinct."
+}
