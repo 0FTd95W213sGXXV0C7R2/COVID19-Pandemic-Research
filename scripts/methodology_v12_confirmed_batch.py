@@ -139,7 +139,7 @@ def run():
     # Follow newly added confirmed input candidates without silently accepting partial batches.
     if not len(batch) or not len(manifest) or not len(obs):
         fail("Empty batch, manifest or observations")
-    if not batch["n"].str.fullmatch(r"\\d+").all():
+    if not batch["n"].str.fullmatch(r"\d+").all():
         fail("Non-integer expected observation counts")
     if int(batch["n"].astype(int).sum()) != len(obs):
         fail("Batch declared observation counts do not equal observation rows")
