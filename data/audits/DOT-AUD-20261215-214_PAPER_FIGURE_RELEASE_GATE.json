@@ -1,0 +1,71 @@
+{
+  "id": "DOT-AUD-20261215-214",
+  "recorded_at_jst": "2026-12-15T23:31:38.665+09:00",
+  "pinned_head": "13ce74adbdc1c9aa1fe67a6354eb81c52f642484",
+  "current_head_checked": "0adb613203babe016e69a0f33a9985b8432c4ca7",
+  "status": "TESTING",
+  "sources": {
+    "scripts/generate_selected_figures.py": "456a022737ee87b968a3bedbca107f652984129e",
+    ".github/workflows/generate-selected-figures.yml": "0eaaeb98ea4f78ced827623c99e8b6e0f7362b81",
+    "management/FIGURE_SELECTION_POLICY_20261215.md": "d4bef4ed6ef623e9d851e4e4334f17e46cac74ae",
+    "data/analysis_results/EXPLORATORY_POLICY_OUTCOME_MONTHLY_20261215.json": "bc1713250291228c6a06ea798fa4c78a4de4bb27"
+  },
+  "input": {
+    "path": "data/analysis_ready/CROSS_DOMAIN_NATIONAL_MONTH_MASTER_CANDIDATE_20261215.csv",
+    "git_blob": "89fc6bca2da6dc3499756212fa210ddcbf7b189d",
+    "rows_checked": 36,
+    "total": 36,
+    "sampling_fraction": 1,
+    "distinct_months": 36,
+    "hold_rows": 36,
+    "other_quality_rows": 0,
+    "duplicate": 0
+  },
+  "published_nine_records_screen": {
+    "n": [
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36
+    ],
+    "max_abs_pearson": 0.4466830528526039,
+    "script_min_abs_pearson": 0.5,
+    "script_near_zero_threshold": 0.3,
+    "minimum_n_for_strict_bound_under_script_even_if_r_zero": 44,
+    "fisher_95_outer_endpoint_at_r_zero_n36": 0.3285413307374297,
+    "expected_selected_pairs_on_pinned_inputs": 0,
+    "note": "Prediction from saved outputs and mathematical bound; no re-fit, no new research analysis. Zero figures selected is neither proof of no association nor a failed workflow."
+  },
+  "latest_observed_run": {
+    "id": 49563563611,
+    "head_sha": "13ce74adbdc1c9aa1fe67a6354eb81c52f642484",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49563563611"
+  },
+  "findings": [
+    {
+      "check": "Input QA",
+      "observed": "Script never reads quality column or checks authorization before generating candidates with p/q/CI. Manifest warns HOLD only outside standalone figures."
+    },
+    {
+      "check": "Time series",
+      "observed": "p/q/CI are based on independent observations; BH does not repair marginal p-values for serial dependence. Figure metadata not a confirmatory acceptance gate."
+    },
+    {
+      "check": "Policy semantics",
+      "observed": "Axis label for stayhome_code1_days omits that only C6 code 1 is counted. school_code3_days counts only C1 code 3 observed in national index, not every closure level or every school."
+    },
+    {
+      "check": "Run isolation",
+      "observed": "Workflow checks out moving branch instead of github.sha and git adds results directory; generator overwrites current files but does not remove obsolete PNG/PDF files, so freshness must be checked against current manifest."
+    }
+  ],
+  "decision": "No actual erroneous published figure verified. Do not use current inferential labels as scientific evidence or retrofit thresholds to achieve a figure. No edits to active workflow or QA/adoption. Safe descriptive alternatives, subject to existing approval: show time-aligned line-chart panels with clear units and limits, no p/q claims.",
+  "next": "Read current run conclusion, actual output manifest selected_pairs and output inventory. If correcting script after parallel work, pin github.sha and input hash, write fresh output manifest/inventory, close on HOLD for formal mode, watermark exploratory images and omit unverified inference; verify on synthetic inputs only before activation."
+}
