@@ -1,0 +1,97 @@
+{
+  "id": "H01-3",
+  "recorded_at_jst": "2026-12-15T11:44:37+09:00",
+  "decision": "BOUNDED_SOURCE_S_PASS_FOR_SAME_PUBLISHED_FARRINGTON_DASHBOARD_VERSION_ONLY",
+  "source_provider": "Excess and Exiguous Deaths Dashboard in Japan, university/research consortium supported by MHLW grant 23HA2005 (not a direct MHLW administrative publication)",
+  "official_public_page": "https://exdeaths-japan.org/en/",
+  "research_method": "Farrington, distinct from Onozuka and Devanathan original journal ITS analyses",
+  "archived_sources": [
+    {
+      "url": "https://exdeaths-japan.org/data/Observed.csv",
+      "path": "data/raw/research/h01-3-exdeaths-dashboard/Observed.csv",
+      "acquired_at_jst": "2026-12-15T11:42:11.446747+09:00",
+      "bytes": 2779744,
+      "sha256": "06b5554c04ceb4cb926dc3791fa1b448cbc81b67b5677289d400858a194fdf95",
+      "rows": 65088,
+      "columns": 6,
+      "scope": "48 regions, historical weekly observed counts 1356 dates per region; 2000 onward"
+    },
+    {
+      "url": "https://exdeaths-japan.org/data/Estimates.csv",
+      "path": "data/raw/research/h01-3-exdeaths-dashboard/Estimates.csv",
+      "acquired_at_jst": "2026-12-15T11:42:12.824124+09:00",
+      "bytes": 389020,
+      "sha256": "a8dfd6f3d9b044ebef63c0b73a47c757f9f2b12cfaaef4b1bb5cbc4f0e6dd019",
+      "rows": 470,
+      "columns": 193,
+      "scope": "48 regional weekly (2017-01-01 to 2025-12-28) observed, model-estimated, 95-upper, 95-lower"
+    },
+    {
+      "url": "https://exdeaths-japan.org/data/Estimates_weighted.csv",
+      "path": "data/raw/research/h01-3-exdeaths-dashboard/Estimates_weighted.csv",
+      "acquired_at_jst": "2026-12-15T11:42:14.263202+09:00",
+      "bytes": 389021,
+      "sha256": "1c2aeb550a1d4c26016698c17447c9a6d448b93e9cdd5367bc342bdd32314582",
+      "rows": 470,
+      "columns": 193,
+      "scope": "48 regional weekly dates as above, weighted observed, model-estimated, 95-upper, 95-lower"
+    }
+  ],
+  "source_quality_checks": {
+    "source_http_status": "200 all three",
+    "source_download_count_for_successful_archival": 3,
+    "github_git_originals_persisted": true,
+    "independent_saved_original_sha256": "3/3 MATCH_ACQUISITION_SHA",
+    "csv_schema": "6 / 193 / 193 fields; exact keys checked",
+    "historical_observed_unique_keys": "65088/65088",
+    "observed_region_count": 48,
+    "observed_weekly_date_count_per_region": 1356,
+    "model_regions": "47 prefectures and Japan nationwide = 48",
+    "model_weeks": 470,
+    "model_period": "01jan2017–28dec2025",
+    "model_columns_per_region": [
+      "Observed",
+      "Estimated",
+      "95Upper",
+      "95Lower"
+    ],
+    "unweighted_model_value_cells": "90,240 / 90,240 readable numeric, missing 0, invalid 0, negative 0",
+    "weighted_model_value_cells": "90,240 / 90,240 readable numeric, missing 0, invalid 0, negative 0",
+    "model_point_inside_published_95_interval": "90,240 / 90,240 checked per model pair based on 48 regions x 470 weeks, no violations",
+    "unweighted_observed_to_original_Observed": "22,560 / 22,560",
+    "weighted_observed_to_original_Observed_weighted": "22,560 / 22,560",
+    "date_and_region_missing_keys": "0 / 45,120",
+    "crossreader": "archival Python csv reader from checked-out Git original; GitHub connector independent second reader for each 389 kB model CSV; same published source, not an independent statistical model replication",
+    "source_sha_matches_recomputed_by_distinct_execution": "3/3"
+  },
+  "evidence_refs": [
+    "data/audits/CHATGPT_H01_3_EXDEATHS_3_PUBLISHED_ORIGINALS_20261215.json",
+    "data/audits/CHATGPT_H01_3_EXDEATHS_ARCHIVED_THREE_SOURCE_CROSSCHECK_20261215.json",
+    "data/audits/CHATGPT_H01_3_EXDEATHS_FARRINGTON_PUBLISHED_DATA_ASSET_SCOPE_AND_VERSION_GATE_20261215.json",
+    "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49448853534",
+    "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49449055337"
+  ],
+  "qa_v2": {
+    "source": "PASS",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED"
+  },
+  "research_scope_gap": [
+    "Current 2026 Farrington source data are not the same as Onozuka or Devanathan published model predictions; no model-to-model integration certified",
+    "Exact source dashboard version/revisions before 2026-12-15 and older 2022 national-sum method changes are not reconstructed",
+    "Weekly modeled expected death counts and prediction limits are not administrative excess death observations, nor a causal estimate of COVID-19 or policies",
+    "Distinct 2024 finalized MHLW monthly observed death series must not be spliced without explicit population/vintage comparability",
+    "Demographic strata other than 48 region values, cause-specific deaths and all potential study periods not accepted in this bounded claim",
+    "Publication of research data is documented, but copyright/reuse terms beyond public source access should be independently considered for external redistribution"
+  ],
+  "corrections_to_prior_context": [
+    "Existing previous H01-3 observed 2017–2024 official 96 monthly cells were already verified; this is a separate same-model 48-region weekly expected & bounds source, not a replacement",
+    "A GitHub workflow initial upload failure arose from gitignore; fix explicitly staged three existing public CSV; no source contents were generated or modified",
+    "S-PASS certifies fixed exact published source bytes and model columns only, not model correctness, causal impact, policy, or analysis permission"
+  ],
+  "new_statistical_model_fitted": false,
+  "codex_used": false,
+  "jpsre_v20_service_checked_jst": "2026-12-15T11:38:05.782+09:00",
+  "jpsre_v20_external_host_limit": "OFFICIAL_HOST_NOT_APPROVED for unrelated JMIR publisher; exdeaths-japan.org previously unapproved; used standard GitHub Actions publisher HTTPS without altering JPSRE allowlist"
+}
