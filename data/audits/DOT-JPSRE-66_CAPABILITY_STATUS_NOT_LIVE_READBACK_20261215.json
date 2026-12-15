@@ -1,0 +1,168 @@
+{
+  "item": "T01/T03 / JPSRE #66",
+  "initial_head": "0e22a150cea54f64f10c2ff7e5337e0e0877c619",
+  "checked_at_jst": "2026-12-15T12:31:33.290+09:00",
+  "mode": "One production get_service_capabilities read plus pinned source and existing reproduction evidence; no repeat of denied archive access",
+  "observation": {
+    "deploymentIdentity": {
+      "deploymentId": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+      "commitSha": "9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c",
+      "version": "v20"
+    },
+    "checkedAtJST": "2026-12-15T12:31:33.290+09:00",
+    "capabilities": {
+      "originalAcquisition": {
+        "status": "AVAILABLE",
+        "configured": true,
+        "executionRoute": "OFFICIAL_HTTPS",
+        "lastSuccessfulProbe": "2026-12-15T09:21:24.313+09:00",
+        "lastErrorCode": null,
+        "evidenceFreshness": "FRESH",
+        "retryable": null
+      },
+      "durableStorage": {
+        "status": "AVAILABLE",
+        "configured": true,
+        "executionRoute": "OWNER_ARCHIVE",
+        "lastSuccessfulProbe": "2026-12-15T09:52:04.620+09:00",
+        "lastErrorCode": null,
+        "evidenceFreshness": "FRESH",
+        "retryable": null
+      },
+      "excelParser": {
+        "status": "AVAILABLE",
+        "configured": true,
+        "executionRoute": "NODE_XLSX_WORKER",
+        "formats": {
+          "xlsx": {
+            "executionRoute": "NODE_XLSX_WORKER",
+            "status": "AVAILABLE"
+          },
+          "xls": {
+            "executionRoute": "BIFF_WASM",
+            "status": "UNKNOWN"
+          }
+        },
+        "lastSuccessfulProbe": "2026-12-15T10:16:47.414+09:00",
+        "lastErrorCode": null,
+        "evidenceFreshness": "FRESH",
+        "retryable": null
+      },
+      "pdfParser": {
+        "status": "DISABLED",
+        "configured": false,
+        "executionRoute": "LOCAL_LANDLOCK",
+        "lastSuccessfulProbe": null,
+        "lastErrorCode": null,
+        "evidenceFreshness": "UNBOUND",
+        "retryable": null
+      },
+      "originalTransfer": {
+        "status": "AVAILABLE",
+        "configured": true,
+        "executionRoute": "AUTHENTICATED_CHUNKS",
+        "lastSuccessfulProbe": "2026-12-15T09:21:46.496+09:00",
+        "lastErrorCode": null,
+        "evidenceFreshness": "FRESH",
+        "retryable": null
+      },
+      "chunkTransfer": {
+        "status": "AVAILABLE",
+        "configured": true,
+        "executionRoute": "AUTHENTICATED_CHUNKS",
+        "lastSuccessfulProbe": "2026-12-15T09:23:24.088+09:00",
+        "lastErrorCode": null,
+        "evidenceFreshness": "FRESH",
+        "retryable": null
+      },
+      "ocr": {
+        "status": "DEGRADED",
+        "configured": true,
+        "executionRoute": "OCR_COVERAGE_ONLY",
+        "lastSuccessfulProbe": null,
+        "lastErrorCode": null,
+        "evidenceFreshness": "UNBOUND",
+        "retryable": null
+      },
+      "csvParser": {
+        "status": "AVAILABLE",
+        "configured": true,
+        "executionRoute": "NATIVE_CSV",
+        "lastSuccessfulProbe": "2026-12-15T09:52:18.826+09:00",
+        "lastErrorCode": null,
+        "evidenceFreshness": "FRESH",
+        "retryable": null
+      },
+      "originalIndex": {
+        "status": "CONFIGURED",
+        "configured": true,
+        "executionRoute": "OWNER_INDEX",
+        "lastSuccessfulProbe": null,
+        "lastErrorCode": null,
+        "evidenceFreshness": "UNBOUND",
+        "retryable": null
+      },
+      "batchJobs": {
+        "status": "CONFIGURED",
+        "configured": true,
+        "executionRoute": "OWNER_JOB_LEDGER",
+        "lastSuccessfulProbe": null,
+        "lastErrorCode": null,
+        "evidenceFreshness": "UNBOUND",
+        "retryable": null
+      }
+    },
+    "limits": {
+      "maxDownloadBytes": 16000000,
+      "maxExcelParseBytes": 2000000,
+      "maxParserResultBytes": 8000000,
+      "xlsxParserTimeoutMs": 14000,
+      "parserTimeoutMs": 14000,
+      "maxChunkBytes": 262144
+    },
+    "qualityState": "HOLD"
+  },
+  "readback_evidence": [
+    "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/66#issuecomment-7721100553",
+    "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/66#issuecomment-7721868592",
+    "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/66#issuecomment-7722080245"
+  ],
+  "code": {
+    "cached_history": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c/lib/v20-service-capabilities.mjs#L38-L73",
+    "dispatch": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c/api/mcp-v20.mjs#L444-L469",
+    "transfer": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c/api/mcp-v20.mjs#L517-L531"
+  },
+  "checks": [
+    [
+      "live_capabilities_same_revision",
+      true
+    ],
+    [
+      "storage_and_transfer_available",
+      true
+    ],
+    [
+      "last_success_precedes_recorded_denials",
+      true
+    ],
+    [
+      "capabilities_reads_only_evidence_not_archive",
+      true
+    ],
+    [
+      "row_read_error_not_recorded_in_branch",
+      true
+    ],
+    [
+      "chunk_prepare_precedes_success_only_record",
+      true
+    ],
+    [
+      "capacity_limits_not_usage",
+      true
+    ]
+  ],
+  "finding": "AVAILABLE/FRESH marks same-deployment recorded success within 24h, not a live transfer readiness check. Known later refusals cannot be cleared by those older successful timestamps. No remaining usage/quota counters returned.",
+  "operational_rule": "Use operation-level authorized evidence of recovery, not capabilities AVAILABLE, before retrying a denied job. Preserve original success timestamp and record current denial separately. Keep production and formal research gates unchanged.",
+  "change": "No deploy, no config changes, no job creation, no archive read or retry, no Codex."
+}
