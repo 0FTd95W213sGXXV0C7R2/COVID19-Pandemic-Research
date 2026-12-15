@@ -1404,3 +1404,11 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 ### 2026-12-15T12:01:58.180+09:00／JPSRE #66・C03-13：保存処理内の書込前拒否を確認
 - 本番の `READ_ORIGINAL`・`writeAcknowledged=false` は既存原本照会で止まり、この実行では原本PUTに未到達。書込枠の拒否・原本不存在・他のXLSの同段階は未確認。[固定ソースの隔離試験3/3](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/f9a763667050a04c29c7f4a5362eebde1c6f4513/data/audits/DOT-JPSRE-66_C03_13_PREWRITE_DENIAL_20261215.json)：書込前拒否と再開、未保存時の `ORIGINAL_MISSING`、対照の書込後拒否と原本の再書込なし修復を区別。 `RECOVERY_PREPARED` は原本保存ではない。
 - 既存の権限付き転送予約診断または制限解除の証拠待ち。原本再取得・本番再試行・配備・Codex利用なし。技術BLOCKED、研究HOLDを維持。
+
+
+### 2026-12-15T12:04:53.006+09:00／X01-5 既存e-Stat取得完遂ジョブの保存ページ再読拒否（JPSRE v20）
+- [独立監査](../data/audits/CHATGPT_X01_5_EXISTING_ESTAT_COLLECTION_PAGE_READ_EGRESS_REGRESSION_20261215.json) を保存。既存所有者ジョブ `4279dcccc578ac982d61c0d02d1b065f8ae1074fc5d8eb048dedd4325ab609f8` は `get_statistical_collection` で **COMPLETE／47/47行／1/1ページ／revision2**、保存ページSHA `0b6bc7ea7f92875ed5dba145327821c42b0df815f042b2d0d43bdb02c1b66798`、品質HOLDのまま。一方 `read_statistical_collection_page(page1,offset0,limit3)` は **`ARCHIVE_EGRESS_DENIED`**。読み取り1回のみ、新規e-Statリクエスト、ジョブ作成、復旧再試行なし。
+- [過去の08:29 JST成功監査](../data/audits/JPSRE_ISSUE61_DOT_X01_5_HISTORIC_STAT_RAW_READBACK_20261215.json)で1行読めた事実と、現在の保存ページ読み戻し拒否を区別する。ジョブのメタデータ可視と原本現在利用可能性は別。ストレージ物理欠損、枠不足、認可ポリシー等の原因は断定不可。保存ページSHAは公式HTTP原バイト受信・独立SHA再計算の証拠ではなく、歴史的HTTP取得正確JSTは未回収。
+- JPSRE技術Issue [#61](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/61#issuecomment-7721867629) と [#66](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/66#issuecomment-7721868592) に同時に根拠を記録。保守は既存ジョブの所有者認証付き転送予約の正規診断を先行し、拒否が解けるまで再ダウンロード・読み戻し再試行を行わない。
+- B03-9 Abel (2024) の公開出版社PDFはWebページとして参照できたが、研究コンテナから出版社ドメインのDNS解決不可でPDFと補足DOCXの原バイト保存はできず、既存版をPASS扱いしない。一次出典：https://link.springer.com/content/pdf/10.1186/s12889-024-20147-y.pdf 。JPSRE v20の公式取得許可ホストに含まれないため別ルートに無断変更しない。
+- 判定：**X01-5とB03-9のS-HOLD維持、正式104/109 S-PASS・5 S-HOLD、旧20/89不変**。C/I/A移行なし。統計的解析・Codex・本番配備なし。
