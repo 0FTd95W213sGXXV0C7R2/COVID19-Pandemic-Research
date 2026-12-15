@@ -1366,3 +1366,9 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 
 ### 2026-12-15T11:03:14.452+09:00／D04・C01-7 公刊補足表A1の学年範囲表記（P1・TESTING）
 - Fig.3とA1の主要係数16/16は一致するが、学年ラベル4座標が不一致。期間別に母集団が異なり、表が期間をまたいで単一行ラベルを用いた可能性（著者訂正未確認）。[照合証拠](../data/audits/DOT-AUD-20261215-193_C01_7_PUBLISHED_FIG3_APPENDIX_A1.json)。図と方法節で整合する期間別の範囲を記録し、A1の原表は変更せず、正式訂正が得られた際に再検証。Dot独立監査、研究側判断待ち。既存の期間・版本文差とは分離。S-HOLD変更なし。
+
+### 2026-12-15T11:25:25.437+09:00／H04-9所有者原本読戻し：ARCHIVE_EGRESS_DENIED（既存JPSRE #66追補）
+- 問題管理：既存[技術Issue #66](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/66#issuecomment-7721100553)に追加再現。新規Issue重複は作成せず。分類：owner保存・認証済転送ゲート、状態：BLOCKED（原因未確定）。対象：2024年社会福祉施設等調査 H32-01〜04、原本長883/602/364/321B。
+- 再現：2026-12-15 11:22–11:25 JST、v20固定配備 dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ で保存済4原本を原本SHA+partition manifest+attestation SHA指定で read_official_csv_page 各1回→4/4 ARCHIVE_EGRESS_DENIED。同じ四組で read_official_file_verification 各1回→4/4 VERIFICATION_UNAVAILABLE。H32-01 verify_official_file は FILE_VERIFICATION_UNAVAILABLE。search_saved_files は最初の32記録のみ走査し該当なし、coverageComplete=false（不存在の証明ではない）。新規owner原本DLなし。
+- 一方、JPSRE preview_official_csv で5つの公式掲載CSVの現行原バイトSHAが既存監査5 SHAと全件一致、候補previewは成功。したがって通信拒否を公的掲載消失・過去の誤SHAと混同しない。研究監査は[今回H04-9](../data/audits/CHATGPT_H04_9_2024_PUBLISHED_ROUNDING_RECONCILIATION_20261215.json)。
+- 解除条件：所有者認可を保持した既存4原本のowner readback、原本+来歴SHA整合、区画読み出し正常化、拒否時明示的非成功、保護Previewでの再現・回帰と無料枠/ロールバック確認。原本再取得や認可緩和による回避はしない。Codex起動禁止は維持。研究上の限定S=PASSは保持するが、**今回のJPSRE原本読戻し検査自体はHOLD**。
