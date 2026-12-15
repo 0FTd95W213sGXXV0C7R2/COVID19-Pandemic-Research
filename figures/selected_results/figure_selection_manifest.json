@@ -10,7 +10,8 @@
   "inference": "OLS with Newey-West/HAC heteroskedasticity-and-autocorrelation-consistent standard errors; maxlags=3 months; BH-FDR across tested pairs",
   "selection": {
     "notable": "BH-adjusted HAC q<0.05 and absolute standardized beta>=0.50",
-    "bounded_near_zero": "90% HAC CI wholly within (-0.30,+0.30); evidence against effects beyond the bound, not proof of zero"
+    "statistically_significant_small_association": "BH-adjusted HAC q<0.05 and absolute standardized beta<0.50; report as small association, never as null",
+    "bounded_near_zero": "BH-adjusted HAC q>=0.05 and 90% HAC CI wholly within (-0.30,+0.30); evidence against effects beyond the bound, not proof of zero"
   },
   "limitations": [
     "Only nine preselected pairs are screened; multiplicity family must be expanded if more tests are performed.",
