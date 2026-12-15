@@ -1,0 +1,75 @@
+{
+  "audit_id": "CHATGPT_C04_9_2017_VINTAGE_BRIDGE_DISCOVERY_20261215",
+  "recorded_at_jst": "2026-12-15T11:53:00+09:00",
+  "qa_item": "C04-9",
+  "purpose": "Identify intermediate dated publication between 2016 original PDF and 2025/2026 adjusted e-Stat series without inventing numeric comparison",
+  "prior_audit": "data/audits/CHATGPT_C04_9_SAME_PDF_VINTAGE_2013_2015_RECONCILIATION_20261215.json",
+  "official_sources": [
+    {
+      "url": "https://www.stat.go.jp/data/mssi/kekka/pdf/m1412.pdf",
+      "page": 15
+    },
+    {
+      "url": "https://www.stat.go.jp/data/mssi/kekka/pdf/m1512.pdf",
+      "page": 15
+    },
+    {
+      "url": "https://www.stat.go.jp/data/mssi/jikeiretsu.html",
+      "finding": "Historical monthly values recalculated by per-industry link coefficients at sampling rotation, repeatedly for earlier 2013-2022 values"
+    },
+    {
+      "url": "https://www.stat.go.jp/data/mbss/yougo.html",
+      "finding": "2025 new survey adds sampling-link adjustments and tax-inclusive correction; annual values calculated from pre-rounded monthly estimates, not necessarily average of displayed rounded monthly cells"
+    }
+  ],
+  "new_verified_catalog": [
+    {
+      "dataset_id": "000001171167",
+      "release_date": "2017-01-31",
+      "label": "2016-11 historical monthly time-series",
+      "resource_id": "000007848945",
+      "statInfId": "000031528072",
+      "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031528072&fileKind=0"
+    },
+    {
+      "dataset_id": "000001173926",
+      "release_date": "2017-02-28",
+      "label": "2016-12 historical monthly time-series",
+      "resource_id": "000007882360",
+      "statInfId": "000031544215",
+      "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031544215&fileKind=0"
+    }
+  ],
+  "e_stat_catalog_query": {
+    "tool": "JPSRE v20 search_official_files",
+    "openYears": "2017",
+    "searchWord": "サービス産業動向調査",
+    "limit": "100",
+    "returned": 52,
+    "complete": true,
+    "observed_at_jst": "2026-12-15T11:51:51.384+09:00"
+  },
+  "owner_saved_search": {
+    "input_estatFiles": [
+      "000028553102/0",
+      "000028996857/0",
+      "000031544215/0",
+      "000031528072/0"
+    ],
+    "items_found": 0,
+    "index_scan_complete": false,
+    "next_offset": 32,
+    "interpretation": "No proof of absence. Do not download repeatedly until archive egress ACL fixed."
+  },
+  "status": {
+    "historical_same_pdf_four_pairs": "previous PASS for arithmetic only",
+    "bridge_2017_monthly_original": "DISCOVERED_NOT_ARCHIVED_NOT_READ",
+    "first_mismatch_year_or_publication": "UNRESOLVED",
+    "causal_identification": "UNRESOLVED",
+    "source_qa": "UNCHANGED",
+    "coverage_qa": "UNCHANGED",
+    "legacy_qa": "HOLD",
+    "formal_s_pass_delta": 0
+  },
+  "next_action": "After archive storage fix, archive and independently inspect exact 2017-02-28 vintage XLS alongside dated 2017 annual file, then compare 2013 year annual to 12 months under same edition; apply same repeat for 2019/2021/2023/2025. Never claim cause from general methodology alone."
+}
