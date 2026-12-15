@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-15T19:10:00+09:00",
+  "recorded_at_jst": "2026-12-15T19:11:00+09:00",
   "item_id": "H01-12",
   "title": "WHO GHE 2019 COVID-19 cause code 395: methodology and research-use eligibility assessment",
   "evidence_basis": {
@@ -42,7 +42,7 @@
     "formal_item_adoption": "NOT_ADOPTED",
     "analysis": "NOT_AUTHORIZED",
     "S_PASS": "NOT_GRANTED",
-    "recommended_status": "METHODOLOGY_REVIEW_RECORDED; 2019 COVID-19 YLD EXCLUDED FROM POLICY-OUTCOME ANALYSIS; EXACT HISTORICAL MODEL MECHANISM UNRESOLVED",
+    "recommended_status": "METHODOLOGY_REVIEW_RECORDED; 2019 COVID-19 YLD EXCLUDED FROM PANDEMIC POLICY-OUTCOME ANALYSIS; API LOWER-BOUND CONSISTENCY ANOMALY OPEN; MODEL INPUT TRACEABILITY PENDING",
     "scope_change": "NONE"
   },
   "notes": "This record assesses methodological interpretation only. It does not upgrade original-source quality, acquisition completeness, formal adoption, or analysis authorization.",
@@ -107,11 +107,26 @@
         "source": "GBD 2021 COVID-19 cause-specific factsheet, source inventory",
         "url": "https://www.healthdata.org/sites/default/files/disease_and_injury/gbd_2021/topic_pdf/cause/1048.pdf",
         "finding": "The COVID-19 cause factsheet lists 4,382 incidence sources, zero prevalence sources, zero remission sources, zero cause-of-death sources and 44 other sources. This indicates the source-input structure for the GBD COVID-19 cause and makes the distinction between raw observations and model outputs essential. The factsheet does not identify a specific 2019 Japan source."
+      },
+      {
+        "source": "IHME GBD 2021 Data and Tools Guide, EpiViz and GBD outputs",
+        "url": "https://healthdata-d03.healthdata.org/sites/default/files/2024-06/IHME_GBD_2021_DATA_TOOLS_GUIDE_06262024.pdf",
+        "finding": "The guide explicitly distinguishes primary data sources, model input data (adjusted to GBD format and quality requirements), and final estimates (point estimates and 95% uncertainty intervals). EpiViz exposes pre- and post-adjustment incidence, prevalence, mortality and remission for DisMod-MR 2.1 models across 1990-2021 and allows model input data downloads. This supports an audit path that checks input records separately from final estimates; it does not by itself establish that COVID-19 cause 1048 was estimated with DisMod-MR 2.1 or explain the 2019 Japan estimate."
+      },
+      {
+        "source": "WHO GHE 2021 DALY Methods, Section 4.2",
+        "url": "https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/ghe2021_daly_methods.pdf",
+        "finding": "WHO lists cause code 395 COVID-19 with average global relative YLD uncertainty of 111.7%. This is a high-uncertainty cause and should be treated cautiously. WHO says YLD estimates draw on GBD 2021 with selected revisions; it does not explain the 2019 Japan point estimate."
+      },
+      {
+        "source": "GBD 2021 COVID-19 Level 3 cause factsheet",
+        "url": "https://www.healthdata.org/sites/default/files/disease_and_injury/gbd_2021/topic_pdf/cause/1048.pdf",
+        "finding": "The factsheet says the COVID-19 cause estimate is a fatal residual modelled as a shock event and a non-fatal residual modelled as long COVID, and describes its principal quantified health impact as occurring during 2020-2021. It lists 4,382 incidence sources, zero prevalence sources, zero remission sources, zero cause-of-death sources and 44 other sources. It does not identify 2019 Japan input observations. Historical global YLD ranks shown for 1990 and 2010 cannot be treated as evidence of pre-pandemic observed COVID-19 burden."
       }
     ],
     "interpretation_update": {
       "historical_yld_series": "GBD factsheet reports non-zero ranking positions for YLDs in 1990 and 2010; this is evidence of historical-year model outputs, not evidence of COVID-19 infection before the pandemic.",
-      "likely_mechanism_status": "Historical modelled estimates are demonstrably present in the GBD COVID-19 YLD series, and GBD model tools can generate estimates over historical years from hierarchical model fits. However, the exact COVID-19 cause-specific mechanism producing Japan 2019 YLD 346.63 is not documented in the materials reviewed. Temporal backcasting/smoothing remains a hypothesis, not a finding.",
+      "likely_mechanism_status": "The GBD/IHME documentation distinguishes raw sources, adjusted model inputs and final estimates; this provides a concrete next verification route through model-input downloads. No evidence yet links a 2019 Japan input observation to the reported 346.63 YLD. The exact historical estimate mechanism remains unverified.",
       "2019_value_status": "346.63 YLD years remains an archived API point estimate. It cannot be interpreted as observed 2019 COVID-19 morbidity.",
       "research_decision": "Exclude the 2019 COVID-19 row from pandemic-period policy-outcome analyses. Retain only as a model-vintage diagnostic / pre-pandemic anomaly requiring clarification."
     },
@@ -121,7 +136,77 @@
       "Resolve why the YLD lower uncertainty bound (180.94) and DALY lower uncertainty bound (109.62) differ when their point estimates are equal and YLL point estimate and limits are zero.",
       "Independently map original workbook cells to the 180 component rows.",
       "Inspect GBD EpiViz / GBD Results input data and cause-specific model documentation for COVID-19 (cause 1048) to identify the Japan 2019 input observations, modelled estimates and adjustment status.",
-      "Clarify whether the GBD 2021 COVID-19 cause factsheet's zero prevalence-source count means long-COVID prevalence was derived from incidence/sequela models rather than directly observed prevalence inputs; do not conflate source counts with estimated prevalence."
+      "Clarify whether the GBD 2021 COVID-19 cause factsheet's zero prevalence-source count means long-COVID prevalence was derived from incidence/sequela models rather than directly observed prevalence inputs; do not conflate source counts with estimated prevalence.",
+      "Use the IHME GBD Sources Tool and EpiViz/model-input downloads to identify all source and adjusted input records supporting Japan COVID-19 cause 1048, with year, measure, source ID, and pre/post adjustment values; establish whether any 2019 observation exists.",
+      "Request/locate IHME/WHO clarification for the inconsistent lower uncertainty bounds in the API: YLD low 180.94 versus DALY low 109.62 despite YLL=0; verify whether these are distinct draw distributions, a transformation, or a field/data error."
     ]
+  },
+  "api_field_audit": {
+    "original_api_blob": "ed4cf4c3c092bc01a2d1c272f8cdea08462c85b4",
+    "selection": "Japan, 2019, COVID-19, age TOTAL",
+    "records": [
+      {
+        "sex": "MALE",
+        "yld": {
+          "point": 181.75,
+          "low": 95.08,
+          "high": 304.49
+        },
+        "yll": {
+          "point": 0,
+          "low": 0,
+          "high": 0
+        },
+        "daly": {
+          "point": 181.75,
+          "low": 59.01,
+          "high": 304.49
+        }
+      },
+      {
+        "sex": "FEMALE",
+        "yld": {
+          "point": 164.88,
+          "low": 85.85,
+          "high": 279.14
+        },
+        "yll": {
+          "point": 0,
+          "low": 0,
+          "high": 0
+        },
+        "daly": {
+          "point": 164.88,
+          "low": 50.62,
+          "high": 279.14
+        }
+      },
+      {
+        "sex": "TOTAL",
+        "yld": {
+          "point": 346.63,
+          "low": 180.94,
+          "high": 583.64
+        },
+        "yll": {
+          "point": 0,
+          "low": 0,
+          "high": 0
+        },
+        "daly": {
+          "point": 346.63,
+          "low": 109.62,
+          "high": 583.64
+        }
+      }
+    ],
+    "findings": [
+      "YLD and DALY point estimates are identical for each sex; YLL point estimates and both interval bounds are zero.",
+      "YLD and DALY upper bounds are identical for each sex.",
+      "YLD and DALY lower bounds differ for every sex category: male 95.08 versus 59.01; female 85.85 versus 50.62; total 180.94 versus 109.62.",
+      "Total point estimate equals male plus female point estimates (181.75 + 164.88 = 346.63). Total YLD lower bound is approximately the sum of sex-specific YLD lower bounds (95.08 + 85.85 = 180.93; rounding to 180.94). Total DALY lower bound is approximately the sum of sex-specific DALY lower bounds (59.01 + 50.62 = 109.63; rounding to 109.62).",
+      "Since YLL is zero, the divergent YLD and DALY lower bounds are internally unexplained by the archived response. They must be treated as a data-field consistency anomaly; do not infer an uncertainty-propagation rationale without WHO/IHME documentation."
+    ],
+    "status": "API response structure independently inspected; cause of lower-bound discrepancy unresolved."
   }
 }
