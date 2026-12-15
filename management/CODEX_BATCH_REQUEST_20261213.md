@@ -36,3 +36,7 @@ After each packet commit actual artifacts and update the existing results JSON a
 
 ### 2026-12-15 10:02:47 JST — A03-14 Codex handoff
 [Acquisition gate](../data/audits/A03-14_DIRECT_CITATION_GATE_20261215.json). Obtain authorized publisher original for DOI 10.1177/03000605221097375; JPSRE host not approved. Verify original bytes, SHA256 and readback; section 8 direct citation scope (table 2 diagnostic interval and relevant definitions), no unused full-table extraction. Prior numeric claims require original confirmation. S-HOLD; no analysis authorization.
+
+
+### 2026-12-15 10:09:16 JST — A05-13 XLSX blocker
+[Receipt](../data/audits/A05-13_FY2023_FACILITY_RECEIPT_20261215.json): HTTP 200, 6606634 bytes, FILE_STRUCTURE_UNVERIFIED, no saved original. Codex verify archive first and authorized original ZIP structure/hash/readback. No bypass. S-HOLD.
