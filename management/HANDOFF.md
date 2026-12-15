@@ -4199,3 +4199,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T11:03:41.011+09:00／ユーザー指示：Codex使用禁止
 週間利用制限によりCodexの新規起動・依頼・修復依頼を禁止。既存成果の読取再利用は可。通常の非Codex GitHub Actions、JPSRE、ChatGPTによる検証のみ。従来のCodex引継ぎは実行停止。QA基準は変更しない。
+
+
+### 2026-12-15T11:05:00+09:00／P03-4 MOTIVATE重症化抑制・限定S-PASS昇格
+- [正式監査](../data/audits/CHATGPT_P03_4_MOTIVATE2023_BOUNDED_SOURCE_SHA256_S_PASS_20261215.json) commit `508051c990987692981b3f4118dedd9f6148b864`、GitHub保存・読戻し一致。出版社原著PDF保存済み `data/raw/research/codex-batch-followup-20261215/P03-4_MOTIVATE_LSHTM.pdf` 706,729バイト、独立JS SHA256 `485b12091b76df9ae0c64603c91a20e9b3b3cdb525f8e85afc8e107913c950d3` が取得時ハッシュと一致、標準テスト2/2 PASS。原本再取得0件。
+- 原著Table9A/Bの重症化（酸素投与が必要な入院症例が気管挿管または死亡へ進展）固定座標、デルタ優勢期2回接種と初期オミクロン3回接種など既存原著照合20/20一致。デルタ2回接種VE90.5% (95%CI65.4–97.4)、オミクロン3回接種VE65.5% (95%CI−73.3–93.1)。表6Bの死亡単独アウトカムとは混用しない。
+- [正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) commit `878f483570c35a46ac839021ca9155ae9a34a04f`、全量読戻し一致、S-PASS99→100／S-HOLD10→9。P03-4限定S-PASS、C=PARTIAL_ACQUISITION／I=NOT_ASSESSED／A=NOT_AUTHORIZED。旧7条件PASS20/HOLD89、研究全範囲未認定・分析未許可は維持。
+- JPSRE v20稼働確認2026-12-15T11:03:33.770+09:00、原本取得AVAILABLE、PDF parser DISABLED。既存GitHub原本を用い、PDFの重複取得・制限回避はしない。
