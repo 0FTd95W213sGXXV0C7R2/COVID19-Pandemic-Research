@@ -3860,3 +3860,11 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 09:29:32 JST P03-5 出版社原著確認
 [監査](../data/audits/CHATGPT_P03_5_SWE_PUBLISHER_SCOPE_20261215.json)：Swe 2026抄録6推定値、2019夜間人口反実仮想・52週モデル。JPSRE検索0件。原本・表1・補足資料未検証、個別政策効果と区別、S-HOLD。分析なし。
+
+
+### 2026-12-15 09:32:52 JST／X01-5：2014年地域物価指数XLS 48地域×2列の原値検証確定
+- JPSRE v20の2014年小売物価統計調査（構造編）公式XLS原本 `a0010.xls`（2015-06-30公表、72,704B、SHA-256 `38833387bed96a942d8a35264b43c2b95ad2d26f5fb8fc9b4989788550372dbe`）を前回GitHubに保存し、base64全量読み戻し一致確認済み。原本パス：[2014年物価原本](../data/raw/research/x01_5_2014_price_parity/estat_2014_retail_price_structural_regional_index_a0010.xls)、取得JSTは2026-12-15T09:21:05.350+09:00。
+- [物価指数48件](../data/provisional/X01_5_2014_PRICE_INDEX_48_OFFICIAL_XLS_COORDINATES_20261215.json)の**全国+47都道府県の地域コード・地域名48/48、2指数の値96/96**を原本ワークシートA0010の該当座標（全国20行、47都道府県33～79行、コードH列・地域名J列・指数N/O列）と再照合。**数値/コード/地域名不一致0件**。既存[2014年世帯所得48件](../data/provisional/X01_5_2014_TWO_PLUS_HOUSEHOLD_ANNUAL_INCOME_48_ESTATS_API_20261215.json)と地域キー48/48一致、重複/欠落0。所得原値は再取得なし。
+- 物価指数の「持家の帰属家賃を除く総合」と「家賃を除く総合」は48地域中46地域で数値が異なり、原著で採用された列は未確定。所得系列は二人以上の世帯に限られるため、原著の**地域物価差調整済み平均世帯所得**と直接同一視しない。派生した調整済み所得・五分位は計算していない。
+- 今回の[新規監査JSON](../data/audits/CHATGPT_X01_5_2014_PRICE_PARITY_XLS_48_ORIGINAL_CELL_AND_INCOME_KEY_RECONCILIATION_20261215.json) commit `23e1219fdbd25170922d2d6d9eb6af568490792a` 保存・全文読戻し一致。新規原本取得0、解析コード修正0。**X01-5 S-HOLD、全109件S-PASS92/S-HOLD17（今回の新規昇格0）**、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。
+- 次は[原著](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2781935)の補足資料で**世帯範囲・採用した物価指数の列・所得年・地域物価差調整式・所得五分位の境界**を原著時点の根拠から確定する。現時点の物価・所得のキー一致をモデル再現性の合格とはしない。変更不要の原本は再取得しない。
