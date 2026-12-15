@@ -8,6 +8,7 @@ on:
       - scripts/methodology_v12_replay.py
       - scripts/methodology_v12_confirmed_batch.py
       - scripts/methodology_v12_figure_screen.py
+      - scripts/methodology_v12_publish_figures.py
       - data/analysis_confirmed/**
       - data/analysis_items/ANALYSIS_MASTER_MANIFEST_850_20261216.csv
       - .github/workflows/methodology-v12-check.yml
@@ -37,6 +38,7 @@ jobs:
       - run: python scripts/methodology_v12_input_audit.py
       - run: python scripts/methodology_v12_replay.py
       - run: python scripts/methodology_v12_figure_screen.py
+      - run: python scripts/methodology_v12_publish_figures.py
       - uses: actions/upload-artifact@v4
         with:
           name: methodology-input-audit
@@ -44,3 +46,4 @@ jobs:
             data/analysis_results/methodology_v12_input_audit/
             data/analysis_results/methodology_v12_replay/
             data/analysis_results/methodology_v12_confirmed/
+            figures/approved_generated/
