@@ -1,0 +1,63 @@
+name: FDMA weekly descriptive analysis
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - data/analysis_confirmed/d_group_fdma_policy_weekly_20261216.csv
+      - data/analysis_confirmed/d_group_fdma_policy_weekly_qa_20261216.json
+      - scripts/methodology_v12_fdma_descriptive.py
+      - .github/workflows/methodology-v12-fdma.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: methodology-v12-fdma-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            scripts/methodology_v12_fdma_descriptive.py
+            data/analysis_confirmed/d_group_fdma_policy_weekly_20261216.csv
+            data/analysis_confirmed/d_group_fdma_policy_weekly_qa_20261216.json
+            data/analysis_results/methodology_v12_fdma
+            .github/workflows/methodology-v12-fdma.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'pandas>=2.2' 'numpy>=1.26'
+      - run: python scripts/methodology_v12_fdma_descriptive.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fdma-weekly-descriptive-results
+          path: data/analysis_results/methodology_v12_fdma/
+      - name: Save source-verified analysis results
+        run: |
+          set -euo pipefail
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          tmp=$(mktemp -d)
+          tar -cf "$tmp/results.tar" data/analysis_results/methodology_v12_fdma
+          sha256sum data/analysis_confirmed/d_group_fdma_policy_weekly_20261216.csv data/analysis_confirmed/d_group_fdma_policy_weekly_qa_20261216.json > "$tmp/input.sha256"
+          for attempt in 1 2 3 4 5; do
+            git fetch --no-tags origin research/acquisition-qa-r142
+            git reset --hard FETCH_HEAD
+            sha256sum -c "$tmp/input.sha256"
+            tar -xf "$tmp/results.tar"
+            git add data/analysis_results/methodology_v12_fdma/
+            if git diff --cached --quiet; then
+              echo "Results already current"
+              exit 0
+            fi
+            git commit -m "Save FDMA exploratory descriptive results [skip ci]"
+            if git push origin HEAD:research/acquisition-qa-r142; then
+              echo "FDMA results saved"
+              exit 0
+            fi
+          done
+          exit 1
