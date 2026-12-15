@@ -4052,3 +4052,8 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 10:15:40 JST — H02-3 PHQ9 direct citation
 [Audit](../data/audits/H02-3_NOMURA_PHQ9_DIRECT_CITATION_20261215.json): Nomura primary article checked, 985 paired students, PHQ9 >=10, 11.5/16.6%, incident 103/872. Methods vs figure missing counts reversed. Single university, original binary not verified; S-HOLD, C partial, no analysis.
+
+### 2026-12-15 10:17 JST／A05-13：G-MIS欠勤人数と勤務人時の原定義を一次資料で分離
+- [原定義・取得制約監査](../data/audits/CHATGPT_A05_13_GMIS_20220210_STAFF_ABSENCE_TIME_MEANING_GATE_20261215.json)。厚労省2022-02-10「G-MIS調査項目の一部変更」原本（[藤沢市公式保存PDF](https://www.city.fujisawa.kanagawa.jp/documents/25851/g-mis.pdf)、原PDF p.11–12）から、①感染関連で休んだ医師総数、②看護職員総数（看護師・准看護師・助産師・保健師、看護補助者を除く）を直接確認。**常勤・非常勤や勤務時間を問わず、途中から休んでも1人**。日を跨ぐ勤務は開始日に帰属、途中復帰は除外、病院が数え方に一部変則を許容される。**欠勤人数は勤務人時ではなく、勤務時間へ換算不可。**同PDFの発熱外来「開設時間」は診察室の時間数合計でありスタッフ人時ではない。
+- JPSRE v20の藤沢市URL `download_official_url` は10:17:28.658 JST、`OFFICIAL_HOST_NOT_APPROVED`／`networkAttempted=false`／受信0B／保存0B。**許可ホストを迂回しない**。原定義は公的掲載PDFの引用に限定し原本アーカイブS-PASSとは呼ばない。制度は2022年版であり2024-03-27の実働数・人時・欠勤観測があると主張しない。
+- 同一施設・時点の勤務可能者数、人時、病床系列について**A05-13 S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED**。現状109件S-PASS92/HOLD17据置、新S昇格0、数値分析0。再開点：2024同日・施設の実働スタッフ人時原典、または公式公表制限の明示資料を探索。
