@@ -1,0 +1,102 @@
+{
+  "item": "P03-9",
+  "recorded_at_jst": "2026-12-15T10:40:10.050+09:00",
+  "reviewed_at_jst": "2026-12-15T10:40:10.050+09:00",
+  "framework": "management/QA_STANDARD_20261214.md §2,§6,§8",
+  "title": "Japan post-lifting preventive behavior empirically retained at 2020-06-12 wave; independent originals readback QA",
+  "decision": "BOUNDED_S_PASS",
+  "sources": [
+    {
+      "pmcid": "PMC8801907",
+      "original_path": "data/raw/research/p03-9/PMC8801907_preventive_behaviors_post_lifting_original_bioc.xml",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC8801907/unicode",
+      "bytes": 197259,
+      "sha256": "770a627464fa25df4f0e60bd3875f7b652a4a9867bace64aa7b6c51b37f62de6",
+      "github_blob": "7e5dd3b3e3f41560d431e495e11af814e7580e63",
+      "independent_github_base64_full_readback": true,
+      "independent_sha256_recalculation": "MATCH",
+      "study": "2020 March-June five-wave Japanese individual panel difference-in-differences, seven early-declaration versus two later-declaration prefectures",
+      "official_lift_date": "2020-05-25",
+      "fifth_survey_date": "2020-06-12",
+      "days_post_lift_to_observed_wave": 18,
+      "days_calculation": "2020-06-12 minus 2020-05-25 = 18 calendar days; only date coordinate QC, not model-effect duration estimate",
+      "coordinates": [
+        "Figure 1 note survey dates March 10, March 27, April 10, May 8, June 12 (body also states March 13 as initial survey: discrepancy is not used for fifth wave)",
+        "Figure 1 policy deregulation marker 2020-05-25",
+        "Table 1 all-sample, prevention behavior, Time 5 = 0.47*** (SE 0.02), Time 4=0.63*** (SE 0.02)",
+        "Table 1 Time 5 × Treatment = 0.19*** (SE 0.05); 8,463 observations and 1,699 respondent groups",
+        "Results/Discussion: positive post-deregulation preventive behaviors and significant early-versus-late declaration interaction"
+      ],
+      "bounded_directly_observed_outcome": "At 18-day post-lift survey wave, preventive behavior relative to pre-policy and timing-group differences remained positive; coefficients are association within study DID assumptions, not causal proof of exact longevity",
+      "observed_effect_disappearance_date": null,
+      "effect_survival_time_days": null,
+      "confidence_intervals_on_survival": null,
+      "limitations": [
+        "Follow-up ends at 2020-06-12; no disappearance threshold or longer time-to-zero analysis",
+        "Survey wave dates do not evidence continuous persistence at every intervening day",
+        "Internet panel; 7 early and 2 late study prefectures; nonrandom treatment timing; time-varying confounding and parallel-trends assumptions",
+        "Policy timing effect and overall time effect distinct; observed behavioral effects not infection or mortality effects"
+      ]
+    },
+    {
+      "pmcid": "PMC7502807",
+      "original_path": "data/raw/research/p03-9/PMC7502807_stigma_mobility_post_lifting_original_bioc.xml",
+      "bytes": 128182,
+      "sha256": "dccdbc9affcd7bf9b7a7b6f10ede1f9d8cc6d5bfc51708230f680b9cf1426e8b",
+      "github_blob": "cc4ff21298f9d1822f8307340462b0e72e5175d7",
+      "independent_github_base64_full_readback": true,
+      "independent_sha256_recalculation": "MATCH",
+      "coordinates": [
+        "Data sample March 10 to June 22 2020",
+        "post sample defined May 25 to 28 days after lifting for metro areas",
+        "Results negative post-declaration movement coefficients relative pre-reference"
+      ],
+      "outcome_limit": "28 days is observation-window length, not measured end of retained policy effect"
+    },
+    {
+      "pmcid": "PMC7833687",
+      "original_path": "data/raw/research/p03-9/PMC7833687_japanese_travel_behavior_post_lifting_original_bioc.xml",
+      "bytes": 109717,
+      "sha256": "620c66d8664128121e9b733183128525da6ef1b0c4d3eef2f295c9c202359783",
+      "github_blob": "18e65bf675c8ef6039512dd45c8c3921a0e9ee20",
+      "independent_github_base64_full_readback": true,
+      "independent_sha256_recalculation": "MATCH",
+      "coordinates": [
+        "Abstract and Results: behavior not returning immediately after lifting, recovering slowly"
+      ],
+      "outcome_limit": "Qualitative recovery statement has no effect survival time value"
+    }
+  ],
+  "acquisition": {
+    "workflow_run_id": 49439787644,
+    "workflow_conclusion": "success",
+    "workflow_config": ".github/workflows/p03-9-post-lift-primary-source.yml",
+    "workflow_ledger": "data/audits/CODEX_P03_9_POST_LIFT_PRIMARY_SOURCE_ACQUISITION_20261215.json",
+    "verified_all_bytes": true,
+    "files": 3,
+    "total_bytes": 435158,
+    "new_downloads_this_independent_review": 0,
+    "source_format": "NLM official BioC-XML full text rendition; publisher PDF identity not established"
+  },
+  "jpsre_v20": {
+    "service_checked_at_jst": "2026-12-15T10:40:10.050+09:00",
+    "version": "v20",
+    "publisher_source_host_status": "OFFICIAL_HOST_NOT_APPROVED",
+    "source_downloads": 0,
+    "approved_path": "GitHub Actions via official NLM BioC source; no host restriction bypass"
+  },
+  "source_status": {
+    "S": "PASS",
+    "scope": "2020 Japan individual panel study: policy deregulation 2020-05-25, observed post-lift preventive behavior at June 12 (18 days after), fixed published 0.19 (SE 0.05) treatment-timing interaction and 0.47 (SE 0.02) time-5 coefficient; archived NLM BioC full text only",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED"
+  },
+  "research_scope_gap": "No publication establishes continuous persistence through each intervening day, exact end-of-effect date, time-to-decay or survival-time distribution/confidence interval, nationwide full regional policy-specific causal impact, or infection/mortality persistence. 18 days is follow-up time to retained effect point, not true duration to disappearance.",
+  "verification_rules": {
+    "date_arithmetic_only": true,
+    "no_new_statistical_models": true,
+    "no_effect_expiration_days_invented": true,
+    "no_legacy_qa_change": true
+  }
+}
