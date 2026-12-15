@@ -11,11 +11,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - run: python3 scripts/archive_h06_weekly_20261215.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/raw/h06/weekly_2024_annual
+          git add -f data/raw/h06/weekly_2024_annual
           git commit -m "Archive official H06 weekly originals"
           git pull --rebase origin main
           git push origin HEAD:main
