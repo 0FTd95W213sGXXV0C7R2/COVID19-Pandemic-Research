@@ -4048,3 +4048,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - [Odaほか（2020）英語原著・PMC OA固定版](https://pmc-oa-opendata.s3.amazonaws.com/PMC7675700.1/PMC7675700.1.pdf)を[無改変で保存](../data/raw/research/b01-11/oda_et_al_2020_jaam_ams2_592_pmc7675700v1.pdf)（CC BY-NC、1,380,926 B、9頁、SHA-256 `8faff06874e592d0284e82286fb201b851c9d311f6a08f4049587c356ef589a3`、公式メタデータMD5一致）。日本語二次出版と同じ調査であり独立標本ではない。本検査2/2（100%、目的検査、一致0・不一致1・判定不能1）。同一調査の固有累積はDOT188から10指標で不変。
 - 図8／本文は95施設中35施設・35%とするが、件数からの算術値は36.8%。英語原著にも同じ不整合があり、日本語二次出版だけの転記差ではない。図6／本文はゴーグル不足72施設・50%と記すが、図注130／50は群総数で、設問の有効分母は示さない。付録S1は協力施設の名簿で設問別分母を補わない。公表割合を訂正済みとは扱わない。
 - [比較・原本来歴](../data/audits/DOT-AUD-20261215-191_B01_11_JAAM_ENGLISH_PRIMARY_PPE_DENOMINATORS.json)。正式訂正または設問別一次集計が得られるまで割合の引用を保留。採否・HOLD、本番変更なし。
+
+
+### 2026-12-15 10:15:40 JST — H02-3 PHQ9 direct citation
+[Audit](../data/audits/H02-3_NOMURA_PHQ9_DIRECT_CITATION_20261215.json): Nomura primary article checked, 985 paired students, PHQ9 >=10, 11.5/16.6%, incident 103/872. Methods vs figure missing counts reversed. Single university, original binary not verified; S-HOLD, C partial, no analysis.
