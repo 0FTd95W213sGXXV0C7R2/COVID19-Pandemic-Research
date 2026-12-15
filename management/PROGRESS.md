@@ -2916,3 +2916,11 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 ### 2026-12-15T12:08:00.312+09:00 / C03-13 公式原値全数照合
 - JILPT表3の公式ページ再取得・独立転記比較84/84一致、不一致0。 [監査](../data/audits/C03-13_OFFICIAL_WEB_84_CELL_QA_20261215.json) (04799413a92593f092c82ab6e0c5c12dc691f946)。
 - 原本HTTPバイト保存・SHA未検証のためS-HOLD維持、新規昇格0。Firecrawl残高不足、JPSRE保存検索結果: {"text":"{\"items\":[],\"nextOffset\":128,\"scannedCount\":32,\"matchedCount\":0,\"returnedCount\":0,\"indexedScanComplete\":false,\"coverageComplete\":false,\"indexCoverage\":\"REGISTERED_OWNER_ORIGINALS_ONLY\",\"unavailableCount\":0,\"qualityState\":\"HOLD\"}"}。受給資格・受給実績はCの不足として別管理。B03-9対象外。次回は原本バイト取得経路を優先。
+
+
+### 2026-12-15T12:09:51.783+09:00／A05-13：厚労省G-MIS施設別公表CSV 43時点の原本見出し全数QA
+- [原本43件の見出し全数監査](../data/audits/CHATGPT_A05_13_GMIS_43_PUBLISHED_HEADER_REGISTER_11_ORIGINAL_INDEPENDENT_SAMPLE_20261215.json) を保存。2021-12-01～2024-03-06のGitHub保存原本43CSVを **原本から43/43回、各原本の指定見出し行を直接読み戻し**、保存済み[見出し台帳](../data/metadata/consolidation/gmis_headers.csv)と43/43一致。元原本の公開CSVは実質 **12意味列×43時点**で、都道府県・医療機関コード・実績日・確保病床数・即応病床数・入院中患者数等を収録。
+- 原物理CSVでは見出し列数12が **34時点**、17が **9時点**。17列の追加5列は**末尾空欄・カンマパディング**であり、人員関連の観測変数ではない。原文字列を照合する際は末尾の空欄フィールドのみ除去して表示見出しを一致させた。原本のセル値や欠測記号は改変しない。直接43件中、職員実勤務人数・勤務時間・職員配置を意味する**列見出し0**。
+- 本監査はGitHubに保存済みCSVの**列見出し全数照合のみ**。全データ行・公式URL原本のバイトSHAをこのターンで再照合したものではない。G-MIS内部、非公開データ、別途公表された看護欠勤報告、2024年3月27日同時点の職員数が存在しないと証明するものでもない。3/6施設別と3/27都道府県病床、7/1病床機能報告の人員集計をそのまま結合不可。既存2024-03-27即応／確保病床47地域6列282セルの限定S-PASSは不変。
+- JPSRE v20利用可能性：2026-12-15T12:06:09.533+09:00、本番`dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ`、MHLW許可ホストあり・MHLWの公式検索未実装・PDFパーサ無効。既存保存データ再利用のみで**原本再DL0、統計取得0、Codex0**。技術Issue #65の保守は別担当。
+- **A05-13正式S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED、正式S-PASS104/109・残HOLD5を維持**。同一施設・同一日時の実勤務職員人数・人時と運用可能病床の直接公表資料が見つかるまで稼働資源へは推定変換しない。
