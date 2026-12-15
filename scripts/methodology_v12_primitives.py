@@ -114,4 +114,26 @@ if __name__=="__main__":
     assert baseline_change(120,100)["percent_change"]==20
     assert abs(correlation([1,2,3,4],[2,4,6,8])["coefficient"]-1)<1e-10
     assert np.allclose(adjust_family([.01,.04,.03]),[.03,.04,.04])
-    print("Synthetic primitive checks passed")
+    assert abs(correlation([1,2,3,4],[4,3,2,1],"spearman")["coefficient"]+1)<1e-10
+    lagdata=pd.DataFrame({"t":["2020-01","2020-02","2020-03","2020-04","2020-05"],"x":[1,3,2,5,4],"y":[99,1,3,2,5]})
+    assert abs(lag_correlation(lagdata,"t","x","y",1,"M")["coefficient"]-1)<1e-10
+    rng=np.random.default_rng(123)
+    z=rng.normal(size=80)
+    x=rng.normal(size=80)
+    y=2*x+3*z
+    d=pd.DataFrame({"x":x+z,"y":y,"z":z})
+    assert abs(partial_correlation(d,"x","y",["z"])["coefficient"]-1)<1e-10
+    fit=regression(y,pd.DataFrame({"x":x,"z":z}))
+    assert np.allclose(fit["coefficients"],[0,2,3])
+    panel=pd.DataFrame([(i,t,int(i>=4),int(t>=3)) for i in range(8) for t in range(6)],columns=["unit","time","treated","post"])
+    panel["x"]=panel.treated*panel.post
+    panel["y"]=panel.unit+2*panel.time+4*panel.x
+    assert abs(twfe(panel,"unit","time","y","x")["coefficients"][1]-4)<1e-10
+    assert abs(did(panel,"unit","time","y","treated","post",True)["coefficients"][1]-4)<1e-10
+    try:
+        did(panel,"unit","time","y","treated","post")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("DiD design gate failed")
+    print("M01-M09 synthetic point-estimate checks passed")
