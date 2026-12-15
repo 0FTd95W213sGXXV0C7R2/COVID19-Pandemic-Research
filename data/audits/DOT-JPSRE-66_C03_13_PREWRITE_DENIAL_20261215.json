@@ -1,0 +1,13 @@
+{
+  "id": "DOT-JPSRE-66-C03-13",
+  "time_jst": "2026-12-15T12:01:58.180+09:00",
+  "initial_head": "9aeb65b68536a8f2b8cbb5123c1f8e85fec40191",
+  "production_issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/66#issuecomment-7721682942",
+  "source": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c/lib/v20-acquisition-recovery.mjs#L90-L125",
+  "test": "data/audits/DOT-JPSRE-66_C03_13_PREWRITE_DENIAL_20261215.test.mjs",
+  "test_sha256": "833b47a3e63e8f252289df0c940477fad037fac1d38e209bb71255b257f205bb",
+  "output": "v24.24.0\n✔ pre-write egress refusal survives repair; no original writes (10.26881ms)\n✔ clearing denial cannot restore bytes never written (0.99149ms)\n✔ post-write refusal differs; durable fixture can finish without second original write (1.063523ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 157.288418\n833b47a3e63e8f252289df0c940477fad037fac1d38e209bb71255b257f205bb  test.mjs\n",
+  "run": "Place test.mjs at engine repository root on the pinned revision; node --test test.mjs. Network-free archive and journal fixtures.",
+  "finding": "READ_ORIGINAL + writeAcknowledged=false is preflight, not PUT or post-PUT. No claim on prior archive existence, production quota reason or XLS substage. Clearing denial alone cannot restore unsaved bytes.",
+  "resume": "Wait for approved maintenance evidence of authorized transfer. Verify already stored bytes only; do not repeat blocked repair or fetch. Production and research HOLD unchanged."
+}
