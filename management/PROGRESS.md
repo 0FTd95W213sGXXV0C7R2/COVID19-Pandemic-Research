@@ -2437,3 +2437,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 09:29:32 JST P03-5 出版社原著確認
 [監査](../data/audits/CHATGPT_P03_5_SWE_PUBLISHER_SCOPE_20261215.json)：Swe 2026抄録6推定値、2019夜間人口反実仮想・52週モデル。JPSRE検索0件。原本・表1・補足資料未検証、個別政策効果と区別、S-HOLD。分析なし。
+
+
+### 2026-12-15 09:31 JST／H01-2：2020年人口動態統計・方法論原本3章のJPSRE保存QA
+- 厚労省[令和2年報告書公式分割版](https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/houkoku20/index.html)から、前回20,072,494Bで16MB上限に掛かった全文PDFを**再取得せず**、研究対象の定義に必要な独立公表PDFをJPSRE v20で取得。**3件＝3,882,539Bで所有者保存・来歴SHA・原本実バイト読み戻し全件PASS**：`maegaki.pdf` 1,090,840B SHA `a4956daed4fe272d51cb7c2353e9f986d5f59e3d1fa3a09eae330fcac6b5fdf1`、`01.pdf` 1,520,276B SHA `c16f754ff88d1b2910a79a8654c7fcf3decf6f41a128cccc24ebcdc4450f342c`、`07.pdf` 1,271,423B SHA `03f5181a20a7a9568245a7f51be97429607318d70ee09dab3990b208035b0d21`。取得JST順に09:30:20、09:30:44、09:31:09。厚労省の別々の分割原本であり、**20MB全体版PDFのバイト完全性は主張しない**。
+- `05.pdf`（Ⅴ 比率の解説）1,570,689BはHTTP200後、`RECOVERY_STATE_WRITE_FAILED / RECOVERY_PREPARATION_FAILED`。復旧ID `54c2250a3da2ee10502fc03333d287362157c2989a845823babf4fc55d85dda1`、無再取得修復1回で`ORIGINAL_MISSING`、保存0・S-HOLD。既存[JPSRE本体#63](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63#issuecomment-7718815871)へ新再現と対照成功例を記録。
+- [全原本SHA/来歴/保存・修復経緯監査](../data/audits/CHATGPT_H01_2_2020_SPLIT_REPORT_OWNER_ORIGINAL_ARCHIVE_QA_20261215.json)をGitHub作成・読戻しPASS。公式の編集内容3頁・調査対象6頁・観察対象74頁のウェブPDF画面を直接確認。**Sとして方法論原本3ファイル限定の保存QAを通過**したが、H01-2統計表全体のS加点はせず、従前I=`PASS_FOR_NAMED_USE`（2020年・In603・47県・日本人人口10万人対の定義適合のみ）、C=`PARTIAL_ACQUISITION`、A=`NOT_AUTHORIZED`、109項目S-PASS92/HOLD17を維持。死亡650/650と人口47/47は再取得・再監査せず。死亡率計算0・研究分析0・実装/配備0。
+- 再開点：`05.pdf`の本番復旧/保存をCodex側が完了した後に同一SHAで原本・来歴読戻しを確認。必要なら章別PDF4件を別版として管理（全体版バイトSHAと混同しない）。率の実生成時は県・期間・分母単位・住所不詳1件を保持し結果を別I監査。#63の隔離回帰・保護Preview受入後以外の再取得や配備はしない。
