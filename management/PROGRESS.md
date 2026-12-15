@@ -2396,3 +2396,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - [直接出典照合監査](../data/audits/CHATGPT_H01_2_2020_TARGET_TABLE_SCOPE_PRIMARY_SOURCE_REVIEW_20261215.json)を新規保存。2020年確定年報の調査概要PDF（p.1-2）、e-Stat対象第8表の分類注記、人口動態調査死亡票の住所欄、2022年別系列のIn603死亡率公表を調べた。2020年概況の年報対象「国内発生日本人」と、死因別死亡率の分母「10月1日日本人人口・10万人対」を確認。死亡票に住所項目がある事実だけでは対象第8表の都道府県が死亡者住所地であると確定できず、2022年別系列の率も同一2020年統計規則の証明にはならない。
 - 既存650/650死亡原値・47/47分母を継承し再取得0。**2020年第8表に直接適用される都道府県・国籍の集計規則の明記は未確認**。COVID In603とICD同一視禁止、住所地不詳1人は別管理。**H01-2 I=HOLD_FOR_NAMED_USE_RATE、C=PARTIAL_ACQUISITION、A=NOT_AUTHORIZED、109項目S-PASS92/HOLD17維持**。2020年方法論PDFのJPSRE保存バイト未検証（本体Issue #63）、死亡率計算0、統計分析0、コード改修・配備0。
 - 再開：2020年確定数保管第8表の表固有集計規則または同版の公式集計マニュアルで「死亡者住所地」「日本人」「確定数」の適用を直接裏付け、用途限定I判定を再審査。今回確認した一般調査概要・調査票・別年度資料を対象表固有の証明として昇格させない。
+
+
+### 2026-12-15 09:20 JST／H01-2：JPSRE公式メタデータ・保存索引の全範囲検証
+- [JPSRE v20直接照合と索引完全走査](../data/audits/CHATGPT_H01_2_2020_JPSRE_TARGET_METADATA_AND_RECOVERY_EXHAUSTIVE_20261215.json)を保存。対象表 `0003412007` の公式メタデータは取得成功（API取得JST 09:19:59、API応答SHA `fd6fbc190f1c80a39de8e8d2dee155d2a4278b6c1463a609a1e6063ced1aaa74`）。感染症法とICDの非同一性注記は確認できるが、**対象第8表固有の国籍・住所地適用条件は明記されない**。別表 `0003411562` は死亡者住所地、`0003411654` は1950年以降住所地という規則を確認したが、対象第8表の直接証拠には流用しない。
+- JPSRE `search_saved_files(sourceUrl='01_cho.pdf')` を登録済み所有者原本の末尾まで13区間・407レコード走査し、合致0・索引走査完了。これは**登録済み索引内一致0**であり、未登録原本不存在の証明ではない。
+- 同PDFの既知回復ID `cddde57ccf2e96736c060dae669b674303a76435dc38d37378b867222b53f938` は `list_official_acquisition_recoveries` から実在を再確認。137,370バイト取得の記録はあるが、状態 `REPAIR_REQUIRED`／最終成功段階 `RECOVERY_PREPARED`／失敗 `ORIGINAL_STORAGE`／`originalSaved=null`。JPSRE本体[Issue #63](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63) は未解決。本回は再取得・再修復をせず。
+- **H01-2 I=HOLD_FOR_NAMED_USE、C=PARTIAL_ACQUISITION、A=NOT_AUTHORIZED、全109項目S-PASS92/HOLD17を維持。** 既存死亡650セル・日本人人口47セルは再取得不要、新規原値照合0・死亡率計算0・分析0・本番変更0。次回は2020年確定第8表の公的集計規則を直接示すマニュアル等に限定して探索。方法論PDFの保存問題はIssue #63で継続管理。
