@@ -20552,11 +20552,14 @@
       "evidence": [
         "data/raw/research/issue20-scope/P03-9-pmc7429510.html",
         "data/raw/research/issue20-scope/P03-9-pmc8101538.html",
-        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
+        "data/audits/CHATGPT_P03_9_18_DAY_POST_LIFT_BOUNDED_S_PASS_20261215.json",
+        "data/raw/research/p03-9/PMC8801907_preventive_behaviors_post_lifting_original_bioc.xml"
       ],
       "source_urls": [
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC7429510/",
-        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8101538/"
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8101538/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8801907/"
       ],
       "current_official_probes": [],
       "remaining": "解除後の施策効果がどの時点まで継続したかを測る寿命推定・消失基準がない。",
@@ -20650,23 +20653,25 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-15T10:40:10.050+09:00",
+        "audit_reference": "data/audits/CHATGPT_P03_9_18_DAY_POST_LIFT_BOUNDED_S_PASS_20261215.json",
         "source": {
-          "status": "HOLD",
-          "scope": "関連データあり・直接対応未確認",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "限定原本QA：2020-05-25宣言解除後、2020-06-12第5回調査（解除18日後）の予防行動残存。日本の7早期宣言県対2後期宣言県の個人パネルDiDでTime5×Treatment=0.19（SE 0.05、原著***）、Time5=0.47（SE 0.02、***）。固定原著NLM BioC XMLの原本・SHA・全文独立読み戻し確認。効果が消滅するまでの継続日数は未推定。",
+          "reason": "PMC8801907刊行原著の5-waveパネルDID原表Fig.1/Table 1/Resultsを保存原本から直接照合。原著NLM BioC XML 197,259B、SHA-256 770a627464fa25df4f0e60bd3875f7b652a4a9867bace64aa7b6c51b37f62de6をGitHub全量base64読み戻し独立再計算一致。関連PMC7502807およびPMC7833687も独立SHA照合PASS。解除18日後の調査時点で残存が観測されたことに限定したS-PASS。追跡観測の18日を効果の寿命や効果消滅日数として主張しない。",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8801907/",
+          "source_sha256": "770a627464fa25df4f0e60bd3875f7b652a4a9867bace64aa7b6c51b37f62de6",
           "evidence_refs": [
-            "data/raw/research/issue20-scope/P03-9-pmc7429510.html",
-            "data/raw/research/issue20-scope/P03-9-pmc8101538.html",
-            "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+            "data/audits/CHATGPT_P03_9_18_DAY_POST_LIFT_BOUNDED_S_PASS_20261215.json",
+            "data/raw/research/p03-9/PMC8801907_preventive_behaviors_post_lifting_original_bioc.xml",
+            "data/audits/CODEX_P03_9_POST_LIFT_PRIMARY_SOURCE_ACQUISITION_20261215.json"
           ]
         },
         "coverage": {
-          "status": "HOLD_UNVERIFIED",
-          "scope": "関連データあり・直接対応未確認",
-          "reason": "Historical register has an unresolved source-meaning, version, target-population, or time/geography coverage question; insufficient publisher metadata to classify missing scope as legitimately nonpublished.",
-          "study_scope_gap": "解除後の施策効果がどの時点まで継続したかを測る寿命推定・消失基準がない。"
+          "status": "PARTIAL_ACQUISITION",
+          "scope": "原著で確認できた2020-05-25解除後2020-06-12（18日後）単一調査時点の予防行動の残存のみ。感染/死亡アウトカム・全国47県の政策別持続・消失までの時間は未取得。",
+          "reason": "保存原著に解除後の行動効果・政策実施タイミング差を観察した調査時点はあるが、効果が何日後に消失したかという寿命推定値/消失閾値やその不確実性は示されていない。",
+          "study_scope_gap": "解除後効果の寿命（消失までの日数）の実測推定、継続全期間観測、地域別/アウトカム別効果、対照群・交絡の限界は未解消。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
@@ -20683,7 +20688,17 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 3,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "research_scope_gap": "解除後効果の寿命（消失までの日数）の実測推定、継続全期間観測、地域別/アウトカム別効果、対照群・交絡の限界は未解消。",
+        "source_versions": [
+          {
+            "format": "NLM BioC XML",
+            "path": "data/raw/research/p03-9/PMC8801907_preventive_behaviors_post_lifting_original_bioc.xml",
+            "sha256": "770a627464fa25df4f0e60bd3875f7b652a4a9867bace64aa7b6c51b37f62de6",
+            "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC8801907/unicode",
+            "first_acquired_jst": "2026-12-15T10:37:44.006580+09:00"
+          }
+        ]
       }
     },
     {
@@ -23625,7 +23640,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 94,
+    "reviewed_source_PASS_count": 95,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -23635,7 +23650,7 @@
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
     "latest_review_at_jst": "2026-12-15T10:38:04.652+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 15,
+    "reviewed_source_HOLD_count": 14,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23650,7 +23665,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_H03_16_KYONO2026_KOBE_BOUNDED_SOURCE_S_PASS_20261215.json",
+    "latest_decision_audit": "data/audits/CHATGPT_P03_9_18_DAY_POST_LIFT_BOUNDED_S_PASS_20261215.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -23677,18 +23692,19 @@
       "B02-6",
       "X01-1",
       "B03-10",
-      "H03-16"
+      "H03-16",
+      "P03-9"
     ],
-    "latest_decision_type": "H03_16_KOBE_NEURODEVELOPMENT_63703_BOUNDED_SOURCE_PASS",
+    "latest_decision_type": "P03_9_POST_LIFT_2020_06_12_RETAINED_BEHAVIOR_BOUNDED_SOURCE_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-15T10:38:04.652+09:00",
+      "at_jst": "2026-12-15T10:40:10.050+09:00",
       "items": [
-        "H03-16"
+        "P03-9"
       ],
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_H03_16_KYONO2026_KOBE_BOUNDED_SOURCE_S_PASS_20261215.json",
-      "s_pass": 94,
-      "s_hold": 15
+      "audit": "data/audits/CHATGPT_P03_9_18_DAY_POST_LIFT_BOUNDED_S_PASS_20261215.json",
+      "s_pass": 95,
+      "s_hold": 14
     },
     "latest_bounded_source_acceptance": {
       "item": "C02-15",
@@ -23699,10 +23715,17 @@
       "legacy_unchanged": true
     },
     "source_status_counts": {
-      "PASS": 94,
-      "HOLD": 15
+      "PASS": 95,
+      "HOLD": 14
     },
-    "codex_20261215_latest_batch": "data/audits/CODEX_QA_20261215_BATCH.json"
+    "codex_20261215_latest_batch": "data/audits/CODEX_QA_20261215_BATCH.json",
+    "last_bounded_source_acceptance": {
+      "item": "P03-9",
+      "path": "data/audits/CHATGPT_P03_9_18_DAY_POST_LIFT_BOUNDED_S_PASS_20261215.json",
+      "scope": "2020 May25 state-of-emergency lift; June12 fifth-wave published significant retained behavior and early-vs-late declaration effect, not true time to effect disappearance",
+      "count_after": 95,
+      "legacy_unchanged": true
+    }
   },
   "b03_10_20261215_bounded_evidence": {
     "at_jst": "2026-12-15T10:34:28.665+09:00",
