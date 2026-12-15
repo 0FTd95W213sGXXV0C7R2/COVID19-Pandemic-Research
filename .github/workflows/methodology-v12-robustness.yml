@@ -1,0 +1,62 @@
+name: Exploratory robustness and seasonality checks
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - scripts/methodology_v12_robustness.py
+      - data/analysis_confirmed/observations.csv
+      - data/analysis_results/methodology_v12_confirmed/figure_screen.csv
+      - .github/workflows/methodology-v12-robustness.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: methodology-v12-robustness-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            scripts
+            data/analysis_confirmed
+            data/analysis_results
+            .github/workflows
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26' 'pandas>=2.2' 'statsmodels>=0.14'
+      - run: python scripts/methodology_v12_robustness.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exploratory-seasonality-robustness
+          path: data/analysis_results/methodology_v12_robustness/
+      - name: Persist source-verified sensitivity results
+        run: |
+          set -euo pipefail
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          tmp=$(mktemp -d)
+          tar -cf "$tmp/results.tar" data/analysis_results/methodology_v12_robustness
+          sha256sum data/analysis_confirmed/observations.csv data/analysis_results/methodology_v12_confirmed/figure_screen.csv > "$tmp/input.sha256"
+          for attempt in 1 2 3 4 5; do
+            git fetch --no-tags origin research/acquisition-qa-r142
+            git reset --hard FETCH_HEAD
+            sha256sum -c "$tmp/input.sha256"
+            tar -xf "$tmp/results.tar"
+            git add data/analysis_results/methodology_v12_robustness/
+            if git diff --cached --quiet; then
+              echo "Results already current"
+              exit 0
+            fi
+            git commit -m "Save exploratory seasonality sensitivity results [skip ci]"
+            if git push origin HEAD:research/acquisition-qa-r142; then
+              echo "Sensitivity results saved"
+              exit 0
+            fi
+          done
+          exit 1
