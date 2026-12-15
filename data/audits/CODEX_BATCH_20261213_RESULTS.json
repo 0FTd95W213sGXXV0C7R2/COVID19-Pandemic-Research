@@ -12129,5 +12129,135 @@
     "ATTEMPTED_HOLD": 4,
     "BLOCKED": 0,
     "NOT_RUN": 45
+  },
+  "followup_20261215": {
+    "recorded_at_jst": "2026-12-15T10:09:56.547080+09:00",
+    "canonical_commit": "3e7e35c0d853f54338e537f754fb8ed37aa8c2b4",
+    "canonical_adoption_ledger": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+    "assigned_item_source_status": {
+      "P01-6": "PASS",
+      "P01-7": "PASS",
+      "P01-10": "PASS",
+      "P01-20": "PASS",
+      "P01-22": "PASS",
+      "P01-23": "PASS",
+      "P02-1": "PASS",
+      "E00-4": "PASS",
+      "E00-7": "PASS",
+      "E00-8": "PASS",
+      "E00-12": "PASS",
+      "E00-13": "PASS",
+      "A01-1": "PASS",
+      "A02-1": "PASS",
+      "A03-4": "PASS",
+      "A03-6": "PASS",
+      "A04-1": "PASS",
+      "A04-3": "PASS",
+      "A05-2": "PASS",
+      "A05-13": "HOLD",
+      "H01-2": "PASS",
+      "H01-12": "PASS",
+      "H02-11": "PASS",
+      "H03-1": "PASS",
+      "H03-7": "PASS",
+      "H04-5": "PASS",
+      "H04-9": "PASS",
+      "H05-5": "PASS",
+      "H05-6": "PASS",
+      "B01-5": "PASS",
+      "C01-1": "PASS",
+      "C01-9": "PASS",
+      "C01-12": "PASS",
+      "C01-16": "PASS",
+      "C02-4": "PASS",
+      "C02-6": "PASS",
+      "C02-15": "PASS",
+      "C03-1": "PASS",
+      "C03-6": "PASS",
+      "C04-1": "PASS",
+      "C04-9": "PASS",
+      "C07-9": "PASS",
+      "P01-18": "PASS",
+      "NEW-SUPPLY-01": "PASS",
+      "X01-1": "PASS",
+      "X01-3": "PASS",
+      "X01-4": "PASS",
+      "X01-19": "PASS",
+      "X01-20": "PASS"
+    },
+    "assigned_counts": {
+      "inherited_source_pass": 48,
+      "new_attempted_hold": 1,
+      "new_source_pass": 0
+    },
+    "new_assigned_comparison": {
+      "id": "A05-13",
+      "status": "ATTEMPTED_HOLD",
+      "method": "UTF-8-SIG csv.reader row 21 and openpyxl data_only row 7; exact SHA-256 against saved Git blobs",
+      "official_urls": [
+        "https://www.mhlw.go.jp/content/001234488.csv",
+        "https://www.mhlw.go.jp/content/001238244.xlsx"
+      ],
+      "originals": [
+        {
+          "path": "data/raw/mhlw/gmis_all_snapshots/2024-03-06_001234488.csv",
+          "sha256": "25d66056467db06fbedc0eecfc8a443ac82e99ce6adcf2fc3109d1b07f985465",
+          "coordinates": "logical row 21 (A:L)",
+          "headers": [
+            "都道府県番号",
+            "都道府県",
+            "二次医療圏番号",
+            "二次医療圏名",
+            "医療機関コード",
+            "医療機関名",
+            "報告状況",
+            "実績日",
+            "確保病床数",
+            "即応病床数",
+            "入院中",
+            "備考（入院中患者数）"
+          ]
+        },
+        {
+          "path": "data/raw/mhlw/weekly_inpatient_survey/2024-03-27_unknown_unknown_001238244.xlsx",
+          "sha256": "e060effe433db80cfd1d6ff3bf3910f1275fc5860fd4cebd93b9ec5f72abf9af",
+          "sheet": "公表資料",
+          "headers": {
+            "F7": "即応病床数\n(注２)",
+            "G7": "確保病床数\n（注３）",
+            "L7": "即応病床数\n(注２)",
+            "M7": "確保病床数\n（注３）",
+            "R7": "即応病床数\n(注２)",
+            "S7": "確保病床数\n（注３）"
+          }
+        }
+      ],
+      "observed_scope": "2024-03-06 facility-level beds and admitted patients; 2024-03-27 prefectural ready/secured beds.",
+      "missing": "No same-day same-facility staff headcount or person-hours coordinate in the fixed comparison originals.",
+      "prior_independent_bed_check": "data/audits/CODEX_A05_13_OPENPYXL_ALL_282_CELL_QA_20261215.json",
+      "conditions": {
+        "1": "HOLD: staffing columns absent",
+        "2": "HOLD: staffing scope absent",
+        "3": "HOLD: dates and geographic grains differ",
+        "4": "PASS for fixed public bed originals",
+        "5": "HOLD: file-level acquisition time unconfirmed for March 27",
+        "6": "PASS: canonical fixed original paths",
+        "7": "PASS for saved bed original; no staffing original to read back"
+      },
+      "resume": "Only assess a directly matching official facility/date source for staff headcounts and person-hours if located."
+    },
+    "addendum": {
+      "audit": "data/audits/CODEX_BATCH_20261215_ADDENDUM_ORIGINAL_QA.json",
+      "new_bounded_source_pass": [
+        "P03-4",
+        "A03-14"
+      ],
+      "blocked": [
+        "P03-3"
+      ],
+      "full_item_upgrades": 0
+    },
+    "notes": "Original batch execution statuses and counts retained as historical evidence. Inherited decisions are not new execution.",
+    "analysis": "NOT_AUTHORIZED"
   }
 }
