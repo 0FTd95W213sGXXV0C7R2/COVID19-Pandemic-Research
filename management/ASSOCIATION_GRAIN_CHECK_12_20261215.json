@@ -1,0 +1,279 @@
+{
+  "recorded_at_jst": "2026-12-15T16:19:51.974+09:00",
+  "source": "management/ASSOCIATION_SCOPE_SCREEN_93_20261215.json",
+  "counts": {
+    "PAIR_QA_REQUIRED": 12,
+    "PUBLISHED_REVIEW": 9,
+    "DESCRIPTIVE_ONLY": 41,
+    "SCOPE_HOLD": 23,
+    "SUPPLEMENTARY": 8
+  },
+  "unique_pairs": 93,
+  "status": "粒度確認のみ。I判定・分析承認・推定なし。109項目維持",
+  "files": {
+    "E00-8": {
+      "path": "MASTER_01_Epidemiology/data/04_Deaths/national_deaths_daily_20200509_20230508_with_7dMA.csv",
+      "sha": "a31c0efe8a37bd990401592e620b25befe505eed"
+    },
+    "H01-1": {
+      "path": "data/curated/public_source_transcriptions/h01_mhlw_eStat_table5_4_2017_2024_monthly_final_96_cells_transcribed_20261203.csv",
+      "sha": "852099e8adb6e7cd2d481f614f252d74e12086e1"
+    },
+    "E00-1": {
+      "path": "MASTER_01_Epidemiology/data/01_New_cases/national_new_cases_daily_20200116_20230508.csv",
+      "sha": "013a4d25a456eacac3a26e0058c3780135bb3ef1"
+    },
+    "sales": {
+      "path": "data/processed/C04_9_RESTAURANT_ADJUSTED_R172.csv",
+      "sha": "4430274ef7d06ea97c9285bdf028d825978bfb84"
+    },
+    "P01-2": {
+      "path": "data/policy/verified/oxcgrt_jpn_compact_national_v1.csv",
+      "sha": "2d73e4610c9e1533ad95dfeedbe3265b0df312da"
+    },
+    "E00-7": {
+      "path": "MASTER_01_Epidemiology/data/03_Severe_cases/national_severe_cases_daily_20200509_20230508_with_7dMA.csv",
+      "sha": "6e1edb7ccce08c44639de27d338383754e6ad465"
+    }
+  },
+  "references": [
+    "data/audits/DOT-AUD-20261215-197_A01_1_OSAKA_EXPOSURE_WEEK_GUARD.json",
+    "data/audits/CHATGPT_P02_1_FIGSHARE_V2_8225_ORIGINAL_SHA_BOUNDED_S_PASS_20261215.json",
+    "data/audits/CHATGPT_E00_7_NATIONAL_1095_GITHUB_ORIGINAL_REHASH_QAV2_20261214.json",
+    "data/audits/R296_A02_1_150_NONOVERLAP_INTEGRATION_AUDIT_20261211.json",
+    "data/audits/CHATGPT_C04_9_ADJUSTED_MONTHLY_165_BOUND_S_PASS_20261214.json"
+  ],
+  "key": "auditは行数、重複キー数、非数値又は空欄数、負値日先頭10件、負値数。resは陽性・重症・死亡の順で[遅れ週,政策週初日最小,最大,完全週数]、末尾2件は全死因・飲食売上の[初月,末月,完全月数]。各ラグ別最大範囲。比較時は同週の政策週に固定する案。結果は政策終了後も観測可。",
+  "audit": {
+    "E00-8": [
+      1095,
+      0,
+      1,
+      [],
+      0
+    ],
+    "H01-1": [
+      96,
+      0,
+      0,
+      [],
+      0
+    ],
+    "E00-1": [
+      1209,
+      0,
+      0,
+      [],
+      0
+    ],
+    "sales": [
+      165,
+      0,
+      0,
+      [],
+      0
+    ],
+    "P01-2": [
+      1096,
+      0,
+      0,
+      [],
+      0
+    ],
+    "E00-7": [
+      1095,
+      0,
+      0,
+      [],
+      0
+    ]
+  },
+  "res": [
+    [
+      [
+        0,
+        "2020-01-20",
+        "2022-12-19",
+        153
+      ],
+      [
+        1,
+        "2020-01-13",
+        "2022-12-19",
+        154
+      ],
+      [
+        2,
+        "2020-01-06",
+        "2022-12-19",
+        155
+      ],
+      [
+        3,
+        "2020-01-06",
+        "2022-12-19",
+        155
+      ]
+    ],
+    [
+      [
+        0,
+        "2020-05-11",
+        "2022-12-19",
+        137
+      ],
+      [
+        1,
+        "2020-05-04",
+        "2022-12-19",
+        138
+      ],
+      [
+        2,
+        "2020-04-27",
+        "2022-12-19",
+        139
+      ],
+      [
+        3,
+        "2020-04-20",
+        "2022-12-19",
+        140
+      ]
+    ],
+    [
+      [
+        0,
+        "2020-05-11",
+        "2022-12-19",
+        137
+      ],
+      [
+        2,
+        "2020-04-27",
+        "2022-12-19",
+        139
+      ],
+      [
+        3,
+        "2020-04-20",
+        "2022-12-19",
+        140
+      ],
+      [
+        4,
+        "2020-04-13",
+        "2022-12-19",
+        141
+      ]
+    ],
+    [
+      "2020-01-01",
+      "2022-12-01",
+      36
+    ],
+    [
+      "2020-02-01",
+      "2023-04-01",
+      39
+    ]
+  ],
+  "pairs": [
+    {
+      "pair": "P-E",
+      "x": "P01-2",
+      "y": "E00-1",
+      "note": "同週・1～3週後を事前固定候補。週差分も比較。",
+      "level": "CSV_KEYS_CHECKED",
+      "design": "全国・月曜始まり。政策日平均と新規陽性報告週計。153週"
+    },
+    {
+      "pair": "P-E",
+      "x": "P01-2",
+      "y": "E00-7",
+      "note": "同週・1～3週後。週合計にしない。",
+      "level": "CSV_KEYS_CHECKED",
+      "design": "全国・政策日平均と重症者の日次在庫の週平均。137週。合計禁止"
+    },
+    {
+      "pair": "P-E",
+      "x": "P01-2",
+      "y": "E00-8",
+      "note": "同週・2～4週後。負の訂正値は原典確認。",
+      "level": "CSV_KEYS_CHECKED",
+      "design": "全国・政策日平均と死亡報告増分週計。137週。初日欠測を除外、死亡日とは異なる"
+    },
+    {
+      "pair": "P-E",
+      "x": "P01-2",
+      "y": "H01-1",
+      "note": "2017～2019年同月平均を基準に候補化。",
+      "level": "CSV_KEYS_CHECKED",
+      "design": "全国・政策月平均と全死因死亡月計。36か月。2017～19年同月基準は別枠"
+    },
+    {
+      "pair": "P-S",
+      "x": "P01-6",
+      "y": "P02-1",
+      "note": "県ごと実施/非実施の平均差。地域をプールしない。",
+      "level": "JOIN_PENDING",
+      "design": "県日。Figshare v2 stayhomeは2020-01-06～06-28、47県×175日。初回宣言限定。解除決定日と適用終了日、指標欠測を確認"
+    },
+    {
+      "pair": "P-E",
+      "x": "P01-6",
+      "y": "A01-1",
+      "note": "消防本部と県の範囲一致が必要。",
+      "level": "JOIN_PENDING",
+      "design": "消防本部週。管轄と宣言対象を突合し週内適用日数を付与。対象本部の変化を確認"
+    },
+    {
+      "pair": "P-E",
+      "x": "P01-6",
+      "y": "A02-1",
+      "note": "全国宣言0/1への単純変換禁止。",
+      "level": "JOIN_PENDING",
+      "design": "全国月。外来延数。2020～21年24か月候補。対象人口×適用日数の合計を全国人口×月日数で割る案。適用外の月は全地域の記録完備後にゼロ化"
+    },
+    {
+      "pair": "P-E",
+      "x": "P01-6",
+      "y": "A02-2",
+      "note": "全国宣言0/1への単純変換禁止。",
+      "level": "JOIN_PENDING",
+      "design": "全国月。全疾患新入院総数。外来と同じ人口日割合案。年計除外。2020～21年24か月候補"
+    },
+    {
+      "pair": "P-E",
+      "x": "P01-7",
+      "y": "A01-1",
+      "note": "市町村対象と消防本部管轄を確認。",
+      "level": "JOIN_PENDING",
+      "design": "消防本部週。市町村別に照合。2021-04-19週大阪市は重点6日＋宣言1日。混在週を区別"
+    },
+    {
+      "pair": "E-S",
+      "x": "E00-1",
+      "y": "P02-1",
+      "note": "都道府県別陽性者原本列と人流の共通日・地域を確認",
+      "level": "JOIN_PENDING",
+      "design": "県日。全国陽性数の県別複製禁止。県別報告日とstayhomeを照合。最大2020-01-16～06-28の165日×47県"
+    },
+    {
+      "pair": "E-S",
+      "x": "E00-1",
+      "y": "C04-9",
+      "note": "全国月次、76店標本の定義と単位を確認",
+      "level": "CSV_KEYS_CHECKED",
+      "design": "全国月。陽性報告月計と遡及調整済み売上（百万円）39か月。76飲食店は分類表示。76店舗とは扱わない"
+    },
+    {
+      "pair": "E-S",
+      "x": "A01-1",
+      "y": "P02-1",
+      "note": "消防管轄と県別人流の対応未確認",
+      "level": "JOIN_PENDING",
+      "design": "消防本部週と県別stayhome週平均。2020-03-30～06-28最大13週。県全域の代表性未確認。記述優先"
+    }
+  ]
+}
