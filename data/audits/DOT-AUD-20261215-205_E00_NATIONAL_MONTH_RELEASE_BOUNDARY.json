@@ -1,0 +1,89 @@
+{
+  "audit_id": "DOT-AUD-20261215-205",
+  "recorded_at_jst": "2026-12-15T19:01:26.540+09:00",
+  "source_head": "43349781cc627f1b4afd78c5bf79c8f83ba07cec",
+  "head_before_write": "be40be1034bd7da17bf5ea93b2f64f52c73b9230",
+  "inputs": [
+    {
+      "path": "data/analysis_ready/CROSS_DOMAIN_NATIONAL_MONTH_MASTER_CANDIDATE_20261215.csv",
+      "blob": "89fc6bca2da6dc3499756212fa210ddcbf7b189d"
+    },
+    {
+      "path": "data/analysis_ready/P_C02_LABOUR_FORCE_MONTH_JOIN_CANDIDATE_20261215.csv",
+      "blob": "9611607368df668d3096beb8cc4f91904381f01a"
+    },
+    {
+      "path": "data/analysis_ready/P_C02_REAL_WAGE_MONTH_JOIN_CANDIDATE_20261215.csv",
+      "blob": "8490c63ad10003b8960e00f5126e38053a22407a"
+    },
+    {
+      "path": "data/analysis_ready/P_E00_REPORTED_CASES_MONTH_JOIN_CANDIDATE_20261215.csv",
+      "blob": "fe1f0d9753a4d2d2699ffa2cc39e040e39a5b5ca"
+    },
+    {
+      "path": "data/analysis_ready/P_H02_SUICIDE_MONTH_JOIN_CANDIDATE_20261215.csv",
+      "blob": "d37399f0915dfed58d2fa4f021478fd9ce536678"
+    },
+    {
+      "path": "data/raw/research/r143/E00-1.csv",
+      "blob": "0c5cc6b9c407230a5a2530bb784ddaaeda8e3de6"
+    }
+  ],
+  "method": "36暦月の全国候補全数を4中間表と照合。保存済み日次ALLから月ごとの観測日数と合計を再計算。厚労省の公表方式変更通知と資料の注記を直接比較。日次原値の別版照合ではない。",
+  "cover": {
+    "population": 36,
+    "checked": 36,
+    "ratio": 1,
+    "mechanical_matches": 36,
+    "mechanical_mismatches": 0,
+    "not_assessed": 0,
+    "unique_cumulative_month_keys": 36,
+    "new_original_daily_values_verified": 0,
+    "interpretation_defect_count": 1,
+    "boundary_month_count": 1
+  },
+  "master_months": 36,
+  "unique_months": 36,
+  "matches": 36,
+  "errors": [],
+  "days": 1081,
+  "partial": [
+    [
+      "2020-01",
+      31,
+      16,
+      14
+    ]
+  ],
+  "boundary": {
+    "total": 2322966,
+    "sep26": 43682,
+    "sep27": 41611,
+    "csv_before_sep26": 2109229,
+    "csv_from_sep26": 213737,
+    "csv_through_sep26": 2152911,
+    "csv_from_sep27": 170055,
+    "master_has_split": false
+  },
+  "official_evidence": [
+    {
+      "url": "https://www.mhlw.go.jp/content/000994436.pdf#page=8",
+      "location": "(3)公表の方法",
+      "finding": "HER-SYS総数報告運用は9/26開始、厚労省HPの公表方法は9/27から変更。前日24時時点を集計。"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/10900000/001000566.pdf#page=6",
+      "location": "直近の感染状況等（1）注記",
+      "finding": "9/26まで自治体発表（再陽性例含む）、以降HER-SYS集計。"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/covid-19/open-data.html",
+      "location": "使用CSVの公式掲載ページ。注記は表ごとの適用範囲に留意。",
+      "finding": "公開データは報告軸。入院等の別系列の9/27ゼロ・日付差注記は新規陽性者CSVへ流用禁止。"
+    }
+  ],
+  "issue": "月次親CSVの9/26は新制度側に含まれるが、公式の公表日方式は9/27切替。統合CSVでは両部分の列と定義境界が落ち、月全体が同一定義に見える。再計算値は保存CSV日付の感度のみで、報告日と発生日の同一視や原値の差替えを認めない。",
+  "status": "TESTING",
+  "guard": "2022-09は方式混在月として均質な系列の解析から除外。2020-01も15日欠測のため完全月に含めない。2020-05公表資料の出典変更も別境界の可能性があり、この監査では保存CSVへの正確な適用日を確認していない。全行HOLD、採用・分析不変更。",
+  "next": "統合担当が境界・日付定義・欠測フラグを公開列か同時に読む来歴へ反映。9/26・27発表版の日付・対象・改訂差を原表と一致確認してから用途別評価。"
+}
