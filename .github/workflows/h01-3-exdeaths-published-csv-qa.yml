@@ -48,7 +48,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/audits/CHATGPT_H01_3_EXDEATHS_3_PUBLISHED_ORIGINALS_20261215.json
-          if [ -d data/raw/research/h01-3-exdeaths-dashboard ]; then git add data/raw/research/h01-3-exdeaths-dashboard; fi
+          if [ -d data/raw/research/h01-3-exdeaths-dashboard ]; then git add -f data/raw/research/h01-3-exdeaths-dashboard/Observed.csv data/raw/research/h01-3-exdeaths-dashboard/Estimates.csv data/raw/research/h01-3-exdeaths-dashboard/Estimates_weighted.csv; fi
           git commit -m "audit(H01-3): source archive published Farrington CSVs"
           for i in 1 2 3 4 5; do git pull --rebase origin research/acquisition-qa-r142 && git push origin HEAD:research/acquisition-qa-r142 && exit 0; sleep 2; done
           exit 1
