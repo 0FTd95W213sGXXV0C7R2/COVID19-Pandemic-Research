@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-15T11:45:06+09:00",
+  "recorded_at_jst": "2026-12-15T21:51:35.044+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -9096,10 +9096,10 @@
         "https://www.who.int/data/global-health-estimates/"
       ],
       "current_official_probes": [],
-      "remaining": "R536: candidate-to-stored-WHO-API 660 rows / 8,580 numeric values checked exactly. Still HOLD: 2026 publisher workbook direct cell comparison (especially 2019 COVID-19 YLD), Japan/age/cause mapping, uncertainty interval level and WHO method interpretation, full required-scope equivalence.",
+      "remaining": "限定採用範囲外の2019年の意味・区間・他疾患・率および政策結合は未認定。",
       "owner": "Codex取得・QA候補",
-      "adoption_candidate": "ON_HOLD",
-      "formal_adoption": "NOT_ADOPTED",
+      "adoption_candidate": "ADOPTED_LIMITED",
+      "formal_adoption": "ADOPTED_LIMITED",
       "analysis_permission": false,
       "reused_scope_check": "2019–2023 WHO GHEの保存証拠を継承。",
       "scope_granularity_review": {
@@ -9182,12 +9182,12 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-15T00:53:18.307079+09:00",
+        "reviewed_at_jst": "2026-12-15T21:51:35.044+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
           "status": "PASS",
-          "scope": "WHO 2019年日本、疾患コード395のYLD・YLL・DALY掲載点推計、8年齢表×3性区分×3指標。",
-          "reason": "2019年の推計の意味、区間、他年・他疾患は認定範囲外。",
+          "scope": "WHO 2019年日本、疾患コード395のYLD・YLL・DALY掲載点推計、8年齢表×3性区分×3指標。 2020–2023年日本COVID-19点推計288件（8年齢区分×3性×3指標×4年）を追加。",
+          "reason": "2019年原典72座標および2020–2023年288座標照合済み。後者12原本の取得時SHA256・容量一致。2019年の分析適格性と区間等は対象外。",
           "evidence_refs": [
             "data/audits/CODEX_QA_20261215_H01-12_SOURCE.json",
             "data/raw/research/original-acquisition-20261213/H01-12-WHO-yll-2019.xlsx",
@@ -9199,7 +9199,9 @@
             "data/curated/H01_WHO_GHE_JPN_2019_2023_660.csv",
             "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
             "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
-            "data/audits/CHATGPT_H01_12_2019_COVID_YLD_AGE_SEX_PRIMARY_API_STRUCTURE_20261214.json"
+            "data/audits/CHATGPT_H01_12_2019_COVID_YLD_AGE_SEX_PRIMARY_API_STRUCTURE_20261214.json",
+            "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/f36bc53899e653f9ffbca3bafb65db0ffc902d15/data/audits/CHATGPT_H01_12_FORMAL_LIMITED_ADOPTION_20261215.json",
+            "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/39be4923d8be9fa22a231495114d76dc042694dc/data/audits/CHATGPT_H01_12_CANDIDATE_FINAL_QA_20261215.json"
           ]
         },
         "coverage": {
@@ -9224,6 +9226,19 @@
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 5,
         "evidence_paths_verified": true
+      },
+      "limited_adoption": {
+        "approved": true,
+        "recorded_at_jst": "2026-12-15T21:51:35.044+09:00",
+        "rows": 288,
+        "years": [
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "csv": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/8dd6bacec23783c29d20e79963a433b4720b8c36/data/analysis_items/H01_12_WHO_2020_2023_POINT_ESTIMATES_CANDIDATE.csv",
+        "analysis_scope": "descriptive only; integration and policy analysis remain gated"
       }
     },
     {
@@ -23407,7 +23422,8 @@
   "priority_five_latest_evidence": "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
   "formal_adoption_counts": {
     "ADOPTED": 20,
-    "NOT_ADOPTED": 89
+    "NOT_ADOPTED": 88,
+    "ADOPTED_LIMITED": 1
   },
   "integration": {
     "recorded_at_jst": "2026-12-13T00:16:34.505+09:00",
