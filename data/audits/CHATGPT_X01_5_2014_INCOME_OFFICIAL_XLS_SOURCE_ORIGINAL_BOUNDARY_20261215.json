@@ -1,0 +1,75 @@
+{
+  "id": "CHATGPT_X01_5_2014_INCOME_OFFICIAL_XLS_SOURCE_ORIGINAL_BOUNDARY_20261215",
+  "recorded_at_jst": "2026-12-15T09:49:04+09:00",
+  "item": "X01-5",
+  "source": {
+    "agency": "Statistics Bureau of Japan",
+    "survey": "2014 National Survey of Family Income and Expenditure, two-or-more-person households, Regional Table 24",
+    "catalog_resource_id": "000007540816",
+    "catalog_db_stats_id": "0003121770",
+    "official_xls_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031346300&fileKind=0",
+    "source_original_sha256": "afe747151adaffbf9071ab3475f17b0814765f72eb0ed64eb979c7257a73f5ae",
+    "provenance_sha256": "2cbba13f0a4ea07bedcc6980b4ce831d5bf8d36580c10a8357b4aaab50ccf377",
+    "original_bytes": 109568,
+    "original_retrieved_jst": "2026-12-15T09:41:44.193+09:00",
+    "git_original": "data/raw/research/x01_5_2014_household_income/estat_2014_national_survey_family_income_rb02401.xls",
+    "git_blob_sha": "dce401e8abdc296dd357ef16a2459074c8094a0e",
+    "git_commit": "edb21276c68a55dd00bc3ab05327219fae9f12f0",
+    "git_base64_readback_confirmed": true,
+    "owner_original_and_provenance_readback_verified": true,
+    "original_publication_as_of": "2015-12-22 according to e-Stat metadata, verify historical source catalog separately",
+    "current_source_revision": "UNKNOWN"
+  },
+  "parse": {
+    "format": "XLS",
+    "engine": "JPSRE v20 BIFF_WASM",
+    "parsed_sha256": "16e61c129b3856eb8c43264e6a87a620bc7d1c97ea1929fe66daed21aca6c2bc",
+    "sheet": "B02401",
+    "cell_count": 10228,
+    "verified_national_cell": {
+      "row": 35,
+      "column": 19,
+      "display": "S35",
+      "observed": 6394,
+      "unit": "千円",
+      "category": "二人以上の世帯／全国／年収"
+    },
+    "matched_existing_api": {
+      "stats_id": "0003121770",
+      "area": "00000",
+      "income_value": "6394",
+      "unit": "千円",
+      "match": true
+    }
+  },
+  "source_scope": {
+    "finding": "The downloaded national XLS sheet is a nationwide table with household-attribute columns; 47 prefecture values are NOT rows in this XLS and cannot be verified from this original.",
+    "regional_raw_candidate": "e-Stat 2014 region-specific Table24 XLS files; official catalog has prefecture-level resources (e.g. Hokkaido statInfId=000031345412)",
+    "prefecture_independent_cells_verified": 0,
+    "previous_api_income_prefectures": 47,
+    "national_raw_cell_verified": 1,
+    "price_parity_original": "data/raw/research/x01_5_2014_price_parity/estat_2014_retail_price_structural_regional_index_a0010.xls",
+    "source_model_not_reproduced": true
+  },
+  "tools": {
+    "jpsre_first_parse_error": "transient internal error",
+    "jpsre_subsequent_parse": "PASS",
+    "jpsre_original_download_repeated": false,
+    "third_party_scrape": "NOT_EXECUTED_CREDITS_EXHAUSTED",
+    "github_owner_original_readback": "PASS"
+  },
+  "qa": {
+    "source_item": "HOLD",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "s_pass_total": 92,
+    "s_hold_total": 17,
+    "upgrades": 0
+  },
+  "next": [
+    "Locate JAMA original supplementary eTables in an authorized source; publisher supplemental availability not yet verified",
+    "For income original independent checks use individual prefecture Table24 XLS files; do not claim one national XLS contains 47 regional cells",
+    "Verify income exact household frame, year and price-parity column against original author methods before new derived income values"
+  ]
+}
