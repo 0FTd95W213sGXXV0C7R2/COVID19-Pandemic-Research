@@ -1,0 +1,188 @@
+{
+  "id": "CHATGPT_P03_9_MHLW_EXISTING_1209_DAY_REP_DATE_WINDOW_AUDIT_20261215",
+  "recorded_at_jst": "2026-12-15T01:17:57.960+09:00",
+  "scope": "P03-9",
+  "source": {
+    "original_publisher": "Ministry of Health, Labour and Welfare Japan",
+    "open_data_landing_page": "https://www.mhlw.go.jp/stf/covid-19/open-data.html",
+    "download_url": "https://covid19.mhlw.go.jp/public/opendata/newly_confirmed_cases_daily.csv",
+    "existing_derived_repo_path": "MASTER_01_Epidemiology/data/01_New_cases/national_new_cases_daily_20200116_20230508.csv",
+    "existing_repo_blob_sha": "013a4d25a456eacac3a26e0058c3780135bb3ef1",
+    "source_readme_path": "MASTER_01_Epidemiology/data/01_New_cases/README.md",
+    "source_readme_sha": "27de37cb78583b55186f9ac357c2c7aed88ffac0",
+    "source_original_sha256_as_recorded_in_existing_README": "6493df56c3b46ee15bae36e69de1c176562e8535efd95b0aa15452d61e6ad9d7",
+    "derived_csv_sha256_as_recorded_in_existing_README": "9de93d5f404f83095df9d1b3375706a458b58aeb861a423baf343ce298067222",
+    "existing_raw_acquisition": "GitHub Actions artifact mhlw-m1-acquisition-audit-44047413844 at 2026-11-17 17:31:19 JST (README provenance, not independently rechecked against raw this run)",
+    "full_repo_derived_csv_read_back": true,
+    "direct_original_reacquired_this_run": false,
+    "independent_original_sha256_this_run": false
+  },
+  "policy": {
+    "nationwide_event": "2020-05-25",
+    "primary_official_policy_document": "https://japan.kantei.go.jp/ongoingtopics/_00027.html",
+    "staggered_prior_lifts": [
+      "2020-05-14",
+      "2020-05-21"
+    ],
+    "date_note": "Multiple other prefectures were already released on May 14/21; all-Japan single event pre/post is exposure mixture."
+  },
+  "dataset": {
+    "time_axis": "REPORT_DATE",
+    "not_time_axis": "INFECTION_OR_ONSET_DATE",
+    "reported_metric": "National new positive cases (MHLW ALL column), including possible re-positive and retrospective corrections",
+    "first": "2020-01-16",
+    "last": "2023-05-08",
+    "days": 1209,
+    "unique_dates": 1209,
+    "missing_date_count": 0,
+    "missing_dates": [],
+    "duplicate_date_count": 0,
+    "invalid_or_negative_values": 0,
+    "day_of_event_count": 20,
+    "window_definitions": "Exclude event day. Pre: N days immediately before May 25 inclusive of May 25-N through May 24; post: May 26 through May 25+N.",
+    "windows": [
+      {
+        "window_days": 7,
+        "pre": {
+          "start": "2020-05-18",
+          "end": "2020-05-24",
+          "n": 7,
+          "sum": 224,
+          "mean": 32
+        },
+        "post": {
+          "start": "2020-05-26",
+          "end": "2020-06-01",
+          "n": 7,
+          "sum": 290,
+          "mean": 41.42857142857143
+        },
+        "mean_change": 9.428571428571429,
+        "mean_ratio": 1.2946428571428572,
+        "mean_percent_change": 29.464285714285722
+      },
+      {
+        "window_days": 14,
+        "pre": {
+          "start": "2020-05-11",
+          "end": "2020-05-24",
+          "n": 14,
+          "sum": 632,
+          "mean": 45.142857142857146
+        },
+        "post": {
+          "start": "2020-05-26",
+          "end": "2020-06-08",
+          "n": 14,
+          "sum": 549,
+          "mean": 39.214285714285715
+        },
+        "mean_change": -5.928571428571429,
+        "mean_ratio": 0.8686708860759493,
+        "mean_percent_change": -13.132911392405067
+      },
+      {
+        "window_days": 21,
+        "pre": {
+          "start": "2020-05-04",
+          "end": "2020-05-24",
+          "n": 21,
+          "sum": 1396,
+          "mean": 66.47619047619048
+        },
+        "post": {
+          "start": "2020-05-26",
+          "end": "2020-06-15",
+          "n": 21,
+          "sum": 875,
+          "mean": 41.666666666666664
+        },
+        "mean_change": -24.80952380952381,
+        "mean_ratio": 0.6267908309455588,
+        "mean_percent_change": -37.32091690544412
+      },
+      {
+        "window_days": 28,
+        "pre": {
+          "start": "2020-04-27",
+          "end": "2020-05-24",
+          "n": 28,
+          "sum": 3044,
+          "mean": 108.71428571428571
+        },
+        "post": {
+          "start": "2020-05-26",
+          "end": "2020-06-22",
+          "n": 28,
+          "sum": 1234,
+          "mean": 44.07142857142857
+        },
+        "mean_change": -64.64285714285714,
+        "mean_ratio": 0.40538764783180026,
+        "mean_percent_change": -59.46123521681997
+      }
+    ]
+  },
+  "relevant_information": {
+    "interpretation": "7-day post vs pre average increases, longer 14/21/28-day post vs pre averages decline; window sensitivity itself demonstrates simplistic averages not valid evidence of lasting causal emergency policy effect.",
+    "no_infection_reporting_date_conversion": "Do not infer incubation, reporting-delay or onset distribution without data and protocol.",
+    "known_series_definition_change": "MHLW changed source construction effective 2020-05-08; series 2021 onward involves HER-SYS changes (see README). First 28-day pre-window overlaps 2020-05-08, exposing a measurement break, and 2020-05-14, May 21 staged release.",
+    "limits": [
+      "No untreated comparator or counterfactual",
+      "Temporal confounding, testing availability and reporting delay",
+      "Nationwide exposure heterogeneous due earlier May 14/21 lift",
+      "No causal effect persistence duration estimate",
+      "Existing CSV archived/read back, but original raw current bytes and source/derived SHA not independently recomputed in this run"
+    ]
+  },
+  "jpsre": {
+    "service": "v20",
+    "status": "working",
+    "approved_host": "www.mhlw.go.jp",
+    "original_download_host": "covid19.mhlw.go.jp",
+    "original_download_host_in_approved_sources": false,
+    "owner_index_search": {
+      "sourceUrl": "https://covid19.mhlw.go.jp/public/opendata/newly_confirmed_cases_daily.csv",
+      "scanned": 32,
+      "matches": 0,
+      "scan_complete": false
+    },
+    "eStat_scope_exclusion": {
+      "keyword": "新型コロナウイルス感染症",
+      "surveyYear": "2021",
+      "officialFileCatalogs_scanned": 2,
+      "total_catalogs": 2,
+      "eligible_resources": 35,
+      "returned_resources": 20,
+      "omitted_due_output_budget": 15,
+      "candidate_types": "caregiver/medical workforce impact tables, not prefecture daily onset case counts",
+      "incident_keyword_search": "感染者数",
+      "status": "no_match",
+      "exclusion_scope": "This excludes these e-Stat search queries only, not all possible official sources."
+    },
+    "network_test": {
+      "direct_csv_fetch": "DNS_NAME_RESOLUTION_FAILED via container direct HTTP, and web source fetch inaccessible",
+      "note": "Do not infer publisher has deleted file; source connectivity restrictions only."
+    }
+  },
+  "qa": {
+    "all_s_pass_pre": 82,
+    "p03_s_pass_pre": 0,
+    "formal_adoption": 0,
+    "new_pass": 0,
+    "P03_9": {
+      "S": "HOLD",
+      "C": "HOLD_UNVERIFIED",
+      "I": "NOT_ASSESSED",
+      "A": "NOT_AUTHORIZED"
+    },
+    "descriptive_reanalysis_supported": true,
+    "causal_effect_not_established": true
+  },
+  "next": [
+    "Use saved raw MHLW CSV acquisition artifact from 2026-11-17 to independent original SHA + ALL/47 prefecture check if its bytes remain accessible; do not redownload without need.",
+    "For 2020-May, define staggered treatment by prefecture (May 14/21/25) using retained 47-prefecture MHLW original, exact reporting dates and pre-/post-window coverage; comparison geography and confounders required.",
+    "Compare report-date data with onset-date HER-SYS source only after onset/report lag crosswalk confirmed.",
+    "Avoid inferring policy-effect decay from descriptive national means; require identified counterfactual and uncertainty."
+  ]
+}

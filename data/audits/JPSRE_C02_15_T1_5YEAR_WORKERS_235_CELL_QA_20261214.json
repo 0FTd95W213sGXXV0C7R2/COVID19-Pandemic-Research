@@ -1,0 +1,112 @@
+{
+  "audit_id": "C02-15-JPSRE-T1-5YEAR-INDEPENDENT-CELL-CHECK",
+  "recorded_at_jst": "2026-12-14T18:11:29.229+09:00",
+  "deployment_id": "dpl_39wr7hygda9xDezj6rXUostAvyui",
+  "item_id": "C02-15",
+  "qa_status": "HOLD",
+  "source_register": "data/audits/JPSRE_C02_15_2017_2024_96_MONTH_LOCAL_OFFICIAL_ARCHIVE_20261214.json",
+  "methods": "JPSRE read_official_excel_cells original+parsed SHA, sheet 0, 4 pages offsets 0/200/400/600, 200 limit; identify A8:A63 nonblank prefectures and paired B-row numerical literal class. Separator rows excluded explicitly.",
+  "checked_periods": [
+    {
+      "period": "2019-01",
+      "sheet": "3101T1",
+      "original_sha256": "a0d9c839a814d19dc57c2392b6b2f3725246c0b6838e009b2c39044f260dd7eb",
+      "parsed_sha256": "22d9749aea3d84e2f77d9abe121aedade38ebf54b2a9072f916c2d57f76727fa",
+      "table_title": "事業所規模５人以上、調査産業計",
+      "prefecture_count": 47,
+      "distinct_prefecture_count": 47,
+      "first_prefecture": "北海道",
+      "last_prefecture": "沖縄",
+      "numeric_workers_cells": 47,
+      "non_numeric_workers_cells": 0,
+      "worker_measure": "常用労働者数",
+      "unit": "千人"
+    },
+    {
+      "period": "2020-01",
+      "sheet": "0201T1",
+      "original_sha256": "b957b8e02ae270f1e6dfc0e5d571ecafaf07614a52c44063f5e2d1717003ba15",
+      "parsed_sha256": "eb56df3cef9c27b98b9626c5d035b9ff78c72e9544270fb3abd00df6251e5703",
+      "table_title": "事業所規模５人以上、調査産業計",
+      "prefecture_count": 47,
+      "distinct_prefecture_count": 47,
+      "first_prefecture": "北海道",
+      "last_prefecture": "沖縄",
+      "numeric_workers_cells": 47,
+      "non_numeric_workers_cells": 0,
+      "worker_measure": "常用労働者数",
+      "unit": "千人"
+    },
+    {
+      "period": "2021-01",
+      "sheet": "0301T1",
+      "original_sha256": "217454b64bd93e1c80fd439bf996a53aab3a05f5c01829251bbbddc919079c2b",
+      "parsed_sha256": "846181024cac53fc05167e7167ca3c728babfd0e4170e077bd3c67e8c905888c",
+      "table_title": "事業所規模５人以上、調査産業計",
+      "prefecture_count": 47,
+      "distinct_prefecture_count": 47,
+      "first_prefecture": "北海道",
+      "last_prefecture": "沖縄",
+      "numeric_workers_cells": 47,
+      "non_numeric_workers_cells": 0,
+      "worker_measure": "常用労働者数",
+      "unit": "千人"
+    },
+    {
+      "period": "2022-01",
+      "sheet": "0401T1",
+      "original_sha256": "8557465e2c8ac4daaac3549b95e5ee2e3045c5099e0f0c7b4e4c398f5e5aedb6",
+      "parsed_sha256": "a8afb789cac8931a4bc7ab7fa7549edc3c4494d9eb5a9d14da5919bf7b35a571",
+      "table_title": "事業所規模５人以上、調査産業計",
+      "prefecture_count": 47,
+      "distinct_prefecture_count": 47,
+      "first_prefecture": "北海道",
+      "last_prefecture": "沖縄",
+      "numeric_workers_cells": 47,
+      "non_numeric_workers_cells": 0,
+      "worker_measure": "常用労働者数",
+      "unit": "千人"
+    },
+    {
+      "period": "2023-05",
+      "sheet": "0505T1",
+      "original_sha256": "49dbd8faa6e73f9e6d44d7e0049cf4d5e5f143d18dbca6f0c9a93844a30d89e4",
+      "parsed_sha256": "9253d4269c22c02868383921614c2f6077e655e519fdabe026c980474399785c",
+      "table_title": "事業所規模５人以上、調査産業計",
+      "prefecture_count": 47,
+      "distinct_prefecture_count": 47,
+      "first_prefecture": "北海道",
+      "last_prefecture": "沖縄",
+      "numeric_workers_cells": 47,
+      "non_numeric_workers_cells": 0,
+      "worker_measure": "常用労働者数",
+      "unit": "千人"
+    }
+  ],
+  "totals": {
+    "months": 5,
+    "prefecture_worker_cells_verified": 235,
+    "region_count_per_month": 47,
+    "other_cells_or_tables_not_audited": true
+  },
+  "independently_retested_errors": [
+    {
+      "period": "2017-01",
+      "sha256": "ba0cc16a41da9ca32c6f92d230037f01bb050b03d504a7128d92c6dfda4bf64b",
+      "error": "PARSER_UNAVAILABLE / PARSER_STARTUP_FAILED / LOCAL_LANDLOCK / LAUNCHER_MISSING",
+      "checked_at_jst": "2026-12-14T18:09:53.834+09:00"
+    },
+    {
+      "period": "2024-11",
+      "sha256": "99036d18b2078a992dd3fd3170456b20aa1d312c302a85c72fe9bd6f595008cc",
+      "error": "XLSX_XML_FORBIDDEN / PROCESSING_INSTRUCTION_ARGUMENT / CUSTOM_XML_ITEM",
+      "checked_at_jst": "2026-12-14T18:09:56.203+09:00"
+    }
+  ],
+  "restrictions": [
+    "Scope is only T1 and five sample months, NOT full 96 months or 4 tables.",
+    "47 prefectures are actual named rows; blank separator B13 B19 etc are not missing prefecture values.",
+    "No independence of full official statistical meanings or revised-vintage corrections established.",
+    "QA HOLD remains as authoritative register indicates."
+  ]
+}

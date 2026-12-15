@@ -1,0 +1,110 @@
+{
+  "auditId": "DOT-AUD-20261211-03",
+  "item": "G01-6",
+  "planCommit": "525ce521e3bff566fe3baadce22df26f43d7be6e",
+  "inputHead": "f4b7adfb4e9464e0a3f916eb3b9995bcd26c81e7",
+  "startedJst": "2026-12-11T01:00:57+09:00",
+  "finishedJst": "2026-12-11T01:02:00+09:00",
+  "sampledClaims": {
+    "N": 3,
+    "k": 3,
+    "percent": 100,
+    "match": 1,
+    "mismatch": 1,
+    "partial": 1,
+    "unverifiable": 0,
+    "claims": [
+      {
+        "id": "cited_document",
+        "status": "MISMATCH",
+        "observed": "https://www.mhlw.go.jp/content/10906000/001275844.pdf#page=8",
+        "result": "2024年7月の新型インフルエンザ等のまん延防止ガイドライン案。2021年の時点別解除基準の一次典拠にしない。",
+        "substitutes": [
+          "https://www.mhlw.go.jp/stf/kaiken/daijin/0000194708_00310.html",
+          "https://www.cas.go.jp/jp/seisaku/ful/taisakusuisin/bunkakai/dai8/emergency_kaijo.pdf#page=3",
+          "https://www.cas.go.jp/jp/seisaku/ful/taisakusuisin/bunkakai/dai10/newlevel_bunrui.pdf#page=6"
+        ]
+      },
+      {
+        "id": "tokyo_500",
+        "status": "MATCH",
+        "evidence": "https://www.mhlw.go.jp/stf/kaiken/daijin/0000194708_00310.html",
+        "observed": "東京都の新規感染者数が1日500人を下回ることを田村厚生労働大臣が一つの目安として説明。",
+        "metaCaution": "ページの表題は令和3年、本文直下に令和2年と不整合。曜日は金曜日、会見は前日の宣言を指す。2021-01-08を表題と文脈により採用。『以下』は質問文、回答の表現は『割り込む』。",
+        "normalizedReference": {
+          "region": "東京都",
+          "period": "1日",
+          "comparator": "<",
+          "value": 500,
+          "unit": "人/日",
+          "use": "発言中の目安。全国一律・法定自動トリガーではない。"
+        }
+      },
+      {
+        "id": "generic_scope",
+        "status": "PARTIAL",
+        "result": "総合判断という留保は支持。感染・医療・検査の3分類を全期間の固定条件にする根拠はない。9月と11月の指定節では医療の負荷と新規陽性者の傾向を中心に示し、独立したPCR閾値は当該解除節に列挙されない。",
+        "evidence": [
+          "https://www.cas.go.jp/jp/seisaku/ful/taisakusuisin/bunkakai/dai8/emergency_kaijo.pdf#page=3",
+          "https://www.cas.go.jp/jp/seisaku/ful/taisakusuisin/bunkakai/dai10/newlevel_bunrui.pdf#page=6",
+          "https://www.cas.go.jp/jp/seisaku/coronavirus_yushiki/pdf/gijisidai_1-2.pdf#page=658"
+        ]
+      }
+    ]
+  },
+  "comparativeSupplement": {
+    "notAddedToSample": true,
+    "governmentVsAdvisory": {
+      "governmentSource": "https://www.cas.go.jp/jp/seisaku/coronavirus_yushiki/pdf/gijisidai_1-2.pdf#page=658",
+      "governmentReference": "緊急事態措置区域がレベル2相当の対策を要する地域になったか等を踏まえ、基本的対処方針分科会の意見を考慮した政府対策本部長の総合判断。",
+      "scope": "政策本文の判断枠組み。自治体別発出・解除の実施事実、法令解釈、適用開始日は未判定。"
+    },
+    "versions": [
+      {
+        "date": "2021-09-08",
+        "kind": "分科会提言",
+        "source": "https://www.cas.go.jp/jp/seisaku/ful/taisakusuisin/bunkakai/dai8/emergency_kaijo.pdf#page=3",
+        "section": "I–III（指標は印字2頁、PDF3頁）",
+        "ordinaryBeds": {
+          "operator": "<",
+          "value": 50,
+          "unit": "%"
+        },
+        "severeBeds": {
+          "operator": "<",
+          "value": 50,
+          "unit": "%"
+        },
+        "other": "入院率は改善傾向、重症者数・中等症者数は継続減少。中等症情報が正確に得られていないとの注記あり。大都市圏の救急搬送困難は減少傾向。新規陽性者数は約2週間安定下降。",
+        "perCapita": "大都市圏で自宅療養＋療養等調整中が概ね60人/10万人に向かって確実に減少。60以下の一律閾値ではない。その他地域は特に調整中の減少または適正規模。併記の新規陽性者約50人/10万人は目安の対応関係、置換不可。"
+      },
+      {
+        "date": "2021-11-08",
+        "kind": "分科会提言・新レベル分類 III節（レベル3で強化した対策の解除）",
+        "source": "https://www.cas.go.jp/jp/seisaku/ful/taisakusuisin/bunkakai/dai10/newlevel_bunrui.pdf#page=6",
+        "ordinaryBeds": {
+          "operator": "<",
+          "value": 50,
+          "unit": "%"
+        },
+        "severeBeds": {
+          "operator": "<",
+          "value": 50,
+          "unit": "%"
+        },
+        "other": "入院率改善、重症・中等症の継続減少、陽性者約2週間安定下降を踏襲。大都市圏の救急搬送困難には『解消』を追加。",
+        "perCapita": "大都市圏の60人/10万人に向かう減少を踏襲。ただし臨床医等による日々のオンライン等の診療体制があれば、60より高い値を目安に判断し得るとの注記。"
+      }
+    ],
+    "denominatorGuard": "病床率には対象病床、入院率には対応する療養者。10万対指標は地域人口により算出するが、提言の該当節は特定の人口推計年版を指定しない。実測で原資料を確認してから使用し、仮の人口・日付・週を勝手に付与しない。",
+    "countingGuard": "同じ50%でも病床指標2種類と文書版2種類を別にし、適用や観測件数として二重計数しない。"
+  },
+  "remaining": [
+    "G01-6の個々の解除イベントとの対応、版の適用時点、対象地域、算定原本は別途照合。",
+    "提言PDFの実バイト保存・独立SHA未検証。",
+    "候補履歴は上書きせず、この監査の証拠を参照先とする。研究側の確認は未完。"
+  ],
+  "qualityHold": true,
+  "productionChanges": 0,
+  "globalUniqueAuditIncrement": 0
+}

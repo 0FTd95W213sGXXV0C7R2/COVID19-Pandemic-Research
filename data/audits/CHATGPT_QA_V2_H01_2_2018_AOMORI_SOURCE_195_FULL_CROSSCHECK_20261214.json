@@ -1,0 +1,177 @@
+{
+  "audit_id": "CHATGPT_QA_V2_H01_2_2018_AOMORI_SOURCE_195_FULL_CROSSCHECK_20261214",
+  "recorded_at_jst": "2026-12-14T19:17:43+09:00",
+  "framework": "management/QA_STANDARD_20261214.md, original S / risk-tier A full selected-cell population",
+  "item": "H01-2",
+  "decision": "S_PASS_FOR_ONE_PUBLISHED_2018_AOMORI_FIVE_MAJOR_CAUSES_YEAR_MONTH_SEX_SUBSET_ONLY",
+  "source": {
+    "publisher": "厚生労働省・e-Stat",
+    "original_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031884353&fileKind=1",
+    "statInfId": "000031884353",
+    "table": "2018年確定数 保管統計表 第2表 02 青森県、死因簡単分類・死亡月・性・年齢別",
+    "official_original_path": "data/raw/research/original-acquisition-20261213/H01-2-000031884353-812ac42752cf.csv",
+    "original_bytes": 406173,
+    "original_sha256": "812ac42752cfae806a9b398b3401a9a3f57d4ad8edc6adfd2e490877d65f7924",
+    "git_blob": "305d30c7344d7dbd513db98dbfa40b7b9195c3f6",
+    "downloaded_at_jst": "2026-12-14T00:05:44.583241+09:00",
+    "source_receipt": "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
+    "source_prior_readback": "2026-12-14T00:13:36.968142+09:00, Codex full original manifest method local Git object hash/length check, 1414 saved files/0 errors",
+    "source_encoding_note": "Publisher raw source title contains one undecodable byte; preserve original bytes. The connector's UTF8-decoded rendering is not an authentic raw-byte readback."
+  },
+  "scope": {
+    "year": 2018,
+    "region": "青森県",
+    "source_area_code": "02000",
+    "causes": [
+      "02000",
+      "09000",
+      "10000",
+      "18000",
+      "20000"
+    ],
+    "months": "年計及び01〜12月の13区分",
+    "sexes": [
+      "総数",
+      "男",
+      "女"
+    ],
+    "age": "全年齢・総数のみ（他の28 age columns not tested）",
+    "population": 195
+  },
+  "comparison": {
+    "method": "Source archived publisher CSV body directly read as Unicode text via GitHub connector; identify Aomori 13 month blocks, select printed 5 source cause code lines and three following sex rows, compare source total-age values by 5 causes × 13 months × 3 sexes to independently fetched archived e-Stat API R507 total-sex and R524 sex-specific data. No missing tokens in selected 195, source structure 0 errors. The UTF8-converted connector rendering does NOT independently validate original byte hashes.",
+    "original_csv_text_lines": 5399,
+    "selected_original_coordinates": 195,
+    "selected_groups": 5,
+    "matches": 195,
+    "mismatches": 0,
+    "unmatched": 0,
+    "by_cause": [
+      {
+        "id": "02000",
+        "matched": 39
+      },
+      {
+        "id": "09000",
+        "matched": 39
+      },
+      {
+        "id": "10000",
+        "matched": 39
+      },
+      {
+        "id": "18000",
+        "matched": 39
+      },
+      {
+        "id": "20000",
+        "matched": 39
+      }
+    ],
+    "by_sex": [
+      {
+        "sex": "総数",
+        "matched": 65
+      },
+      {
+        "sex": "男",
+        "matched": 65
+      },
+      {
+        "sex": "女",
+        "matched": 65
+      }
+    ],
+    "reference_api_table_id": "0003412077",
+    "reference_api_urls": "https://www.e-stat.go.jp/dbview?sid=0003412077",
+    "reference_api_observation_time_code": "2018000000",
+    "reference_api_publisher_metadata_last_update": "2026-11-30",
+    "reference_sources": [
+      {
+        "path": "data/raw/research/R507_H01_2_2018_MAJOR_CAUSES.json",
+        "git_blob": "1a4d61c99d5980bd29ffa7855c4e095b9a330eb3",
+        "scope": "Total sexes all 5 causes, Aomori 13 times"
+      },
+      {
+        "path": "data/raw/research/R524_H01_2_2018_02000_SEX.json",
+        "git_blob": "21b4a622e4789387c94577714b62af385def1483"
+      },
+      {
+        "path": "data/raw/research/R524_H01_2_2018_09000_SEX.json",
+        "git_blob": "87f5914feb87fb3ba6dd858ec810194b00208891"
+      },
+      {
+        "path": "data/raw/research/R524_H01_2_2018_10000_SEX.json",
+        "git_blob": "a3e981b1fb4407d95003a062815568cd405023f1"
+      },
+      {
+        "path": "data/raw/research/R524_H01_2_2018_18000_SEX.json",
+        "git_blob": "4a50c09b50a84dd75d7b90f0d5a356138a4e04b5"
+      },
+      {
+        "path": "data/raw/research/R524_H01_2_2018_20000_SEX.json",
+        "git_blob": "9c87d000e229a446e7bd3860911475c420cb9a1"
+      }
+    ],
+    "annual_total_source_examples": [
+      {
+        "code": "02000",
+        "line": 44,
+        "deaths": 5135
+      },
+      {
+        "code": "09000",
+        "line": 173,
+        "deaths": 4807
+      },
+      {
+        "code": "10000",
+        "line": 233,
+        "deaths": 2308
+      },
+      {
+        "code": "18000",
+        "line": 359,
+        "deaths": 1701
+      },
+      {
+        "code": "20000",
+        "line": 371,
+        "deaths": 889
+      }
+    ]
+  },
+  "raw_byte_readback_caveat": "Latest GitHub fetch_file encoding='base64' path is non-byte-preserving for two CP932/mixed source CSVs (length mismatch). Do not use that transformed payload as raw SHA proof; prior Codex recorded raw original source SHA and Git object identity/length are the S integrity evidence. See CHATGPT_GITHUB_CP932_ORIGINAL_BASE64_TRANSPORT_QA_20261214.json. This limitation is not a claim that the repository file bytes changed.",
+  "risk": "A, all 195 selected risk-A numeric coordinates checked (N=k=195, census of declared narrow source frame)",
+  "S_gates": {
+    "S1": "Original official e-Stat 2018 Aomori source page/source file and exact version",
+    "S2": "Fixed published period/region/code and recorded original URL, date, manifest SHA",
+    "S3": "Precisely 5 major causes × 13 month partitions × 3 sex groups, all-age numeric count, total 195 cells",
+    "S4": "Persisted original Git file, original SHA and Codex 1414-file immutable readback report, exact Git object metadata",
+    "S5": "Byte identity relies on prior archive verification; present connected GitHub Base64 transport is not safe for rehash, evidence caveat explicitly retained",
+    "S6": "All 195 selected literal values independently checked against official e-Stat API archived records, match 195/195",
+    "S7": "No observed source-cell discrepancy in bounded frame; statistical population and year/vintage flags explicitly retained"
+  },
+  "uncovered": "Other 46 prefectures and all other years, 132 other original cause categories, age bands, other data-structure axes and source versions; also broader H01-2 required observation frame remains unresolved.",
+  "qa": {
+    "source_before": "HOLD",
+    "source_after": "PASS",
+    "source_pass_scope": "2018 Aomori, 5 major cause categories, year/month, 3 sex groups, all-age original published subset only",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "legacy": "HOLD",
+    "formal_adoption": "NOT_ADOPTED",
+    "source_counts_before": {
+      "PASS": 30,
+      "HOLD": 79
+    },
+    "source_counts_after": {
+      "PASS": 31,
+      "HOLD": 78
+    }
+  },
+  "new_original_downloads": 0,
+  "new_statistical_analyses": 0,
+  "prior_qa_history_modified": false
+}

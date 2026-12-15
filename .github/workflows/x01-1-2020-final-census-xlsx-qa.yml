@@ -1,0 +1,54 @@
+name: X01-1 2020 census original XLSX population audit
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - scripts/research_management/x01_1_2020_final_census_xlsx_population_qa.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: x01-1-2020-original-xlsx-population
+  cancel-in-progress: false
+
+jobs:
+  original_xlsx_qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          persist-credentials: true
+      - name: Audit committed original XLSX against archived JPSRE population
+        run: python3 scripts/research_management/x01_1_2020_final_census_xlsx_population_qa.py
+      - name: Upload audit evidence irrespective of QA status
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: x01-1-2020-census-original-xlsx-audit
+          path: data/audits/CHATGPT_X01_1_2020_FINAL_CENSUS_XLSX_POPULATION_INDEPENDENT_QA_20261215.json
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Persist diagnostic and QA results, without treating HOLD as success
+        if: success()
+        run: |
+          set -euo pipefail
+          git config user.name "research-qa-bot"
+          git config user.email "research-qa-bot@users.noreply.github.com"
+          git add -f data/audits/CHATGPT_X01_1_2020_FINAL_CENSUS_XLSX_POPULATION_INDEPENDENT_QA_20261215.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "audit(X01-1): independently parse 2020 census original XLSX"
+          for attempt in 1 2 3; do
+            git fetch origin research/acquisition-qa-r142
+            if ! git rebase origin/research/acquisition-qa-r142; then
+              git rebase --abort || true
+              exit 1
+            fi
+            if git push origin HEAD:research/acquisition-qa-r142; then exit 0; fi
+            sleep 2
+          done
+          exit 1

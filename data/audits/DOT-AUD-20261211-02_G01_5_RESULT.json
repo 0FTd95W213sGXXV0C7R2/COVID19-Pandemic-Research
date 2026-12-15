@@ -1,0 +1,149 @@
+{
+  "id": "DOT-AUD-20261211-02",
+  "planCommit": "833f85622f829dd42611d777fc605e952a121f5b",
+  "startedJst": "2026-12-11T00:31:31+09:00",
+  "finishedJst": "2026-12-11T00:32:24+09:00",
+  "coverage": {
+    "N": 8,
+    "k": 8,
+    "percent": 100,
+    "matched": 8,
+    "mismatched": 0,
+    "unverifiableThresholds": 0,
+    "priorSeparate": 6,
+    "cumulativeSameTable": 14,
+    "globalIncrementClaimed": 0
+  },
+  "primary": {
+    "proposalDate": "2021-04-15",
+    "name": "感染再拡大（リバウンド）防止に向けた指標と考え方に関する提言",
+    "publishedPage": 5,
+    "pdfPage": 6,
+    "primary": "https://www.cas.go.jp/jp/seisaku/ful/taisakusuisin/bunkakai/dai2/kansensaikakudaiboushi_shihyou_teigen.pdf#page=6",
+    "repost": "https://www.pref.okayama.jp/uploaded/attachment/291995.pdf#page=6"
+  },
+  "operational": {
+    "source": "https://www.mhlw.go.jp/content/10900000/000795052.pdf#page=2",
+    "populationDate": "2019-10-01",
+    "populationTable": 4,
+    "distinctFromAnnualPolicyJoin": true,
+    "missingExample": {
+      "area": "鳥取県",
+      "weeklyNewlyConfirmedPer100k": 0,
+      "unlinkedFractionDisplay": "－",
+      "rule": "分母ゼロは公表記号『－』。0%とは別。"
+    },
+    "okayamaUnlinked": "木曜～水曜の新規感染者について翌週報告された値のため他県の対象期間と異なる。",
+    "publicationStatus": "掲載時点の最新値。後日更新で前週差が当時の公表値との差と一致しない場合あり。"
+  },
+  "rows": [
+    {
+      "id": "patients_under_care/III",
+      "indicator": "2 療養者数",
+      "comparison": ">=",
+      "value": 20,
+      "unit": "人/10万人",
+      "operationalTableValue": 20,
+      "corroboration": "MATCH",
+      "numerator": "同一時点の入院・自宅・宿泊療養者等",
+      "denominator": "対象地域の人口",
+      "note": "時点の保有数。最近1週間の新規増分ではない。"
+    },
+    {
+      "id": "patients_under_care/IV",
+      "indicator": "2 療養者数",
+      "comparison": ">=",
+      "value": 30,
+      "unit": "人/10万人",
+      "operationalTableValue": 30,
+      "corroboration": "MATCH",
+      "numerator": "同一時点の入院・自宅・宿泊療養者等",
+      "denominator": "対象地域の人口",
+      "note": "時点の保有数。最近1週間の新規増分ではない。"
+    },
+    {
+      "id": "pcr_positivity/III",
+      "indicator": "3 PCR陽性率",
+      "comparison": ">=",
+      "value": 5,
+      "unit": "%",
+      "operationalTableValue": 5,
+      "corroboration": "MATCH",
+      "numerator": "対象範囲の陽性件数",
+      "denominator": "対象範囲のPCR検査件数",
+      "note": "運用例は2021-06-13までの1週間。複数の検査実施機関を含む。被検者の固有人数、住民全員、有病割合とはしない。機関別の範囲や集計差は比較前に確認。"
+    },
+    {
+      "id": "pcr_positivity/IV",
+      "indicator": "3 PCR陽性率",
+      "comparison": ">=",
+      "value": 10,
+      "unit": "%",
+      "operationalTableValue": 10,
+      "corroboration": "MATCH",
+      "numerator": "対象範囲の陽性件数",
+      "denominator": "対象範囲のPCR検査件数",
+      "note": "運用例は2021-06-13までの1週間。複数の検査実施機関を含む。被検者の固有人数、住民全員、有病割合とはしない。機関別の範囲や集計差は比較前に確認。"
+    },
+    {
+      "id": "newly_confirmed/III",
+      "indicator": "4 新規陽性者数",
+      "comparison": ">=",
+      "value": 15,
+      "unit": "人/10万人/週",
+      "operationalTableValue": 15,
+      "corroboration": "MATCH",
+      "numerator": "1週間の新規陽性者数",
+      "denominator": "対象地域の人口",
+      "note": "運用例は2021-06-17までの1週間、自治体発表日ベースの暫定値。発症日別系列とは分離。"
+    },
+    {
+      "id": "newly_confirmed/IV",
+      "indicator": "4 新規陽性者数",
+      "comparison": ">=",
+      "value": 25,
+      "unit": "人/10万人/週",
+      "operationalTableValue": 25,
+      "corroboration": "MATCH",
+      "numerator": "1週間の新規陽性者数",
+      "denominator": "対象地域の人口",
+      "note": "運用例は2021-06-17までの1週間、自治体発表日ベースの暫定値。発症日別系列とは分離。"
+    },
+    {
+      "id": "unlinked_fraction/III",
+      "indicator": "5 感染経路不明割合",
+      "comparison": ">=",
+      "value": 50,
+      "unit": "%",
+      "operationalTableValue": 50,
+      "corroboration": "MATCH",
+      "numerator": "対象集計で感染経路不明に分類された新規感染者",
+      "denominator": "同じ対象範囲で割合の基礎になった新規感染者",
+      "note": "運用例の列は2021-06-11までの1週間。岡山県は対象期間が別。全都道府県共通週とみなさず、未知・調査中の細分は各原資料の定義を優先。"
+    },
+    {
+      "id": "unlinked_fraction/IV",
+      "indicator": "5 感染経路不明割合",
+      "comparison": ">=",
+      "value": 50,
+      "unit": "%",
+      "operationalTableValue": 50,
+      "corroboration": "MATCH",
+      "numerator": "対象集計で感染経路不明に分類された新規感染者",
+      "denominator": "同じ対象範囲で割合の基礎になった新規感染者",
+      "note": "運用例の列は2021-06-11までの1週間。岡山県は対象期間が別。全都道府県共通週とみなさず、未知・調査中の細分は各原資料の定義を優先。"
+    }
+  ],
+  "editionBoundary": {
+    "earlier": "提言本文は2020-08-07版の見直しと明記。当該先行版の閾値は今回未照合。",
+    "later": "2021-11-08提言は別指標体系（レベル分類）。両提言のIII/3やIV/4を同一分類としない。都道府県の実施切替日は今回未判定。",
+    "source": "https://www.cas.go.jp/jp/seisaku/ful/taisakusuisin/bunkakai/dai10/newlevel_bunrui.pdf#page=2"
+  },
+  "scopeLimits": [
+    "数値閾値は歴史的目安。実際の発出日・解除日・自治体別判断・政策効果ではない。",
+    "一次提言と運用表で数値と尺度を比較し、不等号は一次提言で確認。運用表単独からは判定しない。",
+    "実バイトSHAなし。PCR検査対象者・アンリンクの自治体別集計詳細は検証範囲外。",
+    "独立閾値QA、研究採用HOLD、正式統合・分析停止を分離。JPSRE新規ジョブや再取得なし。"
+  ],
+  "resume": "Do not repeat the 14 thresholds. Select distinct high-priority existing record for denominator original audit; if G01-6 is next, use September/November release proposal separately and pin version."
+}

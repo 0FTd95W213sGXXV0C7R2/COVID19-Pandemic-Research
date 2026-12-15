@@ -1,0 +1,60 @@
+{
+  "id": "CHATGPT_H01_2_2020_TARGET_TABLE_SCOPE_PRIMARY_SOURCE_REVIEW_20261215",
+  "recorded_at_jst": "2026-12-15T09:18:00+09:00",
+  "recorded_at_precision": "minute; session time anchor, not independent clock read",
+  "item": "H01-2",
+  "prior_audit": "data/audits/CHATGPT_H01_2_2020_JAPANESE_RESIDENCE_CAUSE_AND_DENOMINATOR_SCOPED_I_GATE_20261215.json",
+  "task": "Inspect direct 2020 vital-statistics methodology, table 8 e-Stat metadata, and auxiliary official statistical form, assess named-use I gate without refetching 650 counts or 47 populations.",
+  "direct_sources": [
+    {
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei20/dl/01_cho.pdf",
+      "page": 1,
+      "verified": "2020 final-year general methods: the report covers Japanese persons' events occurring in Japan Jan-Dec 2020; the full vital-statistics survey population is wider; foreign residents, Japanese abroad and prior-year events reported separately.",
+      "evidence_type": "public PDF visually inspected; original bytes not archived"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei20/dl/01_cho.pdf",
+      "page": 2,
+      "verified": "Annual cause-specific death rate uses annual cause-specific deaths / Japanese population Oct 1 * 100000. The ordinary all-cause death rate is per 1000.",
+      "evidence_type": "public PDF visually inspected; original bytes not archived"
+    },
+    {
+      "url": "https://www.e-stat.go.jp/dbview?sid=0003412007",
+      "verified": "The exact target is final vital-statistics retained table 8, infections deaths by statutory infectious disease categories, prefecture and death month. Its dataset notes warn law-defined infection categories need not coincide with ICD categories.",
+      "evidence_type": "target-table first-party metadata, but displayed metadata lacks explicit target-table residence and nationality rule"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/houkoku19/dl/all.pdf#page=66",
+      "verified": "Vital statistics death questionnaire distinguishes place of death from person's address, demonstrating address data availability but not proving the target table's aggregation key.",
+      "evidence_type": "sibling-year official form, NOT table-specific rule"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/geppo/nengai22/dl/gaikyouR4.pdf#page=50",
+      "verified": "MHLW publishes prefectural In603 COVID deaths and cause rates per 100000 for 2022. This is a later-year monthly preliminary aggregate, NOT evidence of identical 2020 table-specific nationality and residence rules.",
+      "evidence_type": "separate later-year official publication"
+    }
+  ],
+  "review": {
+    "nationality": "2020 general final annual population supported; explicit table-8 application not yet independently attached.",
+    "geography": "death questionnaire contains decedent address, and sibling death tables use residence, but 2020 table-8 itself does not explicitly establish address key.",
+    "cause": "statutory In603 only; ICD equivalence unproved",
+    "denominator": "2020 general death-cause rate 10/1 Japanese population * 100000 supported",
+    "unknown_geography": "one 2020 August unknown-prefecture record preserved; do not distribute to 47 prefectures",
+    "prior_original_counts": "650/650 independently verified historically; not re-audited in this review",
+    "prior_denominator": "47/47 historically independently checked; not re-audited"
+  },
+  "decision": {
+    "S": "92/109 PASS carried forward; no increase",
+    "C": "PARTIAL_ACQUISITION unchanged",
+    "I": "HOLD_FOR_NAMED_USE_RATE",
+    "A": "NOT_AUTHORIZED",
+    "rate_calculated": false,
+    "new_values_calculated": 0,
+    "source_refetch": 0
+  },
+  "blocking": [
+    "An explicit 2020 finalized table-8 aggregation rule linking prefectural deaths to decedent residence, nationality and final-year scope remains unverified.",
+    "2020 methods PDF original-byte JPSRE ownership and SHA readback still unresolved (japan-public-statistics-engine Issue 63)."
+  ],
+  "next_action": "Search 2020 final vital statistics tabulation instructions for table-8 residence and nationality. If explicit source available, verify application to 2020 finalized retained table and independently evaluate named-use I-PASS. Preserve separate unknown geography; leave ICD mapping out of scope."
+}

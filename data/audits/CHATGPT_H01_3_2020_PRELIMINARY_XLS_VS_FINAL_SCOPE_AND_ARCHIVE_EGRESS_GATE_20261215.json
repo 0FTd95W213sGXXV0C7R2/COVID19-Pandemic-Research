@@ -1,0 +1,143 @@
+{
+  "item": "H01-3",
+  "recorded_at_jst": "2026-12-15T10:17:51.708+09:00",
+  "focus": "2020 preliminary population vital statistics annual death reports vs finalized annual deaths; no comparable series confirmed",
+  "governance": [
+    "README.md",
+    "management/POLICY.md",
+    "management/QA_STANDARD_20261214.md"
+  ],
+  "official_statistics_discovery": {
+    "tool": "JPSRE v20 resolve_official_files",
+    "query": {
+      "searchWord": "人口動態統計 速報",
+      "surveyYears": "2020",
+      "limit": "5"
+    },
+    "result": {
+      "status": "complete",
+      "upstream_catalogs": 13,
+      "eligible_resources": 14,
+      "returned_candidates": 14,
+      "omitted": 0,
+      "complete": true,
+      "monthly_spans": "2020-01 through 2020-12",
+      "candidate_types": "XLS/XLS_REP and PDF, plus June 2021 correction PDF",
+      "all_twelve_month_items_in_official_catalog": true
+    },
+    "december_xls": {
+      "catalog_id": "000001268197",
+      "resource_id": "000008934971",
+      "statInfId": "000032054611",
+      "fileKind": "0",
+      "release_date": "2021-02-22",
+      "catalog_modified": "2021-06-03",
+      "source_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032054611&fileKind=0"
+    },
+    "correction_notice": {
+      "statInfId": "000032093434",
+      "fileKind": "2",
+      "released": "2021-06-03",
+      "source_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032093434&fileKind=2",
+      "title": "2020-12 to 2021-03 monthly preliminary vital-statistics corrections",
+      "pdf_original_downloaded": false
+    }
+  },
+  "december_2020_preliminary_original": {
+    "at_jst": "2026-12-15T10:15:50.064+09:00",
+    "owner_jpsre_download_attempts": 1,
+    "official_https_status": 200,
+    "format": "xlsx",
+    "file_name": "r0212速報.xlsx",
+    "size_bytes": 43595,
+    "original_sha256": "fd746189685d8583e7df347140c3ab5b49f5cba531a06e62ccf70836d5a3b6d3",
+    "provenance_sha256": "a35cd8d22dc6f0873abbb609887d9d4f1a9fd2e45867faf02d3788b8845ed794",
+    "owner_archived": true,
+    "owner_original_and_provenance_readback_verified": true,
+    "parsed_sha256": "9c1842a26ade0f3c467a4eebe5f0bbab15b444e50142d72353c3223a9758c328",
+    "parsed_sheets": [
+      {
+        "sheet": "対前年比較",
+        "cells": 302
+      },
+      {
+        "sheet": "都道府県別",
+        "cells": 495
+      },
+      {
+        "sheet": "都道府県別・累計",
+        "cells": 495
+      }
+    ],
+    "xls_parser_result": "SUCCESS",
+    "exact_numeric_original_cells_read": 0,
+    "archive_egress_error": "ARCHIVE_EGRESS_DENIED",
+    "failed_operations": [
+      "read_official_excel_cells (three sheets initially requested)",
+      "read_official_excel_cells (20 cells, sheet 0)",
+      "read_official_file_chunk (index 0)"
+    ],
+    "retried_raw_download": false,
+    "github_raw_original_saved": false,
+    "source_S": "HOLD",
+    "limitations": [
+      "Owner-side original SHA verification is not equivalent to independent raw bytes/SHA verification at GitHub consumer.",
+      "Catalog modified 2021-06-03: the acquired file may reflect 2021-06 corrections; not demonstrated to be original 2021-02-22 published bytes.",
+      "No individual numeric cells, monthly by prefecture or daily deaths have been read due to egress gate."
+    ]
+  },
+  "official_publisher_press_release": {
+    "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/geppo/s2020/dl/202012-houdou.pdf",
+    "date": "2021-02-22",
+    "death_cumulative_2020": 1384544,
+    "value_type": "number of vital event survey reporting forms prepared by municipalities; includes Japanese and foreign deaths in Japan, Japanese deaths abroad, past-year events",
+    "target": "Japan in 2020 with specified additional populations and delayed registrations",
+    "scope_source": "press release 2-page PDF, page 1 statistic, page 2 utilization notes"
+  },
+  "official_2020_final_reference": {
+    "original": "data/raw/research/h01_3_2020_vintage_death_months/estat_2020_final_table5_4_mc040000.csv",
+    "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000032119304",
+    "count_2020": 1372755,
+    "value_type": "finalized all-cause death count in Japanese national vital statistics, population differs from preliminary reporting form scope",
+    "original_sha256": "93de88df2b0911c9011fbd52ecf0ad00d28965ac45cdb0b9f5e62e0afdc852f5",
+    "prior_direct_crosscheck": "data/audits/CHATGPT_H01_3_2020_VS_2024_FINAL_48_MONTHLY_4_ANNUAL_SOURCE_VINTAGE_QA_20261215.json"
+  },
+  "arithmetic": {
+    "preliminary_2020_1384544_minus_final_2020_1372755": 11789,
+    "compared_measures_population_equivalent": false,
+    "should_not_label_revised_death_count": true,
+    "should_not_treat_as_estimated_excess_deaths": true
+  },
+  "method_vintage_warnings": [
+    "Preliminary reporting FORM counts (with out-of-population/delayed events) are not the finalized resident Japanese deaths.",
+    "2020 monthly preliminary reports are not equivalent to the DAILY preliminary vital statistics and 47-prefecture inputs used by Onozuka et al.",
+    "June 2021 revised publication means current official catalog resource cannot automatically evidence original February 2021 workbook bytes.",
+    "Source counts are not expected-death baselines and are not excess mortality. Do not subtract to create causal impacts or impute daily data."
+  ],
+  "jpsre_tool_limits": {
+    "deployment": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "parser_available": true,
+    "owner_original_available": true,
+    "egress_currently_denied": true,
+    "no_permission_bypass": true
+  },
+  "outcome": {
+    "new_official_original_acquired_in_jpsre_owner": 1,
+    "github_raw_original_archived": 0,
+    "new_direct_numeric_cell_checks": 0,
+    "item_source_qa": "HOLD",
+    "item_coverage_qa": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "registry_109_source_PASS": 92,
+    "registry_109_source_HOLD": 17,
+    "new_item_PASS": 0
+  },
+  "next": [
+    "Investigate JPSRE authorized 43,595-byte owner transfer denial / per-user quota and read_official_excel_cells; preserve original immutable SHA, no duplicate download.",
+    "Read June 2021 correction notice for 2020-12, determine whether current workbook contains corrected values, and document vintage.",
+    "Independently verify source-original bytes and required workbook cells, read original-publisher manifest and publish readback proof in GitHub if permitted.",
+    "Seek matching nationality/event-year series for a population-aligned preliminary-final comparison; do not use raw form count minus Japanese final death count as corrections.",
+    "For Onozuka model, locate exact daily 47-prefecture preliminary deaths with model date-window and source vintage, rather than substitute monthly preliminary reporting forms."
+  ]
+}

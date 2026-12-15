@@ -1,0 +1,135 @@
+{
+  "id": "DOT-AUD-20261213-122",
+  "jst": "2026-12-13T17:01:00.626+09:00",
+  "base_head": "59b09b355d427cb0c2a27116080de8eb430b6e45",
+  "plan_commit": "55bc28235d6e8c1826ac30c8f6ed4f29189ebf6e",
+  "archive_commit": "92fe3dffbbd5d7c80c5f0c672f11425f4c6ef5c4",
+  "scope": "P01-6/7 長崎県全域、2023年1月・2月、独自医療ひっ迫警報と県感染段階を別軸",
+  "method": {
+    "type": "高リスク目的全数",
+    "random": false,
+    "N": 2,
+    "k": 2,
+    "rate": 1
+  },
+  "result": [
+    {
+      "id": "NAGASAKI_2023_JAN_MEDICAL_PRESSURE_ALERT_ON",
+      "announcement": "2023-01-17",
+      "effective": "2023-01-17",
+      "prefecture_level_before": 2,
+      "prefecture_level_after": 2,
+      "local_alert": "医療ひっ迫警報",
+      "alert_numeric_trigger": "規定なし（会見質疑）",
+      "not": "レベル3への移行、医療ひっ迫防止対策強化宣言、国指定のいずれでもない",
+      "observation": {
+        "day": "2023-01-16",
+        "secured_bed_rate_pct": 56.4,
+        "secured_bed_inpatients_people": 384,
+        "secured_beds_max": 681,
+        "all_covid_inpatients_people": 1259,
+        "additional_counts": [
+          285,
+          590
+        ],
+        "scope_note": "確保病床率は384÷681を小数1位に丸めて一致。1,259人は病床外を含む。観測日と発令日は別。1/5以降50%超でも、重症病床と社会機能を総合判断。"
+      },
+      "requests": "救急外来の利用と医療体制維持に協力を求める県の警報。会食は別段の基本対策として認証店・マスク会食・密回避。新たな人数上限・時短を当日原典では確認せず。",
+      "locator": "0117.html 知事・総務部長・福祉保健部長、0117.pdf p.2描画・p.7–9、0220.html"
+    },
+    {
+      "id": "NAGASAKI_2023_FEB_MEDICAL_PRESSURE_ALERT_OFF_LEVEL",
+      "announcement": "2023-02-09",
+      "alert_last_day": "2023-02-09",
+      "effective": "2023-02-10",
+      "prefecture_level_before": 2,
+      "prefecture_level_after": 1,
+      "local_alert": "解除",
+      "observation": {
+        "first_below_level_2_guideline": "2023-01-31",
+        "level_2_guideline_pct": 30,
+        "scope_note": "県全体の数値と県南医療圏の高止まりは別。レベル変更・独自警報解除の効力日は2/10、病床率到達日の遡及なし。2/7の入院390人は確保病床外を含む。"
+      },
+      "requests": "県は基本対策・ワクチン接種への協力継続を明記。2/9文書は会食の個別条件を再掲しないため、個々の案内の廃止・継続時刻は確定しない。",
+      "locator": "0209.html、0209.pdf p.1、0220.html"
+    }
+  ],
+  "counts": {
+    "confirmed": 2,
+    "mismatch": 0,
+    "undetermined_planned_cases": 0,
+    "duplicates": 0,
+    "local_before": 106,
+    "local_after": 108,
+    "national_start": 177,
+    "national_end": 177
+  },
+  "sources": [
+    {
+      "name": "0117.html",
+      "url": "https://www.pref.nagasaki.jp/governor/kaiken/20230117-1.html",
+      "path": "data/raw/policy/p01/nagasaki/2023-winter-dot122/0117.html",
+      "bytes": 79417,
+      "sha256": "53384e99c333ce0669dfc6b120e4e76021c69cd090798651d7185c9ded0287da",
+      "git_blob": "91c7703014ab89e0306a4860d5bd2b6bd8298e4d",
+      "archive_commit": "92fe3dffbbd5d7c80c5f0c672f11425f4c6ef5c4",
+      "readback_sha256": "53384e99c333ce0669dfc6b120e4e76021c69cd090798651d7185c9ded0287da"
+    },
+    {
+      "name": "0117-notice.html",
+      "url": "https://www.pref.nagasaki.jp/bunrui/hukushi-hoken/hoken-iryo/kansensho/corona_kaiken/corona_onegai63-corona_kaiken/",
+      "path": "data/raw/policy/p01/nagasaki/2023-winter-dot122/0117-notice.html",
+      "bytes": 59750,
+      "sha256": "fdfdec9c6b24106d93dcdcc47f727f141c5ba67461e525578dbd5677f762e645",
+      "git_blob": "26d74300b48c71c36614f61a9ea5940ceca139ed",
+      "archive_commit": "92fe3dffbbd5d7c80c5f0c672f11425f4c6ef5c4",
+      "readback_sha256": "fdfdec9c6b24106d93dcdcc47f727f141c5ba67461e525578dbd5677f762e645"
+    },
+    {
+      "name": "0117.pdf",
+      "url": "https://www.pref.nagasaki.jp/uploads/2023/01/1673934109.pdf",
+      "path": "data/raw/policy/p01/nagasaki/2023-winter-dot122/0117.pdf",
+      "bytes": 714556,
+      "sha256": "fcda3b7e4ddd9f7c410c6749261408e7303353d1c638d22f093794bfb22a4c06",
+      "git_blob": "9f6877d8a43bb9e911132cbf868bce881fc25ce7",
+      "archive_commit": "92fe3dffbbd5d7c80c5f0c672f11425f4c6ef5c4",
+      "readback_sha256": "fcda3b7e4ddd9f7c410c6749261408e7303353d1c638d22f093794bfb22a4c06"
+    },
+    {
+      "name": "0209.html",
+      "url": "https://www.pref.nagasaki.jp/bunrui/hukushi-hoken/hoken-iryo/kansensho/corona_kaiken/corona_onegai64-corona_kaiken/",
+      "path": "data/raw/policy/p01/nagasaki/2023-winter-dot122/0209.html",
+      "bytes": 58926,
+      "sha256": "d04bb7fad9da9fca66a03eec9659b7b818903225ad0191a40f9a761328e474e0",
+      "git_blob": "3e2fa7e56519ad4446e3fc32f98058f8ef5a0e0c",
+      "archive_commit": "92fe3dffbbd5d7c80c5f0c672f11425f4c6ef5c4",
+      "readback_sha256": "d04bb7fad9da9fca66a03eec9659b7b818903225ad0191a40f9a761328e474e0"
+    },
+    {
+      "name": "0209.pdf",
+      "url": "https://www.pref.nagasaki.jp/uploads/2023/02/1675920893.pdf",
+      "path": "data/raw/policy/p01/nagasaki/2023-winter-dot122/0209.pdf",
+      "bytes": 165532,
+      "sha256": "ad6c61404db08c8d8c5fb0dedb42fa1a101511bbb005eca3cf99eda63bc998f1",
+      "git_blob": "bcf98b1bb943f323bc53c0884060deb6590e4a5a",
+      "archive_commit": "92fe3dffbbd5d7c80c5f0c672f11425f4c6ef5c4",
+      "readback_sha256": "ad6c61404db08c8d8c5fb0dedb42fa1a101511bbb005eca3cf99eda63bc998f1"
+    },
+    {
+      "name": "0220.html",
+      "url": "https://www.pref.nagasaki.jp/governor/speak/20230220.html",
+      "path": "data/raw/policy/p01/nagasaki/2023-winter-dot122/0220.html",
+      "bytes": 118012,
+      "sha256": "2ba6ebf0428a1ab22f31e3596e50683da8003ba9235ee473b46451b59f5fc351",
+      "git_blob": "a2577c44c7db901da36bb2d010c1245a63493e78",
+      "archive_commit": "92fe3dffbbd5d7c80c5f0c672f11425f4c6ef5c4",
+      "readback_sha256": "2ba6ebf0428a1ab22f31e3596e50683da8003ba9235ee473b46451b59f5fc351"
+    }
+  ],
+  "research": {
+    "qa_hold_unchanged": true,
+    "adoption": "UNCHANGED",
+    "analysis": "NOT_RUN"
+  },
+  "next": "新規JPSRE P0を先に確認。安定時は長崎の3/13マスク指針と5/8県方針・認証店制度の実終期を別境界として事前固定して確認。今回2境界は反復しない。"
+}

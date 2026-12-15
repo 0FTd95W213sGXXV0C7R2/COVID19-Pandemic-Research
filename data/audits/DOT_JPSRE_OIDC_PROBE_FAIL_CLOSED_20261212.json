@@ -1,0 +1,191 @@
+{
+  "recordedAtJST": "2026-12-12T21:00:20+09:00",
+  "base": "bb76036e72852af239eee0acdea7c1fe04e8e0f5",
+  "oldWorkflowPin": "1b5357f453be12609e30761a2d7317f3061dce36",
+  "newWorkflowPin": "14b8d202fb6e14d3df0bf7c4138cbb771d6ce272",
+  "workflowSha256": "d6ff9835179316630ede8e4401a28eeaf40e6694590749801daeaa90b4696813",
+  "testSha256": "3ea6a4c5563d969f50246b041cb5036f0ad121238be9a4559cb4dc4328b159eb",
+  "rawMockTestSummarySha256": "7b0ab95f9fc07f5297a54fa5289be810670537e18658c8ca54d8e7dfc25be622",
+  "callerSha256": "dac1a651c4d2c033dcda08ce1cc36748dcb95877fa7dfb2375b6618ea99ee483",
+  "before": {
+    "reproducedCase": "issuer_spoof",
+    "exitCode": 0,
+    "status": "HOLD_OIDC_UNAVAILABLE"
+  },
+  "after": {
+    "mode": "offline mock transport, synthetic credentials only",
+    "passed": 16,
+    "cases": [
+      {
+        "case": "ok",
+        "status": "AUTHENTICATED_CATALOG_READ",
+        "httpCalls": 4,
+        "exitCode": 0,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "issuer_spoof",
+        "status": "HOLD_OIDC_UNAVAILABLE",
+        "httpCalls": 0,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "missing_env",
+        "status": "HOLD_OIDC_UNAVAILABLE",
+        "httpCalls": 0,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "issuer_missing_value",
+        "status": "HOLD_OIDC_UNAVAILABLE",
+        "httpCalls": 1,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "issuer_wrong_type",
+        "status": "HOLD_OIDC_UNAVAILABLE",
+        "httpCalls": 1,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "issuer_bad_token",
+        "status": "HOLD_OIDC_UNAVAILABLE",
+        "httpCalls": 1,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "non_object",
+        "status": "HOLD_PROBE_RESPONSE",
+        "httpCalls": 2,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "empty_content",
+        "status": "HOLD_PROBE_RESPONSE",
+        "httpCalls": 4,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "redirect",
+        "status": "HOLD_HTTP_302",
+        "httpCalls": 2,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "unauthorized",
+        "status": "HOLD_HTTP_401",
+        "httpCalls": 2,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "quota",
+        "status": "HOLD_HTTP_429",
+        "httpCalls": 2,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "html",
+        "status": "HOLD_PROBE_RESPONSE",
+        "httpCalls": 2,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "oversize",
+        "status": "HOLD_PROBE_RESPONSE",
+        "httpCalls": 2,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "wrong_id",
+        "status": "HOLD_PROBE_RESPONSE",
+        "httpCalls": 2,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "overprivilege",
+        "status": "HOLD_PROBE_RESPONSE",
+        "httpCalls": 3,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      },
+      {
+        "case": "no_catalog",
+        "status": "HOLD_PROBE_RESPONSE",
+        "httpCalls": 4,
+        "exitCode": 1,
+        "outputsContainCredentials": false
+      }
+    ]
+  },
+  "callerChecks": {
+    "sameTriggers": true,
+    "stillDefaultOff": true,
+    "probeJobTokenOnly": true,
+    "unrelatedRunIndependent": true
+  },
+  "liveActionsProbe": "NOT_STARTED",
+  "productionOrPermissionChanges": false,
+  "credentialUse": "none",
+  "researchEvaluationChanged": false,
+  "resume": "Use the new immutable pin for both acceptance gates; verify existing protected preview path and available budget before a single live read-only probe.",
+  "rawMockTestSummaryPath": "data/audits/DOT_JPSRE_OIDC_PROBE_MOCK_SUMMARY_20261212.json",
+  "correction": {
+    "recheckedAtJST": "2026-12-12T22:00:15+09:00",
+    "problem": "DOT-OIDC-EVIDENCE-01 / R393-1",
+    "supersedes": {
+      "commit": "27c89a0c8a1f04d56177c00b1438eb502da54f1d",
+      "path": "data/audits/DOT_JPSRE_OIDC_PROBE_FAIL_CLOSED_20261212.json",
+      "gitBlob": "8e2fd106a41bc5192723a973f60ecf29a0b3be0b",
+      "sha256": "7ceda8d607857d8c31f10dba2afce7f6a37fd6ef96ce2c7d95b06b684325d851"
+    },
+    "observedWrongValues": {
+      "workflowSha256": "s",
+      "testSha256": "e",
+      "rawMockTestSummarySha256": "r"
+    },
+    "cause": "Evidence assembly indexed characters of the hash command's output rather than reading the digest tokens. Exact Git blob bytes confirm this was written in Git and was not connector transcoding.",
+    "method": "Decode the pinned GitHub base64 files and independently match their Git blob IDs. Run exact test.py with python3 -I against old and new workflow bytes; hash the saved stdout plus each source, validate whole 64-hex digests, and compare all case records.",
+    "sources": {
+      "probe": {
+        "commit": "14b8d202fb6e14d3df0bf7c4138cbb771d6ce272",
+        "path": ".github/workflows/jpsre-v20-oidc-probe.yml",
+        "gitBlob": "bbf8d14dffc0362a7fadb386f042e2b55e459770"
+      },
+      "test": {
+        "commit": "14b8d202fb6e14d3df0bf7c4138cbb771d6ce272",
+        "path": "scripts/test_jpsre_actions_probe_offline.py",
+        "gitBlob": "9aa05b181339bca6c9fdb68ff37ecf4e337a768a"
+      },
+      "caller": {
+        "commit": "27c89a0c8a1f04d56177c00b1438eb502da54f1d",
+        "path": ".github/workflows/source-first-pipeline.yml",
+        "gitBlob": "da945339aad585ac585c8ff2610694694ad82627"
+      },
+      "negativeControl": {
+        "commit": "1b5357f453be12609e30761a2d7317f3061dce36",
+        "path": ".github/workflows/jpsre-v20-oidc-probe.yml",
+        "gitBlob": "6a7f13855e62b30da5313d06be95198a11f872bf"
+      }
+    },
+    "rerunCasesIdentical": true,
+    "counts": {
+      "pass": 16,
+      "expectedAcceptance": 1,
+      "expectedFailures": 15
+    },
+    "liveAuthStillHold": true
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "audit_id": "CHATGPT-P03-FUKUMOTO-ENDO-IDENTIFICATION-20261215",
+  "recorded_at_jst": "2026-12-15T00:54:15.223+09:00",
+  "scope": {
+    "domain": "P03",
+    "ids": [
+      "P03-1",
+      "P03-12",
+      "P03-13"
+    ],
+    "type": "published-original-method-and-reanalysis-evidence",
+    "source_QA_pass_not_requested_without_bytes": true
+  },
+  "repository_branch": "research/acquisition-qa-r142",
+  "formal_qa_base": {
+    "source_pass_total": 81,
+    "source_hold_total": 28,
+    "domain_P03_pass": 0,
+    "domain_P03_total": 9,
+    "as_of": "CODEX_QA_20261215_BATCH.json",
+    "ledger": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+  },
+  "references": [
+    {
+      "type": "original_reviewed_published_article",
+      "doi": "10.1038/s41591-021-01571-8",
+      "url": "https://www.nature.com/articles/s41591-021-01571-8.pdf",
+      "publisher": "Nature Medicine",
+      "publication_year": 2021,
+      "original_checked_sections": [
+        "Results: Data",
+        "Table 1 Policy summary",
+        "Table 2 treated-control counts by survey date",
+        "Fig. 1 effect curves/caption",
+        "Methods matching and sensitivity analyses"
+      ]
+    },
+    {
+      "type": "independent_reanalysis_peer_reviewed_v2",
+      "doi": "10.12688/f1000research.111915.2",
+      "url": "https://f1000research.com/articles/11-456/v2",
+      "author": "Akira Endo",
+      "original_v1_published": "2022-04-25",
+      "revised_v2_published": "2024-04-16",
+      "note": "PMC article sometimes exposes v1 and embedded 2024 response; use the explicitly versioned publisher v2 for current citations."
+    },
+    {
+      "type": "preceding_bayesian_source",
+      "doi": "10.1016/j.ijid.2020.07.052",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7836901/",
+      "previous_audit": "data/audits/CHATGPT_P03_SCHOOL_CLOSURE_PRIMARY_FULLTEXT_GATE_20261215.json"
+    }
+  ],
+  "original_design": {
+    "geography": "Only 26 or 27 prefectures among Japan's 47 (26 for 6 April and earlier; 27 for 10 April and later); not representative nationwide",
+    "observation_unit": "Municipalities in selected prefectures; treatment at each MEXT survey date; daily newly confirmed cases per 100,000 municipal residents",
+    "treatment": "all primary and junior high schools in municipality closed on survey date vs open; partial closures coded missing",
+    "treatment_survey_dates": [
+      "2020-03-04",
+      "2020-03-16",
+      "2020-04-06",
+      "2020-04-10",
+      "2020-04-16",
+      "2020-04-22",
+      "2020-05-11",
+      "2020-06-01"
+    ],
+    "treatment_control_counts": [
+      {
+        "date": "2020-03-04",
+        "treated": 761,
+        "control": 10,
+        "total": 771
+      },
+      {
+        "date": "2020-03-16",
+        "treated": 718,
+        "control": 29,
+        "total": 747
+      },
+      {
+        "date": "2020-04-06",
+        "treated": 256,
+        "control": 483,
+        "total": 739
+      },
+      {
+        "date": "2020-04-10",
+        "treated": 491,
+        "control": 307,
+        "total": 798
+      },
+      {
+        "date": "2020-04-16",
+        "treated": 523,
+        "control": 267,
+        "total": 790
+      },
+      {
+        "date": "2020-04-22",
+        "treated": 710,
+        "control": 80,
+        "total": 790
+      },
+      {
+        "date": "2020-05-11",
+        "treated": 641,
+        "control": 145,
+        "total": 786
+      },
+      {
+        "date": "2020-06-01",
+        "treated": 2,
+        "control": 783,
+        "total": 785,
+        "main_analysis": false
+      }
+    ],
+    "count_check": {
+      "rows": 8,
+      "all_totals_equal_treated_plus_control": true,
+      "all_percentages_round_to_original_table": true
+    },
+    "estimand": "ATC (average treatment effect on the control); treated-control matched municipality means; negative estimate indicates reduction, units confirmed cases per 100,000 population (not percent reduction)",
+    "confounders": "Prior closure status, preceding incidence (total and preceding 7 daily counts), prefecture fixed indicators, coordinates, 39 socioeconomic/political variables, genetic matching with Mahalanobis distance and replacement; caution: these controls do not by themselves guarantee conditional exchangeability.",
+    "uncertainty": "95% frequentist confidence intervals with cluster-robust standard errors; Fig. 1/Fig. 2 plots, original precision not tabulated in extracted text; numerical digitization or primary data analysis not performed.",
+    "methods_limitations": [
+      "No closure state between survey dates",
+      "Day-specific cross-sectional contrasts are not a continuous 2020–2022 treatment-effect series",
+      "No credible estimate of release-duration P03-9 or hospital/severity/death effects P03-3/4/5 from these school incidence figures",
+      "Limited geographic sample and treatment variation, weaker positivity in some dates",
+      "Non-significance not evidence of practical equivalence or zero effect"
+    ]
+  },
+  "reanalysis": {
+    "independent_author": "Akira Endo",
+    "outcome": "Reinterpretation and reanalysis of original school-closure incidence estimand, not a randomized new estimate",
+    "findings": [
+      {
+        "claim": "Original relative effect 95% intervals included 100% reduction for substantial part of observation period",
+        "source": "Endo v2, Relative ATC and ATT estimates / Fig. 1"
+      },
+      {
+        "claim": "Synthetic hypothetical 50% and 80% mitigating effects generally failed statistical significance with same design/sample",
+        "source": "Endo v2 Statistical power demonstration / Fig. 2–3",
+        "distinction": "Method simulation, NOT observed 50% or 80% causal effects"
+      },
+      {
+        "claim": "Reported original April 6 matched pairs drawn from different prefectures",
+        "numerator": 236,
+        "denominator": 483,
+        "source": "Endo reanalysis text; do not read as nationwide sample"
+      },
+      {
+        "claim": "Modified genetic matching propensity-score caliper 0.25 effective sample size",
+        "ess_april6": 7,
+        "ess_april10": 3.8,
+        "source": "Endo reanalysis, section on propensity score and caliper",
+        "distinction": "Reanalysis ESS, NOT original sample size"
+      },
+      {
+        "claim": "Original apparent null evidence cannot eliminate relevant large protective effects and residual confounding remains a concern",
+        "source": "Endo v2 conclusion"
+      }
+    ],
+    "limits": [
+      "Reanalysis cannot establish that school closure was beneficial; its central contribution is that original null result is not a precision-based demonstration of no benefit.",
+      "No direct policy-specific hospitalization, severe illness, or mortality estimand.",
+      "Published version v2 must be distinguished from v1 and archived code revisions."
+    ]
+  },
+  "check_log": {
+    "source": "Publisher PDF retrieved as searchable web text, not downloaded as bytes in this run",
+    "figure_text_checked": true,
+    "exact_figure_point_digitization": false,
+    "jpsre": {
+      "version": "v20",
+      "capabilities_checked": true,
+      "nature_and_pmc_not_allowlisted": true,
+      "already_tested_prior_turn": true,
+      "retried_disallowed_host": false,
+      "source_listing_checked": true
+    },
+    "original_saved_GitHub": false,
+    "original_sha256": null,
+    "primary_figure_numeric_full_audit": false,
+    "third_party_study_original_bytes_retrieved": false
+  },
+  "qa": {
+    "S": "HOLD",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "promotions": 0,
+    "reason": "Missing verified archived publisher full-text byte+SHA/readback and independent exact outcome point/CI extraction, full study scope gap."
+  },
+  "actionable_next": [
+    "Archive official publisher article bytes via authorized external research acquisition route; record immutable original URL/version/JST/SHA and GitHub raw readback. JPSRE v20 restricts hosts, do not bypass.",
+    "Verify exact numerical ATC and CIs from primary underlying replication files or published supplemental tables for two fixed reference dates; do not estimate from plot pixels as original values.",
+    "Separate target populations, method assumptions, treatment date, covariate overlap, uncertainty and scope, and update formal QA only for proved bounded original/version.",
+    "For policy benefit P03-3/4/5/6/9, require separately measured hospitalization/severity/mortality/medical load/after-repeal causal outcomes; do not extrapolate school incidence estimates.",
+    "Preserve Endo 2024 revised v2 and Fukumoto 2021 original as competing interpretations, neither as a confirmed definitive causal claim."
+  ]
+}

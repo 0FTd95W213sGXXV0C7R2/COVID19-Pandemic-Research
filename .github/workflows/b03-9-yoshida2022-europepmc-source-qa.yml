@@ -1,0 +1,85 @@
+name: B03-9 Europe PMC JATS original source QA
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: [.github/workflows/b03-9-yoshida2022-europepmc-source-qa.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check-jats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+      - name: Acquire JATS publisher-deposited version with rights gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import datetime,hashlib,json,pathlib,re,urllib.request,xml.etree.ElementTree as ET
+          tz=datetime.timezone(datetime.timedelta(hours=9))
+          now=lambda:datetime.datetime.now(tz).isoformat(timespec="milliseconds")
+          out={"item_id":"B03-9","recorded_at_jst":now(),"doi":"10.1093/fampra/cmac016","pmcid":"PMC9037356","original_saved":False,"verified_license":False,"analysis_authorized":False,"attempts":[]}
+          options=["https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9037356/fullTextXML",
+                   "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/PMC9037356/unicode"]
+          for url in options:
+            attempt={"url":url,"started_at_jst":now()}
+            try:
+              with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"COVID19-Pandemic-Research/SourceQualityAudit","Accept":"application/xml,text/xml,application/json"}),timeout=16) as response:
+                body=response.read(1500001)
+                attempt.update(http_status=response.status,received_at_jst=now(),content_type=response.headers.get("Content-Type"),bytes=len(body),sha256=hashlib.sha256(body).hexdigest())
+              assert len(body)<1500001,"OVERSIZE"
+              assert body.lstrip().startswith(b"<") and not body.lstrip()[:1000].lower().find(b"<html")>=0,"NOT_JATS_XML"
+              root=ET.fromstring(body)
+              text=" ".join(s.strip() for s in root.itertext() if s and s.strip())
+              norm=text.replace(",","")
+              for term in ["7747","17.7","2.1","4.9","5.3","3.33","2.83","1.53"]:
+                assert term in norm,"EXPECTED_RESULT_MISSING_"+term
+              licenses=[e for e in root.iter() if e.tag.rsplit("}",1)[-1].lower()=="license"]
+              detected=[" ".join(e.itertext())[:1000] for e in licenses]
+              licence_metadata=[{"attrs":dict(e.attrib),"text":t[:250]} for e,t in zip(licenses,detected)]
+              rights_text=" ".join(detected).lower()+" "+" ".join(str(x.attrib) for x in licenses).lower()
+              allowed=any(k in rights_text for k in ["creativecommons.org/licenses/by/","creative commons attribution","creativecommons.org/licenses/by-nc"])
+              out.update(license_evidence=licence_metadata,verified_license=allowed,original_bytes=len(body),original_sha256=hashlib.sha256(body).hexdigest(),source_url=url,
+                checked_claims={"n":7747,"avoided_hospital_visits_pct":17.7,"postponed_hospitalization_or_surgery_pct":2.1,"out_of_medication_pct":4.9,"disease_exacerbation_pct":5.3,"odds_ratio_mental_disease":3.33,"odds_ratio_chronic_pain_or_headache":2.83,"odds_ratio_diabetes":1.53},
+                source_validity="CONTENT_METRIC_PASS; RIGHTS_"+("PASS" if allowed else "HOLD"))
+              if allowed:
+                saved=pathlib.Path("data/raw/research/b03-9/yoshida_2022_jacsis_pmc9037356_europepmc_jats.xml")
+                saved.parent.mkdir(parents=True,exist_ok=True);saved.write_bytes(body)
+                assert hashlib.sha256(saved.read_bytes()).hexdigest()==out["original_sha256"]
+                out["original_saved"]=True;out["saved_source_path"]=str(saved)
+                out["bounded_candidate"]="PASS_REVIEW_JACSIS_7747_ACCESS_BEHAVIOR_AND_DISEASE_SUBGROUP_ONLY"
+              else:out["bounded_candidate"]="HOLD_LICENSE_UNVERIFIED"
+              attempt["result"]="CONTENT_CHECK_PASS"
+              out["attempts"].append(attempt)
+              break
+            except Exception as e:
+              attempt.update(result="FAILED",error=type(e).__name__,detail=str(e)[:180],finished_at_jst=now())
+              out["attempts"].append(attempt)
+          else:out["bounded_candidate"]="HOLD_NO_VALID_ORIGINAL"
+          out["important_limit"]="Not income/age/disability/prefecture all-strata estimates; observations, not policy causality; source rights gate controls public raw archival"
+          path=pathlib.Path("data/audits/CHATGPT_B03_9_YOSHIDA2022_EUROPEPMC_JATS_GATE_20261215.json")
+          path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({k:v for k,v in out.items() if k!="license_evidence"},ensure_ascii=False))
+          PY
+      - name: Preserve reproducible audit with conflict retries
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/audits/CHATGPT_B03_9_YOSHIDA2022_EUROPEPMC_JATS_GATE_20261215.json
+          if [ -f data/raw/research/b03-9/yoshida_2022_jacsis_pmc9037356_europepmc_jats.xml ]; then
+            git add data/raw/research/b03-9/yoshida_2022_jacsis_pmc9037356_europepmc_jats.xml
+          fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "audit(B03-9): record Europe PMC original and rights-gated source content"
+          for i in 1 2 3 4; do
+            git pull --rebase origin research/acquisition-qa-r142
+            if git push origin HEAD:research/acquisition-qa-r142; then exit 0; fi
+            sleep 2
+          done
+          exit 1

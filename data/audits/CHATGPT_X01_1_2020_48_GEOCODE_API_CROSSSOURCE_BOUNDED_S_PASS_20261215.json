@@ -1,0 +1,81 @@
+{
+  "id": "CHATGPT_X01_1_2020_48_GEOCODE_API_CROSSSOURCE_BOUNDED_S_PASS_20261215",
+  "recorded_at_jst": "2026-12-15T08:06:09.660+09:00",
+  "item": "X01-1",
+  "branch": "research/acquisition-qa-r142",
+  "qa_standard": "management/QA_STANDARD_20261214.md section 8",
+  "reused_original": {
+    "path": "data/raw/a05/estat/000032166848_fileKind0.xlsx",
+    "official_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032166848&fileKind=0",
+    "sha256": "be2b2d1ff329794a6b8ff2ed3e3f6484b5acaaf47472ec3e68c52a11c9ba0c54",
+    "bytes": 219088,
+    "blob_sha": "7d3ad3c40ab6954a0869aa6fd512e2df97327578",
+    "this_turn_readback": true,
+    "this_turn_independent_sha256_check": "PASS",
+    "prior_independent_original_qa": "data/audits/R480_A05_2_43776_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
+    "prior_sampled_values": 2802,
+    "prior_sample_matched": 2802,
+    "prior_sample_scope": "2017–2024 A05-2 panel, not targeted exact 48 selected 2020 cells",
+    "downloaded_again": false
+  },
+  "official_eStat_sources": [
+    {
+      "statsDataId": "0004021109",
+      "source": "2015–20 revised population",
+      "url": "https://www.e-stat.go.jp/dbview?sid=0004021109",
+      "observation_code": "2020",
+      "unit": "千人",
+      "value_sha": "76639baa18a04f93b5eb60d3bdc9c75e4516d342027a76f8b896e864ded48111",
+      "meta_sha": "e49272f7c74701f5488a6f0e851cde7b1dfb9c874b2ba1c84e1db17b628be39c",
+      "retrieved_at_jst": "2026-12-15T08:06:03.234+09:00"
+    },
+    {
+      "statsDataId": "0003448237",
+      "source": "2020 census base population",
+      "url": "https://www.e-stat.go.jp/dbview?sid=0003448237",
+      "observation_code": "1601",
+      "unit": "千人",
+      "value_sha": "7bc9ab45f663ef0a7e98780bfc6e9958631f252d43d3889163fd93c6727cc05e",
+      "meta_sha": "2de29c41516c564d250fde38c76c762984a21a95edeab6f7c3055188bab924b2",
+      "retrieved_at_jst": "2026-12-15T08:06:06.926+09:00"
+    }
+  ],
+  "comparison": {
+    "codesA": 48,
+    "codesB": 48,
+    "valuesA": 48,
+    "valuesB": 48,
+    "distinct": 48,
+    "national": 1,
+    "prefectures": 47,
+    "disagree": 0,
+    "missing": 0,
+    "completeA": true,
+    "completeB": true,
+    "selected_population": "Total population, both sexes, all ages, 2020-10-01",
+    "crosswalk": "data/provisional/X01_1_2020_48_OFFICIAL_REGIONAL_CODES_CROSSWALK_20261215.jsonl",
+    "code_names_matching": "48/48",
+    "same_date_published_numbers_matching": "48/48",
+    "independent_original_checks": "Prior R480 source XLSX SHA and risk-adjusted independent sample preserved; two separately published official API table routes directly cross-compared this turn",
+    "avoid_misrepresentation": "Same original publisher e-Stat for both API tables. API-to-API equality is not a full XLSX-cell-specific 48-point independent original test."
+  },
+  "qa": {
+    "before": "HOLD",
+    "after": "PASS",
+    "scope": "Official published 2020-10-01 national plus 47 prefecture geography codes and names, with 48 matched rounded total population values only",
+    "sourcePassBefore": 91,
+    "sourcePassAfter": 92,
+    "sourceHoldAfter": 17,
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "legacy": "HOLD"
+  },
+  "research_scope_gap": [
+    "Municipal areas/wards/cities/towns/villages and boundaries are not covered by either 48-code e-Stat table.",
+    "Full JIS standard certification, municipality crosswalk, and external COVID source matching are not established.",
+    "No extrapolation to other dates, nor a new national sum of rounded prefectural figures."
+  ],
+  "formal_adoption": "LEGACY_UNCHANGED",
+  "model_analysis_performed": false
+}

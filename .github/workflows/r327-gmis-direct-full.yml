@@ -1,0 +1,38 @@
+name: R327 G-MIS saved originals vs candidate full audit
+on:
+  push:
+    paths:
+      - "data/requests/run_r327_gmis_full_audit.txt"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r327-gmis-direct-full
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run full original-to-candidate direct audit
+        run: python scripts/audit_r327_gmis_direct.py
+      - name: Commit verified audit evidence, even if HOLD
+        if: always()
+        run: |
+          if [ -f data/audits/R327_GMIS_ALL_43_DIRECT_COMPARISON.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/audits/R327_GMIS_ALL_43_DIRECT_COMPARISON.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Audit R327 all 43 G-MIS originals against candidate"
+              git pull --rebase origin "$GITHUB_REF_NAME"
+              git push origin "HEAD:$GITHUB_REF_NAME"
+            fi
+          fi

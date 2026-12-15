@@ -1,0 +1,4302 @@
+{
+  "recorded_at_jst": "2026-12-11T23:59:09.997+09:00",
+  "source_head": "83679aa1db5d157b0e7c6a6edd6b7a45b5ff82f8",
+  "sources": [
+    {
+      "path": "data/audits/CODEX_109_CROSS_EVIDENCE_INDEX_20261211.json",
+      "sha": "7098233d40f2cd3e3cd97b81bc5e05e42ca5c07f"
+    },
+    {
+      "path": "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
+      "sha": "b784d518c1ca8d6afb3b02d449acbb9137df6c57"
+    },
+    {
+      "path": "data/audits/CONDITION_EVIDENCE_R192_20261208.json",
+      "sha": "231d7e661c84323f5978a8737f7e4572ac9e74e4"
+    }
+  ],
+  "chapters": {
+    "序論": "研究目的・科学的中立性・既存文献の確認済み範囲",
+    "研究手法": "取得範囲・定義・標本監査・欠損・採用条件",
+    "結果・考察": "採用後のみ実証結果、既存研究と独自結果を分離",
+    "結論・展望": "利益損失・倫理評価・不確実性を踏まえユーザー執筆",
+    "引用文献・参考文献": "書誌と原典確認状態を分離"
+  },
+  "items": [
+    {
+      "id": "P01-2",
+      "title": "Stringency Index",
+      "domain": "P01",
+      "qa": "PASS",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）",
+        "granularity": "日本全国（NAT_TOTAL）・日次"
+      },
+      "source_urls": [
+        "https://github.com/OxCGRT/covid-policy-dataset",
+        "https://github.com/OxCGRT/covid-policy-dataset/blob/main/documentation_and_codebook.md",
+        "https://github.com/OxCGRT/covid-policy-dataset/blob/main/data/OxCGRT_compact_national_v1.csv"
+      ],
+      "evidence_candidates": [
+        "data/audits/R204_PASS_ADOPTION_REVIEW.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "対象・期間・法的強制力・例外",
+      "prior_conditions": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P01-6",
+      "title": "緊急事態宣言の発出・適用・解除",
+      "domain": "P01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）",
+        "granularity": "都道府県別・指定期間"
+      },
+      "source_urls": [
+        "https://www8.cao.go.jp/shougai/whitepaper/r02hakusho/zenbun/hosyo_03.html",
+        "https://hakusyo1.moj.go.jp/jp/69/nfm/n69_2_7_2_0_3.html",
+        "https://www5.cao.go.jp/j-j/cr/cr22/pdf/chr22_4-1.pdf",
+        "https://www.caa.go.jp/policies/policy/consumer_research/white_paper/2021/white_paper_145.html",
+        "https://www.mlit.go.jp/hakusyo/mlit/r01/hakusho/r02/html/nt102000.html",
+        "https://www.kantei.go.jp/jp/singi/novel_coronavirus/th_siryou/sidai_r030416.pdf#page=31",
+        "https://www.caicm.go.jp/expert-meeting/pdf/kihon_h_20210817.pdf",
+        "https://www.caicm.go.jp/expert-meeting/pdf/kihon_h_20210928.pdf",
+        "https://www.caicm.go.jp/citizen/corona/emergency.html",
+        "https://www.caicm.go.jp/news/pdf/houkoku_r031008.pdf",
+        "https://www.caicm.go.jp/emergency/pdf/kouji_20210423.pdf",
+        "https://www.caicm.go.jp/expert-meeting/pdf/kihon_h_20210514.pdf",
+        "https://www.caicm.go.jp/emergency/pdf/kouji_20210909.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/R196_CABINET_WEB_EVIDENCE.json",
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "対象・期間・法的強制力・例外",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P01-7",
+      "title": "まん延防止等重点措置の発出・適用・解除",
+      "domain": "P01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2021-04-05～2022-03-21（89区間、既存監査範囲）",
+        "granularity": "都道府県別・指定期間"
+      },
+      "source_urls": [
+        "https://hakusyo1.moj.go.jp/jp/69/nfm/n69_2_7_2_0_3.html",
+        "https://www.cao.go.jp/minister/2111_d_yamagiwa/kaiken/20220304kaiken.html",
+        "https://www5.cao.go.jp/j-j/cr/cr22/pdf/chr22_4-1.pdf",
+        "https://www.mhlw.go.jp/content/11601000/000810687.pdf",
+        "https://www8.cao.go.jp/shougai/whitepaper/r03hakusho/zenbun/h2_01_02.html",
+        "https://www.kantei.go.jp/jp/singi/novel_coronavirus/th_siryou/sidai_r030817.pdf#page=45",
+        "https://www.caicm.go.jp/citizen/corona/emergency.html",
+        "https://www.caicm.go.jp/expert-meeting/pdf/kihon_h_20210817.pdf",
+        "https://www.caicm.go.jp/expert-meeting/pdf/kihon_h_20210928.pdf",
+        "https://www.caicm.go.jp/citizen/corona/emergency.html",
+        "https://www.caicm.go.jp/news/pdf/houkoku_r031008.pdf",
+        "https://www.caicm.go.jp/emergency/pdf/kouji_20210423.pdf",
+        "https://www.caicm.go.jp/expert-meeting/pdf/kihon_h_20210514.pdf",
+        "https://www.caicm.go.jp/emergency/pdf/kouji_20210909.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/R196_CABINET_WEB_EVIDENCE.json",
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "対象・期間・法的強制力・例外",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P01-8",
+      "title": "学校閉鎖政策",
+      "domain": "P01",
+      "qa": "PASS",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）",
+        "granularity": "日本全国（NAT_TOTAL）・日次"
+      },
+      "source_urls": [
+        "https://github.com/OxCGRT/covid-policy-dataset",
+        "https://github.com/OxCGRT/covid-policy-dataset/blob/main/documentation_and_codebook.md",
+        "https://github.com/OxCGRT/covid-policy-dataset/blob/main/data/OxCGRT_compact_national_v1.csv"
+      ],
+      "evidence_candidates": [
+        "data/audits/R204_PASS_ADOPTION_REVIEW.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "対象・期間・法的強制力・例外",
+      "prior_conditions": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P01-10",
+      "title": "営業時間短縮要請",
+      "domain": "P01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2021～2022年の一部措置期間",
+        "granularity": "東京都・政策条件及び行政記録"
+      },
+      "source_urls": [
+        "https://www.spt.metro.tokyo.lg.jp/seisakukikaku/corona_torikumi_2306a/pageindices/index121.html",
+        "https://www.sangyo-rodo.metro.tokyo.lg.jp/information/topics/2022/01/2022011901",
+        "https://www.bousai.metro.tokyo.lg.jp/1009757/1020863.html"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "対象・期間・法的強制力・例外",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P01-20",
+      "title": "政策対象地域及び対象人口",
+      "domain": "P01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020～2022年；人口母数2020～2022年",
+        "granularity": "都道府県別・指定期間；人口母数候補：全国・47都道府県、毎年10月1日"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/dbview?sid=0003448222",
+        "https://www.e-stat.go.jp/dbview?sid=0004001644"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-10.json",
+        "data/audits/DOT-AUD-20261209-10_PLAN.json",
+        "data/audits/DOT-AUD-20261209-11.json",
+        "data/audits/DOT-AUD-20261209-11_PLAN.json",
+        "data/audits/DOT-AUD-20261209-34.json",
+        "data/audits/DOT-AUD-20261209-34_PLAN.json",
+        "data/audits/DOT-AUD-20261210-24_A05_2_2022_CROSS_PUBLICATION.json",
+        "data/audits/DOT-AUD-20261211-04_P01_RELEASE_PLAN.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R199_ANALYSIS_PROFILE.json",
+        "data/audits/R199_ANALYSIS_READINESS.json",
+        "data/audits/R200_METADATA_BATCH1.json",
+        "data/audits/R200_METADATA_COVERAGE.json",
+        "data/audits/R203_CROSS_SOURCE_COORDINATES.json",
+        "data/audits/R205_LABEL_CHECK_PART1.json",
+        "data/audits/R206_ITEM_LINKAGE_PART1.json",
+        "data/audits/R206_ITEM_LINKAGE_SUMMARY.json",
+        "data/audits/R265_DENOMINATOR_109_POLICY_177_VERIFICATION.json",
+        "data/audits/R265_P01_20_POLICY_INTERVAL_POPULATION_177_JOIN_WITNESS.jsonl",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "対象・期間・法的強制力・例外",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P01-22",
+      "title": "政策の法的拘束力",
+      "domain": "P01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2021～2022年の一部措置期間",
+        "granularity": "東京都・政策条件及び行政記録"
+      },
+      "source_urls": [
+        "https://www.spt.metro.tokyo.lg.jp/seisakukikaku/corona_torikumi_2306a/pageindices/index121.html",
+        "https://www.sangyo-rodo.metro.tokyo.lg.jp/information/topics/2022/01/2022011901",
+        "https://www.bousai.metro.tokyo.lg.jp/1009757/1020863.html"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "対象・期間・法的強制力・例外",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P01-23",
+      "title": "政策の例外規定",
+      "domain": "P01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2022-01-21～02-13",
+        "granularity": "東京都・政策条件及び行政記録"
+      },
+      "source_urls": [
+        "https://www.spt.metro.tokyo.lg.jp/seisakukikaku/corona_torikumi_2306a/pageindices/index121.html",
+        "https://www.sangyo-rodo.metro.tokyo.lg.jp/information/topics/2022/01/2022011901",
+        "https://www.bousai.metro.tokyo.lg.jp/1009757/1020863.html"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "対象・期間・法的強制力・例外",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P02-1",
+      "title": "人流",
+      "domain": "P02",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020年（全期間未確認）",
+        "granularity": "日次・都道府県別"
+      },
+      "source_urls": [
+        "https://doi.org/10.6084/m9.figshare.14658618.v1",
+        "https://ndownloader.figshare.com/files/28166295"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "政策・感染情報・自発行動の分離",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P02-13",
+      "title": "自発的な行動変容",
+      "domain": "P02",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020年初期",
+        "granularity": "47都道府県モデル・東京都寄与割合"
+      },
+      "source_urls": [
+        "https://doi.org/10.1371/journal.pone.0252468"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "政策・感染情報・自発行動の分離",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P03-1",
+      "title": "政策別感染抑制効果",
+      "domain": "P03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020～2021年（研究別、連続系列ではない）",
+        "granularity": "研究別・地域別の公表推定値またはモデル概要"
+      },
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7429510/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9315273/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8101538/"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "感染抑制・反証・識別限界",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P03-3",
+      "title": "入院抑制効果",
+      "domain": "P03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "未確定",
+        "granularity": "死亡モデルのみ・対象アウトカム未確認"
+      },
+      "source_urls": [
+        "https://doi.org/10.1017/S0950268826102234"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "感染抑制・反証・識別限界",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P03-4",
+      "title": "重症化抑制効果",
+      "domain": "P03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "未確定",
+        "granularity": "死亡モデルのみ・対象アウトカム未確認"
+      },
+      "source_urls": [
+        "https://doi.org/10.1017/S0950268826102234"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "感染抑制・反証・識別限界",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P03-5",
+      "title": "死亡抑制効果",
+      "domain": "P03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "first three waves 2020–2021",
+        "granularity": "modeled counterfactual deaths"
+      },
+      "source_urls": [
+        "https://doi.org/10.1017/S0950268826102234"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "感染抑制・反証・識別限界",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P03-6",
+      "title": "医療逼迫軽減効果",
+      "domain": "P03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020～2021年（研究別、連続系列ではない）",
+        "granularity": "研究別・地域別の公表推定値またはモデル概要"
+      },
+      "source_urls": [
+        "https://www.fujipress.jp/jdr/dr/dsstr001600010006/?lang=ja"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "感染抑制・反証・識別限界",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P03-12",
+      "title": "政策別の効果量及び信頼区間",
+      "domain": "P03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2021年3月1日前後21日",
+        "granularity": "都道府県ペア別・研究推定値"
+      },
+      "source_urls": [
+        "https://cegh.net/article/S2213398422001919/pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7429510/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9315273/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8101538/",
+        "https://www.fujipress.jp/jdr/dr/dsstr001600010006/?lang=ja"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "感染抑制・反証・識別限界",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P03-13",
+      "title": "政策効果を推定した先行研究のモデル及び仮定",
+      "domain": "P03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020～2021年（研究別、連続系列ではない）",
+        "granularity": "研究別・地域別の公表推定値またはモデル概要"
+      },
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7429510/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9315273/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8101538/",
+        "https://www.fujipress.jp/jdr/dr/dsstr001600010006/?lang=ja"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "感染抑制・反証・識別限界",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "E00-1",
+      "title": "新規陽性者数",
+      "domain": "E00",
+      "qa": "PASS",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020-01-16～2023-05-08（保存データ1,209日・日付欠落0）",
+        "granularity": "全国・報告日別・新規陽性者報告数"
+      },
+      "source_urls": [
+        "https://covid19.mhlw.go.jp/public/opendata/newly_confirmed_cases_daily.csv"
+      ],
+      "evidence_candidates": [
+        "data/audits/R204_PASS_ADOPTION_REVIEW.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "リスクの時期差・背景",
+      "prior_conditions": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "E00-4",
+      "title": "検査陽性率",
+      "domain": "E00",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2022-06-06～2022-08-22週（2週判読保留）",
+        "granularity": "東京都北区・週別・指定検査機関"
+      },
+      "source_urls": [
+        "https://covid19.mhlw.go.jp/extensions/public/index2.html",
+        "https://www.mhlw.go.jp/stf/covid-19/open-data.html"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-33.json",
+        "data/audits/DOT-AUD-20261209-33_PLAN.json",
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R210_ACQUISITION_QUEUE_RECONCILIATION.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "リスクの時期差・背景",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "E00-7",
+      "title": "重症者数",
+      "domain": "E00",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "全国公表CSV照合済み2020-05-09～2023-05-08（1,095日）；補助系列・公表末日はHOLD",
+        "granularity": "全国・日次"
+      },
+      "source_urls": [
+        "https://covid19.mhlw.go.jp/public/opendata/severe_cases_daily.csv"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_E00_7_SEVERE_1095_ORIGINAL_AND_1089_MA_RECHECK_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "リスクの時期差・背景",
+      "prior_conditions": {
+        "1": "PASS",
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "E00-8",
+      "title": "死亡者数及び死亡報告増分",
+      "domain": "E00",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020-05-09～2023-05-08（保存1,095日。初日増分は計算対象外）",
+        "granularity": "全国・報告日別・累積死亡報告／日次増分／7日移動平均"
+      },
+      "source_urls": [
+        "https://covid19.mhlw.go.jp/public/opendata/deaths_cumulative_daily.csv"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "リスクの時期差・背景",
+      "prior_conditions": {
+        "1": "PASS",
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "E00-12",
+      "title": "変異株構成比",
+      "domain": "E00",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2024年第26～29週",
+        "granularity": "民間検査機関ゲノム解析標本・3系統"
+      },
+      "source_urls": [
+        "https://www.niid.go.jp/niid/images/cepr/covid-19/240913_KP3.pdf#page=2",
+        "https://www.mhlw.go.jp/content/10906000/000836424.pdf#page=7"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "リスクの時期差・背景",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "E00-13",
+      "title": "ワクチン接種回数及び接種率",
+      "domain": "E00",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2024-03-31累積",
+        "granularity": "全国・年齢4区分・接種回数別"
+      },
+      "source_urls": [
+        "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/yobou-sesshu/syukeihou_00002.html"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261211-10_E00_13_PLAN.json",
+        "data/audits/DOT-AUD-20261211-10_E00_13_RESULT.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "リスクの時期差・背景",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "A01-1",
+      "title": "救急搬送困難事案件数",
+      "domain": "A01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "先頭2020-03-30、最後に確認した非コロナ疑い系列2024-03-31（全指標の最終観測日未確定）",
+        "granularity": "週次・消防本部／都道府県別、コロナ疑い区分を含む候補"
+      },
+      "source_urls": [
+        "https://www.fdma.go.jp/disaster/coronavirus/items/coronavirus_data.xlsx"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "急患のアクセスと地域格差",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "A01-3",
+      "title": "救急搬送人員",
+      "domain": "A01",
+      "qa": "PASS",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024年8年",
+        "granularity": "全国・暦年・救急自動車搬送人員（人）／出動件数（件）"
+      },
+      "source_urls": [
+        "https://www.fdma.go.jp/pressrelease/houdou/items/230118_kyuuki_1.pdf",
+        "https://www.fdma.go.jp/pressrelease/houdou/items/20240126_kyuki_01.pdf",
+        "https://www.fdma.go.jp/pressrelease/houdou/items/kyuuki_20260116.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/R204_PASS_ADOPTION_REVIEW.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "急患のアクセスと地域格差",
+      "prior_conditions": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "A01-6",
+      "title": "病院収容所要時間",
+      "domain": "A01",
+      "qa": "PASS",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024年8年",
+        "granularity": "全国・暦年・119番通報から現場到着/医師引継ぎまでの平均所要時間（分）"
+      },
+      "source_urls": [
+        "https://www.fdma.go.jp/publication/hakusho/r5/items/r5_kihonkoumoku.pdf",
+        "https://www.mhlw.go.jp/content/12404000/001527623.pdf",
+        "https://www.fdma.go.jp/publication/hakusho/r7/report4/69320.html",
+        "https://www.fdma.go.jp/pressrelease/houdou/items/kyuuki_20260116.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/R204_PASS_ADOPTION_REVIEW.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "急患のアクセスと地域格差",
+      "prior_conditions": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "A02-1",
+      "title": "外来患者数及び延数",
+      "domain": "A02",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）",
+        "granularity": "病院外来患者延数・全国及び47都道府県年次、全国月次；R296全国・年次/月次3病院区分、R297 47都道府県別・各年・総数/精神科/一般/地域医療支援（再掲、非加算）；R298：2017/2018年G4の指定都市・東京都区部・中核市144地域年、各4病院区分（地域の再掲・医療支援病院の再掲は非加算）"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/dbview?sid=0004019978",
+        "https://www.e-stat.go.jp/dbview?sid=0004024166",
+        "https://www.e-stat.go.jp/dbview?sid=0004029026",
+        "https://www.e-stat.go.jp/dbview?sid=0004045407",
+        "https://www.e-stat.go.jp/dbview?sid=0004045393",
+        "https://www.e-stat.go.jp/dbview?sid=0004045387",
+        "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000031781108&fileKind=1",
+        "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000031865547&fileKind=1",
+        "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000031978322&fileKind=1",
+        "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000032191385&fileKind=1",
+        "https://www.e-stat.go.jp/dbview?sid=0004019963",
+        "https://www.e-stat.go.jp/dbview?sid=0004024132",
+        "https://www.e-stat.go.jp/dbview?sid=0004029012",
+        "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000031781150&fileKind=1",
+        "https://www.e-stat.go.jp/stat-search/file-download?&statInfId=000031865589&fileKind=1",
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031978364&fileKind=1",
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032191427&fileKind=1"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-12.json",
+        "data/audits/DOT-AUD-20261209-12_PLAN.json",
+        "data/audits/DOT-AUD-20261209-13.json",
+        "data/audits/DOT-AUD-20261209-13_PLAN.json",
+        "data/audits/DOT-AUD-20261209-14.json",
+        "data/audits/DOT-AUD-20261209-14_PLAN.json",
+        "data/audits/DOT-AUD-20261211-31_A02_1_2024_PLAN.json",
+        "data/audits/DOT-AUD-20261211-31_A02_1_2024_RESULT.json",
+        "data/audits/DOT-AUD-20261211-33_A02_1_FLOOD_MONTHS_PLAN.json",
+        "data/audits/DOT-AUD-20261211-33_A02_1_FLOOD_MONTHS_RESULT.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R199_ANALYSIS_PROFILE.json",
+        "data/audits/R199_ANALYSIS_READINESS.json",
+        "data/audits/R200_METADATA_BATCH1.json",
+        "data/audits/R200_METADATA_COVERAGE.json",
+        "data/audits/R203_CROSS_SOURCE_COORDINATES.json",
+        "data/audits/R205_LABEL_CHECK_PART1.json",
+        "data/audits/R206_ITEM_LINKAGE_PART1.json",
+        "data/audits/R206_ITEM_LINKAGE_SUMMARY.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_A02_1_286_SAVED_OUTPATIENT_MONTHLY_INTERNAL_QA_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json",
+        "data/audits/R294_A02_1_312_CANDIDATE_SUPPLEMENT_INTEGRATION_20261211.json",
+        "data/audits/R295_A02_1_R201_SEMANTIC_OVERLAP_20261211.json",
+        "data/audits/R296_A02_1_150_NONOVERLAP_INTEGRATION_AUDIT_20261211.json",
+        "data/audits/R296_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R297_A02_1_G4_752_PREFECTURE_INTEGRATION_AUDIT_20261211.json",
+        "data/audits/R297_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R298_A02_1_G4_2017_2018_CITY_REPRINT_INTEGRATION_AUDIT_20261211.json",
+        "data/audits/R298_COMBINED_CORPUS_MANIFEST.json"
+      ],
+      "limitations": "診療量減少と未充足医療の区別",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "A02-2",
+      "title": "新入院患者数",
+      "domain": "A02",
+      "qa": "PASS",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024年の全国総数（各年12か月＋年計、8年104値）。2017～2020年原本CSV・2021～2024年公式e-Stat API",
+        "granularity": "全国・暦年／月次・病院報告の新入院患者総数（人）・病院／病床別原資料は保持（横断比較は別途HOLD）"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/stat-search/database?statdisp_id=0004019961",
+        "https://www.e-stat.go.jp/stat-search/database?statdisp_id=0004024130",
+        "https://www.e-stat.go.jp/stat-search/database?statdisp_id=0004029010",
+        "https://www.e-stat.go.jp/stat-search/database?statdisp_id=0004045391",
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031781106&fileKind=1",
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031865545&fileKind=1",
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031978320&fileKind=1",
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032191383&fileKind=1"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-06.json",
+        "data/audits/DOT-AUD-20261209-06_PLAN.json",
+        "data/audits/R199_ANALYSIS_PROFILE.json",
+        "data/audits/R199_ANALYSIS_READINESS.json",
+        "data/audits/R200_METADATA_BATCH1.json",
+        "data/audits/R200_METADATA_BATCH2.json",
+        "data/audits/R200_METADATA_COVERAGE.json",
+        "data/audits/R203_CROSS_SOURCE_COORDINATES.json",
+        "data/audits/R204_PASS_ADOPTION_REVIEW.json",
+        "data/audits/R205_LABEL_CHECK_PART1.json",
+        "data/audits/R206_ITEM_LINKAGE_PART1.json",
+        "data/audits/R206_ITEM_LINKAGE_SUMMARY.json",
+        "data/audits/R207_UNIT_SEMANTICS_AND_INDICATOR_SCOPE.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "診療量減少と未充足医療の区別",
+      "prior_conditions": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "A02-14",
+      "title": "医療を受けられなかった患者の割合",
+      "domain": "A02",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2023年・別標本調査時期未確認",
+        "granularity": "日本オンライン調査・在日ベトナム人別標本"
+      },
+      "source_urls": [
+        "https://doi.org/10.3389/ijph.2024.1607639",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12542345/"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "診療量減少と未充足医療の区別",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "A03-4",
+      "title": "がん検診受診者数及び受診率",
+      "domain": "A03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2019・2022年（国民生活基礎調査）；2021年度（地域保健・健康増進事業報告）",
+        "granularity": "調査年・地域コード・がん種・年齢・性別・受診区分別（コード意味未確定）"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/dbview?sid=0003442407",
+        "https://www.e-stat.go.jp/dbview?sid=0002041074",
+        "https://www.e-stat.go.jp/dbview?sid=0004044898",
+        "https://www.e-stat.go.jp/dbview?sid=0004044899",
+        "https://www.e-stat.go.jp/dbview?sid=0004044900",
+        "https://www.e-stat.go.jp/dbview?sid=0004044901"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-07.json",
+        "data/audits/DOT-AUD-20261209-07_PLAN.json",
+        "data/audits/DOT-AUD-20261209-08.json",
+        "data/audits/DOT-AUD-20261209-08_PLAN.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R199_ANALYSIS_PROFILE.json",
+        "data/audits/R199_ANALYSIS_READINESS.json",
+        "data/audits/R200_METADATA_BATCH2.json",
+        "data/audits/R200_METADATA_BATCH3.json",
+        "data/audits/R200_METADATA_COVERAGE.json",
+        "data/audits/R203_CROSS_SOURCE_COORDINATES.json",
+        "data/audits/R205_LABEL_CHECK_PART1.json",
+        "data/audits/R205_LABEL_CHECK_PART2.json",
+        "data/audits/R205_LABEL_CHECK_PART2_UNIT_DIAGNOSIS.json",
+        "data/audits/R206_ITEM_LINKAGE_PART1.json",
+        "data/audits/R206_ITEM_LINKAGE_PART2.json",
+        "data/audits/R206_ITEM_LINKAGE_SUMMARY.json",
+        "data/audits/R207_UNIT_SEMANTICS_AND_INDICATOR_SCOPE.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "非COVID患者の診療機会",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "A03-6",
+      "title": "がん診断時の進行度",
+      "domain": "A03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2018～2022年（749施設）、2018～2023年（738施設）",
+        "granularity": "全国・継続参加施設別集計・がん種別・病期別"
+      },
+      "source_urls": [
+        "https://ganjoho.jp/public/qa_links/report/hosp_c/pdf/2022_report.pdf",
+        "https://ganjoho.jp/public/qa_links/report/hosp_c/pdf/2023_report.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-27.json",
+        "data/audits/DOT-AUD-20261209-27_PLAN.json",
+        "data/audits/DOT-AUD-20261209-28.json",
+        "data/audits/DOT-AUD-20261209-28_PLAN.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R210_ACQUISITION_QUEUE_RECONCILIATION.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "非COVID患者の診療機会",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "A03-14",
+      "title": "診断遅延",
+      "domain": "A03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2018年3月～2019年3月・2020年3月～2021年3月",
+        "granularity": "単一病院・82人対75人"
+      },
+      "source_urls": [
+        "https://doi.org/10.1177/03000605221097375"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "非COVID患者の診療機会",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "A04-1",
+      "title": "COVID-19実入院患者数",
+      "domain": "A04",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2021-12-01～2024-03-06（43公表時点の候補セル）",
+        "granularity": "医療機関別・都道府県別・公表スナップショット（COVID-19入院候補）"
+      },
+      "source_urls": [
+        "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00335.html",
+        "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00327.html"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261211-14_A04_GMIS_PLAN.json",
+        "data/audits/DOT-AUD-20261211-14_A04_GMIS_RESULT.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "救命・実稼働・資源不足",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "A04-3",
+      "title": "即応病床数",
+      "domain": "A04",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2021-12-01～2024-03-06（43公表時点の候補セル）",
+        "granularity": "医療機関別・都道府県別・公表スナップショット（即応病床候補）"
+      },
+      "source_urls": [
+        "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00335.html",
+        "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00327.html"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "救命・実稼働・資源不足",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "A05-1",
+      "title": "全国及び都道府県別人口",
+      "domain": "A05",
+      "qa": "PASS",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024年各年10月1日（全国＋47都道府県、384セル）",
+        "granularity": "年次・全国及び都道府県・男女計総人口・千人"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/dbview?sid=0004021108",
+        "https://www.e-stat.go.jp/dbview?sid=0003448231"
+      ],
+      "evidence_candidates": [
+        "data/audits/R199_ANALYSIS_PROFILE.json",
+        "data/audits/R199_ANALYSIS_READINESS.json",
+        "data/audits/R200_METADATA_BATCH2.json",
+        "data/audits/R200_METADATA_COVERAGE.json",
+        "data/audits/R203_CROSS_SOURCE_COORDINATES.json",
+        "data/audits/R204_PASS_ADOPTION_REVIEW.json",
+        "data/audits/R205_LABEL_CHECK_PART2.json",
+        "data/audits/R205_LABEL_CHECK_PART2_UNIT_DIAGNOSIS.json",
+        "data/audits/R206_ITEM_LINKAGE_PART1.json",
+        "data/audits/R206_ITEM_LINKAGE_SUMMARY.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "資源偏在・需要との不一致",
+      "prior_conditions": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "A05-2",
+      "title": "年齢階級別人口",
+      "domain": "A05",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024年",
+        "granularity": "全国・男女2区分・19年齢階級・年次（日本人人口、直接確認範囲）；R246～R249追加は北海道・青森・岩手・宮城・秋田・山形・福島・茨城×2017～2020年各10月1日×男女3区分×年齢19公表区分・千人・総人口（既存日本人人口とは別系列）；R250追加：栃木・群馬×2017～2020年各10月1日×男女3×年齢19公表区分、総人口・千人（日本人人口とは別系列）；R251追加：埼玉・千葉・東京・神奈川×2017～2020年10月1日×男女3×年齢19公表区分、総人口・千人。2021以降の別版・別統計と合算しない；R252追加：大阪・兵庫×2017～2020年各10月1日×男女3×年齢19公表区分、総人口・千人。既存日本人人口と別系列；R253追加：奈良・和歌山2017～2020年10月1日・総人口、性3×年齢19・千人；R254追加：鳥取・島根2017～2020年10月1日・総人口、男女3×年齢19・千人；R255追加：岡山・広島2017～2020年10月1日・総人口、男女3×年齢19・千人；R256追加：山口・徳島・香川・愛媛各2017～2020年10月1日・総人口、男女3×年齢19・千人（日本人人口は別系列）；R257追加：高知・福岡・佐賀・長崎の2017～2020年10月1日、総人口・男女3×年齢19、千人（別年・日本人人口は含まない）；R258追加：熊本・大分・宮崎・鹿児島の2017～2020年10月1日、総人口・男女3×年齢19、千人（別年・日本人人口は含まない）；R259追加：沖縄2017～2020年10月1日総人口、男女3×年齢19、千人。三重など既存他系列との意味重複を調査まで取得対象外；R261保存済みR147表0004021109三重県228座標、総人口・千人・2017～2020年、二重取得せず正規化。2017～2019年補間補正及び2020年接続点は別年と区別"
+      },
+      "source_urls": [
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/18740403.pdf#page=13",
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/25810407.pdf#page=13",
+        "https://www.e-stat.go.jp/dbview?sid=0004021109"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-41.json",
+        "data/audits/DOT-AUD-20261209-41_PLAN.json",
+        "data/audits/DOT-AUD-20261210-04-plan.json",
+        "data/audits/DOT-AUD-20261210-04.json",
+        "data/audits/DOT-AUD-20261210-10-plan.json",
+        "data/audits/DOT-AUD-20261210-10.json",
+        "data/audits/DOT-AUD-20261210-11-plan.json",
+        "data/audits/DOT-AUD-20261210-11.json",
+        "data/audits/DOT-AUD-20261210-23_A05_2_2023_COORDINATES.zip",
+        "data/audits/DOT-AUD-20261210-23_A05_2_2023_CROSS_PUBLICATION.json",
+        "data/audits/DOT-AUD-20261210-24_A05_2_2022_COORDINATES.zip",
+        "data/audits/DOT-AUD-20261210-24_A05_2_2022_CROSS_PUBLICATION.json",
+        "data/audits/DOT-AUD-20261210-31_R251_PLAN.json",
+        "data/audits/DOT-AUD-20261210-31_R251_RESULT.json",
+        "data/audits/DOT-AUD-20261210-32_R252_PLAN.json",
+        "data/audits/DOT-AUD-20261210-32_R252_RESULT.json",
+        "data/audits/DOT-AUD-20261210-33_A05_2_22PREF_NAMES.json",
+        "data/audits/DOT-AUD-20261210-33_A05_2_22PREF_PLAN.json",
+        "data/audits/DOT-AUD-20261210-33_A05_2_22PREF_RESULT.json",
+        "data/audits/DOT-AUD-20261210-34_A05_2_TABLE10_SERIES_BRIDGE.json",
+        "data/audits/DOT-AUD-20261210-35_A05_2_9PREF_NAMES.json",
+        "data/audits/DOT-AUD-20261210-35_A05_2_9PREF_PLAN.json",
+        "data/audits/DOT-AUD-20261210-35_A05_2_9PREF_RESULT.json",
+        "data/audits/DOT-AUD-20261210-36_R262_PLAN.json",
+        "data/audits/DOT-AUD-20261210-36_R262_RESULT.json",
+        "data/audits/DOT-AUD-20261210-37_R264_PLAN.json",
+        "data/audits/DOT-JPSRE-T01-REAL-REPLAY-20261209.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R237_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R238_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R239_A05_2_PARTIAL_CHECK.json",
+        "data/audits/R243_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R246_A05_2_HOKKAIDO_AOMORI_PLAN.json",
+        "data/audits/R246_A05_2_HOKKAIDO_AOMORI_VERIFICATION.json",
+        "data/audits/R246_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R247_A05_2_03000_1.json",
+        "data/audits/R247_A05_2_03000_115.json",
+        "data/audits/R247_A05_2_04000_1.json",
+        "data/audits/R247_A05_2_04000_115.json",
+        "data/audits/R247_A05_2_PLAN.json",
+        "data/audits/R247_A05_2_VERIFICATION.json",
+        "data/audits/R247_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R248_A05_2_05000_1.json",
+        "data/audits/R248_A05_2_05000_115.json",
+        "data/audits/R248_A05_2_06000_1.json",
+        "data/audits/R248_A05_2_06000_115.json",
+        "data/audits/R248_A05_2_PLAN.json",
+        "data/audits/R248_A05_2_VERIFICATION.json",
+        "data/audits/R248_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R249_A05_2_07000_1.json",
+        "data/audits/R249_A05_2_07000_115.json",
+        "data/audits/R249_A05_2_08000_1.json",
+        "data/audits/R249_A05_2_08000_115.json",
+        "data/audits/R249_A05_2_PLAN.json",
+        "data/audits/R249_A05_2_VERIFICATION.json",
+        "data/audits/R249_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R250_A05_2_09000_1.json",
+        "data/audits/R250_A05_2_09000_115.json",
+        "data/audits/R250_A05_2_10000_1.json",
+        "data/audits/R250_A05_2_10000_115.json",
+        "data/audits/R250_A05_2_PLAN.json",
+        "data/audits/R250_A05_2_VERIFICATION.json",
+        "data/audits/R250_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R251_A05_2_11000_1.json",
+        "data/audits/R251_A05_2_11000_115.json",
+        "data/audits/R251_A05_2_12000_1.json",
+        "data/audits/R251_A05_2_12000_115.json",
+        "data/audits/R251_A05_2_13000_1.json",
+        "data/audits/R251_A05_2_13000_115.json",
+        "data/audits/R251_A05_2_14000_1.json",
+        "data/audits/R251_A05_2_14000_115.json",
+        "data/audits/R251_A05_2_PLAN.json",
+        "data/audits/R251_A05_2_VERIFICATION.json",
+        "data/audits/R251_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R252_A05_2_27000_1.json",
+        "data/audits/R252_A05_2_27000_115.json",
+        "data/audits/R252_A05_2_28000_1.json",
+        "data/audits/R252_A05_2_28000_115.json",
+        "data/audits/R252_A05_2_PLAN.json",
+        "data/audits/R252_A05_2_VERIFICATION.json",
+        "data/audits/R252_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R253_A05_2_29000_1.json",
+        "data/audits/R253_A05_2_29000_115.json",
+        "data/audits/R253_A05_2_30000_1.json",
+        "data/audits/R253_A05_2_30000_115.json",
+        "data/audits/R253_A05_2_PLAN.json",
+        "data/audits/R253_A05_2_VERIFICATION.json",
+        "data/audits/R253_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R254_A05_2_31000_1.json",
+        "data/audits/R254_A05_2_31000_115.json",
+        "data/audits/R254_A05_2_32000_1.json",
+        "data/audits/R254_A05_2_32000_115.json",
+        "data/audits/R254_A05_2_PLAN.json",
+        "data/audits/R254_A05_2_VERIFICATION.json",
+        "data/audits/R254_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R255_A05_2_33000_1.json",
+        "data/audits/R255_A05_2_33000_115.json",
+        "data/audits/R255_A05_2_34000_1.json",
+        "data/audits/R255_A05_2_34000_115.json",
+        "data/audits/R255_A05_2_PLAN.json",
+        "data/audits/R255_A05_2_VERIFICATION.json",
+        "data/audits/R255_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R256_A05_2_35000_1.json",
+        "data/audits/R256_A05_2_35000_115.json",
+        "data/audits/R256_A05_2_36000_1.json",
+        "data/audits/R256_A05_2_36000_115.json",
+        "data/audits/R256_A05_2_37000_1.json",
+        "data/audits/R256_A05_2_37000_115.json",
+        "data/audits/R256_A05_2_38000_1.json",
+        "data/audits/R256_A05_2_38000_115.json",
+        "data/audits/R256_A05_2_PLAN.json",
+        "data/audits/R256_A05_2_VERIFICATION.json",
+        "data/audits/R256_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R257_A05_2_39000_1.json",
+        "data/audits/R257_A05_2_39000_115.json",
+        "data/audits/R257_A05_2_40000_1.json",
+        "data/audits/R257_A05_2_40000_115.json",
+        "data/audits/R257_A05_2_41000_1.json",
+        "data/audits/R257_A05_2_41000_115.json",
+        "data/audits/R257_A05_2_42000_1.json",
+        "data/audits/R257_A05_2_42000_115.json",
+        "data/audits/R257_A05_2_PLAN.json",
+        "data/audits/R257_A05_2_VERIFICATION.json",
+        "data/audits/R257_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R258_A05_2_43000_1.json",
+        "data/audits/R258_A05_2_43000_115.json",
+        "data/audits/R258_A05_2_44000_1.json",
+        "data/audits/R258_A05_2_44000_115.json",
+        "data/audits/R258_A05_2_45000_1.json",
+        "data/audits/R258_A05_2_45000_115.json",
+        "data/audits/R258_A05_2_46000_1.json",
+        "data/audits/R258_A05_2_46000_115.json",
+        "data/audits/R258_A05_2_PLAN.json",
+        "data/audits/R258_A05_2_VERIFICATION.json",
+        "data/audits/R258_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R259_A05_2_47000_1.json",
+        "data/audits/R259_A05_2_47000_115.json",
+        "data/audits/R259_A05_2_PLAN.json",
+        "data/audits/R259_A05_2_VERIFICATION.json",
+        "data/audits/R259_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R260_A05_2_47_PREFECTURE_COVERAGE_RECONCILIATION.json",
+        "data/audits/R261_A05_2_MIE_NORMALIZATION_PLAN.json",
+        "data/audits/R261_A05_2_MIE_NORMALIZATION_VERIFICATION.json",
+        "data/audits/R261_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R262_A05_2_11000_OFFICIAL_API.json",
+        "data/audits/R262_A05_2_12000_OFFICIAL_API.json",
+        "data/audits/R262_A05_2_13000_OFFICIAL_API.json",
+        "data/audits/R262_A05_2_14000_OFFICIAL_API.json",
+        "data/audits/R262_A05_2_2021_2024_KANTO_MANIFEST.json",
+        "data/audits/R262_A05_2_2021_2024_KANTO_PLAN.json",
+        "data/audits/R262_A05_2_2021_2024_KANTO_VERIFICATION.json",
+        "data/audits/R263_A05_2_2021_2024_ORIGINAL_AND_DUPLICATE_PLAN.json",
+        "data/audits/R263_A05_2_R262_VS_REFERENCE_TABLE22_912_CROSSWALK.jsonl",
+        "data/audits/R263_A05_2_R262_VS_REFERENCE_TABLE22_VERIFICATION.json",
+        "data/audits/R263_XL_2021_XLSX_ALL228_RESULT.json",
+        "data/audits/R263_XL_2022_XLSX_ALL228_RESULT.json",
+        "data/audits/R263_XL_2023_XLSX_ALL228_RESULT.json",
+        "data/audits/R263_XL_2024_XLSX_ALL228_RESULT.json",
+        "data/audits/R263_XL_A05_2_KANTO_912_FULL_XLSX_RECONCILIATION.json",
+        "data/audits/R264_A05_2_2021_2024_MANIFEST.json",
+        "data/audits/R264_A05_2_2021_2024_T10_T11_1692_CROSSWALK.jsonl",
+        "data/audits/R264_A05_2_2021_2024_T10_T11_VERIFICATION.json",
+        "data/audits/R264_A05_2_2021_2024_TABLE10_VS_TABLE11_PLAN.json",
+        "data/audits/R264_A05_2_API_T10_2021_SEX000.json",
+        "data/audits/R264_A05_2_API_T10_2021_SEX001.json",
+        "data/audits/R264_A05_2_API_T10_2021_SEX002.json",
+        "data/audits/R264_A05_2_API_T10_2024_SEX000.json",
+        "data/audits/R264_A05_2_API_T10_2024_SEX001.json",
+        "data/audits/R264_A05_2_API_T10_2024_SEX002.json",
+        "data/audits/R264_A05_2_API_T11_2021.json",
+        "data/audits/R264_A05_2_API_T11_2024.json",
+        "data/audits/R265_DENOMINATOR_REGISTER_SCOPE_AND_P01_JOIN_PLAN.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_A05_2_MIE_228_GITHUB_SOURCE_NORMALIZATION_READBACK_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json",
+        "data/audits/R296_A02_1_150_NONOVERLAP_INTEGRATION_AUDIT_20261211.json"
+      ],
+      "limitations": "資源偏在・需要との不一致",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "A05-13",
+      "title": "実際に稼働可能な医療資源",
+      "domain": "A05",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2024-03-27（ファイル名記載）",
+        "granularity": "都道府県別・即応病床/確保病床"
+      },
+      "source_urls": [],
+      "evidence_candidates": [
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "資源偏在・需要との不一致",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H01-1",
+      "title": "全死因死亡者数",
+      "domain": "H01",
+      "qa": "PASS",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017年1月～2024年12月（連続96カ月、欠損0）",
+        "granularity": "全国・暦年月次・男女総数・全死因死亡数（人）"
+      },
+      "source_urls": [
+        "https://ecitizen.jp/Statdb/StatsData/0003411651",
+        "https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003411651"
+      ],
+      "evidence_candidates": [
+        "data/audits/R199_ANALYSIS_PROFILE.json",
+        "data/audits/R199_ANALYSIS_READINESS.json",
+        "data/audits/R200_METADATA_BATCH2.json",
+        "data/audits/R200_METADATA_COVERAGE.json",
+        "data/audits/R203_CROSS_SOURCE_COORDINATES.json",
+        "data/audits/R204_PASS_ADOPTION_REVIEW.json",
+        "data/audits/R205_LABEL_CHECK_PART2.json",
+        "data/audits/R205_LABEL_CHECK_PART2_UNIT_DIAGNOSIS.json",
+        "data/audits/R206_ITEM_LINKAGE_PART1.json",
+        "data/audits/R206_ITEM_LINKAGE_SUMMARY.json",
+        "data/audits/R207_UNIT_SEMANTICS_AND_INDICATOR_SCOPE.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "死亡利益と損失、基準期間の感度",
+      "prior_conditions": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H01-2",
+      "title": "死因別死亡者数",
+      "domain": "H01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024暦年（年次8観測×男女計・男性・女性、死因ごと）",
+        "granularity": "全国、男女計・男性・女性、死因簡単分類139コード、暦年別死亡数・公表粗死亡率（10万人対）"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/stat-search/files?stat_infid=000040316506"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261210-07_H01_2_2020_REGIONAL_FINAL.json",
+        "data/audits/DOT-AUD-20261210-08_H01_2_2019_REGIONAL_FINAL.json",
+        "data/audits/DOT-AUD-20261210-09_H01_2_OSAKA_CAUSE.json",
+        "data/audits/DOT-AUD-20261210-09_H01_2_OSAKA_CAUSE_PLAN.json",
+        "data/audits/DOT-AUD-20261210-16_H01_2_2022_REGIONAL_FINAL.json",
+        "data/audits/DOT-AUD-20261210-17_H01_2_2021_REGIONAL_FINAL.json",
+        "data/audits/DOT-AUD-20261210-18_H01_2_OSAKA_CAUSE_PLAN.json",
+        "data/audits/DOT-AUD-20261210-18_H01_2_OSAKA_CAUSE_RESULT.json",
+        "data/audits/DOT-AUD-20261210-19_H01_2_OSAKA_C11_RECHECK.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "死亡利益と損失、基準期間の感度",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H01-3",
+      "title": "超過死亡",
+      "domain": "H01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "不明",
+        "granularity": "全国・研究設定期間別のモデル推定値（6期間）"
+      },
+      "source_urls": [],
+      "evidence_candidates": [
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "死亡利益と損失、基準期間の感度",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H01-8",
+      "title": "年齢別・性別死亡率",
+      "domain": "H01",
+      "qa": "PASS",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024年（各年・男女別22公表区分、352値）",
+        "granularity": "全国・暦年・全死因・男女別・公表年齢21区分及び総数・人口10万対"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/dbview?sid=0003411659"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-01.json",
+        "data/audits/DOT-AUD-20261209-01_PLAN.json",
+        "data/audits/R199_ANALYSIS_PROFILE.json",
+        "data/audits/R199_ANALYSIS_READINESS.json",
+        "data/audits/R200_METADATA_BATCH3.json",
+        "data/audits/R200_METADATA_COVERAGE.json",
+        "data/audits/R203_CROSS_SOURCE_COORDINATES.json",
+        "data/audits/R204_PASS_ADOPTION_REVIEW.json",
+        "data/audits/R206_ITEM_LINKAGE_PART2.json",
+        "data/audits/R206_ITEM_LINKAGE_SUMMARY.json",
+        "data/audits/R207_UNIT_SEMANTICS_AND_INDICATOR_SCOPE.json",
+        "data/audits/R208_H01_8_RECONCILIATION.json",
+        "data/audits/R209_H01_8_INTEGRATION.json",
+        "data/audits/R210_COMBINED_NORMALIZATION_MANIFEST.json",
+        "data/audits/R225_H02_11_VITAL_STATISTICS.json",
+        "data/audits/R230_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R233_H02_11_MARKER_DEFINITIONS.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json",
+        "data/audits/R296_A02_1_150_NONOVERLAP_INTEGRATION_AUDIT_20261211.json"
+      ],
+      "limitations": "死亡利益と損失、基準期間の感度",
+      "prior_conditions": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H01-11",
+      "title": "COVID-19後遺症",
+      "domain": "H01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "令和6年度調査、12公表値（暦年系列ではない）",
+        "granularity": "八尾市・札幌市、成人・小児別、感染後3・12・24か月、自己申告罹患後症状割合（%）"
+      },
+      "source_urls": [
+        "https://www.mhlw.go.jp/content/10906000/001553837.pdf#page=15"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261211-18_H01_11_PLAN.json",
+        "data/audits/DOT-AUD-20261211-18_H01_11_RESULT.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "死亡利益と損失、基準期間の感度",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H01-12",
+      "title": "疾病負担",
+      "domain": "H01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2019–2023",
+        "granularity": "日本全国・年次・22年齢コード・男女別及び合計・全疾病/COVID-19・DALY/YLL/YLD総量/人口10万人当たり/上下限/人口"
+      },
+      "source_urls": [
+        "https://www.who.int/data/global-health-estimates/"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "死亡利益と損失、基準期間の感度",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H02-3",
+      "title": "抑うつ症状の有症率",
+      "domain": "H02",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020年5～6月・2021年3～5月",
+        "granularity": "秋田県内単一大学・追跡985人"
+      },
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9454255/"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "精神負担と交絡・属性差",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H02-8",
+      "title": "孤独感",
+      "domain": "H02",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2021～2025年",
+        "granularity": "全国・年次・年齢8階級"
+      },
+      "source_urls": [
+        "https://www.cao.go.jp/kodoku_koritsu/torikumi/yushikisha_arikata/dai8/pdf/siryou1-1.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-22_PLAN.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "精神負担と交絡・属性差",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H02-11",
+      "title": "自殺死亡数及び死亡率の公的集計",
+      "domain": "H02",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "暦年2017～2024（既存警察庁資料）、e-Stat暦年取得範囲はR225参照、2020年度",
+        "granularity": "全国年齢・性別死亡数・死亡率、2020年度職業・産業・地域別"
+      },
+      "source_urls": [
+        "https://www.npa.go.jp/safetylife/seianki/jisatsu/R07/R6jisatsunojoukyou.pdf",
+        "https://www.mhlw.go.jp/content/11907000/001536781.pdf",
+        "https://www.e-stat.go.jp/dbview?sid=0003411659",
+        "https://www.e-stat.go.jp/dbview?sid=0004012621",
+        "https://www.e-stat.go.jp/dbview?sid=0004012624",
+        "https://www.e-stat.go.jp/dbview?sid=0004012626"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261210-12_H02_11_OCCUPATION.json",
+        "data/audits/DOT-AUD-20261210-12_H02_11_PLAN.json",
+        "data/audits/DOT-AUD-20261210-13_H02_11_INDUSTRY.json",
+        "data/audits/DOT-AUD-20261210-13_H02_11_INDUSTRY_PLAN.json",
+        "data/audits/DOT-AUD-20261210-14_H02_11_REGION.json",
+        "data/audits/DOT-AUD-20261210-14_H02_11_REGION_PLAN.json",
+        "data/audits/DOT-AUD-20261210-15_H02_11_REGION_RANDOM_BATCH01.json",
+        "data/audits/DOT-AUD-20261210-15_H02_11_REGION_RANDOM_BATCH02.json",
+        "data/audits/DOT-AUD-20261210-15_H02_11_REGION_RANDOM_BATCH03.json",
+        "data/audits/DOT-AUD-20261210-15_H02_11_REGION_RANDOM_BATCH04.json",
+        "data/audits/DOT-AUD-20261210-15_H02_11_REGION_RANDOM_BATCH05.json",
+        "data/audits/DOT-AUD-20261210-15_H02_11_REGION_RANDOM_BATCH06.json",
+        "data/audits/DOT-AUD-20261210-15_H02_11_REGION_RANDOM_BATCH07.json",
+        "data/audits/DOT-AUD-20261210-15_H02_11_REGION_RANDOM_BATCH08.json",
+        "data/audits/DOT-AUD-20261210-15_H02_11_REGION_RANDOM_BATCH09.json",
+        "data/audits/DOT-AUD-20261210-15_H02_11_REGION_RANDOM_BATCH10.json",
+        "data/audits/DOT-AUD-20261210-15_H02_11_REGION_RANDOM_BATCH11.json",
+        "data/audits/DOT-AUD-20261210-15_H02_11_REGION_RANDOM_PLAN.json",
+        "data/audits/DOT-AUD-20261210-15_H02_11_REGION_RANDOM_RESULT.json",
+        "data/audits/DOT-AUD-20261211-29_H02_11_REGION_RESIDUAL_PLAN.json",
+        "data/audits/DOT-AUD-20261211-29_H02_11_REGION_RESIDUAL_RESULT.json",
+        "data/audits/R193_ARCHIVE_REVERIFICATION.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R225_H02_11_CHECKS.json",
+        "data/audits/R225_H02_11_VITAL_STATISTICS.json",
+        "data/audits/R227_H02_11_CHECKS.json",
+        "data/audits/R227_H02_11_OCCUPATION_2020.json",
+        "data/audits/R228_H02_11_ADDITIONAL_ACQUISITION.json",
+        "data/audits/R229_H02_11_CROSS_OVERLAP.json",
+        "data/audits/R230_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R233_H02_11_MARKER_DEFINITIONS.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json",
+        "data/audits/R285_H02_11_SUICIDE_SAVED_120_CELLS_CROSSCHECK_20261211.json",
+        "data/audits/R296_A02_1_150_NONOVERLAP_INTEGRATION_AUDIT_20261211.json"
+      ],
+      "limitations": "精神負担と交絡・属性差",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H03-1",
+      "title": "小学生の裸眼視力",
+      "domain": "H03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024年度（小学生312公表候補セル、共通4校種1,248セル）",
+        "granularity": "年度別・小学校・性別・視力区分別、原表数値単位はpercentage_points"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409506&fileKind=0"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "子どもの身体・発達",
+      "prior_conditions": {
+        "1": "PASS",
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H03-7",
+      "title": "身体活動量",
+      "domain": "H03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "児童生徒2017～2024年度（2020中止）；成人歩数既存期間維持",
+        "granularity": "全国・小学5年／中学2年・男女別・週総運動時間4区分；成人歩数別系列"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/dbview?sid=0003224464",
+        "https://www.mhlw.go.jp/content/001435372.pdf#page=15"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-03.json",
+        "data/audits/DOT-AUD-20261209-03_PLAN.json",
+        "data/audits/DOT-AUD-20261209-04.json",
+        "data/audits/DOT-AUD-20261209-05.json",
+        "data/audits/DOT-AUD-20261209-05_PLAN.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R199_ANALYSIS_PROFILE.json",
+        "data/audits/R199_ANALYSIS_READINESS.json",
+        "data/audits/R200_METADATA_BATCH2.json",
+        "data/audits/R200_METADATA_COVERAGE.json",
+        "data/audits/R203_CROSS_SOURCE_COORDINATES.json",
+        "data/audits/R205_LABEL_CHECK_PART2.json",
+        "data/audits/R205_LABEL_CHECK_PART2_UNIT_DIAGNOSIS.json",
+        "data/audits/R206_ITEM_LINKAGE_PART1.json",
+        "data/audits/R206_ITEM_LINKAGE_PART2.json",
+        "data/audits/R206_ITEM_LINKAGE_SUMMARY.json",
+        "data/audits/R207_UNIT_SEMANTICS_AND_INDICATOR_SCOPE.json",
+        "data/audits/R210_ACQUISITION_QUEUE_RECONCILIATION.json",
+        "data/audits/R215_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R296_A02_1_150_NONOVERLAP_INTEGRATION_AUDIT_20261211.json"
+      ],
+      "limitations": "子どもの身体・発達",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H04-1",
+      "title": "フレイルの発生及び進行",
+      "domain": "H04",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020 May–2021 January",
+        "granularity": "percent"
+      },
+      "source_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/34715458/"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "ケアと尊厳・孤立",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H04-5",
+      "title": "介護サービス利用者数",
+      "domain": "H04",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2021～2024年度",
+        "granularity": "全国・年度別、一部月次・介護区分別"
+      },
+      "source_urls": [
+        "https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/kyufu/24/dl/11.pdf",
+        "https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/kyufu/2024/dl/202412_gaiyou.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261210-06_H04_5_NATIONAL_CROSSWALK.json",
+        "data/audits/DOT-AUD-20261211-11_H04_5_PLAN.json",
+        "data/audits/DOT-AUD-20261211-11_H04_5_RESULT.json",
+        "data/audits/DOT-AUD-20261211-30_H04_5_FY2019_2020_REGIONAL_PLAN.json",
+        "data/audits/DOT-AUD-20261211-30_H04_5_FY2019_2020_REGIONAL_RESULT.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "ケアと尊厳・孤立",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H04-9",
+      "title": "障害福祉サービス利用状況",
+      "domain": "H04",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2011～2024年各9月",
+        "granularity": "全国・サービス別、2018～2024年都道府県別"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031747673&fileKind=0"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-15.json",
+        "data/audits/DOT-AUD-20261209-15_PLAN.json",
+        "data/audits/DOT-AUD-20261209-16.json",
+        "data/audits/DOT-AUD-20261209-16_PLAN.json",
+        "data/audits/DOT-AUD-20261209-17.json",
+        "data/audits/DOT-AUD-20261209-17_PLAN.json",
+        "data/audits/DOT-AUD-20261209-18_PLAN.json",
+        "data/audits/DOT-AUD-20261209-29.json",
+        "data/audits/DOT-AUD-20261209-29_PLAN.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json",
+        "data/audits/R285_H04_9_5488_REGIONAL_SERVICE_ORIGINAL_LITERAL_RECHECK_20261211.json"
+      ],
+      "limitations": "ケアと尊厳・孤立",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H05-5",
+      "title": "乳幼児健診受診率",
+      "domain": "H05",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024年度（公表受診率候補56件、健診関連保存全260セル）",
+        "granularity": "全国・年度・乳幼児健診の月齢/年齢群別・公表受診率（％）"
+      },
+      "source_urls": [
+        "https://www.mhlw.go.jp/toukei/saikin/hw/c-hoken/19/dl/R01gaikyo.pdf",
+        "https://www.mhlw.go.jp/toukei/saikin/hw/c-hoken/24/dl/kekka1.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "予防アクセスと健康",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H05-6",
+      "title": "小児定期予防接種率",
+      "domain": "H05",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020～2025年度",
+        "granularity": "全国・疾病2・接種期2"
+      },
+      "source_urls": [
+        "https://www.mhlw.go.jp/bunya/kenkou/kekkaku-kansenshou21/dl/250929-01.pdf",
+        "https://www.mhlw.go.jp/bunya/kenkou/kekkaku-kansenshou21/dl/261007-01.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-24.json",
+        "data/audits/DOT-AUD-20261209-24_PLAN.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "予防アクセスと健康",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H06-1",
+      "title": "インフルエンザ患者報告数",
+      "domain": "H06",
+      "qa": "PASS",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024年8年（対象年次・報告数8、定点当たり8、定点数8）",
+        "granularity": "全国・暦年・インフルエンザ定点の報告数・定点当たり・定点数"
+      },
+      "source_urls": [
+        "https://id-info.jihs.go.jp/surveillance/idwr/idwr/2024/year-data/teiten/index.html"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261211-07_H06_DENOM_PLAN.json",
+        "data/audits/DOT-AUD-20261211-07_H06_DENOM_RESULT.json",
+        "data/audits/R204_PASS_ADOPTION_REVIEW.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "COVID以外の感染抑制便益と再流行",
+      "prior_conditions": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H06-2",
+      "title": "RSウイルス感染症",
+      "domain": "H06",
+      "qa": "PASS",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024年8年（報告数8、定点数8、定点当たり7。2017年は公式原表で非掲載）",
+        "granularity": "全国・暦年・RSウイルス小児科定点報告数（2017～2024年）・定点当たり（2018～2024年）・定点数"
+      },
+      "source_urls": [
+        "https://id-info.jihs.go.jp/surveillance/idwr/idwr/2024/year-data/teiten/index.html"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261211-07_H06_DENOM_PLAN.json",
+        "data/audits/DOT-AUD-20261211-07_H06_DENOM_RESULT.json",
+        "data/audits/R204_PASS_ADOPTION_REVIEW.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "COVID以外の感染抑制便益と再流行",
+      "prior_conditions": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "B01-5",
+      "title": "時間外労働",
+      "domain": "B01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2019年9月（調査週）",
+        "granularity": "全国・回答病院常勤医・上位10%境界の年換算"
+      },
+      "source_urls": [
+        "https://www.mhlw.go.jp/content/10800000/000653217.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "相互性と職務上の危険",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "B01-7",
+      "title": "心理的負担",
+      "domain": "B01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020～2021年（保存調査対象期間）",
+        "granularity": "回答者・回答病院別集計"
+      },
+      "source_urls": [
+        "https://www.nurse.or.jp/nursing/home/publication/pdf/research/98.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8206977/",
+        "https://www.jil.go.jp/press/documents/20210709.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10020069/",
+        "https://www.med.or.jp/dl-med/kinmu/202206kinmuikenko.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "相互性と職務上の危険",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "B01-11",
+      "title": "医療従事者の安全確保状況",
+      "domain": "B01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020年4～5月",
+        "granularity": "ICU医療従事者460人・施設調査"
+      },
+      "source_urls": [
+        "https://doi.org/10.1002/ams2.584",
+        "https://doi.org/10.1002/jja2.12603"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "相互性と職務上の危険",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "B02-1",
+      "title": "面会制限実施率",
+      "domain": "B02",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2021年3月・11月",
+        "granularity": "回答緩和ケア病棟別集計"
+      },
+      "source_urls": [
+        "https://doi.org/10.2512/jspm.20.171"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "自律・尊厳・必要性",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "B02-4",
+      "title": "終末期患者への面会例外",
+      "domain": "B02",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2021年6～7月",
+        "granularity": "救急・集中治療領域の回答施設集計"
+      },
+      "source_urls": [
+        "https://doi.org/10.11153/jaccn.18.0_81"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "自律・尊厳・必要性",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "B02-6",
+      "title": "インフォームド・コンセントへの影響",
+      "domain": "B02",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020年12月～2021年3月、2021年12月～2022年8月（調査記録）",
+        "granularity": "単施設・患者/家族・項目別"
+      },
+      "source_urls": [
+        "https://doi.org/10.20593/jabedit.34.1_21"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "自律・尊厳・必要性",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "B02-11",
+      "title": "隔離等による権利制限",
+      "domain": "B02",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "歴史的適用期間未確定",
+        "granularity": "全国・感染労働者に対する制度上の措置"
+      },
+      "source_urls": [
+        "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/dengue_fever_qa_00036.html"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R210_ACQUISITION_QUEUE_RECONCILIATION.json",
+        "data/audits/R231_B02_11_SEARCH.json",
+        "data/audits/R235_B02_11_POLICY_EVIDENCE.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "自律・尊厳・必要性",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "B02-12",
+      "title": "人権保障のための例外措置",
+      "domain": "B02",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "不明",
+        "granularity": "終末期面会・施設別調査"
+      },
+      "source_urls": [
+        "https://www.jstage.jst.go.jp/article/jaccn/18/0/18_81/_article/-char/ja"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "自律・尊厳・必要性",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "B03-1",
+      "title": "トリアージ指針",
+      "domain": "B03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020年3～4月（保存版）",
+        "granularity": "提言文書単位"
+      },
+      "source_urls": [
+        "https://doi.org/10.3918/jsicm.27_509",
+        "https://square.umin.ac.jp/biomedicalethics/activities/ventilator_allocation.html"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "分配的正義と透明性",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "B03-9",
+      "title": "年齢・地域・所得・障害等による医療アクセスの差",
+      "domain": "B03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020年4～5月",
+        "granularity": "全国インターネット標本・都道府県感染規模四分位"
+      },
+      "source_urls": [
+        "https://academic.oup.com/fampra/article/39/5/883/6555049"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "分配的正義と透明性",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "B03-10",
+      "title": "配分指針の実際の運用状況",
+      "domain": "B03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020～2023年（2025年回顧調査）",
+        "granularity": "回答高度救命救急センター集計"
+      },
+      "source_urls": [
+        "https://doi.org/10.1186/s12910-026-01442-2"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "分配的正義と透明性",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C01-1",
+      "title": "全国学力・学習状況調査得点",
+      "domain": "C01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2019・2021年度",
+        "granularity": "全国・小中学校・国語数学等の平均正答数/率"
+      },
+      "source_urls": [
+        "https://www.nier.go.jp/23chousakekkahoukoku/",
+        "https://www.mext.go.jp/content/20210929-mxt_kyoiku01-000017645_s4-1.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "感染便益と教育機会・格差",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C01-7",
+      "title": "学習損失に関する効果推定値",
+      "domain": "C01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2018–2021",
+        "granularity": "SD"
+      },
+      "source_urls": [
+        "https://doi.org/10.1007/s11150-024-09715-8"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "感染便益と教育機会・格差",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C01-9",
+      "title": "休校日数",
+      "domain": "C01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020-04-01～06-23、2022-01-01～01-31",
+        "granularity": "学校設置者別休業日数分布・休業事象別平均日数"
+      },
+      "source_urls": [
+        "https://www.mext.go.jp/content/20200424-mxt_kouhou01-000006590_1.pdf",
+        "https://www.mext.go.jp/content/20200513-mxt_kouhou02-000006590_2.pdf",
+        "https://www.nier.go.jp/04_kenkyu_annai/pdf3/2021_hattatsu_a.pdf#page=51",
+        "https://www.mhlw.go.jp/content/10900000/000895938.pdf#page=11"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261208-01.json",
+        "data/audits/DOT-AUD-20261208-02.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R210_ACQUISITION_QUEUE_RECONCILIATION.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "感染便益と教育機会・格差",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C01-12",
+      "title": "不登校児童生徒数",
+      "domain": "C01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "高校2017～2024年度；小中2017・2018・2024年度（不登校）",
+        "granularity": "2017・2018年度：全国・47都道府県・小中合計；2024年度：全国・小中別；高校全国・年度・人数/千人当たり/新規/継続"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040366333&fileKind=0",
+        "https://www.mext.go.jp/component/a_menu/education/detail/__icsFiles/afieldfile/2019/10/25/1412082-29.pdf",
+        "https://www.mext.go.jp/component/a_menu/education/detail/__icsFiles/afieldfile/2019/10/25/1412082-30.pdf",
+        "https://www.mext.go.jp/content/20260116-mxt_jidou02-100002753_2_2.pdf",
+        "https://www.mext.go.jp/content/20260305-mxt_jidou02-100002753_3.pdf",
+        "https://www.mext.go.jp/content/20260116-mxt_jidou02-100002753_2_2.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261211-12_C01_12_PLAN.json",
+        "data/audits/DOT-AUD-20261211-12_C01_12_RESULT.json",
+        "data/audits/DOT-AUD-20261211-13_C01_12_ERRATA_PLAN.json",
+        "data/audits/DOT-AUD-20261211-13_C01_12_ERRATA_RESULT.json",
+        "data/audits/DOT-JPSRE-T04-C01_12-ORIGINAL-RECOVERY-20261209.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "感染便益と教育機会・格差",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C01-16",
+      "title": "家庭環境及び所得別学力格差",
+      "domain": "C01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2013・2017・2021年度",
+        "granularity": "2013・2017・2021年、中学校・国語/数学・SES4階層"
+      },
+      "source_urls": [
+        "https://www.mext.go.jp/content/20230605-mxt_chousa02-000029720-1-0.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-21.json",
+        "data/audits/DOT-AUD-20261209-21_PLAN.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "感染便益と教育機会・格差",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C02-2",
+      "title": "完全失業率",
+      "domain": "C02",
+      "qa": "PASS",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024年（取得済み対象範囲8年、年次24値。公式原典の全提供期間とは区別）",
+        "granularity": "全国・暦年・性別（総数・男性・女性）・完全失業率（％）"
+      },
+      "source_urls": [
+        "https://www.stat.go.jp/info/t-news/pdf/2504.pdf",
+        "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040440897",
+        "https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003008332"
+      ],
+      "evidence_candidates": [
+        "data/audits/R193_ARCHIVE_REVERIFICATION.json",
+        "data/audits/R199_ANALYSIS_PROFILE.json",
+        "data/audits/R199_ANALYSIS_READINESS.json",
+        "data/audits/R200_METADATA_BATCH2.json",
+        "data/audits/R200_METADATA_COVERAGE.json",
+        "data/audits/R203_CROSS_SOURCE_COORDINATES.json",
+        "data/audits/R204_PASS_ADOPTION_REVIEW.json",
+        "data/audits/R205_LABEL_CHECK_PART2.json",
+        "data/audits/R205_LABEL_CHECK_PART2_UNIT_DIAGNOSIS.json",
+        "data/audits/R206_ITEM_LINKAGE_PART2.json",
+        "data/audits/R206_ITEM_LINKAGE_SUMMARY.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "雇用喪失と負担の偏在",
+      "prior_conditions": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C02-4",
+      "title": "休業者数",
+      "domain": "C02",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017Q1～2024Q4（現行API）；2021Q2～2023Q2（旧参考表）",
+        "granularity": "全国・四半期・男女計・理由別"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/dbview?sid=0003024374"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R199_ANALYSIS_PROFILE.json",
+        "data/audits/R199_ANALYSIS_READINESS.json",
+        "data/audits/R200_METADATA_BATCH3.json",
+        "data/audits/R200_METADATA_COVERAGE.json",
+        "data/audits/R203_CROSS_SOURCE_COORDINATES.json",
+        "data/audits/R206_ITEM_LINKAGE_PART2.json",
+        "data/audits/R206_ITEM_LINKAGE_SUMMARY.json",
+        "data/audits/R210_ACQUISITION_QUEUE_RECONCILIATION.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "雇用喪失と負担の偏在",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C02-6",
+      "title": "非正規雇用者数",
+      "domain": "C02",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020～2024年",
+        "granularity": "全国・年次・男女別"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040248465"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R269_C04_C05_C02_SOURCE_VINTAGE_BOUNDARY_RESULT_20261211.json",
+        "data/audits/R270_C05_4_2025_SURVEY_OFFICIAL_CATALOG_VINTAGE_20261211.json",
+        "data/audits/R271_C05_C04_C02_ORIGINAL_CELL_AND_PARSER_INCIDENT_20261211.json",
+        "data/audits/R272_C02_XLSX_PLUGIN_ROOT_CAUSE_AND_STAGING_TEST_20261211.json",
+        "data/audits/R273_C02_ORIGINAL_SHA_EMPTY_OFFICE_PI_STAGING_20261211.json",
+        "data/audits/R274_MERGED_PRS_AND_ISOLATED_C02_XLSX_PARSER_VALIDATION_20261211.json",
+        "data/audits/R275_NODE22_REAL_XLSX_AND_OWNER_INDEX_V2_STAGING_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "雇用喪失と負担の偏在",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C02-15",
+      "title": "業種別雇用変化",
+      "domain": "C02",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024年（既存監査による候補55,279行・数値751,425・空欄22,481）",
+        "granularity": "産業分類×暦年/月次×規模×就業形態候補。採用時の系列分類は未確定"
+      },
+      "source_urls": [],
+      "evidence_candidates": [
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "雇用喪失と負担の偏在",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C03-1",
+      "title": "雇用調整助成金支給件数及び支給額",
+      "domain": "C03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2023-09-22公表（累計終期不明）",
+        "granularity": "全国・公表時点累計"
+      },
+      "source_urls": [
+        "https://www.mhlw.go.jp/stf/newpage_36560.html"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "受給機会・遅延・補償",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C03-6",
+      "title": "生活保護申請件数",
+      "domain": "C03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "1956～2023年度（申請1956欠測、1957部分年度）",
+        "granularity": "全国・年度・月平均及び年度累計"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040255748&fileKind=0"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-23.json",
+        "data/audits/DOT-AUD-20261209-23_PLAN.json",
+        "data/audits/DOT-AUD-20261209-37.json",
+        "data/audits/DOT-AUD-20261209-37_PLAN.json",
+        "data/audits/DOT-JPSRE-T03-C03_6-N6-READBACK-20261209.json",
+        "data/audits/DOT-JPSRE-T03-C03_6-READBACK-20261209.json",
+        "data/audits/DOT-JPSRE-TSR-LINK-20261209.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R211_C03_6_2024_ACQUISITION.json",
+        "data/audits/R212_C03_6_PDF_RECONCILIATION.json",
+        "data/audits/R213_C03_6_2018_REVISION_CHECK.json",
+        "data/audits/R213_C03_6_MONTHLY_ORIGINALS.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "受給機会・遅延・補償",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C03-13",
+      "title": "支援を受けられなかった人の割合",
+      "domain": "C03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2019～2023年度",
+        "granularity": "全国・年度別新規相談件数（未受給率の分子・分母なし）"
+      },
+      "source_urls": [
+        "https://www.mhlw.go.jp/content/001465097.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261211-09_C03_13_PLAN.json",
+        "data/audits/DOT-AUD-20261211-09_C03_13_RESULT.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "受給機会・遅延・補償",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C04-1",
+      "title": "全国企業倒産件数",
+      "domain": "C04",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024年の年次8値（別概念の休廃業8値は含めない）",
+        "granularity": "全国・暦年・負債総額1000万円以上の企業倒産件数（件）"
+      },
+      "source_urls": [
+        "https://www.chusho.meti.go.jp/pamflet/hakusyo/2025/chusho/excel/b1_1_60.xlsx"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "産業・地域経済と防疫",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD",
+        "5": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C04-4",
+      "title": "業種別倒産件数",
+      "domain": "C04",
+      "qa": "PASS",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "年間・月次2017～2024",
+        "granularity": "全国・10産業・暦年／月次"
+      },
+      "source_urls": [
+        "https://www.tsr-net.co.jp/news/status/detail/1196443_1610.html",
+        "https://www.tsr-net.co.jp/news/status/detail/1200857_1610.html",
+        "https://www.chusho.meti.go.jp/koukai/chousa/tousan/index.html"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-30.json",
+        "data/audits/DOT-AUD-20261209-30_PLAN.json",
+        "data/audits/DOT-AUD-20261209-31.json",
+        "data/audits/DOT-AUD-20261209-31_PLAN.json",
+        "data/audits/DOT-AUD-20261209-32.json",
+        "data/audits/DOT-AUD-20261209-32_PLAN.json",
+        "data/audits/DOT-AUD-20261210-21_C04_4_2018Q2_PLAN.json",
+        "data/audits/DOT-AUD-20261210-21_C04_4_2018Q2_RESULT.json",
+        "data/audits/DOT-AUD-20261210-22_C04_4_2018H2_PLAN.json",
+        "data/audits/DOT-AUD-20261210-22_C04_4_2018H2_RESULT.json",
+        "data/audits/DOT-AUD-20261210-25_C04_4_2019_BATCH1_PLAN.json",
+        "data/audits/DOT-AUD-20261210-25_C04_4_2019_BATCH1_RESULT.json",
+        "data/audits/DOT-AUD-20261210-26_C04_4_2019_BATCH2_PLAN.json",
+        "data/audits/DOT-AUD-20261210-26_C04_4_2019_BATCH2_RESULT.json",
+        "data/audits/DOT-AUD-20261210-27_C04_4_2019_BATCH3_PLAN.json",
+        "data/audits/DOT-AUD-20261210-27_C04_4_2019_BATCH3_RESULT.json",
+        "data/audits/DOT-AUD-20261210-28_C04_4_2020_BATCH1_PLAN.json",
+        "data/audits/DOT-AUD-20261210-28_C04_4_2020_BATCH1_RESULT.json",
+        "data/audits/DOT-AUD-20261210-29_C04_4_2020_BATCH2_PLAN.json",
+        "data/audits/DOT-AUD-20261210-29_C04_4_2020_BATCH2_RESULT.json",
+        "data/audits/DOT-AUD-20261210-30_C04_4_2020_BATCH3_PLAN.json",
+        "data/audits/DOT-AUD-20261210-30_C04_4_2020_BATCH3_RESULT.json",
+        "data/audits/DOT-AUD-20261211-19_C04_4_TSR_2021_PLAN.json",
+        "data/audits/DOT-AUD-20261211-19_C04_4_TSR_2021_RESULT.json",
+        "data/audits/DOT-AUD-20261211-20_C04_4_TSR_2021_PLAN.json",
+        "data/audits/DOT-AUD-20261211-20_C04_4_TSR_2021_RESULT.json",
+        "data/audits/DOT-AUD-20261211-21_C04_4_TSR_2021_PLAN.json",
+        "data/audits/DOT-AUD-20261211-21_C04_4_TSR_2021_RESULT.json",
+        "data/audits/DOT-AUD-20261211-22_C04_4_TSR_2023_FIRST_HALF_PLAN.json",
+        "data/audits/DOT-AUD-20261211-22_C04_4_TSR_2023_FIRST_HALF_RESULT.json",
+        "data/audits/DOT-AUD-20261211-23_C04_4_TSR_2023_SECOND_HALF_PLAN.json",
+        "data/audits/DOT-AUD-20261211-23_C04_4_TSR_2023_SECOND_HALF_RESULT.json",
+        "data/audits/DOT-AUD-20261211-24_C04_4_TSR_2024_FIRST_HALF_PLAN.json",
+        "data/audits/DOT-AUD-20261211-24_C04_4_TSR_2024_FIRST_HALF_RESULT.json",
+        "data/audits/DOT-AUD-20261211-25_C04_4_TSR_2024_SECOND_HALF_PLAN.json",
+        "data/audits/DOT-AUD-20261211-25_C04_4_TSR_2024_SECOND_HALF_RESULT.json",
+        "data/audits/DOT-AUD-20261211-26_C04_4_TSR_2022_FIRST_HALF_PLAN.json",
+        "data/audits/DOT-AUD-20261211-26_C04_4_TSR_2022_FIRST_HALF_RESULT.json",
+        "data/audits/DOT-AUD-20261211-27_C04_4_TSR_2022_SECOND_HALF_PLAN.json",
+        "data/audits/DOT-AUD-20261211-27_C04_4_TSR_2022_SECOND_HALF_RESULT.json",
+        "data/audits/DOT-AUD-20261211-28_C04_4_TSR_2017_NOV_SERVICE_PLAN.json",
+        "data/audits/DOT-AUD-20261211-28_C04_4_TSR_2017_NOV_SERVICE_RESULT.json",
+        "data/audits/DOT-C04-4-2020-MONTHLY.json",
+        "data/audits/DOT-C04-4-2020-MONTHLY_PLAN.json",
+        "data/audits/DOT-T03-C02-OWNER-XLSX-READBACK-20261211.json",
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R210_ACQUISITION_QUEUE_RECONCILIATION.json",
+        "data/audits/R215_COMBINED_CORPUS_MANIFEST.json",
+        "data/audits/R223_TSR_COVERAGE_QUEUE.json",
+        "data/audits/R224_JPSRE_V20_FALLBACK.json",
+        "data/audits/R226_TSR_COVERAGE.json",
+        "data/audits/R236_C04_4_RAW_COVERAGE.json",
+        "data/audits/R241_C04_4_MONTHLY_COVERAGE.json",
+        "data/audits/R242_C04_4_RAW_RECOVERY_QUEUE.json",
+        "data/audits/R244_C04_4_RAW_ROUTE_TEST.json",
+        "data/audits/R245_TSR_CAPABILITY_GAP.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R296_A02_1_150_NONOVERLAP_INTEGRATION_AUDIT_20261211.json"
+      ],
+      "limitations": "産業・地域経済と防疫",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C04-9",
+      "title": "飲食店売上高",
+      "domain": "C04",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2013～2026年9月（月次）；2013～2025年（年平均）",
+        "granularity": "全国・76飲食店・月次／年次・百万円"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/dbview?sid=0004012600",
+        "https://www.e-stat.go.jp/dbview?sid=0004012604",
+        "https://www.e-stat.go.jp/dbview?sid=0004024060",
+        "https://www.e-stat.go.jp/dbview?sid=0004024069",
+        "https://www.stat.go.jp/data/mbss/yougo.html",
+        "https://www.stat.go.jp/data/mbss/zuhyou/link_202501k.xlsx"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261208-03.json",
+        "data/audits/DOT-AUD-20261208-03_PLAN.json",
+        "data/audits/DOT-AUD-20261208-04.json",
+        "data/audits/DOT-AUD-20261208-04_PLAN.json",
+        "data/audits/DOT-AUD-20261211-32_C04_9_LINK_PLAN.json",
+        "data/audits/DOT-AUD-20261211-32_C04_9_LINK_RESULT.json",
+        "data/audits/DOT-AUD-20261211-34_R293_2018_XLS_RESULT.json",
+        "data/audits/DOT-AUD-20261211-35_C04_9_2017_RELEASE_PLAN.json",
+        "data/audits/DOT-AUD-20261211-35_C04_9_2017_RELEASE_RESULT.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R199_ANALYSIS_PROFILE.json",
+        "data/audits/R199_ANALYSIS_READINESS.json",
+        "data/audits/R200_METADATA_BATCH2.json",
+        "data/audits/R200_METADATA_BATCH3.json",
+        "data/audits/R200_METADATA_COVERAGE.json",
+        "data/audits/R203_CROSS_SOURCE_COORDINATES.json",
+        "data/audits/R205_LABEL_CHECK_PART2.json",
+        "data/audits/R205_LABEL_CHECK_PART2_UNIT_DIAGNOSIS.json",
+        "data/audits/R206_ITEM_LINKAGE_PART2.json",
+        "data/audits/R206_ITEM_LINKAGE_SUMMARY.json",
+        "data/audits/R207_UNIT_SEMANTICS_AND_INDICATOR_SCOPE.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R269_C04_C05_C02_SOURCE_VINTAGE_BOUNDARY_RESULT_20261211.json",
+        "data/audits/R270_C05_4_2025_SURVEY_OFFICIAL_CATALOG_VINTAGE_20261211.json",
+        "data/audits/R271_C05_C04_C02_ORIGINAL_CELL_AND_PARSER_INCIDENT_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json",
+        "data/audits/R286_C05_4_C04_9_OFFICIAL_VINTAGE_SOURCE_GATE_20261211.json",
+        "data/audits/R287_C04_9_REVISED_ANNUAL_VS_MONTHLY_MEAN_13Y_20261211.json",
+        "data/audits/R288_C04_C05_168_BOUNDED_ECONOMIC_CANDIDATES_QA_20261211.json",
+        "data/audits/R289_C04_9_ROUNDING_BOUND_C05_4_PUBLISHER_4_INDICATORS_20261211.json",
+        "data/audits/R290_C05_2025_ALL_NINE_HEADERS_AND_C04_LINK_SCALAR_144_MONTHS_20261211.json",
+        "data/audits/R291_C04_9_FOUR_YEAR_OFFICIAL_ANNUAL_SAMPLED_RESULT_20261211.json",
+        "data/audits/R291_C04_9_FOUR_YEAR_TARGETED_PARTIAL_PLAN_20261211.json",
+        "data/audits/R291_C04_9_LINK_COEFFICIENT_OFFICIAL_112_RANDOM_SAMPLE_RESULT_20261211.json",
+        "data/audits/R291_C04_9_LINK_COEFFICIENT_SAMPLE_PLAN_20261211.json",
+        "data/audits/R292_C04_9_PUBLISHER_METHOD_AND_ANNUAL_VINTAGE_SOURCE_GATE_20261211.json",
+        "data/audits/R293_C04_9_JPSRE_METADATA_OFFICIAL_FILE_AND_INDEX_INCIDENT_20261211.json"
+      ],
+      "limitations": "産業・地域経済と防疫",
+      "prior_conditions": {
+        "1": "HOLD",
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C05-4",
+      "title": "世帯所得",
+      "domain": "C05",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024所得対象年",
+        "granularity": "全国・年次・9指標"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/dbview?sid=0002137112",
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040473360&fileKind=1",
+        "https://www.e-stat.go.jp/stat-search/files?layout=datalist&toukei=00450061&tstat=000001244376&cycle=7&year=20250&month=0&tclass1=000001244380",
+        "https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/dl/06.pdf#page=5"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-09.json",
+        "data/audits/DOT-AUD-20261209-09_PLAN.json",
+        "data/audits/R193_ARCHIVE_REVERIFICATION.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R199_ANALYSIS_PROFILE.json",
+        "data/audits/R199_ANALYSIS_READINESS.json",
+        "data/audits/R200_METADATA_BATCH3.json",
+        "data/audits/R200_METADATA_COVERAGE.json",
+        "data/audits/R203_CROSS_SOURCE_COORDINATES.json",
+        "data/audits/R205_LABEL_CHECK_PART2.json",
+        "data/audits/R205_LABEL_CHECK_PART2_UNIT_DIAGNOSIS.json",
+        "data/audits/R206_ITEM_LINKAGE_PART2.json",
+        "data/audits/R206_ITEM_LINKAGE_SUMMARY.json",
+        "data/audits/R207_UNIT_SEMANTICS_AND_INDICATOR_SCOPE.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R269_C04_C05_C02_SOURCE_VINTAGE_BOUNDARY_RESULT_20261211.json",
+        "data/audits/R270_C05_4_2025_SURVEY_OFFICIAL_CATALOG_VINTAGE_20261211.json",
+        "data/audits/R271_C05_C04_C02_ORIGINAL_CELL_AND_PARSER_INCIDENT_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json",
+        "data/audits/R286_C05_4_C04_9_OFFICIAL_VINTAGE_SOURCE_GATE_20261211.json",
+        "data/audits/R287_C04_9_REVISED_ANNUAL_VS_MONTHLY_MEAN_13Y_20261211.json",
+        "data/audits/R288_C04_C05_168_BOUNDED_ECONOMIC_CANDIDATES_QA_20261211.json",
+        "data/audits/R289_C04_9_ROUNDING_BOUND_C05_4_PUBLISHER_4_INDICATORS_20261211.json",
+        "data/audits/R290_C05_2025_ALL_NINE_HEADERS_AND_C04_LINK_SCALAR_144_MONTHS_20261211.json"
+      ],
+      "limitations": "生活基盤と分配",
+      "prior_conditions": {
+        "1": "HOLD",
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C05-8",
+      "title": "貧困率",
+      "domain": "C05",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "1985～2024年（3年間隔、2018年新旧基準）",
+        "granularity": "全国・所得年・世帯類型別"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/dbview?sid=0002042989",
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040474889&fileKind=1"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-02.json",
+        "data/audits/DOT-AUD-20261209-02_PLAN.json",
+        "data/audits/DOT-AUD-20261210-20_C05_8_2024_PLAN.json",
+        "data/audits/DOT-AUD-20261210-20_C05_8_2024_RESULT.json",
+        "data/audits/R193_ARCHIVE_REVERIFICATION.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R199_ANALYSIS_PROFILE.json",
+        "data/audits/R199_ANALYSIS_READINESS.json",
+        "data/audits/R200_METADATA_BATCH3.json",
+        "data/audits/R200_METADATA_COVERAGE.json",
+        "data/audits/R203_CROSS_SOURCE_COORDINATES.json",
+        "data/audits/R205_LABEL_CHECK_PART2.json",
+        "data/audits/R205_LABEL_CHECK_PART2_UNIT_DIAGNOSIS.json",
+        "data/audits/R206_ITEM_LINKAGE_PART2.json",
+        "data/audits/R206_ITEM_LINKAGE_SUMMARY.json",
+        "data/audits/R207_UNIT_SEMANTICS_AND_INDICATOR_SCOPE.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "生活基盤と分配",
+      "prior_conditions": {
+        "1": "HOLD",
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C06-1",
+      "title": "DV相談件数",
+      "domain": "C06",
+      "qa": "PASS",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024年度8年",
+        "granularity": "全国・年度・配偶者暴力相談支援センターの相談件数、来所/電話/その他"
+      },
+      "source_urls": [
+        "https://www.gender.go.jp/policy/no_violence/e-vaw/data/pdf/2024soudan.pdf",
+        "https://www.gender.go.jp/policy/no_violence/e-vaw/data/pdf/2020soudan.pdf",
+        "https://www.gender.go.jp/policy/no_violence/e-vaw/data/pdf/2023soudan.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/R204_PASS_ADOPTION_REVIEW.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "間接的家庭負担",
+      "prior_conditions": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C06-2",
+      "title": "児童虐待相談対応件数",
+      "domain": "C06",
+      "qa": "PASS",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024年度8年",
+        "granularity": "全国・年度・児童相談所虐待相談対応件数、虐待4類型、学校/警察経路"
+      },
+      "source_urls": [
+        "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/a176de99-390e-4065-a7fb-fe569ab2450c/844e601a/20260130_policies_jidougyakutai_45.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/R204_PASS_ADOPTION_REVIEW.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "間接的家庭負担",
+      "prior_conditions": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C07-9",
+      "title": "文化活動及びスポーツ活動への参加機会",
+      "domain": "C07",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "文化2019～2024年度；スポーツ2016・2021年；阻害要因2020・2021年度；暫定候補2021・2022年度",
+        "granularity": "全国成人文化鑑賞・参加制約、全国及び都道府県・男女・年齢スポーツ行動者率、全国成人スポーツ阻害理由；2021年度Q16/Q30・2022年度Q29総数/男女の暫定転記40割合"
+      },
+      "source_urls": [
+        "https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/20/08/pdf/93863102_05.pdf",
+        "https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/23/01/pdf/94236901_13.pdf",
+        "https://www.e-stat.go.jp/dbview?sid=0003192941",
+        "https://www.e-stat.go.jp/dbview?sid=0003455173",
+        "https://www.e-stat.go.jp/dbview?sid=0003188460",
+        "https://www.e-stat.go.jp/dbview?sid=0003456409",
+        "https://www.mext.go.jp/sports/content/20210624-spt_kensport02-000016333_8.pdf",
+        "https://www.mext.go.jp/sports/content/20220310-spt_kensport01-000020487_5.pdf",
+        "https://www.mext.go.jp/sports/content/20230324-spt_kensport02-000028561_1.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-25.json",
+        "data/audits/DOT-AUD-20261209-25_PLAN.json",
+        "data/audits/DOT-AUD-20261209-26.json",
+        "data/audits/DOT-AUD-20261209-26_PLAN.json",
+        "data/audits/DOT-AUD-20261209-35.json",
+        "data/audits/DOT-AUD-20261209-35_PLAN.json",
+        "data/audits/DOT-AUD-20261209-36.json",
+        "data/audits/DOT-AUD-20261209-36_PLAN.json",
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R199_ANALYSIS_PROFILE.json",
+        "data/audits/R199_ANALYSIS_READINESS.json",
+        "data/audits/R200_METADATA_BATCH3.json",
+        "data/audits/R200_METADATA_COVERAGE.json",
+        "data/audits/R203_CROSS_SOURCE_COORDINATES.json",
+        "data/audits/R205_LABEL_CHECK_PART2.json",
+        "data/audits/R205_LABEL_CHECK_PART2_UNIT_DIAGNOSIS.json",
+        "data/audits/R206_ITEM_LINKAGE_PART2.json",
+        "data/audits/R206_ITEM_LINKAGE_SUMMARY.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "文化的権利と社会参加",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "G01-4",
+      "title": "政策決定の科学的根拠",
+      "domain": "G01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020～2023年（資料群）",
+        "granularity": "政策関連専門家提言・政府決定資料、個別政策対応未照合"
+      },
+      "source_urls": [
+        "https://www.cas.go.jp/jp/seisakukaigi/novel_coronavirus/taisaku_honbu.html"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "正統性・透明性・説明責任",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "G01-5",
+      "title": "政策発出基準",
+      "domain": "G01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2021-04-15",
+        "granularity": "全国・分科会提言の判断指標"
+      },
+      "source_urls": [
+        "https://www.mhlw.go.jp/content/000829136.pdf#page=43"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261211-01_G01_5_PLAN.json",
+        "data/audits/DOT-AUD-20261211-01_G01_5_RESULT.json",
+        "data/audits/DOT-AUD-20261211-02_G01_5_PLAN.json",
+        "data/audits/DOT-AUD-20261211-02_G01_5_RESULT.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "正統性・透明性・説明責任",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "G01-6",
+      "title": "政策解除基準",
+      "domain": "G01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020～2022年",
+        "granularity": "政策イベント別・決定日"
+      },
+      "source_urls": [],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261211-02_G01_5_RESULT.json",
+        "data/audits/DOT-AUD-20261211-03_G01_6_PLAN.json",
+        "data/audits/DOT-AUD-20261211-03_G01_6_RESULT.json",
+        "data/audits/DOT-AUD-20261211-04_P01_RELEASE_PLAN.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "正統性・透明性・説明責任",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "G01-8",
+      "title": "政策の事後検証資料",
+      "domain": "G01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020～2024年（監査対象時点）",
+        "granularity": "監査報告・事業・指標別"
+      },
+      "source_urls": [
+        "https://report.jbaudit.go.jp/org/r02/2020-r02-0599-0.htm",
+        "https://report.jbaudit.go.jp/org/r03/2021-r03-0179-0.htm",
+        "https://report.jbaudit.go.jp/org/r05/2023-r05-0262-0.htm"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "正統性・透明性・説明責任",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "G01-15",
+      "title": "政策の透明性",
+      "domain": "G01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020年以降（資料群）",
+        "granularity": "会議資料・議事概要・公文書管理に関する政府説明"
+      },
+      "source_urls": [
+        "https://www.cao.go.jp/minister/1909_s_kitamura/kaiken/20200529kaiken.html"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "正統性・透明性・説明責任",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P03-10",
+      "title": "政策強度別の効果",
+      "domain": "P03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020～2021年（研究別、連続系列ではない）",
+        "granularity": "研究別・地域別の公表推定値またはモデル概要"
+      },
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9315273/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8101538/"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "感染抑制・反証・識別限界",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "G01-16",
+      "title": "政策決定過程における倫理的検討",
+      "domain": "G01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2023年1月11日",
+        "granularity": "2023-01-11アドバイザリーボードELSI専門家提言・7提案"
+      },
+      "source_urls": [
+        "https://www.mhlw.go.jp/content/10900000/001036023.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "正統性・透明性・説明責任",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P01-12",
+      "title": "外出自粛要請",
+      "domain": "P01",
+      "qa": "PASS",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）",
+        "granularity": "日本全国（NAT_TOTAL）・日次"
+      },
+      "source_urls": [
+        "https://github.com/OxCGRT/covid-policy-dataset",
+        "https://github.com/OxCGRT/covid-policy-dataset/blob/main/documentation_and_codebook.md",
+        "https://github.com/OxCGRT/covid-policy-dataset/blob/main/data/OxCGRT_compact_national_v1.csv"
+      ],
+      "evidence_candidates": [
+        "data/audits/R204_PASS_ADOPTION_REVIEW.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "対象・期間・法的強制力・例外",
+      "prior_conditions": {
+        "1": "PASS",
+        "2": "PASS",
+        "3": "PASS",
+        "4": "PASS",
+        "5": "PASS",
+        "6": "PASS",
+        "7": "PASS"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P01-18",
+      "title": "隔離政策",
+      "domain": "P01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2023-05-08前後（旧制度開始日未確定）",
+        "granularity": "全国・対象者別政策条件"
+      },
+      "source_urls": [
+        "https://www.mhlw.go.jp/stf/corona5rui.html"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "対象・期間・法的強制力・例外",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "B02-9",
+      "title": "感染者及び関係者への差別",
+      "domain": "B02",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020年3月～2021年9月",
+        "granularity": "看護職調査回答者集計"
+      },
+      "source_urls": [
+        "https://www.nurse.or.jp/nursing/home/publication/pdf/research/98.pdf",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10020069/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8590925/"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "自律・尊厳・必要性",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "H03-16",
+      "title": "社会性及び発達への影響",
+      "domain": "H03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2014～2020年出生",
+        "granularity": "神戸市・18か月健診・出生群"
+      },
+      "source_urls": [
+        "https://doi.org/10.1136/bmjpo-2025-003832"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "子どもの身体・発達",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "P03-9",
+      "title": "政策解除後の効果持続期間",
+      "domain": "P03",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020～2021年（研究別、連続系列ではない）",
+        "granularity": "研究別・地域別の公表推定値またはモデル概要"
+      },
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7429510/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8101538/"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "感染抑制・反証・識別限界",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "C05-9",
+      "title": "所得格差",
+      "domain": "C05",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017・2021・2023調査年",
+        "granularity": "全国・世帯単位及び等価所得世帯員単位・4所得定義"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040391325"
+      ],
+      "evidence_candidates": [
+        "data/audits/DOT-AUD-20261209-20.json",
+        "data/audits/DOT-AUD-20261209-20_PLAN.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "生活基盤と分配",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "NEW-SUPPLY-01",
+      "title": "一般感染対策用品の需給バランス及び配分格差",
+      "domain": "",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2019Q1～2020Q3；2020年6～12月の配布",
+        "granularity": "全国・四半期・物資別・施設群別"
+      },
+      "source_urls": [
+        "https://report.jbaudit.go.jp/org/r02/2020-r02-0565-0.htm",
+        "https://www.mhlw.go.jp/content/10200000/000723783.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/R206_ITEM_LINKAGE_PART1.json",
+        "data/audits/R206_ITEM_LINKAGE_PART2.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "X01-1",
+      "title": "全国・都道府県・市区町村",
+      "domain": "X01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020-01-06～2020-06-28（定義台帳記載）",
+        "granularity": "都道府県別・日次（市区町村未確認）"
+      },
+      "source_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "属性差と因果混同の回避",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "X01-3",
+      "title": "年齢",
+      "domain": "X01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024年",
+        "granularity": "全国・年次・性別・19年齢階級（日本人人口）"
+      },
+      "source_urls": [
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/18740403.pdf#page=13",
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/20760111.pdf#page=13",
+        "https://www.ipss.go.jp/syoushika/bunken/data/pdf/20760408.pdf#page=13",
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/22780113.pdf#page=13",
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/22780409.pdf#page=13",
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/23790410.pdf#page=13",
+        "https://ipss.repo.nii.ac.jp/record/2000445/files/j331.pdf#page=157",
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/25810407.pdf#page=13"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "属性差と因果混同の回避",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "X01-4",
+      "title": "性別",
+      "domain": "X01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024年",
+        "granularity": "全国・年次・性別・19年齢階級（日本人人口）"
+      },
+      "source_urls": [
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/18740403.pdf#page=13",
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/20760111.pdf#page=13",
+        "https://www.ipss.go.jp/syoushika/bunken/data/pdf/20760408.pdf#page=13",
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/22780113.pdf#page=13",
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/22780409.pdf#page=13",
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/23790410.pdf#page=13",
+        "https://ipss.repo.nii.ac.jp/record/2000445/files/j331.pdf#page=157",
+        "https://www.ipss.go.jp/syoushika/bunken/DATA/pdf/25810407.pdf#page=13"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "属性差と因果混同の回避",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "X01-5",
+      "title": "所得",
+      "domain": "X01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2021-02-13まで（研究対象終期）",
+        "granularity": "47都道府県を対象とした所得群別研究推定値（個票なし）"
+      },
+      "source_urls": [
+        "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2781935"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "属性差と因果混同の回避",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "X01-12",
+      "title": "障害の有無",
+      "domain": "X01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2019年",
+        "granularity": "2019年WG・ES・制度利用有無別サンプルクロス集計"
+      },
+      "source_urls": [
+        "https://www8.cao.go.jp/shougai/suishin/tyosa/r01toukei/h4_04_01_07.html"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "属性差と因果混同の回避",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "X01-13",
+      "title": "基礎疾患",
+      "domain": "X01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020年4～5月",
+        "granularity": "全国インターネット標本・疾患別推定"
+      },
+      "source_urls": [
+        "https://academic.oup.com/fampra/article/39/5/883/6555049"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_ENGINEERING_HANDOFF.json",
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R268_REMAINING_25_SOURCE_DEFINITION_GATES_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "属性差と因果混同の回避",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "X01-16",
+      "title": "季節性",
+      "domain": "X01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2020年基準",
+        "granularity": "CPI季節品目の重み規則"
+      },
+      "source_urls": [
+        "https://www.stat.go.jp/data/cpi/2020/mikata/pdf/0.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json"
+      ],
+      "limitations": "属性差と因果混同の回避",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "X01-19",
+      "title": "国内外の経済情勢",
+      "domain": "X01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "GDP 2017～2024年度；CPI 2010年1月～2026年10月",
+        "granularity": "全国・年度GDP（名目・実質）、月次季節調整済CPI"
+      },
+      "source_urls": [
+        "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032103846&fileKind=1"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "属性差と因果混同の回避",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    },
+    {
+      "id": "X01-20",
+      "title": "パンデミック以前からの長期的傾向",
+      "domain": "X01",
+      "qa": "HOLD",
+      "chapter": "結果・考察（採用後の候補）",
+      "methods_reference": {
+        "period": "2017～2024年",
+        "granularity": "全国・年次・失業率"
+      },
+      "source_urls": [
+        "https://www.stat.go.jp/info/t-news/pdf/2504.pdf"
+      ],
+      "evidence_candidates": [
+        "data/audits/R198_SOURCE_ROUTING_AUDIT.json",
+        "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+        "data/audits/R267_DENOMINATOR_SOURCE_GATE_RESULTS_20261211.json",
+        "data/audits/R267_DENOMINATOR_SOURCE_SCOPE_SAMPLE_PLAN_20261211.json",
+        "data/audits/R283_RESEARCH_FIRST_109_ITEM_TRIAGE_20261211.json",
+        "data/audits/R284_PARTIAL_68_MISSINGNESS_AND_EVIDENCE_TRIAGE_20261211.json"
+      ],
+      "limitations": "属性差と因果混同の回避",
+      "prior_conditions": {
+        "2": "HOLD",
+        "3": "HOLD"
+      },
+      "claim_status": "NOT_RELEASED",
+      "own_result": null
+    }
+  ],
+  "literature": [
+    {
+      "id": "H06-LIT-01",
+      "doi": "10.1111/irv.13248",
+      "chapter": "結果考察",
+      "gate": "No national elimination or causal attribution; original abstract still stale; full text pending",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "H03-LIT-01",
+      "doi": "10.3390/ijerph20021130",
+      "chapter": "結果考察",
+      "gate": "School transition confounding; small longitudinal sample; not causal or nationally representative",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "A01-LIT-01",
+      "doi": "10.1111/ped.15427",
+      "chapter": "結果考察",
+      "gate": "Transport count not unmet need; no school closure only attribution; rounded CI includes 1",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "C05-LIT-01",
+      "doi": "10.3390/ijerph20032682",
+      "chapter": "結果考察",
+      "gate": "Association not causal pandemic poverty; selection and residual confounding",
+      "status": "HOLD",
+      "own_result": null
+    },
+    {
+      "id": "A03-LIT-01",
+      "doi": "10.1371/journal.pone.0274918",
+      "chapter": "結果考察",
+      "gate": "Diagnosis not incidence; no policy-specific attribution; full text pending",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "C03-LIT-01",
+      "doi": "10.1007/s42973-021-00080-0",
+      "chapter": "結果考察",
+      "gate": "MPC numerical estimates and identification assumptions pending full text; expenditure not poverty reduction",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "C02-LIT-01",
+      "doi": "10.1016/j.jjie.2023.101256",
+      "chapter": "結果考察",
+      "gate": "Reused prior abstract audit, not new source verification; uncertainty and identification pending",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "P03-LIT-01",
+      "doi": "10.1038/s41591-021-01571-8",
+      "chapter": "結果考察",
+      "gate": "Null finding not proof of zero effect; matching assumptions and precision pending full text",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "P03-LIT-02",
+      "doi": "10.1016/j.ijid.2020.07.052",
+      "chapter": "結果考察",
+      "gate": "Coefficient not percent effect; wide interval; model assumptions pending",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "H01-LIT-01",
+      "doi": "10.1093/ije/dyab216",
+      "chapter": "結果考察",
+      "gate": "Model-dependent all-cause estimate; not deaths prevented by policy; not extrapolatable to later years",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "P02-LIT-01",
+      "doi": "10.1371/journal.pone.0252468",
+      "chapter": "結果考察",
+      "gate": "Outings not infections; model identification and full text pending; Tokyo shares not nationwide",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "B01-LIT-01",
+      "doi": "10.1007/s41649-021-00194-y",
+      "chapter": "結果考察",
+      "gate": "Respondent perceptions not national prevalence or objective resource shortage; item denominators pending",
+      "status": "HOLD",
+      "own_result": null
+    },
+    {
+      "id": "B03-LIT-01",
+      "doi": "10.1186/s12910-022-00806-8",
+      "chapter": "序論",
+      "gate": "Normative synthesis not Japan empirical evidence; search cutoff early pandemic; no fixed priority ordering",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "H02-LIT-01",
+      "doi": "10.3390/ijerph182413404",
+      "chapter": "結果考察",
+      "gate": "Target sample not necessarily complete-case analytic n; association not causal effect of festival cancellation",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "H05-LIT-01",
+      "doi": "10.3390/nursrep14010039",
+      "chapter": "結果考察",
+      "gate": "Full text needed for outcome-specific odds ratios and intervals; not national prevalence or causality",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "A04-LIT-01",
+      "doi": "10.1186/s12910-026-01442-2",
+      "chapter": "結果考察",
+      "gate": "Recall and nonresponse bias; no national prevalence inference",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "H04-LIT-01",
+      "doi": "10.3390/ijerph18041477",
+      "chapter": "結果考察",
+      "gate": "No causal or disability-wide inference",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "G01-LIT-01",
+      "doi": "10.31662/jmaj.2022-0119",
+      "chapter": "結論・展望",
+      "gate": "Normative proposals not empirical measurement of government performance",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "A05-LIT-01",
+      "doi": "10.1080/17538947.2022.2142305",
+      "chapter": "結果考察",
+      "gate": "Land price proxy, modeled access not realized visits, clinics excluded; source wording 2022 census requires vintage verification",
+      "status": "HOLD",
+      "own_result": null
+    },
+    {
+      "id": "C01-LIT-01",
+      "doi": "10.1007/s11150-024-09715-8",
+      "chapter": "結果考察",
+      "gate": "Published version preferred; pandemic exposure not closure alone; section 6.1 has apparent 9 vs 19 month typo, abstract and surrounding text support 19; appendix and identification audit pending",
+      "status": "HOLD",
+      "own_result": null
+    },
+    {
+      "id": "E00-LIT-01",
+      "doi": "10.1186/s12879-022-07799-0",
+      "chapter": "結果考察",
+      "gate": "No direct economic benefit estimate; concurrent changes and model assumptions pending",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "C04-LIT-01",
+      "doi": "10.1016/j.jth.2022.101407",
+      "chapter": "結果考察",
+      "gate": "Not absolute case increase or economic benefit; spillovers and parallel trends pending",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "C06-LIT-01",
+      "doi": "10.3389/fped.2020.00143",
+      "chapter": "結果考察",
+      "gate": "Background only, not pandemic effect; wide intervals; no DV evidence",
+      "status": "BACKGROUND_ONLY",
+      "own_result": null
+    },
+    {
+      "id": "X01-LIT-01",
+      "doi": "10.1016/j.jeconom.2023.03.009",
+      "chapter": "研究手法",
+      "gate": "Not blanket invalidation of DiD; no new analysis authorized",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "C06-LIT-02",
+      "doi": "10.1016/j.chiabu.2021.105212",
+      "chapter": "結果考察",
+      "gate": "Nonrepresentative self-report; no pre-pandemic comparison; OR not risk ratio; no causal policy effect",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "C04-LIT-02",
+      "doi": "10.1016/j.annals.2021.103326",
+      "chapter": "結果考察",
+      "gate": "Gross tourism demand not net welfare or profit; identification and tables pending",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "C04-LIT-03",
+      "doi": "10.1016/j.eap.2023.07.008",
+      "chapter": "結果考察",
+      "gate": "Contradicts other studies in outcome and time scale; full model and uncertainty pending",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "C04-LIT-04",
+      "doi": "10.2208/jscejj.24-00249",
+      "chapter": "結果考察",
+      "gate": "Restricted full text; different policy contexts; no direct comparison with tourist flow estimates",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "A02-LIT-02",
+      "doi": "10.31662/jmaj.2023-0040",
+      "chapter": "結果考察",
+      "gate": "preventive checkups only, not general outpatient care or causal policy effect",
+      "status": "PRIOR_ABSTRACT_ONLY",
+      "own_result": null
+    },
+    {
+      "id": "C01-LIT-02",
+      "doi": "10.1016/j.jjie.2023.101304",
+      "chapter": "結果考察",
+      "gate": "Published abstract and excerpts only; no causal identification or coefficients verified; time use not achievement.",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "C01-LIT-03",
+      "doi": "10.11151/eds.112.77",
+      "chapter": "結果考察",
+      "gate": "Abstract only; sample size, coefficients and identification unverified.",
+      "status": "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION",
+      "own_result": null
+    },
+    {
+      "id": "C05-LIT-02",
+      "doi": "10.1002/1348-9585.12342",
+      "chapter": "結果考察",
+      "gate": "Association only; selected employed respondents without baseline financial distress, attrition; not national poverty rate or pandemic causal effect; exact category labels require table verification.",
+      "status": "PRIOR_ABSTRACT_ONLY",
+      "own_result": null
+    },
+    {
+      "id": "B01-LIT-02",
+      "doi": "10.1007/s00127-023-02460-w",
+      "chapter": "結果考察",
+      "gate": "Cross-sectional association only; denominator for reported 8.4% unresolved; do not cite prevalence as verified.",
+      "status": "PRIOR_ABSTRACT_ONLY",
+      "own_result": null
+    },
+    {
+      "id": "B02-LIT-02",
+      "doi": "10.1186/s40560-020-00511-x",
+      "chapter": "結果考察",
+      "gate": "Single center retrospective before-after; detection bias, unmeasured confounding, no infection benefit estimate; no causal or national inference.",
+      "status": "DIRECT_SOURCE_LIMITED",
+      "own_result": null
+    },
+    {
+      "id": "A05-LIT-02",
+      "doi": "10.2188/jea.JE20240395",
+      "chapter": "結果考察",
+      "gate": "Association only; no causal mortality or geographic travel access inference.",
+      "status": "PRIOR_ABSTRACT_ONLY",
+      "own_result": null
+    },
+    {
+      "id": "A05-LIT-03",
+      "doi": "10.1089/hs.2020.0227",
+      "chapter": "結果考察",
+      "gate": "Model not observed capacity; no numeric estimate verified.",
+      "status": "PRIOR_ABSTRACT_ONLY",
+      "own_result": null
+    },
+    {
+      "id": "A05-LIT-04",
+      "doi": "10.3389/fpubh.2024.1391519",
+      "chapter": "結果考察",
+      "gate": "Reference categories not verified; no numerical OR citation until verified; qualitative association only, Osaka not nationwide.",
+      "status": "PRIOR_ABSTRACT_ONLY",
+      "own_result": null
+    }
+  ],
+  "literature_counts": {
+    "CANDIDATE_CHECK_PROVENANCE_BEFORE_CITATION": 25,
+    "HOLD": 4,
+    "BACKGROUND_ONLY": 1,
+    "PRIOR_ABSTRACT_ONLY": 6,
+    "DIRECT_SOURCE_LIMITED": 1
+  },
+  "provenance_warning": "Earlier direct retrieval claims in numeric batches 01,03,05,06,07 and subsequent A02/B01/A05/C05 direct audit files are not independently substantiated by available retrieval evidence. Do not use table-only values on that basis. Preserve history. Prior actual abstract evidence is limited to abstract-reported values and conditions.",
+  "receipt_checks": [
+    "pin incoming commit and compare against baseline",
+    "check 109 IDs and explicit scope changes",
+    "verify seven current conditions with evidence and source versions",
+    "check sample design and structural audit records",
+    "verify original hashes and readback evidence",
+    "reconcile Dot overlap and conflicts",
+    "separate item QA from formal adoption and analysis release",
+    "record unresolved issues and JST"
+  ],
+  "qa": {
+    "PASS": 16,
+    "HOLD": 93,
+    "adopted": 0,
+    "analysis": "STOPPED"
+  }
+}

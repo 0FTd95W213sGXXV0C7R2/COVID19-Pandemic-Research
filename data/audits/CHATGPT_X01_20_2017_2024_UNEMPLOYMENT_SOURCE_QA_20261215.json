@@ -1,0 +1,126 @@
+{
+  "audit_id": "CHATGPT_X01_20_2017_2024_UNEMPLOYMENT_PREPANDEMIC_PANEL_SOURCE_20261215",
+  "recorded_at_jst": "2026-12-15T00:22:04.852+09:00",
+  "item_id": "X01-20",
+  "start_head": "3ba19702a5e56d30fc0755e823bce3d0402269bf",
+  "scope": {
+    "variable": "complete unemployment rate",
+    "official_stats_data_id": "0003008332",
+    "source_url": "https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003008332",
+    "geography": "Japan national",
+    "period": "calendar years 2017–2024",
+    "sex": [
+      "total",
+      "male",
+      "female"
+    ],
+    "unit": "percent",
+    "date_labels": [
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "count": 24,
+    "pre_pandemic_observed_years": [
+      "2017",
+      "2018",
+      "2019"
+    ],
+    "comparison_period_policy": "prepandemic yearly comparator only; no statistical trend model claimed"
+  },
+  "reuse": {
+    "upstream_item": "C02-2",
+    "qa_file": "data/audits/C02_2_SEVEN_CONDITION_QA_R136_20261208.json",
+    "qa_blob_sha": "0884a5ed20481240cd8845adf32dd49ee719443d",
+    "original_api_previous_sha256": "d62ec6db7c6598b5b87b183c26735ee8b235d411d6292d18a23ecb1442172af0",
+    "original_api_previous_retrieved_jst": "2026-12-08T11:29:49.327+09:00",
+    "source_csv_path": "data/curated/public_source_transcriptions/c02_2_estat_annual_unemployment_rate_2017_2024_verified_20261208.csv",
+    "source_csv_blob": "71a85bb8bc6f8b362fbef43963672d224db0dc67",
+    "previous_24_cells_compared": 24,
+    "previous_mismatch": 0,
+    "seven_conditions": "PASS"
+  },
+  "this_execution": {
+    "jpsre_version": "v20",
+    "official_api_timestamp_jst": "2026-12-15T00:22:04.852+09:00",
+    "official_api_sha256": "fce13d30e223fe3ee2eab9e57f14a136374a7b6b1cebf570ce0c0637b3d24121",
+    "official_pagination": {
+      "TOTAL_NUMBER": 24,
+      "FROM_NUMBER": 1,
+      "TO_NUMBER": 24
+    },
+    "coordinates_checked": 24,
+    "unique_coordinates": 24,
+    "missing": 0,
+    "duplicates": 0,
+    "value_mismatches": 0,
+    "unit_mismatches": 0,
+    "dimension_mismatches": 0,
+    "source_new_original_download_count": 0,
+    "source_values_year_total": [
+      [
+        "2017",
+        "2.8"
+      ],
+      [
+        "2018",
+        "2.4"
+      ],
+      [
+        "2019",
+        "2.4"
+      ],
+      [
+        "2020",
+        "2.8"
+      ],
+      [
+        "2021",
+        "2.8"
+      ],
+      [
+        "2022",
+        "2.6"
+      ],
+      [
+        "2023",
+        "2.6"
+      ],
+      [
+        "2024",
+        "2.5"
+      ]
+    ]
+  },
+  "qa_v2": {
+    "source": {
+      "status": "PASS",
+      "scope": "2017–2024 Japan nationwide annual complete unemployment rate, 8 calendar years × 3 sexes = 24 source coordinates; source reuse C02-2",
+      "evidence": "Previous independently archived official API response and seven-gate QA; current JPSRE repeated coordinate and value comparison."
+    },
+    "coverage": {
+      "status": "PARTIAL_ACQUISITION",
+      "remaining": "X01-20 across all study outcomes and longer pre-pandemic trends, seasonal/regional variation, identification of structural breaks, official source vintage comparability"
+    },
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "legacy_seven_conditions": "HOLD_UNCHANGED",
+    "formal_adoption": "NOT_ADOPTED"
+  },
+  "caveats": [
+    "C02-2 may carry legacy PASS, but X01-20 inherits source evidence only on exact same 24 coordinates, not its whole study definition.",
+    "2017–2019 provides only 3 annual observations prior to 2020, insufficient to certify stable long-run trend.",
+    "This is a source panel verification, not a model-based pre-pandemic trend estimation or causal analysis.",
+    "Benchmark population changes and retrospective revisions of Labour Force Survey are not fully reconciled across other outcomes.",
+    "This run did not independently rehash archived raw original HTTP bytes; prior C02-2 API source/release QA is explicitly reused."
+  ],
+  "next": [
+    "Assess pre-pandemic baseline years needed per outcome and avoid treating 2017-2019 three years as sufficient for every long-trend model.",
+    "For this fixed annual unemployment panel, preserve vintage and unit mapping; request separate explicit I-stage named-use review before analysis."
+  ]
+}

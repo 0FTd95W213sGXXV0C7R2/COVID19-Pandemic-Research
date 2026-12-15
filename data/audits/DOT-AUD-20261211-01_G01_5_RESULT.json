@@ -1,0 +1,144 @@
+{
+  "auditId": "DOT-AUD-20261211-01",
+  "item": "G01-5",
+  "planCommit": "76db61961aed635aecc72b1894660ebe62f96886",
+  "startJst": "2026-12-11T00:01:31+09:00",
+  "finishJst": "2026-12-11T00:03:38+09:00",
+  "inputHead": "04e5fed59748bc0bd81495a6cd780cd836da896f",
+  "thresholdsUnit": "percent",
+  "sourcePublication": "新型コロナウイルス感染症対策分科会、2021-04-15提言（案ではない）",
+  "sourceRegion": "全国の都道府県に示された判断目安。都道府県単位で判断する。全国値の統計ではない。",
+  "sourceVersionReuse": {
+    "primary": {
+      "publisher": "新型コロナウイルス感染症対策分科会",
+      "publisherUrl": "https://www.cas.go.jp/jp/seisaku/ful/taisakusuisin/bunkakai/dai2/kansensaikakudaiboushi_shihyou_teigen.pdf",
+      "repostByOkayamaPrefecture": "https://www.pref.okayama.jp/uploaded/attachment/291995.pdf",
+      "tablePdfPage": 6,
+      "printedPage": 5,
+      "definitionNote": 1,
+      "nonMechanisticAdjudicationPdfPage": 3
+    },
+    "oldLinkIsNotOriginal": "https://www.mhlw.go.jp/content/10906000/001275844.pdf#page=8",
+    "oldLinkActual": "2024年7月のガイドライン案。2021年提言の原典として扱わない。",
+    "historicalSecondary": "https://www.mhlw.go.jp/content/000829136.pdf#page=43",
+    "sourceBytes": "Publisher URL returned HTTP 404 from cloud (web index displayed text); Okayama mirror text was readable via web index but direct binary HTTPS connection timed out. No archived original bytes or SHA-256 asserted.",
+    "governanceScope": "歴史的提言の内容に限定。現行基準、法的トリガー、実際の各自治体発出・解除、施策効果を示さない。"
+  },
+  "rows": [
+    {
+      "key": "secured_bed_occupancy/III",
+      "operator": ">=",
+      "officialPercent": 20,
+      "storedPercent": 20,
+      "source": "https://www.pref.okayama.jp/uploaded/attachment/291995.pdf#page=6",
+      "status": "MATCH"
+    },
+    {
+      "key": "secured_bed_occupancy/IV",
+      "operator": ">=",
+      "officialPercent": 50,
+      "storedPercent": 50,
+      "source": "https://www.pref.okayama.jp/uploaded/attachment/291995.pdf#page=6",
+      "status": "MATCH"
+    },
+    {
+      "key": "severe_bed_occupancy/III",
+      "operator": ">=",
+      "officialPercent": 20,
+      "storedPercent": 20,
+      "source": "https://www.pref.okayama.jp/uploaded/attachment/291995.pdf#page=6",
+      "status": "MATCH"
+    },
+    {
+      "key": "severe_bed_occupancy/IV",
+      "operator": ">=",
+      "officialPercent": 50,
+      "storedPercent": 50,
+      "source": "https://www.pref.okayama.jp/uploaded/attachment/291995.pdf#page=6",
+      "status": "MATCH"
+    },
+    {
+      "key": "hospitalization_rate/III",
+      "operator": "<=",
+      "officialPercent": 40,
+      "storedPercent": 40,
+      "source": "https://www.pref.okayama.jp/uploaded/attachment/291995.pdf#page=6",
+      "status": "MATCH"
+    },
+    {
+      "key": "hospitalization_rate/IV",
+      "operator": "<=",
+      "officialPercent": 25,
+      "storedPercent": 25,
+      "source": "https://www.pref.okayama.jp/uploaded/attachment/291995.pdf#page=6",
+      "status": "MATCH"
+    }
+  ],
+  "denominatorGate": {
+    "secured_bed_occupancy": {
+      "numerator": "入院医療の使用病床",
+      "denominator": "一般医療と両立可能な確保計画上の最大確保病床（最終フェーズまでに受入調整済み）。",
+      "notSubstitutable": [
+        "全病床",
+        "即応病床",
+        "空床",
+        "人口"
+      ]
+    },
+    "severe_bed_occupancy": {
+      "numerator": "重症者用の使用病床",
+      "denominator": "同じ確保計画における重症者用の確保病床。",
+      "notSubstitutable": [
+        "一般入院医療の病床総数",
+        "人口"
+      ]
+    },
+    "hospitalization_rate": {
+      "numerator": "入院者数",
+      "denominator": "入院・自宅・宿泊療養等を合わせた療養者数",
+      "useOnlyIf": "療養者が住民10万人当たり10人以上。発生届の翌日までに療養先種別が決まり、入院を要する者が翌日までに入院しているときは適用しない。",
+      "notApplicableIsNotZero": true,
+      "notSubstitutable": [
+        "陽性者の累計",
+        "新規陽性者数",
+        "住民人口"
+      ]
+    },
+    "populationUsage": "住民人口は療養者数の人口10万対の適用判定に用いる。上の3割合の分母には用いない。具体的な運用資料と人口版を固定し、観測年の10月1日人口で機械的に置換しない。"
+  },
+  "distinctOperationalWitness": {
+    "source": "https://www.mhlw.go.jp/content/10900000/000795052.pdf#page=2",
+    "referencePopulationDate": "2019-10-01",
+    "observationLabel": "2021-06-15",
+    "observationClock": "翌日00:00取りまとめ",
+    "examples": [
+      {
+        "prefecture": "三重県",
+        "displayedPatientsPer100k": 8.7,
+        "displayedAdmissionRate": 52.9,
+        "usage": "参考"
+      },
+      {
+        "prefecture": "福岡県",
+        "displayedPatientsPer100k": 26.1,
+        "displayedAdmissionRate": 36.7,
+        "usage": "参考",
+        "inference": "10人以上という一条件のみでは適用を決められない。個別理由は資料に明記なし。"
+      }
+    ],
+    "notCountedAsAuditSample": true
+  },
+  "coverage": {
+    "N": 6,
+    "k": 6,
+    "rate": 100,
+    "match": 6,
+    "mismatch": 0,
+    "unknown": 0,
+    "missing": 0,
+    "uniqueG01_5Cumulative": 6,
+    "globalUniqueIncrementClaimed": 0
+  },
+  "qualityHold": true,
+  "remaining": "同表のその他4指標8セルと時期別改版、地域の実適用は対象外。提言の生PDFバイトは利用可能な公式配布経路での読戻しを待つ。T01の生APIバイト・月間無料枠とは別。"
+}

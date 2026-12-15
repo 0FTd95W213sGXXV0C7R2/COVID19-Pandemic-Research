@@ -1,0 +1,66 @@
+{
+  "recorded_at_jst": "2026-12-09T18:18:00+09:00",
+  "type": "research_acquisition_queue_reconciliation_not_new_acquisition",
+  "register_path": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+  "register_blob": "d37c51411e988c420403513b8aaec0b5fcc4b792",
+  "register_rows": 109,
+  "register_status_text_counts": {
+    "EXISTING_DATA": 5,
+    "PARTIAL": 69,
+    "NOT_YET_DIRECT": 13,
+    "HOLD_EVIDENCE": 20,
+    "OTHER": 2
+  },
+  "method": "Classify register acquisition-status text only. The status counts are descriptive and are NOT new QA/adoption determinations. Verify each item against subsequent audit reports before acquisition.",
+  "prioritized": [
+    {
+      "id": "C04-4",
+      "action": "Reconcile R209-era main register with DOT 2026-12-09 monthly 2020 evidence; prioritize 2017–2019 and 2021–2024 month-by-industry coverage and original-source provenance",
+      "risk": "2020 monthly saved separately, risk of re-collecting data already acquired"
+    },
+    {
+      "id": "H03-7",
+      "action": "Use Dot school fifth-grade and second-year middle-school physical activity candidate instead of adult-step proxy; check 2022/2023 questionnaire change and denominators",
+      "risk": "adult sample is not children; questionnaire change"
+    },
+    {
+      "id": "C01-9",
+      "action": "Find original school-closure-days official source after old 404; do not substitute 2-day point-in-time closure-school counts",
+      "risk": "different measure and missing official original"
+    },
+    {
+      "id": "A03-6",
+      "action": "Do not use 2018 sample-size labels of 2023 Figure 5-4 or stage-change differences until author confirms discrepancy",
+      "risk": "unresolved source-level conflict Dot D04"
+    },
+    {
+      "id": "C02-4",
+      "action": "Resolve 12 vintage-discrepant comparison cells before combining releases",
+      "risk": "revised statistical definition not confirmed"
+    },
+    {
+      "id": "E00-4",
+      "action": "Separate Kita Ward image-derived positivity rate from national official series; verify numerator and denominator definition",
+      "risk": "regional representativeness and version drift"
+    },
+    {
+      "id": "B02-11",
+      "action": "Direct rights-restriction execution counts not acquired; find primary government data, refrain from extrapolation",
+      "risk": "institutional policy versus actual event counts"
+    }
+  ],
+  "blocked_technical": [
+    "T01 GitHub Actions execution preflight lock unresolved",
+    "T03 generic PDF/XLSX persistence route still unverified",
+    "T04 old official URLs may fail; use official alternative with matching vintage"
+  ],
+  "reconciliation_notes": [
+    "Main acquisition CSV can lag behind Dot audit artifacts; do not overwrite acquisition status without same definition and formal verification.",
+    "Any external download remains a candidate until source bytes, SHA-256, publication period, denominator, geography and QA are recorded.",
+    "Dot ongoing independent audit should not be duplicated. Research side focuses on missing coverage and formal adoption evidence."
+  ],
+  "qa_pass_items": 15,
+  "qa_hold_items": 94,
+  "formal_adoption_items": 0,
+  "new_acquisition_cells": 0
+}

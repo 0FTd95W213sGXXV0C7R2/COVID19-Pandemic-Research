@@ -1,0 +1,49 @@
+{
+  "id": "DOT-AUD-20261214-171",
+  "jst": "2026-12-14T18:01:16+09:00",
+  "source": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031577972&fileKind=0",
+  "issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/52",
+  "diag": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/e2a2e76c50444394cdb507ede4247af8d5bad536/data/audits/RESEARCH_C07_9_SPORT_2016_XLS_PARSE_DIAGNOSTIC_20261214.json",
+  "deploy": {
+    "id": "dpl_39wr7hygda9xDezj6rXUostAvyui",
+    "code": "70a827d18b6e8451055a0b92e1a44d6da4b5299577236ed9734fdcd808c5034d"
+  },
+  "receipt": {
+    "method": "既存所有者保管庫の認証済みチャンクを1回呼び、MCP本文のbase64を別環境で復号しsha256sumを実行",
+    "N": 1,
+    "k": 1,
+    "matched": 1,
+    "mismatch": 0,
+    "indeterminate": 0,
+    "offset": 0,
+    "complete": true,
+    "bytes": 58368,
+    "observedSha256": "b423a16054ce4ae3a304f478a531819871b653dd1609218cc4fbf6fb6a551633",
+    "reportedOriginalSha256": "b423a16054ce4ae3a304f478a531819871b653dd1609218cc4fbf6fb6a551633",
+    "reportedChunkSha256": "b423a16054ce4ae3a304f478a531819871b653dd1609218cc4fbf6fb6a551633",
+    "oleSignature": "d0cf11e0a1b11ae1",
+    "originalSourceRefetches": 0,
+    "statisticalSemanticsVerified": false
+  },
+  "launcher": {
+    "productionTestReplayed": false,
+    "sourceLinks": [
+      "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/70a827d18b6e8451055a0b92e1a44d6da4b5299577236ed9734fdcd808c5034d/lib/v20-files.mjs#L198-L246",
+      "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/70a827d18b6e8451055a0b92e1a44d6da4b5299577236ed9734fdcd808c5034d/lib/v20-files.mjs#L270-L289",
+      "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/70a827d18b6e8451055a0b92e1a44d6da4b5299577236ed9734fdcd808c5034d/scripts/parser_guard_v20.py#L44-L72",
+      "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/70a827d18b6e8451055a0b92e1a44d6da4b5299577236ed9734fdcd808c5034d/vercel.json#L1-L6"
+    ],
+    "finding": "配備ソースにはガードを含む scripts のバンドル指定あり。LAUNCHER_MISSING は承認済みPython候補のENOENTまたは非bubblewrapのspawn ENOENTから同じ分類。配備実体の存在、ENOENT発生位置・原因は未確定。xlrd欠落やLandlock非対応の分類とは別。",
+    "offlineSelectionTests": {
+      "passed": 3,
+      "failed": 0,
+      "cases": [
+        "優先候補ENOENT→次の既存候補",
+        "候補すべてENOENT→LAUNCHER_MISSING",
+        "候補EACCES→LAUNCHER_PERMISSION"
+      ],
+      "noParserExecution": true
+    }
+  },
+  "next": "正規の隔離ランチャーと権限を維持。保護された既存プレビューでケースを判別する最小起動診断を行い、同一SHAの保管済みXLSで再開。実環境証拠のない環境差分を推測して配備しない。保持済み原本の再取得・繰返しチャンク照合なし。C07-9 HOLD、全体PASS20/HOLD89。"
+}

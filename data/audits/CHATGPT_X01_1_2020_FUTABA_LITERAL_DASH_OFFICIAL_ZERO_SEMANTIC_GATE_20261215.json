@@ -1,0 +1,96 @@
+{
+  "id": "CHATGPT_X01_1_2020_FUTABA_LITERAL_DASH_OFFICIAL_ZERO_SEMANTIC_GATE_20261215",
+  "item": "X01-1",
+  "recorded_at_jst": "2026-12-15T08:44:24.393+09:00",
+  "assessed_region": {
+    "code": "07546",
+    "name": "双葉町",
+    "prefecture_code": "07000",
+    "reference_date": "2020-10-01"
+  },
+  "observed_raw_source": {
+    "jpsre_job_id": "0b0f2503329239dbc09d4f3123fa860a64ba14ce81cad373fb9ade0ac0a211db",
+    "api_stats_data_id": "0003448299",
+    "api_literal": "-",
+    "xlsx_path": "data/raw/research/x01_1_2020_census/major_results_2020.xlsx",
+    "xlsx_coordinate": "sheet1!E434",
+    "xlsx_literal": "-",
+    "xlsx_sha256": "8971701164fe44332767f648a591a9f6398d92f019857a9341298322b2a843b4",
+    "full_original_literal_agreement": "1964/1964",
+    "existing_audit": "data/audits/CHATGPT_X01_1_2020_FINAL_CENSUS_XLSX_POPULATION_INDEPENDENT_QA_20261215.json"
+  },
+  "new_independent_official_statement": {
+    "publisher": "独立行政法人統計センター",
+    "document_title": "SSDSE 市区町村データの解説 2023",
+    "url": "https://www.nstac.go.jp/files/kaisetsu-A-2023.pdf",
+    "pdf_document_page": 5,
+    "pdf_zero_index_page": 4,
+    "asserted_indicator": "2020年10月1日 国勢調査 常住人口",
+    "value": 0,
+    "unit": "人",
+    "claim": "双葉町の2020年10月1日の国勢調査調査時点では地域内に常住する人がいなかったため、国勢調査を出典とする総人口などは0。住民基本台帳登録人口は0ではない。",
+    "evidence_access": "public PDF page 5 visually reviewed and page text separately inspected through web; original bytes not archived or independently hashed through JPSRE",
+    "url_verified_on_jst": "2026-12-15T08:44:24.393+09:00"
+  },
+  "additional_crosscheck": {
+    "publisher": "総務省統計局",
+    "document_title": "統計でみる市区町村のすがた2025",
+    "url": "https://www.stat.go.jp/data/s-sugata/pdf/all_shi.pdf",
+    "page_printed": 14,
+    "pdf_zero_index_page": 27,
+    "table": "A 人口・世帯, A1101 総人口 (2020)",
+    "code": "07546",
+    "published_value": 0,
+    "unit": "人",
+    "nearby_distinct_value": {
+      "indicator": "住民基本台帳人口（総数）",
+      "year": 2024,
+      "value": 5294
+    },
+    "evidence_access": "public PDF screenshot reviewed; original bytes not archived through JPSRE"
+  },
+  "derived_crosschecks": {
+    "fukushima_prefecture_2020_official_api_population": 1833152,
+    "known_fukushima_child_values_sum": 1833152,
+    "zero_substitution_would_yield_difference": 0,
+    "interpretation": "Consistency supports official zero assertion but cannot by itself change source literal or establish a valid denominator for all uses."
+  },
+  "jpsre_attempts": [
+    {
+      "url": "https://www.nstac.go.jp/files/kaisetsu-A-2023.pdf",
+      "outcome": "OFFICIAL_HOST_NOT_APPROVED",
+      "http_request_attempted": false,
+      "original_saved": false
+    },
+    {
+      "url": "https://www.stat.go.jp/data/s-sugata/pdf/all_shi.pdf",
+      "outcome": "HTTP_ERROR_404",
+      "original_saved": false
+    }
+  ],
+  "semantic_disposition": {
+    "raw_value": "-",
+    "raw_value_class": "SOURCE_NON_NUMERIC_DASH",
+    "independent_official_census_population": 0,
+    "independent_value_class": "2020_CENSUS_USUAL_RESIDENT_POPULATION",
+    "raw_to_numeric_conversion_authorized": false,
+    "normalized_population_candidate": null,
+    "model_denominator_policy": "DO_NOT_USE_ZERO_AS_DENOMINATOR; explicit named-use population concept, date, denominator availability and regional attribution checks required",
+    "join_semantics_status": "HOLD_FOR_NAMED_USE",
+    "original_dash_printing_rationale": "Unresolved; verified zero in another official series does not prove precisely why this XLSX/API displays '-'."
+  },
+  "qa": {
+    "source_pass_total_before": 92,
+    "source_pass_total_after": 92,
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "legacy": "HOLD"
+  },
+  "limitations": [
+    "PDF original-byte archival not available via JPSRE because of host validation or HTTP 404; web screenshots do not establish original-byte SHA or storage verification.",
+    "2020 census residence and resident registration are different population concepts.",
+    "This does not authorize population join or COVID-19 incidence estimation in zero or nonnumeric denominator regions.",
+    "No repeat of prior 1964 exact XLSX population comparisons."
+  ]
+}

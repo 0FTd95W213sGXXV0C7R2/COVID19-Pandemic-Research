@@ -1,0 +1,143 @@
+{
+  "id": "R285_H04_9_SEVEN_YEAR_ARCHIVED_SOURCE_CELL_AUDIT",
+  "recordedAtJST": "2026-12-11T16:35:03.918+09:00",
+  "itemId": "H04-9",
+  "scope": "2018-2024 each September, 49 reporting areas (national total, national government and 47 prefectures) × 16 service/measure column pairs, matched from GitHub archived owner-provenance parser records. This is not a new fetch of official XLS/CSV source and not a unified unique-person number.",
+  "sourceFiles": {
+    "processed": {
+      "path": "data/processed/H04_9_REGIONAL_2018_2024_INTEGRATED_20261208.csv",
+      "gitBlob": "b8625a334b398fe8d65a082e2876832ad91825d5"
+    },
+    "originalResponseAudit": [
+      {
+        "path": "data/audits/H04_9_2018_2019_2021_VERIFIED_ROWS_20261208.json",
+        "gitBlob": "35d0fafe2c7b49cd2f88119a703235d5900fa661"
+      },
+      {
+        "path": "data/audits/H04_9_2020_2022_VERIFIED_ROWS_20261208.json",
+        "gitBlob": "59b44763887f1e57450a256ebdce79813b315559"
+      },
+      {
+        "path": "data/audits/H04_9_2023_H42_VERIFIED_ROWS_20261208.json",
+        "gitBlob": "0c6067b6a2022c92fdc562b838783b9191bf8fc6"
+      },
+      {
+        "path": "data/audits/H04_9_2024_H43_VERIFIED_ROWS_20261207.json",
+        "gitBlob": "482a473e192b95251d5193fcae90a078914880d7"
+      }
+    ]
+  },
+  "method": "Quote-aware parse of processed CSV; join by year+source_row+source_column to archived parser response items and verify literal raw_value equality including original '-' marker; validate source row-area names with explicit Tokyo/Kyoto/Osaka and prefecture suffix normalization solely for QA comparison; compare coordinate uniqueness and per-year area-service structure without summing unique persons across services.",
+  "checks": {
+    "processedRows": 5488,
+    "sourceLiteralCompared": 5488,
+    "sourceLiteralExactMatches": 5488,
+    "sourceLiteralMismatches": 0,
+    "uniqueLogicalKeys": 5488,
+    "duplicateLogicalKeys": 0,
+    "validNumericCells": 5240,
+    "originalDashMarkersRetained": 248,
+    "markerToZeroConversions": 0,
+    "regionsNormalizedPerYear": 49,
+    "regionSetConsistentAcrossAllSevenYears": true,
+    "serviceMeasureColumnsPerYear": 16,
+    "serviceCountPerYear": 11,
+    "month": "09",
+    "years": [
+      {
+        "year": 2018,
+        "sourceRowCount": 56,
+        "records": 784,
+        "uniqueNormalizedAreas": 49,
+        "serviceMeasureCoordinates": 16,
+        "numeric": 726,
+        "originalDashMarkers": 58,
+        "archivedOriginalToProcessedLiteralMatches": 784,
+        "sourceAudit": "data/audits/H04_9_2018_2019_2021_VERIFIED_ROWS_20261208.json"
+      },
+      {
+        "year": 2019,
+        "sourceRowCount": 56,
+        "records": 784,
+        "uniqueNormalizedAreas": 49,
+        "serviceMeasureCoordinates": 16,
+        "numeric": 748,
+        "originalDashMarkers": 36,
+        "archivedOriginalToProcessedLiteralMatches": 784,
+        "sourceAudit": "data/audits/H04_9_2018_2019_2021_VERIFIED_ROWS_20261208.json"
+      },
+      {
+        "year": 2020,
+        "sourceRowCount": 56,
+        "records": 784,
+        "uniqueNormalizedAreas": 49,
+        "serviceMeasureCoordinates": 16,
+        "numeric": 749,
+        "originalDashMarkers": 35,
+        "archivedOriginalToProcessedLiteralMatches": 784,
+        "sourceAudit": "data/audits/H04_9_2020_2022_VERIFIED_ROWS_20261208.json"
+      },
+      {
+        "year": 2021,
+        "sourceRowCount": 56,
+        "records": 784,
+        "uniqueNormalizedAreas": 49,
+        "serviceMeasureCoordinates": 16,
+        "numeric": 754,
+        "originalDashMarkers": 30,
+        "archivedOriginalToProcessedLiteralMatches": 784,
+        "sourceAudit": "data/audits/H04_9_2018_2019_2021_VERIFIED_ROWS_20261208.json"
+      },
+      {
+        "year": 2022,
+        "sourceRowCount": 55,
+        "records": 784,
+        "uniqueNormalizedAreas": 49,
+        "serviceMeasureCoordinates": 16,
+        "numeric": 756,
+        "originalDashMarkers": 28,
+        "archivedOriginalToProcessedLiteralMatches": 784,
+        "sourceAudit": "data/audits/H04_9_2020_2022_VERIFIED_ROWS_20261208.json"
+      },
+      {
+        "year": 2023,
+        "sourceRowCount": 57,
+        "records": 784,
+        "uniqueNormalizedAreas": 49,
+        "serviceMeasureCoordinates": 16,
+        "numeric": 757,
+        "originalDashMarkers": 27,
+        "archivedOriginalToProcessedLiteralMatches": 784,
+        "sourceAudit": "data/audits/H04_9_2023_H42_VERIFIED_ROWS_20261208.json"
+      },
+      {
+        "year": 2024,
+        "sourceRowCount": 57,
+        "records": 784,
+        "uniqueNormalizedAreas": 49,
+        "serviceMeasureCoordinates": 16,
+        "numeric": 750,
+        "originalDashMarkers": 34,
+        "archivedOriginalToProcessedLiteralMatches": 784,
+        "sourceAudit": "data/audits/H04_9_2024_H43_VERIFIED_ROWS_20261207.json"
+      }
+    ]
+  },
+  "discoveredDefinitionGates": [
+    "Area labels change between 2018-2022 (e.g. 青森) and 2023-2024 (青森県). A normalized mapping for joins is necessary, but preserve original area field; no canonical re-keyed dataset was created.",
+    "Source parser row positions differ: 2018/2019/2020/2021 have 56 rows, 2022 55, 2023/2024 57; each row and column was verified from its year-specific original-audit response, not offset by an assumed fixed template.",
+    "The 16 fields are 11 service types with actual users (利用実人員) and encounter-days (利用延人数), conceptually distinct. No summation of service-specific unique-user counts into distinct people; '-' retains missing/not applicable and is not zero.",
+    "The government (国) and nationwide (全国) rows are separate source categories; do not assume prefecture sum equals national without definition and aggregation audit.",
+    "Earlier 2011-2017 source table and longer annual period are not included in this 2018-2024 regional-check subset.",
+    "The archived parser response can establish faithfully stored values, not an independent redownload and new all-cell official workbook visual verification."
+  ],
+  "quality": {
+    "archivedSourceToProcessedCells": "PASS_5488_OF_5488_BOUNDED",
+    "sourceOriginalUpstreamNewlyVerified": false,
+    "entireItemResearchQA": "HOLD",
+    "formalAdoption": false
+  },
+  "newOriginalAcquisitions": 0,
+  "newNumericObservations": 0,
+  "newIndependentStatisticalAnalysis": 0
+}

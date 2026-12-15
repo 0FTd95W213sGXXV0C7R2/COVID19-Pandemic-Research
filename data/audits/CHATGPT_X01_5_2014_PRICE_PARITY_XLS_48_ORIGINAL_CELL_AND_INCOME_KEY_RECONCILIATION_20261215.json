@@ -1,0 +1,86 @@
+{
+  "audit_id": "CHATGPT_X01_5_2014_PRICE_PARITY_XLS_48_ORIGINAL_CELL_AND_INCOME_KEY_RECONCILIATION_20261215",
+  "recorded_at_jst": "2026-12-15T09:32:52+09:00",
+  "item_id": "X01-5",
+  "actor": "research_chat",
+  "source": {
+    "price_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031457330&fileKind=0",
+    "price_published": "2015-06-30",
+    "price_data_year": 2014,
+    "original_acquired_at_jst": "2026-12-15T09:21:05.350+09:00",
+    "original_byte_length": 72704,
+    "original_sha256": "38833387bed96a942d8a35264b43c2b95ad2d26f5fb8fc9b4989788550372dbe",
+    "github_raw": "data/raw/research/x01_5_2014_price_parity/estat_2014_retail_price_structural_regional_index_a0010.xls",
+    "github_blob_sha": "43f870fb290ee0831dbbb11d887d5dc1729be659",
+    "github_original_readback": "base64 readback confirmed",
+    "extraction_sha256": "4692bdd365a00f41fa47eddac29b451b297a9d520dc1c310addad8459421815d",
+    "sheet": "A0010",
+    "verified_coordinates": {
+      "national_row": 20,
+      "prefectural_rows": "33..79",
+      "area_column": 8,
+      "label_column": 10,
+      "price_column_14": "all items excluding imputed rent",
+      "price_column_15": "all items excluding rent"
+    },
+    "income_url": "https://www.e-stat.go.jp/dbview?sid=0003121770",
+    "income_household_scope": "二人以上の世帯",
+    "income_year": 2014,
+    "income_unit": "千円"
+  },
+  "saved_data": {
+    "price": "data/provisional/X01_5_2014_PRICE_INDEX_48_OFFICIAL_XLS_COORDINATES_20261215.json",
+    "income": "data/provisional/X01_5_2014_TWO_PLUS_HOUSEHOLD_ANNUAL_INCOME_48_ESTATS_API_20261215.json",
+    "price_json_github_blob_sha": "1e397228b9934c237a24ac3730ddada10a7d4c68",
+    "income_json_github_blob_sha": "241ef8a605e057edf16975130c83db3885de8edf"
+  },
+  "checks": {
+    "price_records": 48,
+    "income_records": 48,
+    "price_distinct_codes": 48,
+    "income_distinct_codes": 48,
+    "prefectures": 47,
+    "national": 1,
+    "official_expected_codes_all_present": true,
+    "duplicate_codes": 0,
+    "price_income_key_mismatches": 0,
+    "price_original_value_coordinates_checked": 96,
+    "source_labels_checked": 48,
+    "source_area_codes_checked": 48,
+    "price_original_value_mismatches": 0,
+    "source_label_or_code_mismatches": 0,
+    "price_columns_differ_in_46_of_48_regions": true,
+    "original_xls_published_worksheet_total_cells": 3552,
+    "independence_limit": "one owner-verified original worksheet reader; not independent third-party source"
+  },
+  "scope_limitations": [
+    "Two different price parity columns; JAMA-specific choice unverified",
+    "2014 income covers two-plus-person households; author household population unverified",
+    "No regionally adjusted income or author quintile classifications computed",
+    "Income JPSRE API page SHA does not establish original HTTP bytes integrity",
+    "Price XLS integrity and row matching do not reproduce JAMA effect model"
+  ],
+  "qa": {
+    "source_item_before": "HOLD",
+    "source_item_after": "HOLD",
+    "price_table_original_bytes": "VERIFIED",
+    "price_cells": "96/96",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "aggregate_source_before": {
+      "pass": 92,
+      "hold": 17
+    },
+    "aggregate_source_after": {
+      "pass": 92,
+      "hold": 17
+    },
+    "new_s_pass": 0
+  },
+  "next_actions": [
+    "Review JAMA supplemental eTables for price index definition and source vintage",
+    "Confirm household scope used by authors and exact original version",
+    "Do not derive adjusted household income or quintiles without matching method and analysis authorization"
+  ]
+}

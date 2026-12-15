@@ -1,0 +1,45 @@
+{
+  "id": "DOT-JPSRE-66",
+  "item": "H04-9",
+  "issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/66#issuecomment-7721100553",
+  "started_jst": "2026-12-15T11:30:52+09:00",
+  "reported_jst": "2026-12-15T11:31:29.314+09:00",
+  "start_head": "4a23ec40b65308ab621d607e8dbf1d87a59a3b54",
+  "engine_source": "9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c",
+  "mode": "isolated Node fixture, fetch injected, no external requests",
+  "test_file": "data/audits/DOT-JPSRE-66_H04_9_EGRESS_BOUNDARY_20261215.test.mjs",
+  "test_sha256": "f3de4eed93f60ce7b8c8c955a42f91fab7ccae19f12367a3e4bcd27e264aff0f",
+  "run_command": "Place test as test.mjs next to the six lib files of the pinned source and run node --test test.mjs.",
+  "modules": [
+    "v20-archive-config",
+    "v20-owner-archive",
+    "v20-archive-object-store",
+    "v20-supabase-storage-transport",
+    "v20-owner-scope",
+    "v20-s3-transport"
+  ],
+  "output": "v24.24.0\n✔ RESERVED (7.519098ms)\n✔ MISSING (0.547457ms)\n✔ DENIED (1.000593ms)\n✔ INCONSISTENT (0.454383ms)\n✔ unknown (0.402625ms)\n✔ unavailable (0.689015ms)\n✔ verified transfer rejects changed fixture bytes (0.792875ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 177.993099\nf3de4eed93f60ce7b8c8c955a42f91fab7ccae19f12367a3e4bcd27e264aff0f  test.mjs\n",
+  "production_observation": {
+    "deployment": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "reused_existing_four_csvs": true,
+    "new_requests": 0,
+    "known": [
+      "CSV page 4/4 ARCHIVE_EGRESS_DENIED",
+      "attestation 4/4 VERIFICATION_UNAVAILABLE",
+      "official source preview hashes matched; not archive readback"
+    ],
+    "unknown": [
+      "failing object or exact quota reason",
+      "production RPC server state and counters",
+      "current byte availability"
+    ]
+  },
+  "traced_paths": {
+    "lib/v20-archive-config.mjs": "39–48 native reservation precedes GET",
+    "lib/v20-verified-row-reader.mjs": "11–33 attestation -> manifest -> page partition",
+    "api/mcp-v20.mjs": "849–855 multiple attestation failures mapped to same public error"
+  },
+  "status": "BLOCKED; hold preserved",
+  "next": "Use approved maintenance diagnostics only when authorized evidence of quota/availability or protected acceptance is available; use same saved originals, no re-download.",
+  "write_parent": "b2a8571e320dcf5473644aa80c80abdcf43dee5e"
+}

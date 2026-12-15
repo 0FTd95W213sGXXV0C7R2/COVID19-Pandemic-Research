@@ -1,0 +1,67 @@
+name: R474 Saitama 2017-2024 original monthly MLS industry size all 96 publications
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - scripts/research_management/r474_c02_15_saitama_96month_source_extract.py
+      - .github/workflows/r474-c02-saitama-96-originals.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r474-saitama-96-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source-originals:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check beautifulsoup4 openpyxl xlrd==2.0.2
+      - name: Acquire 96 first-party prefectural publication pages and 192 monthly original XLSX tables
+        run: python scripts/research_management/r474_c02_15_saitama_96month_source_extract.py
+      - name: Save actual source bytes, bounded cells, SHA and failures; GitHub independent remote byte audit
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/audits/R474_C02_15_SAITAMA_96MONTH_2SIZE_SOURCE_CELL_ARCHIVE.json
+          git add data/provisional/R474_C02_15_SAITAMA_96MONTH_INDUSTRY_SIZE_WORKER_ORIGINAL_CELLS.jsonl
+          git add -f data/raw/research/r474_c02_15_saitama_96month_source/*
+          git commit -m 'R474 preserve Saitama 96-month regional original labour XLSX sources and original worker cells'
+          pushed=0
+          for attempt in $(seq 1 20); do
+            git fetch origin research/acquisition-qa-r142
+            git rebase origin/research/acquisition-qa-r142
+            if git push origin HEAD:research/acquisition-qa-r142; then pushed=1; break; fi
+            echo "R474 concurrent branch write, retry=$attempt"
+            sleep 2
+          done
+          test "$pushed" -eq 1
+          git fetch origin research/acquisition-qa-r142
+          python - <<'PY'
+          import json,hashlib,subprocess
+          from pathlib import Path
+          p='data/audits/R474_C02_15_SAITAMA_96MONTH_2SIZE_SOURCE_CELL_ARCHIVE.json'
+          a=json.loads(Path(p).read_text(encoding='utf-8'))
+          arr=[(p,hashlib.sha256(Path(p).read_bytes()).hexdigest()),
+            (a['candidate']['path'],a['candidate']['sha256'])]
+          for month in a['source_files_96_months']:
+            arr.append((month['page_original_path'],month['page_original_sha256']))
+            arr.extend((w['path'],w['sha256']) for w in month['table_sources'])
+          for path,expect in arr:
+            remote=subprocess.check_output(['git','show','origin/research/acquisition-qa-r142:'+path])
+            assert hashlib.sha256(remote).hexdigest()==expect,path
+          print('R474 verified remote original/candidate/audit SHA:',len(arr))
+          print('R474 acquired monthly originals:',a['completed_months'],'workbooks:',a['original_source_workbooks'],'source rows:',a['candidate']['rows'])
+          print('R474 unresolved:',a['unresolved_months'])
+          assert a['completed_months']==96 and a['original_source_workbooks']==192 and not a['unresolved_months']
+          PY

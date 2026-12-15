@@ -1,0 +1,120 @@
+{
+  "audit_id": "CHATGPT_H01_2_2019_FIVE_PREFS_975_DIRECT_CSV_API_20261214",
+  "recorded_at_jst": "2026-12-14T21:19:04+09:00",
+  "executor": "ChatGPT via GitHub connector; JPSRE v20 service capabilities checked",
+  "item": "H01-2",
+  "qa_policy": "management/QA_STANDARD_20261214.md",
+  "checked_year": 2019,
+  "selection": "5 geographically dispersed prefectures: Hokkaido, Tokyo, Osaka, Fukuoka, Okinawa; deliberately selected bounded systematic risk sample, not probability-random draw",
+  "source": "MHLW e-Stat original 2019 definitive Vital Statistics Table 2; downloaded previously and stored on research branch",
+  "scope": {
+    "cause_codes": [
+      "02000",
+      "09000",
+      "10000",
+      "18000",
+      "20000"
+    ],
+    "sex_codes": [
+      "00100",
+      "00110",
+      "00120"
+    ],
+    "age_code": "00100",
+    "time_codes": "00100 annual plus 00110..00220 months 01..12",
+    "prefecture_count": 5,
+    "original_file_count": 5,
+    "comparisons_per_prefecture": 195,
+    "expected_comparisons": 975,
+    "completed_comparisons": 975,
+    "matched": 975,
+    "mismatched": 0,
+    "not_found": 0
+  },
+  "method": "In current turn GitHub original CSV text read independently of archived e-Stat API JSON. Source CSV cause-first row + following male/female rows at annual and each of 12 month blocks; all-age total column vs archived API same year/cause/sex/month/area. Exact literal string equality. No source re-download, value conversion or imputation.",
+  "api": {
+    "table": "0003412077",
+    "all_sexes_path": "data/raw/research/R507_H01_2_2019_MAJOR_CAUSES.json",
+    "male_female_paths": [
+      "data/raw/research/R521_H01_2_2019_02000_SEX.json",
+      "data/raw/research/R521_H01_2_2019_09000_SEX.json",
+      "data/raw/research/R521_H01_2_2019_10000_SEX.json",
+      "data/raw/research/R521_H01_2_2019_18000_SEX.json",
+      "data/raw/research/R522_H01_2_2019_20000_SEX.json"
+    ],
+    "distinct_lookup_keys_loaded": 9165
+  },
+  "files": [
+    {
+      "prefecture_code": "01000",
+      "prefecture": "北海道",
+      "official_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031983169&fileKind=1",
+      "original_path": "data/raw/research/original-acquisition-20261213/H01-2-000031983169-53f6addd948c.csv",
+      "receipt_sha256": "53f6addd948cd1a18feb1d9a36da97840927ca8357adef9fd0e053f49d1eda51",
+      "git_blob_sha": "c1a8903a384b2e05d7c259039190cb1bf98af5b2",
+      "compared": 195,
+      "matched": 195,
+      "mismatched": 0
+    },
+    {
+      "prefecture_code": "13000",
+      "prefecture": "東京都",
+      "official_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031983181&fileKind=1",
+      "original_path": "data/raw/research/original-acquisition-20261213/H01-2-000031983181-e0613665051d.csv",
+      "receipt_sha256": "e0613665051db4f4cb7abdf5099d03023e943300b163b12e7ca5717efa9ccc87",
+      "git_blob_sha": "b5abe99ee2a2ed2f79f699336497c67c5bc9c21e",
+      "compared": 195,
+      "matched": 195,
+      "mismatched": 0
+    },
+    {
+      "prefecture_code": "27000",
+      "prefecture": "大阪府",
+      "official_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031983195&fileKind=1",
+      "original_path": "data/raw/research/original-acquisition-20261213/H01-2-000031983195-12717e518c08.csv",
+      "receipt_sha256": "12717e518c089451342ffb3b8d0ab6adbb064a6de8bbc21b882bc94032141632",
+      "git_blob_sha": "f008c4c811ed937d4714ce5ab081e53984578611",
+      "compared": 195,
+      "matched": 195,
+      "mismatched": 0
+    },
+    {
+      "prefecture_code": "40000",
+      "prefecture": "福岡県",
+      "official_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031983208&fileKind=1",
+      "original_path": "data/raw/research/original-acquisition-20261213/H01-2-000031983208-8ee96698e587.csv",
+      "receipt_sha256": "8ee96698e58796656fa4446a1e851aaed3a37e08a8a14d8ce3182b8a7f091878",
+      "git_blob_sha": "50bbbf2e5330f0d98fd45c8f12f0db2e3070a114",
+      "compared": 195,
+      "matched": 195,
+      "mismatched": 0
+    },
+    {
+      "prefecture_code": "47000",
+      "prefecture": "沖縄県",
+      "official_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031983215&fileKind=1",
+      "original_path": "data/raw/research/original-acquisition-20261213/H01-2-000031983215-38f99fb49555.csv",
+      "receipt_sha256": "38f99fb49555729147fc643c5db4c8a79733146b3bf169fae721ff7c54474015",
+      "git_blob_sha": "5d14974d118a02de585715fe1ecdfa49bbc970c8",
+      "compared": 195,
+      "matched": 195,
+      "mismatched": 0
+    }
+  ],
+  "source_original_integrity": "SHA256 and acquisition are prior manifest receipts; this run read GitHub decoded text and Git blob IDs, not byte-preserving SHA recomputation. GitHub CP932 reencoding caveat applies.",
+  "source_decision": "ADDITIONAL_VERIFIED_BOUNDED_COORDINATES_WITHIN_EXISTING_S_PASS_H01_2",
+  "coverage_decision": "PARTIAL_ACQUISITION",
+  "integration": "NOT_ASSESSED",
+  "analysis": "NOT_AUTHORIZED",
+  "legacy_qa": "HOLD",
+  "limitations": [
+    "This is not 2019 all 47 prefectures; no claim of all 47.",
+    "Not a 2019 full-cause, age-resolved or full 2017-2024 research dataset validation.",
+    "Sample was purposively distributed, not a statistically random sample of all published coordinates.",
+    "2019 released CSV and current API table metadata are separate source vintages; 975 selected values happen to match.",
+    "Raw GitHub CSV rehash cannot be inferred from decoded UTF-8 text. Earlier verified source receipts reused.",
+    "Full H01-2 study C remains PARTIAL; no statistical analysis authorized."
+  ],
+  "source_register": "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
+  "previous_verified": "data/audits/CHATGPT_QA_V2_H01_2_2018_PREF47_OFFICIAL_CSV_9165_FULL_SOURCE_CHECK_20261214.json"
+}

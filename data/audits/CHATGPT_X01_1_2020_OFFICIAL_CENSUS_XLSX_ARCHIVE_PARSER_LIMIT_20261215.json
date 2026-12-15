@@ -1,0 +1,53 @@
+{
+  "id": "CHATGPT_X01_1_2020_OFFICIAL_CENSUS_XLSX_ARCHIVE_PARSER_LIMIT_20261215",
+  "recorded_at_jst": "2026-12-15T08:19:27.205+09:00",
+  "item": "X01-1",
+  "original": {
+    "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032143614&fileKind=0",
+    "e_stat_catalog_resource_id": "000009156968",
+    "e_stat_catalog_release_date": "2021-11-30",
+    "e_stat_catalog_last_modified_date": "2022-07-22",
+    "statInfId": "000032143614",
+    "format": "xlsx",
+    "bytes": 1704465,
+    "sha256": "8971701164fe44332767f648a591a9f6398d92f019857a9341298322b2a843b4",
+    "jpsre_provenance_sha256": "3c3d3c6958132c6f76f46d4182d8fba296bb0643bc34190c104a6cc2cbc238f3",
+    "retrieved_at_jst": "2026-12-15T08:15:20.948+09:00",
+    "jpsre_original_durable_readback": true,
+    "github_path": "data/raw/research/x01_1_2020_census/major_results_2020.xlsx",
+    "github_blob_sha": "3bd5a6de2371e23904052eccea2cc951178b3a55",
+    "github_committed_at": "e16a6b047ed35ab3cd3ed6a8b276f225c49b94cb",
+    "github_committed_ref_readback": true,
+    "git_blob_sha256_algorithms_differ": true
+  },
+  "parser": {
+    "route": "JPSRE v20 NODE_XLSX_WORKER",
+    "status": "HOLD",
+    "error": "XLSX_XML_LIMIT",
+    "xml_stage": "WORKSHEET",
+    "cells_at_rejection": 60001,
+    "expanded_bytes_at_rejection": 4097182,
+    "retryable": false,
+    "not_a_corrupt_original": true
+  },
+  "validation": {
+    "original_archive": "SAVED_WITH_GITHUB_READBACK_AND_JPSRE_SHA",
+    "independent_github_SHA256_recomputed": "NOT_DONE",
+    "contents_parsed": "NOT_DONE",
+    "official_jis_code_crosscheck": "NOT_DONE",
+    "municipal_code_match": "NOT_DONE",
+    "new_pass_increment": 0,
+    "source_total_pass": 92,
+    "source_total_hold": 17,
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "legacy": "HOLD"
+  },
+  "next": [
+    "Use archived GitHub XLSX with separate sufficiently-capable parser, not JPSRE 60001-cell parser.",
+    "Identify actual area code and names header/coordinates, keep 2020 vintage and distinguish designated cities and wards.",
+    "Compare independent code authority JIS X 0402 as of 2020-10-01, document differences, avoid forcing e-Stat-derived API metadata into independence.",
+    "Recompute SHA256 over returned GitHub original file bytes using independent reader if executable environment available."
+  ]
+}

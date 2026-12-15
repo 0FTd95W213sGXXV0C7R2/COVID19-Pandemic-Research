@@ -1,0 +1,83 @@
+name: X01-1 recovered official 2020 mesh evidence
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - .github/workflows/x01-1-2020-mesh-artifact-recovery.yml
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: x01-1-2020-mesh-evidence-recovery
+  cancel-in-progress: false
+
+jobs:
+  restore-audit-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout current research branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          persist-credentials: true
+      - name: Restore successful independent-check outputs from prior run
+        uses: actions/download-artifact@v4
+        with:
+          name: x01-1-2020-municipal-qa
+          run-id: 49418585281
+          github-token: ${{ github.token }}
+          path: data
+      - name: Independently verify restored originals and extracted report
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,zipfile
+          from pathlib import Path
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          a=json.loads(Path("data/audits/CHATGPT_X01_1_2020_MESH_47PREF_INDEPENDENT_CODES_20261215.json").read_text())
+          z=Path("data/raw/research/x01_1_2020_mesh/mesh_2020_47pref_originals.zip")
+          c=Path("data/provisional/X01_1_2020_MESH_INDEPENDENT_CODE_CROSSWALK_20261215.jsonl")
+          assert a["source_zip_sha256"]==sha(z.read_bytes())
+          assert a["crosswalk_sha256"]==sha(c.read_bytes())
+          assert len(a["sources"])==47 and not a["failed_sources"]
+          with zipfile.ZipFile(z) as f:
+              assert len(f.namelist())==47
+              for row in a["sources"]:
+                  assert sha(f.read(row["pref"]+".csv"))==row["sha256"]
+          assert a["shared_codes"]==1896 and a["mesh_distinct_codes"]==1910
+          assert len(a["mesh_only_codes"])==14 and len(a["census_municipal_like_not_in_mesh"])==21
+          assert a["xlsx_original_sheet_inspection"]["sha256"]=="8971701164fe44332767f648a591a9f6398d92f019857a9341298322b2a843b4"
+          print("RESTORED_QA_PASS 47/47 source bytes, archive SHA, comparison SHA, 1896 shared codes, 14 mesh-only, 21 census-only")
+          PY
+      - name: Commit evidence without modifying existing QA decisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "research-qa-bot"
+          git config user.email "research-qa-bot@users.noreply.github.com"
+          git add -f data/raw/research/x01_1_2020_mesh/mesh_2020_47pref_originals.zip
+          git add data/audits/CHATGPT_X01_1_2020_MESH_47PREF_INDEPENDENT_CODES_20261215.json data/provisional/X01_1_2020_MESH_INDEPENDENT_CODE_CROSSWALK_20261215.jsonl
+          if git diff --cached --quiet; then
+            echo "Outputs already exist"
+            exit 0
+          fi
+          git commit -m "Archive verified 47 official 2020 municipality mesh CSVs and X01-1 comparison"
+          for attempt in 1 2 3; do
+            git fetch origin research/acquisition-qa-r142
+            if ! git rebase origin/research/acquisition-qa-r142; then
+              git rebase --abort || true
+              echo "Concurrent conflict, no forced update"
+              exit 1
+            fi
+            if git push origin HEAD:research/acquisition-qa-r142; then
+              echo "GITHUB_PUSH_SUCCESS"
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1

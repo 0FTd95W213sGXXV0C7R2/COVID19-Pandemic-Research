@@ -1,0 +1,123 @@
+{
+  "recorded_at_jst": "2026-12-14T18:31:27.266+09:00",
+  "item_id": "C02-15",
+  "source_scope": "MHLW regional monthly compiled summary 2017-2024",
+  "readback_verification": {
+    "archive_months": 96,
+    "unique_months": 96,
+    "period_start": "2017-01",
+    "period_end": "2024-12",
+    "missing_months": 0,
+    "prefecture_cell_check_dates": [
+      "2019-12",
+      "2020-12",
+      "2024-12"
+    ],
+    "prefecture_cells_by_date": [
+      188,
+      188,
+      188
+    ],
+    "total_bounded_cells": 564,
+    "source_label_reconciliation_count": 188
+  },
+  "source_documents": [
+    {
+      "path": "data/audits/JPSRE_C02_15_LOCAL_96_MONTH_ARCHIVE_MANIFEST_20261214.json",
+      "git_blob_sha": "46ea990f87a9d0afc9578ef13175b36182cc45f0",
+      "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/audits/JPSRE_C02_15_LOCAL_96_MONTH_ARCHIVE_MANIFEST_20261214.json"
+    },
+    {
+      "path": "data/audits/JPSRE_C02_15_2019DEC_PREFECTURES_188_LITERAL_CELLS_20261214.json",
+      "git_blob_sha": "0ad484c97938541f921f29305408f96128fccba5",
+      "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/audits/JPSRE_C02_15_2019DEC_PREFECTURES_188_LITERAL_CELLS_20261214.json"
+    },
+    {
+      "path": "data/audits/JPSRE_C02_15_2020DEC_PREFECTURES_188_LITERAL_CELLS_20261214.json",
+      "git_blob_sha": "0d52c3cbca023d2b0ad5402b4722511b0393d982",
+      "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/audits/JPSRE_C02_15_2020DEC_PREFECTURES_188_LITERAL_CELLS_20261214.json"
+    },
+    {
+      "path": "data/audits/JPSRE_C02_15_2024DEC_PREFECTURES_188_LITERAL_CELLS_20261214.json",
+      "git_blob_sha": "fc642cefc6fa4f1b35fd631556253063c823d2a5",
+      "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/audits/JPSRE_C02_15_2024DEC_PREFECTURES_188_LITERAL_CELLS_20261214.json"
+    },
+    {
+      "path": "data/audits/JPSRE_C02_15_2019_2020_2024_PREFECTURE_CROSS_YEAR_BOUNDED_COMPARE_20261214.json",
+      "git_blob_sha": "3440a5ce2b1e546935f7b5f4eabf9a1d630ce734",
+      "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/audits/JPSRE_C02_15_2019_2020_2024_PREFECTURE_CROSS_YEAR_BOUNDED_COMPARE_20261214.json"
+    }
+  ],
+  "previous_formal_qa": {
+    "index": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+    "pass": 20,
+    "hold": 89,
+    "item": "HOLD",
+    "adoption": "NOT_ADOPTED"
+  },
+  "source_acquisition_decision": "COMPLETE_96_OF_96_MONTHS",
+  "bounded_literal_extraction_decision": "THREE_ANNUAL_DECEMBER_SNAPSHOTS_564_VERIFIED_SOURCE_CELLS",
+  "formal_research_qa_decision": "HOLD",
+  "analysis_permission": false,
+  "seven_conditions": [
+    {
+      "criterion_id": 1,
+      "status": "HOLD",
+      "gap": "Research register still contains unresolved source specification and comparable vintage/denominator for full variable; source-specific 4-table subset can be identified but does not replace full item."
+    },
+    {
+      "criterion_id": 2,
+      "status": "ACQUISITION_COMPLETE_FOR_MONTHLY_SUMMARY_ONLY",
+      "gap": "96/96 2017-2024 official monthly regional compiled overview originals saved; does not cover arbitrary research cross-tabulations and every municipal/prefectural source."
+    },
+    {
+      "criterion_id": 3,
+      "status": "SOURCE_SUBSET_VERIFIED",
+      "gap": "47 prefectures, 2 industries (overall and manufacturing), 2 establishment size lower bounds (5+ and 30+) on verified 2019/2020/2024 December sheets; no source-complete employment type, age, sex by industry-region-month."
+    },
+    {
+      "criterion_id": 4,
+      "status": "OFFICIAL_URL_96_OF_96",
+      "gap": "Source URLs and original digests registered; not every published industry-specific series independently linked."
+    },
+    {
+      "criterion_id": 5,
+      "status": "ACQUISITION_DATES_RECORDED",
+      "gap": "Published date and source-vintage/revision for all 96 original monthly tables not independently normalized."
+    },
+    {
+      "criterion_id": 6,
+      "status": "GITHUB_EVIDENCE_AVAILABLE",
+      "gap": "All linked source manifests and bounded literal coordinate audits committed; formal register unresolved."
+    },
+    {
+      "criterion_id": 7,
+      "status": "GITHUB_MANIFEST_READBACK_COMPLETE_BUT_NOT_FULL_CELL_QA",
+      "gap": "GitHub manifest 96 SHA format + per-year 12/12 readback; three December snapshots 564 literal numeric cells and 188 matched source-axis comparisons readback, but 2017-2018 XLS parser blocked and full 96-month cell QA missing."
+    }
+  ],
+  "blockers": [
+    {
+      "type": "JPSRE_PARSER",
+      "code": "PARSER_STARTUP_FAILED",
+      "dependency": "LAUNCHER_MISSING",
+      "affected": "2017-2018 XLS",
+      "existing_issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/52"
+    },
+    {
+      "type": "JPSRE_PARSER",
+      "code": "XLSX_XML_FORBIDDEN",
+      "affected": "2024-11 source saved but parsed content unavailable"
+    },
+    {
+      "type": "SOURCE_SCOPE",
+      "description": "Published compiled source only total industries and manufacturing by two minimum establishment sizes; no complete required region x industry x employment type x gender x age monthly cubes"
+    },
+    {
+      "type": "VINTAGE_QA",
+      "description": "Source revision/benchmark differences across 2017-2024 not independently reconciled; treat 2019-2020 deltas as descriptive, not causal"
+    }
+  ],
+  "adoption_recommendation": "Preserve C02-15 HOLD. Register official 96-month acquisition as a finished subtask and 2019/2020/2024 three-time-point four-band subset as provisional; do not modify formal 109-item QA PASS without full compatible research scope.",
+  "no_unverified_claims": true
+}

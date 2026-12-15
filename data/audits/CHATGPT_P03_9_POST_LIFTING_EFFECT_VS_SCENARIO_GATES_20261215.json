@@ -1,0 +1,130 @@
+{
+  "audit_id": "CHATGPT-P03-9-POST-LIFTING-EFFECT-VS-SCENARIOS-20261215",
+  "recorded_at_jst": "2026-12-15T00:56:22.390+09:00",
+  "branch": "research/acquisition-qa-r142",
+  "scope": {
+    "domain": "P03",
+    "primary": "P03-9",
+    "related": [
+      "P03-10",
+      "P03-12",
+      "P03-13"
+    ],
+    "question": "Does existing archived primary literature estimate observed duration of policy effects after state-of-emergency lifting, rather than only time-specific R or scenario predictions?"
+  },
+  "base": {
+    "ledger": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+    "s_pass_all": 81,
+    "s_pass_p03": 0,
+    "p03_items": 9
+  },
+  "archived_originals": [
+    {
+      "file": "data/raw/research/issue20-scope/P03-9-pmc7429510.html",
+      "git_blob_sha": "6d8d72def940c3fcd3d97869916082ce91276102",
+      "original_registered_sha256": "c56b714a40f8919f0f3fc2290d9618e82c77b0d450c4b7541f0512165152e10a",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7429510/",
+      "doi": "10.1016/j.idm.2020.08.004",
+      "title": "Evaluation of the effect of the state of emergency for the first wave of COVID-19 in Japan",
+      "reinspection": {
+        "source_class": "publisher/PMC preserved HTML article",
+        "study_type": "SEIR model-based retrospective estimate, with after-lifting R discussion and scenario implications",
+        "policy_window": "2020-04-07 through 2020-05-25",
+        "reported_contact_reduction_model_percent": "up to 86% simulation",
+        "reported_Rc_during_emergency": 0.36,
+        "reported_Rc_95CI": [
+          0.34,
+          0.39
+        ],
+        "post_lifting": "Re may exceed 1 absent effective intervention, a conditional model output, not observed policy-effect duration.",
+        "snapshot_date": "As of 2020-06-30 epidemiological context, not a measured end date for policy effect.",
+        "can_support_P03_9_duration": false
+      }
+    },
+    {
+      "file": "data/raw/research/issue20-scope/P03-9-pmc8101538.html",
+      "git_blob_sha": "779e14136e1b850e567a354dfe897d0949486b34",
+      "original_registered_sha256": "8d28d2138dcb7318222a16ec5d3db582e0158f887cc879899a38ef24e9e3c82f",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8101538/",
+      "doi": "10.1098/rsos.202169",
+      "title": "Projecting a second wave of COVID-19 in Japan with variable interventions in high-risk settings",
+      "reinspection": {
+        "source_class": "publisher/PMC preserved HTML article",
+        "study_type": "Retrospective phase-specific estimates plus prospective scenario simulations",
+        "geography": [
+          "Tokyo",
+          "Osaka"
+        ],
+        "R_emergency_Tokyo": {
+          "point": 0.63,
+          "CrI95": [
+            0.61,
+            0.65
+          ]
+        },
+        "R_emergency_Osaka": {
+          "point": 0.48,
+          "CrI95": [
+            0.44,
+            0.51
+          ]
+        },
+        "high_risk_transmission_50pct_reduction": "Scenario threshold to keep projected R below one; hypothetical, not historical effect estimate or policy effect persistence.",
+        "can_support_P03_9_duration": false
+      }
+    }
+  ],
+  "methodological_decision": {
+    "observed_post_lifting_duration_required": "Explicit policy withdrawal time, observed post-lifting counterfactual with comparator, operational loss-of-effect or decay metric and uncertainty, measured follow-up horizon, identified confounders and competing interventions.",
+    "evidence_from_archived_originals": "No direct, identifiable estimate of effect persistence duration after the 2020-05-25 lifting verified in the examined article sections.",
+    "qualified_use": "P03-10/13: Background scenario/period-specific reproduction number only, and not a common causal effect-size measurement for lockdown vs other policies.",
+    "not_equivalent": [
+      "2020-06-30 report snapshot equals effect persistence until June 30",
+      "R<1 under emergency equals residual causal effect after lifting",
+      "scenario of no further interventions equals observed counterfactual",
+      "predicted 50% high-risk reduction equals achieved 50% intervention",
+      "zero policy effect if no statistically detected effect"
+    ],
+    "uncertainty_note": "Source excerpts checked in this turn; absence from examined sections is not proof no relevant estimate exists in any other source. Separate literature discovery remains necessary."
+  },
+  "jpsre": {
+    "capabilities_checked_at_jst": "2026-12-15T00:56:22.390+09:00",
+    "index_search": {
+      "fileName": "P03",
+      "matchedCount": 0,
+      "scannedCount": 32,
+      "indexedScanComplete": false,
+      "coverageComplete": false,
+      "scope": "REGISTERED_OWNER_ORIGINALS_ONLY"
+    },
+    "pmc_supported_as_approved_host": false,
+    "source_acquisition_attempted_this_turn": false,
+    "reason": "JPSRE v20 allowlist omits PMC; already registered originals in GitHub are reused without redundant download."
+  },
+  "consensus": {
+    "invocation_attempted": true,
+    "query": "Japan COVID-19 school closure causal effect Fukumoto McClean Nakagawa Endo reanalysis 2021 2024 policy effects infection hospitalization systematic review year:2020-2026 papers:25",
+    "result": "BLOCKED_USAGE_LIMIT",
+    "service_message": "This request needs more than the included usage you have left this billing period.",
+    "new_papers_from_consensus": 0,
+    "paper_metadata_verified_via_consensus": 0,
+    "paid_upgrade_or_retry": false
+  },
+  "qa_v2": {
+    "source": "HOLD",
+    "coverage": "HOLD_UNVERIFIED",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "promotion": false,
+    "note": "Existing archival HTML inspection, without independently authenticated raw-byte SHA re-read this turn and without required duration estimate, does not justify source QA promotion."
+  },
+  "next_steps": [
+    "Search for original natural-experiment or event-study models explicitly estimating post-lifting policy effect decay and uncertainty; record intervention date and counterfactual, not only R trajectories.",
+    "Where a relevant original is identified, preserve publisher version and raw bytes with acquisition JST, SHA256, GitHub readback, then independently verify published effect and its decay time.",
+    "Keep P03-9 separate from model-based scenario P03-10, effect-size P03-12 and model-method P03-13, including geography and date.",
+    "Consensus search was unavailable due usage limits; only invoke again after capacity is restored, without assuming new evidence."
+  ],
+  "no_new_original_downloads": true,
+  "no_new_statistics_models": true,
+  "no_formal_adoption": true
+}

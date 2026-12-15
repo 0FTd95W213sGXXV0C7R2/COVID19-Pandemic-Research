@@ -1,0 +1,95 @@
+name: X01-5 author supplement new acquisition provenance QA
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - .github/workflows/x01-5-author-supplement-provenance-reacquisition.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  provenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+      - name: Bounded alternative official acquisition and immutable source comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import datetime,hashlib,io,json,pathlib,urllib.request,zipfile
+          tz=datetime.timezone(datetime.timedelta(hours=9))
+          def now():return datetime.datetime.now(tz).isoformat(timespec='milliseconds')
+          path=pathlib.Path("data/raw/research/x01-5/yoshikawa_kawachi_2021_supplement1.pdf")
+          old=path.read_bytes()
+          expected="f10a68d8fe103c3ca4d7fa09ba797c36b69d605222603c52d3c47075db493a6b"
+          assert hashlib.sha256(old).hexdigest()==expected and len(old)==751699
+          candidate_urls=[
+              ("pdf","https://pmc.ncbi.nlm.nih.gov/articles/instance/8281007/bin/jamanetwopen-e2117060-s001.pdf"),
+              ("zip","https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8281007/supplementaryFiles")
+          ]
+          tries=[]
+          success=None
+          for kind,url in candidate_urls:
+              started=now()
+              try:
+                  req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; AcademicSourceQA/1.0)","Cache-Control":"no-cache"})
+                  with urllib.request.urlopen(req,timeout=22) as response:
+                      status=response.status
+                      end_url=response.url
+                      headers={k.lower():v for k,v in response.headers.items()}
+                      data=response.read(16000001)
+                  finished=now()
+                  if status!=200:raise RuntimeError("UNEXPECTED_HTTP_STATUS_"+str(status))
+                  if len(data)>16000000:raise RuntimeError("OVERSIZE")
+                  if kind=="zip":
+                      with zipfile.ZipFile(io.BytesIO(data)) as arc:
+                          members=[n for n in arc.namelist() if n.rsplit("/",1)[-1]=="jamanetwopen-e2117060-s001.pdf"]
+                          if len(members)!=1:raise RuntimeError("EXPECTED_MEMBER_ABSENT")
+                          pdf=arc.read(members[0])
+                  else:pdf=data
+                  found=hashlib.sha256(pdf).hexdigest()
+                  if found!=expected or pdf!=old:raise RuntimeError("BYTES_DIFFER_SHA256_"+found)
+                  success=dict(request_url=url,final_url=end_url,request_started_jst=started,response_received_jst=finished,status=status,content_type=headers.get("content-type"),last_modified=headers.get("last-modified"),etag=headers.get("etag"),downloaded_bytes=len(data),downloaded_sha256=hashlib.sha256(data).hexdigest(),pdf_sha256=found,pdf_bytes=len(pdf),source_kind=kind)
+                  tries.append(dict(url=url,started_jst=started,finished_jst=finished,result="HASH_AND_BYTES_MATCH"))
+                  break
+              except Exception as e:
+                  tries.append(dict(url=url,started_jst=started,finished_jst=now(),result="FAILED",error_type=type(e).__name__,error_detail=str(e)[:180]))
+          record={
+            "item_id":"X01-5",
+            "recorded_at_jst":now(),
+            "historical_original_http_acquisition_jst":None,
+            "historical_original_unverifiable":True,
+            "saved_github_raw_path":str(path),
+            "saved_pdf_sha256":expected,"saved_pdf_bytes":len(old),
+            "attempts":tries,
+            "new_acquisition":success,
+            "same_bytes_as_archived_original":success is not None,
+            "scope":"Author supplementary eTable 1-3 for Yoshikawa & Kawachi JAMA Network Open 2021, DOI 10.1001/jamanetworkopen.2021.17060",
+            "previous_47_source_value_qa":"data/audits/CHATGPT_X01_5_JAMA_SUPPLEMENT_47_CROSSREADER_SOURCE_QA_20261215.json",
+            "qa_recommendation":"REVIEW_BOUNDED_SOURCE_PASS" if success else "KEEP_S_HOLD",
+            "original_pdf_recommitted":False,
+            "new_statistical_analysis":False,
+            "important_limit":"Only a new successful download carries a verified acquisition timestamp; initial 04:32 HTTP timestamp stays unknown; no 2014 government vintage upgrade."
+          }
+          out=pathlib.Path("data/audits/CHATGPT_X01_5_AUTHOR_PROVENANCE_REACQUISITION_RESULT_20261215.json")
+          out.parent.mkdir(parents=True,exist_ok=True)
+          out.write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps(record,ensure_ascii=False))
+          PY
+      - name: Commit source outcome including explicit HOLD on network failure
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/audits/CHATGPT_X01_5_AUTHOR_PROVENANCE_REACQUISITION_RESULT_20261215.json
+          if ! git diff --cached --quiet; then
+            git commit -m "audit(X01-5): record verified re-acquisition or explicit upstream network blocker"
+            git pull --rebase origin research/acquisition-qa-r142
+            git push origin HEAD:research/acquisition-qa-r142
+          fi

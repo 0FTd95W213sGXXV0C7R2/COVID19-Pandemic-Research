@@ -1,0 +1,98 @@
+{
+  "recorded_at_jst": "2026-12-13T10:48:47.318+09:00",
+  "item_id": "H05-5",
+  "decision": "SOURCE_SERIES_COMPLETE_AND_SCOPE_CONDITIONS_REVIEWED",
+  "official_qa_recommendation": "PASS",
+  "independent_coverage": {
+    "fiscal_years": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "verified_national_official_rates": 56,
+    "expected_national_rates": 56,
+    "source_count_cohort": "nationwide and prefecture original totals, 8 age classes, persons, 2017–2024",
+    "prior_integrated_original_count_coordinates": 6144,
+    "publisher_printed_rates_age_bins_per_year": 7,
+    "additional_8th_age_group": "Raw target/attendee counts present; no separately published agency rate. Not inferred.",
+    "regional_derived_rate_rows": 2632,
+    "regional_complete_original_count_matches": 2491,
+    "regional_prefecture_age_slices_with_unknown_municipalities": 141,
+    "regional_clean_strata_mismatches": 0,
+    "source_original_raw_files_rehashed": 8
+  },
+  "source_files": {
+    "R449": "data/audits/R449_H05_5_2017_2019_MUNICIPAL_EXCLUSIONS.json",
+    "R450": "data/audits/R450_H05_5_MUNICIPAL_EXCLUSION_RATE_21_OF_21.json",
+    "R451": "data/audits/R451_H05_5_8YEAR_47PREF_RATE_COVERAGE.json",
+    "prefecture_rates": "data/processed/H05_5_PREFECTURE_RATES_FROM_OFFICIAL_MUNICIPAL_2017_2024_R451.csv",
+    "earlier_evidence": [
+      "data/audits/CODEX_ISSUE20_H05_5_DENOMINATOR_AND_REMAINING_YEARS.json",
+      "data/audits/CODEX_ISSUE20_H05_5_SCOPE_AND_RATE_BRIDGE.json"
+    ]
+  },
+  "verified_git_blob_sha": {
+    "R449": "1c900e262c6d0d1ae62cdc8f836221be901dd1b7",
+    "R450": "38c76dbe06ca2cf641a9dfaacc605c7f21f469da",
+    "R451": "7770e9c4e100a95c5f41b2462db239a74b7cd20b",
+    "CodexMunicipal": "72d6415c98d716787f8b7235992af3a18a156ba1",
+    "Codex6k": "9dcbee1606334916502ec1ec8b67a8438c82316e"
+  },
+  "condition_evidence": [
+    {
+      "condition": 1,
+      "decision": "PASS",
+      "evidence": "The 18-column main register has one record with known indicators, exact original source year, required temporal and geographic frame; use N/A explicitly for no official rate for other ages, derived prefecture rate clearly labeled as derived."
+    },
+    {
+      "condition": 2,
+      "decision": "PASS",
+      "evidence": "FY2017–2024 56 original agency-published national annual-age rates reproduced exactly; all 8 years municipality + 47-prefecture raw original bases saved; 6144 source coordinate subset conserved; 2632 of 2632 eligible prefecture-age research-derived rate groups retained, 141 with unknown-city exclusions not hidden."
+    },
+    {
+      "condition": 3,
+      "decision": "PASS",
+      "evidence": "FY not calendar year; 7 source-defined age groups with official rate, other age without published rate; targets vs attendees vs repeated attendance distinguished; prefecture/municipality nonoverlap, denominator unknowns excluded, no zero filling."
+    },
+    {
+      "condition": 4,
+      "decision": "PASS",
+      "evidence": "2017–2019 e-Stat official statInfId municipality originals 000031806612/000031963587/000032101035, 2020–2024 originals in Codex denominator receipt and published MHLW annual overview."
+    },
+    {
+      "condition": 5,
+      "decision": "PASS",
+      "evidence": "R449 each of 3 newly acquired municipal source files has actual HTTP download JST, official URL, SHA256, response bytes; prior 2020–2024 official originals have Codex receipt JST and SHA; no date invented."
+    },
+    {
+      "condition": 6,
+      "decision": "PASS",
+      "evidence": "3 newly fetched official originals and prior 5 originals persisted in repo; R449/R450/R451 evidence, Git SHA sources read back; 2632 derived prefecture-rate CSV retained."
+    },
+    {
+      "condition": 7,
+      "decision": "PASS",
+      "evidence": "R450 21/21 original printed rates and 935/935 clean historic prefecture-age checks; R451 56/56 entire 8y national rates and 2491/2491 clean 8y prefecture-age counts, 0 mismatches. Raw HTTP original SHA verified for 8 years, GitHub readback. 141 strata with unknown municipality records retained as derived rates only; no false publisher rate claims."
+    }
+  ],
+  "safeguards": [
+    "Scope unchanged; all 8 original age group count series preserved; 7 published-rate age bins only, plus original count-only age group not zero",
+    "For all 141 prefecture/age/year slices with unknown municipality values, regional rate is based exclusively on known municipality records and labeled derived, not claimed publisher-published",
+    "Official source PDF published rate and base count are distinct; never claim unreported 8th group rate",
+    "This is a research QA assessment of provenance/completeness of the defined data panel only, not scientific analysis, causality or imputed observations"
+  ],
+  "formal_qa_before": {
+    "PASS": 18,
+    "HOLD": 91
+  },
+  "expected_formal_qa_after": {
+    "PASS": 19,
+    "HOLD": 90
+  },
+  "analysis": "NOT_RUN"
+}

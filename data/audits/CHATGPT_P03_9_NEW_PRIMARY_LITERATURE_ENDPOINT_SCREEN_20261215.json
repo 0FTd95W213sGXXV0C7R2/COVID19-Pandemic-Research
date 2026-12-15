@@ -1,0 +1,57 @@
+{
+  "item": "P03-9",
+  "recorded_at_jst": "2026-12-15T10:29:00+09:00",
+  "time_note": "Timestamp is conversation-local minute precision; exact execution time not independently measured.",
+  "framework": "management/QA_STANDARD_20261214.md",
+  "objective": "Screen newly identified primary publications for direct observational estimates of duration of policy effects persisting after lifting, without mistaking post-lift follow-up duration, mobility differences or epidemiological lag for effect survival.",
+  "sources": [
+    {
+      "title": "The impact of declaring the state of emergency on human mobility during COVID-19 pandemic in Japan",
+      "year": 2022,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9534784/",
+      "pmcid": "PMC9534784",
+      "outcome": "human mobility",
+      "study": "difference-in-differences; Tokyo metro versus Osaka/Hyogo/Aichi/Fukuoka with Feb 28 and Mar 21 2021 policy end dates",
+      "observed_bounded_result": "Significant DID mobility differences at 21 days following earlier lifting; e.g. Osaka comparison with Chiba 97.3%, 95% CI 96.2-98.4 (article results).",
+      "direct_post_lift_policy_effect_survival_days": false,
+      "reason": "21 days is analysis window, not estimated effect persistence or time to causal effect decay."
+    },
+    {
+      "title": "COVID-19 infection spread and human mobility",
+      "year": 2022,
+      "doi": "10.1016/j.jjie.2022.101195",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8840825/",
+      "outcome": "infection cases and human mobility",
+      "study": "structural VAR historical decompositions; Japanese national and Tokyo/Osaka weekly data",
+      "observed_bounded_result": "Authors describe upward shifts after the May 25, 2020 lifting and in weeks following lifting; model separates permanent/nonpermanent innovations.",
+      "direct_post_lift_policy_effect_survival_days": false,
+      "reason": "Permanent/nonpermanent shocks describe infection and movement series, not a causal policy-effect survival estimate or end-of-effect threshold."
+    },
+    {
+      "title": "Temporal relationships between a state of emergency declaration or request and trends in incidence of unlinked COVID-19 cases in Osaka",
+      "year": 2023,
+      "doi": "10.11236/jph.22-041",
+      "url": "https://www.jstage.jst.go.jp/article/jph/70/6/70_22-041/_article/-char/en",
+      "outcome": "unlinked COVID-19 incidence",
+      "study": "joinpoint regression of 7-day averages; Osaka third and fourth waves",
+      "observed_bounded_result": "Study reports 8 to 9.9 day infection-to-behavior change interpretation lag and joinpoint calendar dates.",
+      "direct_post_lift_policy_effect_survival_days": false,
+      "reason": "The 8-9.9 days is lag for behavior-change date inference, not persistence after a policy ends."
+    }
+  ],
+  "formal_qa": {
+    "S": "HOLD",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED"
+  },
+  "registered_109_s_pass": 92,
+  "registered_109_s_hold": 17,
+  "new_promotions": 0,
+  "raw_original_downloaded": false,
+  "raw_original_sha256_verified": false,
+  "article_full_original_archived": false,
+  "classification": "SCREENING_ONLY_NOT_SOURCE_QA",
+  "next_gate": "Obtain full original of a paper that explicitly identifies release date, policy-specific comparative effect trajectory and reported persistence/waning duration with uncertainty; archive bytes + SHA256 + original quote coordinates + independently check estimates before any S-PASS.",
+  "source_recheck_avoid": "Do not repeat archived PMC7429510 and PMC8101538 audits absent new evidence."
+}

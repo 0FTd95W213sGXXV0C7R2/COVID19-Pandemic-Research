@@ -1,0 +1,75 @@
+{
+  "audit_id": "CHATGPT_H02_3_NOMURA_AUTHOR_INSTITUTION_AND_CAPTION_RECONCILIATION_20261215",
+  "recorded_at_jst": "2026-12-15T10:55:00+09:00",
+  "item": "H02-3",
+  "purpose": "Resolve publisher Figure 1 caption denominator reversals using institutional primary attribution; avoid redundant PDF downloads and fabricated prevalence numerator",
+  "sources": [
+    {
+      "type": "publisher_primary_article",
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.863300/full",
+      "section": "Materials and Methods Participants; Figure 1 caption; Results"
+    },
+    {
+      "type": "PMC_author_manuscript",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9454255/",
+      "section": "Participants, Figure 1 and Results"
+    },
+    {
+      "type": "investigator_university_announcement",
+      "url": "https://www.med.akita-u.ac.jp/news/fy2022/20220930_1_1.php",
+      "publication_date": "2022-09-30"
+    },
+    {
+      "type": "existing_archived_publisher_pdf",
+      "path": "data/raw/research/h02-3/nomura_et_al_2022_frontiers_863300.pdf",
+      "prior_independently_rehashed_sha256": "33d9d9a49c9e748d0d29ff841b98edb2446ae42f85cd276e0ddedd1787ed9026"
+    },
+    {
+      "type": "existing_archived_PMC_supplement",
+      "path": "data/raw/research/h02-3/nomura_et_al_2022_supplement_s1_pmc9454255v1.pdf",
+      "prior_independently_rehashed_sha256": "754d9cf6a3700bdaf23c6188eaeeb5c904e989451bdabd352a955bf1423af699"
+    }
+  ],
+  "direct_reconciliation": {
+    "paired_completed_PHQ9_n": 985,
+    "T1_PHQ9_positive_n": 113,
+    "phq9_new_onset_at_risk_n": 872,
+    "phq9_new_onset_n": 103,
+    "phq9_new_onset_percent": 11.8,
+    "suicidal_ideation_at_risk_n": 928,
+    "suicidal_ideation_new_onset_percent": 8.5,
+    "published_T1_PHQ9_prevalence_percent": 11.5,
+    "published_T2_PHQ9_prevalence_percent": 16.6,
+    "independently_confirmed_by_Akita_university": "The university investigator summary assigns the n=872 cohort to new PHQ9>=10 outcomes and the n=928 cohort to suicidal ideation; this corroborates the article Results and arithmetic 985-113=872, 985-57=928, but it does NOT constitute a publisher-authored corrigendum.",
+    "figure_caption_discrepancy_1": "Figure 1 caption interchanges PHQ9 missing data T1=80 and T2=83 compared with Methods T1=83 and T2=80.",
+    "figure_caption_discrepancy_2": "Figure 1 caption assigns 928 to depressive-symptom new onset and 872 to suicidal-ideation new onset, reverse of methods arithmetic, study Results and university announcement.",
+    "figure_caption_status": "PUBLISHER_CAPTION_MISMATCH_REMAINS; author correction not verified",
+    "supplement_S1_T2_published_percent": 16.6,
+    "supplement_S1_T2_published_95CI_percent": [
+      14.4,
+      19.1
+    ],
+    "supplement_S1_T2_exact_numerator": null,
+    "note": "No integer T2 numerator is identified in published primary article/supplement. Do not back-calculate a count. PHQ9 screening prevalence is not clinical diagnosis."
+  },
+  "integrity": {
+    "new_original_downloads": 0,
+    "new_binary_sha256_calculations": 0,
+    "prior_reused_verified_pdfs": 2,
+    "independent_cross_source_primary_confirmation": true,
+    "full_individual_value_original_qa_new_this_audit": false
+  },
+  "qa": {
+    "S": "HOLD",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "source_reason": "Two publisher caption reversals remain formally uncorrected and exact T2 positive count unavailable; independent university corroboration resolves which incidence denominator belongs to PHQ9 but cannot validate missing-count order or invent T2 numerator.",
+    "official_S_pass": 96,
+    "official_S_hold": 13,
+    "legacy_PASS": 20,
+    "legacy_HOLD": 89,
+    "analysis_authorized": false
+  },
+  "next": "Seek a citable publisher correction/author notice or explicit table-based defensible bounded-source decision that excludes the caption inconsistencies with documented rationale. If no amendment, keep conflicts annotated. Do not repeat PDF acquisition."
+}

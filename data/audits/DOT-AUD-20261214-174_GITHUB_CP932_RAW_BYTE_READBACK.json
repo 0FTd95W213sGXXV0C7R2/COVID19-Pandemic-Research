@@ -1,0 +1,53 @@
+{
+  "id": "DOT-AUD-20261214-174",
+  "startJST": "2026-12-14T19:30:57+09:00",
+  "jst": "2026-12-14T19:31:38+09:00",
+  "fixedCommit": "6261a9b8566fc8dacad390e4b66969a6a335da62",
+  "problem": "GITHUB-RAW-BASE64-01",
+  "scope": "目的全数 N=k=3（既報のCP932系CSV 2件とUTF-8 JSON対照1件）。",
+  "route": "HTTPS fixed-SHA raw.githubusercontent.com binary output to file; compare byte count and recompute git hash-object and sha256sum; no text decoding or rewriting.",
+  "result": {
+    "matches": 3,
+    "mismatches": 0,
+    "indeterminate": 0,
+    "sourceRedownloads": 0
+  },
+  "files": [
+    {
+      "id": "H01-2_2018_AOMORI",
+      "path": "data/raw/research/original-acquisition-20261213/H01-2-000031884353-812ac42752cf.csv",
+      "sourcePublisherUrl": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031884353&fileKind=1",
+      "rawUrl": "https://raw.githubusercontent.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/6261a9b8566fc8dacad390e4b66969a6a335da62/data/raw/research/original-acquisition-20261213/H01-2-000031884353-812ac42752cf.csv",
+      "gitBlob": "305d30c7344d7dbd513db98dbfa40b7b9195c3f6",
+      "rawBytes": 406173,
+      "rawSha256": "812ac42752cfae806a9b398b3401a9a3f57d4ad8edc6adfd2e490877d65f7924",
+      "receiptSha256": "812ac42752cfae806a9b398b3401a9a3f57d4ad8edc6adfd2e490877d65f7924",
+      "priorConnectorDecodedBytes": 441546
+    },
+    {
+      "id": "H01-2_2018_IWATE",
+      "path": "data/raw/research/h01/H01-2_2018_TABLE2_PREF03_ESTAT_000031884354_original.csv",
+      "sourcePublisherUrl": null,
+      "rawUrl": "https://raw.githubusercontent.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/6261a9b8566fc8dacad390e4b66969a6a335da62/data/raw/research/h01/H01-2_2018_TABLE2_PREF03_ESTAT_000031884354_original.csv",
+      "gitBlob": "dc407ef7a9d63711abfe3ab0f16335a26b344382",
+      "rawBytes": 405985,
+      "rawSha256": "05b71302f1d4e7f12f2ca7b29d3c5fe61a43f6e3b983c5bec1e8a91282e3c5c4",
+      "receiptSha256": null,
+      "priorConnectorDecodedBytes": 441358
+    },
+    {
+      "id": "WHO_H01-12_JSON_UTF8_CONTROL",
+      "path": "data/raw/research/issue21-health/H01-12-2019.json",
+      "sourcePublisherUrl": null,
+      "rawUrl": "https://raw.githubusercontent.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/6261a9b8566fc8dacad390e4b66969a6a335da62/data/raw/research/issue21-health/H01-12-2019.json",
+      "gitBlob": "ed4cf4c3c092bc01a2d1c272f8cdea08462c85b4",
+      "rawBytes": 80641,
+      "rawSha256": "a1340ecb6715ef34e9c9a01c5c927c929ad01f2ae15248eeeb06b1701f7c1617",
+      "receiptSha256": null,
+      "priorConnectorDecodedBytes": 80641
+    }
+  ],
+  "negativeControl": "Aomori git/blobs lookup through the text-oriented connector refused with UTF-8-only error. Plain UTF-8 replacement roundtrip of the two raw inputs produced byte lengths 492930 and 492700, not the prior connector lengths 441546 and 441358. Internal transform not identified.",
+  "limit": "This proves byte-preserving repository readback for these three paths, not statistical verification, WHO method, or fresh publisher comparison; nothing changes on the repository originals or formal QA.",
+  "next": "Use fixed raw HTTPS or verified binary Git object export for the bytes, compare expected SHA/size before any decoding or CSV interpretation. For other publisher releases check the Git object and acquisition SHA first; do not use GitHub text connector re-encoded output as proof."
+}

@@ -1,0 +1,132 @@
+{
+  "audit_id": "JPSRE_QA_V2_C02_15_FOUR_TABLE_CROSS_YEAR_BOUNDARY",
+  "recorded_at_jst": "2026-12-14T19:05:40.761+09:00",
+  "deployment": "dpl_39wr7hygda9xDezj6rXUostAvyui",
+  "policy": "management/QA_STANDARD_20261214.md",
+  "source_qa_snapshot": {
+    "status": "HOLD",
+    "source_pass": 29,
+    "source_hold": 80,
+    "queue_recorded_at_jst": "2026-12-14T19:02:50+09:00"
+  },
+  "legacy_qa_snapshot": {
+    "pass": 20,
+    "hold": 89,
+    "code": "C02-15",
+    "status": "HOLD"
+  },
+  "new_bounded_evidence": {
+    "source_archive": "data/audits/JPSRE_C02_15_R474_2019_2024_72_XLSX_BULK_PARSE_20261214.json",
+    "parsed_2019_to_2024": {
+      "success": 71,
+      "failed": 1,
+      "original_source_months": 72,
+      "worksheets": 284,
+      "cell_count": 182985
+    },
+    "independently_read_cells": [
+      {
+        "period": "2019-01",
+        "table_index": 0,
+        "worksheet": "3101T1",
+        "original_sha256": "a0d9c839a814d19dc57c2392b6b2f3725246c0b6838e009b2c39044f260dd7eb",
+        "parsed_sha256": "22d9749aea3d84e2f77d9abe121aedade38ebf54b2a9072f916c2d57f76727fa",
+        "table_title": "事業所規模５人以上、調査産業計",
+        "total_parsed_cells": 689,
+        "prefecture_rows": 47,
+        "distinct_prefecture_rows": 47,
+        "numeric_worker_cells": 47,
+        "non_numeric_worker_cells": 0,
+        "first_prefecture": "北海道",
+        "last_prefecture": "沖縄",
+        "unit": "千人",
+        "method": "read_official_excel_cells sheet by index offsets 0,200,400,600; matched nonblank A8:A63 labels to numeric B coordinates"
+      },
+      {
+        "period": "2020-01",
+        "table_index": 1,
+        "worksheet": "0201T2",
+        "original_sha256": "b957b8e02ae270f1e6dfc0e5d571ecafaf07614a52c44063f5e2d1717003ba15",
+        "parsed_sha256": "eb56df3cef9c27b98b9626c5d035b9ff78c72e9544270fb3abd00df6251e5703",
+        "table_title": "事業所規模３０人以上、調査産業計",
+        "total_parsed_cells": 661,
+        "prefecture_rows": 47,
+        "distinct_prefecture_rows": 47,
+        "numeric_worker_cells": 47,
+        "non_numeric_worker_cells": 0,
+        "first_prefecture": "北海道",
+        "last_prefecture": "沖縄",
+        "unit": "千人",
+        "method": "read_official_excel_cells sheet by index offsets 0,200,400,600; matched nonblank A8:A63 labels to numeric B coordinates"
+      },
+      {
+        "period": "2021-01",
+        "table_index": 2,
+        "worksheet": "0301T3",
+        "original_sha256": "217454b64bd93e1c80fd439bf996a53aab3a05f5c01829251bbbddc919079c2b",
+        "parsed_sha256": "846181024cac53fc05167e7167ca3c728babfd0e4170e077bd3c67e8c905888c",
+        "table_title": "事業所規模５人以上、製造業",
+        "total_parsed_cells": 660,
+        "prefecture_rows": 47,
+        "distinct_prefecture_rows": 47,
+        "numeric_worker_cells": 47,
+        "non_numeric_worker_cells": 0,
+        "first_prefecture": "北海道",
+        "last_prefecture": "沖縄",
+        "unit": "千人",
+        "method": "read_official_excel_cells sheet by index offsets 0,200,400,600; matched nonblank A8:A63 labels to numeric B coordinates"
+      },
+      {
+        "period": "2022-01",
+        "table_index": 3,
+        "worksheet": "0401T4",
+        "original_sha256": "8557465e2c8ac4daaac3549b95e5ee2e3045c5099e0f0c7b4e4c398f5e5aedb6",
+        "parsed_sha256": "a8afb789cac8931a4bc7ab7fa7549edc3c4494d9eb5a9d14da5919bf7b35a571",
+        "table_title": "事業所規模３０人以上、製造業",
+        "total_parsed_cells": 635,
+        "prefecture_rows": 47,
+        "distinct_prefecture_rows": 47,
+        "numeric_worker_cells": 47,
+        "non_numeric_worker_cells": 0,
+        "first_prefecture": "北海道",
+        "last_prefecture": "沖縄",
+        "unit": "千人",
+        "method": "read_official_excel_cells sheet by index offsets 0,200,400,600; matched nonblank A8:A63 labels to numeric B coordinates"
+      }
+    ],
+    "total_prefecture_cell_exists_and_numeric": 188,
+    "audit_scope": "Four selected tables in four different years; source-backed label/type/unit audit, NOT independent same-number comparison with a separate official publisher file."
+  },
+  "qa_v2": {
+    "source": "HOLD",
+    "coverage": "HOLD_UNVERIFIED",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "rationale": "Original source files and bounded cell checks are reliable candidates, but direct original-to-independent-source numeric equality for 96 months and historic XLS incomplete. One recent XLSX fails parsing and some requested axes absent from these four tables.",
+    "no_promotion": true
+  },
+  "known_parser_blocks": [
+    {
+      "period": "2017-2018",
+      "format": "xls",
+      "months": 24,
+      "error": "LAUNCHER_MISSING"
+    },
+    {
+      "period": "2024-11",
+      "format": "xlsx",
+      "months": 1,
+      "error": "XLSX_XML_FORBIDDEN/CUSTOM_XML_ITEM"
+    }
+  ],
+  "constraints": [
+    "Source-level PASS is not synonymous with full legacy PASS.",
+    "P01 and cross-cutting QA v2 newly promoted items belong to parallel workers; this audit only evaluates C02-15.",
+    "47 region nonmissing numeric cells in a selected table != 96 month/four-table full numeric QA.",
+    "Workload rules exclude analysis or hypothesis results."
+  ],
+  "source_urls": [
+    "https://www.mhlw.go.jp/toukei/list/30-1a.html",
+    "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/audits/JPSRE_C02_15_R474_2019_2024_72_XLSX_BULK_PARSE_20261214.json"
+  ]
+}

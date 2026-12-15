@@ -1,0 +1,100 @@
+{
+  "audit_id": "DOT-AUD-20261213-119",
+  "recorded_at_jst": "2026-12-13T15:31:54.642+09:00",
+  "start_head": "5e0ecab5b26337d5cd0bacad8b3a61e80480f956",
+  "plan_commit": "ae802f409e1fc83837c479907236038d0959a6f5",
+  "plan_path": "data/audits/DOT-AUD-20261213-119_P01_NAGASAKI_JULY28_PLAN.json",
+  "method": "事前固定した高リスク県施策境界の目的全数、無作為統計に含めない",
+  "results": {
+    "N": 1,
+    "n": 1,
+    "fraction": 1,
+    "matched": 1,
+    "mismatched": 0,
+    "indeterminate": 0,
+    "national_start_and_end_unchanged": [
+      177,
+      177
+    ],
+    "local_episodes_before": 102,
+    "local_episodes_after": 103,
+    "duplicates": 0,
+    "candidate_v7": {
+      "ledgerHasP01": true,
+      "qaStamp": "2026-12-13T14:18:55.588+09:00",
+      "sha": "2af3c9b2250d423529b4892d55686466c88dcd8a",
+      "matches": 0
+    }
+  },
+  "finding": {
+    "key": "NAGASAKI-2022-07-28",
+    "announcement_and_dated_revision": "2022-07-28",
+    "exact_hour": null,
+    "previous_instated_alert": "2022-07-21 県全域レベル2-II（特別警戒警報）",
+    "level_after_revision": "2-II 継続。レベル3・4の新規発令なし。",
+    "geography": "正式なレベルは県全体で判断。医療圏ごとの病床逼迫表示『レベル相当』は別。将来に経済影響の大きい行動制限を実施する際は地域・医療圏別も想定するが自動適用ではない。",
+    "indicators": {
+      "overall_bed_usage_pct": [
+        null,
+        20,
+        35,
+        50,
+        100
+      ],
+      "ordered_levels": [
+        "1",
+        "2-I",
+        "2-II",
+        "3",
+        "4"
+      ],
+      "null_meaning": "新しい表の1欄はダッシュ、0%の意味ではない。旧レベル0を1へ統合。",
+      "advanced_levels": "3・4では社会機能の制限も踏まえ、50%／100%だけで機械判定しない。重症病床使用率は参考指標。",
+      "removed": "新規感染者数・療養者数を参考指標から外したが観察・公表の停止ではない。",
+      "labels": {
+        "level3": "危機事態警報",
+        "level4": "緊急事態宣言（県の表の名称）"
+      }
+    },
+    "actual_guidance": "一般の会食時には認証店利用等を継続。高齢者・基礎疾患など重症化リスクのある方や接する方に絞り、対象者を含む大人数会食を控えるか事前検査、感染が心配な場合には高リスク者との接触を3日控える旨を同日提示。人数の一律上限・営業時間短縮・酒類措置の新規発令は当日資料で確認されない。",
+    "excluded": "当日の県医師会独自警報、国の重点・緊急措置の想定欄、7/22開始の接触者待機短縮は県レベル改定と別イベント。旧基準の想定対策や7/27までの病床観測値を新規発令の証拠にしない。"
+  },
+  "evidence": [
+    {
+      "file": "0728_press.html",
+      "path": "data/raw/policy/p01/nagasaki/2022-07-dot119/0728_press.html",
+      "blob": "dff29e33aff8efae3f73104598d1069117caf164",
+      "commit": "8d1efa88eaf8db6ed6d9cbf18d96da62969fe941",
+      "checked_readback": true,
+      "sha256": "4bd074f9024874f7ba07d27f081abaaccf4dd199035cb24c283ba74160ab3e89",
+      "url": "https://www.pref.nagasaki.jp/governor/kaiken/20220728.html"
+    },
+    {
+      "file": "0728_policy.html",
+      "path": "data/raw/policy/p01/nagasaki/2022-07-dot119/0728_policy.html",
+      "blob": "009e46936c1237c2745def3769c94974fc50986d",
+      "commit": "8d1efa88eaf8db6ed6d9cbf18d96da62969fe941",
+      "checked_readback": true,
+      "sha256": "143fdad00747c071bd4d370b916cec66a239ee766f10367d0a7373624045af16",
+      "url": "https://www.pref.nagasaki.jp/bunrui/hukushi-hoken/hoken-iryo/kansensho/corona_kaiken/corona_onegai56-corona_kaiken/"
+    },
+    {
+      "file": "0728_guide.pdf",
+      "url": "https://www.pref.nagasaki.jp/uploads/2022/07/1658988631.pdf",
+      "sha256": "2745d2fc7319cc48efbae1e5cd2a10e6b77da7972bd9c119c2d12abf78ca180b",
+      "bytes": 1000114,
+      "checked_readback": false,
+      "method": "公式直接取得SHA、p.6（印刷5）の目安表は描画と文字を照合、p.10（印刷9）は実施案内"
+    },
+    {
+      "url": "https://www.pref.nagasaki.jp/governor/speak/20220912.html",
+      "reused_commit": "bc32d60e3c2b9fcfc79e433092c2db56305e2f61",
+      "reused_path": "data/raw/policy/p01/nagasaki/2022-07-dot118/0912.html",
+      "sha256": "aebaa6b61a5b4dcef665486b10fe0c31d1a0be092a4afefff8a7d8018db762a4",
+      "note": "後日の県議会説明、DOT118で読戻し済み原本を参照。今回新規保全として数えない。"
+    }
+  ],
+  "limitations": "文書による県指針と県民要請の照合。実遵守・政策効果、県レベル2-IIの終期、8月の新施策・適用条件は未検証。",
+  "quality": "研究HOLD・正式採否・分析・JPSRE本番は不変。",
+  "next": "新規のJPSRE実行可能な障害対応を優先。安定時に県の8月発表（BA.5対策の有無・期日、8/16会見）を別に事前固定し、閾値到達、目安改定、発令と対象を比較する。"
+}

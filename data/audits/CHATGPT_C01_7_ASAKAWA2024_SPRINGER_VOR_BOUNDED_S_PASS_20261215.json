@@ -1,0 +1,112 @@
+{
+  "audit_id": "CHATGPT_C01_7_ASAKAWA2024_SPRINGER_VOR_BOUNDED_SOURCE_S_PASS_20261215",
+  "item": "C01-7",
+  "recorded_at_jst": "2026-12-15T11:08:06.462+09:00",
+  "framework": "management/QA_STANDARD_20261214.md section 8",
+  "source": {
+    "title": "The impact of the COVID-19 pandemic on the academic achievement of elementary and junior high school students: analysis using administrative data from Amagasaki City",
+    "authors": "Shinsuke Asakawa, Fumio Ohtake, Shinpei Sano",
+    "doi": "10.1007/s11150-024-09715-8",
+    "publication": "Review of Economics of the Household",
+    "version_of_record": "published online 2024-06-19 (2025 volume 23 pages 405-442)",
+    "publisher_page": "https://link.springer.com/article/10.1007/s11150-024-09715-8",
+    "official_pdf_url": "https://link.springer.com/content/pdf/10.1007/s11150-024-09715-8.pdf",
+    "license": "Creative Commons Attribution 4.0 International",
+    "source_path": "data/raw/research/c01-7/asakawa_ohtake_sano_2024_amagasaki_publisher_vor.pdf",
+    "bytes": 3735014,
+    "pdf_pages": 38,
+    "pdf_header": "%PDF-",
+    "sha256_original": "c442e007275550ab9e4b237d0b41f7312be0d60fff40b8e68f41ed4bc6f7120c",
+    "git_blob_sha": "3f6f1696a45276ea9468fffb6c7866d3269629ce",
+    "acquired_at_jst": "2026-12-15T11:07:34.684594+09:00",
+    "retrieval_workflow_run": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49443965452",
+    "acquisition_receipt": "data/audits/CODEX_C01_7_ASAKAWA2024_SPRINGER_VOR_ORIGINAL_QA_20261215.json",
+    "local_readback_verified": true,
+    "remote_full_byte_base64_readback_verified": true,
+    "independently_computed_sha256": "c442e007275550ab9e4b237d0b41f7312be0d60fff40b8e68f41ed4bc6f7120c",
+    "sha_algorithm_test": "abc -> ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "pdf_visual_check": "Publisher PDF p1 first page visually screened through web screenshot to verify title, dates and direct results; source checked in full unmodified PDF bytes."
+  },
+  "bounded_published_original": {
+    "area": "Amagasaki City public elementary and junior-high schools; grades 1-8 described in abstract, DID grade groups 1-7 at first wave, 1-6 at second 19-month window",
+    "cohorts": "Administrative academic test scores 2018-2021, exposed and comparison student cohorts in difference-in-differences (and adjusted differential at 19 months)",
+    "outcome": "IRT-equated standardized math/Japanese academic test score units standard deviations (SD), NOT hours studied",
+    "reference_period": "2020-03-02 to 2020-05-31 pandemic school disruptions and other contemporaneous exposures; 7 and 19 months after school closures",
+    "fixed_published_abstract_effects": [
+      {
+        "subject": "Mathematics",
+        "follow_up_months": 7,
+        "did_effect_standard_deviations": -0.133
+      },
+      {
+        "subject": "Mathematics",
+        "follow_up_months": 19,
+        "did_effect_standard_deviations": -0.249
+      },
+      {
+        "subject": "Japanese language",
+        "follow_up_months": 7,
+        "status": "not statistically significant in abstract; do not set effect value zero"
+      },
+      {
+        "subject": "Japanese language",
+        "follow_up_months": 19,
+        "did_effect_standard_deviations": -0.113
+      }
+    ],
+    "published_source_coordinates": [
+      "Springer publisher PDF page 1 Abstract, first edition 2024-06-19; full text first 4 PDF pages inspected by acquisition worker",
+      "Publisher article Abstract and Conclusions specify exactly math -0.133/-0.249, Japanese -0.113 SD after 19 months",
+      "Existing Amagasaki municipal slide Figure 3 provides math -0.133/-0.249 all-grade published version reference, recorded in prior QA audit"
+    ],
+    "published_crosscheck": "Previous source study auditor verified municipal 2025 slide published-study Figure3 main mathematics all-grade pair as −0.133 SD (7 months) and −0.249 SD (19 months). The PDF abstract and Springer page independently print the same values."
+  },
+  "version_mismatch_and_exclusions": {
+    "working_paper": "RIETI Discussion Paper 23-E-066, 2023-09",
+    "working_abstract_math": [
+      -0.129,
+      -0.251
+    ],
+    "working_abstract_japanese": [
+      -0.006,
+      -0.062
+    ],
+    "publisher_abstract_math": [
+      -0.133,
+      -0.249
+    ],
+    "publisher_abstract_japanese_19_month": -0.113,
+    "collision": "Published paper's conclusions comparison paragraph still mentions -0.251 and -0.062 from working paper; excluded from S-PASS numeric coordinates, as well as one occurrence of 9 months in section 6.1 versus predominantly 19-month design.",
+    "corrected_version_verified": false,
+    "version_of_record_not_mixed": true,
+    "publisher_abstract_bounded_scope_only": true
+  },
+  "known_limitations": [
+    "Study estimates pandemic-associated academic achievement changes, not separate causal effect of school closures alone, because other disruptions occur concurrently",
+    "Only Amagasaki public school population; not Japan-wide, private schools or educational losses in attendance/time",
+    "19-month comparison group in 2020 was partially pandemic-exposed; authors apply an adjustment; assumptions must be audited for any integration or causal analysis",
+    "Original city administrative individual-level microdata unavailable to independent reviewer; only published original coefficients directly verified",
+    "Grade, cohort, period, heterogeneity and attrition need separate C/I QA if used",
+    "Published working-paper/publisher version differences and inconsistent conclusions persist as known exclusions",
+    "No new independent statistical model or causal effect calculation carried out"
+  ],
+  "decision": {
+    "S": "PASS",
+    "scope": "Springer version-of-record publisher PDF abstract fixed math DID −0.133 SD (7 mo) / −0.249 SD (19 mo), Japanese −0.113 SD (19 mo), with 7-mo Japanese not statistically significant; data and policy interpretations limited to original published Amagasaki cohort design",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "formal_research_adoption": "NOT_ADOPTED"
+  },
+  "prior_source_studies": [
+    "data/audits/CHATGPT_C01_7_PUBLISHED_VERSION_CITY_CROSSCHECK_20261215.json",
+    "data/audits/CHATGPT_C01_7_IDENTIFICATION_AND_CITY_ORIGINAL_GATE_20261215.json"
+  ],
+  "jpsre_v20": {
+    "at_jst": "2026-12-15T11:08:06.462+09:00",
+    "pdf_parser_status": "DISABLED",
+    "original_source_acquisition_v20": 0,
+    "note": "Non-e-Stat publisher primary research; GitHub Actions official publisher route used; no JPSRE host bypass."
+  },
+  "remaining_scope": "Causal closure-only effect, other subjects/grades, nationwide representative results, missing data, raw administrative microdata and time-specific counterfactual assumptions remain unverified."
+}

@@ -1,0 +1,95 @@
+{
+  "recorded_at_jst": "2026-12-14T18:12:58.165+09:00",
+  "issue": "C02-15",
+  "requested_action": "Accelerate PASS; evidence gated",
+  "deployment_id": "dpl_39wr7hygda9xDezj6rXUostAvyui",
+  "result": "HOLD",
+  "reason": "Formal QA condition #1 unresolved in authoritative register; only observed subset evidence for #2-7. 96 monthly original archives exist but not 96-month, all classification, province, size, employment-type semantic audit.",
+  "authoritative_qa_file": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+  "official_archive": "data/audits/JPSRE_C02_15_2017_2024_96_MONTH_LOCAL_OFFICIAL_ARCHIVE_20261214.json",
+  "prefecture_sample_evidence": "data/audits/JPSRE_C02_15_T1_5YEAR_WORKERS_235_CELL_QA_20261214.json",
+  "quality_dimensions": [
+    {
+      "criterion": 1,
+      "status": "HOLD",
+      "cause": "Integrated research register still contains unknown or unestablished cross-series mapping, unit and original provenance for full target scope"
+    },
+    {
+      "criterion": 2,
+      "status": "PARTIAL",
+      "cause": "All 96 local monthly published summary original files saved; no full detailed industry × prefecture × employment type × size × age/sex coverage"
+    },
+    {
+      "criterion": 3,
+      "status": "PARTIAL",
+      "cause": "MHLW local public summary four tables include nationwide and 47 prefectures, two establishment size thresholds, total industry/manufacturing only; finer categories require individual prefectural releases"
+    },
+    {
+      "criterion": 4,
+      "status": "PARTIAL",
+      "cause": "96 original file URLs registered, but some historical source-vintage validation remains"
+    },
+    {
+      "criterion": 5,
+      "status": "PARTIAL",
+      "cause": "Acquisition provenance exists for archive, but not all matching source-level original metadata complete"
+    },
+    {
+      "criterion": 6,
+      "status": "PARTIAL",
+      "cause": "GitHub record for observed archive and samples exists"
+    },
+    {
+      "criterion": 7,
+      "status": "PARTIAL",
+      "cause": "GitHub metadata readback exists; independent stored original bytes for all 96 not established by GitHub"
+    }
+  ],
+  "confirmed_existing_evidence": {
+    "local_months_saved": 96,
+    "local_missing_months": 0,
+    "official_lfs_compared_points": 288,
+    "monthly_labour_survey_establishment_workers_rows": 51027,
+    "regional_t1_sample_numeric_cells": 235,
+    "source_note": "Numbers are from earlier immutable QA records; this turn did not repeat each independent comparison."
+  },
+  "newly_detected_problem": {
+    "period": "2024-11",
+    "original_sha256": "99036d18b2078a992dd3fd3170456b20aa1d312c302a85c72fe9bd6f595008cc",
+    "provenance_sha256_from_prior_log": "c57fc3425d89d1e17aa7d07e0d508e8fa6f49a044c94b0c9af9b3a9b7bd9848c",
+    "verify_result": "FILE_VERIFICATION_UNAVAILABLE",
+    "authenticated_chunk_result": "OWNER_PROVENANCE_INVALID",
+    "inspect_result": "XLSX 41728 bytes structure detected",
+    "meaning": "This does not prove loss of original, but means previous persisted provenance can no longer currently be authenticated; do not claim fresh readback success."
+  },
+  "previously_reproduced_parser_blockers": [
+    {
+      "format": "xls",
+      "cause": "PARSER_STARTUP_FAILED / LOCAL_LANDLOCK / LAUNCHER_MISSING",
+      "periods": [
+        "2017-01",
+        "2018-12"
+      ]
+    },
+    {
+      "format": "xlsx",
+      "cause": "XLSX_XML_FORBIDDEN / CUSTOM_XML_ITEM",
+      "periods": [
+        "2024-11"
+      ]
+    }
+  ],
+  "publication_scope_evidence": "data/audits/R469_C02_15_NATIONAL_REGIONAL_MLS_PUBLICATION_SCOPE_GATE.json",
+  "finer_granularity_example": "data/audits/R473_C02_15_SAITAMA_2024DEC_INDEPENDENT_PREF_MLS_XLSX_TABLE_QA.json",
+  "immediate_acceptance_path": [
+    "Resolve source series definitions and mark explicit unavailable/nonapplicable attributes in research register; no fabricated details",
+    "Separate national LFS and prefectural MLS into distinct bounded research datasets, not one conflated item",
+    "Recover XLS parser and XLSX custom XML validation, or use safely independently verified parser",
+    "For requested finer industry × prefecture × employment-type dimensions, use independent prefectural original publications (e.g. independent Saitama 2024-12), record non-public intersections",
+    "Validate all 96 months / 47 prefectures / four published summary tables and historical revision comparability",
+    "Complete all 7 formal QA criteria before changing C02-15 to PASS"
+  ],
+  "qa_change_this_turn": false,
+  "original_reacquisition_this_turn": false,
+  "note": "No fake PASS; immediate action registered so future QA can follow precise evidence."
+}

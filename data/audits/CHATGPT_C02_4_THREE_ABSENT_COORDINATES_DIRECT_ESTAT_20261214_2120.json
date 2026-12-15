@@ -1,0 +1,124 @@
+{
+  "schema": "research_qa_v2_direct_api_coordinate_recheck",
+  "recorded_at_jst": "2026-12-14T21:20:28+09:00",
+  "item_id": "C02-4",
+  "task": "Verify three previously documented absent reason-by-sex-by-quarter coordinates independently of concurrent H01-2 and H01-12/C02-15 work",
+  "execution_owner": "ChatGPT separate bounded workstream",
+  "source": {
+    "publisher": "Statistics Bureau of Japan, Ministry of Internal Affairs and Communications (総務省)",
+    "survey": "労働力調査 詳細集計",
+    "table_id": "0003024374",
+    "table_title": "世帯の種類，世帯主との続き柄，休業の理由別休業者数(総数，うち卒業)(2011年1-3月期～)",
+    "official_table_url": "https://www.e-stat.go.jp/dbview?sid=0003024374",
+    "metadata_open_date": "2026-11-10",
+    "metadata_updated_date": "2026-11-10",
+    "unit": "万人",
+    "aggregate_dimensions": {
+      "tab": "15",
+      "cat03": "00",
+      "cat04": "00",
+      "area": "00000"
+    },
+    "metadata_request_jst": "2026-12-14T21:20:03.244+09:00",
+    "metadata_api_response_sha256": "77681ef189f35de4e62feb6c6e57f8c4e9bd0e46a85d246643fda938f0eb9ad5"
+  },
+  "queries": [
+    {
+      "id": "absent_2017Q4_male_childbirth",
+      "time_code": "2017001012",
+      "sex_code": "1",
+      "reason_code": "006",
+      "e_stat_status": 1,
+      "total_number": 0,
+      "requested_at_jst": "2026-12-14T21:20:14.172+09:00",
+      "api_response_sha256": "afe4bb4e9f514b583ceead99ff0248db179f1e35eb456291a5b3220ac84e92c0"
+    },
+    {
+      "id": "absent_2018Q2_male_childbirth",
+      "time_code": "2018000406",
+      "sex_code": "1",
+      "reason_code": "006",
+      "e_stat_status": 1,
+      "total_number": 0,
+      "requested_at_jst": "2026-12-14T21:20:16.166+09:00",
+      "api_response_sha256": "ba82a31daccd1e1d2108acb68ad004d9f17913f05f281805e9a318989bffe0e3"
+    },
+    {
+      "id": "absent_2023Q4_female_economic_slump",
+      "time_code": "2023001012",
+      "sex_code": "2",
+      "reason_code": "003",
+      "e_stat_status": 1,
+      "total_number": 0,
+      "requested_at_jst": "2026-12-14T21:20:18.272+09:00",
+      "api_response_sha256": "bd2cd3dd1c7456cffd93c90492719afc34a1cdd9537079301a82adbf156754a1"
+    },
+    {
+      "id": "control_2017Q4_male_total",
+      "time_code": "2017001012",
+      "sex_code": "1",
+      "reason_code": "001",
+      "e_stat_status": 0,
+      "total_number": 1,
+      "raw_value": "57",
+      "unit": "万人",
+      "requested_at_jst": "2026-12-14T21:20:24.222+09:00",
+      "api_response_sha256": "9ad2164fee6b719d46ccdd8ac42d38c48651ae079c8ad632ebf142e20ac7e0bb"
+    },
+    {
+      "id": "control_2018Q2_female_childbirth",
+      "time_code": "2018000406",
+      "sex_code": "2",
+      "reason_code": "006",
+      "e_stat_status": 0,
+      "total_number": 1,
+      "raw_value": "39",
+      "unit": "万人",
+      "requested_at_jst": "2026-12-14T21:20:26.017+09:00",
+      "api_response_sha256": "d0714bae9a409dd82580339850af521e7cc291e5436b5d9faeacaada660cf918"
+    },
+    {
+      "id": "control_2023Q4_female_other_business",
+      "time_code": "2023001012",
+      "sex_code": "2",
+      "reason_code": "004",
+      "e_stat_status": 0,
+      "total_number": 1,
+      "raw_value": "3",
+      "unit": "万人",
+      "requested_at_jst": "2026-12-14T21:20:27.949+09:00",
+      "api_response_sha256": "e5034f23f1afbc5f2054a38db4c7e6a27f9dc6b281556fa45304ae1de67c4c18"
+    }
+  ],
+  "findings": {
+    "absent_queries": "3/3 no corresponding record in selected e-Stat table, not a zero-valued observation",
+    "positive_controls": "3/3 have exactly one reported value",
+    "meaning": "No basis to decide whether structural nonapplicability, disclosure, or other publication rule caused absent records.",
+    "benchmark_population_warning": "Official metadata expressly distinguishes originally published detailed database values from retrospectively revised benchmark-connected long series; do not join vintages without proof.",
+    "scope": "Only three coordinates in official table 0003024374, not all research requirements"
+  },
+  "provenance_caution": "JPSRE response SHA-256 is a request-response artifact hash and does not by itself prove official HTTP raw-byte original archiving or independent raw-file QA.",
+  "prior_evidence": [
+    "management/NEXT_ACTIONS_109.md C02-4",
+    "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json C02-4",
+    "R444-R447 pre-existing source/structural checks cited by management/NEXT_ACTIONS_109.md"
+  ],
+  "qa_v2_change": false,
+  "old_qa_change": false,
+  "formal_adoption_change": false,
+  "analysis_performed": false,
+  "original_file_downloaded": false,
+  "parallel_coordination": {
+    "excluded_items": [
+      "H01-2",
+      "H01-12",
+      "C02-15",
+      "P01-6",
+      "P01-7",
+      "X01-19"
+    ],
+    "shared_registry_modified": false,
+    "existing_originals_redownloaded": false
+  },
+  "next_step": "Ask official table notes or published documentation for meaning of missing cells; preserve source-vintage flags; validate any necessary source table outside already-verified rows before source-QA promotion. Retain C02-4 on HOLD."
+}

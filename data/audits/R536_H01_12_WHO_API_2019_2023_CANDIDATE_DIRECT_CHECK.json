@@ -1,0 +1,132 @@
+{
+  "audit_id": "R536",
+  "recorded_at_jst": "2026-12-14T00:26:07.392+09:00",
+  "executor": "ChatGPT (GitHub connected tool)",
+  "item": "H01-12",
+  "scope": "Japan; calendar years 2019-2023; 22 age codes including overlapping neonatal and under-one categories; 3 sex codes; 2 causes (All Causes,COVID-19). WHO API stored responses versus curated CSV.",
+  "source_api_paths": [
+    {
+      "year": 2019,
+      "path": "data/raw/research/issue21-health/H01-12-2019.json",
+      "git_blob": "ed4cf4c3c092bc01a2d1c272f8cdea08462c85b4"
+    },
+    {
+      "year": 2020,
+      "path": "data/raw/research/issue21-health/H01-12-2020.json",
+      "git_blob": "5b18834c194b6fcf2354b0c2d26d28d262a72273"
+    },
+    {
+      "year": 2021,
+      "path": "data/raw/research/issue21-health/H01-12-2021.json",
+      "git_blob": "f4e254834858169993f6bd723daab384bd80956e"
+    },
+    {
+      "year": 2022,
+      "path": "data/raw/research/issue21-health/H01-12-2022.json",
+      "git_blob": "84ff3e144efd6e587f8419cedf5118b9a266a07d"
+    },
+    {
+      "year": 2023,
+      "path": "data/raw/research/issue21-health/H01-12-2023.json",
+      "git_blob": "60f610cf52a01e5c692248c9f9bd8f52d2f88db3"
+    }
+  ],
+  "candidate": {
+    "path": "data/curated/H01_WHO_GHE_JPN_2019_2023_660.csv",
+    "git_blob": "abc4fb8b9c4fa453fdf7c094eac890d4805e2ec7"
+  },
+  "method": "Fetched current GitHub source JSON and curated CSV; parsed quoted CSV fields with escaped quotation marks; keyed by year, age code, sex, cause; compared numeric fields by parsed numeric equality (13 per row) and assessed internally within the stored WHO API. Key and rate tests are not independent checks against publisher XLSX.",
+  "results": {
+    "api_rows": 660,
+    "candidate_rows": 660,
+    "api_unique_keys": 660,
+    "candidate_unique_keys": 660,
+    "missing_or_extra_keys": 0,
+    "duplicate_keys": 0,
+    "numeric_fields_per_row": 13,
+    "numeric_cell_comparisons": 8580,
+    "numeric_mismatches": 0,
+    "api_daly_equals_yll_plus_yld_tests": 660,
+    "daly_arithmetic_mismatches_at_0_021_tolerance": 0,
+    "sex_total_tests": 880,
+    "sex_total_mismatches_at_0_021_tolerance": 0,
+    "rate_per_100k_tests": 1980,
+    "rate_mismatches_at_0_055_tolerance": 0,
+    "low_point_high_order_tests": 1980,
+    "interval_order_violations": 0
+  },
+  "covid_by_year": [
+    {
+      "year": 2019,
+      "daly": 346.63,
+      "yll": 0,
+      "yld": 346.63,
+      "nonzero_yld_rows_of_66": 63,
+      "nonzero_yll_rows_of_66": 0
+    },
+    {
+      "year": 2020,
+      "daly": 82721.29,
+      "yll": 55831.62,
+      "yld": 26889.67,
+      "nonzero_yld_rows_of_66": 66,
+      "nonzero_yll_rows_of_66": 52
+    },
+    {
+      "year": 2021,
+      "daly": 354216.32,
+      "yll": 302514.51,
+      "yld": 51701.81,
+      "nonzero_yld_rows_of_66": 66,
+      "nonzero_yll_rows_of_66": 59
+    },
+    {
+      "year": 2022,
+      "daly": 1124878.2,
+      "yll": 965223.37,
+      "yld": 159654.83,
+      "nonzero_yld_rows_of_66": 66,
+      "nonzero_yll_rows_of_66": 66
+    },
+    {
+      "year": 2023,
+      "daly": 754470.14,
+      "yll": 584583.35,
+      "yld": 169886.79,
+      "nonzero_yld_rows_of_66": 66,
+      "nonzero_yll_rows_of_66": 66
+    }
+  ],
+  "specific_2019_issue": {
+    "total_sex_total_age_yld": 346.63,
+    "total_sex_total_age_yll": 0,
+    "total_sex_total_age_daly": 346.63,
+    "male_total_age_yld": 181.75,
+    "female_total_age_yld": 164.88,
+    "api_value_is_also_in_curated_csv": true,
+    "interpretation": "UNRESOLVED; neither proof of 2019 observed Japanese COVID morbidity nor a transcription error. Do not replace with zero.",
+    "bounds_example": {
+      "yld_low": 180.94,
+      "yld_high": 583.64,
+      "daly_low": 109.62,
+      "daly_high": 583.64,
+      "comment": "DALY and YLD lower bounds need not be arithmetically identical even if YLL central estimate is zero; uncertainty construction has not been independently established."
+    }
+  },
+  "publisher_sources": [
+    "https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/global-health-estimates-leading-causes-of-dalys",
+    "https://www.who.int/data/global-health-estimates/"
+  ],
+  "release_vintage": "WHO GHE 2023 data released 2026; existing 15 publisher XLSX were preserved in prior acquisition and NOT re-downloaded",
+  "limitations": [
+    "Direct record-level check is curated CSV against stored WHO API response; not independent workbook source-cell comparison.",
+    "API country JPN was fixed in recorded source URL rather than selected as an explicit row field.",
+    "2019 COVID-19 YLD meaning, release age/cause mappings, the confidence/uncertainty level of interval columns, and equivalence to 2026 publisher XLSX remain unresolved.",
+    "Age codes overlap; do not sum all 22 age categories as mutually exclusive."
+  ],
+  "formal_qa_before": "HOLD",
+  "formal_qa_after": "HOLD",
+  "formal_adoption": "UNCHANGED",
+  "analysis": "NOT_RUN",
+  "next_action": "Use existing WHO 2019 YLD publisher XLSX to inspect Japan COVID row and workbook metadata/notes and compare matched age/sex coordinates; verify interval definition before resolving condition 2/3 and full-source QA. Reuse all originals; do not download the same 15 workbooks again."
+}

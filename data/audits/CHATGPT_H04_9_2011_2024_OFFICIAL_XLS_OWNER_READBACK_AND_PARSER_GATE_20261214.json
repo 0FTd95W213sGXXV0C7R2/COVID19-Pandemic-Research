@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "recorded_at_jst": "2026-12-14T22:26:00+09:00",
+  "item_id": "H04-9",
+  "title": "障害福祉サービス利用状況",
+  "workstream": "nonoverlap H04-9 official-original acquisition and XLS parser diagnostic",
+  "preflight": {
+    "source_qa_pass": 42,
+    "source_qa_hold": 67,
+    "total": 109,
+    "source": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+    "handoff": "management/HANDOFF.md",
+    "other_active_targets_excluded": [
+      "C01-12",
+      "H02-11",
+      "H01-2",
+      "H01-12",
+      "C02-4",
+      "C02-6",
+      "C02-15",
+      "A03-4",
+      "H03-7",
+      "C07-9",
+      "H05-6"
+    ]
+  },
+  "official_source": {
+    "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031747673&fileKind=0",
+    "format": "xls",
+    "filename": "hyo07.xls",
+    "bytes": 45056,
+    "original_sha256": "9e8cff790f753175d6a7a53718309f3e2ef8cfa6aaf80a428a2c7c40741394d1",
+    "provenance_sha256": "3dfab4884d65a300b7ed259e823660c2c0eb299389614e9af4c64e178c0e85c1",
+    "recovery_id": "191ed3d17a250b0ec05435c0b1c78b5c97996bae2151b8b33eb05996380dddb4",
+    "retrieved_at_jst": "2026-12-14T22:25:13.554+09:00",
+    "http_status": 200,
+    "structure": "OLE_BIFF_WORKBOOK",
+    "owner_archive_state": "COMPLETED",
+    "durable_readback": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+    "source_independently_authenticated": false,
+    "statistical_semantics_verified": false,
+    "publication_period_unverified": true
+  },
+  "parser_attempt": {
+    "at_jst": "2026-12-14T22:25:41.634+09:00",
+    "tool": "JPSRE v20 parse_official_excel",
+    "status": "PARSER_UNAVAILABLE",
+    "error_code": "PARSER_STARTUP_FAILED",
+    "stage": "PARSER_LAUNCH",
+    "execution_route": "LOCAL_LANDLOCK",
+    "dependency": "LAUNCHER_MISSING",
+    "retryable": false,
+    "alternative_route": null
+  },
+  "discovery": {
+    "api_stats_list_keyword": "障害福祉サービス 利用者数",
+    "api_matching_tables": 0,
+    "catalog_keyword": "障害福祉サービス 利用者",
+    "catalog_total_candidates": 35,
+    "catalog_preview_count": 10,
+    "search_complete": false,
+    "warning": "Broad catalog results include unrelated historical vintages; they have not been adopted as H04-9 sources."
+  },
+  "qa_decision": {
+    "S": "HOLD",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "legacy_qa": "HOLD",
+    "s_pass_change": 0
+  },
+  "limits": [
+    "原本の正確な表題・2011～2024年対象系列との整合は未確認。",
+    "旧XLS（BIFF）パーサー起動不能のため原値・座標・欠落・重複・注記の監査を実施していない。",
+    "所有者保存と来歴の読戻しは、出典資料の個々の数値の独立検証を意味しない。",
+    "サービス別延人数を個人単位の重複除去済み利用者数とみなさない。"
+  ],
+  "next_actions": [
+    "同一保存SHAから代替のxls読み取り経路が使用可能な場合のみ表題・対象期・座標を確認する。",
+    "別形式で同一表の公式版がある場合は先に該当関係を立証する。",
+    "原値照合と版確認後にのみ限定S-PASSを審査する。"
+  ]
+}

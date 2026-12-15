@@ -1,0 +1,87 @@
+{
+  "auditId": "RESEARCH-C07-9-ISSUE52-LAUNCHPHASE-20261214",
+  "recordedAtJST": "2026-12-14T18:09:18+09:00",
+  "researchItem": "C07-9",
+  "purpose": "Distinguish approved interpreter probe failure from child process spawn failure without weakening isolation",
+  "source": {
+    "jpsreDeploymentId": "dpl_39wr7hygda9xDezj6rXUostAvyui",
+    "jpsreCommitSha": "70a827d18b6e8451055a0b92e1a44d6da4b5299577236ed9734fdcd808c5034d",
+    "checkedAtJST": "2026-12-14T18:07:06.841+09:00",
+    "excelXlsRoute": "LOCAL_LANDLOCK",
+    "sourceOriginalSha256": "b423a16054ce4ae3a304f478a531819871b653dd1609218cc4fbf6fb6a551633",
+    "sourceOriginalBytes": 58368
+  },
+  "productionTest": {
+    "error": "PARSER_UNAVAILABLE",
+    "errorCode": "PARSER_STARTUP_FAILED",
+    "stage": "PARSER_LAUNCH",
+    "dependencyCategory": "LAUNCHER_MISSING",
+    "retryable": false,
+    "parsedArchiveCreated": false
+  },
+  "implementation": {
+    "repository": "0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+    "baseBranch": "codex/v20-storage-verified-20261214",
+    "baseCommit": "d6a9e428fb70efc9c12c1ee7ecda42ed0e2705df6f25939ec89bb445ff415508",
+    "branch": "fix/issue-52-launch-phase-diagnostics-20261214",
+    "pullRequest": 53,
+    "pullRequestURL": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/53",
+    "headCommit": "b31a6c10eee702e0e5edc28004caa64a18d8b4bf35acf12d746e069ad1cd1987",
+    "changedFiles": [
+      "lib/v20-files.mjs",
+      "lib/v20-owned-official-file.mjs",
+      "test/v20-xls-launch-phase.test.mjs"
+    ],
+    "change": "Add allowlisted launchPhase EXECUTABLE_PROBE or PROCESS_SPAWN on parser startup error and propagate only safe classifier to owner diagnostic",
+    "securityBoundariesModified": false,
+    "actualInterpreterProvisioningModified": false
+  },
+  "validation": {
+    "staticDiff": "3 files, 3 commits, no unrelated modifications",
+    "targetedTestsAdded": 4,
+    "targetedTestsExecuted": false,
+    "ci": {
+      "runId": 49250986607,
+      "url": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/49250986607",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobId": 151520693609,
+      "stepsReturned": null,
+      "logRetrieval": "404 BlobNotFound",
+      "rootCause": "UNKNOWN",
+      "codeFailureEstablished": false
+    },
+    "protectedPreviewExecuted": false,
+    "productionDeploymentExecuted": false,
+    "productionParsingRestored": false,
+    "staticSourceMock": {
+      "status": "PASS",
+      "cases": [
+        "all candidates ENOENT -> EXECUTABLE_PROBE and no spawn",
+        "accepted candidate then spawn ENOENT -> PROCESS_SPAWN and single spawn",
+        "all candidates EACCES -> EXECUTABLE_PROBE and no spawn",
+        "unapproved candidate -> fail-closed and no spawn",
+        "forged unsafe launchPhase omitted from published diagnostic"
+      ],
+      "failed": 0,
+      "method": "Executed exact restricted JavaScript function excerpts from both changed GitHub files with controlled mocks in V8 Code Mode; no real filesystem, node test runner, original content, subprocess or hardened isolation",
+      "sourceBlobSha256": [
+        "57a87561937ae97748534ad2ab4b56a3331ae3e3063d13131519a662cf42a06c",
+        "1dcb4eed0b46ef0e9ca71542ddb88155f532b7c1eb505869d64b6bf2735cf422"
+      ],
+      "checkedAtJST": "2026-12-14T18:10:02+09:00"
+    }
+  },
+  "quality": {
+    "formalResearchStatus": "HOLD",
+    "overallPassCount": 20,
+    "overallHoldCount": 89,
+    "unchanged": true
+  },
+  "next": [
+    "Obtain actionable CI logs or execute node --test test/v20-xls-launch-phase.test.mjs in eligible runner; do not call it PASS before execution",
+    "Protected preview with unchanged isolation and owner authentication",
+    "Run parse_official_excel once using existing owner original SHA without source redownload and record allowlisted launchPhase",
+    "Only after actual parser recovery reparse, persist worksheet cells, independently read back, and separately validate statistical meaning"
+  ]
+}

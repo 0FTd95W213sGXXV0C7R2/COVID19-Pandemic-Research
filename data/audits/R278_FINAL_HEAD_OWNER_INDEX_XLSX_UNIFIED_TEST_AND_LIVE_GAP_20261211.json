@@ -1,0 +1,216 @@
+{
+  "id": "R278",
+  "recordedAtJST": "2026-12-11T15:45:51.784+09:00",
+  "recorder": "research_chat",
+  "purpose": "Close R277 same-head regression acceptance gate and independently examine stored C02 original owner-index visibility",
+  "sources": {
+    "researchRepo": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+    "branch": "research/acquisition-qa-r142",
+    "researchHeadBefore": "62e05257b2c5bc8deefa3ae096e6b73ce54d2b4f",
+    "engineRepo": "0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+    "engineBranch": "research/r275-owner-index-v2-overflow-20261211",
+    "engineHead": "8c843032e7e19ce23ecdda8a77f41ffd080f8c26867a246a99ca81b1dcc6f4c9",
+    "enginePR": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/43",
+    "priorAudit": "data/audits/R277_OWNER_INDEX_ROLLBACK_SHARD_GAP_AND_LEGACY_TESTS_20261211.json"
+  },
+  "controlledTest": {
+    "execution": "Vercel ephemeral isolated Sandbox with Node.js 22.16.0 invoked through npm exec --yes --package=node@22.16.0 -- node, installed locked dependencies using npm ci --ignore-scripts --no-audit --no-fund",
+    "project": "jpsre-v20-chatgpt",
+    "session": "sbx_ispqMtrETn70XydF4Tfb0g4P8JzR",
+    "sandboxName": "r278-node22-unified-20261211",
+    "region": "hnd1",
+    "network": "Only registry.npmjs.org outbound",
+    "ephemeral": true,
+    "persistent": false,
+    "stopped": true,
+    "stopReason": "requested",
+    "executionHead": "8c843032e7e19ce23ecdda8a77f41ffd080f8c26867a246a99ca81b1dcc6f4c9",
+    "allTestSourcesFetchedFromThatCommit": true,
+    "sourceFilesMaterializedOnlyInSandbox": true,
+    "productionCodeDeployed": false,
+    "indexedTestFiles": [
+      "test/v20-owner-original-index.test.mjs",
+      "test/v20-owner-index-overflow-r275.test.mjs",
+      "test/v20-owner-job-adapter.test.mjs",
+      "test/v20-owner-provenance-readback.test.mjs",
+      "test/v20-owner-scope.test.mjs"
+    ],
+    "additionalRelatedTests": [
+      "test/v20-owner-archive.test.mjs",
+      "test/v20-node-xlsx.test.mjs"
+    ],
+    "commands": [
+      {
+        "id": "cmd_87416ec695ef4fe29f8d01adeb5c",
+        "tests": 25,
+        "pass": 24,
+        "fail": 1,
+        "exitCode": 1,
+        "result": "TEST_FIXTURE_SETUP_FAILURE",
+        "diagnosis": "Sandbox lacked git-tracked transitive source file lib/v20-csv-strict-legacy.mjs, causing module load ERR_MODULE_NOT_FOUND; not a candidate source-code assertion failure",
+        "resolution": "Fetched the exact missing file from the same HEAD."
+      },
+      {
+        "id": "cmd_6ff649dec46843eeb22f8310df77",
+        "tests": 26,
+        "pass": 26,
+        "fail": 0,
+        "exitCode": 0,
+        "result": "R277_GATE_CLOSED_5_FILES"
+      },
+      {
+        "id": "cmd_31756fc985df4cd98cb3259fa3dc",
+        "tests": 36,
+        "pass": 35,
+        "fail": 1,
+        "exitCode": 1,
+        "result": "TEST_FIXTURE_SETUP_FAILURE",
+        "diagnosis": "The Node XLSX parity test called python3 scripts/parse_official_v20.py but sandbox did not yet have that git-tracked source",
+        "resolution": "Fetched scripts/parse_official_v20.py plus extract_tabular_source.py, inspect_catalog_zip.py, pdf_ocr_v20.py and extract_legacy_xls.py from the same HEAD."
+      },
+      {
+        "id": "cmd_d21cb8b54cec45c882c9161469d9",
+        "tests": 36,
+        "pass": 36,
+        "fail": 0,
+        "exitCode": 0,
+        "durationMs": 10190.925377,
+        "result": "PASS_UNIFIED_7_FILES"
+      }
+    ],
+    "latest": {
+      "nodeVersion": "22.16.0",
+      "testCount": 36,
+      "passed": 36,
+      "failed": 0,
+      "exitCode": 0,
+      "durationMs": 10190.925377,
+      "sourceCommitIdentical": true,
+      "scope": "7 related owner index, archive, provenance and Node XLSX test files; NOT all 116 .test.mjs files in the repo",
+      "confidentClaims": [
+        "Previously pending five-file same-head test passed 26/26.",
+        "Expanded seven-file same-head test passed 36/36.",
+        "Rollback warning and fail-closed shard cases were included through the committed R277 overflow test."
+      ],
+      "excludedClaims": [
+        "Entire repository test suite passed",
+        "GitHub Actions passed",
+        "Live JPSRE index registration has been repaired",
+        "JPSRE v20 Excel parser fix has been deployed",
+        "Real source statistical meaning has been verified"
+      ]
+    },
+    "githubActions": {
+      "latestObservedRun": 48728966972,
+      "head": "8c843032e7e19ce23ecdda8a77f41ffd080f8c26867a246a99ca81b1dcc6f4c9",
+      "conclusion": "failure",
+      "evidenceFromR277": "runner_id=0 and steps=0",
+      "workflowRootCause": "UNKNOWN",
+      "sameAsSandbox": false
+    }
+  },
+  "liveOwnerIndexFinding": {
+    "checkedAtJST": "2026-12-11T15:45:51.784+09:00",
+    "liveDeployment": "dpl_5UU7vNYtShwBez5gwR4dsQebMtXZ",
+    "liveQualityState": "HOLD",
+    "indexScope": "REGISTERED_OWNER_ORIGINALS_ONLY",
+    "registeredEntriesScanned": 109,
+    "bothIndexed": 0,
+    "originals": [
+      {
+        "file": "lt01-a20.xlsx",
+        "originalSha256": "cd6897eab770ed535baee1edbf8559b1690ac4fb1145f40f053f7c7cf53a318a",
+        "provenanceSha256": "65fa6536bdb632d6dfa0fa32cc08c02b72f6b6e61046305c8b6b23f3893a2851",
+        "originalBytes": 307065,
+        "officialUrl": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031831359&fileKind=0",
+        "ownerVerification": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+        "ownerVerificationQuality": "HOLD",
+        "indexSearch": {
+          "tool": "JPSRE_v20.search_saved_files",
+          "offsets": [
+            0,
+            32,
+            64,
+            96
+          ],
+          "scannedCounts": [
+            32,
+            32,
+            32,
+            13
+          ],
+          "indexedEntriesExamined": 109,
+          "matchedItems": 0,
+          "lastNextOffset": null,
+          "indexedScanComplete": true,
+          "scope": "REGISTERED_OWNER_ORIGINALS_ONLY"
+        },
+        "indexVsOriginalFinding": "SAVED_AND_PROVENANCE_VERIFIED_BUT_NOT_PRESENT_IN_REGISTERED_OWNER_INDEX",
+        "limitations": [
+          "An absent owner-index entry does not mean loss of saved file bytes.",
+          "The 64KB V1 threshold is an unproven candidate for the actual registration failure; no V1 object byte count supplied.",
+          "No new network download or source semantic QA was performed."
+        ]
+      },
+      {
+        "file": "lt01-a40.xlsx",
+        "originalSha256": "713e80b17e4ec612261c9bad91003eced6e960007ef90fd99a47c92e12afdd03",
+        "provenanceSha256": "0420c060a1f7510cd18fd3b79f7ea448f59b93338e448729328f26ed32d0f3bb",
+        "originalBytes": 58924,
+        "officialUrl": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032061153&fileKind=0",
+        "ownerVerification": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+        "ownerVerificationQuality": "HOLD",
+        "indexSearch": {
+          "tool": "JPSRE_v20.search_saved_files",
+          "offsets": [
+            0,
+            32,
+            64,
+            96
+          ],
+          "scannedCounts": [
+            32,
+            32,
+            32,
+            13
+          ],
+          "indexedEntriesExamined": 109,
+          "matchedItems": 0,
+          "lastNextOffset": null,
+          "indexedScanComplete": true,
+          "scope": "REGISTERED_OWNER_ORIGINALS_ONLY"
+        },
+        "indexVsOriginalFinding": "SAVED_AND_PROVENANCE_VERIFIED_BUT_NOT_PRESENT_IN_REGISTERED_OWNER_INDEX",
+        "limitations": [
+          "An absent owner-index entry does not mean loss of saved file bytes.",
+          "The 64KB V1 threshold is an unproven candidate for the actual registration failure; no V1 object byte count supplied.",
+          "No new network download or source semantic QA was performed."
+        ]
+      }
+    ],
+    "interpretation": "Two previously saved, owner SHA/provenance-verified official XLSX originals do not appear in the complete registered-owner index search; this independently demonstrates a visibility/recovery gap distinct from source-byte loss. It does not identify exact registration failure cause.",
+    "caution": "The indexed collection does not promise complete coverage of all saved originals, and zero filtered matches is not evidence of a failed download."
+  },
+  "riskAndNext": [
+    "Confirm why actual owner-index registration omitted a20 and a40 with read-only owner acquisition recovery diagnostics. The V1 size / failure code requires direct evidence before stating root cause.",
+    "Run integration against real durable adapter with a control owner, including V1/V2 mixed rollout, rollback and partial shard failure safety; never modify live user data for a test.",
+    "GitHub Actions runner_id=0 failure persists; isolate platform/provisioning and do not claim green CI.",
+    "PR #43 remains draft, unmerged. No production deploy until release-level gates (security, immutable V1 archive, live owner index, Landlock and rollback) pass.",
+    "Research 109 original tracked items remain provisionally HOLD; do not add 52,088 XLSX raw-cell counts to study record totals."
+  ],
+  "researchMetrics": {
+    "items": 109,
+    "provisionalRecords": 51243,
+    "numeric": 48622,
+    "literalMarkers": 2621,
+    "itemQAPass": 15,
+    "itemQAHold": 94,
+    "formallyAdopted": 0,
+    "statisticalAnalysis": "STOPPED",
+    "newOfficialDownloads": 0,
+    "newResearchNumericValues": 0,
+    "productionDeployments": 0,
+    "sourceOriginalMutation": false
+  },
+  "status": "SAME_HEAD_SCOPED_REGRESSION_ACCEPTANCE_PASS_INDEX_VISIBLE_GAP_PERSISTS"
+}

@@ -1,0 +1,78 @@
+{
+  "recordedAtJST": "2026-12-10 00:12:19 JST",
+  "phase": "stability_and_quality_assurance",
+  "production": {
+    "id": "dpl_5UU7vNYtShwBez5gwR4dsQebMtXZ",
+    "state": "READY",
+    "changed": false
+  },
+  "candidate": {
+    "c": "966204c047d271a0ed02b0e6dd200d4dc4df92f938ba9c1d0da351d17edcd275",
+    "tree": "0d84066d3d16d3e29bfb1cf15aef2bc6a81233eeea13ae42c334196b322ac220",
+    "changed": [
+      {
+        "path": "api/mcp-v20.mjs",
+        "sha": "de38e3456aa0c2cec90ba9f53088ccee19ede5ce5d833553dc1ddf7aa67a38b7"
+      },
+      {
+        "path": "lib/v20-stat-worker.mjs",
+        "sha": "e2830c211532a7a967d1b881125146b893343811e3dfbcb08df25f7abd67012b"
+      },
+      {
+        "path": "test/v20-stat-oauth.test.mjs",
+        "sha": "9dbf45ab5b78a389e32491c19c679d710b607e2da50a3b37f664a2c741f16afc"
+      }
+    ],
+    "base": "8b1d93c024de3d7f15932d5c4bbb7d2e8a4c1c11ca4baabdf1c93622a72646ac"
+  },
+  "sourceChecks": {
+    "productionRuntimeInputCount": 125,
+    "candidateRuntimeChanged": [
+      "api/mcp-v20.mjs",
+      "lib/v20-stat-worker.mjs"
+    ],
+    "matchingUnchangedRuntimeFiles": 123
+  },
+  "rawReadback": {
+    "option": "raw_base64",
+    "defaultOff": true,
+    "requiresVerifiedOwnerAndCompleteJob": true,
+    "verifyExistingReceiptAndOriginalShaAtRead": true,
+    "maxChunkBytes": 16384,
+    "maxSourcePageBytes": 65536,
+    "maxContiguousChunks": 4,
+    "credentialEchoDenied": true,
+    "untrustedSourceContent": true,
+    "localIndependentRecomputedSha256": true,
+    "liveDirectRecomputedSha256": false,
+    "callerSuppliesArchiveReceiptOrHash": false,
+    "serverRequiresVerifiedArchiveReceiptAndOriginalHash": true
+  },
+  "regressions": {
+    "total": 43,
+    "pass": 43,
+    "fail": 0,
+    "originalFixture": {
+      "pages": 635,
+      "rows": 63460,
+      "interruptedResumes": 7,
+      "smallCheckpointEncodedBytes": 57096,
+      "fixtureOnly": true
+    },
+    "outputExcerpt": "✔ raw export refuses a configured credential value even if JSON escaping hides it in storage bytes (8.034534ms)\n✔ disk and persistent collectors refuse same-count pages published under different update dates (110.98632ms)\n✔ previously saved mixed edition fails even when count and hashes are valid (15.712948ms)\n✔ absent update date does not create a fake version mismatch (16.685067ms)\n✔ a single slice cannot commit a changed second page either (9.800092ms)\n✔ exact-code validation rejects an old checkpoint without fetching or changing it (10.630036ms)\n✔ submission does not fetch, repeated equivalent submission returns the same owner job, and separate slices resume (43.486919ms)\n✔ zero-match result is not COMPLETE and is supported by verified raw evidence (3.380689ms)\n✔ an active lease blocks duplicate fetch and an expired worker cannot overwrite reclaimed progress (12.286449ms)\n✔ completed published pages preserve source notation and never refetch (5.029601ms)\n✔ archive page read verifies the stored order and selected raw digest (7.382708ms)\n✔ long source rows obey byte cap without skipping a matched row (7.197529ms)\n✔ a matching table and row total cannot pass if a later page contains an out-of-scope code (5.924293ms)\n✔ a missing exact axis fails closed; range expressions are not claimed as checked exact codes (7.211069ms)\n✔ comma-separated explicit scope accepts both codes without dropping leading zero semantics (8.428278ms)\n✔ coverage keeps unobserved requested codes distinct from upstream page completion (7.408246ms)\n✔ empty scope and search ranges are reported without implying cross-tab coverage (1.686639ms)\n✔ official e-Stat status 300 is not zero matching rows and does not schedule further reads (2.525817ms)\n✔ upstream HTTP 429 is distinguishable from missing data and preserves restart (3.782237ms)\n✔ a later worker resumes with a reduced limit only after a successful checkpoint (12.061459ms)\n✔ oversize probes that are followed by a bad page do not establish a resume limit (7.448548ms)\n✔ annotations do not turn a repeated e-Stat coordinate into a second observation (3.585308ms)\n✔ a lone value without any coordinate cannot pass on matching row counts alone (2.193205ms)\n✔ a later out-of-range ten-digit time code blocks completion even when total and cursor match (6.121131ms)\nℹ tests 43\nℹ suites 0\nℹ pass 43\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 12687.139404\n"
+  },
+  "usage": {
+    "noDeploymentCalls": true,
+    "noLiveUpstreamAcquisitionCalls": true,
+    "productionMonthlyQuotaVerified": false,
+    "observabilityConfigurationCheck": {
+      "isError": true,
+      "error": "not_found",
+      "resultKeys": [],
+      "notQuotaMeter": true
+    },
+    "existingScheduledLimit": "one new job, two resumes per wake; halt on quota/429/failure",
+    "pending": "verify read-only monthly usage before scale increases"
+  },
+  "formalAdoption": "HOLD"
+}

@@ -1,0 +1,203 @@
+{
+  "schema": "research.audit.h01_3.model_scope.v1",
+  "item_id": "H01-3",
+  "recorded_at_jst": "2026-12-15T09:59:31.576+09:00",
+  "reviewer": "ChatGPT",
+  "purpose": "Resolve scope of two published excess-mortality estimates, independently verify arithmetic and prevent model/vintage/window mixing. No new statistical model or excess death computation.",
+  "research_standards": [
+    "management/POLICY.md",
+    "management/QA_STANDARD_20261214.md"
+  ],
+  "sources": {
+    "onozuka": {
+      "doi": "10.1093/ije/dyab216",
+      "publisher_original_html": "https://academic.oup.com/ije/article/51/1/75/6413683",
+      "publisher_browser_date": "2021-10-28 online; 2022-02-18 issue",
+      "pubmed": "https://pubmed.ncbi.nlm.nih.gov/34718594/",
+      "pmc": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8856001/",
+      "source_coordinates": [
+        "publisher main text Methods: Data, Statistical analysis",
+        "publisher Table 1: total, sex and age"
+      ],
+      "original_bytes_archived_and_sha_verified": false,
+      "primary_publisher_text_checked": true,
+      "article_supplement_original_acquired": false
+    },
+    "devanathan": {
+      "doi": "10.1136/bmjph-2024-002357",
+      "publisher_original_html": "https://bmjpublichealth.bmj.com/content/3/1/e002357",
+      "pubmed": "https://pubmed.ncbi.nlm.nih.gov/40196438/",
+      "pmc": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11973774/",
+      "published": "2025-04-05",
+      "source_coordinates": [
+        "publisher article methods and Table 1",
+        "PubMed abstract"
+      ],
+      "original_bytes_archived_and_sha_verified": false,
+      "primary_publisher_text_checked": true,
+      "article_supplement_original_acquired": false
+    },
+    "prior_model_transcription": "data/metadata/h01/h01_original_excess_mortality_papers_model_estimate_6_periods_20261203.csv",
+    "prior_verified_observed_death_original": "data/audits/CHATGPT_H01_3_OFFICIAL_2024_TABLE5_4_96_MONTHLY_ORIGINAL_SOURCE_QA_20261215.json"
+  },
+  "published_estimate_gate": {
+    "onozuka": {
+      "study_population": "Japan 47 prefectures, all-cause death registrations; sex / age stratification",
+      "baseline": "2015-2019 history (2015-2020 daily observations)",
+      "outbreak_model_start": "2020-01-14",
+      "table_1_observed_analysis_start": "2020-02-13",
+      "table_1_end": "2020-12-31",
+      "notes": "Publisher Methods spline begins Jan14, while Table 1 count and overall estimate report Feb13-Dec31. Do not conflate model RR start with reported count window.",
+      "model": "quasi-Poisson + distributed lag nonlinear temperature/influenza + seasonality/day of week/autocorrelation; prefecture-specific random-effects meta-analysis; group-specific models",
+      "data_vintage": "2015-2019 complete daily; 2020 early-release deaths; not 2024 final revised observed-deaths CSV",
+      "national": {
+        "observed": 1190409,
+        "excess": -20982,
+        "eci_lower": -38367,
+        "eci_upper": -5472,
+        "percentage": -1.7
+      },
+      "sex": {
+        "observed_male": 612370,
+        "observed_female": 578039,
+        "excess_male": -8021,
+        "excess_female": -14561,
+        "observed_sum": 1190409,
+        "excess_sum": -22582,
+        "excess_sum_minus_national": -1600
+      },
+      "age": {
+        "observed": [
+          73688,
+          98152,
+          248471,
+          426982,
+          343116
+        ],
+        "excess": [
+          2213,
+          -4662,
+          4153,
+          -11995,
+          -13604
+        ],
+        "observed_sum": 1190409,
+        "excess_sum": -23895,
+        "excess_sum_minus_national": -2913
+      }
+    },
+    "devanathan": {
+      "study_population": "Japan, 47 prefectures, all-cause mortality",
+      "pre_pandemic_baseline": "2015-01-01 through 2019-12-31",
+      "full_analysis_start": "2020-01-14",
+      "full_analysis_end": "2023-12-31",
+      "pandemic_emergency_end": "2023-05-07",
+      "post_emergency_start": "2023-05-08",
+      "post_emergency_end": "2023-12-31",
+      "model": "two-stage interrupted time-series, temperature/influenza/seasonality/long term trends, prefecture-level pooled; distinct from 2022 model",
+      "observed_total": 5927372,
+      "total_excess": 219516,
+      "eCI_lower": 138142,
+      "eCI_upper": 301590,
+      "yearly_excess": [
+        -22045,
+        31791,
+        119060,
+        90710
+      ],
+      "yearly_excess_sum": 219516,
+      "check_yearly_sum_equals_total": true
+    }
+  },
+  "validation_checks": [
+    {
+      "id": "ono_observed_sex_vs_total",
+      "result": true,
+      "difference": 0
+    },
+    {
+      "id": "ono_observed_age_vs_total",
+      "result": true,
+      "difference": 0
+    },
+    {
+      "id": "ono_estimated_excess_sex_is_not_additive",
+      "result": true,
+      "difference": -1600,
+      "warning": "Not proof of transcription error; separately fitted/multilevel pooled/stratified models may not be strictly additive. Mechanism behind exact difference not independently verified."
+    },
+    {
+      "id": "ono_estimated_excess_age_is_not_additive",
+      "result": true,
+      "difference": -2913,
+      "warning": "No inferred combined population estimate."
+    },
+    {
+      "id": "dev_yearly_excess_sum_equals_total",
+      "result": true,
+      "difference": 0
+    },
+    {
+      "id": "same_2020_study_windows",
+      "result": false,
+      "warning": "Onozuka Feb13-Dec31 vs Devanathan Jan14-Dec31; model baseline and vintages differ."
+    },
+    {
+      "id": "official_observed_death_original_can_directly_replace_paper_observed",
+      "result": false,
+      "warning": "Official e-Stat 2024 final vintage and full calendar monthly counts differ from daily 2020 early-release vintage and restricted study periods."
+    }
+  ],
+  "interpretation": {
+    "model_source_quality": "PUBLISED_TABLE_NUMERIC_COORDINATES_CHECKED_BUT_SOURCE_BINARY_UNVERIFIED",
+    "observed_deaths_source": "2024_final_monthly_original_96_cells_source_QA_PASS_as_prior",
+    "do_not_sum_subgroup_excess": true,
+    "do_not_add_study_estimates": true,
+    "do_not_replace_daily_model_inputs_with_2024_monthly": true,
+    "do_not_infer_policy_causality": true,
+    "unknowns": [
+      "whether published differences in sex/age sums are purely modeling nonadditivity or affected by model postprocessing",
+      "exact daily model inputs and 2020 release vintage",
+      "supplementary regression parameter/covariance and eCI simulation samples",
+      "same-model weekly/monthly and regional excess estimates",
+      "full publisher PDF/HTML binary hashes and supplementary files"
+    ]
+  },
+  "jpsre_check": {
+    "at_jst": "2026-12-15T09:59:31.576+09:00",
+    "deployment": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "previously_saved_original_sha256": "f05e4b8f7780e77fd085de0ebdd8cd1bd3029638caf8560fad31a33aded09394",
+    "original_and_provenance_readback_verified": true,
+    "new_downloads": 0
+  },
+  "scholar_check": {
+    "service": "Sider Scholar",
+    "account": "Sider Scholar",
+    "openalex_devanathan_work_id": "https://openalex.org/W4409183483",
+    "onozuka_pubmed_article_returned": true,
+    "query_timestamp_jst": "2026-12-15T09:59:31.576+09:00",
+    "remarks": "One direct OpenAlex DOI lookup for Onozuka failed internally, so PubMed DOI work-info used; not deemed a paper-not-found event."
+  },
+  "outcome": {
+    "item_qa_v2": {
+      "S": "HOLD",
+      "C": "PARTIAL_ACQUISITION",
+      "I": "NOT_ASSESSED",
+      "A": "NOT_AUTHORIZED"
+    },
+    "bounded_observed_death_source_S": "PASS",
+    "new_item_pass": 0,
+    "new_model_analysis": 0,
+    "new_binaries_downloaded": 0,
+    "formal_register_unchanged": true,
+    "full_109_source_pass_at_start": 92,
+    "full_109_source_hold_at_start": 17
+  },
+  "next_steps": [
+    "Acquire official publisher final text/supplements via permitted original bytes and owner SHA + GitHub independent readback only when the relevant model inputs are needed. Do not equate HTML text examination to S-PASS.",
+    "Fix exact daily input vintage and 2020 calendar window per paper; derive no interpolation from 2024 monthly official raw.",
+    "Read Onozuka supplementary age-sex and prefecture definitions / model random-effects pooling description, investigate nonadditivity and preserve separate estimates.",
+    "Seek one consistently defined monthly/weekly model-expected-plus-observed death series for the intended analysis; do not merge published estimates across two models.",
+    "No research calculation, causal effect inference, or writing started."
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "audit_id": "JPSRE_QA_V2_P01_SIX_POLICY_ITEMS_EVIDENCE_GATE_20261214",
+  "recorded_at_jst": "2026-12-14T19:01:44.344+09:00",
+  "scope": "P01-6,7,10,20,22,23 2020-2022 national/local policy event evidence",
+  "rule": "management/QA_STANDARD_20261214.md",
+  "items": [
+    {
+      "id": "P01-6",
+      "title": "緊急事態宣言の発出・適用・解除",
+      "source_qa": "HOLD",
+      "coverage_qa": "HOLD_UNVERIFIED",
+      "legacy_qa": "HOLD",
+      "observed_scope": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+      "verified_existing_evidence": "2021 national prefectural priority/emergency interval events: 177/177 distinct records previously checked in DOT audit; do not double-count local snapshots",
+      "source_gate_evidence": [
+        "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_RESULT.json",
+        "data/audits/DOT-AUD-20261212-53_P01_APRIL12_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-57_P01_EHIME_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-62_P01_MAY12_TRANSITIONS_RESULT.json"
+      ],
+      "S_gates": {
+        "official_links": "Examples and official citations present in existing Dot reports; immutable original byte hashes/readback for all official documents not proven in this current review",
+        "original_byte_sha_readback": "NOT_VERIFIED_ALL_RELEVANT_ORIGINALS",
+        "independent_value_check": "177/177 previous comparisons claimed by Dot; source timestamp/location and exact published version still require S-verification",
+        "complete_named_source_scope": "National prefecture interval panel clearly bounded 2021; municipal implementation/decision-time details are not covered",
+        "source_decision": "Keep S HOLD until exact fixed publisher originals and full bounded value frame meet standards"
+      },
+      "C_gap": "官報時刻・自治体内実施条件・行政上の発表の定義は境界資料と別。国指定の両端の確認を実施曝露へ拡張しない。"
+    },
+    {
+      "id": "P01-7",
+      "title": "まん延防止等重点措置の発出・適用・解除",
+      "source_qa": "HOLD",
+      "coverage_qa": "HOLD_UNVERIFIED",
+      "legacy_qa": "HOLD",
+      "observed_scope": "対応データあり・取得済み範囲確定（都道府県指定区間；発出決定日等の完全性は未確定）",
+      "verified_existing_evidence": "2021 national prefectural priority/emergency interval events: 177/177 distinct records previously checked in DOT audit; do not double-count local snapshots",
+      "source_gate_evidence": [
+        "data/audits/DOT-AUD-20261212-46_P01_PRIORITY_FINAL_RESULT.json",
+        "data/audits/DOT-AUD-20261212-53_P01_APRIL12_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-57_P01_EHIME_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-62_P01_MAY12_TRANSITIONS_RESULT.json"
+      ],
+      "S_gates": {
+        "official_links": "Examples and official citations present in existing Dot reports; immutable original byte hashes/readback for all official documents not proven in this current review",
+        "original_byte_sha_readback": "NOT_VERIFIED_ALL_RELEVANT_ORIGINALS",
+        "independent_value_check": "177/177 previous comparisons claimed by Dot; source timestamp/location and exact published version still require S-verification",
+        "complete_named_source_scope": "National prefecture interval panel clearly bounded 2021; municipal implementation/decision-time details are not covered",
+        "source_decision": "Keep S HOLD until exact fixed publisher originals and full bounded value frame meet standards"
+      },
+      "C_gap": "県内市町村、業種、適用時間の地方要請はDot継続。開始・終了の同一177区間を二重加算しない。"
+    },
+    {
+      "id": "P01-10",
+      "title": "営業時間短縮要請",
+      "source_qa": "HOLD",
+      "coverage_qa": "PARTIAL_ACQUISITION",
+      "legacy_qa": "HOLD",
+      "observed_scope": "部分取得（東京都公式資料）",
+      "verified_existing_evidence": "Selected 2021 local government time/hour/area/authority/exception snapshots and transitions only; selected rows directly reviewed, no all-prefecture all-period frame",
+      "source_gate_evidence": [
+        "data/audits/DOT-AUD-20261212-51_P01_INITIAL_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-53_P01_APRIL12_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-57_P01_EHIME_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-62_P01_MAY12_TRANSITIONS_RESULT.json"
+      ],
+      "S_gates": {
+        "official_links": "Examples and official citations present in existing Dot reports; immutable original byte hashes/readback for all official documents not proven in this current review",
+        "original_byte_sha_readback": "NOT_VERIFIED_ALL_RELEVANT_ORIGINALS",
+        "independent_value_check": "Selected municipal scope snapshots direct source compared, not full published coordinates",
+        "complete_named_source_scope": "Local policy requests partial published periods/geographies; published full panel not established",
+        "source_decision": "Keep S HOLD until exact fixed publisher originals and full bounded value frame meet standards"
+      },
+      "C_gap": "対象自治体・業種・適用時刻・例外・法的根拠の全期間接続を要確認。指定区域を実曝露・遵守の代理にしない。"
+    },
+    {
+      "id": "P01-20",
+      "title": "政策対象地域及び対象人口",
+      "source_qa": "HOLD",
+      "coverage_qa": "PARTIAL_ACQUISITION",
+      "legacy_qa": "HOLD",
+      "observed_scope": "部分取得（指標範囲限定）",
+      "verified_existing_evidence": "Selected 2021 local government time/hour/area/authority/exception snapshots and transitions only; selected rows directly reviewed, no all-prefecture all-period frame",
+      "source_gate_evidence": [
+        "data/audits/DOT-AUD-20261212-51_P01_INITIAL_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-53_P01_APRIL12_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-57_P01_EHIME_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-62_P01_MAY12_TRANSITIONS_RESULT.json"
+      ],
+      "S_gates": {
+        "official_links": "Examples and official citations present in existing Dot reports; immutable original byte hashes/readback for all official documents not proven in this current review",
+        "original_byte_sha_readback": "NOT_VERIFIED_ALL_RELEVANT_ORIGINALS",
+        "independent_value_check": "Selected municipal scope snapshots direct source compared, not full published coordinates",
+        "complete_named_source_scope": "Local policy requests partial published periods/geographies; published full panel not established",
+        "source_decision": "Keep S HOLD until exact fixed publisher originals and full bounded value frame meet standards"
+      },
+      "C_gap": "対象自治体・業種・適用時刻・例外・法的根拠の全期間接続を要確認。指定区域を実曝露・遵守の代理にしない。"
+    },
+    {
+      "id": "P01-22",
+      "title": "政策の法的拘束力",
+      "source_qa": "HOLD",
+      "coverage_qa": "PARTIAL_ACQUISITION",
+      "legacy_qa": "HOLD",
+      "observed_scope": "部分取得（東京都公式資料）",
+      "verified_existing_evidence": "Selected 2021 local government time/hour/area/authority/exception snapshots and transitions only; selected rows directly reviewed, no all-prefecture all-period frame",
+      "source_gate_evidence": [
+        "data/audits/DOT-AUD-20261212-51_P01_INITIAL_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-53_P01_APRIL12_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-57_P01_EHIME_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-62_P01_MAY12_TRANSITIONS_RESULT.json"
+      ],
+      "S_gates": {
+        "official_links": "Examples and official citations present in existing Dot reports; immutable original byte hashes/readback for all official documents not proven in this current review",
+        "original_byte_sha_readback": "NOT_VERIFIED_ALL_RELEVANT_ORIGINALS",
+        "independent_value_check": "Selected municipal scope snapshots direct source compared, not full published coordinates",
+        "complete_named_source_scope": "Local policy requests partial published periods/geographies; published full panel not established",
+        "source_decision": "Keep S HOLD until exact fixed publisher originals and full bounded value frame meet standards"
+      },
+      "C_gap": "対象自治体・業種・適用時刻・例外・法的根拠の全期間接続を要確認。指定区域を実曝露・遵守の代理にしない。"
+    },
+    {
+      "id": "P01-23",
+      "title": "政策の例外規定",
+      "source_qa": "HOLD",
+      "coverage_qa": "PARTIAL_ACQUISITION",
+      "legacy_qa": "HOLD",
+      "observed_scope": "部分取得（東京都公式資料）",
+      "verified_existing_evidence": "Selected 2021 local government time/hour/area/authority/exception snapshots and transitions only; selected rows directly reviewed, no all-prefecture all-period frame",
+      "source_gate_evidence": [
+        "data/audits/DOT-AUD-20261212-51_P01_INITIAL_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-53_P01_APRIL12_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-57_P01_EHIME_LOCAL_SCOPE_RESULT.json",
+        "data/audits/DOT-AUD-20261212-62_P01_MAY12_TRANSITIONS_RESULT.json"
+      ],
+      "S_gates": {
+        "official_links": "Examples and official citations present in existing Dot reports; immutable original byte hashes/readback for all official documents not proven in this current review",
+        "original_byte_sha_readback": "NOT_VERIFIED_ALL_RELEVANT_ORIGINALS",
+        "independent_value_check": "Selected municipal scope snapshots direct source compared, not full published coordinates",
+        "complete_named_source_scope": "Local policy requests partial published periods/geographies; published full panel not established",
+        "source_decision": "Keep S HOLD until exact fixed publisher originals and full bounded value frame meet standards"
+      },
+      "C_gap": "対象自治体・業種・適用時刻・例外・法的根拠の全期間接続を要確認。指定区域を実曝露・遵守の代理にしない。"
+    }
+  ],
+  "shared_evidence": {
+    "national_event_registered": 177,
+    "national_event_unique_verified": 177,
+    "national_event_last_batch_matches": 20,
+    "national_event_last_batch_mismatches": 0,
+    "local_source_counts": {
+      "initial_by_2021_04_05": 3,
+      "april_12": 3,
+      "total_unique_by_last": {
+        "localTransition": 16,
+        "localInitial": 15,
+        "nationalStart": 177,
+        "nationalEnd": 177
+      }
+    },
+    "local_important_exception": "Ehime audit reported official original bytes independent SHA NOT performed; national 177 intervals cannot be used as proof of all municipal operational requests",
+    "source_file": "data/processed/P01_POLICY_EVENT_EVIDENCE_INTEGRATED_V7_20261208.csv",
+    "git_blob_sha": "2af3c9b2250d423529b4892d55686466c88dcd8a"
+  },
+  "limitations": [
+    "This audit reviews existing Dot evidence and does not independently re-download 177 source documents or recompute official original SHA-256",
+    "No newly passed S gate; 6 items stay S=HOLD",
+    "Regional/municipal time windows, legal sanctions, alcohol rules and exceptions cannot be inferred from prefecture designation",
+    "No I or A authorization"
+  ],
+  "next_steps": [
+    "For P01-6/P01-7, distinguish 177 prefectural designation events as potential named bounded official panel from local implementation and rule-effective timestamps; confirm canonical official original bytes/versions",
+    "For P01-10/P01-20/P01-22/P01-23, derive municipality-specific published scope per source, not duplicate prefectural national panel; source original SHA/readback for each used document",
+    "For any declared source cohort, apply category A finite population risk-proportionate independent value check; reuse previously validated 177 identical coordinates",
+    "If official publication excludes a dimension, document C LIMITED_PUBLISHED with official evidence; never invent or extrapolate nonpublic municipality/time attributes"
+  ]
+}

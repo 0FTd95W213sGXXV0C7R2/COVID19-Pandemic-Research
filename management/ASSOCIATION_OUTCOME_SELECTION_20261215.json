@@ -1,0 +1,2283 @@
+{
+  "recorded_at_jst": "2026-12-15T14:56:16.184+09:00",
+  "status": "PROPOSED_ASSOCIATION_FIRST",
+  "source_matrix_blob": "58da2f4f91e9f1805dafa505ea671355bdc33e12",
+  "policy": "独自研究は相関・調整済み関連を中心とする。因果主張なし。先行研究の因果推定は仮定と対象を明示して別管理。",
+  "literature": [
+    {
+      "id": "C01-7",
+      "url": "https://link.springer.com/article/10.1007/s11150-024-09715-8",
+      "design": "DiD",
+      "limit": "パンデミック曝露、休校単独の因果効果ではない",
+      "web_crosscheck": true
+    },
+    {
+      "id": "P03-12",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9534784/",
+      "design": "DiD",
+      "limit": "宣言解除と県間人流、感染・死亡効果ではない",
+      "web_crosscheck": true
+    },
+    {
+      "id": "P03-1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7429510/",
+      "design": "感染動態モデル",
+      "limit": "仮定依存の推定",
+      "web_crosscheck": false
+    },
+    {
+      "id": "P03-5",
+      "url": "https://doi.org/10.1017/S0950268826102234",
+      "design": "反実仮想モデル",
+      "limit": "個別政策の因果識別ではない",
+      "web_crosscheck": false
+    }
+  ],
+  "rules": [
+    "Pearson/Spearmanは連続観測と十分な変動がある場合のみ。時系列の自己相関・共通トレンド・遅延を検査",
+    "年次少数点・単施設・文書は無理に相関係数を算出しない",
+    "多重比較・欠測・逆因果・生態学的誤謬を明記。効果の符号で選定しない",
+    "既存取得完遂条件とI/A QAを維持"
+  ],
+  "selected": [
+    {
+      "policy": "COMPOSITE",
+      "item": "E00-1",
+      "title": "新規陽性者数",
+      "grain": "全国日次または元の月年単位",
+      "focus": "感染報告・死亡・他感染症",
+      "confounders": "感染波、検査変更、変異株、接種、季節",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "COMPOSITE",
+      "item": "E00-7",
+      "title": "重症者数",
+      "grain": "全国日次または元の月年単位",
+      "focus": "感染報告・死亡・他感染症",
+      "confounders": "感染波、検査変更、変異株、接種、季節",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "COMPOSITE",
+      "item": "E00-8",
+      "title": "死亡者数及び死亡報告増分",
+      "grain": "全国日次または元の月年単位",
+      "focus": "感染報告・死亡・他感染症",
+      "confounders": "感染波、検査変更、変異株、接種、季節",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "COMPOSITE",
+      "item": "H01-1",
+      "title": "全死因死亡者数",
+      "grain": "全国日次または元の月年単位",
+      "focus": "感染報告・死亡・他感染症",
+      "confounders": "感染波、検査変更、変異株、接種、季節",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "COMPOSITE",
+      "item": "H01-3",
+      "title": "超過死亡",
+      "grain": "全国日次または元の月年単位",
+      "focus": "感染報告・死亡・他感染症",
+      "confounders": "感染波、検査変更、変異株、接種、季節",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "COMPOSITE",
+      "item": "H01-12",
+      "title": "疾病負担",
+      "grain": "全国日次または元の月年単位",
+      "focus": "感染報告・死亡・他感染症",
+      "confounders": "感染波、検査変更、変異株、接種、季節",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "COMPOSITE",
+      "item": "H06-1",
+      "title": "インフルエンザ患者報告数",
+      "grain": "全国日次または元の月年単位",
+      "focus": "感染報告・死亡・他感染症",
+      "confounders": "感染波、検査変更、変異株、接種、季節",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "COMPOSITE",
+      "item": "H06-2",
+      "title": "RSウイルス感染症",
+      "grain": "全国日次または元の月年単位",
+      "focus": "感染報告・死亡・他感染症",
+      "confounders": "感染波、検査変更、変異株、接種、季節",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "P02-1",
+      "title": "人流",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "P02-13",
+      "title": "自発的な行動変容",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A01-1",
+      "title": "救急搬送困難事案件数",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A01-3",
+      "title": "救急搬送人員",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A01-6",
+      "title": "病院収容所要時間",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A02-1",
+      "title": "外来患者数及び延数",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A02-2",
+      "title": "新入院患者数",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A02-14",
+      "title": "医療を受けられなかった患者の割合",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A03-4",
+      "title": "がん検診受診者数及び受診率",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A03-6",
+      "title": "がん診断時の進行度",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A03-14",
+      "title": "診断遅延",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A04-1",
+      "title": "COVID-19実入院患者数",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "LIMITED_PUBLISHED",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A04-3",
+      "title": "即応病床数",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "LIMITED_PUBLISHED",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "H02-3",
+      "title": "抑うつ症状の有症率",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "H02-8",
+      "title": "孤独感",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "H02-11",
+      "title": "自殺死亡数及び死亡率の公的集計",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "C02-2",
+      "title": "完全失業率",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "C02-4",
+      "title": "休業者数",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "C02-6",
+      "title": "非正規雇用者数",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "C05-4",
+      "title": "世帯所得",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "C05-8",
+      "title": "貧困率",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "LIMITED_PUBLISHED",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "C05-9",
+      "title": "所得格差",
+      "grain": "地域別または全国の元粒度",
+      "focus": "医療・心理・雇用・家計",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source": "PASS",
+      "coverage": "LIMITED_PUBLISHED",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "QUASI",
+      "item": "P02-1",
+      "title": "人流",
+      "grain": "地域別・元粒度",
+      "focus": "人流・医療・倒産",
+      "confounders": "流行、同時政策、産業構成",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "QUASI",
+      "item": "A01-1",
+      "title": "救急搬送困難事案件数",
+      "grain": "地域別・元粒度",
+      "focus": "人流・医療・倒産",
+      "confounders": "流行、同時政策、産業構成",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "QUASI",
+      "item": "A04-1",
+      "title": "COVID-19実入院患者数",
+      "grain": "地域別・元粒度",
+      "focus": "人流・医療・倒産",
+      "confounders": "流行、同時政策、産業構成",
+      "source": "PASS",
+      "coverage": "LIMITED_PUBLISHED",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "QUASI",
+      "item": "C04-4",
+      "title": "業種別倒産件数",
+      "grain": "地域別・元粒度",
+      "focus": "人流・医療・倒産",
+      "confounders": "流行、同時政策、産業構成",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "C01-1",
+      "title": "全国学力・学習状況調査得点",
+      "grain": "学校/地域/年度の元粒度",
+      "focus": "教育・発達・感染・相談",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "C01-7",
+      "title": "学習損失に関する効果推定値",
+      "grain": "学校/地域/年度の元粒度",
+      "focus": "教育・発達・感染・相談",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "C01-9",
+      "title": "休校日数",
+      "grain": "学校/地域/年度の元粒度",
+      "focus": "教育・発達・感染・相談",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "C01-12",
+      "title": "不登校児童生徒数",
+      "grain": "学校/地域/年度の元粒度",
+      "focus": "教育・発達・感染・相談",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "C01-16",
+      "title": "家庭環境及び所得別学力格差",
+      "grain": "学校/地域/年度の元粒度",
+      "focus": "教育・発達・感染・相談",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "H03-1",
+      "title": "小学生の裸眼視力",
+      "grain": "学校/地域/年度の元粒度",
+      "focus": "教育・発達・感染・相談",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source": "PASS",
+      "coverage": "HOLD_UNVERIFIED",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "H03-7",
+      "title": "身体活動量",
+      "grain": "学校/地域/年度の元粒度",
+      "focus": "教育・発達・感染・相談",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "H03-16",
+      "title": "社会性及び発達への影響",
+      "grain": "学校/地域/年度の元粒度",
+      "focus": "教育・発達・感染・相談",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "H06-1",
+      "title": "インフルエンザ患者報告数",
+      "grain": "学校/地域/年度の元粒度",
+      "focus": "教育・発達・感染・相談",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "H06-2",
+      "title": "RSウイルス感染症",
+      "grain": "学校/地域/年度の元粒度",
+      "focus": "教育・発達・感染・相談",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "C06-2",
+      "title": "児童虐待相談対応件数",
+      "grain": "学校/地域/年度の元粒度",
+      "focus": "教育・発達・感染・相談",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "HOURS",
+      "item": "C02-15",
+      "title": "業種別雇用変化",
+      "grain": "業種別月次または年次",
+      "focus": "事業活動・参加",
+      "confounders": "需要、支援、産業構成、季節",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "HOURS",
+      "item": "C04-1",
+      "title": "全国企業倒産件数",
+      "grain": "業種別月次または年次",
+      "focus": "事業活動・参加",
+      "confounders": "需要、支援、産業構成、季節",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "HOURS",
+      "item": "C04-4",
+      "title": "業種別倒産件数",
+      "grain": "業種別月次または年次",
+      "focus": "事業活動・参加",
+      "confounders": "需要、支援、産業構成、季節",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "HOURS",
+      "item": "C04-9",
+      "title": "飲食店売上高",
+      "grain": "業種別月次または年次",
+      "focus": "事業活動・参加",
+      "confounders": "需要、支援、産業構成、季節",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "HOURS",
+      "item": "C07-9",
+      "title": "文化活動及びスポーツ活動への参加機会",
+      "grain": "業種別月次または年次",
+      "focus": "事業活動・参加",
+      "confounders": "需要、支援、産業構成、季節",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "STAYHOME",
+      "item": "H04-1",
+      "title": "フレイルの発生及び進行",
+      "grain": "調査時点・月年次",
+      "focus": "介護・予防・孤独・参加",
+      "confounders": "高齢化、感染不安、供給、相談経路",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "STAYHOME",
+      "item": "H04-5",
+      "title": "介護サービス利用者数",
+      "grain": "調査時点・月年次",
+      "focus": "介護・予防・孤独・参加",
+      "confounders": "高齢化、感染不安、供給、相談経路",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "STAYHOME",
+      "item": "H04-9",
+      "title": "障害福祉サービス利用状況",
+      "grain": "調査時点・月年次",
+      "focus": "介護・予防・孤独・参加",
+      "confounders": "高齢化、感染不安、供給、相談経路",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "STAYHOME",
+      "item": "H05-5",
+      "title": "乳幼児健診受診率",
+      "grain": "調査時点・月年次",
+      "focus": "介護・予防・孤独・参加",
+      "confounders": "高齢化、感染不安、供給、相談経路",
+      "source": "PASS",
+      "coverage": "LIMITED_PUBLISHED",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "STAYHOME",
+      "item": "H05-6",
+      "title": "小児定期予防接種率",
+      "grain": "調査時点・月年次",
+      "focus": "介護・予防・孤独・参加",
+      "confounders": "高齢化、感染不安、供給、相談経路",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "STAYHOME",
+      "item": "H02-8",
+      "title": "孤独感",
+      "grain": "調査時点・月年次",
+      "focus": "介護・予防・孤独・参加",
+      "confounders": "高齢化、感染不安、供給、相談経路",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "STAYHOME",
+      "item": "C06-1",
+      "title": "DV相談件数",
+      "grain": "調査時点・月年次",
+      "focus": "介護・予防・孤独・参加",
+      "confounders": "高齢化、感染不安、供給、相談経路",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "STAYHOME",
+      "item": "C07-9",
+      "title": "文化活動及びスポーツ活動への参加機会",
+      "grain": "調査時点・月年次",
+      "focus": "介護・予防・孤独・参加",
+      "confounders": "高齢化、感染不安、供給、相談経路",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "ISOLATION",
+      "item": "B01-5",
+      "title": "時間外労働",
+      "grain": "施設・調査時点",
+      "focus": "職員負担・差別・権利",
+      "confounders": "施設機能、感染規模、回答選択",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "ISOLATION",
+      "item": "B01-7",
+      "title": "心理的負担",
+      "grain": "施設・調査時点",
+      "focus": "職員負担・差別・権利",
+      "confounders": "施設機能、感染規模、回答選択",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "ISOLATION",
+      "item": "B01-11",
+      "title": "医療従事者の安全確保状況",
+      "grain": "施設・調査時点",
+      "focus": "職員負担・差別・権利",
+      "confounders": "施設機能、感染規模、回答選択",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "ISOLATION",
+      "item": "B02-9",
+      "title": "感染者及び関係者への差別",
+      "grain": "施設・調査時点",
+      "focus": "職員負担・差別・権利",
+      "confounders": "施設機能、感染規模、回答選択",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "ISOLATION",
+      "item": "B02-11",
+      "title": "隔離等による権利制限",
+      "grain": "施設・調査時点",
+      "focus": "職員負担・差別・権利",
+      "confounders": "施設機能、感染規模、回答選択",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "VISIT",
+      "item": "B02-1",
+      "title": "面会制限実施率",
+      "grain": "施設・調査時点",
+      "focus": "面会・例外・同意",
+      "confounders": "施設規程、患者構成、回答選択",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "VISIT",
+      "item": "B02-4",
+      "title": "終末期患者への面会例外",
+      "grain": "施設・調査時点",
+      "focus": "面会・例外・同意",
+      "confounders": "施設規程、患者構成、回答選択",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "VISIT",
+      "item": "B02-6",
+      "title": "インフォームド・コンセントへの影響",
+      "grain": "施設・調査時点",
+      "focus": "面会・例外・同意",
+      "confounders": "施設規程、患者構成、回答選択",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "VISIT",
+      "item": "B02-12",
+      "title": "人権保障のための例外措置",
+      "grain": "施設・調査時点",
+      "focus": "面会・例外・同意",
+      "confounders": "施設規程、患者構成、回答選択",
+      "source": "PASS",
+      "coverage": "HOLD_UNVERIFIED",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "TRIAGE",
+      "item": "B03-1",
+      "title": "トリアージ指針",
+      "grain": "施設・文書・調査時点",
+      "focus": "資源配分・アクセス",
+      "confounders": "供給、重症度、施設選択",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "TRIAGE",
+      "item": "B03-9",
+      "title": "年齢・地域・所得・障害等による医療アクセスの差",
+      "grain": "施設・文書・調査時点",
+      "focus": "資源配分・アクセス",
+      "confounders": "供給、重症度、施設選択",
+      "source": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "TRIAGE",
+      "item": "B03-10",
+      "title": "配分指針の実際の運用状況",
+      "grain": "施設・文書・調査時点",
+      "focus": "資源配分・アクセス",
+      "confounders": "供給、重症度、施設選択",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "TRIAGE",
+      "item": "A05-13",
+      "title": "実際に稼働可能な医療資源",
+      "grain": "施設・文書・調査時点",
+      "focus": "資源配分・アクセス",
+      "confounders": "供給、重症度、施設選択",
+      "source": "HOLD",
+      "coverage": "HOLD_UNVERIFIED",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "TRIAGE",
+      "item": "NEW-SUPPLY-01",
+      "title": "一般感染対策用品の需給バランス及び配分格差",
+      "grain": "施設・文書・調査時点",
+      "focus": "資源配分・アクセス",
+      "confounders": "供給、重症度、施設選択",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "SUPPORT",
+      "item": "C03-1",
+      "title": "雇用調整助成金支給件数及び支給額",
+      "grain": "制度・年度/月次",
+      "focus": "支援と利用機会",
+      "confounders": "資格、給付定義、景気",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "SUPPORT",
+      "item": "C03-6",
+      "title": "生活保護申請件数",
+      "grain": "制度・年度/月次",
+      "focus": "支援と利用機会",
+      "confounders": "資格、給付定義、景気",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "SUPPORT",
+      "item": "C03-13",
+      "title": "支援を受けられなかった人の割合",
+      "grain": "制度・年度/月次",
+      "focus": "支援と利用機会",
+      "confounders": "資格、給付定義、景気",
+      "source": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "SUPPORT",
+      "item": "C02-4",
+      "title": "休業者数",
+      "grain": "制度・年度/月次",
+      "focus": "支援と利用機会",
+      "confounders": "資格、給付定義、景気",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "VACCINE",
+      "item": "E00-7",
+      "title": "重症者数",
+      "grain": "年齢・元粒度",
+      "focus": "重症・死亡・後遺症",
+      "confounders": "年齢、変異株、感染歴、接種対象",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "VACCINE",
+      "item": "E00-8",
+      "title": "死亡者数及び死亡報告増分",
+      "grain": "年齢・元粒度",
+      "focus": "重症・死亡・後遺症",
+      "confounders": "年齢、変異株、感染歴、接種対象",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "VACCINE",
+      "item": "H01-8",
+      "title": "年齢別・性別死亡率",
+      "grain": "年齢・元粒度",
+      "focus": "重症・死亡・後遺症",
+      "confounders": "年齢、変異株、感染歴、接種対象",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "VACCINE",
+      "item": "H01-11",
+      "title": "COVID-19後遺症",
+      "grain": "年齢・元粒度",
+      "focus": "重症・死亡・後遺症",
+      "confounders": "年齢、変異株、感染歴、接種対象",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    },
+    {
+      "policy": "VACCINE",
+      "item": "H01-12",
+      "title": "疾病負担",
+      "grain": "年齢・元粒度",
+      "focus": "重症・死亡・後遺症",
+      "confounders": "年齢、変異株、感染歴、接種対象",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "prior_matrix_link": true,
+      "status": "PROPOSED_PENDING_NAMED_I_QA",
+      "method": "元粒度の記述比較・適合時のみ相関/調整済み関連。文書・先行推定は別枠",
+      "comparison": "共通観測範囲内の実施/非実施・強度差、比較可能な事前/解除後。具体日付・比較群は原本確認後固定",
+      "estimate": null
+    }
+  ],
+  "coverage": [
+    {
+      "id": "P01-2",
+      "title": "Stringency Index",
+      "role": "POLICY_EXPOSURE",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "P01-6",
+      "title": "緊急事態宣言の発出・適用・解除",
+      "role": "POLICY_EXPOSURE",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "P01-7",
+      "title": "まん延防止等重点措置の発出・適用・解除",
+      "role": "POLICY_EXPOSURE",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "P01-8",
+      "title": "学校閉鎖政策",
+      "role": "POLICY_EXPOSURE",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "P01-10",
+      "title": "営業時間短縮要請",
+      "role": "POLICY_EXPOSURE",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "P01-20",
+      "title": "政策対象地域及び対象人口",
+      "role": "POLICY_EXPOSURE_POPULATION",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "P01-22",
+      "title": "政策の法的拘束力",
+      "role": "POLICY_EXPOSURE",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "P01-23",
+      "title": "政策の例外規定",
+      "role": "POLICY_EXPOSURE",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "P02-1",
+      "title": "人流",
+      "role": "MEDIATOR",
+      "selected_links": [
+        "EMERGENCY",
+        "QUASI"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "P02-13",
+      "title": "自発的な行動変容",
+      "role": "MEDIATOR",
+      "selected_links": [
+        "EMERGENCY"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "P03-1",
+      "title": "政策別感染抑制効果",
+      "role": "PUBLISHED_EFFECT_ESTIMATE",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "P03-3",
+      "title": "入院抑制効果",
+      "role": "PUBLISHED_EFFECT_ESTIMATE_NOT_VERIFIED_FOR_NAMED_OUTCOME",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "P03-4",
+      "title": "重症化抑制効果",
+      "role": "PUBLISHED_EFFECT_ESTIMATE_NOT_VERIFIED_FOR_NAMED_OUTCOME",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "P03-5",
+      "title": "死亡抑制効果",
+      "role": "MODELED_EFFECT_NOT_OBSERVED",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "P03-6",
+      "title": "医療逼迫軽減効果",
+      "role": "PUBLISHED_EFFECT_ESTIMATE_SOURCE_HOLD",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "P03-12",
+      "title": "政策別の効果量及び信頼区間",
+      "role": "PUBLISHED_EFFECT_ESTIMATE",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "P03-13",
+      "title": "政策効果を推定した先行研究のモデル及び仮定",
+      "role": "PUBLISHED_EFFECT_ESTIMATE",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "E00-1",
+      "title": "新規陽性者数",
+      "role": "MIXED_INFECTION_ENDPOINT",
+      "selected_links": [
+        "COMPOSITE"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "E00-4",
+      "title": "検査陽性率",
+      "role": "MIXED_INFECTION_ENDPOINT",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "E00-7",
+      "title": "重症者数",
+      "role": "MIXED_INFECTION_ENDPOINT",
+      "selected_links": [
+        "COMPOSITE",
+        "VACCINE"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "E00-8",
+      "title": "死亡者数及び死亡報告増分",
+      "role": "MIXED_INFECTION_ENDPOINT",
+      "selected_links": [
+        "COMPOSITE",
+        "VACCINE"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "E00-12",
+      "title": "変異株構成比",
+      "role": "MIXED_INFECTION_ENDPOINT",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "E00-13",
+      "title": "ワクチン接種回数及び接種率",
+      "role": "MIXED_INFECTION_ENDPOINT",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "A01-1",
+      "title": "救急搬送困難事案件数",
+      "role": "HEALTHCARE_ENDPOINT",
+      "selected_links": [
+        "EMERGENCY",
+        "QUASI"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "A01-3",
+      "title": "救急搬送人員",
+      "role": "HEALTHCARE_ENDPOINT",
+      "selected_links": [
+        "EMERGENCY"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "A01-6",
+      "title": "病院収容所要時間",
+      "role": "HEALTHCARE_ENDPOINT",
+      "selected_links": [
+        "EMERGENCY"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "A02-1",
+      "title": "外来患者数及び延数",
+      "role": "HEALTHCARE_ENDPOINT",
+      "selected_links": [
+        "EMERGENCY"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "A02-2",
+      "title": "新入院患者数",
+      "role": "HEALTHCARE_ENDPOINT",
+      "selected_links": [
+        "EMERGENCY"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "A02-14",
+      "title": "医療を受けられなかった患者の割合",
+      "role": "HEALTHCARE_ENDPOINT",
+      "selected_links": [
+        "EMERGENCY"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "A03-4",
+      "title": "がん検診受診者数及び受診率",
+      "role": "HEALTHCARE_ENDPOINT",
+      "selected_links": [
+        "EMERGENCY"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "A03-6",
+      "title": "がん診断時の進行度",
+      "role": "HEALTHCARE_ENDPOINT",
+      "selected_links": [
+        "EMERGENCY"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "A03-14",
+      "title": "診断遅延",
+      "role": "HEALTHCARE_ENDPOINT",
+      "selected_links": [
+        "EMERGENCY"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "A04-1",
+      "title": "COVID-19実入院患者数",
+      "role": "HEALTHCARE_CAPACITY",
+      "selected_links": [
+        "EMERGENCY",
+        "QUASI"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "A04-3",
+      "title": "即応病床数",
+      "role": "HEALTHCARE_CAPACITY",
+      "selected_links": [
+        "EMERGENCY"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "A05-1",
+      "title": "全国及び都道府県別人口",
+      "role": "DENOMINATOR",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "A05-2",
+      "title": "年齢階級別人口",
+      "role": "DENOMINATOR",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "A05-13",
+      "title": "実際に稼働可能な医療資源",
+      "role": "HEALTHCARE_CAPACITY",
+      "selected_links": [
+        "TRIAGE"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "H01-1",
+      "title": "全死因死亡者数",
+      "role": "MIXED_HEALTH_ENDPOINT",
+      "selected_links": [
+        "COMPOSITE"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "H01-2",
+      "title": "死因別死亡者数",
+      "role": "MIXED_HEALTH_ENDPOINT",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "H01-3",
+      "title": "超過死亡",
+      "role": "MIXED_HEALTH_ENDPOINT",
+      "selected_links": [
+        "COMPOSITE"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "H01-8",
+      "title": "年齢別・性別死亡率",
+      "role": "MIXED_HEALTH_ENDPOINT",
+      "selected_links": [
+        "VACCINE"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "H01-11",
+      "title": "COVID-19後遺症",
+      "role": "MIXED_HEALTH_ENDPOINT",
+      "selected_links": [
+        "VACCINE"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "H01-12",
+      "title": "疾病負担",
+      "role": "MIXED_HEALTH_ENDPOINT",
+      "selected_links": [
+        "COMPOSITE",
+        "VACCINE"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "H02-3",
+      "title": "抑うつ症状の有症率",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "EMERGENCY"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "H02-8",
+      "title": "孤独感",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "EMERGENCY",
+        "STAYHOME"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "H02-11",
+      "title": "自殺死亡数及び死亡率の公的集計",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "EMERGENCY"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "H03-1",
+      "title": "小学生の裸眼視力",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "SCHOOL"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "H03-7",
+      "title": "身体活動量",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "SCHOOL"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "H04-1",
+      "title": "フレイルの発生及び進行",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "STAYHOME"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "H04-5",
+      "title": "介護サービス利用者数",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "STAYHOME"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "H04-9",
+      "title": "障害福祉サービス利用状況",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "STAYHOME"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "H05-5",
+      "title": "乳幼児健診受診率",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "STAYHOME"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "H05-6",
+      "title": "小児定期予防接種率",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "STAYHOME"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "H06-1",
+      "title": "インフルエンザ患者報告数",
+      "role": "POTENTIAL_BENEFIT_ENDPOINT",
+      "selected_links": [
+        "COMPOSITE",
+        "SCHOOL"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "H06-2",
+      "title": "RSウイルス感染症",
+      "role": "POTENTIAL_BENEFIT_ENDPOINT",
+      "selected_links": [
+        "COMPOSITE",
+        "SCHOOL"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "B01-5",
+      "title": "時間外労働",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "ISOLATION"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "B01-7",
+      "title": "心理的負担",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "ISOLATION"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "B01-11",
+      "title": "医療従事者の安全確保状況",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "ISOLATION"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "B02-1",
+      "title": "面会制限実施率",
+      "role": "ETHICS_HARM_OR_SAFEGUARD",
+      "selected_links": [
+        "VISIT"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "B02-4",
+      "title": "終末期患者への面会例外",
+      "role": "ETHICS_HARM_OR_SAFEGUARD",
+      "selected_links": [
+        "VISIT"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "B02-6",
+      "title": "インフォームド・コンセントへの影響",
+      "role": "ETHICS_HARM_OR_SAFEGUARD",
+      "selected_links": [
+        "VISIT"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "B02-11",
+      "title": "隔離等による権利制限",
+      "role": "ETHICS_HARM_OR_SAFEGUARD",
+      "selected_links": [
+        "ISOLATION"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "B02-12",
+      "title": "人権保障のための例外措置",
+      "role": "ETHICS_HARM_OR_SAFEGUARD",
+      "selected_links": [
+        "VISIT"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "B03-1",
+      "title": "トリアージ指針",
+      "role": "ETHICS_RESOURCE_ALLOCATION",
+      "selected_links": [
+        "TRIAGE"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "B03-9",
+      "title": "年齢・地域・所得・障害等による医療アクセスの差",
+      "role": "ETHICS_RESOURCE_ALLOCATION",
+      "selected_links": [
+        "TRIAGE"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "B03-10",
+      "title": "配分指針の実際の運用状況",
+      "role": "ETHICS_RESOURCE_ALLOCATION",
+      "selected_links": [
+        "TRIAGE"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C01-1",
+      "title": "全国学力・学習状況調査得点",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "SCHOOL"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C01-7",
+      "title": "学習損失に関する効果推定値",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "SCHOOL"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C01-9",
+      "title": "休校日数",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "SCHOOL"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C01-12",
+      "title": "不登校児童生徒数",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "SCHOOL"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C01-16",
+      "title": "家庭環境及び所得別学力格差",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "SCHOOL"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C02-2",
+      "title": "完全失業率",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "EMERGENCY"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C02-4",
+      "title": "休業者数",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "EMERGENCY",
+        "SUPPORT"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C02-6",
+      "title": "非正規雇用者数",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "EMERGENCY"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C02-15",
+      "title": "業種別雇用変化",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "HOURS"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C03-1",
+      "title": "雇用調整助成金支給件数及び支給額",
+      "role": "SUPPORT_EFFECT_OR_ACCESS",
+      "selected_links": [
+        "SUPPORT"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C03-6",
+      "title": "生活保護申請件数",
+      "role": "SUPPORT_EFFECT_OR_ACCESS",
+      "selected_links": [
+        "SUPPORT"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C03-13",
+      "title": "支援を受けられなかった人の割合",
+      "role": "POTENTIAL_SUPPORT_ACCESS_GAP",
+      "selected_links": [
+        "SUPPORT"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C04-1",
+      "title": "全国企業倒産件数",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "HOURS"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C04-4",
+      "title": "業種別倒産件数",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "QUASI",
+        "HOURS"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C04-9",
+      "title": "飲食店売上高",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "HOURS"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C05-4",
+      "title": "世帯所得",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "EMERGENCY"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C05-8",
+      "title": "貧困率",
+      "role": "POTENTIAL_HARM_ENDPOINT_WITH_COVERAGE_EXCLUSIONS",
+      "selected_links": [
+        "EMERGENCY"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C06-1",
+      "title": "DV相談件数",
+      "role": "MIXED_SOCIAL_ENDPOINT",
+      "selected_links": [
+        "STAYHOME"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C06-2",
+      "title": "児童虐待相談対応件数",
+      "role": "MIXED_SOCIAL_ENDPOINT",
+      "selected_links": [
+        "SCHOOL"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "C07-9",
+      "title": "文化活動及びスポーツ活動への参加機会",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "HOURS",
+        "STAYHOME"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "G01-4",
+      "title": "政策決定の科学的根拠",
+      "role": "GOVERNANCE_ETHICS",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "G01-5",
+      "title": "政策発出基準",
+      "role": "GOVERNANCE_ETHICS",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "G01-6",
+      "title": "政策解除基準",
+      "role": "GOVERNANCE_ETHICS",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "G01-8",
+      "title": "政策の事後検証資料",
+      "role": "GOVERNANCE_ETHICS",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "G01-15",
+      "title": "政策の透明性",
+      "role": "GOVERNANCE_ETHICS",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "P03-10",
+      "title": "政策強度別の効果",
+      "role": "PUBLISHED_EFFECT_ESTIMATE",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "G01-16",
+      "title": "政策決定過程における倫理的検討",
+      "role": "GOVERNANCE_ETHICS",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "P01-12",
+      "title": "外出自粛要請",
+      "role": "POLICY_EXPOSURE",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "P01-18",
+      "title": "隔離政策",
+      "role": "POLICY_EXPOSURE",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "B02-9",
+      "title": "感染者及び関係者への差別",
+      "role": "ETHICS_HARM_OR_SAFEGUARD",
+      "selected_links": [
+        "ISOLATION"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "H03-16",
+      "title": "社会性及び発達への影響",
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "selected_links": [
+        "SCHOOL"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "P03-9",
+      "title": "政策解除後の効果持続期間",
+      "role": "PUBLISHED_EFFECT_ESTIMATE",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "C05-9",
+      "title": "所得格差",
+      "role": "POTENTIAL_HARM_ENDPOINT_WITH_COVERAGE_EXCLUSIONS",
+      "selected_links": [
+        "EMERGENCY"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "NEW-SUPPLY-01",
+      "title": "一般感染対策用品の需給バランス及び配分格差",
+      "role": "MATERIAL_SUPPLY_OR_ALLOCATION",
+      "selected_links": [
+        "TRIAGE"
+      ],
+      "use": "SELECTED_CANDIDATE",
+      "remaining": null
+    },
+    {
+      "id": "X01-1",
+      "title": "全国・都道府県・市区町村",
+      "role": "CONFOUNDER_OR_EFFECT_MODIFIER",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "X01-3",
+      "title": "年齢",
+      "role": "CONFOUNDER_OR_EFFECT_MODIFIER",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "X01-4",
+      "title": "性別",
+      "role": "CONFOUNDER_OR_EFFECT_MODIFIER",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "X01-5",
+      "title": "所得",
+      "role": "CONFOUNDER_OR_EFFECT_MODIFIER_WITH_MEASUREMENT_HOLD",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "X01-12",
+      "title": "障害の有無",
+      "role": "CONFOUNDER_OR_EFFECT_MODIFIER",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "X01-13",
+      "title": "基礎疾患",
+      "role": "CONFOUNDER_OR_EFFECT_MODIFIER",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "X01-16",
+      "title": "季節性",
+      "role": "CONFOUNDER_OR_EFFECT_MODIFIER",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "X01-19",
+      "title": "国内外の経済情勢",
+      "role": "CONFOUNDER_OR_EFFECT_MODIFIER",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    },
+    {
+      "id": "X01-20",
+      "title": "パンデミック以前からの長期的傾向",
+      "role": "CONFOUNDER_OR_EFFECT_MODIFIER",
+      "selected_links": [],
+      "use": "CONTEXT_OR_SEPARATE_EVIDENCE_REVIEW",
+      "remaining": "既存マトリクスの役割・候補を保持し、政策定義/交絡/原著推定/倫理資料として別途検証。直接アウトカムとみなさない"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "auditId": "DOT-AUD-20261214-169",
+  "recordedAtJST": "2026-12-14T16:44:43+09:00",
+  "researchHead": "c1fd27cf0d5a6cdf0f94913ec93d787f48064035",
+  "workstream": "data/audits/JPSRE_C02_15_REGIONAL_DISCOVERY_EXECUTION_CONTRACT_20261214.json",
+  "period": "2024-12",
+  "definition": {
+    "centralRule": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc5222&dataType=1#",
+    "note": "Ⅴ.3は県の表章産業・公表区分の選定を許容。常用労働者の区分は所定労働時間・日数による一般／パートで、正規／非正規ではない。5人以上は30人以上を含む。単位は月末の推計人数（人）。"
+  },
+  "sources": [
+    {
+      "path": "data/raw/c02/mls_prefectural/202412/tokyo.pdf",
+      "origin": "https://www.toukei.metro.tokyo.lg.jp/maikin/2024/mk2412f_all.pdf",
+      "bytes": 497801,
+      "sha256": "d71b214b417e654de4e54e60e02300b5396a334d8dbe288327b97438ac4cc124",
+      "gitBlob": "c568601e38cf02e95a70f836d8a3a6c3c9f55757"
+    },
+    {
+      "path": "data/raw/c02/mls_prefectural/202412/saitama17.xlsx",
+      "origin": "https://www.pref.saitama.lg.jp/documents/264509/a202412-17.xlsx",
+      "bytes": 19132,
+      "sha256": "b827649256d23692673c1907eb6fda565e82706fb6cb315d93707b2961473943",
+      "gitBlob": "ea873357572fd68bdf381d1d2f4e58a433893165"
+    },
+    {
+      "path": "data/raw/c02/mls_prefectural/202412/saitama20.xlsx",
+      "origin": "https://www.pref.saitama.lg.jp/documents/264509/a202412-20.xlsx",
+      "bytes": 14749,
+      "sha256": "3aaea298ceafdccadbcd9559ddcde5dd767acebdac543dca2c3d6c70bd432a4a",
+      "gitBlob": "2cc28e15295276b6ff29f138c599352e912b8e40"
+    },
+    {
+      "path": "data/raw/c02/mls_prefectural/202412/saitama21.xlsx",
+      "origin": "https://www.pref.saitama.lg.jp/documents/264509/a202412-21.xlsx",
+      "bytes": 14320,
+      "sha256": "33936367584f8037ee1a4ac1df19b0c56e27fe4138f6b8ec58cd295cfd604491",
+      "gitBlob": "80f72389222c8a24bf1ad0708b42b95cf47c2b98"
+    }
+  ],
+  "publisherIndexes": {
+    "tokyo": "https://www.toukei.metro.tokyo.lg.jp/maikin/mk-index2.htm",
+    "saitama": "https://www.pref.saitama.lg.jp/a0206/a031/202412.html",
+    "centralOlder": "https://www.mhlw.go.jp/toukei/list/30-1k.html"
+  },
+  "revision": "東京都索引は令和7年9月30日に2024年11月訂正の影響で12月報も一部訂正と明記。この取得版以外や対象セルの変更有無までは未確認。",
+  "scopePilot": {
+    "industry": "M 宿泊業、飲食サービス業",
+    "selection": "2都県×2規模の4組、1調査月・1産業。各組の常用計とパート各1、計8原値を目的全数で確認。無作為でも研究側保存値との一致監査でもない。",
+    "tokyo": [
+      {
+        "size": "5+",
+        "table": 3,
+        "pdfPage": 12,
+        "total": 493820,
+        "partTime": 310790
+      },
+      {
+        "size": "30+",
+        "table": 7,
+        "pdfPage": 16,
+        "total": 151274,
+        "partTime": 78409
+      }
+    ],
+    "saitama": [
+      {
+        "size": "5+",
+        "table": 17,
+        "sheet": "20241217",
+        "cells": [
+          "H20",
+          "I20"
+        ],
+        "total": 214873,
+        "partTime": 183682
+      },
+      {
+        "size": "30+",
+        "table": 17,
+        "sheet": "20241217",
+        "cells": [
+          "N20",
+          "O20"
+        ],
+        "total": 70659,
+        "partTime": 57879
+      }
+    ],
+    "explicitDirectGeneral": "埼玉表20・21の人員段（行29～32）は調査産業計・製造・卸小売・医療福祉のみ。Mについては表17の常用計とパートを直接確認したが、一般の直接公表値としては扱わない。人数差から新たな系列は作らない。"
+  },
+  "next": "中央集計の原本・埼玉の既保存96か月は重複させない。埼玉の12月のテーブル番号は全期間に固定しない。東京の版・都県別表章・単位・非公表記号を同じ座標で確認。47都道府県×96月・詳細属性と研究HOLDは継続。#45の2,001 B公式ファイル検証は別件で再試行不要。"
+}

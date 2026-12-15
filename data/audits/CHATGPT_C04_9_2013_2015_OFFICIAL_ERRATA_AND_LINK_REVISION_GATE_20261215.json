@@ -1,0 +1,172 @@
+{
+  "audit_id": "CHATGPT_C04_9_2013_2015_OFFICIAL_ERRATA_AND_LINK_REVISION_GATE_20261215",
+  "recorded_at_jst": "2026-12-15T11:39:22.969+09:00",
+  "item_id": "C04-9",
+  "repository": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+  "branch": "research/acquisition-qa-r142",
+  "source_baseline": {
+    "path": "data/audits/CHATGPT_C04_9_FOUR_OFFICIAL_SERIES_2013_2025_VINTAGE_ARITHMETIC_20261215.json",
+    "blob_sha": "fda09186c0e5d285d8d6b1f05b377b1e0bd5ca97",
+    "prechecked_values": 334,
+    "scope": "2013–2025 two revised and two old published series, fixed national 76 restaurant; no new numeric download in this audit"
+  },
+  "official_primary_source_findings": [
+    {
+      "url": "https://www.stat.go.jp/data/seigo/mssi/index.htm",
+      "type": "Japanese Statistics Bureau errata register",
+      "specific": "2014 monthly survey quarterly and annual sales table 3 correction exists, explicitly 2014 annual preliminary and 2014 quarters; 2014 January and February finalized sales also corrected",
+      "support": "The existence of an official 2014 errata is confirmed; it does not alone identify a restaurant-76-specific old-vs-new series correction."
+    },
+    {
+      "url": "https://www.stat.go.jp/data/seigo/mssi/pdf/m1501.pdf",
+      "type": "2014 annual/quarterly sales specific one-page errata",
+      "specific": "Original pictured 2014 table 3 errata compares suppressed 'X' versus numbers in N生活関連サービス業・娯楽業, conditioned by G情報通信業 and P医療福祉 row categories; no named 76飲食店 line in this correction document",
+      "support": "Exclude this narrowly defined correction sheet as direct numerical explanation of 76飲食店 2014 discrepancy; other corrections remain possible.",
+      "verification": "Web PDF page0 screenshot inspected; text extraction alone not treated as definitive table coordinates"
+    },
+    {
+      "url": "https://www.stat.go.jp/data/mssi/jikeiretsu.html",
+      "type": "official prior monthly time series methodology",
+      "specific": "2023 sample replacement: original prior-monthly 2013–2022 estimates are adjusted retrospectively with link coefficients; 2023 January report editions changed old years; earlier 2021 and 2019 link-coefficient spreadsheets remain listed.",
+      "support": "Supports multiple vintage transformations and need to inspect a matched release vintage, but does NOT establish why 2013-2015 annuals differ from their respective monthly means."
+    },
+    {
+      "url": "https://www.stat.go.jp/data/mssi/yougo.html",
+      "type": "prior survey published definitions",
+      "specific": "2013 scope reform, 2015 sample exchange, 2017 population frame update, 2019 sample exchange, 2021 frame update, 2023 exchange; old survey combined included pre/post tax cases without correction; old monthly differs from annual expanded survey definition.",
+      "support": "Series comparability caution, but our four e-Stat data tables are MONTHLY-SURVEY time series, not separate expanded annual survey."
+    },
+    {
+      "url": "https://www.stat.go.jp/data/mbss/yougo.html",
+      "type": "current survey published method",
+      "specific": "Revised prior monthly 2013-2024 based on link coefficient; quarterly/year figures are arithmetic means of pre-rounding monthly series for corresponding 3/12 months. This is a CONDITIONAL test requiring same vintage.",
+      "support": "Current publisher explicitly verifies change of survey in January 2025, retrospective links and annual-mean construction."
+    },
+    {
+      "url": "https://www.stat.go.jp/data/mbss/qa/qa-1.html",
+      "type": "official historical bridge Q&A",
+      "specific": "Current statistical operation intended to connect 2013 onward via adjustment",
+      "support": "Does not prove a specific 2013–15 annual/montly source snapshot reconciliation."
+    }
+  ],
+  "jpsre_metadata_checks": {
+    "old_monthly_id": "0004012600",
+    "old_annual_id": "0004012604",
+    "new_monthly_id": "0004024060",
+    "new_annual_id": "0004024069",
+    "old_monthly_vs_annual": "same original survey/agency/survey code, tab/industry/region classifications; different observation-period axes; method/vintage equivalence unconfirmed",
+    "new_monthly_vs_annual": "same revised survey/agency/survey code, tab/industry/region classifications; different time axis; method/vintage equivalence unconfirmed",
+    "old_vs_new_annual": "same agency and annual period but distinct survey codes 00200544 vs 00200546; name and classifications may change; no direct semantic identity proof",
+    "method": "JPSRE_v20.compare_statistical_tables three pairs; all qualityState HOLD for equivalence"
+  },
+  "preexisting_bounded_numeric_checks": [
+    {
+      "year": 2013,
+      "old_annual": 2046408,
+      "old_monthly_avg": 2046357.5,
+      "old_delta": 50.5,
+      "new_annual": 1733415,
+      "new_monthly_avg": 1733371.6666666667,
+      "new_delta": 43.33333333325572
+    },
+    {
+      "year": 2014,
+      "old_annual": 2063599,
+      "old_monthly_avg": 2063507.4166666667,
+      "old_delta": 91.58333333325572,
+      "new_annual": 1747977,
+      "new_monthly_avg": 1747898.3333333333,
+      "new_delta": 78.66666666674428
+    },
+    {
+      "year": 2015,
+      "old_annual": 2115614,
+      "old_monthly_avg": 2115577.5833333335,
+      "old_delta": 36.416666666511446,
+      "new_annual": 1792036,
+      "new_monthly_avg": 1792004.5,
+      "new_delta": 31.5
+    },
+    {
+      "year": 2016,
+      "old_annual": 2124135,
+      "old_monthly_avg": 2124133.4166666665,
+      "old_delta": 1.5833333334885538,
+      "new_annual": 1799254,
+      "new_monthly_avg": 1799251.8333333333,
+      "new_delta": 2.166666666744277
+    },
+    {
+      "year": 2017,
+      "old_annual": 2140045,
+      "old_monthly_avg": 2140043.8333333335,
+      "old_delta": 1.1666666665114462,
+      "new_annual": 1812731,
+      "new_monthly_avg": 1812728.75,
+      "new_delta": 2.25
+    },
+    {
+      "year": 2018,
+      "old_annual": 2135450,
+      "old_monthly_avg": 2135449.1666666665,
+      "old_delta": 0.8333333334885538,
+      "new_annual": 1808839,
+      "new_monthly_avg": 1808836.9166666667,
+      "new_delta": 2.083333333255723
+    },
+    {
+      "year": 2019,
+      "old_annual": 2095713,
+      "old_monthly_avg": 2095711.5833333333,
+      "old_delta": 1.4166666667442769,
+      "new_annual": 1775179,
+      "new_monthly_avg": 1775177.0833333333,
+      "new_delta": 1.9166666667442769
+    },
+    {
+      "year": 2020,
+      "old_annual": 1526270,
+      "old_monthly_avg": 1526269.5,
+      "old_delta": 0.5,
+      "new_annual": 1292831,
+      "new_monthly_avg": 1292829.75,
+      "new_delta": 1.25
+    },
+    {
+      "year": 2021,
+      "old_annual": 1275233,
+      "old_monthly_avg": 1275232,
+      "old_delta": 1,
+      "new_annual": 1080189,
+      "new_monthly_avg": 1080187.9166666667,
+      "new_delta": 1.0833333332557231
+    }
+  ],
+  "independent_new_numeric_values": 0,
+  "new_live_numeric_requests": 0,
+  "new_owner_original_downloads": 0,
+  "narrow_hypotheses": {
+    "single_2014_errata_pdf_as_restaurant_correction": "NOT_SUPPORTED: pdf specifically G/P category edits, no 76飲食店 targeted row",
+    "only_2025_retro_link_caused_early_discrepancies": "INSUFFICIENT: old annual-vs-monthly also shows 2013–2015 residuals before latest adjustment",
+    "general_rounding_alone_within_same_vintage": "INCONSISTENT with >1 million JPY difference under same-vintage assumption",
+    "actual_root_cause": "UNKNOWN: matched annual/monthly snapshot and input pre-rounded monthly estimates unavailable"
+  },
+  "qa_decision": {
+    "S": "PASS_BOUNDED_NO_CHANGE",
+    "S_scope": "Current adjusted monthly 165 values only",
+    "C": "PARTIAL_ACQUISITION_NO_CHANGE",
+    "I": "NOT_ASSESSED_NO_CHANGE",
+    "A": "NOT_AUTHORIZED_NO_CHANGE",
+    "legacy": "HOLD_NO_CHANGE",
+    "source_items_pass_delta": 0
+  },
+  "next_required": [
+    "Recover as-issued same-vintage 2013–2015 month and year values from publisher release snapshots/official dated downloadable tables, ideally same issue.",
+    "Distinguish monthly time-series 'annual average' from the independent expanded survey annual sales measure; maintain national restaurant 76 and industry activity @cat01=06020, @tab=001, units 1e6 JPY.",
+    "Look for specific amendment notes involving restaurant 76, not 2014 generic errata; preserve every value and publication date.",
+    "If same-vintage after adjusting for link methodology still violates necessary rounding bound, request publisher methodology explanation or verifiable pre-rounded source."
+  ],
+  "citation_policy": "Official web sources independently consulted, URLs embedded; no claim of PDF author correction affecting 76 restaurant.",
+  "codex_runs": 0,
+  "analysis_execution": false
+}

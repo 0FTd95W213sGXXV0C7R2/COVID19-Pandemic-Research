@@ -1,0 +1,64 @@
+name: B03-9 JMIR primary-source audit
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: [.github/workflows/b03-9-jmir-publisher-original-check.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify JMIR original and published values
+        shell: bash
+        run: |
+          python - <<'PY'
+          import urllib.request,hashlib,datetime,json,pathlib,re,html
+          def jst(): return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat()
+          urls=["https://www.jmir.org/2021/7/e27982/XML","https://www.jmir.org/2021/7/e27982"]
+          record={"item":"B03-9","audit_jst":jst(),"source":"Miyawaki et al JMIR 2021 DOI 10.2196/27982","attempts":[],"saved":False,"qa":"HOLD"}
+          for u in urls:
+            step={"url":u,"started_jst":jst()}
+            try:
+              req=urllib.request.Request(u,headers={"User-Agent":"ResearchSourceQA/1.0"})
+              with urllib.request.urlopen(req,timeout=16) as f:
+                raw=f.read(2500001);step.update(status=f.status,received_jst=jst(),type=f.headers.get("Content-Type"))
+              assert len(raw)<2500001
+              txt=html.unescape(re.sub(r"<[^>]+>"," ",raw.decode("utf-8","replace")))
+              flat=re.sub(r"\s+"," ",txt).replace(",","")
+              needed=["24526","497","1159","2.0%","4.7%","6.6%","3.5%","5.2%","3.8%"]
+              missing=[x for x in needed if x not in flat]
+              lic="creativecommons.org/licenses/by/4.0" in raw.decode("utf-8","replace").lower() or "creative commons attribution" in flat.lower()
+              if missing or not lic:
+                step.update(result="HOLD",missing_values=missing,license_verified=lic)
+                record["attempts"].append(step)
+                continue
+              p=pathlib.Path("data/raw/research/b03-9/miyawaki_jmir_e27982_original.html")
+              p.parent.mkdir(parents=True,exist_ok=True)
+              p.write_bytes(raw)
+              sha=hashlib.sha256(raw).hexdigest()
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==sha
+              record.update(saved=True,qa="BOUNDED_SOURCE_PASS_CANDIDATE",original_path=str(p),source_url=u,acquired_jst=step["received_jst"],bytes=len(raw),sha256=sha,checked_published_fields=needed,license_verified=True,scope="Telemedicine use by education and urbanicity only; no inference about general medical access")
+              step["result"]="PASS";record["attempts"].append(step)
+              break
+            except Exception as e:
+              step.update(result="FAILED",error=type(e).__name__,detail=str(e)[:150],finished_jst=jst())
+              record["attempts"].append(step)
+          p=pathlib.Path("data/audits/CHATGPT_B03_9_JMIR_PUBLISHER_ARCHIVE_20261215.json")
+          p.parent.mkdir(parents=True,exist_ok=True)
+          p.write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps(record,ensure_ascii=False))
+          PY
+      - name: Save evidence
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/audits/CHATGPT_B03_9_JMIR_PUBLISHER_ARCHIVE_20261215.json
+          if [ -f data/raw/research/b03-9/miyawaki_jmir_e27982_original.html ]; then git add data/raw/research/b03-9/miyawaki_jmir_e27982_original.html; fi
+          git commit -m "audit(B03-9): JMIR publisher original source and rights QA"
+          for i in 1 2 3 4 5; do git pull --rebase origin research/acquisition-qa-r142 && git push origin HEAD:research/acquisition-qa-r142 && exit 0; sleep 2; done
+          exit 1

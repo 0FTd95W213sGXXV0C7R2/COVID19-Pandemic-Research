@@ -1,0 +1,39 @@
+{
+  "id": "DOT-AUD-20261215-197",
+  "recorded_jst": "2026-12-15T15:32:14.555+09:00",
+  "starting_head": "a4a44b42932a04bd644b464857ab6b61140b6e53",
+  "head_before_write": "a4a44b42932a04bd644b464857ab6b61140b6e53",
+  "protocol": "management/SIMPLE_ASSOCIATION_PROTOCOL_109_20261215.json",
+  "protocol_blob": "a2afa1626aa73bbbb0bad5bdff2a0df616ba185f",
+  "scope": "A01-1の2候補のうち、大阪の2021年4月の接合境界。原値の再取得・再照合、統計分析ではない。",
+  "purposeful_full_check": {
+    "N": 3,
+    "k": 3,
+    "pct": 100,
+    "verified_definition_checks": 3,
+    "indeterminate_within_design": 0,
+    "cumulative_unique": 3,
+    "research_numeric_rechecks": 0
+  },
+  "checks": [
+    {
+      "dimension": "地理・機関",
+      "source": "https://www.mhlw.go.jp/content/10900000/000833560.pdf#page=53",
+      "coordinate": "2021-09-06～09-12週・大阪府欄2行・注記",
+      "finding": "大阪市消防局・堺市消防局は別観測単位。52本部抽出の報告は都道府県全域の総数ではない。保健所等からの受入照会を含まず、COVID疑い列は確定感染列ではない。9月原表で構造を確認しただけで4月の対象本部と原値は未確認。"
+    },
+    {
+      "dimension": "政策対象・版",
+      "source": "https://www.pref.osaka.lg.jp/documents/7185/1227_4kisinai.pdf#page=1",
+      "coordinate": "1頁・重点措置Q3、協力金Q1/2",
+      "finding": "2021-04-05から04-24まで。区域内の大阪市内対象飲食店等への要請であり、府内の全消防本部・居民に一律曝露としない。堺市側に同時期の別要請がないとは未確認。"
+    },
+    {
+      "dimension": "週境界",
+      "source": "https://www.pref.osaka.lg.jp/o020090/kikaku/kinkyuzitai-20210425/kinkyuzitai-20210425.html",
+      "finding": "04-25から府全域の緊急事態措置。月～日の2021-04-19～25は、大阪市で重点措置6日＋緊急事態措置1日の混在週。暦と公表期間から判定した仕様監査であり、搬送の観測値ではない。"
+    }
+  ],
+  "guard": "府キーだけで政策を一律付与しない。開始週と切替週は月～日境界を固定し、混在週は単一カテゴリの単純比較から外すか日数を明示した別仕様。大阪市・堺市の2021年4月当時の管轄、別要請、観測対象、速報版と公表週を照合後にのみI-QA。2つの候補と109項目は維持し、I/Aと採否は据え置く。",
+  "source_bytes_archived": false
+}

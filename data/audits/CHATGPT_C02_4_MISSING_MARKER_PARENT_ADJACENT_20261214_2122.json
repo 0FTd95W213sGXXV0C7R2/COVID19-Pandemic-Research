@@ -1,0 +1,155 @@
+{
+  "recorded_at_jst": "2026-12-14T21:22:10+09:00",
+  "research_item": "C02-4",
+  "scope": "Three absent reason-by-sex-by-quarter observations, parent category and neighboring quarter controls",
+  "deduplication": {
+    "excluded_parallel_work": [
+      "H01-2",
+      "H01-12",
+      "C02-15",
+      "P01-6",
+      "P01-7",
+      "X01-19"
+    ],
+    "source_redownloads": 0,
+    "prior_audit_reference": "data/audits/CHATGPT_C02_4_THREE_ABSENT_COORDINATES_DIRECT_ESTAT_20261214_2120.json",
+    "shared_qa_register_edited": false
+  },
+  "official_source": {
+    "agency": "総務省統計局",
+    "survey": "労働力調査・詳細集計",
+    "e_stat_stats_data_id": "0003024374",
+    "e_stat_url": "https://www.e-stat.go.jp/dbview?sid=0003024374",
+    "metadata_last_updated": "2026-11-10",
+    "unit": "万人",
+    "fixed_keys": {
+      "tab": "15",
+      "cat03": "00",
+      "cat04": "00",
+      "area": "00000"
+    }
+  },
+  "prior_absent_coordinates": [
+    {
+      "time": "2017001012",
+      "sex": "1",
+      "reason": "006",
+      "api_status": 1,
+      "returned_rows": 0
+    },
+    {
+      "time": "2018000406",
+      "sex": "1",
+      "reason": "006",
+      "api_status": 1,
+      "returned_rows": 0
+    },
+    {
+      "time": "2023001012",
+      "sex": "2",
+      "reason": "003",
+      "api_status": 1,
+      "returned_rows": 0
+    }
+  ],
+  "new_e_stat_queries": [
+    {
+      "id": "parent_2017Q4_male_personal",
+      "time": "2017001012",
+      "sex": "1",
+      "reason": "005",
+      "raw_value": "29",
+      "unit": "万人",
+      "retrieved_at_jst": "2026-12-14T21:22:01.247+09:00",
+      "api_response_sha256": "a5b6140b1143acfc9e74d5ec136ce1c5ede29441c5a298bfc7a6319bac772e6c"
+    },
+    {
+      "id": "parent_2018Q2_male_personal",
+      "time": "2018000406",
+      "sex": "1",
+      "reason": "005",
+      "raw_value": "24",
+      "unit": "万人",
+      "retrieved_at_jst": "2026-12-14T21:22:03.197+09:00",
+      "api_response_sha256": "3b08178bdc10358c9c6059dea57ca34bbe77eb790ffec5ae76e8e8fff229e798"
+    },
+    {
+      "id": "parent_2023Q4_female_business",
+      "time": "2023001012",
+      "sex": "2",
+      "reason": "002",
+      "raw_value": "3",
+      "unit": "万人",
+      "retrieved_at_jst": "2026-12-14T21:22:04.800+09:00",
+      "api_response_sha256": "0eea709e51da74e2b13214fa7558b6548e83ac968e10e4ff80cf079500c4bfaa"
+    },
+    {
+      "id": "neighbor_2017Q3_male_childbirth",
+      "time": "2017000709",
+      "sex": "1",
+      "reason": "006",
+      "raw_value": "1",
+      "unit": "万人",
+      "retrieved_at_jst": "2026-12-14T21:22:06.623+09:00",
+      "api_response_sha256": "17206c2589f415edfeea0f4034e31fd5589d76ecb497afb85559e08ca5d93d47"
+    },
+    {
+      "id": "neighbor_2018Q3_male_childbirth",
+      "time": "2018000709",
+      "sex": "1",
+      "reason": "006",
+      "raw_value": "1",
+      "unit": "万人",
+      "retrieved_at_jst": "2026-12-14T21:22:08.431+09:00",
+      "api_response_sha256": "6e2063fd024d52fe0a46a53ada30a2b007f3d7f390652e5ed7d5d0814d822c64"
+    },
+    {
+      "id": "neighbor_2023Q3_female_economic",
+      "time": "2023000709",
+      "sex": "2",
+      "reason": "003",
+      "raw_value": "1",
+      "unit": "万人",
+      "retrieved_at_jst": "2026-12-14T21:22:10.366+09:00",
+      "api_response_sha256": "83dc593cf02488f646afefb4ae3bb259a021f1dc4656bc07d0b35d53d1c61512"
+    }
+  ],
+  "findings": {
+    "new_api_controls": "6/6 returned a single raw numerical value",
+    "three_absent_cells": "Remain absent from selected API table, not observed numeric zeros",
+    "publication_markers": "Official labor force survey documentation distinguishes 0 (smaller than displayed unit), － (no applicable figure), and … (not surveyed, tabulated, or computed). The table's e-Stat webpage also describes *** as no applicable figure or not tabulated. These general marker descriptions DO NOT identify which marker, if any, maps to the three missing API coordinates.",
+    "reason_not_resolved": "No cell-specific original result-table literal verified; cannot assign no-applicability, suppression, rounding, omitted collection, zero, or missing category to each.",
+    "vintage_warning": "Do not conflate as-published detailed database series and retrospectively recalculated benchmark-connected long time series."
+  },
+  "official_documentation": [
+    {
+      "url": "https://www.e-stat.go.jp/dbview?sid=0003024374",
+      "kind": "official e-Stat table landing page",
+      "note": "*** no applicable figure or not tabulated; 0 below reported unit"
+    },
+    {
+      "url": "https://www.stat.go.jp/data/roudou/sokuhou/nen/ft/pdf/index1.pdf",
+      "kind": "official 2022 basic summary usage caveat",
+      "note": "0, －, … have distinct definitions; basic summary is not direct cell evidence for detailed-table coordinates"
+    }
+  ],
+  "verification_limitations": [
+    "API response SHA alone is not raw official HTTP original byte preservation evidence.",
+    "The official summary text is for basic tabulation and must not be substituted for literal detailed-result-table cell markers.",
+    "No survey outcome analysis or source-vintage reconciliation carried out."
+  ],
+  "qa": {
+    "source": "HOLD",
+    "coverage": "PARTIAL_ACQUISITION / exact formal status remains unchanged",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "new_pass": false,
+    "legacy_qa_changed": false
+  },
+  "next_actions": [
+    "Locate saved official detailed result-table XLS/XLSX/PDF literal cell notation for exactly three coordinates using existing archives first.",
+    "Until literal source cell note is verified, maintain API_NOT_RETURNED_UNKNOWN_MARKER, distinct from reported numeric zero.",
+    "Reconcile as-published versus revised benchmark vintages only for a named intended analysis; no forced normalization."
+  ],
+  "saved_at_jst": "2026-12-14T21:22:10+09:00"
+}

@@ -1,0 +1,1685 @@
+{
+  "id": "DOT-AUD-20261214-147",
+  "item": "C02-4",
+  "scheduled_jst": "2026-12-14T06:00:00+09:00",
+  "recorded_jst": "2026-12-14T06:02:09.651+09:00",
+  "input_commit": "66ea459caba424ee6777c714e264733c7368f4bb",
+  "frame": {
+    "jst": "2026-12-14T06:00:51.081+09:00",
+    "industry": "全国の実数、同じ表示名の共通18欄、2018～2022年の5年を全数比較。2017年は2022版のみ別保全",
+    "region": "11地域の実数、2017～2022年の6年を同一地域名で全数比較（2022版に当該表がある場合）。2023～24は2024版に保全、前年比は除外",
+    "method": "全国の基本集計年平均と詳細集計の四半期平均を混ぜない。独立2公表版の目的全数比較。版差も原値保持。"
+  },
+  "sources": [
+    {
+      "edition": 2022,
+      "e_stat_stat_infid": "000040058480",
+      "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040058480",
+      "repository_path": "data/raw/research/dot147/C02-4_LFS_2022_ANNUAL_BASIC_ESTAT_000040058480.pdf",
+      "git_blob": "c3a57ccb61c0182823a58de9d9d0c953458d2355",
+      "bytes": 632465,
+      "sha256": "23d5b3fdd62ff05d3184ab7346e3daba38c11a44cfa3bc6c5b4bc359f378971d",
+      "pages": {
+        "industry": "p.12 table I-10",
+        "region": "p.21 table I-19"
+      }
+    },
+    {
+      "edition": 2024,
+      "e_stat_stat_infid": "000040267900",
+      "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=2&statInfId=000040267900",
+      "repository_path": "data/raw/research/dot147/C02-4_LFS_2024_ANNUAL_BASIC_ESTAT_000040267900.pdf",
+      "git_blob": "b9728474409319cabe0d98c1c4f9e88611525829",
+      "bytes": 654580,
+      "sha256": "608ccc1010f9b586cdee83a995db88e92ea8ded9d978ffd627be9f8d5d0eac07",
+      "pages": {
+        "industry": "p.12 table I-10",
+        "region": "p.20 table I-18"
+      }
+    }
+  ],
+  "check_script": {
+    "path": "scripts/research_management/dot147_lfs_annual_absence_publication_check.py",
+    "sha256": "790afe68d7035d6bfb57d75b67d82adf836055affb3c9a3437fcf66bff7c8c99"
+  },
+  "research_scope": "2017～2024暦年平均、労働力調査基本集計、万人。四半期の詳細集計、年度集計、都道府県推計とは別。",
+  "comparison": {
+    "N": 156,
+    "k": 156,
+    "fraction": 1,
+    "match": 156,
+    "mismatch": 0,
+    "indeterminate": 0,
+    "unique_checked": 156,
+    "unpaired_in_covered_frame": 76,
+    "scope_rate": 0.6724137931034483,
+    "scope_coverage": {
+      "industry": 144,
+      "region": 88,
+      "total": 232
+    },
+    "sampling_method": "共通版・年・項目を対象にした目的全数。無作為推定・別調査での値の検証ではない。"
+  },
+  "definition": [
+    "休業者は、仕事を持ちながら調査週に働いていない者のうち、賃金・休業手当等を受けている又は受ける予定の雇用者、および休み始めて30日未満の自営業主。家族従業者は含まない。",
+    "産業18欄は全国・男女区分のない総数、総数・農林業・非農林業を含む。非農林業は掲載主産業の単純和ではなく、漁業などや分類不能の産業を含む。地域11区分は統計局の地域ブロックで、行政47都道府県ではない。",
+    "実数欄だけを検査。前年比の行は範囲外。表示単位を万人のまま保ち、実人数や非公表値に換算しない。"
+  ],
+  "results": {
+    "industry": {
+      "columns": [
+        "総数",
+        "農業・林業",
+        "非農林業",
+        "建設業",
+        "製造業",
+        "情報通信業",
+        "運輸業・郵便業",
+        "卸売業・小売業",
+        "金融業・保険業",
+        "不動産業・物品賃貸業",
+        "学術研究・専門技術サービス業",
+        "宿泊業・飲食サービス業",
+        "生活関連サービス業・娯楽業",
+        "教育・学習支援業",
+        "医療・福祉",
+        "複合サービス事業",
+        "その他サービス業",
+        "公務"
+      ],
+      "comparison": [
+        {
+          "2022": "170",
+          "2024": "170",
+          "year": 2018,
+          "column": "総数",
+          "source_column": 1,
+          "match": true
+        },
+        {
+          "2022": "6",
+          "2024": "6",
+          "year": 2018,
+          "column": "農業・林業",
+          "source_column": 2,
+          "match": true
+        },
+        {
+          "2022": "164",
+          "2024": "164",
+          "year": 2018,
+          "column": "非農林業",
+          "source_column": 3,
+          "match": true
+        },
+        {
+          "2022": "12",
+          "2024": "12",
+          "year": 2018,
+          "column": "建設業",
+          "source_column": 4,
+          "match": true
+        },
+        {
+          "2022": "18",
+          "2024": "18",
+          "year": 2018,
+          "column": "製造業",
+          "source_column": 5,
+          "match": true
+        },
+        {
+          "2022": "6",
+          "2024": "6",
+          "year": 2018,
+          "column": "情報通信業",
+          "source_column": 6,
+          "match": true
+        },
+        {
+          "2022": "6",
+          "2024": "6",
+          "year": 2018,
+          "column": "運輸業・郵便業",
+          "source_column": 7,
+          "match": true
+        },
+        {
+          "2022": "21",
+          "2024": "21",
+          "year": 2018,
+          "column": "卸売業・小売業",
+          "source_column": 8,
+          "match": true
+        },
+        {
+          "2022": "5",
+          "2024": "5",
+          "year": 2018,
+          "column": "金融業・保険業",
+          "source_column": 9,
+          "match": true
+        },
+        {
+          "2022": "4",
+          "2024": "4",
+          "year": 2018,
+          "column": "不動産業・物品賃貸業",
+          "source_column": 10,
+          "match": true
+        },
+        {
+          "2022": "7",
+          "2024": "7",
+          "year": 2018,
+          "column": "学術研究・専門技術サービス業",
+          "source_column": 11,
+          "match": true
+        },
+        {
+          "2022": "12",
+          "2024": "12",
+          "year": 2018,
+          "column": "宿泊業・飲食サービス業",
+          "source_column": 12,
+          "match": true
+        },
+        {
+          "2022": "6",
+          "2024": "6",
+          "year": 2018,
+          "column": "生活関連サービス業・娯楽業",
+          "source_column": 13,
+          "match": true
+        },
+        {
+          "2022": "14",
+          "2024": "14",
+          "year": 2018,
+          "column": "教育・学習支援業",
+          "source_column": 14,
+          "match": true
+        },
+        {
+          "2022": "24",
+          "2024": "24",
+          "year": 2018,
+          "column": "医療・福祉",
+          "source_column": 15,
+          "match": true
+        },
+        {
+          "2022": "1",
+          "2024": "1",
+          "year": 2018,
+          "column": "複合サービス事業",
+          "source_column": 16,
+          "match": true
+        },
+        {
+          "2022": "11",
+          "2024": "11",
+          "year": 2018,
+          "column": "その他サービス業",
+          "source_column": 17,
+          "match": true
+        },
+        {
+          "2022": "5",
+          "2024": "5",
+          "year": 2018,
+          "column": "公務",
+          "source_column": 18,
+          "match": true
+        },
+        {
+          "2022": "177",
+          "2024": "177",
+          "year": 2019,
+          "column": "総数",
+          "source_column": 1,
+          "match": true
+        },
+        {
+          "2022": "7",
+          "2024": "7",
+          "year": 2019,
+          "column": "農業・林業",
+          "source_column": 2,
+          "match": true
+        },
+        {
+          "2022": "171",
+          "2024": "171",
+          "year": 2019,
+          "column": "非農林業",
+          "source_column": 3,
+          "match": true
+        },
+        {
+          "2022": "12",
+          "2024": "12",
+          "year": 2019,
+          "column": "建設業",
+          "source_column": 4,
+          "match": true
+        },
+        {
+          "2022": "18",
+          "2024": "18",
+          "year": 2019,
+          "column": "製造業",
+          "source_column": 5,
+          "match": true
+        },
+        {
+          "2022": "6",
+          "2024": "6",
+          "year": 2019,
+          "column": "情報通信業",
+          "source_column": 6,
+          "match": true
+        },
+        {
+          "2022": "7",
+          "2024": "7",
+          "year": 2019,
+          "column": "運輸業・郵便業",
+          "source_column": 7,
+          "match": true
+        },
+        {
+          "2022": "22",
+          "2024": "22",
+          "year": 2019,
+          "column": "卸売業・小売業",
+          "source_column": 8,
+          "match": true
+        },
+        {
+          "2022": "4",
+          "2024": "4",
+          "year": 2019,
+          "column": "金融業・保険業",
+          "source_column": 9,
+          "match": true
+        },
+        {
+          "2022": "4",
+          "2024": "4",
+          "year": 2019,
+          "column": "不動産業・物品賃貸業",
+          "source_column": 10,
+          "match": true
+        },
+        {
+          "2022": "6",
+          "2024": "6",
+          "year": 2019,
+          "column": "学術研究・専門技術サービス業",
+          "source_column": 11,
+          "match": true
+        },
+        {
+          "2022": "13",
+          "2024": "13",
+          "year": 2019,
+          "column": "宿泊業・飲食サービス業",
+          "source_column": 12,
+          "match": true
+        },
+        {
+          "2022": "7",
+          "2024": "7",
+          "year": 2019,
+          "column": "生活関連サービス業・娯楽業",
+          "source_column": 13,
+          "match": true
+        },
+        {
+          "2022": "15",
+          "2024": "15",
+          "year": 2019,
+          "column": "教育・学習支援業",
+          "source_column": 14,
+          "match": true
+        },
+        {
+          "2022": "26",
+          "2024": "26",
+          "year": 2019,
+          "column": "医療・福祉",
+          "source_column": 15,
+          "match": true
+        },
+        {
+          "2022": "1",
+          "2024": "1",
+          "year": 2019,
+          "column": "複合サービス事業",
+          "source_column": 16,
+          "match": true
+        },
+        {
+          "2022": "10",
+          "2024": "10",
+          "year": 2019,
+          "column": "その他サービス業",
+          "source_column": 17,
+          "match": true
+        },
+        {
+          "2022": "6",
+          "2024": "6",
+          "year": 2019,
+          "column": "公務",
+          "source_column": 18,
+          "match": true
+        },
+        {
+          "2022": "258",
+          "2024": "258",
+          "year": 2020,
+          "column": "総数",
+          "source_column": 1,
+          "match": true
+        },
+        {
+          "2022": "7",
+          "2024": "7",
+          "year": 2020,
+          "column": "農業・林業",
+          "source_column": 2,
+          "match": true
+        },
+        {
+          "2022": "251",
+          "2024": "251",
+          "year": 2020,
+          "column": "非農林業",
+          "source_column": 3,
+          "match": true
+        },
+        {
+          "2022": "17",
+          "2024": "17",
+          "year": 2020,
+          "column": "建設業",
+          "source_column": 4,
+          "match": true
+        },
+        {
+          "2022": "27",
+          "2024": "27",
+          "year": 2020,
+          "column": "製造業",
+          "source_column": 5,
+          "match": true
+        },
+        {
+          "2022": "7",
+          "2024": "7",
+          "year": 2020,
+          "column": "情報通信業",
+          "source_column": 6,
+          "match": true
+        },
+        {
+          "2022": "11",
+          "2024": "11",
+          "year": 2020,
+          "column": "運輸業・郵便業",
+          "source_column": 7,
+          "match": true
+        },
+        {
+          "2022": "32",
+          "2024": "32",
+          "year": 2020,
+          "column": "卸売業・小売業",
+          "source_column": 8,
+          "match": true
+        },
+        {
+          "2022": "6",
+          "2024": "6",
+          "year": 2020,
+          "column": "金融業・保険業",
+          "source_column": 9,
+          "match": true
+        },
+        {
+          "2022": "5",
+          "2024": "5",
+          "year": 2020,
+          "column": "不動産業・物品賃貸業",
+          "source_column": 10,
+          "match": true
+        },
+        {
+          "2022": "10",
+          "2024": "10",
+          "year": 2020,
+          "column": "学術研究・専門技術サービス業",
+          "source_column": 11,
+          "match": true
+        },
+        {
+          "2022": "30",
+          "2024": "30",
+          "year": 2020,
+          "column": "宿泊業・飲食サービス業",
+          "source_column": 12,
+          "match": true
+        },
+        {
+          "2022": "15",
+          "2024": "15",
+          "year": 2020,
+          "column": "生活関連サービス業・娯楽業",
+          "source_column": 13,
+          "match": true
+        },
+        {
+          "2022": "19",
+          "2024": "19",
+          "year": 2020,
+          "column": "教育・学習支援業",
+          "source_column": 14,
+          "match": true
+        },
+        {
+          "2022": "30",
+          "2024": "30",
+          "year": 2020,
+          "column": "医療・福祉",
+          "source_column": 15,
+          "match": true
+        },
+        {
+          "2022": "1",
+          "2024": "1",
+          "year": 2020,
+          "column": "複合サービス事業",
+          "source_column": 16,
+          "match": true
+        },
+        {
+          "2022": "17",
+          "2024": "17",
+          "year": 2020,
+          "column": "その他サービス業",
+          "source_column": 17,
+          "match": true
+        },
+        {
+          "2022": "7",
+          "2024": "7",
+          "year": 2020,
+          "column": "公務",
+          "source_column": 18,
+          "match": true
+        },
+        {
+          "2022": "208",
+          "2024": "208",
+          "year": 2021,
+          "column": "総数",
+          "source_column": 1,
+          "match": true
+        },
+        {
+          "2022": "6",
+          "2024": "6",
+          "year": 2021,
+          "column": "農業・林業",
+          "source_column": 2,
+          "match": true
+        },
+        {
+          "2022": "201",
+          "2024": "201",
+          "year": 2021,
+          "column": "非農林業",
+          "source_column": 3,
+          "match": true
+        },
+        {
+          "2022": "15",
+          "2024": "15",
+          "year": 2021,
+          "column": "建設業",
+          "source_column": 4,
+          "match": true
+        },
+        {
+          "2022": "20",
+          "2024": "20",
+          "year": 2021,
+          "column": "製造業",
+          "source_column": 5,
+          "match": true
+        },
+        {
+          "2022": "6",
+          "2024": "6",
+          "year": 2021,
+          "column": "情報通信業",
+          "source_column": 6,
+          "match": true
+        },
+        {
+          "2022": "10",
+          "2024": "10",
+          "year": 2021,
+          "column": "運輸業・郵便業",
+          "source_column": 7,
+          "match": true
+        },
+        {
+          "2022": "23",
+          "2024": "23",
+          "year": 2021,
+          "column": "卸売業・小売業",
+          "source_column": 8,
+          "match": true
+        },
+        {
+          "2022": "5",
+          "2024": "5",
+          "year": 2021,
+          "column": "金融業・保険業",
+          "source_column": 9,
+          "match": true
+        },
+        {
+          "2022": "4",
+          "2024": "4",
+          "year": 2021,
+          "column": "不動産業・物品賃貸業",
+          "source_column": 10,
+          "match": true
+        },
+        {
+          "2022": "8",
+          "2024": "8",
+          "year": 2021,
+          "column": "学術研究・専門技術サービス業",
+          "source_column": 11,
+          "match": true
+        },
+        {
+          "2022": "25",
+          "2024": "25",
+          "year": 2021,
+          "column": "宿泊業・飲食サービス業",
+          "source_column": 12,
+          "match": true
+        },
+        {
+          "2022": "9",
+          "2024": "9",
+          "year": 2021,
+          "column": "生活関連サービス業・娯楽業",
+          "source_column": 13,
+          "match": true
+        },
+        {
+          "2022": "15",
+          "2024": "15",
+          "year": 2021,
+          "column": "教育・学習支援業",
+          "source_column": 14,
+          "match": true
+        },
+        {
+          "2022": "28",
+          "2024": "28",
+          "year": 2021,
+          "column": "医療・福祉",
+          "source_column": 15,
+          "match": true
+        },
+        {
+          "2022": "1",
+          "2024": "1",
+          "year": 2021,
+          "column": "複合サービス事業",
+          "source_column": 16,
+          "match": true
+        },
+        {
+          "2022": "13",
+          "2024": "13",
+          "year": 2021,
+          "column": "その他サービス業",
+          "source_column": 17,
+          "match": true
+        },
+        {
+          "2022": "6",
+          "2024": "6",
+          "year": 2021,
+          "column": "公務",
+          "source_column": 18,
+          "match": true
+        },
+        {
+          "2022": "213",
+          "2024": "213",
+          "year": 2022,
+          "column": "総数",
+          "source_column": 1,
+          "match": true
+        },
+        {
+          "2022": "6",
+          "2024": "6",
+          "year": 2022,
+          "column": "農業・林業",
+          "source_column": 2,
+          "match": true
+        },
+        {
+          "2022": "207",
+          "2024": "207",
+          "year": 2022,
+          "column": "非農林業",
+          "source_column": 3,
+          "match": true
+        },
+        {
+          "2022": "15",
+          "2024": "15",
+          "year": 2022,
+          "column": "建設業",
+          "source_column": 4,
+          "match": true
+        },
+        {
+          "2022": "23",
+          "2024": "23",
+          "year": 2022,
+          "column": "製造業",
+          "source_column": 5,
+          "match": true
+        },
+        {
+          "2022": "7",
+          "2024": "7",
+          "year": 2022,
+          "column": "情報通信業",
+          "source_column": 6,
+          "match": true
+        },
+        {
+          "2022": "10",
+          "2024": "10",
+          "year": 2022,
+          "column": "運輸業・郵便業",
+          "source_column": 7,
+          "match": true
+        },
+        {
+          "2022": "25",
+          "2024": "25",
+          "year": 2022,
+          "column": "卸売業・小売業",
+          "source_column": 8,
+          "match": true
+        },
+        {
+          "2022": "6",
+          "2024": "6",
+          "year": 2022,
+          "column": "金融業・保険業",
+          "source_column": 9,
+          "match": true
+        },
+        {
+          "2022": "4",
+          "2024": "4",
+          "year": 2022,
+          "column": "不動産業・物品賃貸業",
+          "source_column": 10,
+          "match": true
+        },
+        {
+          "2022": "8",
+          "2024": "8",
+          "year": 2022,
+          "column": "学術研究・専門技術サービス業",
+          "source_column": 11,
+          "match": true
+        },
+        {
+          "2022": "16",
+          "2024": "16",
+          "year": 2022,
+          "column": "宿泊業・飲食サービス業",
+          "source_column": 12,
+          "match": true
+        },
+        {
+          "2022": "8",
+          "2024": "8",
+          "year": 2022,
+          "column": "生活関連サービス業・娯楽業",
+          "source_column": 13,
+          "match": true
+        },
+        {
+          "2022": "17",
+          "2024": "17",
+          "year": 2022,
+          "column": "教育・学習支援業",
+          "source_column": 14,
+          "match": true
+        },
+        {
+          "2022": "34",
+          "2024": "34",
+          "year": 2022,
+          "column": "医療・福祉",
+          "source_column": 15,
+          "match": true
+        },
+        {
+          "2022": "1",
+          "2024": "1",
+          "year": 2022,
+          "column": "複合サービス事業",
+          "source_column": 16,
+          "match": true
+        },
+        {
+          "2022": "14",
+          "2024": "14",
+          "year": 2022,
+          "column": "その他サービス業",
+          "source_column": 17,
+          "match": true
+        },
+        {
+          "2022": "8",
+          "2024": "8",
+          "year": 2022,
+          "column": "公務",
+          "source_column": 18,
+          "match": true
+        }
+      ],
+      "scope": {
+        "2017": {
+          "edition": "2022",
+          "raw": [
+            "152",
+            "6",
+            "146",
+            "10",
+            "16",
+            "4",
+            "6",
+            "18",
+            "4",
+            "3",
+            "6",
+            "10",
+            "6",
+            "12",
+            "23",
+            "1",
+            "9",
+            "5"
+          ]
+        },
+        "2018": {
+          "edition": "2024",
+          "raw": [
+            "170",
+            "6",
+            "164",
+            "12",
+            "18",
+            "6",
+            "6",
+            "21",
+            "5",
+            "4",
+            "7",
+            "12",
+            "6",
+            "14",
+            "24",
+            "1",
+            "11",
+            "5"
+          ]
+        },
+        "2019": {
+          "edition": "2024",
+          "raw": [
+            "177",
+            "7",
+            "171",
+            "12",
+            "18",
+            "6",
+            "7",
+            "22",
+            "4",
+            "4",
+            "6",
+            "13",
+            "7",
+            "15",
+            "26",
+            "1",
+            "10",
+            "6"
+          ]
+        },
+        "2020": {
+          "edition": "2024",
+          "raw": [
+            "258",
+            "7",
+            "251",
+            "17",
+            "27",
+            "7",
+            "11",
+            "32",
+            "6",
+            "5",
+            "10",
+            "30",
+            "15",
+            "19",
+            "30",
+            "1",
+            "17",
+            "7"
+          ]
+        },
+        "2021": {
+          "edition": "2024",
+          "raw": [
+            "208",
+            "6",
+            "201",
+            "15",
+            "20",
+            "6",
+            "10",
+            "23",
+            "5",
+            "4",
+            "8",
+            "25",
+            "9",
+            "15",
+            "28",
+            "1",
+            "13",
+            "6"
+          ]
+        },
+        "2022": {
+          "edition": "2024",
+          "raw": [
+            "213",
+            "6",
+            "207",
+            "15",
+            "23",
+            "7",
+            "10",
+            "25",
+            "6",
+            "4",
+            "8",
+            "16",
+            "8",
+            "17",
+            "34",
+            "1",
+            "14",
+            "8"
+          ]
+        },
+        "2023": {
+          "edition": "2024",
+          "raw": [
+            "189",
+            "6",
+            "183",
+            "13",
+            "20",
+            "7",
+            "9",
+            "21",
+            "6",
+            "4",
+            "7",
+            "12",
+            "7",
+            "16",
+            "30",
+            "1",
+            "12",
+            "8"
+          ]
+        },
+        "2024": {
+          "edition": "2024",
+          "raw": [
+            "195",
+            "7",
+            "189",
+            "13",
+            "22",
+            "7",
+            "8",
+            "23",
+            "5",
+            "4",
+            "7",
+            "12",
+            "7",
+            "15",
+            "31",
+            "1",
+            "13",
+            "8"
+          ]
+        }
+      },
+      "compared": 90,
+      "matches": 90,
+      "unique_covered": 144
+    },
+    "region": {
+      "columns": [
+        "北海道",
+        "東北",
+        "南関東",
+        "北関東・甲信",
+        "北陸",
+        "東海",
+        "近畿",
+        "中国",
+        "四国",
+        "九州",
+        "沖縄"
+      ],
+      "comparison": [
+        {
+          "2022": "6",
+          "2024": "6",
+          "year": 2017,
+          "column": "北海道",
+          "source_column": 1,
+          "match": true
+        },
+        {
+          "2022": "11",
+          "2024": "11",
+          "year": 2017,
+          "column": "東北",
+          "source_column": 2,
+          "match": true
+        },
+        {
+          "2022": "50",
+          "2024": "50",
+          "year": 2017,
+          "column": "南関東",
+          "source_column": 3,
+          "match": true
+        },
+        {
+          "2022": "12",
+          "2024": "12",
+          "year": 2017,
+          "column": "北関東・甲信",
+          "source_column": 4,
+          "match": true
+        },
+        {
+          "2022": "5",
+          "2024": "5",
+          "year": 2017,
+          "column": "北陸",
+          "source_column": 5,
+          "match": true
+        },
+        {
+          "2022": "17",
+          "2024": "17",
+          "year": 2017,
+          "column": "東海",
+          "source_column": 6,
+          "match": true
+        },
+        {
+          "2022": "23",
+          "2024": "23",
+          "year": 2017,
+          "column": "近畿",
+          "source_column": 7,
+          "match": true
+        },
+        {
+          "2022": "8",
+          "2024": "8",
+          "year": 2017,
+          "column": "中国",
+          "source_column": 8,
+          "match": true
+        },
+        {
+          "2022": "4",
+          "2024": "4",
+          "year": 2017,
+          "column": "四国",
+          "source_column": 9,
+          "match": true
+        },
+        {
+          "2022": "16",
+          "2024": "16",
+          "year": 2017,
+          "column": "九州",
+          "source_column": 10,
+          "match": true
+        },
+        {
+          "2022": "2",
+          "2024": "2",
+          "year": 2017,
+          "column": "沖縄",
+          "source_column": 11,
+          "match": true
+        },
+        {
+          "2022": "6",
+          "2024": "6",
+          "year": 2018,
+          "column": "北海道",
+          "source_column": 1,
+          "match": true
+        },
+        {
+          "2022": "12",
+          "2024": "12",
+          "year": 2018,
+          "column": "東北",
+          "source_column": 2,
+          "match": true
+        },
+        {
+          "2022": "56",
+          "2024": "56",
+          "year": 2018,
+          "column": "南関東",
+          "source_column": 3,
+          "match": true
+        },
+        {
+          "2022": "12",
+          "2024": "12",
+          "year": 2018,
+          "column": "北関東・甲信",
+          "source_column": 4,
+          "match": true
+        },
+        {
+          "2022": "7",
+          "2024": "7",
+          "year": 2018,
+          "column": "北陸",
+          "source_column": 5,
+          "match": true
+        },
+        {
+          "2022": "19",
+          "2024": "19",
+          "year": 2018,
+          "column": "東海",
+          "source_column": 6,
+          "match": true
+        },
+        {
+          "2022": "25",
+          "2024": "25",
+          "year": 2018,
+          "column": "近畿",
+          "source_column": 7,
+          "match": true
+        },
+        {
+          "2022": "10",
+          "2024": "10",
+          "year": 2018,
+          "column": "中国",
+          "source_column": 8,
+          "match": true
+        },
+        {
+          "2022": "4",
+          "2024": "4",
+          "year": 2018,
+          "column": "四国",
+          "source_column": 9,
+          "match": true
+        },
+        {
+          "2022": "18",
+          "2024": "18",
+          "year": 2018,
+          "column": "九州",
+          "source_column": 10,
+          "match": true
+        },
+        {
+          "2022": "2",
+          "2024": "2",
+          "year": 2018,
+          "column": "沖縄",
+          "source_column": 11,
+          "match": true
+        },
+        {
+          "2022": "7",
+          "2024": "7",
+          "year": 2019,
+          "column": "北海道",
+          "source_column": 1,
+          "match": true
+        },
+        {
+          "2022": "11",
+          "2024": "11",
+          "year": 2019,
+          "column": "東北",
+          "source_column": 2,
+          "match": true
+        },
+        {
+          "2022": "57",
+          "2024": "57",
+          "year": 2019,
+          "column": "南関東",
+          "source_column": 3,
+          "match": true
+        },
+        {
+          "2022": "12",
+          "2024": "12",
+          "year": 2019,
+          "column": "北関東・甲信",
+          "source_column": 4,
+          "match": true
+        },
+        {
+          "2022": "7",
+          "2024": "7",
+          "year": 2019,
+          "column": "北陸",
+          "source_column": 5,
+          "match": true
+        },
+        {
+          "2022": "20",
+          "2024": "20",
+          "year": 2019,
+          "column": "東海",
+          "source_column": 6,
+          "match": true
+        },
+        {
+          "2022": "27",
+          "2024": "27",
+          "year": 2019,
+          "column": "近畿",
+          "source_column": 7,
+          "match": true
+        },
+        {
+          "2022": "10",
+          "2024": "10",
+          "year": 2019,
+          "column": "中国",
+          "source_column": 8,
+          "match": true
+        },
+        {
+          "2022": "5",
+          "2024": "5",
+          "year": 2019,
+          "column": "四国",
+          "source_column": 9,
+          "match": true
+        },
+        {
+          "2022": "19",
+          "2024": "19",
+          "year": 2019,
+          "column": "九州",
+          "source_column": 10,
+          "match": true
+        },
+        {
+          "2022": "2",
+          "2024": "2",
+          "year": 2019,
+          "column": "沖縄",
+          "source_column": 11,
+          "match": true
+        },
+        {
+          "2022": "10",
+          "2024": "10",
+          "year": 2020,
+          "column": "北海道",
+          "source_column": 1,
+          "match": true
+        },
+        {
+          "2022": "14",
+          "2024": "14",
+          "year": 2020,
+          "column": "東北",
+          "source_column": 2,
+          "match": true
+        },
+        {
+          "2022": "90",
+          "2024": "90",
+          "year": 2020,
+          "column": "南関東",
+          "source_column": 3,
+          "match": true
+        },
+        {
+          "2022": "19",
+          "2024": "19",
+          "year": 2020,
+          "column": "北関東・甲信",
+          "source_column": 4,
+          "match": true
+        },
+        {
+          "2022": "10",
+          "2024": "10",
+          "year": 2020,
+          "column": "北陸",
+          "source_column": 5,
+          "match": true
+        },
+        {
+          "2022": "28",
+          "2024": "28",
+          "year": 2020,
+          "column": "東海",
+          "source_column": 6,
+          "match": true
+        },
+        {
+          "2022": "42",
+          "2024": "42",
+          "year": 2020,
+          "column": "近畿",
+          "source_column": 7,
+          "match": true
+        },
+        {
+          "2022": "12",
+          "2024": "12",
+          "year": 2020,
+          "column": "中国",
+          "source_column": 8,
+          "match": true
+        },
+        {
+          "2022": "6",
+          "2024": "6",
+          "year": 2020,
+          "column": "四国",
+          "source_column": 9,
+          "match": true
+        },
+        {
+          "2022": "23",
+          "2024": "23",
+          "year": 2020,
+          "column": "九州",
+          "source_column": 10,
+          "match": true
+        },
+        {
+          "2022": "3",
+          "2024": "3",
+          "year": 2020,
+          "column": "沖縄",
+          "source_column": 11,
+          "match": true
+        },
+        {
+          "2022": "9",
+          "2024": "9",
+          "year": 2021,
+          "column": "北海道",
+          "source_column": 1,
+          "match": true
+        },
+        {
+          "2022": "13",
+          "2024": "13",
+          "year": 2021,
+          "column": "東北",
+          "source_column": 2,
+          "match": true
+        },
+        {
+          "2022": "68",
+          "2024": "68",
+          "year": 2021,
+          "column": "南関東",
+          "source_column": 3,
+          "match": true
+        },
+        {
+          "2022": "14",
+          "2024": "14",
+          "year": 2021,
+          "column": "北関東・甲信",
+          "source_column": 4,
+          "match": true
+        },
+        {
+          "2022": "8",
+          "2024": "8",
+          "year": 2021,
+          "column": "北陸",
+          "source_column": 5,
+          "match": true
+        },
+        {
+          "2022": "23",
+          "2024": "23",
+          "year": 2021,
+          "column": "東海",
+          "source_column": 6,
+          "match": true
+        },
+        {
+          "2022": "34",
+          "2024": "34",
+          "year": 2021,
+          "column": "近畿",
+          "source_column": 7,
+          "match": true
+        },
+        {
+          "2022": "11",
+          "2024": "11",
+          "year": 2021,
+          "column": "中国",
+          "source_column": 8,
+          "match": true
+        },
+        {
+          "2022": "5",
+          "2024": "5",
+          "year": 2021,
+          "column": "四国",
+          "source_column": 9,
+          "match": true
+        },
+        {
+          "2022": "19",
+          "2024": "19",
+          "year": 2021,
+          "column": "九州",
+          "source_column": 10,
+          "match": true
+        },
+        {
+          "2022": "3",
+          "2024": "3",
+          "year": 2021,
+          "column": "沖縄",
+          "source_column": 11,
+          "match": true
+        },
+        {
+          "2022": "8",
+          "2024": "8",
+          "year": 2022,
+          "column": "北海道",
+          "source_column": 1,
+          "match": true
+        },
+        {
+          "2022": "14",
+          "2024": "14",
+          "year": 2022,
+          "column": "東北",
+          "source_column": 2,
+          "match": true
+        },
+        {
+          "2022": "69",
+          "2024": "69",
+          "year": 2022,
+          "column": "南関東",
+          "source_column": 3,
+          "match": true
+        },
+        {
+          "2022": "14",
+          "2024": "14",
+          "year": 2022,
+          "column": "北関東・甲信",
+          "source_column": 4,
+          "match": true
+        },
+        {
+          "2022": "8",
+          "2024": "8",
+          "year": 2022,
+          "column": "北陸",
+          "source_column": 5,
+          "match": true
+        },
+        {
+          "2022": "25",
+          "2024": "25",
+          "year": 2022,
+          "column": "東海",
+          "source_column": 6,
+          "match": true
+        },
+        {
+          "2022": "33",
+          "2024": "33",
+          "year": 2022,
+          "column": "近畿",
+          "source_column": 7,
+          "match": true
+        },
+        {
+          "2022": "11",
+          "2024": "11",
+          "year": 2022,
+          "column": "中国",
+          "source_column": 8,
+          "match": true
+        },
+        {
+          "2022": "6",
+          "2024": "6",
+          "year": 2022,
+          "column": "四国",
+          "source_column": 9,
+          "match": true
+        },
+        {
+          "2022": "20",
+          "2024": "20",
+          "year": 2022,
+          "column": "九州",
+          "source_column": 10,
+          "match": true
+        },
+        {
+          "2022": "3",
+          "2024": "3",
+          "year": 2022,
+          "column": "沖縄",
+          "source_column": 11,
+          "match": true
+        }
+      ],
+      "scope": {
+        "2017": {
+          "edition": "2024",
+          "raw": [
+            "6",
+            "11",
+            "50",
+            "12",
+            "5",
+            "17",
+            "23",
+            "8",
+            "4",
+            "16",
+            "2"
+          ]
+        },
+        "2018": {
+          "edition": "2024",
+          "raw": [
+            "6",
+            "12",
+            "56",
+            "12",
+            "7",
+            "19",
+            "25",
+            "10",
+            "4",
+            "18",
+            "2"
+          ]
+        },
+        "2019": {
+          "edition": "2024",
+          "raw": [
+            "7",
+            "11",
+            "57",
+            "12",
+            "7",
+            "20",
+            "27",
+            "10",
+            "5",
+            "19",
+            "2"
+          ]
+        },
+        "2020": {
+          "edition": "2024",
+          "raw": [
+            "10",
+            "14",
+            "90",
+            "19",
+            "10",
+            "28",
+            "42",
+            "12",
+            "6",
+            "23",
+            "3"
+          ]
+        },
+        "2021": {
+          "edition": "2024",
+          "raw": [
+            "9",
+            "13",
+            "68",
+            "14",
+            "8",
+            "23",
+            "34",
+            "11",
+            "5",
+            "19",
+            "3"
+          ]
+        },
+        "2022": {
+          "edition": "2024",
+          "raw": [
+            "8",
+            "14",
+            "69",
+            "14",
+            "8",
+            "25",
+            "33",
+            "11",
+            "6",
+            "20",
+            "3"
+          ]
+        },
+        "2023": {
+          "edition": "2024",
+          "raw": [
+            "7",
+            "12",
+            "62",
+            "14",
+            "7",
+            "21",
+            "30",
+            "10",
+            "5",
+            "18",
+            "3"
+          ]
+        },
+        "2024": {
+          "edition": "2024",
+          "raw": [
+            "8",
+            "12",
+            "64",
+            "14",
+            "8",
+            "23",
+            "31",
+            "11",
+            "5",
+            "18",
+            "3"
+          ]
+        }
+      },
+      "compared": 66,
+      "matches": 66,
+      "unique_covered": 88
+    }
+  },
+  "restart": "四半期や都道府県、地域×業種交差の必要粒度は既存範囲と照合し、該当する公式表だけを次に特定。全国の2017年全18欄、2023～24年の2軸58欄は別版検証未実施、原典保存済み。対象と同じ版を再取得しない。",
+  "formal_quality": "HOLD_UNCHANGED",
+  "formal_adoption": "UNCHANGED",
+  "analysis": "NOT_RUN"
+}

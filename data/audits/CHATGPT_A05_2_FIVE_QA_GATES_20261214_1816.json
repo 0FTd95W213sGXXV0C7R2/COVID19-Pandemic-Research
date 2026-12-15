@@ -1,0 +1,77 @@
+{
+  "audit_id": "CHATGPT_A05_2_FIVE_QA_GATES_20261214_1816",
+  "recorded_at_jst": "2026-12-14T18:16:14+09:00",
+  "item_id": "A05-2",
+  "source_policy": "management/POLICY.md",
+  "source_ledger": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+  "before_item_status": "HOLD",
+  "proposed_result": "five individually PASS conditions (1,4,5,6,7); two partial conditions (2,3); overall HOLD",
+  "fixed_scope": {
+    "years": "2017-2024",
+    "areas": 48,
+    "population_concepts": 2,
+    "sex_categories": 3,
+    "t10_age_categories": 19,
+    "t11_age_categories": 6,
+    "source_cells": 57600,
+    "table10_original_cells": 43776,
+    "table11_original_cells": 13824
+  },
+  "requirements": {
+    "criterion1": {
+      "decision": "PASS",
+      "source": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+      "git_blob": "e0c3764c6a13a1956b70bba448494075cf075376",
+      "evidence": "Parsed 110 CSV records with RFC4180-style quoting; A05-2 exactly 18 of 18 columns, zero empty fields, zero exact unknown 不明 and zero standalone 未確認/未確定/HOLD values; scope metadata remains explicitly marked HOLD in narrative, not omitted."
+    },
+    "criterion4": {
+      "decision": "PASS",
+      "evidence": "Ten publisher e-Stat XLSX sources identified with official statInfId,fileKind, year, SHA, and 2024 statistical bureau source PDF. R475/R476/R477/R478/R479 and R482 preserved."
+    },
+    "criterion5": {
+      "decision": "PASS",
+      "evidence": "Official direct retrieval and original source receipts with acquisition JST and SHA in R457/R475-R479; reuse timestamps separated from original-download timestamps; registry has corresponding dates."
+    },
+    "criterion6": {
+      "decision": "PASS",
+      "evidence": "All 10 source documents and bounded candidate panels audit reports linked to GitHub files and fixed SHA in R482 and R457/R475-R481."
+    },
+    "criterion7": {
+      "decision": "PASS",
+      "evidence": "Full 57600 source cells stored and published original SHA matched remote GitHub byte readback; R480 original XLSX independently source-checked 2802/2802 and R481 original XLSX independently source-checked 2518/2518 (5320/5320; zero mismatch) with stratified sampling designed for >=95% chance to detect >=1% source error; not a proof of zero error."
+    },
+    "criterion2": {
+      "decision": "VERIFIED_FOR_OBSERVED_SUBSET",
+      "evidence": "57600 source cells complete, but full longitudinal as-issued vs revised age-by-sex and numerator-specific annual-vs-interval denominator admissibility unresolved"
+    },
+    "criterion3": {
+      "decision": "VERIFIED_FOR_OBSERVED_SUBSET",
+      "evidence": "Publisher axes defined, but official 2017-2019 intercensal revised and 2020 census pivot and 2021-24 published editions not approved for harmonized temporal statistical use until vintage selection/denominator compatibility finalized"
+    }
+  },
+  "additional_checked_this_turn": {
+    "source": "data/audits/CHATGPT_A05_2_OFFICIAL_REVISION_BRIDGE_20261214_1815.json",
+    "revised_prefecture_japanese_annual_matched": 21,
+    "matched_national_total_rounded": 3,
+    "unverified_full_age_sex_revision_differences": true
+  },
+  "source_evidence_paths": [
+    "data/audits/R457_A05_2_21432_DIRECT_XLSX_SOURCE_BRIDGE.json",
+    "data/audits/R475_A05_2_JAPANESE_21432_DIRECT_XLSX_SOURCE_QA.json",
+    "data/audits/R476_A05_2_2021_2024_T11_DIRECT_XLSX_JAPANESE_TOTAL_QA.json",
+    "data/audits/R477_A05_2_2017_2024_NATIONAL_8_DIRECT_OFFICIAL_PDF_TABLE1.json",
+    "data/audits/R478_A05_2_2017_2024_NATIONAL_912_ORIGINAL_T10_QA.json",
+    "data/audits/R479_A05_2_SIX_REMAINING_YEARS_T11_OFFICIAL_SOURCE_QA.json",
+    "data/audits/R480_A05_2_43776_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
+    "data/audits/R481_A05_2_13824_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
+    "data/audits/R482_A05_2_ARCHIVED_VINTAGE_DENOMINATOR_COMPATIBILITY_GATES.json"
+  ],
+  "item_status": "HOLD",
+  "total_status": {
+    "PASS": 20,
+    "HOLD": 89
+  },
+  "formal_adoption": "NOT_ADOPTED",
+  "analysis": "NOT_RUN",
+  "next": "Complete official edition reference/denominator compatibility evidence for conditions 2 and 3; do not lower original research scope or change historical previous recorded datasets."
+}

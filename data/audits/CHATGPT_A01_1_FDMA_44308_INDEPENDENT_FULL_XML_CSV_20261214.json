@@ -1,0 +1,139 @@
+{
+  "audit_id": "CHATGPT_A01_1_FDMA_44308_INDEPENDENT_FULL_XML_CSV_20261214",
+  "recorded_at_jst": "2026-12-14T21:52:22.833+09:00",
+  "subject": {
+    "id": "A01-1",
+    "title": "救急搬送困難事案件数",
+    "limited_scope": "総務省消防庁・公式固定Excelの52調査対象消防本部×4週間系列。2020-03-30〜2025-03-30等、シートごとに期間差あり。全国すべての消防本部・都道府県総数と同義ではない。"
+  },
+  "official_source": {
+    "url": "https://www.fdma.go.jp/disaster/coronavirus/items/coronavirus_data.xlsx",
+    "github_original_path": "data/raw/research/issue20-followup/A01-1.xlsx",
+    "github_blob_sha": "6082563b37d2cde972b5e1f5a1f9094d476157a7",
+    "original_bytes": 286999,
+    "sha256": "bc586c494b32dd83c8d79c1ffd736e828ca208c93a7932667c5a606e1a6a4101",
+    "source_last_modified": "2026-05-07T06:56:24Z",
+    "acquired_again_for_jpsre_once_at_jst": "2026-12-14T21:48:41.917+09:00",
+    "new_acquisition_same_sha_as_existing_github_archive": true,
+    "provenance_sha256": "0bc67ce18576e557fcb5347b5d0a0321a2dcff3ab088940103d72e3e0722811e",
+    "jpsre_storage_verification": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+    "jpsre_statisticalSemanticsVerified": false
+  },
+  "processed": {
+    "path": "data/processed/fdma/emergency_transport/weekly_long.csv",
+    "git_blob_sha": "47b7c770c02d9215df5e3d1e8672a26c71472794",
+    "logical_records": 44308
+  },
+  "direct_independent_checks": {
+    "method": "Fetch actual archived GitHub XLSX base64 bytes, manually decode ZIP central directory and DEFLATE Huffman by separate JavaScript implementation, extract all source workbook XML cell <v> values and explicit self-closed source blank cell, then read the entire processed GitHub CSV using manual RFC4180 quote/newline-aware parsing. Match by sheet name, 1-based original Excel address and numeric/blank literal; never rely on current blocked JPSRE workbook parser or original previous OpenPyXL normalization.",
+    "archive_parts": 37,
+    "xml_sheets": 4,
+    "compared_original_coordinates": 44308,
+    "distinct_original_coordinate_keys": 44308,
+    "department_source_coordinates": 43472,
+    "department_numeric_original_values": 43471,
+    "source_blanks": 1,
+    "printed_weekly_52headquarters_totals": 836,
+    "numeric_source_and_printed_totals_matched": 44307,
+    "blank_matches": 1,
+    "nonmatches": 0,
+    "duplicate_key_count": 0,
+    "complete_week_sum_comparisons": 835,
+    "complete_week_sum_mismatches": 0,
+    "partial_week_not_summarily_complete": 1,
+    "partial_week_visible_sum": 4209,
+    "partial_week_printed_total": 4209,
+    "partial_week_key": "搬送困難事案（今回）|102",
+    "source_blank_witness": {
+      "sheet": "搬送困難事案（今回）",
+      "cell": "DA10",
+      "fire_department": "秋田市消防本部",
+      "date_range": "2022-03-07..2022-03-13",
+      "original_literal": "<c .../> (empty/self-closing cell)",
+      "normalized_literal": "",
+      "status": "blank_in_source",
+      "handling": "Retain true source blank. Printed 52-HQ total is available, but due to the source blank, do not infer an independently verified 52-reporting-headquarter body sum."
+    },
+    "by_sheet": [
+      {
+        "name": "搬送困難事案（今回）",
+        "department_rows": 13572,
+        "distinct_depts": 52,
+        "week_keys": 261,
+        "printed_totals": 261,
+        "matched_numeric": 13832,
+        "matched_blanks": 1
+      },
+      {
+        "name": "搬送困難事案（前年同期）",
+        "department_rows": 13572,
+        "distinct_depts": 52,
+        "week_keys": 261,
+        "printed_totals": 261,
+        "matched_numeric": 13833,
+        "matched_blanks": 0
+      },
+      {
+        "name": "うちコロナ疑い事案（今回）",
+        "department_rows": 8164,
+        "distinct_depts": 52,
+        "week_keys": 157,
+        "printed_totals": 157,
+        "matched_numeric": 8321,
+        "matched_blanks": 0
+      },
+      {
+        "name": "うち非コロナ疑い事案（今回）",
+        "department_rows": 8164,
+        "distinct_depts": 52,
+        "week_keys": 157,
+        "printed_totals": 157,
+        "matched_numeric": 8321,
+        "matched_blanks": 0
+      }
+    ]
+  },
+  "corrections_to_prior_evidence": {
+    "earlier_file": "data/audits/CODEX_ISSUE20_A01_1_FDMA_COHORT_COLUMN_CORRECTION.json",
+    "earlier_current_overall_week_headers": 260,
+    "actual_original_and_normalized_current_overall_week_keys": 261,
+    "earlier_numeric_cells": 43419,
+    "actual_department_numeric_cells": 43471,
+    "delta_added_numeric_cells": 52,
+    "extra_original_current_overall_week_requires_week_header_or_vintage_C_gate": true,
+    "previous_first_pass_two_mismatches": "False positive due to faulty regex on self-closing <c r='DA10' .../>; it accidentally consumed next <c r='DB10'> cached value. Replaced by separate self-closing vs populated-cell alternatives and reran full comparison, 0 mismatches.",
+    "past_comparisons_not_added_to_new_counts": true
+  },
+  "jpsre_parser_blocker": {
+    "error": "XLSX_XML_FORBIDDEN",
+    "reason": "PROCESSING_INSTRUCTION_ARGUMENT",
+    "stage": "PARSER_EXECUTION",
+    "route": "NODE_XLSX_WORKER",
+    "part": "CUSTOM_XML_ITEM",
+    "retryable": false,
+    "checked_at_jst": "2026-12-14T21:49:09.375+09:00",
+    "interpretation": "Current parser path fails; independent XML/DEFLATE analyzer worked and source original storage remains verified. No claim of JPSRE Excel parser recovery."
+  },
+  "qa_decision": {
+    "source": "PASS",
+    "source_scope": "This fixed original edition's 44,308 source cells (43,471 fire-department numeric, 1 authentic fire-department blank, 836 source printed totals) and literal source-coordinate transcription only.",
+    "coverage": "PARTIAL_ACQUISITION",
+    "coverage_gaps": [
+      "The reference sample is 52 selected fire departments, not all fire departments nor a nationally representative sample.",
+      "Evidence of 261 source week keys in current-overall sheet vs earlier 260 published header count demands separate missing-header/time/vintage investigation.",
+      "Each series' individual time coverage and exact cohort/reporting definition, selected department changes and revised source vintages not approved for complete-study scope."
+    ],
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "legacy_qa": "HOLD",
+    "formal_adoption": "NOT_ADOPTED"
+  },
+  "downloads_this_turn": 1,
+  "source_original_overwrites": 0,
+  "research_effect_or_causal_analysis": 0,
+  "evidence_ref": [
+    "data/audits/CHATGPT_A01_1_GITHUB_ARCHIVED_XLSX_SHA256_INDEPENDENT_READBACK_20261214.json",
+    "data/audits/CODEX_ISSUE20_A01_1_FDMA_COHORT_COLUMN_CORRECTION.json",
+    "data/audits/CHATGPT_A01_1_FDMA_52HQ_WEEKLY_SOURCE_STORAGE_GATE_20261214.json"
+  ]
+}

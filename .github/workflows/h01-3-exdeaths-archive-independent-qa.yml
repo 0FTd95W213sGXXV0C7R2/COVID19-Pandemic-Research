@@ -1,0 +1,80 @@
+name: H01-3 independent archived weekly source QA
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: [.github/workflows/h01-3-exdeaths-archive-independent-qa.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - name: SHA256 source version and all published regional weekly keys
+        shell: bash
+        run: |
+          python - <<'PY'
+          import csv,hashlib,pathlib,json,datetime,collections
+          from datetime import timezone,timedelta
+          now=lambda:datetime.datetime.now(timezone(timedelta(hours=9))).isoformat()
+          base=pathlib.Path("data/raw/research/h01-3-exdeaths-dashboard")
+          sha={"Observed.csv":"06b5554c04ceb4cb926dc3791fa1b448cbc81b67b5677289d400858a194fdf95","Estimates.csv":"a8dfd6f3d9b044ebef63c0b73a47c757f9f2b12cfaaef4b1bb5cbc4f0e6dd019","Estimates_weighted.csv":"1c2aeb550a1d4c26016698c17447c9a6d448b93e9cdd5367bc342bdd32314582"}
+          rows={}
+          digest={}
+          for name,expected in sha.items():
+            raw=(base/name).read_bytes()
+            actual=hashlib.sha256(raw).hexdigest()
+            assert actual==expected,(name,actual,expected)
+            digest[name]={"sha256":actual,"bytes":len(raw),"from_persisted_git_worktree":True}
+            with (base/name).open(newline="",encoding="utf-8-sig") as f:
+              rd=csv.DictReader(f)
+              assert len(rd.fieldnames)==len(set(rd.fieldnames))
+              rows[name]=(rd.fieldnames,list(rd))
+          obs_names,obs=rows["Observed.csv"]
+          u_names,u=rows["Estimates.csv"]
+          w_names,w=rows["Estimates_weighted.csv"]
+          assert len(obs_names)==6 and len(obs)==65088
+          assert len(u_names)==len(w_names)==193 and u_names==w_names
+          assert len(u)==len(w)==470
+          assert [x["week_ending_date"] for x in u]==[x["week_ending_date"] for x in w]
+          assert len({x["week_ending_date"] for x in u})==470
+          group=["Observed","Estimated","95Upper","95Lower"]
+          locations=[c[:-len("_Observed")] for c in u_names if c.endswith("_Observed")]
+          assert len(locations)==48 and len(set(locations))==48 and "Japan" in locations
+          assert all(len([c for c in u_names if c.endswith("_"+g)])==48 for g in group)
+          assert all(all(loc+"_"+g in u_names for g in group) for loc in locations)
+          assert len(set((x["prefecture_EN"],x["week_ending_date"]) for x in obs))==len(obs)
+          regions=set(x["prefecture_EN"] for x in obs)
+          assert regions==set(locations),(sorted(regions-set(locations)),sorted(set(locations)-regions))
+          assert len(obs)//len(regions)==1356
+          lookup={(x["prefecture_EN"],x["week_ending_date"]):x for x in obs}
+          audit_match={}
+          for label,entries in [("unweighted",u),("weighted",w)]:
+            matched_simple=matched_weighted=mismatched=missing=0
+            for q in entries:
+              date=q["week_ending_date"]
+              for loc in locations:
+                ref=lookup.get((loc,date))
+                if ref is None:missing+=1;continue
+                estimate_observed=q[loc+"_Observed"]
+                if estimate_observed==ref["Observed"]:matched_simple+=1
+                if estimate_observed==ref["Observed_weighted"]:matched_weighted+=1
+                if estimate_observed not in (ref["Observed"],ref["Observed_weighted"]):mismatched+=1
+            audit_match[label]={"coordinates":len(entries)*len(locations),"matched_raw_unweighted":matched_simple,"matched_raw_weighted":matched_weighted,"missing_keys":missing,"not_equal_either_raw_observation":mismatched}
+          assert audit_match["unweighted"]["missing_keys"]==audit_match["weighted"]["missing_keys"]==0
+          report={"item":"H01-3","recorded_at_jst":now(),"actor":"Independent GitHub Actions run using only saved git originals; no HTTP source refetch","source":"https://exdeaths-japan.org/en/","files":digest,"archive_sha_checks":"3/3 PASS","observed_records":len(obs),"observed_geographic_groups":len(regions),"observed_dates_per_group":1356,"estimate_weekly_periods":len(u),"first_estimate_week":u[0]["week_ending_date"],"last_estimate_week":u[-1]["week_ending_date"],"geographic_columns":48,"estimated_source_fields_per_place":group,"estimate_columns":len(u_names),"estimate_field_cells":470*48*4,"weighted_estimate_field_cells":470*48*4,"unique_keys":"PASS","region_and_week_overlap":"PASS","observed_linkage":audit_match,"source_model":"Farrington dashboard current 2026 publication, not Onozuka/Devanathan","scope":"Published 2017-2025 weekly nationwide and prefecture observed/model-predicted/interval source, with 2000-2025 observed historical file","qa_status":"BOUNDED_S_PASS_CANDIDATE_FOR_PUBLISHED_DASHBOARD_VERSION_ONLY","coverage":"PARTIAL_ACQUISITION","integration":"NOT_ASSESSED","analysis":"NOT_AUTHORIZED","source_model_risks":["Model forecast and published interval not equivalent to actual excess mortality point estimate","Detailed 2022 aggregation changes and 2024 historical revision not resolved","Do not merge alternate excess mortality papers or assume official MHLW 2024 observed monthly death totals are same population/vintage","Data-source use and redistributability terms to be separately reviewed before promoting full study scope"]}
+          dest=pathlib.Path("data/audits/CHATGPT_H01_3_EXDEATHS_ARCHIVED_THREE_SOURCE_CROSSCHECK_20261215.json")
+          dest.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps(report,ensure_ascii=False))
+          PY
+      - name: Preserve archive crosscheck with concurrent push handling
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/audits/CHATGPT_H01_3_EXDEATHS_ARCHIVED_THREE_SOURCE_CROSSCHECK_20261215.json
+          git commit -m "audit(H01-3): independently verify stored 3 CSVs, full week and prefecture keys"
+          for i in 1 2 3 4 5; do git pull --rebase origin research/acquisition-qa-r142 && git push origin HEAD:research/acquisition-qa-r142 && exit 0; sleep 2; done
+          exit 1

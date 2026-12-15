@@ -1,0 +1,41 @@
+{
+  "recorded_at_jst": "2026-12-15 09:58:38",
+  "item": "P03-6",
+  "ledger": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+  "ledgerBlob": "8cb0cd9170d4d09637b0d1299005d8608fcb5934",
+  "existing": [
+    {
+      "id": "A01-1",
+      "cells": 44308,
+      "scope": "52 fire departments, fixed original",
+      "status": "PASS"
+    },
+    {
+      "id": "A04-3",
+      "source": {
+        "status": "PASS",
+        "scope": "43 original G-MIS dated CSV snapshots, 116214 facility rows and 348642 metric cells",
+        "reason": "R456: all 43 saved official G-MIS CSV originals independently rehashed; direct original-versus-candidate 348642/348642 metrics matched; source-only PASS for those exact published 43 snapshots, not all desired dates/facilities and not treating 未報告 as current.",
+        "evidence_refs": [
+          "data/audits/R456_GMIS_43_SNAPSHOT_348642_INDEPENDENT_DIRECT_COMPARE.json",
+          "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+        ]
+      }
+    }
+  ],
+  "jpsre": {
+    "term": "救急・救助の現況",
+    "total": 0,
+    "integrityVerified": true,
+    "sha256": "2052949e217615f1bd3694537648785e23e29a43b07bdef151549c244d97b2ad"
+  },
+  "officialDefinition": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00327.html",
+  "constraints": [
+    "confirmed COVID beds only; suspected cases excluded",
+    "G-MIS reports may differ from prefectural plans",
+    "unreported entries may show earlier values",
+    "secured and ready beds distinct"
+  ],
+  "decision": "Reuse existing source QA only; no causal policy estimate or new S-PASS",
+  "qa": "HOLD"
+}

@@ -1,0 +1,520 @@
+{
+  "id": "CHATGPT_A05_2_OFFICIAL_REVISION_BRIDGE_20261214_1815",
+  "recorded_at_jst": "2026-12-14T18:15:00+09:00",
+  "research_item": "A05-2",
+  "schema_version": 1,
+  "task": "direct bounded official JPSRE cross-check of existing 2017–2019 revised prefecture Japanese population and national total population; retained as-issued population observations",
+  "reference_sources": [
+    {
+      "path": "data/audits/R499_H01_2_PRE_REVISION_PREFECTURE_RATE_CHECK.json",
+      "blob_sha": "adef86d433a838fc0eb855bf121a80eaffd8c5e0"
+    },
+    {
+      "path": "data/audits/R484_A05_2_NATIONAL_PRE_POST_REVISION_DELTA.json"
+    },
+    {
+      "path": "data/audits/DOT-AUD-20261213-126_A05_2_H01_2_R499_PRE_REVISION_RESULT.json"
+    },
+    {
+      "path": "data/audits/R482_A05_2_ARCHIVED_VINTAGE_DENOMINATOR_COMPATIBILITY_GATES.json"
+    }
+  ],
+  "official_metadata": {
+    "id": "0004021109",
+    "name": "人口推計 国勢調査結果による補間補正人口 国勢調査結果による補間補正人口（2015年～2020年）",
+    "table": "都道府県，年齢（５歳階級），男女別人口－総人口，日本人人口（各年10月１日現在）",
+    "data_meta_SHA256": "48985eace0779b29afdac1b5abc05ef89577235da3b2c19ab91d4c52dd00ff89",
+    "retrieved_at_jst": "2026-12-14T18:14:18.152+09:00",
+    "unit": "千人",
+    "method_url": "https://www.stat.go.jp/data/jinsui/2-6.html",
+    "all_pref_year_queries": [
+      {
+        "year": 2017,
+        "returned_values": 48,
+        "complete": true,
+        "retrieved_at_jst": "2026-12-14T18:14:42.516+09:00",
+        "sha256": "5d3c10bb235a4a088323e45fdf846401254956aa1f0e7a00f2a3f14aeb7db91a"
+      },
+      {
+        "year": 2018,
+        "returned_values": 48,
+        "complete": true,
+        "retrieved_at_jst": "2026-12-14T18:14:44.697+09:00",
+        "sha256": "1a84103f1f2cc190394dabce7ea36ffe9d79311b3171be828656344a2c5ecf54"
+      },
+      {
+        "year": 2019,
+        "returned_values": 48,
+        "complete": true,
+        "retrieved_at_jst": "2026-12-14T18:14:46.939+09:00",
+        "sha256": "f76eb58d79c5f3c7eb5f2196093662cf91d9482e96a5c20b3df3fc47e610c3fc"
+      }
+    ]
+  },
+  "new_independent_crosscheck": {
+    "prefecture_reviewed": 21,
+    "prefecture_matched": 21,
+    "prefecture_mismatched": 0,
+    "national_total_revised_rounded_match": 3,
+    "national_total_revised_rounded_mismatch": 0,
+    "national_source_sha_by_year": [
+      {
+        "year": 2017,
+        "sha256": "545e7e977ac5b8ddf29e727a5e957221bcc3424ed7b38fc1c0c5064a0360211e"
+      },
+      {
+        "year": 2018,
+        "sha256": "c3632e9db5264ec73e9db26b1a458cc112963cad9543581bf72ecfe3fb9c30b1"
+      },
+      {
+        "year": 2019,
+        "sha256": "c9a22a5be465d54db7a9ad8334121577961049952e0555c63db67ba344ecd97e"
+      }
+    ],
+    "independently_re_read_as_issued_pdf_cells": 0,
+    "age_by_sex_specific_compared": 0
+  },
+  "prefecture_comparisons": [
+    {
+      "year": 2017,
+      "area": "47000",
+      "source_old_as_issued_japanese_population_people": 1429000,
+      "prior_revised_candidate_people": 1434000,
+      "upstream_e_stat_revised_people": 1434000,
+      "delta_people": 5000,
+      "api_response_sha256": "5d3c10bb235a4a088323e45fdf846401254956aa1f0e7a00f2a3f14aeb7db91a",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2017",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "47000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2017np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2018,
+      "area": "02000",
+      "source_old_as_issued_japanese_population_people": 1258000,
+      "prior_revised_candidate_people": 1263000,
+      "upstream_e_stat_revised_people": 1263000,
+      "delta_people": 5000,
+      "api_response_sha256": "1a84103f1f2cc190394dabce7ea36ffe9d79311b3171be828656344a2c5ecf54",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2018",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "02000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2018np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2018,
+      "area": "05000",
+      "source_old_as_issued_japanese_population_people": 978000,
+      "prior_revised_candidate_people": 982000,
+      "upstream_e_stat_revised_people": 982000,
+      "delta_people": 4000,
+      "api_response_sha256": "1a84103f1f2cc190394dabce7ea36ffe9d79311b3171be828656344a2c5ecf54",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2018",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "05000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2018np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2018,
+      "area": "07000",
+      "source_old_as_issued_japanese_population_people": 1851000,
+      "prior_revised_candidate_people": 1856000,
+      "upstream_e_stat_revised_people": 1856000,
+      "delta_people": 5000,
+      "api_response_sha256": "1a84103f1f2cc190394dabce7ea36ffe9d79311b3171be828656344a2c5ecf54",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2018",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "07000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2018np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2018,
+      "area": "10000",
+      "source_old_as_issued_japanese_population_people": 1901000,
+      "prior_revised_candidate_people": 1906000,
+      "upstream_e_stat_revised_people": 1906000,
+      "delta_people": 5000,
+      "api_response_sha256": "1a84103f1f2cc190394dabce7ea36ffe9d79311b3171be828656344a2c5ecf54",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2018",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "10000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2018np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2018,
+      "area": "14000",
+      "source_old_as_issued_japanese_population_people": 8993000,
+      "prior_revised_candidate_people": 8999000,
+      "upstream_e_stat_revised_people": 8999000,
+      "delta_people": 6000,
+      "api_response_sha256": "1a84103f1f2cc190394dabce7ea36ffe9d79311b3171be828656344a2c5ecf54",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2018",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "14000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2018np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2018,
+      "area": "28000",
+      "source_old_as_issued_japanese_population_people": 5394000,
+      "prior_revised_candidate_people": 5405000,
+      "upstream_e_stat_revised_people": 5405000,
+      "delta_people": 11000,
+      "api_response_sha256": "1a84103f1f2cc190394dabce7ea36ffe9d79311b3171be828656344a2c5ecf54",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2018",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "28000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2018np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2018,
+      "area": "30000",
+      "source_old_as_issued_japanese_population_people": 929000,
+      "prior_revised_candidate_people": 934000,
+      "upstream_e_stat_revised_people": 934000,
+      "delta_people": 5000,
+      "api_response_sha256": "1a84103f1f2cc190394dabce7ea36ffe9d79311b3171be828656344a2c5ecf54",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2018",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "30000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2018np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2018,
+      "area": "32000",
+      "source_old_as_issued_japanese_population_people": 671000,
+      "prior_revised_candidate_people": 674000,
+      "upstream_e_stat_revised_people": 674000,
+      "delta_people": 3000,
+      "api_response_sha256": "1a84103f1f2cc190394dabce7ea36ffe9d79311b3171be828656344a2c5ecf54",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2018",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "32000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2018np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2018,
+      "area": "38000",
+      "source_old_as_issued_japanese_population_people": 1342000,
+      "prior_revised_candidate_people": 1347000,
+      "upstream_e_stat_revised_people": 1347000,
+      "delta_people": 5000,
+      "api_response_sha256": "1a84103f1f2cc190394dabce7ea36ffe9d79311b3171be828656344a2c5ecf54",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2018",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "38000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2018np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2018,
+      "area": "40000",
+      "source_old_as_issued_japanese_population_people": 5047000,
+      "prior_revised_candidate_people": 5061000,
+      "upstream_e_stat_revised_people": 5061000,
+      "delta_people": 14000,
+      "api_response_sha256": "1a84103f1f2cc190394dabce7ea36ffe9d79311b3171be828656344a2c5ecf54",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2018",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "40000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2018np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2019,
+      "area": "01000",
+      "source_old_as_issued_japanese_population_people": 5211000,
+      "prior_revised_candidate_people": 5223000,
+      "upstream_e_stat_revised_people": 5223000,
+      "delta_people": 12000,
+      "api_response_sha256": "f76eb58d79c5f3c7eb5f2196093662cf91d9482e96a5c20b3df3fc47e610c3fc",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2019",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "01000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2019np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2019,
+      "area": "02000",
+      "source_old_as_issued_japanese_population_people": 1240000,
+      "prior_revised_candidate_people": 1247000,
+      "upstream_e_stat_revised_people": 1247000,
+      "delta_people": 7000,
+      "api_response_sha256": "f76eb58d79c5f3c7eb5f2196093662cf91d9482e96a5c20b3df3fc47e610c3fc",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2019",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "02000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2019np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2019,
+      "area": "05000",
+      "source_old_as_issued_japanese_population_people": 963000,
+      "prior_revised_candidate_people": 968000,
+      "upstream_e_stat_revised_people": 968000,
+      "delta_people": 5000,
+      "api_response_sha256": "f76eb58d79c5f3c7eb5f2196093662cf91d9482e96a5c20b3df3fc47e610c3fc",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2019",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "05000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2019np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2019,
+      "area": "07000",
+      "source_old_as_issued_japanese_population_people": 1831000,
+      "prior_revised_candidate_people": 1838000,
+      "upstream_e_stat_revised_people": 1838000,
+      "delta_people": 7000,
+      "api_response_sha256": "f76eb58d79c5f3c7eb5f2196093662cf91d9482e96a5c20b3df3fc47e610c3fc",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2019",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "07000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2019np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2019,
+      "area": "15000",
+      "source_old_as_issued_japanese_population_people": 2206000,
+      "prior_revised_candidate_people": 2208000,
+      "upstream_e_stat_revised_people": 2208000,
+      "delta_people": 2000,
+      "api_response_sha256": "f76eb58d79c5f3c7eb5f2196093662cf91d9482e96a5c20b3df3fc47e610c3fc",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2019",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "15000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2019np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2019,
+      "area": "22000",
+      "source_old_as_issued_japanese_population_people": 3557000,
+      "prior_revised_candidate_people": 3564000,
+      "upstream_e_stat_revised_people": 3564000,
+      "delta_people": 7000,
+      "api_response_sha256": "f76eb58d79c5f3c7eb5f2196093662cf91d9482e96a5c20b3df3fc47e610c3fc",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2019",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "22000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2019np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2019,
+      "area": "30000",
+      "source_old_as_issued_japanese_population_people": 918000,
+      "prior_revised_candidate_people": 925000,
+      "upstream_e_stat_revised_people": 925000,
+      "delta_people": 7000,
+      "api_response_sha256": "f76eb58d79c5f3c7eb5f2196093662cf91d9482e96a5c20b3df3fc47e610c3fc",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2019",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "30000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2019np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2019,
+      "area": "32000",
+      "source_old_as_issued_japanese_population_people": 665000,
+      "prior_revised_candidate_people": 668000,
+      "upstream_e_stat_revised_people": 668000,
+      "delta_people": 3000,
+      "api_response_sha256": "f76eb58d79c5f3c7eb5f2196093662cf91d9482e96a5c20b3df3fc47e610c3fc",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2019",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "32000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2019np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2019,
+      "area": "33000",
+      "source_old_as_issued_japanese_population_people": 1866000,
+      "prior_revised_candidate_people": 1869000,
+      "upstream_e_stat_revised_people": 1869000,
+      "delta_people": 3000,
+      "api_response_sha256": "f76eb58d79c5f3c7eb5f2196093662cf91d9482e96a5c20b3df3fc47e610c3fc",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2019",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "33000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2019np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    },
+    {
+      "year": 2019,
+      "area": "38000",
+      "source_old_as_issued_japanese_population_people": 1328000,
+      "prior_revised_candidate_people": 1335000,
+      "upstream_e_stat_revised_people": 1335000,
+      "delta_people": 7000,
+      "api_response_sha256": "f76eb58d79c5f3c7eb5f2196093662cf91d9482e96a5c20b3df3fc47e610c3fc",
+      "api_query": {
+        "statsDataId": "0004021109",
+        "cdTime": "2019",
+        "cdCat01": "000",
+        "cdCat02": "002",
+        "cdCat03": "01000",
+        "cdArea": "38000"
+      },
+      "source_as_issued_url": "https://www.stat.go.jp/data/jinsui/2019np/pdf/tables.pdf#page=3",
+      "numeric_direct_check": "MATCHED_IN_THIS_TURN_FROM_48_VALUE_YEAR_RESPONSE"
+    }
+  ],
+  "national_total_population_comparison": [
+    {
+      "year": 2017,
+      "published_old_exact": 126706210,
+      "previous_revision_exact": 126918546,
+      "official_jpsre_rounded_thousand": 126919,
+      "sha": "545e7e977ac5b8ddf29e727a5e957221bcc3424ed7b38fc1c0c5064a0360211e",
+      "comparison": "MATCHED_ROUNDING"
+    },
+    {
+      "year": 2018,
+      "published_old_exact": 126443180,
+      "previous_revision_exact": 126748506,
+      "official_jpsre_rounded_thousand": 126749,
+      "sha": "c3632e9db5264ec73e9db26b1a458cc112963cad9543581bf72ecfe3fb9c30b1",
+      "comparison": "MATCHED_ROUNDING"
+    },
+    {
+      "year": 2019,
+      "published_old_exact": 126166948,
+      "previous_revision_exact": 126555078,
+      "official_jpsre_rounded_thousand": 126555,
+      "sha": "c9a22a5be465d54db7a9ad8334121577961049952e0555c63db67ba344ecd97e",
+      "comparison": "MATCHED_ROUNDING"
+    }
+  ],
+  "quality_boundaries": [
+    "Prefecture samples are Japanese population across sexes (both sexes), 10/1, age total only; the 48-value API responses cover each year but only specified 21 coordinates were compared against R499",
+    "National series are TOTAL population all ages and source versions in R484 are monthly report exact persons, versus this JPSRE series published thousands; three rounded agreement results do NOT validate whole yearly 5-age x sex panels",
+    "R499 earlier PDF transcription and DOT 11 original readbacks are prior evidence; no new as-issued original PDF bytes fetched",
+    "A05-2 2017-19 archived interpolated revisions cannot be substituted into as-issued mortality rate calculations; preserve old versus revised keys and provenance",
+    "The research demands 2017-2024 all geographies, ages, sexes and numerator-specific denominator compatibility; this audit covers 21 old-versus-revised population coordinates only",
+    "No item PASS, no formal adoption and no research analysis until complete seven-condition evidence"
+  ],
+  "qa": {
+    "item_status": "HOLD",
+    "total_PASS": 20,
+    "total_HOLD": 89,
+    "formal_adoption": "NOT_ADOPTED",
+    "analysis": "NOT_RUN"
+  },
+  "next_action": "update vintage code mapping for A05-2 and verify same-key 2017-2019 age x sex x prefecture as-issued vs interpolated original, plus scientific numerator denominators; avoid duplicate acquisition"
+}

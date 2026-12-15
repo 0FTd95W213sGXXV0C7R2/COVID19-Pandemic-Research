@@ -1,0 +1,74 @@
+{
+  "id": "CHATGPT_X01_1_2020_FINAL_CENSUS_XLSX_POPULATION_INDEPENDENT_QA_20261215",
+  "recorded_at_jst": "2026-12-15T08:41:54.658+09:00",
+  "item": "X01-1",
+  "method": "Official archived XLSX fixed column B code_name and E total population, read independently via ZIP/OOXML stream; join by parsed five-digit code to separately archived JPSRE e-Stat API 0003448299, never by row order.",
+  "official_xlsx_path": "data/raw/research/x01_1_2020_census/major_results_2020.xlsx",
+  "official_xlsx_bytes": 1704465,
+  "official_xlsx_sha256_expected": "8971701164fe44332767f648a591a9f6398d92f019857a9341298322b2a843b4",
+  "official_xlsx_sha256_actual": "8971701164fe44332767f648a591a9f6398d92f019857a9341298322b2a843b4",
+  "original_sha256_pass": true,
+  "api_source": "data/provisional/X01_1_2020_CENSUS_1964_MUNICIPAL_POPULATION_API_CANDIDATE_20261215.jsonl",
+  "api_table": "0003448299",
+  "api_job_id": "0b0f2503329239dbc09d4f3123fa860a64ba14ce81cad373fb9ade0ac0a211db",
+  "area_crosswalk": "data/provisional/X01_1_2020_CENSUS_TWO_API_1965_AREA_CODE_HIERARCHY_CROSSWALK_20261215.jsonl",
+  "source_original_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032143614&fileKind=0",
+  "source_api_url": "https://www.e-stat.go.jp/dbview?sid=0003448299",
+  "qa_status": "PASS_BOUNDED_1964_OFFICIAL_XLSX_POPULATION_LITERAL_CROSSSOURCE",
+  "qa_109_item_source_pass_count_before": 92,
+  "qa_109_item_source_pass_count_after": 92,
+  "coverage": "PARTIAL_ACQUISITION",
+  "integration": "NOT_ASSESSED",
+  "analysis": "NOT_AUTHORIZED",
+  "limitations": [
+    "Exact original XLSX bytes are independently SHA checked but API HTTP original bytes are not transferred in this audit.",
+    "The 2020 JIS X 0402 normative original is still unverified.",
+    "Original dash (07546 Futaba) is preserved as a literal, without interpreting its missing-value semantics.",
+    "Separate municipality, designated-city ward and special-ward geographical categories are retained; hierarchy aggregates overlap.",
+    "No external COVID infection/policy dataset join, no model analysis, and no new 109-item PASS promotion."
+  ],
+  "extraction": {
+    "total_sheet_rows": 1974,
+    "headers": {
+      "B9": "都道府県・市区町村名トドウフケンシクチョウソンメイ",
+      "E5": "総人口（男女別）ソウジンコウダンジョベツ",
+      "E7": "総数",
+      "E9": "（人）ヒト"
+    },
+    "header_semantics_pass": true,
+    "first_region": {
+      "code": "00000",
+      "row": 10,
+      "name": "全国",
+      "E_literal": "126146099",
+      "coordinate": "E10"
+    },
+    "last_region": {
+      "code": "47382",
+      "row": 1974,
+      "name": "与那国町",
+      "E_literal": "1676",
+      "coordinate": "E1974"
+    },
+    "parsed_region_rows": 1965,
+    "invalid_region_rows": [],
+    "missing_census_codes": [],
+    "unexpected_census_codes": [],
+    "census_code_name_equal": 1965,
+    "census_name_mismatches": [],
+    "population_reference_codes": 1964,
+    "population_exact_numeric": 1963,
+    "population_exact_literal_marker": 1,
+    "population_exact_total": 1964,
+    "population_mismatches": [],
+    "national_2020_original_literal": "126146099",
+    "sum_47_prefecture_api_populations": 126146099,
+    "national_sum_equal": true,
+    "futaba_literal": {
+      "row": 434,
+      "name": "双葉町",
+      "E_literal": "-",
+      "coordinate": "E434"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+version: 1
+recorded_at_jst: "2026-12-15T00:46:27.695+09:00"
+task: independent_source_qa
+priority: urgent
+repository: "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research"
+branch: "research/acquisition-qa-r142"
+authority:
+  - management/README.md
+  - management/POLICY.md
+  - management/QA_STANDARD_20261214.md
+  - management/PROGRESS.md
+  - management/HANDOFF.md
+ledger: data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json
+execution:
+  - Read authority files and latest branch HEAD before any changes.
+  - Enumerate all current qa_v2.source.status HOLD items; prioritize those with existing archived originals and independent audits.
+  - Reuse verified evidence for identical SHA-256; do not reacquire without a concrete gap.
+  - Verify official URL, edition, actual acquisition JST, archived bytes, SHA-256 and readback.
+  - For direct quotations verify locator, definition and source only; do not extract entire tables.
+  - For transcribed data verify keys, counts, duplicates, missing markers, units, versions and independent original values.
+  - Apply section 8 risk-proportional sampling; unknown use is tier A.
+  - Record discrepancies and correct only with documented primary evidence.
+  - Promote only bounded verified source scopes; never promote C/I/A automatically.
+  - Skip blocked items promptly and continue other candidates.
+  - Refetch ledger before each write; preserve concurrent edits and retry conflicts.
+  - Save machine-readable audit with JST, source URL, original hash, evidence paths, sample design, results and decision.
+  - Recalculate source PASS/HOLD counts from all 109 items; preserve legacy seven-condition history.
+  - Update management/PROGRESS.md and management/HANDOFF.md; verify committed readback.
+risk:
+  A: {error_detection_rate: 0.01, confidence: 0.95, large_population_sample: 299}
+  B: {error_detection_rate: 0.05, confidence: 0.95, large_population_sample: 59}
+  C: {error_detection_rate: 0.10, confidence: 0.95, large_population_sample: 29}
+  finite_population_rule: "min n such that C(N-ceil(p*N),n)/C(N,n) <= 0.05"
+priority_candidates:
+  - id: X01-12
+    original: data/raw/research/issue20/X01-12.html
+    audit: data/audits/CHATGPT_X01_12_CAO_TABLE54_55_20261215.json
+    action: Verify archived SHA256 against acquisition record and bounded pre-pandemic tables 54 and 55.
+  - id: NEW-SUPPLY-01
+    original: data/raw/mhlw/research_reports/000723783.pdf
+    audit: data/audits/SOURCE_BATCH_R146_20261208.json
+    action: Verify archived PDF SHA256 and three distribution cells on page 135; verify figure 7 source independently.
+  - id: A03-6
+    action: Reuse existing 2023 evidence; locate and verify 2022 original before any promotion.
+  - id: X01-16
+    original: data/raw/research/issue20/X01-16.pdf
+    action: Verify original and restrict citation to CPI-specific methodology.
+constraints:
+  - No invented values, hashes, dates or source evidence.
+  - No new statistical analysis or causal inference.
+  - No JPSRE development or repeated failed acquisition attempts.
+  - Do not overwrite other workers' changes.
+  - Do not claim Codex execution merely from this task file.
+deliverables:
+  - Item-level audit JSON files
+  - Updated bounded S decisions and counts
+  - Progress and handoff records
+  - Commit IDs and readback results
+  - Remaining blockers and exact next actions
+completion: Process all feasible HOLD items, not merely the listed candidates; report actual completed work.

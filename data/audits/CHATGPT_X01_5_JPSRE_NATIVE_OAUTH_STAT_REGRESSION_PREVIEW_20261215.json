@@ -1,0 +1,71 @@
+{
+  "audit_id": "CHATGPT_X01_5_JPSRE_NATIVE_OAUTH_STAT_REGRESSION_PREVIEW_20261215",
+  "recorded_at_jst": "2026-12-15T08:42:18.590+09:00",
+  "scope": "Native Node 22 real repository tests on a test-only Vercel Preview build of JPSRE PR #62",
+  "linked_research_item": "X01-5",
+  "github": {
+    "engine_repo": "0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+    "candidate_pr": 62,
+    "pr_url": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/62",
+    "pr_head_sha": "3aed11b97de048f80795a45ffe62a729b2c22381d360217774fa86620537247a",
+    "test_branch": "qa/x01-5-stat-native-tests-20261215",
+    "test_branch_sha": "3729668cbcd3ede65ee6e32193103b46ed66cfda31872f02aec8925e6981d36c",
+    "difference_from_pr": "Only vercel.json buildCommand replaced, original PR unchanged and remains draft/unmerged",
+    "ci_issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/22"
+  },
+  "vercel": {
+    "team_id": "team_enKJS7q7s7FZFTYRBzSwl8O7",
+    "project_id": "prj_VrPiHADA9wUyCNAI7iKAP46IxFGt",
+    "candidate_preview_deployment": "dpl_3XHDk3JC83ie2oZMTy2zcqQtiLAD",
+    "candidate_preview_url": "https://jpsre-v20-chatgpt-p7wvvnist-allocation.vercel.app",
+    "candidate_preview_state": "READY",
+    "native_test_preview_deployment": "dpl_BygjrHZARsAJmzKgXstuppJb1RXj",
+    "native_test_preview_url": "https://jpsre-v20-chatgpt-qdc0r5whr-allocation.vercel.app",
+    "native_test_preview_state": "READY",
+    "environment": "preview",
+    "node_version": "v22.24.0",
+    "build_evidence": "Vercel list_deployment_events(builds=1) for dpl_BygjrHZARsAJmzKgXstuppJb1RXj; build bld record; logs report complete TAP summary and Build Completed",
+    "production_deployment_unchanged": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "production_sha_unchanged": "9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c"
+  },
+  "native_test": {
+    "command": "node --test test/v20-stat-worker.test.mjs test/v20-owner-stat-store.test.mjs test/v20-stat-oauth.test.mjs && npm run generate:legacy-maps",
+    "total": 34,
+    "passed": 34,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "duration_ms": 14977.684978,
+    "new_cases": [
+      "saved Fetch response body is transferred byte-for-byte, chunk SHA and complete reassembly without refetch",
+      "wrong-owner refusal and invalid byte-boundary arguments",
+      "missing or tampered archive refusal",
+      "checkpoint page order mutation rejected without leaking bytes"
+    ],
+    "existing_coverage": [
+      "owner scoped checkpoint persistence and integrity",
+      "OAuth signed fixture identity, missing permissions and wrong-owner refusal",
+      "no duplicate e-Stat fetch on archived reads",
+      "lease/resumption and source-scope checks"
+    ],
+    "test_classification": "PASS (native source regression tests running against mock external accounts and fake e-Stat network responses)"
+  },
+  "limitations": [
+    "Native tests use mocked owner archive, fake OAuth issuers and fixture e-Stat network responses; do not certify real OAuth protected preview end-to-end",
+    "Preview READY does not by itself certify feature flag enabled or historical X01-5 original object present",
+    "Original representation is FETCH_EXPOSED_RESPONSE_BODY, not independently certified HTTP on-wire bytes or headers",
+    "Exact historical request URL/acquisition timestamp cannot be inferred from present checkpoint",
+    "GitHub Actions workflow runner remains pre-step failure; Vercel diagnostic build provides independent native test evidence, not GitHub Actions success",
+    "Do not merge PR / release without protected Preview real-account verification and exact saved job original-byte independent SHA"
+  ],
+  "research_qc": {
+    "x01_5": "S-HOLD",
+    "previous_confirmed_s_pass": 92,
+    "previous_confirmed_s_hold": 17,
+    "new_pass": 0,
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "source_refetch_count": 0
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "R296_APPEND_REFERENCE_V1",
+  "recorded_at_jst": "2026-12-11T17:57:40.903+09:00",
+  "base": {
+    "manifest": "data/audits/R261_COMBINED_CORPUS_MANIFEST.json",
+    "sha": "b89b4ebfb561629834b6716bfbb44a87c57acf16",
+    "rows": 51243,
+    "numeric": 48622,
+    "markers": 2621
+  },
+  "append": [
+    {
+      "path": "data/provisional/R296_A02_1_NATIONAL_2017_2020_NONOVERLAP.jsonl",
+      "sha": "3fb2b1b8814f0c3fb87ba128f5841e964f55c9b8",
+      "rows": 150,
+      "numeric": 150,
+      "markers": 0,
+      "item": "A02-1",
+      "scope": "national hospital outpatient visit-events 2017-2020 3 categories annual/month",
+      "source_audit": "data/audits/R296_A02_1_150_NONOVERLAP_INTEGRATION_AUDIT_20261211.json"
+    }
+  ],
+  "combined": {
+    "rows": 51393,
+    "numeric": 48772,
+    "markers": 2621
+  },
+  "verification": {
+    "audit": "data/audits/R296_A02_1_150_NONOVERLAP_INTEGRATION_AUDIT_20261211.json",
+    "candidate_nonoverlap": 150,
+    "cross_corpus_later_append_files_screened": 52,
+    "cross_corpus_later_append_rows_screened": 17155,
+    "archive_github_text_matches": 156,
+    "archive_github_text_mismatches": 0
+  },
+  "quality": {
+    "PASS": 15,
+    "HOLD": 94,
+    "formally_adopted": 0,
+    "analysis": "STOPPED"
+  },
+  "reading_instruction": "Use R261 manifest files in their existing order exactly once, then R296 append exactly once. Exclude the other 162 R294 candidate rows that overlap R201. Records are national outpatient visit-events; retain original year/month, unit 人 and official source vintage. Do not sum annual and monthly rows, and do not combine category totals with constituent categories.",
+  "limitations": [
+    "R296 source GitHub readable archives checked; original byte SHA-256 refers to prior R142 audit and is not rehashed in this round.",
+    "Independent original audit beyond prior R142 and Dot-31/33 is not claimed.",
+    "Neither formal item adoption nor new statistical model."
+  ]
+}

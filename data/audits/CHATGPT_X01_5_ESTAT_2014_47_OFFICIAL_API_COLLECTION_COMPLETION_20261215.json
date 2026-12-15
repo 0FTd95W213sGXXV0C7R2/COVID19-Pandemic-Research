@@ -1,0 +1,135 @@
+{
+  "audit_id": "CHATGPT_X01_5_ESTAT_2014_47_OFFICIAL_API_COLLECTION_COMPLETION_20261215",
+  "recorded_at_jst": "2026-12-15T08:21:35.260+09:00",
+  "item_id": "X01-5",
+  "scope": "2014 original 2015-published all-household mean annual income for 47 prefectures, candidate source for Yoshikawa & Kawachi 2021 author supplement",
+  "why_reacquired": "Prior connector API wrappers lacked independently verifiable archived official HTTP API page. This is one bounded official re-acquisition to test owner-page persistence; 47 earlier verified author values and official regional price PDF were not re-downloaded.",
+  "source": {
+    "official_url": "https://www.e-stat.go.jp/dbview?sid=0003121607",
+    "statsDataId": "0003121607",
+    "source_release": "2015-12-22",
+    "source_updated_vintage": "2026-10-30",
+    "source_year": 2014,
+    "table_title": "［総世帯］地域編第13表　地域別１世帯当たり１か月間の収入と支出",
+    "unit": "1000 JPY/household/year",
+    "e_stat_params": {
+      "statsDataId": "0003121607",
+      "cdTab": "003",
+      "cdCat01": "07005",
+      "cdCat03": "00240",
+      "cdTime": "2014000000",
+      "cdArea": "01000,02000,03000,04000,05000,06000,07000,08000,09000,10000,11000,12000,13000,14000,15000,16000,17000,18000,19000,20000,21000,22000,23000,24000,25000,26000,27000,28000,29000,30000,31000,32000,33000,34000,35000,36000,37000,38000,39000,40000,41000,42000,43000,44000,45000,46000,47000",
+      "limit": "100",
+      "metaGetFlg": "N"
+    }
+  },
+  "jpsre": {
+    "service_version": {
+      "deploymentId": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+      "commitSha": "9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c",
+      "version": "v20"
+    },
+    "jobId": "4279dcccc578ac982d61c0d02d1b065f8ae1074fc5d8eb048dedd4325ab609f8",
+    "execution_mode": "OWNER_REQUEST",
+    "job_state": "COMPLETE",
+    "source_mode": "live",
+    "query_sha256": "f79e885919a6b229ba17fcae317c75f8d99afdee4f2e2c3face1571471208e39",
+    "reported_total": 47,
+    "verified_pages": 1,
+    "verified_rows": 47,
+    "archived_page_sha256": "0b6bc7ea7f92875ed5dba145327821c42b0df815f042b2d0d43bdb02c1b66798",
+    "archived_page_api_response_sha256": "0b6bc7ea7f92875ed5dba145327821c42b0df815f042b2d0d43bdb02c1b66798",
+    "exact_filter_coverage": {
+      "scope": "explicit_codes_per_axis_only",
+      "sourceScan": "finished",
+      "axes": [
+        {
+          "axis": "area",
+          "requestedCodes": 47,
+          "observedCodes": 47
+        },
+        {
+          "axis": "cat01",
+          "requestedCodes": 1,
+          "observedCodes": 1
+        },
+        {
+          "axis": "cat03",
+          "requestedCodes": 1,
+          "observedCodes": 1
+        },
+        {
+          "axis": "tab",
+          "requestedCodes": 1,
+          "observedCodes": 1
+        },
+        {
+          "axis": "time",
+          "requestedCodes": 1,
+          "observedCodes": 1
+        }
+      ]
+    },
+    "retrieved_at_exact_http_jst": null,
+    "owner_original_index_sha_lookup": {
+      "original_sha256": "0b6bc7ea7f92875ed5dba145327821c42b0df815f042b2d0d43bdb02c1b66798",
+      "first_page_match_count": 0,
+      "index_scan_complete": false,
+      "coverage_complete": false
+    },
+    "notes": "Job archival and read_statistical_collection_page prove authenticated JPSRE job data readback. Do not equate 'apiResponseSha256' with independently rehashed official HTTP raw bytes without a raw-response byte export/attestation."
+  },
+  "independent_comparison": {
+    "prior_audit_6": "data/audits/DOT-AUD-20261215-183_X01_5_2014_GOVERNMENT_INPUT_REPLAY_6.json",
+    "prior_audit_41": "data/audits/DOT-AUD-20261215-184_X01_5_2014_GOVERNMENT_INPUT_REPLAY_47.json",
+    "compared_47_actual_original_values": true,
+    "expected_areas": 47,
+    "observed_areas": 47,
+    "unique_areas": 47,
+    "duplicate_area_count": 0,
+    "missing_areas": [],
+    "value_mismatch_count": 0,
+    "value_mismatches": [],
+    "axes_valid": true,
+    "comparison_valid": true,
+    "examples": [
+      {
+        "area": "01000",
+        "tab": "003",
+        "cat01": "07005",
+        "cat03": "00240",
+        "time": "2014000000",
+        "income": "4592"
+      },
+      {
+        "area": "13000",
+        "tab": "003",
+        "cat01": "07005",
+        "cat03": "00240",
+        "time": "2014000000",
+        "income": "6004"
+      },
+      {
+        "area": "47000",
+        "tab": "003",
+        "cat01": "07005",
+        "cat03": "00240",
+        "time": "2014000000",
+        "income": "3851"
+      }
+    ]
+  },
+  "qa": {
+    "source_status_before": "HOLD",
+    "source_status_after": "HOLD",
+    "counts_pass": 92,
+    "counts_hold": 17,
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "why_not_pass": "Exact live HTTP acquisition JST and independently authenticatable HTTP response bytes were not surfaced by the collection interface. Original 2021 author file's actual download timestamp still unknown; the author's precise 2014 source vintage is not fully established. JPSRE job reports qualityState=HOLD.",
+    "method_gate": "The page SHA is archived API page evidence, not independent original HTTP byte-rehash attestations. Original source archive 2 PDF SHA matched earlier; prior independent 47 author output values remain valid.",
+    "scope_gap": "Original source's 2014 prefectural means do not provide income-stratified COVID-19 effects or data integration, and 2019-method retabulations released after author access date are excluded."
+  },
+  "next": "Find the original API raw-byte attestation/verified transfer for this job without re-fetching; pin source version and 2021 author supplement acquisition-JST with immutable acquisition logs. Then reassess only the bounded S gate. Preserve ongoing 92/17 counts until all requirements pass."
+}

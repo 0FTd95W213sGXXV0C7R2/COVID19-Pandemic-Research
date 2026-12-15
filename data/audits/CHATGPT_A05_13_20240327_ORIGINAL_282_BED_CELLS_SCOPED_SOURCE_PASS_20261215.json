@@ -1,0 +1,104 @@
+{
+  "id": "CHATGPT_A05_13_20240327_ORIGINAL_282_BED_CELLS_SCOPED_SOURCE_PASS_20261215",
+  "recorded_at_jst": "2026-12-15T09:47:09.930+09:00",
+  "timestamp_basis": "JPSRE get_service_capabilities checkedAtJST anchors session; original checks and commit occurred later, no exact independent clock for commit",
+  "item": "A05-13",
+  "scope": "2024-03-27 00:00 prefectural MHLW weekly COVID-19 inpatient survey; only ready/secured bed counts for all, moderate II, and severe groups across 47 prefectures (6 columns); does not include working staff capacity or person-hours",
+  "source": {
+    "official_url": "https://www.mhlw.go.jp/content/001238244.xlsx",
+    "snapshot_date": "2024-03-27",
+    "published_date": "2024-03-29",
+    "git_path": "data/raw/mhlw/weekly_inpatient_survey/2024-03-27_unknown_unknown_001238244.xlsx",
+    "git_blob_sha": "e37c56838806e45d8a81539da29dd0450c4aa939",
+    "original_file_bytes": 25689,
+    "sha256_expected": "e060effe433db80cfd1d6ff3bf3910f1275fc5860fd4cebd93b9ec5f72abf9af",
+    "sha256_independently_computed_in_this_turn": "e060effe433db80cfd1d6ff3bf3910f1275fc5860fd4cebd93b9ec5f72abf9af",
+    "readback": "GitHub fetch_file encoding=base64; manually decoded exact 25689 bytes, SHA-256 computed from decoded bytes in isolated JS; expected SHA exact match",
+    "format": "XLSX_ZIP",
+    "existing_batch_manifest_completed_at_jst": "2026-11-19T15:13:29.718445+09:00",
+    "individual_acquired_at_jst": null,
+    "acquisition_time_limitation": "Batch completion timestamp is not same as exact individual original HTTP download timestamp"
+  },
+  "prior_evidence": [
+    {
+      "path": "data/audits/CODEX_A05_13_OPENPYXL_ALL_282_CELL_QA_20261215.json",
+      "timeJST": "2026-12-15T09:30:33.563499+09:00",
+      "method": "openpyxl 3.1.5 data_only=True independently parsed saved original",
+      "matched": 282,
+      "checked": 282,
+      "numeric": 108,
+      "literal": 174
+    },
+    {
+      "path": "data/audits/CHATGPT_A05_13_DIRECT_XML_BED_EXTRACTION_20261215.json",
+      "timeJST": "2026-12-15 09:24:02 JST",
+      "method": "Raw DEFLATE + XML extraction of same original, not openpyxl",
+      "rows": 47,
+      "columns": [
+        "F",
+        "G",
+        "L",
+        "M",
+        "R",
+        "S"
+      ]
+    },
+    {
+      "path": "data/audits/CHATGPT_A05_13_WEEKLY_20240327_BINARY_READBACK_20261215.json",
+      "timeJST": "2026-12-15 09:21:04 JST",
+      "method": "GitHub blob readback SHA original"
+    },
+    {
+      "path": "data/audits/CHATGPT_A05_13_SNAPSHOT_SCOPE_CORRECTION_20261215.json",
+      "timeJST": "2026-12-15 09:19:45 JST",
+      "method": "2024-03-27 publication date/labels/footnotes"
+    }
+  ],
+  "validation": {
+    "source_original_sha256_matches": true,
+    "source_decoded_byte_length_matches": true,
+    "source_git_blob_sha_matches": true,
+    "source_HTTPS_url_documented": true,
+    "independent_cross_method_comparison_in_this_turn": {
+      "rows": 47,
+      "columns": 6,
+      "total": 282,
+      "numeric": 108,
+      "literal": 174,
+      "mismatches": 0
+    },
+    "units": "床",
+    "symbols": "literal － preserved, not interpreted as zero; numeric 0 remains distinct",
+    "coordinate_set": "F/G/L/M/R/S rows 9..55",
+    "metadata_headers": {
+      "F7": "即応病床数 (注２)",
+      "G7": "確保病床数 (注３)",
+      "L7": "即応病床数 (注２)",
+      "M7": "確保病床数 (注３)",
+      "R7": "即応病床数 (注２)",
+      "S7": "確保病床数 (注３)"
+    },
+    "original_notes": {
+      "A59": "即応病床数: 現段階の準備病床転換後、要請があれば即時受入可能または既受入; 北海道は6三次医療圏単位",
+      "A60": "確保病床数: いずれかの段階で受入の調整済み"
+    },
+    "no_independent_http_redownload": true
+  },
+  "qa": {
+    "S_for_exact_original_and_6_prefecture_bed_columns": "PASS",
+    "S_overall_item": "HOLD—research item also requests staff and hours and longitudinal, facility detail",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "old_global_count_S_PASS": 92,
+    "global_S_PASS_after": 92,
+    "global_S_HOLD_after": 17,
+    "scoped_source_newly_recognized_pass": true
+  },
+  "remaining": [
+    "Medical staff on-site headcount and hours for same facility/time remain unverified; single snapshot cannot represent monthly/facility operational resources.",
+    "The 174 literal dash marks are not zeros and cannot be imputed.",
+    "No entire A05-13 S promotion, no population-normalized indicators, analyses or source download."
+  ],
+  "technical_note": "JPSRE registered-owner index had no matching SHA because XLSX is archived in GitHub, not in JPSRE owner index. This does not invalidate source-blob SHA or independently audited 282 cells. Avoid duplicative source acquisition."
+}

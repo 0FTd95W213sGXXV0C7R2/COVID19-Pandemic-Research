@@ -1,0 +1,57 @@
+name: R473 acquire independent Saitama Dec 2024 regional MLS 2 original XLSX tables
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - scripts/research_management/r473_c02_15_saitama_2024dec_original_xlsx.py
+      - .github/workflows/r473-c02-15-independent-prefectural-originals.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prefectural-originals:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check beautifulsoup4 openpyxl
+      - run: python scripts/research_management/r473_c02_15_saitama_2024dec_original_xlsx.py
+      - name: Save regional first-party original XLSX and independent source-sheet QA with Git SHA
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/audits/R473_C02_15_SAITAMA_2024DEC_INDEPENDENT_PREF_MLS_XLSX_TABLE_QA.json
+          git add -f data/raw/research/r473_c02_15_saitama_2024dec_original/*
+          git commit -m 'R473 preserve two Saitama prefectural MLS original industry and size tables'
+          pushed=0
+          for attempt in $(seq 1 20); do
+            git fetch origin research/acquisition-qa-r142
+            git rebase origin/research/acquisition-qa-r142
+            if git push origin HEAD:research/acquisition-qa-r142; then pushed=1; break; fi
+            sleep 2
+          done
+          test "$pushed" -eq 1
+          git fetch origin research/acquisition-qa-r142
+          python - <<'PY'
+          import hashlib,subprocess,json
+          from pathlib import Path
+          p='data/audits/R473_C02_15_SAITAMA_2024DEC_INDEPENDENT_PREF_MLS_XLSX_TABLE_QA.json'
+          a=json.loads(Path(p).read_text(encoding='utf-8'))
+          arr=[(a['publisher_original_path'],a['publisher_original_sha256'])]
+          arr.extend((x['path'],x['sha256']) for x in a['independent_official_source_workbooks'])
+          arr.append((p,hashlib.sha256(Path(p).read_bytes()).hexdigest()))
+          for path,exp in arr:
+            out=subprocess.check_output(['git','show','origin/research/acquisition-qa-r142:'+path])
+            assert hashlib.sha256(out).hexdigest()==exp
+          assert len(a['independent_official_source_workbooks'])==2 and not a['errors']
+          print('R473 two original regional XLSX plus HTML and audit remotely hash-verified')
+          PY

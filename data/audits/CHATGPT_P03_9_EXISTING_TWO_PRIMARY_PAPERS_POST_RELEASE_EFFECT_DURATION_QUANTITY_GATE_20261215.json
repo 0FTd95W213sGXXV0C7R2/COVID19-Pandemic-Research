@@ -1,0 +1,125 @@
+{
+  "item": "P03-9",
+  "recorded_at_jst": "2026-12-15T10:27:59.780+09:00",
+  "review_rule": "management/QA_STANDARD_20261214.md",
+  "aim": "Decide if two already-archived primary papers directly report the duration of persistence of policy effects after release, rather than reproduction numbers or projected scenarios.",
+  "sources": [
+    {
+      "repo_path": "data/raw/research/issue20-scope/P03-9-pmc7429510.html",
+      "git_blob_sha1": "6d8d72def940c3fcd3d97869916082ce91276102",
+      "pmcid": "PMC7429510",
+      "doi": "10.1016/j.idm.2020.08.004",
+      "title": "Evaluation of the effect of the state of emergency for the first wave of COVID-19 in Japan",
+      "publication_date": "2020-08-17",
+      "type": "SEIR mathematical modeling using case reports",
+      "study_geography": "Japan",
+      "emergency_start": "2020-04-07",
+      "emergency_lift": "2020-05-25",
+      "fitted_post_lift_start": "2020-05-25",
+      "fitted_post_lift_end": "2020-06-30",
+      "point_estimates": {
+        "within_emergency_Rc": 0.36,
+        "Rc_CI95": [
+          0.34,
+          0.39
+        ],
+        "post_emergency_Re": 1.17,
+        "Re_CI95": [
+          1.08,
+          1.26
+        ],
+        "R0_assumed": 2.6,
+        "k2_estimated": 0.45,
+        "product_check": 1.1700000000000002
+      },
+      "source_coordinates": [
+        "Abstract",
+        "Section 2.2 estimate period T3=(131,167]",
+        "Section 3.2 k2=0.45; Re=1.17",
+        "Conclusion"
+      ],
+      "direct_policy_effect_persistence_duration_reported": false,
+      "reason": "The 2020-06-30 reproduction number describes transmission after lifting, not the duration (survival time/decay constant) of the policy intervention's retained causal effect. Model projection extends beyond observed fitting window and cannot be promoted to observed lasting effect."
+    },
+    {
+      "repo_path": "data/raw/research/issue20-scope/P03-9-pmc8101538.html",
+      "git_blob_sha1": "779e14136e1b850e567a354dfe897d0949486b34",
+      "pmcid": "PMC8101538",
+      "doi": "10.1098/rsos.202169",
+      "title": "Projecting a second wave of COVID-19 in Japan with variable interventions in high-risk settings",
+      "publication_date": "2021-03-31",
+      "type": "next-generation matrix, city-level prospective scenarios",
+      "study_geography": "Tokyo and Osaka",
+      "post_lifting_scenario": "May 2020 reopening",
+      "tokyo_scenario_4_high_risk_transmission_reduction": 0.5,
+      "tokyo_scenario4_R": 0.98,
+      "tokyo_scenario4_R_CrI95": [
+        0.95,
+        1
+      ],
+      "osaka_scenario4_R": 0.87,
+      "osaka_scenario4_R_CrI95": [
+        0.84,
+        0.9
+      ],
+      "source_coordinates": [
+        "Abstract: R by 3 first-wave periods",
+        "Results: 4 projected reopening scenarios",
+        "Section 3.3: Tokyo and Osaka R scenarios",
+        "Discussion: projected resurgence under reopening"
+      ],
+      "direct_policy_effect_persistence_duration_reported": false,
+      "reason": "The 50% high-risk intervention reduction is an assumed/projection scenario, not an observed post-lift persistence duration of a real policy."
+    }
+  ],
+  "independent_internal_checks": [
+    {
+      "check": "2.6*0.45 equals published post-lifting R_e=1.17",
+      "expected": 1.17,
+      "calculated": 1.1700000000000002,
+      "pass": true
+    },
+    {
+      "check": "0.14*2.6 approximately published emergency R_c=0.36",
+      "expected": 0.36,
+      "calculated": 0.36400000000000005,
+      "pass": true
+    }
+  ],
+  "conclusions": {
+    "sources_existing_repository_full_html": true,
+    "new_source_downloads": 0,
+    "new_model_analysis": 0,
+    "source_genuine_primary_full_html": true,
+    "independent_original_bytes_origin_sha256_verified_this_turn": false,
+    "source_original_record_completeness_not_retested_this_turn": true,
+    "scoping_outcome": "HOLD_MISMATCHED_ENDPOINTS",
+    "reported_durations_in_days": 0,
+    "do_not_use": [
+      "2020-05-25 to 2020-06-30 interval length as treatment effect duration",
+      "Tokyo or Osaka 50% transmission scenario as a fitted persistence estimate",
+      "R_e >1 as causal proof that prior intervention's effect lasted zero days"
+    ],
+    "formal_qa": {
+      "S": "HOLD",
+      "C": "PARTIAL_ACQUISITION",
+      "I": "NOT_ASSESSED",
+      "A": "NOT_AUTHORIZED"
+    },
+    "registered_109_S_PASS": 92,
+    "registered_109_S_HOLD": 17,
+    "formal_register_unchanged": true
+  },
+  "next_specific_required_source": "Published post-release empirical/event-study effects with explicit intervention-end date, effect measure, longitudinal follow-up, waning/persistence endpoint and uncertainty, matching policy and geography. A fitted post-lift R alone is insufficient.",
+  "source_links": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7429510/",
+    "https://doi.org/10.1016/j.idm.2020.08.004",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8101538/",
+    "https://doi.org/10.1098/rsos.202169"
+  ],
+  "jpsre_status": {
+    "checked_at_jst": "2026-12-15T10:27:59.780+09:00",
+    "production_deployment": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "no_new_official_dataset_request": true
+  }
+}

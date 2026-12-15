@@ -1,0 +1,100 @@
+{
+  "id": "CHATGPT_X01_1_2020_1964_POPULATION_JPSRE_COLLECTION_20261215",
+  "recorded_at_jst": "2026-12-15T08:37:37.060+09:00",
+  "item": "X01-1",
+  "source": "https://www.e-stat.go.jp/dbview?sid=0003448299",
+  "statsDataId": "0003448299",
+  "source_vintage": "2020 census final time series (not preliminary release)",
+  "job_id": "0b0f2503329239dbc09d4f3123fa860a64ba14ce81cad373fb9ade0ac0a211db",
+  "job_state": "COMPLETE",
+  "job_quality_state": "HOLD",
+  "reported_total": 1964,
+  "pages": 2,
+  "archive_page_sha256": [
+    "f5757250b46a9b6884edea4619a75a5362d8a278a557a292a8936999a9a1d89e",
+    "d954132d0f6f898f9ff6c0b78e1cea78a671cbf956ba991fb82428a122ce7105"
+  ],
+  "selection": {
+    "tab": "020",
+    "cat01": "100",
+    "cat02": "100",
+    "time": "2020000000",
+    "unit": "人"
+  },
+  "archived_extracted_partitions": [
+    "data/provisional/X01_1_2020_POPULATION_API_1A_20261215.jsonl",
+    "data/provisional/X01_1_2020_POPULATION_API_1B_20261215.jsonl",
+    "data/provisional/X01_1_2020_POPULATION_API_2A_20261215.jsonl",
+    "data/provisional/X01_1_2020_POPULATION_API_2B_20261215.jsonl"
+  ],
+  "crosswalk": "data/provisional/X01_1_2020_CENSUS_TWO_API_1965_AREA_CODE_HIERARCHY_CROSSWALK_20261215.jsonl",
+  "candidate_path": "data/provisional/X01_1_2020_CENSUS_1964_MUNICIPAL_POPULATION_API_CANDIDATE_20261215.jsonl",
+  "findings": {
+    "observations": 1964,
+    "distinct_codes": 1964,
+    "expected_codes": 1964,
+    "duplicate_codes": [],
+    "invalid_axes": [],
+    "unexpected_codes": [],
+    "missing_codes": [],
+    "nonnumeric_markers": [
+      {
+        "code": "07546",
+        "name": "双葉町",
+        "literal": "-"
+      }
+    ],
+    "level_counts": {
+      "2": 47,
+      "4": 816,
+      "5": 175,
+      "6": 926
+    },
+    "prefecture_aggregation": {
+      "total": 47,
+      "exact": 46,
+      "incomplete": [
+        {
+          "parent_code": "07000",
+          "name": "福島県",
+          "level": 2,
+          "child_count": 59,
+          "parent_population": 1833152,
+          "known_child_sum": 1833152,
+          "unknown_children": [
+            {
+              "code": "07546",
+              "name": "双葉町",
+              "raw_value": "-"
+            }
+          ],
+          "delta_when_complete": null
+        }
+      ],
+      "disagree": []
+    },
+    "designated_city_and_tokyo_ward_aggregation": {
+      "total": 21,
+      "exact": 21,
+      "incomplete": [],
+      "disagree": []
+    },
+    "all_prefecture_population_sum": 126146099
+  },
+  "important_scope": [
+    "1964 includes prefectures, cities, wards, towns and villages with hierarchical overlaps.",
+    "The official '-' for Futaba town 07546 is kept literal and its semantic class is unresolved; never silently cast to zero.",
+    "46 prefecture population sum checks pass; Fukushima is INDETERMINATE despite its known sum being comparable to parent, as one child is a dash.",
+    "21 aggregate checks for designated cities and Tokyo special wards passed.",
+    "This is not independent JIS X 0402 validation or original official XLSX-cell comparison.",
+    "API collection COMPLETE is not an S-PASS decision. No external COVID series join or analysis."
+  ],
+  "qa": {
+    "new_109_item_pass": 0,
+    "source_pass_total": 92,
+    "source_hold_total": 17,
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED"
+  }
+}

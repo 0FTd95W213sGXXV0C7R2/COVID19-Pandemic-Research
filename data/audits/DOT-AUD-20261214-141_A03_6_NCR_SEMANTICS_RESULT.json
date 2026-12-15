@@ -1,0 +1,1192 @@
+{
+  "id": "DOT-AUD-20261214-141",
+  "started_jst": "2026-12-14T03:01:32.679+09:00",
+  "finished_jst": "2026-12-14T03:03:29.138+09:00",
+  "scope_plan": {
+    "commit": "1cd6f5fec9f2f10e947f34154a97d8dbfdfaad7e",
+    "path": "data/audits/DOT-AUD-20261214-141_A03_6_NCR_SEMANTICS_PLAN.json"
+  },
+  "inputs_commit": "0b637b3f2e7be62562ce63b5682d91d8e37222c0",
+  "official_catalog": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/gan/gan_toroku.html",
+  "selection": {
+    "N": 25,
+    "k": 25,
+    "rate": 1,
+    "method": "非無作為・診断5年×固定5定義、範囲全数",
+    "matching_fully_confirmed": 20,
+    "mismatch": 0,
+    "partially_confirmed": 5,
+    "remaining": "原表の選択・除外規定は確認済み。表示5区分の不足分の意味は5年とも未確定。",
+    "unique_cumulative_for_this_semantic_frame": 25
+  },
+  "structure": {
+    "xlsx_N": 5,
+    "checked": 5,
+    "declared_dimensions_mismatched": 5,
+    "after_reset_data_rows": 135,
+    "not_applicable_rows": 10,
+    "affected_pipeline_status": "openpyxl read_only=True with default dimension confirms 0 data rows (1 header) in each input; existing research pipeline affected not established",
+    "viewer_version": "3.1.5"
+  },
+  "distribution_diagnostic": {
+    "N_eligible_rows": 125,
+    "checked": 125,
+    "regional_subtotal_matches": 125,
+    "subtotal_tolerance_pp": "1e-8",
+    "five_share_shortfall_gt_0_001pp_rows": 71,
+    "not_applicable_rows_excluded": 10,
+    "largest": {
+      "year": 2020,
+      "excel_row": 20,
+      "site": "卵巣(C56)",
+      "shortfall_pp": 0.31920836325914
+    },
+    "note": "同じXLSX内の関係検査。独立原値照合ではない。表示5区分を100%へ補正しない。Jは重複する小計なので足さない。"
+  },
+  "source_vintage": {
+    "20192020": "ICD-O-3.1 coding; 2020 report PDF pp.21,25 distinguishes hospital registry transition in 2020",
+    "20212023": "2021 diagnosis-year aggregation shifted to ICD-O-3.2; some cases cease to be eligible or change histology code; see pp.21,25. This is not the ICD-10 site range change.",
+    "longitudinal_harmonization": "UNVERIFIED"
+  },
+  "findings": [
+    {
+      "year": 2019,
+      "report_section_4_pdf_page": 33,
+      "table_5_1_A_pdf_page": 55,
+      "printed_page": 43,
+      "inputs": [
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2019-5-1-A.xlsx",
+          "blob": "cca44fe341bec0545db1f4b46583945a0aaf0e90",
+          "bytes": 11527,
+          "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032202449&fileKind=0",
+          "sha256": "57b50c0dbcfca272ddb7e90775c74b802018ef442fc06e1f6ca64ea6ccd90650"
+        },
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2019-report.pdf",
+          "blob": "c25ad3bd05e8abc5404c7780acc751612e3f0d4b",
+          "bytes": 2639529,
+          "url": "https://www.mhlw.go.jp/content/001727978.pdf",
+          "sha256": "d817851072361fcceeb96db4a126ef4f8afcfb750dfd68421aacfd01694838fb"
+        }
+      ],
+      "semantic_checks": {
+        "population": "MATCH: nationwide diagnosis-year, malignant C00–C96; in situ not the same as A denominator",
+        "scope_unit": "MATCH: site/ICD-10 per-year nationally; number of cases then percentage values, not per-capita rate or hospital count",
+        "extent": "MATCH: extent overall (5-1); not pre-treatment (5-2), post-operative (5-3), or the TNM stage series of hospital cohort",
+        "unknown_or_na": "MATCH: unknown is displayed and retained; code 777 and DCO excluded; 2 out-of-scope blood disease rows blank and not zero",
+        "denominator": "PARTIAL: published denominator exclusion and exact regional subtotal verified; cause of five displayed category share residual not identified"
+      },
+      "workbook": {
+        "workbook_dimension": "A1:J1",
+        "default_readonly_rows": 1,
+        "actual_xml_rows": 28,
+        "after_reset_rows": 28,
+        "numeric_rows": 25,
+        "not_applicable_rows": [
+          27,
+          28
+        ],
+        "regional_subtotal_consistent_rows": 25,
+        "five_share_shortfall_rows_gt_0_001pp": 16,
+        "largest_shortfall": {
+          "row": 22,
+          "site": "膀胱",
+          "icd10": "C67",
+          "five_share_shortfall_percentage_points": "0.18852207461963",
+          "area_minus_two_components_pp": "2E-14"
+        },
+        "row_diagnostics": [
+          {
+            "row": 2,
+            "site": "全部位",
+            "icd10": "C00-C96",
+            "five_share_shortfall_percentage_points": "0.01700616395195",
+            "area_minus_two_components_pp": "2E-14"
+          },
+          {
+            "row": 3,
+            "site": "口腔・咽頭",
+            "icd10": "C00-C14",
+            "five_share_shortfall_percentage_points": "0.00427752587903",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 4,
+            "site": "食道",
+            "icd10": "C15",
+            "five_share_shortfall_percentage_points": "0.00765726099778",
+            "area_minus_two_components_pp": "-2E-14"
+          },
+          {
+            "row": 5,
+            "site": "胃",
+            "icd10": "C16",
+            "five_share_shortfall_percentage_points": "0.03105488542382",
+            "area_minus_two_components_pp": "-5E-14"
+          },
+          {
+            "row": 6,
+            "site": "大腸（結腸・直腸）",
+            "icd10": "C18-C20",
+            "five_share_shortfall_percentage_points": "0.02944794911399",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 7,
+            "site": "結腸",
+            "icd10": "C18",
+            "five_share_shortfall_percentage_points": "0.02469940820211",
+            "area_minus_two_components_pp": "-1E-13"
+          },
+          {
+            "row": 8,
+            "site": "直腸",
+            "icd10": "C19-C20",
+            "five_share_shortfall_percentage_points": "0.03876344607028",
+            "area_minus_two_components_pp": "-4E-14"
+          },
+          {
+            "row": 9,
+            "site": "肝および肝内胆管",
+            "icd10": "C22",
+            "five_share_shortfall_percentage_points": "3E-14",
+            "area_minus_two_components_pp": "3E-14"
+          },
+          {
+            "row": 10,
+            "site": "胆のう・胆管",
+            "icd10": "C23-C24",
+            "five_share_shortfall_percentage_points": "4E-14",
+            "area_minus_two_components_pp": "4E-14"
+          },
+          {
+            "row": 11,
+            "site": "膵臓",
+            "icd10": "C25",
+            "five_share_shortfall_percentage_points": "0.00235299654105",
+            "area_minus_two_components_pp": "3E-14"
+          },
+          {
+            "row": 12,
+            "site": "喉頭",
+            "icd10": "C32",
+            "five_share_shortfall_percentage_points": "-1E-14",
+            "area_minus_two_components_pp": "3E-14"
+          },
+          {
+            "row": 13,
+            "site": "肺",
+            "icd10": "C33-C34",
+            "five_share_shortfall_percentage_points": "-2E-14",
+            "area_minus_two_components_pp": "-3E-14"
+          },
+          {
+            "row": 14,
+            "site": "皮膚",
+            "icd10": "C43-C44",
+            "five_share_shortfall_percentage_points": "0.04376890020687",
+            "area_minus_two_components_pp": "0E-14"
+          },
+          {
+            "row": 15,
+            "site": "乳房",
+            "icd10": "C50",
+            "five_share_shortfall_percentage_points": "0.00723768559486",
+            "area_minus_two_components_pp": "-7E-14"
+          },
+          {
+            "row": 16,
+            "site": "乳房（女性のみ）",
+            "icd10": "C50",
+            "five_share_shortfall_percentage_points": "0.00728703636237",
+            "area_minus_two_components_pp": "5E-14"
+          },
+          {
+            "row": 17,
+            "site": "子宮",
+            "icd10": "C53-C55",
+            "five_share_shortfall_percentage_points": "0.01732381678343",
+            "area_minus_two_components_pp": "7E-14"
+          },
+          {
+            "row": 18,
+            "site": "子宮頸部",
+            "icd10": "C53",
+            "five_share_shortfall_percentage_points": "0.04626630887383",
+            "area_minus_two_components_pp": "-1E-14"
+          },
+          {
+            "row": 19,
+            "site": "子宮体部",
+            "icd10": "C54",
+            "five_share_shortfall_percentage_points": "-1E-14",
+            "area_minus_two_components_pp": "1E-14"
+          },
+          {
+            "row": 20,
+            "site": "卵巣",
+            "icd10": "C56",
+            "five_share_shortfall_percentage_points": "0.037942024586461",
+            "area_minus_two_components_pp": "-3.9E-14"
+          },
+          {
+            "row": 21,
+            "site": "前立腺",
+            "icd10": "C61",
+            "five_share_shortfall_percentage_points": "0.00106815924122",
+            "area_minus_two_components_pp": "2E-14"
+          },
+          {
+            "row": 22,
+            "site": "膀胱",
+            "icd10": "C67",
+            "five_share_shortfall_percentage_points": "0.18852207461963",
+            "area_minus_two_components_pp": "2E-14"
+          },
+          {
+            "row": 23,
+            "site": "腎・尿路（膀胱除く）",
+            "icd10": "C64-C66 C68",
+            "five_share_shortfall_percentage_points": "5E-14",
+            "area_minus_two_components_pp": "5E-14"
+          },
+          {
+            "row": 24,
+            "site": "脳・中枢神経系",
+            "icd10": "C70-C72",
+            "five_share_shortfall_percentage_points": "-1.01E-14",
+            "area_minus_two_components_pp": "-1E-16"
+          },
+          {
+            "row": 25,
+            "site": "甲状腺",
+            "icd10": "C73",
+            "five_share_shortfall_percentage_points": "-6E-14",
+            "area_minus_two_components_pp": "-1E-13"
+          },
+          {
+            "row": 26,
+            "site": "悪性リンパ腫",
+            "icd10": "C81-C85 C96",
+            "five_share_shortfall_percentage_points": "5.7E-14",
+            "area_minus_two_components_pp": "5.7E-14"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2020,
+      "report_section_4_pdf_page": 31,
+      "table_5_1_A_pdf_page": 53,
+      "printed_page": 41,
+      "inputs": [
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2020-5-1-A.xlsx",
+          "blob": "8276da6a5bf16f14323a5b70d162712cc114de9c",
+          "bytes": 11531,
+          "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040162834&fileKind=0",
+          "sha256": "d229ab74bd148513c5831898e92c9f250f833317385ca35c0931500c9c0fb89b"
+        },
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2020-report.pdf",
+          "blob": "a7c512d51a09ddcc50f2e5b898856f4976169d0f",
+          "bytes": 3688338,
+          "url": "https://www.mhlw.go.jp/content/001727979.pdf",
+          "sha256": "35be43a7e439f9e04402d68a63eb8ec463e82dd664899723a48c396e179fec8b"
+        }
+      ],
+      "semantic_checks": {
+        "population": "MATCH: nationwide diagnosis-year, malignant C00–C96; in situ not the same as A denominator",
+        "scope_unit": "MATCH: site/ICD-10 per-year nationally; number of cases then percentage values, not per-capita rate or hospital count",
+        "extent": "MATCH: extent overall (5-1); not pre-treatment (5-2), post-operative (5-3), or the TNM stage series of hospital cohort",
+        "unknown_or_na": "MATCH: unknown is displayed and retained; code 777 and DCO excluded; 2 out-of-scope blood disease rows blank and not zero",
+        "denominator": "PARTIAL: published denominator exclusion and exact regional subtotal verified; cause of five displayed category share residual not identified"
+      },
+      "workbook": {
+        "workbook_dimension": "A1:J1",
+        "default_readonly_rows": 1,
+        "actual_xml_rows": 28,
+        "after_reset_rows": 28,
+        "numeric_rows": 25,
+        "not_applicable_rows": [
+          27,
+          28
+        ],
+        "regional_subtotal_consistent_rows": 25,
+        "five_share_shortfall_rows_gt_0_001pp": 13,
+        "largest_shortfall": {
+          "row": 20,
+          "site": "卵巣",
+          "icd10": "C56",
+          "five_share_shortfall_percentage_points": "0.31920836325914",
+          "area_minus_two_components_pp": "-3E-14"
+        },
+        "row_diagnostics": [
+          {
+            "row": 2,
+            "site": "全部位",
+            "icd10": "C00-C96",
+            "five_share_shortfall_percentage_points": "0.01699636675067",
+            "area_minus_two_components_pp": "5E-14"
+          },
+          {
+            "row": 3,
+            "site": "口腔・咽頭",
+            "icd10": "C00-C14",
+            "five_share_shortfall_percentage_points": "2E-14",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 4,
+            "site": "食道",
+            "icd10": "C15",
+            "five_share_shortfall_percentage_points": "0.00822469877044",
+            "area_minus_two_components_pp": "4E-14"
+          },
+          {
+            "row": 5,
+            "site": "胃",
+            "icd10": "C16",
+            "five_share_shortfall_percentage_points": "0.01482483530533",
+            "area_minus_two_components_pp": "3E-14"
+          },
+          {
+            "row": 6,
+            "site": "大腸（結腸・直腸）",
+            "icd10": "C18-C20",
+            "five_share_shortfall_percentage_points": "0.03513195147656",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 7,
+            "site": "結腸",
+            "icd10": "C18",
+            "five_share_shortfall_percentage_points": "0.03739987741159",
+            "area_minus_two_components_pp": "1E-13"
+          },
+          {
+            "row": 8,
+            "site": "直腸",
+            "icd10": "C19-C20",
+            "five_share_shortfall_percentage_points": "0.03066857493358",
+            "area_minus_two_components_pp": "1E-14"
+          },
+          {
+            "row": 9,
+            "site": "肝および肝内胆管",
+            "icd10": "C22",
+            "five_share_shortfall_percentage_points": "1.0E-13",
+            "area_minus_two_components_pp": "0E-14"
+          },
+          {
+            "row": 10,
+            "site": "胆のう・胆管",
+            "icd10": "C23-C24",
+            "five_share_shortfall_percentage_points": "1E-14",
+            "area_minus_two_components_pp": "1E-14"
+          },
+          {
+            "row": 11,
+            "site": "膵臓",
+            "icd10": "C25",
+            "five_share_shortfall_percentage_points": "3E-14",
+            "area_minus_two_components_pp": "-7E-14"
+          },
+          {
+            "row": 12,
+            "site": "喉頭",
+            "icd10": "C32",
+            "five_share_shortfall_percentage_points": "3E-14",
+            "area_minus_two_components_pp": "-4E-14"
+          },
+          {
+            "row": 13,
+            "site": "肺",
+            "icd10": "C33-C34",
+            "five_share_shortfall_percentage_points": "8E-14",
+            "area_minus_two_components_pp": "6E-14"
+          },
+          {
+            "row": 14,
+            "site": "皮膚",
+            "icd10": "C43-C44",
+            "five_share_shortfall_percentage_points": "0.01263370672952",
+            "area_minus_two_components_pp": "0E-14"
+          },
+          {
+            "row": 15,
+            "site": "乳房",
+            "icd10": "C50",
+            "five_share_shortfall_percentage_points": "0.00438711941739",
+            "area_minus_two_components_pp": "-5E-14"
+          },
+          {
+            "row": 16,
+            "site": "乳房（女性のみ）",
+            "icd10": "C50",
+            "five_share_shortfall_percentage_points": "0.00441691235735",
+            "area_minus_two_components_pp": "-5E-14"
+          },
+          {
+            "row": 17,
+            "site": "子宮",
+            "icd10": "C53-C55",
+            "five_share_shortfall_percentage_points": "0.00354383726694",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 18,
+            "site": "子宮頸部",
+            "icd10": "C53",
+            "five_share_shortfall_percentage_points": "0.00972289742340",
+            "area_minus_two_components_pp": "-4E-14"
+          },
+          {
+            "row": 19,
+            "site": "子宮体部",
+            "icd10": "C54",
+            "five_share_shortfall_percentage_points": "2E-14",
+            "area_minus_two_components_pp": "4E-14"
+          },
+          {
+            "row": 20,
+            "site": "卵巣",
+            "icd10": "C56",
+            "five_share_shortfall_percentage_points": "0.31920836325914",
+            "area_minus_two_components_pp": "-3E-14"
+          },
+          {
+            "row": 21,
+            "site": "前立腺",
+            "icd10": "C61",
+            "five_share_shortfall_percentage_points": "7E-14",
+            "area_minus_two_components_pp": "3E-14"
+          },
+          {
+            "row": 22,
+            "site": "膀胱",
+            "icd10": "C67",
+            "five_share_shortfall_percentage_points": "0.15886324522315",
+            "area_minus_two_components_pp": "-2E-14"
+          },
+          {
+            "row": 23,
+            "site": "腎・尿路（膀胱除く）",
+            "icd10": "C64-C66 C68",
+            "five_share_shortfall_percentage_points": "-7E-14",
+            "area_minus_two_components_pp": "-4E-14"
+          },
+          {
+            "row": 24,
+            "site": "脳・中枢神経系",
+            "icd10": "C70-C72",
+            "five_share_shortfall_percentage_points": "-1.018E-13",
+            "area_minus_two_components_pp": "8.2E-15"
+          },
+          {
+            "row": 25,
+            "site": "甲状腺",
+            "icd10": "C73",
+            "five_share_shortfall_percentage_points": "-5E-14",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 26,
+            "site": "悪性リンパ腫",
+            "icd10": "C81-C85 C96",
+            "five_share_shortfall_percentage_points": "-8.2E-14",
+            "area_minus_two_components_pp": "-8.2E-14"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2021,
+      "report_section_4_pdf_page": 31,
+      "table_5_1_A_pdf_page": 53,
+      "printed_page": 41,
+      "inputs": [
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2021-5-1-A.xlsx",
+          "blob": "1723ad487e87f22e091cd44c85f49334d24e2e2d",
+          "bytes": 11536,
+          "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040265893&fileKind=0",
+          "sha256": "4f1e54eaecd412d02c9694829bc91d52696c92c6bda88becefd2e4b8478ad256"
+        },
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2021-report.pdf",
+          "blob": "a7542aabc0bdb95b5ccdb23302ab0d1273c429bc",
+          "bytes": 2176590,
+          "url": "https://www.mhlw.go.jp/content/001727980.pdf",
+          "sha256": "bbd44502b1cae700ac27c6adeab71e6fe94eab1881a44d03a16250a5c98c284d"
+        }
+      ],
+      "semantic_checks": {
+        "population": "MATCH: nationwide diagnosis-year, malignant C00–C96; in situ not the same as A denominator",
+        "scope_unit": "MATCH: site/ICD-10 per-year nationally; number of cases then percentage values, not per-capita rate or hospital count",
+        "extent": "MATCH: extent overall (5-1); not pre-treatment (5-2), post-operative (5-3), or the TNM stage series of hospital cohort",
+        "unknown_or_na": "MATCH: unknown is displayed and retained; code 777 and DCO excluded; 2 out-of-scope blood disease rows blank and not zero",
+        "denominator": "PARTIAL: published denominator exclusion and exact regional subtotal verified; cause of five displayed category share residual not identified"
+      },
+      "workbook": {
+        "workbook_dimension": "A1:J1",
+        "default_readonly_rows": 1,
+        "actual_xml_rows": 28,
+        "after_reset_rows": 28,
+        "numeric_rows": 25,
+        "not_applicable_rows": [
+          27,
+          28
+        ],
+        "regional_subtotal_consistent_rows": 25,
+        "five_share_shortfall_rows_gt_0_001pp": 12,
+        "largest_shortfall": {
+          "row": 22,
+          "site": "膀胱",
+          "icd10": "C67",
+          "five_share_shortfall_percentage_points": "0.13799448022086",
+          "area_minus_two_components_pp": "2E-14"
+        },
+        "row_diagnostics": [
+          {
+            "row": 2,
+            "site": "全部位",
+            "icd10": "C00-C96",
+            "five_share_shortfall_percentage_points": "0.01160911885738",
+            "area_minus_two_components_pp": "4E-14"
+          },
+          {
+            "row": 3,
+            "site": "口腔・咽頭",
+            "icd10": "C00-C14",
+            "five_share_shortfall_percentage_points": "0.00887311446317",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 4,
+            "site": "食道",
+            "icd10": "C15",
+            "five_share_shortfall_percentage_points": "0.00387236679059",
+            "area_minus_two_components_pp": "2E-14"
+          },
+          {
+            "row": 5,
+            "site": "胃",
+            "icd10": "C16",
+            "five_share_shortfall_percentage_points": "0.00900827860803",
+            "area_minus_two_components_pp": "-4E-14"
+          },
+          {
+            "row": 6,
+            "site": "大腸（結腸・直腸）",
+            "icd10": "C18-C20",
+            "five_share_shortfall_percentage_points": "0.02632826075518",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 7,
+            "site": "結腸",
+            "icd10": "C18",
+            "five_share_shortfall_percentage_points": "0.02791847804412",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 8,
+            "site": "直腸",
+            "icd10": "C19-C20",
+            "five_share_shortfall_percentage_points": "0.02323960027891",
+            "area_minus_two_components_pp": "7E-14"
+          },
+          {
+            "row": 9,
+            "site": "肝および肝内胆管",
+            "icd10": "C22",
+            "five_share_shortfall_percentage_points": "2E-14",
+            "area_minus_two_components_pp": "2E-14"
+          },
+          {
+            "row": 10,
+            "site": "胆のう・胆管",
+            "icd10": "C23-C24",
+            "five_share_shortfall_percentage_points": "-2E-14",
+            "area_minus_two_components_pp": "-2E-14"
+          },
+          {
+            "row": 11,
+            "site": "膵臓",
+            "icd10": "C25",
+            "five_share_shortfall_percentage_points": "-5E-14",
+            "area_minus_two_components_pp": "1E-14"
+          },
+          {
+            "row": 12,
+            "site": "喉頭",
+            "icd10": "C32",
+            "five_share_shortfall_percentage_points": "-6E-14",
+            "area_minus_two_components_pp": "1E-14"
+          },
+          {
+            "row": 13,
+            "site": "肺",
+            "icd10": "C33-C34",
+            "five_share_shortfall_percentage_points": "5E-14",
+            "area_minus_two_components_pp": "5E-14"
+          },
+          {
+            "row": 14,
+            "site": "皮膚",
+            "icd10": "C43-C44",
+            "five_share_shortfall_percentage_points": "0.04012519059469",
+            "area_minus_two_components_pp": "0E-14"
+          },
+          {
+            "row": 15,
+            "site": "乳房",
+            "icd10": "C50",
+            "five_share_shortfall_percentage_points": "0.00508228214797",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 16,
+            "site": "乳房（女性のみ）",
+            "icd10": "C50",
+            "five_share_shortfall_percentage_points": "0.00511676456742",
+            "area_minus_two_components_pp": "-7E-14"
+          },
+          {
+            "row": 17,
+            "site": "子宮",
+            "icd10": "C53-C55",
+            "five_share_shortfall_percentage_points": "1E-14",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 18,
+            "site": "子宮頸部",
+            "icd10": "C53",
+            "five_share_shortfall_percentage_points": "5E-14",
+            "area_minus_two_components_pp": "7E-14"
+          },
+          {
+            "row": 19,
+            "site": "子宮体部",
+            "icd10": "C54",
+            "five_share_shortfall_percentage_points": "0E-14",
+            "area_minus_two_components_pp": "-1E-14"
+          },
+          {
+            "row": 20,
+            "site": "卵巣",
+            "icd10": "C56",
+            "five_share_shortfall_percentage_points": "0.060661207158042",
+            "area_minus_two_components_pp": "2.2E-14"
+          },
+          {
+            "row": 21,
+            "site": "前立腺",
+            "icd10": "C61",
+            "five_share_shortfall_percentage_points": "-1E-14",
+            "area_minus_two_components_pp": "4E-14"
+          },
+          {
+            "row": 22,
+            "site": "膀胱",
+            "icd10": "C67",
+            "five_share_shortfall_percentage_points": "0.13799448022086",
+            "area_minus_two_components_pp": "2E-14"
+          },
+          {
+            "row": 23,
+            "site": "腎・尿路（膀胱除く）",
+            "icd10": "C64-C66 C68",
+            "five_share_shortfall_percentage_points": "4E-14",
+            "area_minus_two_components_pp": "4E-14"
+          },
+          {
+            "row": 24,
+            "site": "脳・中枢神経系",
+            "icd10": "C70-C72",
+            "five_share_shortfall_percentage_points": "3E-14",
+            "area_minus_two_components_pp": "2E-14"
+          },
+          {
+            "row": 25,
+            "site": "甲状腺",
+            "icd10": "C73",
+            "five_share_shortfall_percentage_points": "-7E-14",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 26,
+            "site": "悪性リンパ腫",
+            "icd10": "C81-C85 C96",
+            "five_share_shortfall_percentage_points": "2.8E-14",
+            "area_minus_two_components_pp": "2.8E-14"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2022,
+      "report_section_4_pdf_page": 31,
+      "table_5_1_A_pdf_page": 53,
+      "printed_page": 41,
+      "inputs": [
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2022-5-1-A.xlsx",
+          "blob": "d0fde864061fae226572810a162d6bd674631e4d",
+          "bytes": 19021,
+          "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040398948&fileKind=0",
+          "sha256": "90bb2f9b29bd763554f2f48cb796b4d864456c3d567f87427c60a254b1aebb83"
+        },
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2022-report.pdf",
+          "blob": "4efec27b0099a670676f77a21e0a394dcde995a9",
+          "bytes": 2704912,
+          "url": "https://www.mhlw.go.jp/content/001727984.pdf",
+          "sha256": "60833d6ac334a6ad085eb06e274e53aa4abb8fca5a7d17b39f9ed055b452e892"
+        }
+      ],
+      "semantic_checks": {
+        "population": "MATCH: nationwide diagnosis-year, malignant C00–C96; in situ not the same as A denominator",
+        "scope_unit": "MATCH: site/ICD-10 per-year nationally; number of cases then percentage values, not per-capita rate or hospital count",
+        "extent": "MATCH: extent overall (5-1); not pre-treatment (5-2), post-operative (5-3), or the TNM stage series of hospital cohort",
+        "unknown_or_na": "MATCH: unknown is displayed and retained; code 777 and DCO excluded; 2 out-of-scope blood disease rows blank and not zero",
+        "denominator": "PARTIAL: published denominator exclusion and exact regional subtotal verified; cause of five displayed category share residual not identified"
+      },
+      "workbook": {
+        "workbook_dimension": "A1:J1",
+        "default_readonly_rows": 1,
+        "actual_xml_rows": 28,
+        "after_reset_rows": 28,
+        "numeric_rows": 25,
+        "not_applicable_rows": [
+          27,
+          28
+        ],
+        "regional_subtotal_consistent_rows": 25,
+        "five_share_shortfall_rows_gt_0_001pp": 15,
+        "largest_shortfall": {
+          "row": 22,
+          "site": "膀胱",
+          "icd10": "C67",
+          "five_share_shortfall_percentage_points": "0.08829465186679",
+          "area_minus_two_components_pp": "5E-14"
+        },
+        "row_diagnostics": [
+          {
+            "row": 2,
+            "site": "全部位",
+            "icd10": "C00-C96",
+            "five_share_shortfall_percentage_points": "0.00959143642835",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 3,
+            "site": "口腔・咽頭",
+            "icd10": "C00-C14",
+            "five_share_shortfall_percentage_points": "1.1E-13",
+            "area_minus_two_components_pp": "1E-13"
+          },
+          {
+            "row": 4,
+            "site": "食道",
+            "icd10": "C15",
+            "five_share_shortfall_percentage_points": "0.00386607902269",
+            "area_minus_two_components_pp": "3E-14"
+          },
+          {
+            "row": 5,
+            "site": "胃",
+            "icd10": "C16",
+            "five_share_shortfall_percentage_points": "0.00555570988080",
+            "area_minus_two_components_pp": "-2E-14"
+          },
+          {
+            "row": 6,
+            "site": "大腸（結腸・直腸）",
+            "icd10": "C18-C20",
+            "five_share_shortfall_percentage_points": "0.02676838653556",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 7,
+            "site": "結腸",
+            "icd10": "C18",
+            "five_share_shortfall_percentage_points": "0.02219599059687",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 8,
+            "site": "直腸",
+            "icd10": "C19-C20",
+            "five_share_shortfall_percentage_points": "0.03577604197717",
+            "area_minus_two_components_pp": "-1E-13"
+          },
+          {
+            "row": 9,
+            "site": "肝および肝内胆管",
+            "icd10": "C22",
+            "five_share_shortfall_percentage_points": "8E-14",
+            "area_minus_two_components_pp": "-2E-14"
+          },
+          {
+            "row": 10,
+            "site": "胆のう・胆管",
+            "icd10": "C23-C24",
+            "five_share_shortfall_percentage_points": "0.00983235829116",
+            "area_minus_two_components_pp": "-4E-14"
+          },
+          {
+            "row": 11,
+            "site": "膵臓",
+            "icd10": "C25",
+            "five_share_shortfall_percentage_points": "-8E-14",
+            "area_minus_two_components_pp": "-1E-14"
+          },
+          {
+            "row": 12,
+            "site": "喉頭",
+            "icd10": "C32",
+            "five_share_shortfall_percentage_points": "3E-14",
+            "area_minus_two_components_pp": "-5E-14"
+          },
+          {
+            "row": 13,
+            "site": "肺",
+            "icd10": "C33-C34",
+            "five_share_shortfall_percentage_points": "1E-14",
+            "area_minus_two_components_pp": "-5E-14"
+          },
+          {
+            "row": 14,
+            "site": "皮膚",
+            "icd10": "C43-C44",
+            "five_share_shortfall_percentage_points": "0.01174904049503",
+            "area_minus_two_components_pp": "1E-14"
+          },
+          {
+            "row": 15,
+            "site": "乳房",
+            "icd10": "C50",
+            "five_share_shortfall_percentage_points": "0.00905724176798",
+            "area_minus_two_components_pp": "2E-14"
+          },
+          {
+            "row": 16,
+            "site": "乳房（女性のみ）",
+            "icd10": "C50",
+            "five_share_shortfall_percentage_points": "0.00912168325460",
+            "area_minus_two_components_pp": "-2E-14"
+          },
+          {
+            "row": 17,
+            "site": "子宮",
+            "icd10": "C53-C55",
+            "five_share_shortfall_percentage_points": "0.00673945275638",
+            "area_minus_two_components_pp": "-4E-14"
+          },
+          {
+            "row": 18,
+            "site": "子宮頸部",
+            "icd10": "C53",
+            "five_share_shortfall_percentage_points": "0.01924927815215",
+            "area_minus_two_components_pp": "1E-14"
+          },
+          {
+            "row": 19,
+            "site": "子宮体部",
+            "icd10": "C54",
+            "five_share_shortfall_percentage_points": "-1E-14",
+            "area_minus_two_components_pp": "-4E-14"
+          },
+          {
+            "row": 20,
+            "site": "卵巣",
+            "icd10": "C56",
+            "five_share_shortfall_percentage_points": "0.031384856806593",
+            "area_minus_two_components_pp": "-7E-15"
+          },
+          {
+            "row": 21,
+            "site": "前立腺",
+            "icd10": "C61",
+            "five_share_shortfall_percentage_points": "-1E-13",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 22,
+            "site": "膀胱",
+            "icd10": "C67",
+            "five_share_shortfall_percentage_points": "0.08829465186679",
+            "area_minus_two_components_pp": "5E-14"
+          },
+          {
+            "row": 23,
+            "site": "腎・尿路（膀胱除く）",
+            "icd10": "C64-C66 C68",
+            "five_share_shortfall_percentage_points": "0.00668918692934",
+            "area_minus_two_components_pp": "-2E-14"
+          },
+          {
+            "row": 24,
+            "site": "脳・中枢神経系",
+            "icd10": "C70-C72",
+            "five_share_shortfall_percentage_points": "1.1E-14",
+            "area_minus_two_components_pp": "-3.9E-14"
+          },
+          {
+            "row": 25,
+            "site": "甲状腺",
+            "icd10": "C73",
+            "five_share_shortfall_percentage_points": "3E-14",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 26,
+            "site": "悪性リンパ腫",
+            "icd10": "C81-C85 C96",
+            "five_share_shortfall_percentage_points": "7.3E-14",
+            "area_minus_two_components_pp": "7.3E-14"
+          }
+        ]
+      }
+    },
+    {
+      "year": 2023,
+      "report_section_4_pdf_page": 31,
+      "table_5_1_A_pdf_page": 53,
+      "printed_page": 41,
+      "inputs": [
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2023-5-1-A.xlsx",
+          "blob": "6005a1c1adb2b8885de928de375d77fcd03e1cb4",
+          "bytes": 19024,
+          "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040399538&fileKind=0",
+          "sha256": "6ed1272ff68a40c35ccfcec3579de06d75eaefe063e09d9db8461918475816a5"
+        },
+        {
+          "path": "data/raw/research/issue21-r2-medical/ncr-2023-report.pdf",
+          "blob": "a733ed027c4ac34fe131c1af7e6920f1eb1ff3b1",
+          "bytes": 2877173,
+          "url": "https://www.mhlw.go.jp/content/001727987.pdf",
+          "sha256": "19afa920dc56782f66cc017f7b82cf8cb05154f4b4697f456209443a0562ebb2"
+        }
+      ],
+      "semantic_checks": {
+        "population": "MATCH: nationwide diagnosis-year, malignant C00–C96; in situ not the same as A denominator",
+        "scope_unit": "MATCH: site/ICD-10 per-year nationally; number of cases then percentage values, not per-capita rate or hospital count",
+        "extent": "MATCH: extent overall (5-1); not pre-treatment (5-2), post-operative (5-3), or the TNM stage series of hospital cohort",
+        "unknown_or_na": "MATCH: unknown is displayed and retained; code 777 and DCO excluded; 2 out-of-scope blood disease rows blank and not zero",
+        "denominator": "PARTIAL: published denominator exclusion and exact regional subtotal verified; cause of five displayed category share residual not identified"
+      },
+      "workbook": {
+        "workbook_dimension": "A1:J1",
+        "default_readonly_rows": 1,
+        "actual_xml_rows": 28,
+        "after_reset_rows": 28,
+        "numeric_rows": 25,
+        "not_applicable_rows": [
+          27,
+          28
+        ],
+        "regional_subtotal_consistent_rows": 25,
+        "five_share_shortfall_rows_gt_0_001pp": 15,
+        "largest_shortfall": {
+          "row": 22,
+          "site": "膀胱",
+          "icd10": "C67",
+          "five_share_shortfall_percentage_points": "0.08134258070034",
+          "area_minus_two_components_pp": "-1E-14"
+        },
+        "row_diagnostics": [
+          {
+            "row": 2,
+            "site": "全部位",
+            "icd10": "C00-C96",
+            "five_share_shortfall_percentage_points": "0.0090466512663",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 3,
+            "site": "口腔・咽頭",
+            "icd10": "C00-C14",
+            "five_share_shortfall_percentage_points": "0.00426148470125",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 4,
+            "site": "食道",
+            "icd10": "C15",
+            "five_share_shortfall_percentage_points": "-6E-14",
+            "area_minus_two_components_pp": "-3E-14"
+          },
+          {
+            "row": 5,
+            "site": "胃",
+            "icd10": "C16",
+            "five_share_shortfall_percentage_points": "0.00194140829756",
+            "area_minus_two_components_pp": "-3E-14"
+          },
+          {
+            "row": 6,
+            "site": "大腸（結腸・直腸）",
+            "icd10": "C18-C20",
+            "five_share_shortfall_percentage_points": "0.02379992198906",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 7,
+            "site": "結腸",
+            "icd10": "C18",
+            "five_share_shortfall_percentage_points": "0.02394014962593",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 8,
+            "site": "直腸",
+            "icd10": "C19-C20",
+            "five_share_shortfall_percentage_points": "0.02352433788789",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 9,
+            "site": "肝および肝内胆管",
+            "icd10": "C22",
+            "five_share_shortfall_percentage_points": "2E-14",
+            "area_minus_two_components_pp": "2E-14"
+          },
+          {
+            "row": 10,
+            "site": "胆のう・胆管",
+            "icd10": "C23-C24",
+            "five_share_shortfall_percentage_points": "7E-14",
+            "area_minus_two_components_pp": "-3E-14"
+          },
+          {
+            "row": 11,
+            "site": "膵臓",
+            "icd10": "C25",
+            "five_share_shortfall_percentage_points": "0.00655852389495",
+            "area_minus_two_components_pp": "5E-14"
+          },
+          {
+            "row": 12,
+            "site": "喉頭",
+            "icd10": "C32",
+            "five_share_shortfall_percentage_points": "0E-14",
+            "area_minus_two_components_pp": "-1E-14"
+          },
+          {
+            "row": 13,
+            "site": "肺",
+            "icd10": "C33-C34",
+            "five_share_shortfall_percentage_points": "3E-14",
+            "area_minus_two_components_pp": "5E-14"
+          },
+          {
+            "row": 14,
+            "site": "皮膚",
+            "icd10": "C43-C44",
+            "five_share_shortfall_percentage_points": "0.01467782181128",
+            "area_minus_two_components_pp": "0E-13"
+          },
+          {
+            "row": 15,
+            "site": "乳房",
+            "icd10": "C50",
+            "five_share_shortfall_percentage_points": "0.01172676634419",
+            "area_minus_two_components_pp": "-2E-14"
+          },
+          {
+            "row": 16,
+            "site": "乳房（女性のみ）",
+            "icd10": "C50",
+            "five_share_shortfall_percentage_points": "0.01182149541918",
+            "area_minus_two_components_pp": "1E-14"
+          },
+          {
+            "row": 17,
+            "site": "子宮",
+            "icd10": "C53-C55",
+            "five_share_shortfall_percentage_points": "0.00328439583542",
+            "area_minus_two_components_pp": "4E-14"
+          },
+          {
+            "row": 18,
+            "site": "子宮頸部",
+            "icd10": "C53",
+            "five_share_shortfall_percentage_points": "0.00964227171922",
+            "area_minus_two_components_pp": "-3E-14"
+          },
+          {
+            "row": 19,
+            "site": "子宮体部",
+            "icd10": "C54",
+            "five_share_shortfall_percentage_points": "-8E-14",
+            "area_minus_two_components_pp": "-2E-14"
+          },
+          {
+            "row": 20,
+            "site": "卵巣",
+            "icd10": "C56",
+            "five_share_shortfall_percentage_points": "0.031550717778865",
+            "area_minus_two_components_pp": "1.5E-14"
+          },
+          {
+            "row": 21,
+            "site": "前立腺",
+            "icd10": "C61",
+            "five_share_shortfall_percentage_points": "6E-14",
+            "area_minus_two_components_pp": "5E-14"
+          },
+          {
+            "row": 22,
+            "site": "膀胱",
+            "icd10": "C67",
+            "five_share_shortfall_percentage_points": "0.08134258070034",
+            "area_minus_two_components_pp": "-1E-14"
+          },
+          {
+            "row": 23,
+            "site": "腎・尿路（膀胱除く）",
+            "icd10": "C64-C66 C68",
+            "five_share_shortfall_percentage_points": "0.00992358836952",
+            "area_minus_two_components_pp": "6E-14"
+          },
+          {
+            "row": 24,
+            "site": "脳・中枢神経系",
+            "icd10": "C70-C72",
+            "five_share_shortfall_percentage_points": "3.3E-14",
+            "area_minus_two_components_pp": "-3.7E-14"
+          },
+          {
+            "row": 25,
+            "site": "甲状腺",
+            "icd10": "C73",
+            "five_share_shortfall_percentage_points": "1.0E-13",
+            "area_minus_two_components_pp": "1E-13"
+          },
+          {
+            "row": 26,
+            "site": "悪性リンパ腫",
+            "icd10": "C81-C85 C96",
+            "five_share_shortfall_percentage_points": "2.8E-14",
+            "area_minus_two_components_pp": "-3.2E-14"
+          }
+        ]
+      }
+    }
+  ],
+  "code": {
+    "path": "scripts/research_management/dot141_a03_6_ncr_table51a_diagnostic.py",
+    "sha256": "23a4f5fa3bd85314fa56cbf09e5e6aa7c69fb45efd7fb9e093dbdce958dd0a9e"
+  },
+  "remaining": [
+    "5区分合計の不足分を別のカテゴリと仮定しない。対応する分類コード別実数または公式集計仕様が得られれば不足分の帰属を検証。",
+    "全国表5-1-Aと院内がん登録の継続参加施設別TNM病期の同一視は不可。院内コホート2018–2023、個別施設の対象範囲、2019–2023年全国系列の原値比較、2021年版切替の数量影響は未確認。",
+    "研究HOLD・正式採用・分析・本番は不変。追加のダウンロードや再取得なし。"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "audit_id": "CHATGPT_H02_3_PMC_S1_DIRECT_FILE_ACCESS_GATE_20261215",
+  "recorded_at_jst": "2026-12-15T08:09:40.630+09:00",
+  "starting_head": "2f901e481eaa1db867268a08bd61a3c1757d6f56",
+  "item_id": "H02-3",
+  "prior_evidence": [
+    "data/audits/DOT-AUD-20261215-189_H02_3_AKITA_PHQ9_DENOMINATORS.json",
+    "data/audits/CHATGPT_H02_3_NOMURA_FIGURE_CAPTION_AND_SUPPLEMENT_LOCATOR_20261215.json"
+  ],
+  "primary_source": {
+    "doi": "10.3389/fpsyg.2022.863300",
+    "pmcid": "PMC9454255",
+    "html": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9454255/",
+    "publisher_pdf_stored": "data/raw/research/h02-3/nomura_et_al_2022_frontiers_863300.pdf",
+    "publisher_pdf_stored_sha256_from_prior_audit": "33d9d9a49c9e748d0d29ff841b98edb2446ae42f85cd276e0ddedd1787ed9026",
+    "publisher_pdf_rehashed_in_this_turn": false
+  },
+  "new_verified_supplement_locator": {
+    "description": "PMC Associated Data, Supplementary Materials",
+    "link_text": "Click here for additional data file (102.2 KB, PDF)",
+    "direct_url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/9454255/bin/Data_Sheet_1.PDF",
+    "pmc_html_locator": "PMC9454255 / Supplementary material / Associated Data",
+    "relationship": "Same paper PMC-hosted PDF, alternate to publisher Figshare article ID 20629686",
+    "locating_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9454255/",
+    "newly_verified_exact_resource_path": true
+  },
+  "attempts": [
+    {
+      "route": "web linked PMC supplementary PDF",
+      "outcome": "RECAPTCHA",
+      "content_downloaded": false
+    },
+    {
+      "route": "web PMC legacy /bin path",
+      "outcome": "UNAVAILABLE",
+      "content_downloaded": false
+    },
+    {
+      "route": "container network direct original URL",
+      "outcome": "NETWORK_DNS_OR_DOWNLOAD_FAILURE",
+      "content_downloaded": false
+    },
+    {
+      "route": "Firecrawl PDF parser via PMC URL",
+      "outcome": "CREDITS_EXHAUSTED_BEFORE_EXECUTION",
+      "content_downloaded": false,
+      "retry_performed": false
+    },
+    {
+      "route": "JPSRE v20",
+      "outcome": "NOT_SUPPORTED_PUBLISHER_HOST_AND_PDF_PARSER_DISABLED",
+      "content_downloaded": false
+    }
+  ],
+  "findings_from_pubmed_central_article_html": {
+    "t1_phq9_prevalence_pct": 11.5,
+    "t2_phq9_prevalence_pct": 16.6,
+    "published_t1_t2_prevalence_change_relative_pct": 44,
+    "case_definition": "PHQ-9 >=10 screening threshold, not clinical depression diagnosis",
+    "matched_both_wave_phq9_complete_n": 985,
+    "at_risk_baseline_neg_n": 872,
+    "new_onset_n": 103,
+    "new_onset_pct": 11.8,
+    "other_outcome_risk_n": 928,
+    "table_s1_actual_numerator": "UNVERIFIED",
+    "table_s1_original_bytes_verified": false,
+    "table_s1_original_pdf_reviewed": false,
+    "caption_discrepancies_unresolved": 2,
+    "critical_note": "The 16.6% publication rate does not disclose a directly verified integer numerator in viewed HTML; do not infer 164/985 as a published numerator. New onset (103/872) and prevalence are distinct endpoints."
+  },
+  "jpsre": {
+    "deployment_id": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "checked_at_jst": "2026-12-15T08:09:40.630+09:00",
+    "original_acquisition_status": "AVAILABLE",
+    "pdf_parser_status": "DISABLED"
+  },
+  "qa": {
+    "source_status": "HOLD",
+    "new_primary_source_validation": false,
+    "formally_accepted_new_values": 0,
+    "s_pass_count_current": 92,
+    "s_hold_count_current": 17,
+    "legacy_count": {
+      "PASS": 20,
+      "HOLD": 89
+    },
+    "formal_ledger_changed": false,
+    "analysis": "NOT_AUTHORIZED"
+  },
+  "next": "Use validated PMC supplementary PDF direct URL via permitted authenticated access; preserve original bytes and SHA-256 in GitHub; independently inspect S1 T2 PHQ-9 denominator/numerator and reconcile 16.6%. Keep figure-caption discrepancies as separately unresolved author correction unless a published corrigendum is found."
+}

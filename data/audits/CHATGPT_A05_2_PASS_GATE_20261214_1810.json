@@ -1,0 +1,57 @@
+{
+  "audit_id": "CHATGPT_A05_2_PASS_GATE_20261214_1810",
+  "recorded_at_jst": "2026-12-14T18:10:00+09:00",
+  "item_id": "A05-2",
+  "scope": "age-group population 2017-2024 Japan and 47 prefectures; prioritize remaining vintage and denominator compatibility",
+  "head_at_initial_read": "e2a2e76c50444394cdb507ede4247af8d5bad536",
+  "evidence_reused": [
+    "data/audits/R482_A05_2_ARCHIVED_VINTAGE_DENOMINATOR_COMPATIBILITY_GATES.json",
+    "management/NEXT_ACTIONS_109.md",
+    "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+    "data/audits/RESEARCH_JPSRE_V20_URL_ORDER_ACQUISITION_BATCH1_20261214_1555.json"
+  ],
+  "established_previous_coverage": {
+    "table10_cells": 43776,
+    "table11_cells": 13824,
+    "independent_source_sample_matches": 5320,
+    "source": "R482; not retested here"
+  },
+  "new_checks": [
+    {
+      "type": "live_owner_index_search",
+      "original_sha256": "01eb89479ecfe24b072c6bd5e93a3d34efbb1bc7c1f7cba1aba0fe1ad9d14c53",
+      "result": "SAVED; 61267 bytes; source e-Stat statInfId=000040268918 fileKind=0; original/provenance readback verified; owner index response explicitly coverageComplete=false",
+      "meaning": "stored 2024 table10 original is accessible in registered owner index; no novel statistical QA"
+    },
+    {
+      "type": "attempted_JPSRE_excel_parse",
+      "result": "connector orchestration timed out; no parse result or verified output received; no status claimed"
+    }
+  ],
+  "additional_saved_originals_from_prior_batch": [
+    {
+      "statInfId": "000032166849",
+      "originalSha256": "c502fe83dcc88b32663dfa9ddf4bbbaf233911d46c94a74925a1c34b084a5c23"
+    },
+    {
+      "statInfId": "000032191052",
+      "originalSha256": "93e817c1aaed980abbba2ca1d5aa33f6f1a2b862ab010201e3e3f028e1c823d6"
+    },
+    {
+      "statInfId": "000040268919",
+      "originalSha256": "6df9800d7de0caca42e0fbcc60049bbdc2a53ff2ba82a102d8e1a07c1859b20d"
+    }
+  ],
+  "unresolved": [
+    "Independent contemporaneous-vs-revised publication vintage/year bridge for 2017-2024",
+    "2020 census benchmark and interpolation/revision compatibility",
+    "Numerator-specific date/geography/age/sex/nationality denominator joins",
+    "All formal item QA seven conditions"
+  ],
+  "formal_qa": "HOLD",
+  "formal_adoption": "NOT_ADOPTED",
+  "pass_count": 20,
+  "hold_count": 89,
+  "analysis": "NOT_RUN",
+  "next_action": "Use existing original byte assets and official publication notes, determine vintage correspondence and numeric differences before promoting A05-2; no repeated download or broad parse retry."
+}

@@ -1,0 +1,111 @@
+{
+  "id": "R297-A02-1-G4-752",
+  "recorded_at_jst": "2026-12-11T18:00:14.491+09:00",
+  "base_manifest": "data/audits/R296_COMBINED_CORPUS_MANIFEST.json",
+  "base_manifest_blob": "929f265f52af10761ae37219c7d04138c4ed66fb",
+  "prior_candidate": {
+    "path": "data/curated/public_source_transcriptions/A02_1_REGIONAL_2017_2020_R143.csv",
+    "blob": "f864b9eaab8f4e22e3016028f9222f13c962ef2c",
+    "rows": 188,
+    "scalar_values": 752
+  },
+  "cross_sources": [
+    {
+      "year": 2017,
+      "source": "data/raw/research/r143/G4_2017.csv",
+      "blob": "8ff51aa0b454595ff4481a3c9e0ad1c2506b3da5",
+      "statInfId": "000031781150",
+      "sha256_from_prior_original": "31b7594b279410ac18a030adde6cd8a8875fecf7e34f86185bd6ea84fa53a473"
+    },
+    {
+      "year": 2018,
+      "source": "data/raw/research/r143/G4_2018.csv",
+      "blob": "7c35309d5d42a73a22488163c9af760d152737dc",
+      "statInfId": "000031865589",
+      "sha256_from_prior_original": "acc77ed2b8eb0afc5e65aaccd56bb4f0e13aa83fca746952b2c63b13106e48e4"
+    },
+    {
+      "year": 2019,
+      "source": "data/A02_2019_G4_47_PREFECTURE_VERIFIED_20261205.csv",
+      "blob": "58f01b1a1f9be6edcecb2c55f5887d95ffa26979",
+      "statInfId": "000031978364",
+      "sha256_from_prior_original": "68612096a0018a6e7d8e5c1a902af2d3ea805c005663061df7bd824fe3a3e3a2"
+    },
+    {
+      "year": 2020,
+      "source": "data/A02_2020_G4_47_PREFECTURE_VERIFIED_20261205.csv",
+      "blob": "3ac641a56c24b8fd1f2314254f47030c6d900518",
+      "statInfId": "000032191427",
+      "sha256_from_prior_original": "724595f410dd952ef4765e23ef10538d467dc93e282209e22d6d8c3b024389c1"
+    }
+  ],
+  "source_catalog_2017": "0b6bf3ec354581d48a37e30a4b93d17393e559cd",
+  "source_catalog_2018": "afbf0b0a43a9990c84bb1e93f93b2b5ccca04e0a",
+  "dedup": {
+    "r201_core_19_files": "Previous R295 file-type audit; only R182/R183 sources held A02-1. R297 preflight re-read those two fully and found no 2017-2020 prefectural coordinates.",
+    "later_52_files_rows": 17155,
+    "later_52_files_A02_1_hits": 0,
+    "previous_R296_append": "150 rows all nationwide, disjoint from prefectures",
+    "net_new_cells": 752,
+    "overlap_hits": 0
+  },
+  "checks": {
+    "prefecture_year_rows": 188,
+    "distinct_prefectures_each_year": 47,
+    "category_cells": 752,
+    "archived_github_text_cells_matched": 752,
+    "archived_github_text_mismatches": 0,
+    "prefecture_sum_matches_national_total": 4,
+    "prefecture_total_equals_general_plus_psychiatric": 188,
+    "medical_support_reprint_le_general": 188,
+    "unique_coordinate_cells": 752,
+    "non_numeric": 0,
+    "source_original_byte_sha256_rehashed_now": false
+  },
+  "yearly_category_sums": {
+    "2017": {
+      "総数": 491518786,
+      "精神科病院": 21390082,
+      "一般病院": 470128704,
+      "地域医療支援病院（再掲）": 109117103
+    },
+    "2018": {
+      "総数": 486945452,
+      "精神科病院": 21348369,
+      "一般病院": 465597083,
+      "地域医療支援病院（再掲）": 118038992
+    },
+    "2019": {
+      "総数": 483562467,
+      "精神科病院": 21317976,
+      "一般病院": 462244491,
+      "地域医療支援病院（再掲）": 121422714
+    },
+    "2020": {
+      "総数": 436713058,
+      "精神科病院": 20385208,
+      "一般病院": 416327850,
+      "地域医療支援病院（再掲）": 116515901
+    }
+  },
+  "append": {
+    "path": "data/provisional/R297_A02_1_G4_2017_2020_PREFECTURE_752_NONOVERLAP.jsonl",
+    "blob": "ccc76effc5d5bf6e481980ce5267fec3e2240cb5",
+    "rows": 752,
+    "numeric": 752,
+    "markers": 0
+  },
+  "combined": {
+    "rows": 52145,
+    "numeric": 49524,
+    "markers": 2621
+  },
+  "limitations": [
+    "Annual 47 prefectures ×4 published category columns ×4 years; city-ward reprints excluded, do not combine reprint with other categories.",
+    "Regional support category is a nonadditive subset of general hospitals.",
+    "2018 flood and 2020 partial reporting limitations persist; reported counts not imputed.",
+    "Area codes borrowed from 2019 verified prefectural crosswalk, not original area codes for 2017/18.",
+    "2019/20 publisher original byte hashes inherited from prior verified source audit; no upstream download nor independent original byte rehash performed in R297.",
+    "Research item full QA HOLD, formal adoption0, statistical inference STOPPED."
+  ]
+}

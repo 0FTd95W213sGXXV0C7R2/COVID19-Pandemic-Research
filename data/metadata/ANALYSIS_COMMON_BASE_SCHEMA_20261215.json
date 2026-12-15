@@ -1,0 +1,559 @@
+{
+  "schema_version": "1.0-DRAFT",
+  "recorded_at_jst": "2026-12-15T12:50:00+09:00 (conversation-provided reference; not asserted as actual execution timestamp)",
+  "provenance": {
+    "repo": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+    "branch": "research/acquisition-qa-r142",
+    "source_register": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+    "source_blob_sha": "b2abb2becf6d92edecdaddad8675e1273f4a630a",
+    "source_register_recorded_at_jst": "2026-12-15T11:45:06+09:00",
+    "source_sap": "management/SAP_109_DRAFT_20261215.json",
+    "sap_blob_sha": "46e68bafb7cdb3ed6e76cab5504a42dd50a981db",
+    "source_item_count": 109
+  },
+  "scope": "Analysis-base logical specifications, no observation rows generated, no statistical models executed",
+  "status": "DESIGN_COMPLETE_DATA_NOT_MATERIALIZED",
+  "principles": [
+    "S/C are version- and scope-bound; I is named-use specific; A is actual analysis specific",
+    "One row identifies exact source coordinate and vintage",
+    "No national-to-prefecture broadcast and no yearly-to-daily imputation",
+    "Never confuse event date, report date, reference date and acquisition time",
+    "Do not silently aggregate prefecture rounded values into official national totals",
+    "Never overwrite original value or symbols; missing, suppressed, not-applicable, structural-exclusion and true zero remain separate",
+    "All calculations must provide provenance of numerator denominator transformations",
+    "Prevent leaking unverified data into models; publication-only estimates separate from raw observations"
+  ],
+  "normalized_measure_fields": [
+    "item_id",
+    "measure_id",
+    "original_value",
+    "numeric_value",
+    "original_symbol",
+    "observation_status",
+    "source_url",
+    "source_version",
+    "source_sha256",
+    "source_coordinate",
+    "source_acquired_jst",
+    "record_valid_from",
+    "record_valid_to",
+    "reported_at",
+    "reference_date",
+    "geo_code",
+    "geo_level",
+    "geo_valid_from",
+    "geo_valid_to",
+    "age_band_code",
+    "sex_code",
+    "population_concept",
+    "unit",
+    "time_granularity",
+    "observation_date_or_period",
+    "quality_source",
+    "quality_coverage",
+    "integration_named_use_status",
+    "provenance_run_id"
+  ],
+  "observation_status_enum": [
+    "OBSERVED_NUMERIC",
+    "OBSERVED_ZERO",
+    "PUBLISHED_SYMBOL",
+    "MISSING",
+    "SUPPRESSED",
+    "NOT_APPLICABLE",
+    "NOT_PUBLISHED",
+    "OUTSIDE_COVERAGE",
+    "UNVERIFIED"
+  ],
+  "grain_families": [
+    {
+      "id": "F1",
+      "time": "day",
+      "geo": "nation",
+      "tables": [
+        "policy_national_day",
+        "epi_national_day"
+      ],
+      "direct_keys": [
+        "country_code",
+        "date"
+      ],
+      "base_period": "2020-01-01 through common end only; missing observed dates remain null, never implicit zeros",
+      "state": "STRUCTURE_DESIGNED"
+    },
+    {
+      "id": "F2",
+      "time": "day",
+      "geo": "prefecture",
+      "tables": [
+        "policy_pref_interval",
+        "mobility_pref_day"
+      ],
+      "direct_keys": [
+        "prefecture_code",
+        "date"
+      ],
+      "base_period": "only date expanded from verified interval inclusive/exclusive convention",
+      "state": "STRUCTURE_DESIGNED"
+    },
+    {
+      "id": "F3",
+      "time": "year",
+      "geo": "nation_or_prefecture",
+      "tables": [
+        "population_geo_year"
+      ],
+      "direct_keys": [
+        "region_code",
+        "reference_year",
+        "population_concept",
+        "source_vintage"
+      ],
+      "base_period": "annual original observation; no daily interpolation",
+      "state": "STRUCTURE_DESIGNED"
+    },
+    {
+      "id": "F4",
+      "time": "year",
+      "geo": "nation_or_prefecture_age_sex",
+      "tables": [
+        "population_geo_age_sex_year"
+      ],
+      "direct_keys": [
+        "region_code",
+        "reference_year",
+        "age_band_code",
+        "sex_code",
+        "population_concept",
+        "source_vintage"
+      ],
+      "base_period": "original age/sex bands; age-specific events only when numerator match verified",
+      "state": "STRUCTURE_DESIGNED"
+    },
+    {
+      "id": "F5",
+      "time": "original",
+      "geo": "study/sample",
+      "tables": [
+        "published_effect_estimate"
+      ],
+      "direct_keys": [
+        "study_id",
+        "analysis_id",
+        "outcome_id",
+        "sample_id",
+        "version_id"
+      ],
+      "base_period": "never row-join ecological model results into an observed prefecture-day panel",
+      "state": "STRUCTURE_DESIGNED"
+    }
+  ],
+  "priority_source_mappings": [
+    {
+      "item_id": "P01-2",
+      "logical_table": "policy_national_day",
+      "entity": "nation",
+      "time_grain": "day",
+      "semantic_measure": "OxCGRT stringency",
+      "qa": {
+        "S": "PASS",
+        "C": "COMPLETE",
+        "I": "NOT_ASSESSED"
+      },
+      "note": "Do not forward fill to 2023 without checked source",
+      "data_materialized": false,
+      "stage": "MAPPING_ONLY_NOT_JOINED"
+    },
+    {
+      "item_id": "P01-8",
+      "logical_table": "policy_national_day",
+      "entity": "nation",
+      "time_grain": "day",
+      "semantic_measure": "national school-closure index",
+      "qa": {
+        "S": "PASS",
+        "C": "COMPLETE",
+        "I": "NOT_ASSESSED"
+      },
+      "note": "National index is not actual prefectural school closure",
+      "data_materialized": false,
+      "stage": "MAPPING_ONLY_NOT_JOINED"
+    },
+    {
+      "item_id": "P01-12",
+      "logical_table": "policy_national_day",
+      "entity": "nation",
+      "time_grain": "day",
+      "semantic_measure": "national stay-home recommendation",
+      "qa": {
+        "S": "PASS",
+        "C": "COMPLETE",
+        "I": "NOT_ASSESSED"
+      },
+      "note": "Separate voluntary behavior from policy",
+      "data_materialized": false,
+      "stage": "MAPPING_ONLY_NOT_JOINED"
+    },
+    {
+      "item_id": "P01-6",
+      "logical_table": "policy_pref_interval",
+      "entity": "prefecture",
+      "time_grain": "interval",
+      "semantic_measure": "emergency declaration",
+      "qa": {
+        "S": "PASS",
+        "C": "HOLD_UNVERIFIED",
+        "I": "NOT_ASSESSED"
+      },
+      "note": "Use local authoritative issuance/revocation dates and exceptions; no inferred historical dates",
+      "data_materialized": false,
+      "stage": "MAPPING_ONLY_NOT_JOINED"
+    },
+    {
+      "item_id": "P01-7",
+      "logical_table": "policy_pref_interval",
+      "entity": "prefecture",
+      "time_grain": "interval",
+      "semantic_measure": "quasi-emergency measures",
+      "qa": {
+        "S": "PASS",
+        "C": "HOLD_UNVERIFIED",
+        "I": "NOT_ASSESSED"
+      },
+      "note": "Do not assume all localities covered",
+      "data_materialized": false,
+      "stage": "MAPPING_ONLY_NOT_JOINED"
+    },
+    {
+      "item_id": "P01-20",
+      "logical_table": "policy_exposure",
+      "entity": "prefecture",
+      "time_grain": "interval",
+      "semantic_measure": "policy area/population",
+      "qa": {
+        "S": "PASS",
+        "C": "PARTIAL_ACQUISITION",
+        "I": "NOT_ASSESSED"
+      },
+      "note": "Population concept and temporal alignment require named use I-QA",
+      "data_materialized": false,
+      "stage": "MAPPING_ONLY_NOT_JOINED"
+    },
+    {
+      "item_id": "P02-1",
+      "logical_table": "mobility_pref_day",
+      "entity": "prefecture",
+      "time_grain": "day",
+      "semantic_measure": "mobility changes",
+      "qa": {
+        "S": "PASS",
+        "C": "PARTIAL_ACQUISITION",
+        "I": "NOT_ASSESSED"
+      },
+      "note": "Relative to specified baseline only, not absolute person counts",
+      "data_materialized": false,
+      "stage": "MAPPING_ONLY_NOT_JOINED"
+    },
+    {
+      "item_id": "E00-1",
+      "logical_table": "epi_national_day",
+      "entity": "nation",
+      "time_grain": "day",
+      "semantic_measure": "reported newly positive",
+      "qa": {
+        "S": "PASS",
+        "C": "COMPLETE",
+        "I": "NOT_ASSESSED"
+      },
+      "note": "Testing/reporting policy differences and changes",
+      "data_materialized": false,
+      "stage": "MAPPING_ONLY_NOT_JOINED"
+    },
+    {
+      "item_id": "E00-8",
+      "logical_table": "epi_national_day",
+      "entity": "nation",
+      "time_grain": "day",
+      "semantic_measure": "cumulative death reporting",
+      "qa": {
+        "S": "PASS",
+        "C": "PARTIAL_ACQUISITION",
+        "I": "NOT_ASSESSED"
+      },
+      "note": "No negative corrections silently removed",
+      "data_materialized": false,
+      "stage": "MAPPING_ONLY_NOT_JOINED"
+    },
+    {
+      "item_id": "A05-1",
+      "logical_table": "population_geo_year",
+      "entity": "prefecture_or_nation",
+      "time_grain": "year",
+      "semantic_measure": "total population",
+      "qa": {
+        "S": "PASS",
+        "C": "COMPLETE",
+        "I": "NOT_ASSESSED"
+      },
+      "note": "Thousands, Oct-1 benchmark and vintage flags; no daily replication",
+      "data_materialized": false,
+      "stage": "MAPPING_ONLY_NOT_JOINED"
+    },
+    {
+      "item_id": "A05-2",
+      "logical_table": "population_geo_age_sex_year",
+      "entity": "prefecture_or_nation",
+      "time_grain": "year",
+      "semantic_measure": "age/sex population",
+      "qa": {
+        "S": "PASS",
+        "C": "COMPLETE",
+        "I": "NOT_ASSESSED"
+      },
+      "note": "Separate Japanese nationals from total population; bridge v2020 explicitly",
+      "data_materialized": false,
+      "stage": "MAPPING_ONLY_NOT_JOINED"
+    },
+    {
+      "item_id": "X01-1",
+      "logical_table": "geography_crosswalk",
+      "entity": "municipality_or_prefecture",
+      "time_grain": "validity_interval",
+      "semantic_measure": "area codes",
+      "qa": {
+        "S": "PASS",
+        "C": "PARTIAL_ACQUISITION",
+        "I": "NOT_ASSESSED"
+      },
+      "note": "Boundary changes and code vintages are not interchangeable",
+      "data_materialized": false,
+      "stage": "MAPPING_ONLY_NOT_JOINED"
+    },
+    {
+      "item_id": "X01-3",
+      "logical_table": "demographic_dimension",
+      "entity": "age_band",
+      "time_grain": "year",
+      "semantic_measure": "age classifications",
+      "qa": {
+        "S": "PASS",
+        "C": "PARTIAL_ACQUISITION",
+        "I": "NOT_ASSESSED"
+      },
+      "note": "No implicit rebucketing",
+      "data_materialized": false,
+      "stage": "MAPPING_ONLY_NOT_JOINED"
+    },
+    {
+      "item_id": "X01-4",
+      "logical_table": "demographic_dimension",
+      "entity": "sex",
+      "time_grain": "year",
+      "semantic_measure": "sex classifications",
+      "qa": {
+        "S": "PASS",
+        "C": "PARTIAL_ACQUISITION",
+        "I": "NOT_ASSESSED"
+      },
+      "note": "Must match numerator and denominator",
+      "data_materialized": false,
+      "stage": "MAPPING_ONLY_NOT_JOINED"
+    },
+    {
+      "item_id": "P03-6",
+      "logical_table": "published_effect_estimate",
+      "entity": "model_scenario_prefecture",
+      "time_grain": "hypothetical_scenario_not_observation_date",
+      "semantic_measure": "model_projected_peak_hospital_bed_and_ICU_demand",
+      "qa": {
+        "S": "HOLD",
+        "C": "PARTIAL_ACQUISITION",
+        "I": "HOLD_FOR_NAMED_USE"
+      },
+      "note": "Hayashi 2020 47-prefecture 18-scenario model is peer-reviewed and existing PDF/XLSX originals have bounded byte-integrity PASS; this does not grant source PASS to full P03-6 effect indicator or actual staffed capacity.",
+      "data_materialized": false,
+      "stage": "MAPPING_ONLY_NAMED_JOIN_BLOCKED",
+      "evidence": [
+        "data/audits/DOT-AUD-20261215-194_P03_6_HAYASHI_PRIMARY_SUPPLEMENT.json",
+        "data/audits/CHATGPT_P03_6_A05_13_MODEL_DEMAND_VS_OBSERVED_BEDS_NAMED_I_GATE_20261215.json"
+      ]
+    }
+  ],
+  "named_join_contracts": [
+    {
+      "id": "J01",
+      "left": "P01-2",
+      "right": "E00-1",
+      "use": "nation_day descriptive time alignment",
+      "status": "PENDING_I_QA",
+      "checks": [
+        "same nation scope",
+        "exact ISO date",
+        "disjoint source vintages and reporting rules",
+        "no false causal inference"
+      ],
+      "forbidden": "Do not attribute coincident case changes to policy automatically."
+    },
+    {
+      "id": "J02",
+      "left": "P01-8",
+      "right": "E00-1",
+      "use": "nation_day school policy and reported cases",
+      "status": "PENDING_I_QA",
+      "checks": [
+        "time period intersection",
+        "policy index semantics",
+        "case testing regime"
+      ],
+      "forbidden": "Not a prefecture- or school-level causal experiment."
+    },
+    {
+      "id": "J03",
+      "left": "P01-6",
+      "right": "P02-1",
+      "use": "prefecture_day declaration and mobility",
+      "status": "PENDING_I_QA",
+      "checks": [
+        "declaration original ordinance and exceptions",
+        "prefecture identifier",
+        "policy effective start/end inclusivity",
+        "relative mobility baseline",
+        "overlapping interventions"
+      ],
+      "forbidden": "Do not promote a policy interval into a causal treatment before comparability checks."
+    },
+    {
+      "id": "J04",
+      "left": "P01-6",
+      "right": "A05-1",
+      "use": "prefecture interval exposure denominators",
+      "status": "PENDING_I_QA",
+      "checks": [
+        "fixed population concept total vs Japanese",
+        "year vintage and date reference",
+        "target municipality population if partial coverage",
+        "missing municipality weights"
+      ],
+      "forbidden": "Do not treat prefecture policy as whole-prefecture exposure when only selected municipalities covered."
+    },
+    {
+      "id": "J05",
+      "left": "E00-8",
+      "right": "A05-1",
+      "use": "death rate",
+      "status": "PENDING_I_QA",
+      "checks": [
+        "reported deaths vs death certificates and attribution",
+        "denominator year and total population",
+        "boundary and units",
+        "national vs prefectural comparison"
+      ],
+      "forbidden": "Do not convert reporting-date cumulative death count into age standardized mortality."
+    },
+    {
+      "id": "J06",
+      "left": "H01-1",
+      "right": "A05-2",
+      "use": "age-specific mortality rate",
+      "status": "PENDING_I_QA",
+      "checks": [
+        "numerator age availability",
+        "Japanese vs total population",
+        "age bands",
+        "sex",
+        "calendar year and census adjustment"
+      ],
+      "forbidden": "Cannot age-adjust all-cause count without stratified numerator."
+    },
+    {
+      "id": "J07",
+      "left": "A01-1",
+      "right": "A01-3",
+      "use": "emergency transport difficulty rate",
+      "status": "PENDING_I_QA",
+      "checks": [
+        "fire-department coverage",
+        "weekly vs annual alignment",
+        "case and transport definitions",
+        "reported scope"
+      ],
+      "forbidden": "Do not divide weekly difficult cases by annual nationwide transported people."
+    },
+    {
+      "id": "J08",
+      "left": "C05-8",
+      "right": "A05-1",
+      "use": "national poverty and population or geo",
+      "status": "KNOWN_HOLD_FOR_FULL_POPULATION_USE",
+      "checks": [
+        "historical prefecture exclusions",
+        "2018 and 2021 benchmark discontinuities",
+        "income reference years"
+      ],
+      "forbidden": "Do not call nationally representative/47 prefecture complete when exclusions documented."
+    },
+    {
+      "id": "J09",
+      "left": "A04-1",
+      "right": "A04-3",
+      "use": "occupied/ready bed utilisation",
+      "status": "PENDING_I_QA",
+      "checks": [
+        "same date same facility",
+        "bed category and numerator definition",
+        "reporting/coverage",
+        "missing prefecture snapshots"
+      ],
+      "forbidden": "Do not treat listed capacity as operational capacity in unreported facilities."
+    },
+    {
+      "id": "J10",
+      "left": "X01-19",
+      "right": "X01-19",
+      "use": "already documented annual cross-country GDP descriptive comparison ONLY",
+      "status": "INHERITED_BOUNDED_I_PASS_NOT_RETESTED",
+      "checks": [
+        "CY2017–24",
+        "GDP year-on-year %",
+        "Japan vs USA/CHN/WLD",
+        "release vintages flagged"
+      ],
+      "forbidden": "No causal join, FY/CY join or generalized GDP integration; only prior bounded descriptive use."
+    },
+    {
+      "id": "J11",
+      "left": "P03-6",
+      "right": "A05-13",
+      "use": "compare Hayashi 2020 hypothetical second-wave peak hospital and ICU demand with actual contemporaneous staffed COVID-19 bed supply ONLY after the observed denominator and intervention estimand are verified",
+      "status": "HOLD_FOR_NAMED_USE",
+      "checks": [
+        "same calendar period and publication vintage",
+        "hypothetical model scenarios must not be relabeled observed policy outcomes",
+        "same-prefecture valid keyed code crosswalk, account for Total!A31 malformed label",
+        "same COVID/ICU patient definition and bed capacity staff availability",
+        "original 2024 hospital report 174 literal dash symbols require publisher note semantics; never zero-fill",
+        "real local policy exposure and comparison counterfactual need identification; no automatic policy effectiveness inference",
+        "separate external observed hospital utilization from authored model projection"
+      ],
+      "forbidden": "Do not divide hypothetical 2020 hospitalization peak by 2024 reported beds, call projected surplus observed relief, or infer causal effects from the scenario or before/after utilization.",
+      "audit": "data/audits/CHATGPT_P03_6_A05_13_MODEL_DEMAND_VS_OBSERVED_BEDS_NAMED_I_GATE_20261215.json",
+      "reviewed_at_jst": "2026-12-15T14:36:28+09:00"
+    }
+  ],
+  "remaining_requirements": [
+    "Confirm actual source file paths, byte hashes, column schema and temporal coverage for each mapped family",
+    "Produce and verify normalized records only from saved and approved sources",
+    "For each real use set its specific population/period/vintage and perform I-QA",
+    "Do not label any named join PASS based solely on this mapping",
+    "Do not execute models until I-QA and A-QA for named analyses"
+  ],
+  "guardrails": {
+    "principal_artifact": "Design specification only",
+    "qa_changes": false,
+    "analysis_executed": false,
+    "models_executed": 0,
+    "new_source_downloads": 0,
+    "approved_for_causal_inference": false,
+    "prior_known_I_pass_only": "X01-19 bounded contextual GDP comparison, not new certification"
+  }
+}

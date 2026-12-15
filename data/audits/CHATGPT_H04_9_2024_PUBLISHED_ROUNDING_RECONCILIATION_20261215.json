@@ -1,0 +1,422 @@
+{
+  "audit_id": "CHATGPT_H04_9_2024_PUBLISHED_ROUNDING_RECONCILIATION_20261215",
+  "recorded_at_jst": "2026-12-15T11:25:25.437+09:00",
+  "actor": "ChatGPT independent QA with JPSRE v20 plus MHLW published methodology",
+  "branch": "research/acquisition-qa-r142",
+  "starting_head": "ac22ca2e2312b3ddbdc76d214c9b46606a5fd90a",
+  "item": "H04-9",
+  "decision_type": "SOURCE_HOLDOVER_REVALIDATION_AND_UNCERTAINTY_CLASSIFICATION",
+  "official_live_previews": {
+    "tool": "JPSRE_v20.preview_official_csv",
+    "execution": "five bounded official HTTP previews; no owner archive writes; all complete source CSV files (four H32 + H43)",
+    "sources": [
+      {
+        "table": "H32-01",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040379534&fileKind=1",
+        "statInfId": "000040379534",
+        "archived_sha256": "545b5b5d1ed4f224f017d083093acf0b909de4c94a7ea04f71e9dd19c1f73b13",
+        "live_candidate_sha256_verified_equal": true,
+        "bytes": 883,
+        "full_official_grid_observed": true,
+        "prior_manifest_sha256": "0fb453ee0a732a2dab2d31d95d2f580a97bea80c7d084d5f350180b211796049",
+        "prior_attestation_sha256": "f3956e15d6dde82f46b3f7b73673da51acf6442a1ce46e0d7852cb6453577ef3",
+        "owner_readback_this_session": "DENIED"
+      },
+      {
+        "table": "H32-02",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040379535&fileKind=1",
+        "statInfId": "000040379535",
+        "archived_sha256": "653b0ed0ec6beb4e0fccc97383071db2220de6d5cb2b99b7af7b6634e2755202",
+        "live_candidate_sha256_verified_equal": true,
+        "bytes": 602,
+        "full_official_grid_observed": true,
+        "prior_manifest_sha256": "2ebce0fc23b0d43b2133fe11a934d695b1ad53326188d87947df86f7e6a8193a",
+        "prior_attestation_sha256": "4b2e5730a7437bb74f4945fbe7be71a9f4b978ecb31e0375243842b2b3df46e7",
+        "owner_readback_this_session": "DENIED"
+      },
+      {
+        "table": "H32-03",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040379536&fileKind=1",
+        "statInfId": "000040379536",
+        "archived_sha256": "78992ed4319159e492f665ca7097cf9a39863be357fdc59b31dce37c295cd06d",
+        "live_candidate_sha256_verified_equal": true,
+        "bytes": 364,
+        "full_official_grid_observed": true,
+        "prior_manifest_sha256": "8179633936dd16cbcb42821b2026233c70c2265ae3b8f7bbe6c75a2877fab3ef",
+        "prior_attestation_sha256": "88694a6b87783064f963ea6e0154de045989c2721d4a9fc71d53b4ec389466da",
+        "owner_readback_this_session": "DENIED"
+      },
+      {
+        "table": "H32-04",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040379537&fileKind=1",
+        "statInfId": "000040379537",
+        "archived_sha256": "2e1cb4186851eb05faa742216081c74cd367bfa4043c91e141bd5510c6947263",
+        "live_candidate_sha256_verified_equal": true,
+        "bytes": 321,
+        "full_official_grid_observed": true,
+        "prior_manifest_sha256": "bd5d5e3a435c62e037a942fb8870af81c069b6ab100d373a611a562f627d088e",
+        "prior_attestation_sha256": "51f2280942823607b4c5421e43e7e34b84621b6627e8798d439b46b5346f4232",
+        "owner_readback_this_session": "DENIED"
+      },
+      {
+        "table": "H43",
+        "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040379549&fileKind=1",
+        "statInfId": "000040379549",
+        "archived_sha256": "86cae8103785159998b73eb1ec283a4fbf0123c0bcf66035109d14d628894cec",
+        "live_candidate_sha256_verified_equal": true,
+        "bytes": 5135,
+        "full_official_grid_observed": true,
+        "owner_readback_this_session": "NOT_RETRIED"
+      }
+    ],
+    "source_hash_matches_prior": 5,
+    "source_hash_mismatches": 0,
+    "limitations": "Snapshot previews re-observe published bytes and independently compare digest to historical owner-archived SHA, but do not prove current owner archive is readable or attest original saving anew."
+  },
+  "prior_reuse": {
+    "path": "data/audits/CHATGPT_H04_9_2024_H32_01_04_FOUR_OFFICIAL_CSV_SOURCE_QA_20261214.json",
+    "blob_sha": "fd5c791868dbbe3010c8a18ebd36dad9c302a937",
+    "existing_national_7_audit": "data/audits/CHATGPT_H04_9_2024_NATIONAL_SEVEN_USER_COUNTS_CROSS_TABLE_BOUNDED_S_PASS_20261214.json"
+  },
+  "direct_checks": {
+    "total_H32_service_rows": 14,
+    "nonzero_duration_residual_count": 7,
+    "max_abs_duration_residual": 2,
+    "duration_original_rows": [
+      {
+        "table": "H32-01",
+        "row": 9,
+        "service": "療養介護事業",
+        "total": 17904,
+        "components": [
+          862,
+          1334,
+          15709
+        ],
+        "sum_components": 17905,
+        "difference": -1,
+        "is_restatement": false
+      },
+      {
+        "table": "H32-01",
+        "row": 10,
+        "service": "生活介護事業",
+        "total": 344674,
+        "components": [
+          32963,
+          53376,
+          258335
+        ],
+        "sum_components": 344674,
+        "difference": 0,
+        "is_restatement": false
+      },
+      {
+        "table": "H32-01",
+        "row": 11,
+        "service": "共同生活援助事業",
+        "total": 185349,
+        "components": [
+          29635,
+          44203,
+          111511
+        ],
+        "sum_components": 185349,
+        "difference": 0,
+        "is_restatement": false
+      },
+      {
+        "table": "H32-01",
+        "row": 12,
+        "service": "（再掲）サテライト型住居",
+        "total": 1878,
+        "components": [
+          482,
+          639,
+          757
+        ],
+        "sum_components": 1878,
+        "difference": 0,
+        "is_restatement": true
+      },
+      {
+        "table": "H32-01",
+        "row": 13,
+        "service": "（再掲）日中サービス支援型共同生活援助事業",
+        "total": 16943,
+        "components": [
+          4740,
+          6820,
+          5383
+        ],
+        "sum_components": 16943,
+        "difference": 0,
+        "is_restatement": true
+      },
+      {
+        "table": "H32-01",
+        "row": 14,
+        "service": "（再掲）外部サービス利用型共同生活援助事業",
+        "total": 14726,
+        "components": [
+          1909,
+          3034,
+          9783
+        ],
+        "sum_components": 14726,
+        "difference": 0,
+        "is_restatement": true
+      },
+      {
+        "table": "H32-01",
+        "row": 15,
+        "service": "（再々掲）サテライト型住居",
+        "total": 128,
+        "components": [
+          16,
+          38,
+          75
+        ],
+        "sum_components": 129,
+        "difference": -1,
+        "is_restatement": false
+      },
+      {
+        "table": "H32-01",
+        "row": 16,
+        "service": "就労継続支援（Ａ型）事業",
+        "total": 111361,
+        "components": [
+          32438,
+          35424,
+          43500
+        ],
+        "sum_components": 111362,
+        "difference": -1,
+        "is_restatement": false
+      },
+      {
+        "table": "H32-01",
+        "row": 17,
+        "service": "就労継続支援（Ｂ型）事業",
+        "total": 528926,
+        "components": [
+          120810,
+          123688,
+          284427
+        ],
+        "sum_components": 528925,
+        "difference": 1,
+        "is_restatement": false
+      },
+      {
+        "table": "H32-02",
+        "row": 8,
+        "service": "自立訓練（機能訓練）事業",
+        "total": 1134,
+        "components": [
+          547,
+          260,
+          134,
+          60,
+          20,
+          111
+        ],
+        "sum_components": 1132,
+        "difference": 2,
+        "is_restatement": false
+      },
+      {
+        "table": "H32-02",
+        "row": 9,
+        "service": "自立訓練（生活訓練）事業",
+        "total": 16017,
+        "components": [
+          8982,
+          3584,
+          1986,
+          729,
+          443,
+          292
+        ],
+        "sum_components": 16016,
+        "difference": 1,
+        "is_restatement": false
+      },
+      {
+        "table": "H32-02",
+        "row": 10,
+        "service": "宿泊型自立訓練事業",
+        "total": 2751,
+        "components": [
+          1313,
+          655,
+          393,
+          199,
+          108,
+          83
+        ],
+        "sum_components": 2751,
+        "difference": 0,
+        "is_restatement": false
+      },
+      {
+        "table": "H32-03",
+        "row": 8,
+        "service": "就労移行支援事業",
+        "total": 47162,
+        "components": [
+          44800,
+          2055,
+          306
+        ],
+        "sum_components": 47161,
+        "difference": 1,
+        "is_restatement": false
+      },
+      {
+        "table": "H32-04",
+        "row": 7,
+        "service": "自立生活援助事業",
+        "total": 1251,
+        "components": [
+          716,
+          206,
+          86,
+          59,
+          47,
+          137
+        ],
+        "sum_components": 1251,
+        "difference": 0,
+        "is_restatement": false
+      }
+    ],
+    "seven_national_H32_H43_matches": 7,
+    "regional_table_scope": "H43 line 9 national, line 10 central-government '国', subsequent 47 prefectures. Literal '-' preserved as text and excluded from numeric subtotal; not silently assumed zero.",
+    "H43_geographic_arithmetic": [
+      {
+        "service": "療養介護",
+        "nationwide": 17904,
+        "prefecture_numeric_sum": 17905,
+        "central_literal": "-",
+        "central_numeric_if_any": null,
+        "missing_prefecture_literals": [
+          "秋田県",
+          "滋賀県"
+        ],
+        "nationwide_minus_observed_numeric_sum": -1
+      },
+      {
+        "service": "生活介護",
+        "nationwide": 344674,
+        "prefecture_numeric_sum": 344674,
+        "central_literal": "-",
+        "central_numeric_if_any": null,
+        "missing_prefecture_literals": [],
+        "nationwide_minus_observed_numeric_sum": 0
+      },
+      {
+        "service": "宿泊型自立訓練",
+        "nationwide": 2751,
+        "prefecture_numeric_sum": 2751,
+        "central_literal": "-",
+        "central_numeric_if_any": null,
+        "missing_prefecture_literals": [
+          "和歌山県",
+          "佐賀県"
+        ],
+        "nationwide_minus_observed_numeric_sum": 0
+      },
+      {
+        "service": "就労移行支援",
+        "nationwide": 47162,
+        "prefecture_numeric_sum": 47155,
+        "central_literal": "-",
+        "central_numeric_if_any": null,
+        "missing_prefecture_literals": [],
+        "nationwide_minus_observed_numeric_sum": 7
+      },
+      {
+        "service": "就労継続支援A",
+        "nationwide": 111361,
+        "prefecture_numeric_sum": 111365,
+        "central_literal": "-",
+        "central_numeric_if_any": null,
+        "missing_prefecture_literals": [],
+        "nationwide_minus_observed_numeric_sum": -4
+      },
+      {
+        "service": "就労継続支援B",
+        "nationwide": 528926,
+        "prefecture_numeric_sum": 528901,
+        "central_literal": "19",
+        "central_numeric_if_any": 19,
+        "missing_prefecture_literals": [],
+        "nationwide_minus_observed_numeric_sum": 6
+      },
+      {
+        "service": "自立生活援助",
+        "nationwide": 1251,
+        "prefecture_numeric_sum": 1253,
+        "central_literal": "-",
+        "central_numeric_if_any": null,
+        "missing_prefecture_literals": [
+          "茨城県",
+          "栃木県",
+          "富山県",
+          "岐阜県",
+          "三重県",
+          "香川県"
+        ],
+        "nationwide_minus_observed_numeric_sum": -2
+      }
+    ],
+    "geographic_nonzero_residuals": 5
+  },
+  "methodology": {
+    "original_url": "https://www.mhlw.go.jp/toukei/saikin/hw/fukushi/24/dl/tyosa.pdf",
+    "publisher": "厚生労働省",
+    "document": "令和6(2024)年社会福祉施設等調査・調査の概要",
+    "physical_page": 2,
+    "observed_rules": [
+      "Detailed-form statistics are presented as estimates",
+      "Displayed values rounded to units; totals may not equal the arithmetic of components",
+      "Aggregated population is active facilities/businesses; latest quoted facility group response 81.1% is for combined disability-service + child-service operator group, NOT necessarily service-specific",
+      "Symbol － denotes no count; do not infer unclassified or missing data from it",
+      "H32 explicitly excludes facilities with unknown service-use-duration by its source note"
+    ],
+    "epistemic_conclusion": "Observed +/-1 to +/-2 within H32 totals-versus-duration and +/-1 to +/-7 in H43 national-versus-regional arithmetic are consistent with publisher-declared independently rounded estimated values; cannot attribute the exact residual decomposition to rounding without pre-rounded raw estimates. Treat as expected published non-additivity, NOT demonstrated transcription error."
+  },
+  "technical_jpsre": {
+    "deployment_id": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "owner_existing_originals_tested": 4,
+    "read_official_file_verification_errors": "VERIFICATION_UNAVAILABLE for all four",
+    "read_official_csv_page_errors": "ARCHIVE_EGRESS_DENIED for all four",
+    "verify_official_file_error": "FILE_VERIFICATION_UNAVAILABLE for H32-01",
+    "search_saved_files": "indexed scan first 32 entries found none; incomplete, not evidence of absent saved file",
+    "known_issue_url": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/66",
+    "root_cause": "UNKNOWN",
+    "remediation": "Reauthorize and verify readback from exact existing owner original in protected environment; no user permission bypass or unnecessary original re-download; compare byte SHA and provenance; verify no quota regression."
+  },
+  "research_use": {
+    "S": "PASS_BOUNDED_UNCHANGED",
+    "S_scope": "Only seven nationally published Sep 2024 service user totals with H32/H43 matching fixed official source",
+    "C": "PARTIAL_ACQUISITION_UNCHANGED",
+    "I": "NOT_ASSESSED_UNCHANGED",
+    "A": "NOT_AUTHORIZED_UNCHANGED",
+    "legacy": "HOLD_UNCHANGED",
+    "new_pass_count": 0,
+    "study_caveats": [
+      "Rounded estimated statistical service counts are not unique nationwide individuals across services.",
+      "The H32 duration columns exclude operators with unknown service duration, and provincial/national apparent non-additivity does not license correction.",
+      "Do not use synthesized prefecture subtotal in place of publisher's nationally reported values, and do not turn '-' into missing or zero without cited original definition.",
+      "2024-09 selected services cannot be generalized to 2017-2024 full span or causal effects."
+    ]
+  },
+  "next": [
+    "Technical #66: validate existing archived original owner readback before treating it as currently operable.",
+    "Only after named analytical purpose, test regional and service indicator consistency/denominators and historical 2018-2024 comparability.",
+    "Separate sampling/reweighting uncertainty from data transcription error; no unauthorized analysis."
+  ]
+}

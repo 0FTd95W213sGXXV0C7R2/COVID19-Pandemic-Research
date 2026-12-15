@@ -1,0 +1,84 @@
+{
+  "id": "CHATGPT_A03_6_2022_SOURCE_ARCHIVE_AND_255_CANDIDATE_TRIAGE_20261215",
+  "recorded_at_jst": "2026-12-15T00:11+09:00",
+  "time_precision_note": "This is the session-local JST minute supplied by the runtime context; exact tool completion timestamp unavailable.",
+  "item_id": "A03-6",
+  "branch": "research/acquisition-qa-r142",
+  "method": "Read source acquisition manifest, repository recursive tree and saved candidate CSV; independently inspect another archived PDF whole-byte SHA-256; query JPSRE owner original index through completion for exact R144 digest. No publisher redownload. Existing 2023 PDF 210 publisher cells reuse.",
+  "r144_2022": {
+    "url": "https://ganjoho.jp/public/qa_links/report/hosp_c/pdf/2022_report.pdf",
+    "source_record": "data/audits/ORIGINAL_SOURCE_BATCH_R144_20261208.json",
+    "acquired_at_jst": "2026-12-08T12:30:43.517134+09:00",
+    "expected_original_sha256": "adb7bb894af9f077053d4335f3a5c3080e5b8cdc3220db5b8577f7b890faf349",
+    "expected_bytes": 5764477,
+    "reported_pages": 142,
+    "repo_matching_pdf_by_size": 0,
+    "repo_matching_path_sha": 0,
+    "github_binary_verified": false
+  },
+  "other_2022_pdf": {
+    "path": "data/raw/research/issue21-r2-medical/ncr-2022-report.pdf",
+    "publisher_url_from_manifest": "https://www.mhlw.go.jp/content/001727984.pdf",
+    "repo_git_blob": "4efec27b0099a670676f77a21e0a394dcde995a9",
+    "bytes": 2704912,
+    "independently_computed_sha256": "60833d6ac334a6ad085eb06e274e53aa4abb8fca5a7d17b39f9ed055b452e892",
+    "r144_pdf_equivalent": false,
+    "decision": "REJECT_AS_SUBSTITUTE_DIFFERENT_PUBLISHER_AND_DIGEST"
+  },
+  "jpsre": {
+    "checked_at_jst": "2026-12-15T00:11:46.274+09:00",
+    "pdf_parser": "DISABLED",
+    "original_acquisition": "AVAILABLE",
+    "owner_index_query_sha": "adb7bb894af9f077053d4335f3a5c3080e5b8cdc3220db5b8577f7b890faf349",
+    "owner_index_full_scan_prior_run": "offsets 0,32,64,...,352, terminal nextOffset null",
+    "owner_matches": 0,
+    "index_scope": "REGISTERED_OWNER_ORIGINALS_ONLY"
+  },
+  "candidate_data": {
+    "path": "data/processed/A03_6_HBCR_STAGE_REBUILT_20261208.csv",
+    "git_blob": "fd94e90a9faffd7a6b2df1a340a40ca5a6f1697b",
+    "report_year": 2022,
+    "facility_count": 749,
+    "diagnosis_years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "sites": [
+      "乳がん",
+      "前立腺がん",
+      "大腸がん",
+      "子宮頸がん",
+      "胃がん",
+      "膵がん",
+      "非小細胞肺がん"
+    ],
+    "candidate_numeric_rows": 255,
+    "unique_coordinate_count": 255,
+    "group_count": 35,
+    "total_vs_listed_stages_residual_nonzero": 0,
+    "non_numeric_values": 0,
+    "candidate_source_sha_set": [
+      "adb7bb894af9f077053d4335f3a5c3080e5b8cdc3220db5b8577f7b890faf349"
+    ],
+    "candidate_structural_check": "PASS",
+    "independent_publisher_original_255_value_check": "NOT_DONE"
+  },
+  "source_qa": {
+    "status": "HOLD",
+    "scope": "2022 edition's 255 candidate cells; 2023 edition's independent 210 publisher cells and PDF SHA already PASS as separate fixed scope.",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "legacy": "HOLD",
+    "promotion_count": 0,
+    "reason": "No byte-identical stored 2022 R144 report PDF found in current branch or JPSRE owner-index; 255 candidate numeric values structurally consistent but not independently checked against original PDF."
+  },
+  "next_actions": [
+    "Obtain 2022 report same exact publisher bytes via authorized source, or locate full archived exact-R144 digest bytes on another ref; compare independently and preserve original in GitHub.",
+    "Independently compare 255 candidate records to publisher Table 5-4 physical page 129, with exact site, diagnosis year, stage, values and footnotes. Distinguish missing categories and source vintage.",
+    "Do not mix 749-facility 2022 edition with 738-facility 2023 edition. Do not interpret 2023 residuals as unreported stages without publisher evidence."
+  ]
+}

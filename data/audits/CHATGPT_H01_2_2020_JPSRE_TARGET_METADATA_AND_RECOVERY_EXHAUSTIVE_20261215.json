@@ -1,0 +1,90 @@
+{
+  "id": "CHATGPT_H01_2_2020_JPSRE_TARGET_METADATA_AND_RECOVERY_EXHAUSTIVE_20261215",
+  "recorded_at_jst": "2026-12-15T09:20:28.678+09:00",
+  "recorded_at_meaning": "JPSRE API response timestamp; GitHub commit occurred later in the same execution",
+  "item": "H01-2",
+  "branch": "research/acquisition-qa-r142",
+  "source": {
+    "tableId": "0003412007",
+    "officialLink": "https://www.e-stat.go.jp/dbview?sid=0003412007",
+    "JPSRE_method": "get_metadata({parameters:{statsDataId:'0003412007',explanationGetFlg:'Y'},cacheMode:'reuse'})",
+    "retrievedAtJST": "2026-12-15T09:19:59.815+09:00",
+    "responseSha256": "fd6fbc190f1c80a39de8e8d2dee155d2a4278b6c1463a609a1e6063ced1aaa74",
+    "resultStatus": 0,
+    "tableTitle": "死亡 感染症による死亡数，死因（感染症分類）・都道府県（特別区－指定都市再掲）・死亡月別",
+    "tableNote": "感染症法等の疾病名・範囲は必ずしもICD分類名と一致しない",
+    "prefecture_residence_rule_explicit": false,
+    "nationality_rule_explicit": false
+  },
+  "siblingSources": [
+    {
+      "id": "0003411562",
+      "title": "人口動態総覧 上巻3-3-1",
+      "JPSRECheckedJST": "2026-12-15T09:20:28.678+09:00",
+      "responseSha256": "a2a933bd9d84605828efa0c5d40e43b65926576748f5ec0d3f3f2883bf327a9e",
+      "finding": "Prefecture statistics deaths are by decedent address, Japanese population Oct 1; does not explicitly attach to target table 8."
+    },
+    {
+      "id": "0003411654",
+      "title": "上巻5-9",
+      "JPSRECheckedJST": "2026-12-15T09:20:25.872+09:00",
+      "responseSha256": "6864a3702e2d425fa1108f19959337269faa4a4f6064058ccb693c706ace5c1e",
+      "finding": "Since 1950 prefectural deaths are tabulated by residence, but sibling-series not proof for target table 8."
+    }
+  ],
+  "ownerArchivedOriginalSearch": {
+    "method": "JPSRE search_saved_files",
+    "filterSourceUrl": "01_cho.pdf",
+    "offsetsScanned": [
+      0,
+      32,
+      64,
+      96,
+      128,
+      160,
+      192,
+      224,
+      256,
+      288,
+      320,
+      352,
+      384
+    ],
+    "scannedRegisteredOwnerOriginalRecords": 407,
+    "indexedScanComplete": true,
+    "matches": 0,
+    "scopeLimit": "REGISTERED_OWNER_ORIGINALS_ONLY; cannot prove source file never existed or no unindexed remnants"
+  },
+  "knownRecovery": {
+    "issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63",
+    "recoveryId": "cddde57ccf2e96736c060dae669b674303a76435dc38d37378b867222b53f938",
+    "originalSha256": "ee3b4d7e6a827b372eebd372e76c9efdc0fdcba4d8d251008d19c25356df8673",
+    "provenanceSha256": "ccd945155b051056d7c17921c73d5837293da418e4a27d7761727360b60b2457",
+    "originalBytesReceived": 137370,
+    "recoveryListState": "REPAIR_REQUIRED",
+    "lastSuccessfulStage": "RECOVERY_PREPARED",
+    "failedStage": "ORIGINAL_STORAGE",
+    "originalSaved": null,
+    "indexState": "PENDING",
+    "qualityState": "HOLD",
+    "repairPreviouslyTried": "ORIGINAL_MISSING, retryable false according to issue; not repeated"
+  },
+  "qa": {
+    "historical_2020_death_source_original_cells": "650/650 prior PASS inherited not repeated",
+    "historical_japanese_pop_prefecture": "47/47 prior PASS inherited not repeated",
+    "overall_S": "92/109 PASS unchanged",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "HOLD_FOR_NAMED_USE",
+    "A": "NOT_AUTHORIZED",
+    "new_PASS": 0,
+    "rate_calculations": 0,
+    "statistical_analysis": 0,
+    "new_source_downloads": 0,
+    "original_bytes_verified_in_this_turn": false
+  },
+  "blocking": [
+    "Target 2020 finalized table 8 has no independently established target-specific residence and Japanese cohort aggregation rule.",
+    "2020 methods PDF prior attempted owner archive remains ORIGINAL_STORAGE / REPAIR_REQUIRED; registered archive exhaustive search has 0 match; strict archived original SHA and readback not proven."
+  ],
+  "next": "Obtain 2020 final table-8 official aggregation manual or other target-specific primary source; do not infer scope solely from sibling series. Issue63 belongs to technical implementation/acceptance, refrain from unverified repair or source re-download."
+}

@@ -1,0 +1,42 @@
+{
+  "issue": 66,
+  "checked_jst": "2026-12-15T14:01:25.347191+09:00",
+  "initial_research_head": "27235bb8a864325053ce06b1dfbaa4f991a18cec",
+  "head_before_write": "27235bb8a864325053ce06b1dfbaa4f991a18cec",
+  "production_deployment": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+  "application_commit": "9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c",
+  "method": "既存の正規保守接続でSELECTのみ。DBカタログ上の関数定義と予約台帳の集計を照合。対象オブジェクト・認証情報・個別明細は読んでいない。RPC自体も実行していない。",
+  "live_function_contract": {
+    "rpc": "jpsre_reserve_production_object_egress_v2",
+    "missing": "オブジェクト不在なら MISSING",
+    "inconsistent": "予約と保存メタデータのサイズ不一致等は INCONSISTENT",
+    "denied": "実在・整合したオブジェクトで共通 jpsre_reserve_egress(bytes) が false の場合のみ DENIED",
+    "comparison": "rolling 32 days sum + object bytes > 4000000000"
+  },
+  "snapshot": {
+    "rolling_days": 32,
+    "cap_bytes": 4000000000,
+    "reserved_bytes": 3999999935,
+    "headroom_bytes": 65,
+    "reservation_count": 11913,
+    "historical_headroom_bytes": {
+      "2026-12-15T11:22:00+09:00": 65,
+      "2026-12-15T11:53:48+09:00": 65,
+      "2026-12-15T12:04:43+09:00": 65,
+      "2026-12-15T12:13:00+09:00": 65
+    }
+  },
+  "expiry_projection_only_if_no_new_reservations": {
+    "first_expiry_jst": "2027-01-06T18:58:47.155113+09:00",
+    "residual_after_first_expiry_bytes": 124,
+    "threshold_for_321_bytes_jst": "2027-01-06T19:05:55.223611+09:00",
+    "threshold_for_883_54165_and_128000_bytes_jst": "2027-01-06T19:05:56.522657+09:00",
+    "not_service_restoration_guarantee": true
+  },
+  "conclusion": "現行v2のDENIEDはアプリ内の32日間共通転送予約枠で説明できる。これを実転送量、Supabase請求メーター、毎月の無料枠そのもの、所有者ACL障害、原本欠損とは扱わない。個々の隠蔽されたエラー・枠の主な消費元・対象オブジェクトの現在の完全性は未確認。",
+  "resume": "枠が対象の読戻しと付随読取に足りることを正規集計で確認してから、既存の認可済み小原本を1件だけ読み、独立SHA・来歴を検証。枠回復前は既存GitHub検証済原本を再利用。候補ハッシュだけのデータと既存HOLDは維持。新規取得・反復試行・枠増量や予約削除・保護変更・本番配備は行わない。",
+  "mutations_to_production": 0,
+  "upstream_downloads": 0,
+  "archive_retries": 0,
+  "research_qc_changed": false
+}

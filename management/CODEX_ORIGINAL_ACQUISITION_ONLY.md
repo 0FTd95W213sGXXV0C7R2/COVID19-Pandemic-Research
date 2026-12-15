@@ -1,0 +1,19 @@
+# Codex execution contract — original acquisition only
+Recorded JST: 2026-12-13T23:55:34.209+09:00
+## Objective
+Acquire all missing official source originals required by the 109-item research register, prioritizing the 89 HOLD items at the last recorded baseline. Do not spend the session on unrelated work. Work in bulk by source URL, publication or survey; order is discretionary.
+## Inputs
+Read management/POLICY.md, data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv, data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json and relevant existing evidence. Check current branch HEAD and actual current counts. Read only relevant portions of long management logs. Existing R533 originals: data/raw/research/r533/. Do not assume R533 item mapping or source coverage without checking the register. A JPSRE job was submitted for 0002041074 (c418d6b441ee8dc67916f3658a914a919198c27257750ac3516c07245c16d106); status not verified; avoid overlapping downloads if usable.
+## Mandatory execution
+1. Identify actual missing official originals, not generic QA wording. Reuse existing originals and evidence; skip items with no acquisition gap. Group shared source files across items.
+2. Download official PDF/CSV/XLS/XLSX/ZIP or other original publication directly, preferably complete files instead of thousands of API calls. Use official API responses only when file originals are unavailable or inaccessible. Preserve original bytes, no conversion required. Use available network access and existing scripts; do not build a new system. If one route fails, use an available alternative or move on.
+3. Save originals to GitHub research branch using existing raw directory conventions. Deduplicate by URL/version/hash. Record source URL, publication/version, acquisition JST, file path, SHA-256, byte length, related item IDs and coverage in one compact manifest. Never store credentials.
+4. Perform only acquisition-related checks: valid file format, nonempty content, no HTML error masquerading as file, relevant table/period/geography/definition/unit, complete download or API pagination, stored hash/readback. Preserve original notes and missing symbols. No full normalization or redundant numeric audits.
+5. Batch commits and push; verify saved originals. Continue across all remaining acquisition gaps without requesting approval for routine downloads. If blocked by nonpublication, access, size or network restrictions, record exact URL and reason once and proceed. Do not silently reduce scope or substitute different populations.
+## Strict usage-budget rules
+- Original acquisition and directly necessary operations only. No analysis, modeling, visualization, normalized panels, unrelated QA, software development, deployment, refactoring, or repeated audit of existing originals.
+- Prefer one bulk script or existing download utilities, bounded concurrency, deterministic checks and compact logs. Avoid repeated LLM calls per file, unnecessary repository-wide scans, verbose output, and one commit per file. Respect provider rate limits and repository file limits. No paid services or limit circumvention.
+- Do not repeatedly retry identical failures. Use a bounded retry and alternate route. Preserve completed work before session limits. Resume from manifest without refetching.
+- Do not modify formal QA PASS/HOLD or adoption decisions merely because a file was downloaded; record acquisition coverage only. No research scope changes. No analysis.
+## Deliverables
+Actual original files, one compact acquisition manifest (including unresolved gaps), and minimal progress/handoff update with JST. Report new unique originals saved, reused originals, items whose original acquisition gaps are closed, remaining gaps and blockers, commit URLs. Do not report planned work as completed. Stop only when all obtainable missing originals are saved or a real execution limit prevents further work. Do not spend remaining budget on non-acquisition tasks.

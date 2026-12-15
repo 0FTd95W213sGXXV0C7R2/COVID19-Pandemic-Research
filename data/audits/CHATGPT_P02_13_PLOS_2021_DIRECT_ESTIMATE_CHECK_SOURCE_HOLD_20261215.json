@@ -1,0 +1,105 @@
+{
+  "id": "CHATGPT_P02_13_PLOS_2021_DIRECT_ESTIMATE_CHECK_SOURCE_HOLD_20261215",
+  "recorded_at_jst": "2026-12-15T00:45:02.402+09:00",
+  "item_id": "P02-13",
+  "title": "Watanabe & Yabu (2021) voluntary behavior change primary-publisher estimate audit",
+  "source": {
+    "publisher": "PLOS ONE",
+    "original_peer_reviewed_article": "Japan’s voluntary lockdown",
+    "doi": "10.1371/journal.pone.0252468",
+    "published": "2021-06-10",
+    "publisher_full_text": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0252468",
+    "publisher_pdf": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0252468&type=printable",
+    "publisher_pdf_pages": 20,
+    "pmc_full_text": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191912/",
+    "author_data_version_cited": "https://doi.org/10.6084/m9.figshare.14658618.v1",
+    "note": "This research article itself is the source for published regression findings. The author Figshare v2 Excel verified under P02-1 is NOT a substitute for archival bytes of the article."
+  },
+  "verification_in_this_turn": {
+    "publisher_html_read": true,
+    "publisher_print_pdf_visited": true,
+    "pdf_visual_pages_verified_one_based": [
+      1,
+      13,
+      16,
+      17
+    ],
+    "publisher_pdf_binary_download_attempted": true,
+    "publisher_pdf_binary_download_result": "FAILED - environment outbound DNS disabled; no complete publisher-PDF byte receipt",
+    "publisher_pdf_sha256": null,
+    "publisher_pdf_github_archived": false,
+    "official_publisher_original_readback": false,
+    "official_jpsre_host_approved": false,
+    "jpsre_v20_source_capabilities_queried": true,
+    "jpsre_v20_network_requests": 0,
+    "independent_direct_published_numeric_value_check": true,
+    "prior_research_audit": "data/audits/STAGE_2B_BEHAVIOR_DEPRESSION_20261207.json",
+    "recorded_before": {
+      "intervention_outing_reduction_percent": 8.5,
+      "outing_reduction_percent_per_one_percent_infection_increase": 0.027,
+      "tokyo_intervention_share_approx_percent": 25,
+      "tokyo_information_share_approx_percent": 75
+    },
+    "matches_prior_four_reported_numbers": 4,
+    "mismatches_prior_four": 0
+  },
+  "primary_extract": {
+    "table_1_model_5": {
+      "state_of_emergency_dummy_coefficient_pp": 7.045,
+      "standard_error_cluster_robust": 0.361,
+      "new_infections_within_prefecture_coefficient": 2.234,
+      "school_closure_dummy_coefficient_pp": 4.797,
+      "school_closure_standard_error": 1.002,
+      "observations": 8225,
+      "weights": "number of smartphone users in each prefecture, January 2020",
+      "fixed_effects": "Prefecture and Day × Region",
+      "pdf_page_one_based": 13
+    },
+    "reported_model_5_intervention_conversion": {
+      "original_outings_level_before_declaration": 0.83,
+      "intervention_coefficient_pp_rounded": 7,
+      "implied_outings_level_after_intervention": 0.76,
+      "reported_relative_reduction_percent": 8.5,
+      "derivation": "(0.76-0.83)/0.83*100≈-8.43%, authors report -8.5% using rounding; 8.5% is NOT Table 1 coefficient.",
+      "pdf_page_one_based": 16
+    },
+    "reported_infection_response": {
+      "one_percent_infection_increase_corresponding_to_outings_percent_change": -0.027,
+      "model_5_coefficient": 2.234,
+      "interpretation": "Publisher's model-derived behavioral response, not an infection reduction from government restrictions",
+      "pdf_page_one_based": 16
+    },
+    "tokyo_model_contributions": {
+      "school_closures_intervention_pp": 5,
+      "state_of_emergency_intervention_pp": 7,
+      "total_intervention_pp": 12,
+      "infections_within_tokyo_pp": 12,
+      "time_fixed_effect_pp": 30,
+      "total_information_attributed_pp": 42,
+      "intervention_share_approx_percent": 25,
+      "information_share_approx_percent": 75,
+      "model_shares_refer_to": "Tokyo changes in stay-at-home during first 2020 wave, not a national share, infection impact, or individually observed causal information shock",
+      "pdf_page_one_based": 17,
+      "warning": "Time fixed effects are model components interpreted as information, not proof all their variation uniquely comes from government releases."
+    }
+  },
+  "design": {
+    "observed_measure": "Daily prefecture-level stay-at-home index from smartphone location data; model outcome changes in outings, not confirmed cases or deaths",
+    "observed_days": 175,
+    "prefectures": 47,
+    "source_daily_record_count": 8225,
+    "method": "Weighted least squares panel with fixed effects; distinct intervention and information mechanisms in published specification",
+    "risk": "Published model interpretation conditional on assumptions; no original new statistical analysis or replication in this chat"
+  },
+  "qa": {
+    "source_status": "HOLD",
+    "coverage_status": "PARTIAL_ACQUISITION",
+    "integration_status": "NOT_ASSESSED",
+    "analysis_status": "NOT_AUTHORIZED",
+    "old_seven_conditions": "HOLD",
+    "formal_adoption": "NOT_ADOPTED",
+    "new_S_PASS": false,
+    "reason": "Article full text and publisher PDF passages independently verified (4/4 headline numbers), but publisher-version full original PDF/HTML bytes and SHA-256 durable GitHub archive/readback remain missing; author Excel SHA from P02-1 cannot satisfy article-original source gate."
+  },
+  "next": "Archive exact 2021 PLOS journal PDF or PMC XML/HTML original with publisher URL and acquisition JST; independently calculate bytes/SHA and read back; verify pages 1, 13, 16-17 once under fixed edition; then consider *bounded* S PASS for four published estimates while C remains partial and A not authorized; do not claim national causal 25/75 split."
+}

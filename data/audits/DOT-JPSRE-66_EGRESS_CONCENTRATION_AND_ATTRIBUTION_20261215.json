@@ -1,0 +1,51 @@
+{
+  "issue": 66,
+  "checked_jst": "2026-12-15T14:31:05+09:00",
+  "research_head": "34956c7f0f46e2d8ad0d35e76f320b7caa6245ec",
+  "head_before_write": "34956c7f0f46e2d8ad0d35e76f320b7caa6245ec",
+  "previous_diagnosis_commit": "7daf2957387dbb8a1731ee95a21b351b33f7771d",
+  "method": "既存保守接続の読取専用SQL。32日窓の予約台帳の時間別・サイズ別集計と列定義のみ。予約RPC・個別原本・アクセスログは読まず、実転送量と解釈しない。",
+  "total_reserved_bytes": 3999999935,
+  "reservations": 11913,
+  "residual_bytes": 65,
+  "highest_two_hour_buckets_jst": [
+    {
+      "jst": "2026-12-06T16:00:00+09:00",
+      "reservations": 156,
+      "bytes": 796441702
+    },
+    {
+      "jst": "2026-12-06T17:00:00+09:00",
+      "reservations": 237,
+      "bytes": 1263555214
+    }
+  ],
+  "peak_two_hours_share_percent": 51.49992373687376,
+  "size_breakdown": [
+    {
+      "range": ">=1000000 B",
+      "reservations": 553,
+      "bytes": 3089401115,
+      "percent_bytes": 77.23502913006922
+    },
+    {
+      "range": "<=1024 B",
+      "reservations": 1913,
+      "bytes": 1371265,
+      "percent_bytes": 0.034281625557076416
+    }
+  ],
+  "last_reserved_at_jst": "2026-12-15T10:17:17.039825+09:00",
+  "live_ledger_columns": [
+    "id",
+    "reserved_at",
+    "bytes"
+  ],
+  "attribution": "台帳に所有者、ジョブ、オブジェクト、経路、実GET結果がない。ピークの主因を特定できず、障害前のどの取得・再開・再試行が消費したか、実送信バイトは不明。",
+  "source_refs": [
+    "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c/lib/v20-archive-config.mjs#L39-L48",
+    "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c/lib/v20-acquisition-recovery.mjs#L96-L122"
+  ],
+  "static_finding": "本番のGETより先に予約が確定するため、台帳だけで実転送を主張できない。現行復旧ハンドラは既に正しいPUT証跡があれば同じ原本の二度目の読戻しを省く。独立SHAを省く修正は不適切。",
+  "next": "予約枠に空きがない間は再試行せず既存GitHub原本を利用。将来、未解決課題として取り扱う場合には大きい読戻しを優先計測し、承認済み隔離テストでサイズ帯・用途・予約成功・GET結果を秘密なしの集計で区別する。枠増量・予約取消・配備は実施しない。"
+}

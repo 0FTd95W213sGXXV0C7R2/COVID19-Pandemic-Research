@@ -1,0 +1,27 @@
+{
+  "id": "R265",
+  "actor": "research_chat",
+  "recorded_at_jst": "2026-12-10T23:20:19+09:00",
+  "base_head": "e6b6a852f24e5d1a4f117aff0bcb17664c96c006",
+  "goal": "Classify only proven denominator linkage across the authorized 109-item research register and independently revalidate existing 177 policy interval x annual-population proxy; no policy analysis.",
+  "input": {
+    "register": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+    "policy": "data/policy/verified/policy_intervals.csv",
+    "policy_events": "data/processed/P01_POLICY_EVENT_EVIDENCE_INTEGRATED_V7_20261208.csv",
+    "population": "data/processed/P01_POPULATION_DENOMINATOR_ESTAT_2020_2022_20261208.csv",
+    "joined_proxy": "data/processed/P01_POLICY_INTERVAL_POPULATION_ANNUAL_PROXY_20261208.csv",
+    "recent_audits": [
+      "data/audits/R263_A05_2_R262_VS_REFERENCE_TABLE22_VERIFICATION.json",
+      "data/audits/R264_A05_2_2021_2024_T10_T11_VERIFICATION.json"
+    ]
+  },
+  "contracts": [
+    "Read all 109 CSV records and create a sidecar row-by-row classification, without altering the authorized register or its counts.",
+    "Full deterministic 177-interval exact-key join to policy and event, and 144 population records; preserve full per-interval witness.",
+    "Check population year, location, value, e-Stat source ID/hash, identity, and date relationship to October 1.",
+    "Separate published rates, survey/eligibility denominators, age/sex population sources, and counts with no authorized population-rate derivation.",
+    "Do not treat 177 summed interval populations as unique persons, nor use rounded thousand-person age bins for population eligibility.",
+    "No fresh regression, newly derived epidemiologic rate, formal adoption, or denominator substitution."
+  ],
+  "gate": "All 109 register rows represented exactly once; all 177 interval identities and population values exact or record failure; preserve PASS15/HOLD94/adopted0/analysis STOPPED."
+}

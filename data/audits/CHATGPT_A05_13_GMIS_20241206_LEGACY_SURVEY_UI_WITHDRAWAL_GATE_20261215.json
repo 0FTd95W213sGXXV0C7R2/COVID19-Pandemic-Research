@@ -1,0 +1,87 @@
+{
+  "id": "CHATGPT_A05_13_GMIS_20241206_LEGACY_SURVEY_UI_WITHDRAWAL_GATE_20261215",
+  "item": "A05-13",
+  "recorded_at_jst": "2026-12-15T09:59:44.660+09:00",
+  "timestamp_basis": "Last observed JPSRE capabilities checkedAtJST; GitHub commit occurs later in same request",
+  "purpose": "Use newly found official MHLW administrative notice to distinguish historical COVID G-MIS data capture, public CSV publication, UI withdrawal and successor new-infection reporting availability.",
+  "official_primary_source": {
+    "url": "https://www.mhlw.go.jp/stf/0000089060_00003.html",
+    "section_heading": "新型コロナ「日次調査」「週次調査」の機能非表示について",
+    "exact_statement": "令和６年12月６日(金)より新型コロナに対する従来の日次調査・週次調査については非表示となりました。",
+    "effective_date": "2024-12-06",
+    "successor_statement": "協定締結医療機関には日次・週次調査（新興感染症）が新たに表示され、従来新型コロナ日次・週次調査と同等の項目を一部含む。COVID調査を続けるかは都道府県により異なる。",
+    "nonagreement_hospitals": "Not entitled to use former or successor daily/weekly G-MIS functions",
+    "evidence_type": "MHLW HTML direct text; no downloaded owner original bytes; this is administrative scope evidence, not source numeric-cell QA"
+  },
+  "secondary_official_source": {
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00130.html",
+    "finding": "G-MIS platform collects medical staff and beds; whether collected content is publicly available is a separate condition."
+  },
+  "previous_sources": {
+    "prefecture_weekly": {
+      "source_url": "https://www.mhlw.go.jp/stf/seisakunitsuite/newpage_00023.html",
+      "last_publication": "2024-03-27 00:00",
+      "direct_end_notice": true,
+      "archived_snapshots": 171
+    },
+    "facility_public_csv": {
+      "source_url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00327.html",
+      "latest_listed": "2024-03-06",
+      "archived_snapshots": 43
+    },
+    "current_staff_alternative": {
+      "source_url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/open_data_00018.html",
+      "reference_date": "2024-07-01",
+      "not_same_date_as_covid_beds": true,
+      "original_verification_issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/65"
+    }
+  },
+  "timeline": [
+    {
+      "date": "2024-03-06",
+      "event": "Latest listed facility-level historical G-MIS public CSV observation",
+      "source": "MHLW facility publication index"
+    },
+    {
+      "date": "2024-03-27",
+      "event": "Official end of separately published prefecture-level COVID bed weekly survey",
+      "source": "MHLW survey index and closure announcement"
+    },
+    {
+      "date": "2024-12-06",
+      "event": "Old COVID G-MIS daily/weekly UI hidden, successor reports for agreement institutions introduced, use differs by prefecture",
+      "source": "MHLW medical-measures-agreement reporting page"
+    }
+  ],
+  "qa": {
+    "new_direct_scope_fact": "PASS for official administrative UI withdrawal and variable collection-vs-publication distinction; no numeric original S-PASS",
+    "A05_13_S": "HOLD",
+    "A05_13_C": "PARTIAL_ACQUISITION",
+    "A05_13_I": "NOT_ASSESSED",
+    "A05_13_A": "NOT_AUTHORIZED",
+    "total_S_PASS": 92,
+    "total_S_HOLD": 17,
+    "new_global_S_PASS": 0
+  },
+  "limits": [
+    "UI hidden in December 2024 is not proof that historical March 2024 internal data were deleted.",
+    "Successor reporting after December 2024 does not retroactively supply March 27 same-facility staff-hours.",
+    "Current public source does not establish exact COVID on-duty headcount and working hours for March 27, 2024.",
+    "No claim all prefectures stopped all COVID tracking or all G-MIS datasets ended."
+  ],
+  "process": {
+    "jpsre_version": "v20",
+    "checkedAtJST": "2026-12-15T09:59:44.660+09:00",
+    "deployment_id": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "original_refetches": 0,
+    "number_extraction": 0,
+    "statistical_analysis": 0,
+    "software_change": 0,
+    "issue65_state": "OPEN"
+  },
+  "next": [
+    "Do not mistake public March2024 publication end for December2024 internal UI withdrawal. Use this explicit chronology in A05-13 scope description.",
+    "For staff-hours of March27, seek contemporaneous source with observed date, facility ID, patient group and person-hour semantics; no imputation from July2024 annual facility counts.",
+    "Track engine issue65 separately, ensure original structure verified and owner scoped readback before any staff workbook S decision."
+  ]
+}

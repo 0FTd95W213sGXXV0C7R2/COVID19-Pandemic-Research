@@ -1,0 +1,143 @@
+{
+  "recorded_at_jst": "2026-12-14T21:29:00+09:00",
+  "item_id": "C02-4",
+  "task": "Locate exact original historical statistical result table for the 2017 Q4 sex x absence-reason missing cell; distinguish catalog discovery, original-cell inspection, and 2018 classification break",
+  "parallel_ownership": "Separate bounded ChatGPT audit; do not repeat concurrent H01-2/H01-12/C02-15 and separately completed C02-4 age cross-tab work",
+  "official_source": {
+    "agency": "総務省 統計局",
+    "survey": "労働力調査",
+    "catalog_id": "000001454721",
+    "catalog_title": "労働力調査（旧基準：2015年国勢調査を基準とした結果）_結果原表（各期の最も詳細な結果）※全国結果のみ_詳細集計_四半期_2017年10～12月期",
+    "catalog_landing_url": "https://www.e-stat.go.jp/stat-search/files?layout=datalist&toukei=00200531&tstat=000001226703&cycle=2&year=20170&month=24101200&tclass1=000001226803&tclass2=000001226806",
+    "release_date": "2018-02-16",
+    "catalog_last_modified": "2026-05-29",
+    "metadata_retrieved_at_jst": "2026-12-14T21:28:17.201+09:00",
+    "resource_count_in_catalog": 135,
+    "original_candidate": {
+      "resource_id": "000008116057",
+      "file_format": "XLS",
+      "file_download_stat_inf_id": "000031673642",
+      "file_kind": "0",
+      "download_url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031673642&fileKind=0",
+      "original_resource_title": "就業者等_II-6_仕事からの収入（年間）・年齢階級・配偶関係・世帯の種類・世帯主との続き柄，月末1週間の就業時間・短時間就業の理由・就業時間増減希望の有無別就業者数",
+      "release_date": "2018-02-16",
+      "archive_verified_as_catalog_entry": true,
+      "actual_file_bytes_fetched": false,
+      "actual_file_cells_inspected": false,
+      "direct_correspondence_to_missing_sex_reason_cell": "NOT_CONFIRMED"
+    },
+    "database_entries_from_same_II6_catalog": [
+      "0003024374",
+      "0003024373",
+      "0003024372"
+    ],
+    "database_vs_original_warning": "Same catalog grouping does not prove that the original II-6 XLS contains the later API's exact absence-reason category and sex/time cell. Check sheet headers and time-specific questionnaire classification before inferring literal missing markers."
+  },
+  "official_2018_questionnaire_change": {
+    "official_url": "https://www.stat.go.jp/data/roudou/8.htm",
+    "claim": "総務省 confirms survey question items changed from 2018 January; separate pre-2018 questionnaire copies are published.",
+    "official_aggregation_pdf": "https://www.stat.go.jp/data/roudou/change/2018/pdf/shukei.pdf",
+    "note": "2018 onward tabulation reference explicitly labels absence reasons; this is evidence that vocabulary/vintage handling needs review, not proof that 2017 values were wrong."
+  },
+  "cross_table_metadata_validation": {
+    "left": "0003024374",
+    "right": "0003024372",
+    "observed_same": [
+      "survey",
+      "agency",
+      "surveyCode",
+      "period",
+      "sex category codes",
+      "absence-reason category codes",
+      "time codes"
+    ],
+    "observed_different": "cat03 is household relation vs income brackets, 14 changed codes",
+    "jpsre_confirmation_at_jst": "2026-12-14T21:28:48+09:00",
+    "note": "JPSRE compare_statistical_tables reports confidence unconfirmed. It does not verify statistical equivalence or statistical units."
+  },
+  "original_storage_probe": {
+    "original_resource_id": "000008116057",
+    "jpsre_search_saved_files_first_page": {
+      "items_returned": 0,
+      "scanned_count": 32,
+      "next_offset": 32,
+      "indexed_scan_complete": false,
+      "coverage_complete": false
+    },
+    "assertion": "No item in this first partial index page; cannot claim globally absent and must avoid implying no archived copy exists.",
+    "reacquisition_performed": false
+  },
+  "official_catalog_search_log": {
+    "query_2018_open_year": {
+      "statsCode": "00200531",
+      "openYears": "2018",
+      "searchWord": "詳細集計",
+      "limit": "10",
+      "maxPages": 1,
+      "upstreamCatalogs": 14,
+      "retrievedCatalogs": 10,
+      "returnedCandidatePreview": 20,
+      "omittedEligibleCandidates": 294,
+      "nextOfficialPosition": 11,
+      "coverageComplete": false
+    },
+    "query_specific_catalog": {
+      "catalogId": "000001454721",
+      "limit": "100",
+      "oneCatalogReturned": true,
+      "resources": 135
+    },
+    "scope_caveat": "Full catalog resources for fixed 2017Q4 catalog are enumerated, but official overall openYears search is not exhaustive and must not be described as full archive discovery."
+  },
+  "prior_three_absent_api_coordinates": [
+    {
+      "period": "2017Q4",
+      "sex": "male",
+      "reason": "childbirth/childcare",
+      "statsDataId": "0003024374",
+      "value_state": "NO_ROW"
+    },
+    {
+      "period": "2018Q2",
+      "sex": "male",
+      "reason": "childbirth/childcare",
+      "statsDataId": "0003024374",
+      "value_state": "NO_ROW"
+    },
+    {
+      "period": "2023Q4",
+      "sex": "female",
+      "reason": "economic slump",
+      "statsDataId": "0003024374",
+      "value_state": "NO_ROW"
+    }
+  ],
+  "new_result": "Provenance-fixed historical original II-6 file location identified (one specific XLS resource ID and official download ID). No confirmed literal marker or missingness cause yet.",
+  "research_QA": {
+    "source": "HOLD for unresolved 3 missing coordinates (existing C02-4 source QA stays unchanged)",
+    "coverage": "retain prior status",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "formal_pass_change": 0,
+    "old_pass_change": 0
+  },
+  "limits_and_concurrency": {
+    "no_original_download": true,
+    "no_sample_or_statistical_analysis": true,
+    "no_raw_bytes_sha_claim": true,
+    "do_not_modify_shared_109_qa_register": true,
+    "avoid_duplicate_parallel_items": [
+      "H01-2",
+      "H01-12",
+      "C02-15",
+      "P01-6",
+      "P01-7"
+    ]
+  },
+  "next_nonduplicate_work": [
+    "Inspect exact II-6 XLS source headers/legend through verified existing bytes before any download; legacy XLS parser status remains UNKNOWN.",
+    "Validate that sex×absence-reason classification occurs in 2017Q4 II-6 original rather than assuming time-series e-Stat table ID implies direct original cell.",
+    "Locate 2018Q2 and 2023Q4 contemporaneous originals by their own release-period catalogs and distinguish marker values from missing API rows.",
+    "Only then assign cell-specific missing-value classes; never impute zero without explicit original literal."
+  ]
+}

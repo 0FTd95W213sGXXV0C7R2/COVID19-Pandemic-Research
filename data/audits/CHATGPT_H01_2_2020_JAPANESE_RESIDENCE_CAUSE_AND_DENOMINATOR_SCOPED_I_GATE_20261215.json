@@ -1,0 +1,125 @@
+{
+  "id": "CHATGPT_H01_2_2020_JAPANESE_RESIDENCE_CAUSE_AND_DENOMINATOR_SCOPED_I_GATE_20261215",
+  "recorded_at_jst": "2026-12-15T09:16:24.279+09:00",
+  "items": [
+    "H01-2",
+    "X01-1"
+  ],
+  "scope": "2020 annual prefecture counts specifically for statutory infectious disease COVID cause In60300009990000; compare with same-year MHLW published Japanese national and prefecture population on 2020-10-01. No derived rates or causal analysis.",
+  "historical_source_files": [
+    {
+      "path": "data/audits/CHATGPT_H01_2_2020_OFFICIAL_CSV_611_CELL_ORIGINAL_QA_20261215.json",
+      "github_blob_sha": "7c01faf3c115ae394ddfbfa77c02ecb8511e323b",
+      "review": "PREVIOUS_BOUND_VERIFIED_DO_NOT_RECHECK"
+    },
+    {
+      "path": "data/audits/CHATGPT_H01_2_2020_OFFICIAL_CSV_39_NONPREF_MONTHLY_GEO_QA_20261215.json",
+      "github_blob_sha": "bc8e3a4bf522048ddc3b3a1c2d87a5cbcc22f9a3",
+      "review": "PREVIOUS_BOUND_VERIFIED_DO_NOT_RECHECK"
+    },
+    {
+      "path": "data/audits/CHATGPT_X01_1_H01_2_2020_MHLW_PDF_47_CELL_INDEPENDENT_QA_20261215.json",
+      "github_blob_sha": "7afdcfedcc412e6f0354540a4707a169fc843dad",
+      "review": "PREVIOUS_BOUND_VERIFIED_DO_NOT_RECHECK"
+    },
+    {
+      "path": "data/audits/CHATGPT_X01_1_H01_2_2020_JAPANESE_DENOMINATOR_AND_UNKNOWN_AREA_FINAL_GATE_20261215.json",
+      "github_blob_sha": "1543219634dfd32fe479a1ff38c7933dc9f2dfda",
+      "review": "PREVIOUS_BOUND_VERIFIED_DO_NOT_RECHECK"
+    }
+  ],
+  "source_new_evidence": [
+    {
+      "kind": "OFFICIAL_MHLW_2020_FINAL_SURVEY_METHODS_PDF_VISUALLY_CHECKED",
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei20/dl/01_cho.pdf",
+      "page": 1,
+      "content": "Final annual release targets death occurrences in Japan for Japanese nationals during calendar year 2020, with foreign nationals in Japan, Japanese nationals abroad and prior-year death reports listed separately; per-page legend gives literal '-' meaning no count. Source original-byte archive in JPSRE still MISSING due Issue63, so do not assert stored original SHA.",
+      "evidence_status": "OFFICIAL_SITE_VISUAL_TEXT_ONLY_NO_SAVED_ORIGINAL"
+    },
+    {
+      "kind": "OFFICIAL_MHLW_2020_FINAL_SURVEY_METHODS_PDF_VISUALLY_CHECKED",
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei20/dl/01_cho.pdf",
+      "page": 2,
+      "content": "Annual cause-specific death rate is annual deaths for cause divided by Oct 1 Japanese-population times 100000; all-cause death rate is per 1000.",
+      "evidence_status": "OFFICIAL_SITE_VISUAL_TEXT_ONLY_NO_SAVED_ORIGINAL"
+    },
+    {
+      "kind": "ESTAT_COMPARABLE_DEATH_RESIDENCE_AXIS",
+      "url": "https://www.e-stat.go.jp/dbview?sid=0003411562",
+      "statsDataId": "0003411562",
+      "table": "人口動態総覧 上巻3-3-1",
+      "note": "General prefectural death table is classified by decedent's address; prefectural population count is Japanese population on Oct 1. Source updated 2026-11-30; statement is sibling-series not independently embedded in target COVID table.",
+      "JPSRE_metadata_checked_at_jst": "2026-12-15T09:15:52.563+09:00",
+      "evidence_status": "OFFICIAL_ESTAT_METADATA_VERIFIED_NOT_TARGET_TABLE_NOTE"
+    },
+    {
+      "kind": "ESTAT_COMPARABLE_DEATH_RESIDENCE_AXIS",
+      "url": "https://www.e-stat.go.jp/dbview?sid=0003411654",
+      "statsDataId": "0003411654",
+      "table": "上巻5-9 都道府県別死亡数・死亡率",
+      "note": "Since 1950, geographic deaths tabulated by residence location, not place of death.",
+      "JPSRE_metadata_checked_at_jst": "2026-12-15T09:14:46.008+09:00",
+      "evidence_status": "SIBLING_DEATH_SERIES_METADATA"
+    },
+    {
+      "kind": "ESTAT_TARGET_CAUSE_SOURCE_NOTE",
+      "url": "https://www.e-stat.go.jp/dbview?sid=0003412007",
+      "statsDataId": "0003412007",
+      "table": "保管統計表 死因死亡 第8表",
+      "target_cause_code": "In60300009990000",
+      "note": "Infectious Diseases Act law-defined disease labels and boundaries need not match ICD classes; preserved original 2020 CSV source header rows 2-4 and metadata.",
+      "JPSRE_metadata_checked_at_jst": "2026-12-15T09:15:55.102+09:00",
+      "evidence_status": "PASS_EXACT_SOURCE_ORIGINAL_NOTE_AND_METADATA"
+    },
+    {
+      "kind": "OFFICIAL_MHLW_ICD_ORIGINAL_CAUSE_COMPARISON",
+      "url": "https://www.mhlw.go.jp/content/10906000/001748335.pdf",
+      "source_page": 5,
+      "content": "2026 agency report displays a 2020 COVID-19 underlying-cause deaths annual national value 3466; numeric equality with 2020 statutory infectious-disease cause source national 3466, but not proof of code-meaning identity or identical geographical split.",
+      "evidence_status": "PUBLIC_OFFICIAL_DISPLAY_ONLY_NOT_ARCHIVED"
+    }
+  ],
+  "individual_gates": {
+    "calendar_2020_final_annual_event_scope": "SUPPORTED_BY_2020_MHLW_FINAL_METHODOLOGY_PUBLIC_ONLY",
+    "nationality_japanese_population": "SUPPORTED_BY_OFFICIAL_2020_FINAL_METHODOLOGY_PUBLIC_ONLY",
+    "residence_prefecture_geography": "SUPPORTED_BY_MHLW_VITAL_STATS_SIBLING_TABLES_NOT_TARGET_SPECIFIC",
+    "original_count_verification": "PASS_650_OF_650_CSV_CELLS",
+    "region_code_alignment": "PASS_47_OF_47",
+    "japanese_denominator_2020_source": "PASS_47_OF_47_INDEPENDENT_PDF_ORIGINALS",
+    "original_national_count_geography": "PASS_3466_EQUALS_3465_PLUS_UNALLOCATED_1_2020_AUGUST",
+    "cause_definition_legal": "PASS_ONLY_IN603_INFECTIOUS_DISEASE_ACT_LABEL",
+    "cause_definition_ICD_equivalence": "NOT_DEMONSTRATED_NUMERIC_EQUALITY_AT_NATIONAL_2020_ONLY",
+    "age_sex_composition": "NOT_AUDITED_AT_PREF_LEVEL",
+    "foreign_and_unknown_area_exposure_denominator": "NOT_AVAILABLE_ZERO_COUNTS_FOREIGN_AND_1_UNKNOWN_MONTHLY_REGION",
+    "methodology_pdf_owner_raw_archive": "HOLD_JPSRE_ISSUE_63"
+  },
+  "conditional_named_use": {
+    "label": "Annual 2020 prefecture Japanese-population-normalized descriptive frequency for statutory COVID infectious-disease cause In603, expressed per 100000 persons, not officially published ICD cause-specific death rate.",
+    "formula": "annual_original_prefecture_In603_deaths / MHLW_2020_Japanese_prefecture_population_2020_10_01 × 100000",
+    "formula_support": "OFFICIAL_GENERAL_2020_CAUSE_SPECIFIC_RATE_CONVENTION",
+    "allowed_actions": "INTEGRATION_SPECIFICATION_ONLY_NOT_DATA_DERIVATION",
+    "data_coverage": "47 prefecture keys, 47 annual COVID literal records, 47 Japanese-population reference totals; 2020 one unknown-geography death separately preserved.",
+    "rate_calculation_performed": false,
+    "rate_synthesis_authorized": false,
+    "final_integration_qa": "HOLD_PENDING_TARGET_TABLE_COHORT_AND_RESIDENCE_EXPLICIT_PROOF",
+    "rationale": "Target table-specific death nationality/residence definition and original official finalized methodology file stored verification are not independently attached; sibling-series and survey general definition provide strong but non-identical evidence. Do not promote I based solely on analogous table.",
+    "not_interchangeable_with": "ICD-coded COVID underlying cause or all-nationality COVID-related mortality; monthly risk rate cannot use Oct-1 population as observed month exposure."
+  },
+  "qa": {
+    "existing_formal_109_source_pass": 92,
+    "existing_formal_109_source_hold": 17,
+    "new_formal_source_pass": 0,
+    "C": "PARTIAL_ACQUISITION",
+    "I": "HOLD_FOR_NAMED_USE_RATE",
+    "I_narrow_descriptive_side_by_side": "EXISTING_LIMITED_PASS_UNCHANGED",
+    "A": "NOT_AUTHORIZED"
+  },
+  "blocking": [
+    "Official 2020 finalized methodology PDF is inspectable publicly but raw original archive and SHA cannot be authenticated from JPSRE; Issue63 open.",
+    "Specific mortality table #8 original header has law/ICD classification caveat but no standalone nationality or region address definition note; relying on general survey and sibling table is not target-note proof.",
+    "National 2020 COVID 'underlying cause' count 3466 numerically equals law-defined table, but no same-code or per-prefecture ICD equivalence check.",
+    "Do not assume official statistical cause-specific rates for In603 or compute research analytical estimands without explicit A authorization."
+  ],
+  "full_original_refetch_count": 0,
+  "tooling_changes": "NONE"
+}

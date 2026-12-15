@@ -1,0 +1,99 @@
+{
+  "auditId": "RESEARCH_C07_9_PASS_READINESS_AND_JPSRE_RECOVERY_20261214",
+  "recordedAtJST": "2026-12-14T16:14:32.215+09:00",
+  "branch": "research/acquisition-qa-r142",
+  "researchId": "C07-9",
+  "currentFormalQA": "HOLD",
+  "targetRequested": "PASS on next turn",
+  "adoptionDecision": "NOT_READY",
+  "basis": {
+    "officialQa": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+    "originalSourceCrosscheck": "data/audits/CODEX_PRIORITY5_C07_9_SOURCE_COMPARISON.json",
+    "sportPrefecture": "data/audits/C07_9_SPORT_PREFECTURE_JPSRE_AUDIT_20261208.json",
+    "barriers": "data/audits/C07_9_ACCESS_BARRIERS_IMAGE_AUDIT_20261208.json",
+    "newJpsreHobbyOriginal": "data/audits/RESEARCH_JPSRE_V20_HOLD89_CATALOG_ACQUISITION_BATCH5_20261214_1610.json"
+  },
+  "passedBoundedEvidence": [
+    {
+      "subset": "2021 Q16/Q30, 2022 Q29 sports barriers PDF crosscheck",
+      "records": 40,
+      "independentMatches": 40,
+      "scope": "separate survey populations and question definitions"
+    },
+    {
+      "subset": "2016 and 2021 prefecture/sex sports activity",
+      "observedNumeric": 288,
+      "matchedPairs": 144,
+      "scope": "participation not opportunity availability"
+    },
+    {
+      "subset": "2021 national hobby/entertainment source original",
+      "sha256": "5f92bb3c80ba7731f65d888cf13c24099ce41830aee3564ad137e377a6b34e24",
+      "bytes": 35734,
+      "readbackVerified": true,
+      "scope": "participation rate not independently restricted opportunity"
+    }
+  ],
+  "missingConditions": [
+    {
+      "id": 1,
+      "reason": "Full requested source identities/scope integration with the official register not resolved."
+    },
+    {
+      "id": 2,
+      "reason": "2019–2024 culture opportunity and obstruction source coverage and area/sex/age samples not matched to entire requested scope; sports 2016/2021 and barriers 2020/2021 surveys are separate samples."
+    },
+    {
+      "id": 3,
+      "reason": "Granularity, denominators and question comparability across culture and sports studies not validated; participation is not directly observed availability."
+    },
+    {
+      "id": 4,
+      "reason": "Official provenance is verified only for existing source subsets; full required scope not."
+    },
+    {
+      "id": 5,
+      "reason": "Acquisition dates are verified only for existing source subsets; full required scope not."
+    },
+    {
+      "id": 6,
+      "reason": "Github stored evidence is linked for existing source subsets; missing scope remains."
+    },
+    {
+      "id": 7,
+      "reason": "GitHub byte readback and bounded comparisons are verified only for existing source subsets; unacquired or unresolved scope not."
+    }
+  ],
+  "storageRepair": {
+    "recoveryId": "1da1f198ff48c8636b3b726f8d08cf5fcd4bce46717c1b3077067da18f183cbf",
+    "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032262796&fileKind=0",
+    "originalSha256": "f59ea425210877bb7dccf3173863cd00721847ceaa16a51d8eeeb114e3074e80",
+    "provenanceSha256": "c6f5f899a64c82d6f63ab4d2459c653c5dc9947c6a772b4389f414e607f82185",
+    "receivedBytesPreviously": 29495,
+    "repairCallCount": 1,
+    "repairAtJST": "2026-12-14T16:14:06.375+09:00",
+    "repairStatus": "ORIGINAL_MISSING",
+    "networkAttempted": false,
+    "requestBytesInRepair": 0,
+    "revision": 1,
+    "updatedAtJST": "2026-12-14T16:14:04.564+09:00",
+    "originalSaved": null,
+    "indexState": "PENDING",
+    "sourceRefetchPerformed": false,
+    "conclusion": "Original bytes missing according to owner repair; do not report saved. A new source acquisition would be required for this file, but still not sufficient to close C07-9 full-scope QA."
+  },
+  "nextPassGates": [
+    "Determine exact original datasets/survey questions needed for 2019–2024 culture participation-opportunity and access barriers, with year by year area/sex/age scope.",
+    "Acquire any genuinely missing official originals, retain publisher period and formal definitions and check source format/bytes/SHA and remote readback.",
+    "Produce explicit original-by-original coverage-to-required-scope matrix, retaining distinct sport and culture survey denominators and not inferring opportunity from attendance.",
+    "Reassess all seven item QA conditions and only then update the formal adoption register and reread it."
+  ],
+  "scopeChangeAuthorized": false,
+  "AIAnalysisUsed": false,
+  "officialOriginalDownloadsThisTurn": 0,
+  "formalQaPromotions": 0,
+  "globalQACounts": {
+    "PASS": 20,
+    "HOLD": 89
+  }
+}

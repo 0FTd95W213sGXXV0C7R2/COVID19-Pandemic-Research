@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "item_id": "X01-19",
+  "recorded_at_jst": "2026-12-14T23:48+09:00",
+  "time_basis": "JST approximate minute of this investigation; source tool verification was rerun this turn",
+  "purpose": "Narrow technical integration QA: use Japan/USA/CHN/WLD real calendar-year GDP annual growth for side-by-side descriptive macroeconomic background only; not modelling, causal covariate controls, or fiscal-year harmonization.",
+  "scope": {
+    "year_start": 2017,
+    "year_end": 2024,
+    "years": 8,
+    "regions": [
+      "JPN",
+      "USA",
+      "CHN",
+      "WLD"
+    ],
+    "series": "real GDP growth annual percent",
+    "expected_observations": 32,
+    "observed_observations": 32,
+    "missing": 0,
+    "duplicate": 0,
+    "one_calendar_year_per_label": true,
+    "period": "Jan 1–Dec 31 each year",
+    "units": "annual %",
+    "japan_printed_precision": "one decimal",
+    "wdi_decimal_precision": "as-published unrounded API numeric",
+    "source_versions": {
+      "JPN": "Cabinet Office GDP 2026Q3 2nd preliminary 2026-12-08",
+      "USA_CHN_WLD": "World Bank WDI source 2 updated 2026-11-11"
+    },
+    "verified_sources": [
+      {
+        "path": "data/audits/CHATGPT_X01_19_JAPAN_CY_REAL_GDP_8_ORIGINAL_QA_20261214.json",
+        "sha256": "f51b802f6ac0624582364b1e45c1553e83ca19e050a48437e6432e74e52701c7",
+        "verification": "JPSRE owner original/provenance readback verified again this turn; R31-38 C2 extracted 8 source values"
+      },
+      {
+        "path": "data/raw/research/dot-wdi-20261214/X01-19-WDI-GDP-2017-2024.json",
+        "sha256": "2924c4fe5d94428230010ab7598b840ed44e489e22aaadb95b6195aba05d2663",
+        "verification": "Dot previous byte-exact original SHA readback and GitHub blob verification; API header total 24 pages 1"
+      }
+    ]
+  },
+  "checks": {
+    "year_key_uniqueness": "PASS",
+    "calendar_period_match": "PASS",
+    "frequency_match": "PASS_ANNUAL",
+    "units_match": "PASS_PERCENT",
+    "concept_match": "PASS_FOR_HIGH_LEVEL_REAL_GDP_GROWTH_DESCRIPTIVE_COMPARISON_ONLY",
+    "regional_definition": "Japan national vs USA/CHN national vs WLD composite weighted aggregate; do not treat world as a fourth independent country",
+    "source_authentication": "PASS_PREVIOUS_BOUNDED_S_QA",
+    "numeric_source_completeness": "PASS_8_PLUS_24",
+    "publication_vintage_match": "NO_DIFFERENT_OFFICIAL_RELEASE_DATES",
+    "exact_indicator_method_equivalence": "NOT_PROVEN",
+    "lag_structure": "NOT_EVALUATED",
+    "statistical_analysis": "NOT_PERFORMED"
+  },
+  "decision": {
+    "I_named_use": "PASS_BOUNDED_DESCRIPTIVE_CALENDAR_YEAR_REAL_GDP_GROWTH",
+    "label": "DESCRIPTIVE_CONTEXT_ONLY",
+    "I_item_global": "NOT_ASSESSED_FOR_INFERENTIAL_OR_CAUSAL_JOIN",
+    "S": "PASS_BOUNDED_DOMESTIC_AND_FOREIGN_SOURCES",
+    "C": "PARTIAL_ACQUISITION",
+    "A": "NOT_AUTHORIZED",
+    "source_pass_item_delta": 0,
+    "approved_actions": "Keep raw evidence; if user later requests a descriptive comparison this combination can serve as context with source/vintage/precision labels",
+    "prohibited_actions": [
+      "causal inference or formal confounder adjustment",
+      "claim synchronized national accounts revisions",
+      "join Japanese fiscal-year GDP to WDI calendar-year GDP by year label",
+      "substitute WLD CPI median for spending-weighted global CPI",
+      "treat WLD composite GDP as independent national observation",
+      "start research analysis without explicit authorization"
+    ]
+  },
+  "limitations": [
+    "The general X01-19 study scope has no final defined time, geography, named analytical outcome, or explanatory-variable set. This is a narrowly specified descriptive comparison context, not a pass for all future joins.",
+    "Source definitions and national accounts methods differ, particularly WLD aggregation, and release vintages differ; numeric equality or cross-country harmonized accounting methodologies are not asserted.",
+    "No inferential computations, weights, GDP estimates, or statistical models were executed."
+  ],
+  "next_action": "Assess whether the research requires extra countries or more time periods, and define specific outcome/confounder/frequency before any named causal integration. Do not acquire already verified originals again."
+}

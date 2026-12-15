@@ -1,0 +1,86 @@
+{
+  "id": "CHATGPT_H05_6_QAV2_SOURCE_PASS_ADOPTION_20261214",
+  "recorded_at_jst": "2026-12-14T21:28:33.590+09:00",
+  "item_id": "H05-6",
+  "scope": "Japan nationwide, FY2020–2025 measles and rubella phase 1/2 uptake, 24 published percentage coordinates; excludes prefectural point estimates, other vaccines, pre-2020",
+  "standard": "management/QA_STANDARD_20261214.md#8-リスク比例型qaへの最終改訂ユーザー承認",
+  "inputs": {
+    "prior_24_cell_audit": "data/audits/CHATGPT_H05_6_MR_24_DIRECT_PDF_CSV_20261214.json",
+    "prior_audit_blob_sha": "28855752a2fdaa04b680d297f270f174ccab3a9d",
+    "processed_csv": "data/processed/H05_6_MR_COVERAGE_2020_2025_20261207.csv",
+    "processed_csv_blob_sha": "418f4ef30cbf1e654d6495eaf5736975b25f4f60",
+    "old_pdf": {
+      "url": "https://www.mhlw.go.jp/bunya/kenkou/kekkaku-kansenshou21/dl/250929-01.pdf",
+      "original_sha256": "12e4baa1f22af57c4dd1df54d0b5ccb897f57b7dcfe9b19540d91aed471b1933",
+      "provenance_sha256": "2faaa9eba74e220f19588ac481a899b871100c96f544bea8505cfe486f4ffa8a",
+      "bytes": 397205,
+      "acquired_at_jst": "2026-12-08T16:57:38.672+09:00",
+      "last_modified": "2025-09-29",
+      "pages": 2
+    },
+    "new_pdf": {
+      "url": "https://www.mhlw.go.jp/bunya/kenkou/kekkaku-kansenshou21/dl/261007-01.pdf",
+      "original_sha256": "cb28c36f35d69a909f4c45c8cbd57395a5fa0de3f76c850d2f7e9cf9db0e3867",
+      "provenance_sha256": "bbfe5d363d6ebc3f072452d7f3076c89f9a59c0cfe30f79a7043b48821d0156d",
+      "bytes": 487494,
+      "acquired_at_jst": "2026-12-07T23:39:41.596+09:00",
+      "last_modified": "2026-10-21",
+      "pages": 2
+    }
+  },
+  "independent_review": {
+    "direct_publisher_pdf_pages": [
+      "https://www.mhlw.go.jp/bunya/kenkou/kekkaku-kansenshou21/dl/250929-01.pdf#page=1",
+      "https://www.mhlw.go.jp/bunya/kenkou/kekkaku-kansenshou21/dl/250929-01.pdf#page=2",
+      "https://www.mhlw.go.jp/bunya/kenkou/kekkaku-kansenshou21/dl/261007-01.pdf#page=1",
+      "https://www.mhlw.go.jp/bunya/kenkou/kekkaku-kansenshou21/dl/261007-01.pdf#page=2"
+    ],
+    "first_party_pdf_visual_and_text_review": true,
+    "all_24_existing_coordinates_checked": true,
+    "source_validation_rows": 24,
+    "matches": 24,
+    "mismatches": [],
+    "unique_coordinate_count": 24,
+    "all_expected_coordinates_present": true,
+    "overlap_2021_2024_16_cells_identical": true,
+    "source_pdf_definition": "measles=(MR combined+measles single-antigen vaccine recipients)/eligible recipients x100; rubella analogous with rubella single antigen; nationwide official published decimal percentages",
+    "vintage_caveat": "New 2025 document explicitly includes special-measures vaccination recipients; footnote under rubella repeats measles wording. Retain literal source text, do not infer equivalent historical numerator definitions or silently correct footnote. Earlier PDF (2020-2024) retained for those dates."
+  },
+  "jpsre_v20_verified": [
+    {
+      "source": "old",
+      "result": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+      "original_sha256": "12e4baa1f22af57c4dd1df54d0b5ccb897f57b7dcfe9b19540d91aed471b1933",
+      "provenance_sha256": "2faaa9eba74e220f19588ac481a899b871100c96f544bea8505cfe486f4ffa8a",
+      "statistical_semantics_verified_by_tool": false,
+      "source_independently_authenticated_by_tool": false
+    },
+    {
+      "source": "new",
+      "result": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+      "original_sha256": "cb28c36f35d69a909f4c45c8cbd57395a5fa0de3f76c850d2f7e9cf9db0e3867",
+      "provenance_sha256": "bbfe5d363d6ebc3f072452d7f3076c89f9a59c0cfe30f79a7043b48821d0156d",
+      "statistical_semantics_verified_by_tool": false,
+      "source_independently_authenticated_by_tool": false
+    }
+  ],
+  "decision": {
+    "source": "PASS",
+    "source_pass_scope": "only FY2020–2025 national 24 rates from named publisher PDF editions and their existing GitHub CSV",
+    "coverage": "PARTIAL_ACQUISITION",
+    "coverage_remaining": "Other childhood routine vaccines, municipality/prefecture quantitative rates, broader study-requested vaccination metrics; source visual choropleth color classes cannot be converted to exact local rates. 2025 FY national MR percentages included; no longer count 2025 FY national as missing.",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "legacy_item_qa": "HOLD",
+    "formal_adoption": "NOT_ADOPTED",
+    "analysis_permission": false
+  },
+  "new_official_downloads_via_jpsre": 0,
+  "new_statistical_analysis": 0,
+  "new_data_original_overwrites": 0,
+  "limitations": [
+    "JPSRE original/provenance verification is not a separate confirmation of PDF publisher website authenticity; independent PDF review is provided by direct official site reading.",
+    "Original HTTP bytes from the website were not re-hashed against the archived bytes in this turn; provenance at archival time, stored SHA readback, and independent published table text support the source-scoped decision.",
+    "National percentages must not be treated as local percentages or used to claim vaccination response caused by COVID-19."
+  ]
+}

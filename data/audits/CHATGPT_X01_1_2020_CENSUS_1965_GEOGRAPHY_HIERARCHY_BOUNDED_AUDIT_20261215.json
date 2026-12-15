@@ -1,0 +1,78 @@
+{
+  "id": "CHATGPT_X01_1_2020_CENSUS_1965_GEOGRAPHY_HIERARCHY_BOUNDED_AUDIT_20261215",
+  "recorded_at_jst": "2026-12-15T08:10:55.858+09:00",
+  "branch": "research/acquisition-qa-r142",
+  "item": "X01-1",
+  "qa_standard": "management/QA_STANDARD_20261214.md section 8",
+  "comparison_type": "e-Stat public API metadata to separate e-Stat public API metadata, not independent JIS code authority, no original HTTP byte archive",
+  "sources": [
+    {
+      "statsDataId": "0003433219",
+      "url": "https://www.e-stat.go.jp/dbview?sid=0003433219",
+      "operation": "getMetaInfo",
+      "retrieved_at_jst": "2026-12-15T08:10:33.487+09:00",
+      "api_wrapper_sha256": "da78a0d924c2ddab8580f48921ecf31d7300465256c57a78b735aeb7eda6b516",
+      "raw_http_bytes_verified": false
+    },
+    {
+      "statsDataId": "0003448299",
+      "url": "https://www.e-stat.go.jp/dbview?sid=0003448299",
+      "operation": "getMetaInfo",
+      "retrieved_at_jst": "2026-12-15T08:10:55.534+09:00",
+      "api_wrapper_sha256": "9726f5b230242d79cd85df4e7d0430bf82ff24b0f7b49e7ce31002cdbbab131a",
+      "raw_http_bytes_verified": false
+    }
+  ],
+  "source_table_1_label": "2020 census preliminary release; national/prefecture/municipality population table, different released population figures from later census",
+  "source_table_2_label": "2020 time-series 3-age-category municipality population table; does not include national area",
+  "output_crosswalk": "data/provisional/X01_1_2020_CENSUS_TWO_API_1965_AREA_CODE_HIERARCHY_CROSSWALK_20261215.jsonl",
+  "structural_results": {
+    "source_1_area_codes": 1965,
+    "source_2_area_codes": 1964,
+    "source_1_unique_codes": 1965,
+    "source_2_unique_codes": 1964,
+    "shared_codes": 1964,
+    "shared_name_level_parent_exact_matches": 1964,
+    "shared_mismatches": 0,
+    "source_1_only_codes": [
+      "00000"
+    ],
+    "source_2_only_codes": [],
+    "source_1_area_levels": {
+      "1_national": 1,
+      "2_prefecture": 47,
+      "4_city_including_designated_city": 816,
+      "5_designated_city_ward": 175,
+      "6_town_village": 926
+    },
+    "municipal_like_codes_including_ward_and_designated_city_aggregate": 1917,
+    "distinct_designated_city_parents": 20,
+    "invalid_five_digit_numeric_code_count": 0,
+    "unresolved_parent_code_count": 0,
+    "prefecture_pattern_invalid_count": 0
+  },
+  "verification_scope": "2020 e-Stat census table metadata axis only; code/name/level/parent exact equality across two differently scoped official API tables",
+  "limitations": [
+    "Two tables share the same official e-Stat publisher: cross-table agreement is not JIS X 0402 independent standard certification.",
+    "No independent municipal JIS standard lookup, ordinance boundary effective date, or historic merger mapping.",
+    "Preliminary 2020 census population and later census series have different published numeric values; no numeric population agreement claimed.",
+    "1965 area classifications contain hierarchical overlap (designated cities and their wards), not 1965 disjoint local government units.",
+    "API metadata wrapper sha256 is not the raw upstream official HTTP byte sha256 or GitHub original-byte archive.",
+    "No census data page complete acquisition or full municipal population-cell independent verification.",
+    "No join to external COVID or Figshare records, no model analysis."
+  ],
+  "qa_decision": {
+    "source": "PASS_UNCHANGED_FOR_EXISTING_48_REGION_SCOPE",
+    "metadata_structural_check": "PASS_FOR_1964_SHARED_CODES",
+    "source_pass_total": 92,
+    "source_hold_total": 17,
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "legacy": "HOLD",
+    "additional_item_s_pass_increment": 0
+  },
+  "original_48_scope_audit": "data/audits/CHATGPT_X01_1_2020_48_GEOCODE_API_CROSSSOURCE_BOUNDED_S_PASS_20261215.json",
+  "new_official_download_count": 0,
+  "new_original_byte_archive_count": 0
+}

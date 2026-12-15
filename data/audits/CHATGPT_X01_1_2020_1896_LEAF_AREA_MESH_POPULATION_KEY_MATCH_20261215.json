@@ -1,0 +1,61 @@
+{
+  "id": "CHATGPT_X01_1_2020_1896_LEAF_AREA_MESH_POPULATION_KEY_MATCH_20261215",
+  "recorded_at_jst": "2026-12-15T08:40:17.837+09:00",
+  "item": "X01-1",
+  "method": "Full 2020 census populated leaf-code / independently archived 2020 mesh municipal-code set exact comparison; excludes overlapping prefecture, designated city and Tokyo special-ward aggregates; no fresh download.",
+  "sources": {
+    "census_api": "https://www.e-stat.go.jp/dbview?sid=0003448299",
+    "census_api_jpsre_job_id": "0b0f2503329239dbc09d4f3123fa860a64ba14ce81cad373fb9ade0ac0a211db",
+    "census_population_candidate": "data/provisional/X01_1_2020_CENSUS_1964_MUNICIPAL_POPULATION_API_CANDIDATE_20261215.jsonl",
+    "mesh_original_archive": "data/raw/research/x01_1_2020_mesh/mesh_2020_47pref_originals.zip",
+    "mesh_original_archive_sha256": "b1ad21155725a700dadc3c9177fd59dfdec12622fbf403a14db7669b39d4febc",
+    "mesh_crosswalk": "data/provisional/X01_1_2020_MESH_INDEPENDENT_CODE_CROSSWALK_20261215.jsonl"
+  },
+  "results": {
+    "source_population_rows": 1964,
+    "mesh_matched_codes": 1896,
+    "leaf_rows": 1896,
+    "leaf_codes_missing_mesh": [],
+    "mesh_codes_missing_leaf": [],
+    "exact_name_matches": 1895,
+    "name_exceptions": [
+      {
+        "code": "39405",
+        "census": "檮原町",
+        "mesh": "梼原町"
+      }
+    ],
+    "leaf_population_numeric": 1895,
+    "leaf_population_literal_exceptions": [
+      {
+        "code": "07546",
+        "raw": "-"
+      }
+    ],
+    "excluded_population_codes": 68,
+    "excluded_prefectures": 47,
+    "excluded_designated_city_and_special_ward_aggregates": 21,
+    "leaf_levels": {
+      "4": 795,
+      "5": 175,
+      "6": 926
+    }
+  },
+  "candidate_path": "data/provisional/X01_1_2020_1896_LEAF_AREAS_POPULATION_MESH_JOIN_CANDIDATE_20261215.jsonl",
+  "interpretation": [
+    "Exactly 1896 hierarchy-leaf source areas match mesh code set; 20 designated cities and Tokyo special wards aggregate are NOT counted as separate leaf areas.",
+    "A leaf can be a designated city administrative ward; 1896 is NOT a count of independent municipalities or governments.",
+    "Code 39405 literal name 檮原町/梼原町 preserved; no automatic name normalization.",
+    "Code 07546 双葉町 raw population '-' preserved; numeric population is unknown without source note interpretation.",
+    "Both sources issued by Statistics Bureau, not JIS X 0402 original. This is structural cross-source key agreement, not an independent population-cell QA.",
+    "No COVID case/policy regional integration yet, so I remains NOT_ASSESSED."
+  ],
+  "qa": {
+    "S_PASS_total_before": 92,
+    "S_PASS_total_after": 92,
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "legacy": "HOLD"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "recorded_at_jst": "2026-12-08T23:05:03.198+09:00",
+  "input_head": "acaaac7f7dc8ebba03f6569827bc4c01740c299b",
+  "manifest_blob": "9fa807bd45e5c10b4cb5fc9640da2d9014162720",
+  "verified_scope": "All 19 normalized JSONL partitions against three R200 stored official e-Stat getMetaInfo files, 38 tables",
+  "totals": {
+    "rows": 34088,
+    "classification_name_checks": 186743,
+    "mismatches": 0,
+    "parts": 19,
+    "metadata_tables": 38,
+    "missing_unit_original_value": 423
+  },
+  "proofs": [
+    {
+      "path": "data/audits/R205_LABEL_CHECK_PART1.json",
+      "sha": "d79f443468bbc3f16c853af040b478441d866a33",
+      "rows": 13672,
+      "axis_checks": 64456,
+      "mismatches": 0
+    },
+    {
+      "path": "data/audits/R205_LABEL_CHECK_PART2_CORRECTED.json",
+      "sha": "2cf53f44db5370cc3c44a7722e76be7a507f280c",
+      "rows": 9196,
+      "axis_checks": 38335,
+      "mismatches": 0
+    },
+    {
+      "path": "data/audits/R205_LABEL_CHECK_PART3.json",
+      "sha": "85cd198dc5e506ab2572a89132d9f55bb99af3c4",
+      "rows": 11220,
+      "axis_checks": 83952,
+      "mismatches": 0
+    }
+  ],
+  "false_positive_correction": {
+    "superseded": "data/audits/R205_LABEL_CHECK_PART2.json",
+    "revised": "data/audits/R205_LABEL_CHECK_PART2_CORRECTED.json",
+    "apparent_unit_flags": 423,
+    "root_cause": "null !== undefined",
+    "resolution": "Absence of @unit in raw codes and normalized null are equivalent; all 423 flags rechecked and eliminated."
+  },
+  "limitations": [
+    "Saved metadata correspondence, not independent official retrieval",
+    "Item IDs were not semantically mapped to source statistical concepts",
+    "Missing official tab unit may be legitimate; not every result establishes units for scientific comparability",
+    "This does not change QA or formal adoption"
+  ]
+}

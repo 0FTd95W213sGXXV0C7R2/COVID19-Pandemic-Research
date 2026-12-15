@@ -1,0 +1,549 @@
+{
+  "id": "R268",
+  "recorded_at_jst": "2026-12-11T13:09:31.564+09:00",
+  "actor": "research_chat",
+  "starting_branch_head": "c02538312014900440d8b5f681ffe82a81317b14",
+  "scope": "R267 remaining 25 items, each with documented source-definition, mismatch exclusion, and unresolved acceptance conditions",
+  "source_blobs": {
+    "r267_result_blob": "07cce8c7c45f50908a3bea5fb8a8e301cae99cf0",
+    "r265_matrix_blob": "8ede873aca1a124ffde6db667370760f2dfe0c98",
+    "master_register_blob": "beef115e251bb9cf6d423b22ef8213cd1ffdfa85"
+  },
+  "method": "Review previous GitHub primary-source audits and R267 item baseline; query JPSRE v20 official e-Stat metadata and bounded 2024-01 single cells for food-service sales and working-household survey income. Avoid new original re-download and new statistical analyses.",
+  "jpsre": {
+    "version": "v20",
+    "checkedAtJST": "2026-12-11T13:07:02.430+09:00",
+    "service_quality_state": "HOLD",
+    "new_acquisition_jobs": 0,
+    "metadata": [
+      {
+        "statsDataId": "0004012600",
+        "title": "サービス産業動向調査 産業中分類別売上高（月次）",
+        "sha256": "764cd6945a989c02c67f14752dac1ed2cc9b198f3a412320dd48fdec1ab9f371",
+        "retrievedAtJST": "2026-12-11T13:08:37.560+09:00",
+        "source": "https://www.e-stat.go.jp/dbview?sid=0004012600"
+      },
+      {
+        "statsDataId": "0002070004",
+        "title": "家計調査 用途分類 年間収入五分位階級別",
+        "sha256": "e95d477871cffee636f1eeabc04934a8e895d6b97a9d42704f916c8b1148d1f2",
+        "retrievedAtJST": "2026-12-11T13:08:39.024+09:00",
+        "source": "https://www.e-stat.go.jp/dbview?sid=0002070004"
+      },
+      {
+        "statsDataId": "0002137112",
+        "title": "国民生活基礎調査 年次推移 平均所得金額－平均世帯人員－平均有業人員",
+        "sha256": "f46d0570693fcb23add227dcb3c71a831598920f491c68d56e83c6f2b06857e1",
+        "retrievedAtJST": "2026-12-11T13:09:47.933+09:00",
+        "source": "https://www.e-stat.go.jp/dbview?sid=0002137112",
+        "axes": "cat01=income year, cat02=average household income (001, 万円), time=survey year 2024 (17)"
+      }
+    ],
+    "bounded_pilot_cells": [
+      {
+        "id": "C04-9",
+        "statsDataId": "0004012600",
+        "cat01": "06020",
+        "label": "76飲食店",
+        "area": "00000",
+        "time": "2024000101",
+        "value": "1667977",
+        "unit": "百万円",
+        "page_rows": 1,
+        "page_complete": true,
+        "apiResponseSha256": "7a1c1907bb62903780eb00792615b5dfc1cdc56613e7ef062b85328a5d907baa",
+        "retrievedAtJST": "2026-12-11T13:08:52.775+09:00",
+        "limitations": "2024 January national monthly sales of this defined industry; does not certify 2017-2024 continuity or registered research adoption."
+      },
+      {
+        "id": "C05-4",
+        "statsDataId": "0002070004",
+        "cat01": "019",
+        "cat02": "04",
+        "cat03": "00",
+        "area": "00000",
+        "time": "2024000101",
+        "value": "497383",
+        "unit": "円",
+        "page_rows": 1,
+        "page_complete": true,
+        "apiResponseSha256": "ff9db15f4c9836fc53862319d94f67dc37690b18ae2da7e4c27a5c39a7958b07",
+        "retrievedAtJST": "2026-12-11T13:08:55.271+09:00",
+        "limitations": "Monthly actual income among 2+-person working households, not income of all national households and not annual income.",
+        "limits": "WRONG-DOMAIN-FOR-CANONICAL-C05-4: e-Stat 0002070004 is 家計調査 working household monthly actual income 2024-01, NOT 国民生活基礎調査 annual household mean income (0002137112). Retain this comparison only as a non-interchangeability witness."
+      }
+    ],
+    "full_original_sha_recheck": false,
+    "c05_original_series_reacquisition": false,
+    "corrected_at_jst": "2026-12-11T13:10:01.567+09:00"
+  },
+  "summary": {
+    "r265_not_individually_certified": 53,
+    "r266_reviewed": 11,
+    "r267_reviewed": 17,
+    "r268_reviewed": 25,
+    "not_yet_source_definition_screened": 0,
+    "certified_total_population_denominator": 0,
+    "full_qa_pass_upgrades": 0,
+    "formal_adoption": 0,
+    "new_derived_rates": 0
+  },
+  "records": [
+    {
+      "id": "P03-6",
+      "variable": "医療逼迫軽減効果",
+      "register_row": 16,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "STUDY_ENDPOINT_SPECIFIC",
+      "observational_definition": "Medical capacity stress or burden endpoint, not number of residents",
+      "denominator_exclusion_rule": "Published model of strain or hospital occupancy (if actually observed), time window, catchment and comparator; do not equate hospital occupancy with bed supply.",
+      "source_evidence": [
+        "docs/P03_PRIMARY_STUDY_EVIDENCE_REGISTER_20261201.md",
+        "docs/G01_X01_20261205_POLICY_FISCAL_EQUITY_CROSS_DOMAIN_SOURCE_GATE.md"
+      ],
+      "next_acceptance_requirement": "Locate a primary publication with a directly measured health-system-pressure endpoint, its exact effect unit, uncertainty and eligible facilities; current registry remains partial.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "P03-12",
+      "variable": "政策別の効果量及び信頼区間",
+      "register_row": 17,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "EFFECT_ESTIMATE_SCALE",
+      "observational_definition": "Published study effect estimates and CI are estimates, not population fractions by default",
+      "denominator_exclusion_rule": "Different scales (relative %, percentage points, RR, absolute count) and CI constructions must remain attributed to original estimand.",
+      "source_evidence": [
+        "docs/P03_PRIMARY_STUDY_EVIDENCE_REGISTER_20261201.md",
+        "docs/P03_SCHOOL_CLOSURE_PRIMARY_EVIDENCE_20261204.md"
+      ],
+      "next_acceptance_requirement": "Extract original effect estimator, sample, reference comparison, CI type and unit for each study; never convert 97% ratios to 97% reduction.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "P03-13",
+      "variable": "政策効果を推定した先行研究のモデル及び仮定",
+      "register_row": 18,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "STUDY_MODEL_METADATA",
+      "observational_definition": "Assumptions/design metadata, no standalone population denominator",
+      "denominator_exclusion_rule": "Counterfactual, parallel trends, confounders, model population, intervention timing and transportability are study-specific.",
+      "source_evidence": [
+        "docs/P03_PRIMARY_STUDY_EVIDENCE_REGISTER_20261201.md",
+        "docs/G01_X01_20261205_POLICY_FISCAL_EQUITY_CROSS_DOMAIN_SOURCE_GATE.md"
+      ],
+      "next_acceptance_requirement": "Confirm design, assumption tests, adjustments, data vintage and model weaknesses from each primary text; no numeric rate generated.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "B02-6",
+      "variable": "インフォームド・コンセントへの影響",
+      "register_row": 62,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "ETHICS_PROCESS_OR_SURVEY_FRAME",
+      "observational_definition": "Consent process documentation or sampled respondents, not all residents",
+      "denominator_exclusion_rule": "Patient consent experience, facility protocol and measured opinions are different evidentiary domains.",
+      "source_evidence": [
+        "docs/B01_B03_20261205_MEDICAL_ETHICS_EVIDENCE_AND_DENOMINATOR_AUDIT.md",
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "next_acceptance_requirement": "Identify actual study of consent, patients and survey respondents, disclosure and valid-response denominator; normative statement is not implementation rate.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "B02-11",
+      "variable": "隔離等による権利制限",
+      "register_row": 63,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "LEGAL_POLICY_EVENT",
+      "observational_definition": "Applicable isolation order/legal right restriction and population covered by statute",
+      "denominator_exclusion_rule": "Legal authority, period, eligible subjects and enforcement evidence must be checked separately.",
+      "source_evidence": [
+        "docs/G01_X01_20261205_POLICY_FISCAL_EQUITY_CROSS_DOMAIN_SOURCE_GATE.md",
+        "docs/B01_B03_20261205_MEDICAL_ETHICS_EVIDENCE_AND_DENOMINATOR_AUDIT.md",
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "next_acceptance_requirement": "Retrieve historic applicable law/notice, case eligibility and actual enforcement; do not infer confined-person count from policy period or total residents.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "B02-12",
+      "variable": "人権保障のための例外措置",
+      "register_row": 64,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "LEGAL_EXCEPTION_DOCUMENT",
+      "observational_definition": "Human-rights exceptions and permitted circumstances in normative policy text",
+      "denominator_exclusion_rule": "The denominator is not population unless a particular survey or implementation count is defined.",
+      "source_evidence": [
+        "docs/B01_B03_20261205_MEDICAL_ETHICS_EVIDENCE_AND_DENOMINATOR_AUDIT.md",
+        "docs/G01_X01_20261205_POLICY_FISCAL_EQUITY_CROSS_DOMAIN_SOURCE_GATE.md",
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "next_acceptance_requirement": "Link contemporaneous exception provisions to operative dates and jurisdictions, then distinguish documented rule and actual implementation.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "B03-1",
+      "variable": "トリアージ指針",
+      "register_row": 65,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "NORMATIVE_GUIDELINE_NOT_IMPLEMENTATION_RATE",
+      "observational_definition": "Triage recommendations rather than real allocations",
+      "denominator_exclusion_rule": "Mori/Norisue samples relate to 27 responding centres or clinicians, not all national ICUs; proposal not binding national practice.",
+      "source_evidence": [
+        "docs/B01_B03_20261205_MEDICAL_ETHICS_EVIDENCE_AND_DENOMINATOR_AUDIT.md"
+      ],
+      "next_acceptance_requirement": "Separate guideline provenance, recommendation and observed decisions. Resolve 3,191 vs 3,192 survey invitations and 1,520 vs table-frame estimates before using any survey rate.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "C01-7",
+      "variable": "学習損失に関する効果推定値",
+      "register_row": 69,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "EDUCATION_STUDY_EFFECT",
+      "observational_definition": "Learning-loss study effect in test scale/specific student cohort",
+      "denominator_exclusion_rule": "Test scores, achievement percentiles and estimated learning loss are not population rates; changed assessment formats affect comparison.",
+      "source_evidence": [
+        "docs/C01_C03_20261205_SOCIAL_IMPACT_EVIDENCE_REUSE_AUDIT.md",
+        "docs/H03_C01_PUBLIC_SOURCE_BOUNDS_20261201.md",
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "next_acceptance_requirement": "Acquire original effect estimate, grade, assessment, respondents, sampling/weights and baseline; no inference from school closures alone.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "C04-9",
+      "variable": "飲食店売上高",
+      "register_row": 82,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "BUSINESS_SALES_RAW_MONETARY",
+      "observational_definition": "Monthly national 76飲食店 turnover in million yen, not number of customers",
+      "denominator_exclusion_rule": "Survey business coverage and original rebenchmark adjustment required; nominal sales not per-capita resident rate.",
+      "source_evidence": [
+        "docs/C04_C07_20261205_SOCIAL_ECONOMIC_SOURCE_QA_AND_ETHICS_GATE.md",
+        "docs/C02_C04_C05_EXISTING_SOURCE_INVENTORY_20261201.md",
+        "https://www.e-stat.go.jp/dbview?sid=0004012600"
+      ],
+      "next_acceptance_requirement": "Reconcile 2017-2024 76飲食店 industry definition, 2022-12 adjustment boundary, whether cited series exactly matches item; then verify saved originals and revisions.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "C05-4",
+      "variable": "世帯所得",
+      "register_row": 83,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "HOUSEHOLD_SURVEY_SAMPLED_INCOME",
+      "observational_definition": "C05-4 canonical source (2024 survey edition) is 国民生活基礎調査 e-Stat 0002137112: average household income by INCOME year (cat01) and measure (cat02), unit 万円; separate survey-year time=17. It is NOT the narrow monthly worker-household 家計調査 pilot.",
+      "denominator_exclusion_rule": "2024 survey year is distinct from annual income reference year; 2020 income is in 2021 survey due to 2020 survey interruption. Disposable-income methodology changed from 2018 income. The monthly 家計調査 worker-household mean (2024-01) is non-equivalent and must NOT be joined/substituted for C05-4.",
+      "source_evidence": [
+        "management/PROBLEMS.md (2026-12-09 C05-4 Dot correction)",
+        "data/audits/DOT-AUD-20261209-09.json",
+        "https://www.e-stat.go.jp/dbview?sid=0002137112",
+        "docs/C04_C07_20261205_SOCIAL_ECONOMIC_SOURCE_QA_AND_ETHICS_GATE.md"
+      ],
+      "next_acceptance_requirement": "Retain 0002137112 income year cat01, cat02=001 one-household mean and 万円; verify target population, income-year/survey-year, 2018 disposable-income method change, and region/exclusion notes. Separate family-income survey from household expenditure survey and verify matched archived original before adoption.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "G01-4",
+      "variable": "政策決定の科学的根拠",
+      "register_row": 88,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "POLICY_DECISION_EVIDENCE",
+      "observational_definition": "Source documents for scientific rationale; no person denominator",
+      "denominator_exclusion_rule": "Compare published advisory evidence, decision date and scientific uncertainties without equating policy action to observed impact.",
+      "source_evidence": [
+        "docs/G01_X01_20261205_POLICY_FISCAL_EQUITY_CROSS_DOMAIN_SOURCE_GATE.md",
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "next_acceptance_requirement": "Link primary committee briefing version and decision document with dates, policy target and dissenting evidence.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "G01-5",
+      "variable": "政策発出基準",
+      "register_row": 89,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "POLICY_THRESHOLD_DOCUMENT",
+      "observational_definition": "Issuance criteria, document versions and threshold definitions",
+      "denominator_exclusion_rule": "Indicators include cases, beds, coverage and trends; multiple denominators cannot be replaced by total residents.",
+      "source_evidence": [
+        "docs/G01_X01_20261205_POLICY_FISCAL_EQUITY_CROSS_DOMAIN_SOURCE_GATE.md",
+        "management/PROBLEMS.md"
+      ],
+      "next_acceptance_requirement": "Reuse Dot G01-5 14 verified coordinates, then check remaining versions, application period, region and 2021 criteria footnotes.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "G01-6",
+      "variable": "政策解除基準",
+      "register_row": 90,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "POLICY_RELEASE_THRESHOLD_DOCUMENT",
+      "observational_definition": "Release criteria versus actual administrative lifting decision",
+      "denominator_exclusion_rule": "Decision index denominator may be hospital capacity or designated incidents, not general population.",
+      "source_evidence": [
+        "docs/G01_X01_20261205_POLICY_FISCAL_EQUITY_CROSS_DOMAIN_SOURCE_GATE.md",
+        "management/PROBLEMS.md"
+      ],
+      "next_acceptance_requirement": "Reuse Dot G01-6 version-separation audit (Jan/Sep/Nov) and identify further operative versions; do not conflate issuance and lifting thresholds.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "G01-8",
+      "variable": "政策の事後検証資料",
+      "register_row": 91,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "POST_HOC_POLICY_EVALUATION_DOCUMENT",
+      "observational_definition": "Audit/review reports and their outcome/sample, not direct population series",
+      "denominator_exclusion_rule": "Evaluation reports measure compliance/cost/outcomes with distinct scope.",
+      "source_evidence": [
+        "docs/G01_X01_20261205_POLICY_FISCAL_EQUITY_CROSS_DOMAIN_SOURCE_GATE.md",
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "next_acceptance_requirement": "Trace primary published evaluation version to indicator, policy, locality, implementation and stated limits.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "G01-15",
+      "variable": "政策の透明性",
+      "register_row": 92,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "POLICY_TRANSPARENCY_DOCUMENT",
+      "observational_definition": "Transparency of evidence/decision publication is a qualitative institutional characteristic",
+      "denominator_exclusion_rule": "No general-population denominator unless a published respondent survey is defined.",
+      "source_evidence": [
+        "docs/G01_X01_20261205_POLICY_FISCAL_EQUITY_CROSS_DOMAIN_SOURCE_GATE.md",
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "next_acceptance_requirement": "Operationalise availability/timeliness of minutes, budgets, reports, dissent and corrections without invented numerical index.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "P03-10",
+      "variable": "政策強度別の効果",
+      "register_row": 93,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "EFFECT_HETEROGENEITY_MODEL",
+      "observational_definition": "Effects stratified by policy intensity remain study-estimand specific",
+      "denominator_exclusion_rule": "OxCGRT 0-100 policy score is not resident count; modeled effects use separate denominators and confounder controls.",
+      "source_evidence": [
+        "docs/P03_PRIMARY_STUDY_EVIDENCE_REGISTER_20261201.md",
+        "docs/G01_X01_20261205_POLICY_FISCAL_EQUITY_CROSS_DOMAIN_SOURCE_GATE.md"
+      ],
+      "next_acceptance_requirement": "Source primary interaction/stratified estimates and their scales, time windows, CIs, model assumptions; no derived effects.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "G01-16",
+      "variable": "政策決定過程における倫理的検討",
+      "register_row": 94,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "NORMATIVE_DELIBERATION_RECORD",
+      "observational_definition": "Ethical deliberation and meeting minutes, not sample prevalence",
+      "denominator_exclusion_rule": "Presence/absence of a reasoned ethical review cannot be expressed as nationwide approval rate.",
+      "source_evidence": [
+        "docs/G01_X01_20261205_POLICY_FISCAL_EQUITY_CROSS_DOMAIN_SOURCE_GATE.md",
+        "docs/B01_B03_20261205_MEDICAL_ETHICS_EVIDENCE_AND_DENOMINATOR_AUDIT.md"
+      ],
+      "next_acceptance_requirement": "Find dated minutes, participants, concerns and documented response, distinguish ethical advice from adopted policy.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "B02-9",
+      "variable": "感染者及び関係者への差別",
+      "register_row": 97,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "DISCRIMINATION_SURVEY_FRAME",
+      "observational_definition": "Experiences reported by sampled infected persons, relatives or healthcare staff",
+      "denominator_exclusion_rule": "Self-report and sampled professions do not measure all infected or residents; numerator and responding denominator must be aligned.",
+      "source_evidence": [
+        "docs/B01_B03_20261205_MEDICAL_ETHICS_EVIDENCE_AND_DENOMINATOR_AUDIT.md",
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "next_acceptance_requirement": "Identify a matching original respondent cohort, item-specific valid n and nonresponse, exposure definition, geography and timing.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "H03-16",
+      "variable": "社会性及び発達への影響",
+      "register_row": 98,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "DEVELOPMENT_STUDY_COHORT",
+      "observational_definition": "Study-specific child social-development outcome and cohort",
+      "denominator_exclusion_rule": "School vision/health examinations do not operationalise social development; observational participant and measurement selection matter.",
+      "source_evidence": [
+        "docs/H03_C01_PUBLIC_SOURCE_BOUNDS_20261201.md",
+        "docs/C01_C03_20261205_SOCIAL_IMPACT_EVIDENCE_REUSE_AUDIT.md",
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "next_acceptance_requirement": "Obtain direct child social-development validated measure, cohort/age/sex coverage and comparison; no extrapolation from eyesight or school-closing counts.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "P03-9",
+      "variable": "政策解除後の効果持続期間",
+      "register_row": 99,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "POST_RELEASE_TIME_TO_EFFECT",
+      "observational_definition": "Duration of effect after policy lifting from model-defined follow-up windows",
+      "denominator_exclusion_rule": "Time-to-decay is duration, not population-normalized event count.",
+      "source_evidence": [
+        "docs/P03_PRIMARY_STUDY_EVIDENCE_REGISTER_20261201.md",
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "next_acceptance_requirement": "Extract policy lifting timestamp, delayed outcome series, study follow-up, comparator, uncertainty; no substitution with national annual population.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "NEW-SUPPLY-01",
+      "variable": "一般感染対策用品の需給バランス及び配分格差",
+      "register_row": 101,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "PPE_SUPPLY_ALLOCATION_FRAME",
+      "observational_definition": "Quantities of protective supplies, facilities or eligible workers needing allocation",
+      "denominator_exclusion_rule": "Inventory, demand, distribution and stockout rates require product-specific unit and denominator; household population inadequate for facilities.",
+      "source_evidence": [
+        "docs/B01_B03_20261205_MEDICAL_ETHICS_EVIDENCE_AND_DENOMINATOR_AUDIT.md",
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "next_acceptance_requirement": "Locate procurement/shipments/stockout direct official originals, quantity units, facility sample and geography before claiming shortage or unequal allocation.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "X01-1",
+      "variable": "全国・都道府県・市区町村",
+      "register_row": 102,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "GEOGRAPHIC_JOIN_KEY",
+      "observational_definition": "Administrative geographic category, not a count or denominator",
+      "denominator_exclusion_rule": "City/prefecture and national boundaries differ; overlaps and aggregation create double-counting.",
+      "source_evidence": [
+        "docs/G01_X01_20261205_POLICY_FISCAL_EQUITY_CROSS_DOMAIN_SOURCE_GATE.md",
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "next_acceptance_requirement": "Require source-aligned geographic codes, date/boundary version and uniqueness before any data joining.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "X01-5",
+      "variable": "所得",
+      "register_row": 105,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "INCOME_COVARIATE",
+      "observational_definition": "Income level/strata and socioeconomic covariate, sample-specific",
+      "denominator_exclusion_rule": "Household and person, mean/median, nominal/real, prefecture vs respondent group are distinct.",
+      "source_evidence": [
+        "docs/G01_X01_20261205_POLICY_FISCAL_EQUITY_CROSS_DOMAIN_SOURCE_GATE.md",
+        "docs/C04_C07_20261205_SOCIAL_ECONOMIC_SOURCE_QA_AND_ETHICS_GATE.md",
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "next_acceptance_requirement": "Select source-verified income measure and target population; do not assign household survey group income to individuals.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "X01-12",
+      "variable": "障害の有無",
+      "register_row": 106,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "DISABILITY_COVARIATE",
+      "observational_definition": "Disability status defined within each survey/administrative population",
+      "denominator_exclusion_rule": "Administrative certification, self-report and service recipient status are distinct; no uniform denominator.",
+      "source_evidence": [
+        "docs/G01_X01_20261205_POLICY_FISCAL_EQUITY_CROSS_DOMAIN_SOURCE_GATE.md",
+        "docs/B01_B03_20261205_MEDICAL_ETHICS_EVIDENCE_AND_DENOMINATOR_AUDIT.md",
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "next_acceptance_requirement": "Identify disability definition, sampling frame and protected data aggregation rules; no imputing missing status.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    },
+    {
+      "id": "X01-13",
+      "variable": "基礎疾患",
+      "register_row": 107,
+      "source_definition_gate": "REVIEWED_CONSERVATIVE_SCOPE_ONLY",
+      "gate_type": "COMORBIDITY_COVARIATE",
+      "observational_definition": "Underlying disease definition and source-specific case cohort",
+      "denominator_exclusion_rule": "Clinical diagnoses, claim codes, self-reported illness and hospitalised sample differ; no universal case prevalence.",
+      "source_evidence": [
+        "docs/G01_X01_20261205_POLICY_FISCAL_EQUITY_CROSS_DOMAIN_SOURCE_GATE.md",
+        "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+      ],
+      "next_acceptance_requirement": "Specify diagnoses/codes, observation period, age, completeness, study enrolment and denominator before stratified comparison.",
+      "total_population_denominator_certified": false,
+      "source_original_cells_comprehensively_verified": false,
+      "formal_adoption": "HOLD"
+    }
+  ],
+  "source_qualifications": [
+    "C05-4 source-equivalence gate: the owner/source-of-truth existing 0002137112 official annual survey differs from 0002070004 家計調査; the pilot cannot verify or overwrite C05-4, as independently confirmed by Dot on 2026-12-09 and JPSRE 2026-12-11 metadata.",
+    "The 25 screens are source-definition triage; they do NOT verify all original numeric observations, eliminate study-specific missing information or authorize a denominator.",
+    "For C04-9 and C05-4 only the explicitly filtered 2024-01 source cell was retrieved; the rest of each long series not accessed.",
+    "R267 40-of-42 random sample is solely the R265/register textual comparison, not a source-value audit; R268 does not reuse it for a different statistical claim.",
+    "R265 H06 miscitation corrected by Dot remains in prior historical audit with no silent overwrite.",
+    "Prior work, 109 canonical register, existing original data, Dot audit and prior 3 R265-R267 reports unchanged."
+  ],
+  "baseline_preserved": {
+    "records": 51243,
+    "numeric": 48622,
+    "source_markers": 2621,
+    "qa_pass": 15,
+    "qa_hold": 94,
+    "formal_adoption": 0,
+    "analysis": "STOPPED"
+  },
+  "next": [
+    "Differentiate reviewed definition gates from 7-condition item QA and formally approved denominator for any actual study.",
+    "Prioritize resolving C04-9 2022 adjustment-boundary and C05-4 working-household versus all-household definition and 2018 book redesign; verify official original file vintage, not only metadata.",
+    "For ethics, G01 and P03, fill missing original cases/models and study cohorts, do not create rates using national population.",
+    "Resolve C02-6 retrospective population-benchmark conflict per R267 PROBLEMS entry."
+  ]
+}

@@ -1,0 +1,44 @@
+name: R458 independent population total age-sex rounding and Table11 1692 bridge
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - scripts/research_management/r458_a05_2_panel_rounding_bridge.py
+      - .github/workflows/r458-a05-2-independent-rounding.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r458-isolated-a05-independent-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  independent-a05-rounding:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - name: Independently check all A05-2 panel cells and 1692 Table11 bridge records
+        run: |
+          set -euo pipefail
+          python scripts/research_management/r458_a05_2_panel_rounding_bridge.py
+      - name: Save R458 independent evidence in isolated paths
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/audits/R458_A05_2_21432_PANEL_AND_T10_T11_1692_INDEPENDENT_QA.json data/audits/R458_A05_2_1692_TABLE10_TABLE11_CROSSWALK.jsonl
+          git commit -m 'R458: independent 21432-cell rounding and 1692 direct age band crosswalk'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
+          git fetch origin research/acquisition-qa-r142
+          git show origin/research/acquisition-qa-r142:data/audits/R458_A05_2_21432_PANEL_AND_T10_T11_1692_INDEPENDENT_QA.json | sha256sum > /tmp/r458-remote-audit.sha
+          sha256sum data/audits/R458_A05_2_21432_PANEL_AND_T10_T11_1692_INDEPENDENT_QA.json > /tmp/r458-local-audit.sha
+          test "$(cut -d ' ' -f1 /tmp/r458-remote-audit.sha)" = "$(cut -d ' ' -f1 /tmp/r458-local-audit.sha)"
+          git show origin/research/acquisition-qa-r142:data/audits/R458_A05_2_1692_TABLE10_TABLE11_CROSSWALK.jsonl | sha256sum > /tmp/r458-remote-cross.sha
+          sha256sum data/audits/R458_A05_2_1692_TABLE10_TABLE11_CROSSWALK.jsonl > /tmp/r458-local-cross.sha
+          test "$(cut -d ' ' -f1 /tmp/r458-remote-cross.sha)" = "$(cut -d ' ' -f1 /tmp/r458-local-cross.sha)"

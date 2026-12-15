@@ -1,0 +1,183 @@
+{
+  "id": "R272",
+  "recorded_at_jst": "2026-12-11T13:29:40.090+09:00",
+  "actor": "research_chat",
+  "initial_research_head": "70c55bfe4c0aacf42b01ecd0aa8fd9b1e4730531",
+  "current_head_before_write": "70c55bfe4c0aacf42b01ecd0aa8fd9b1e4730531",
+  "priority": "T03 official XLSX parser blocked; root-cause narrowing and non-production regression tests, no security weakening",
+  "canonical": {
+    "research_repo": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+    "branch": "research/acquisition-qa-r142",
+    "source_repo": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+    "source_development_ref": "jpsre/v20",
+    "base_sha": "17f63a5f9708c3e06faa4ca02610e603987f374f56701ebeca4556a564285fa9",
+    "issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/40",
+    "issue_no": 40,
+    "issue_comment_id": 7609864819,
+    "test_branch": "research/r272-optional-customxml-regression-20261211",
+    "test_commit": "e17aee49a47821e05e2bc179696439800c63ba6ce99626dfceda6702d196b071",
+    "test_file": "test/test_r272_optional_customxml.py",
+    "ci_run": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/actions/runs/48713514611",
+    "ci_status": "completed",
+    "ci_conclusion": "failure",
+    "ci_test_steps_observed": false,
+    "ci_step_status": "EMPTY",
+    "ci_log_state": "UNAVAILABLE_404_BLOB_NOT_FOUND",
+    "ci_test_result": "NOT_VERIFIED_OR_PASS",
+    "node_worker_production_source_match": "UNKNOWN; checked-out Python parser is not live NODE_XLSX_WORKER implementation"
+  },
+  "files": [
+    {
+      "filename": "lt01-a20.xlsx",
+      "source": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000031831359&fileKind=0",
+      "original_sha256": "cd6897eab770ed535baee1edbf8559b1690ac4fb1145f40f053f7c7cf53a318a",
+      "provenance_sha256": "65fa6536bdb632d6dfa0fa32cc08c02b72f6b6e61046305c8b6b23f3893a2851",
+      "bytes": 307065,
+      "parse_error": "WORKBOOK_EXECUTION_FAILED",
+      "error_stage": "ORIGINAL_READ",
+      "route": "LOCAL_LANDLOCK",
+      "error_seen_at_jst": "2026-12-11T13:21:10.423+09:00",
+      "zip_members": 34,
+      "optional_customxml": "customXml/item2.xml",
+      "optional_customxml_crc32": "236284bd"
+    },
+    {
+      "filename": "lt01-a40.xlsx",
+      "source": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032061153&fileKind=0",
+      "original_sha256": "713e80b17e4ec612261c9bad91003eced6e960007ef90fd99a47c92e12afdd03",
+      "provenance_sha256": "0420c060a1f7510cd18fd3b79f7ea448f59b93338e448729328f26ed32d0f3bb",
+      "bytes": 58924,
+      "parse_error": "XLSX_XML_FORBIDDEN",
+      "subtype": "PROCESSING_INSTRUCTION_ARGUMENT / CUSTOM_XML_ITEM",
+      "error_stage": "PARSER_EXECUTION",
+      "route": "NODE_XLSX_WORKER",
+      "error_seen_at_jst": "2026-12-11T13:21:20.109+09:00",
+      "zip_members": 31,
+      "optional_customxml": "customXml/item3.xml",
+      "optional_customxml_crc32": "236284bd"
+    }
+  ],
+  "zip_inspection": {
+    "tool": "JPSRE v20 inspect_official_archive",
+    "filename_encoding": "cp437",
+    "read_existing_owner_originals": true,
+    "full_members_inspected_for_two_files": [
+      34,
+      31
+    ],
+    "both_complete": true,
+    "shared_customxml_sha256": "5efcaf9ad70d9c29f406ee438f8f428b021a881d2c5afff0e53b00b1f67ae51e",
+    "shared_customxml_uncompressed_bytes": 219,
+    "shared_customxml_crc32": "236284bd",
+    "interpretation": "Optional customXml member identical by SHA in both originals; not proof that it caused the a20 ORIGINAL_READ error."
+  },
+  "safe_archive_extraction": {
+    "tool": "JPSRE v20 extract_official_archive",
+    "source_redownloaded": false,
+    "extracted_members_count": 7,
+    "durableReadbackVerified_count": 7,
+    "index_registered_count": 1,
+    "index_registration_failed_count": 6,
+    "a40": [
+      {
+        "member": "xl/workbook.xml",
+        "originalSha256": "253c4f80c5c44c75156a08ac842d028d1691cd5fc8568e610fe8e3a4e76dd323",
+        "index": "REPAIR_REQUIRED"
+      },
+      {
+        "member": "xl/sharedStrings.xml",
+        "originalSha256": "323ba2ff6ac2471259c36f2af19b1e6c95d6e97591ef865e8760503be82f7f9b",
+        "index": "REPAIR_REQUIRED"
+      },
+      {
+        "member": "customXml/item3.xml",
+        "originalSha256": "5efcaf9ad70d9c29f406ee438f8f428b021a881d2c5afff0e53b00b1f67ae51e",
+        "index": "REPAIR_REQUIRED"
+      },
+      {
+        "member": "xl/worksheets/sheet3.xml",
+        "originalSha256": "61b4b8a6266fdb2fd2e2a4a95d7404e22ecdde8e00c47881d3b76449c6e52139",
+        "index": "REGISTERED"
+      }
+    ],
+    "a20": [
+      {
+        "member": "xl/workbook.xml",
+        "originalSha256": "2d66d49102ac318af1c6d626c567e8fd38f549a4986fa821dc105683bdf8d3f2",
+        "index": "REPAIR_REQUIRED"
+      },
+      {
+        "member": "xl/sharedStrings.xml",
+        "originalSha256": "9d621a2301fa3190f49fc2f7da891f743be4d8655328ef5da18fb8cd6d567c5a",
+        "index": "REPAIR_REQUIRED"
+      },
+      {
+        "member": "customXml/item2.xml",
+        "originalSha256": "5efcaf9ad70d9c29f406ee438f8f428b021a881d2c5afff0e53b00b1f67ae51e",
+        "index": "REPAIR_REQUIRED"
+      }
+    ],
+    "index_error": "INDEX_REGISTRATION_FAILED",
+    "recovery_query": {
+      "state": "REPAIR_REQUIRED",
+      "limit": 20,
+      "result_items": 0,
+      "next_cursor": null
+    },
+    "limitations": [
+      "Owner-saved derived XML parts with readback VERIFIED do not imply all are indexed or readable through approved source tool.",
+      "Direct transfer/read chunk for derived XML returned FILE_TRANSFER_FORMAT_UNAVAILABLE, preventing independent full XML inspection in this tool.",
+      "No source re-fetch, no inferred worksheet number values."
+    ]
+  },
+  "development": {
+    "source_branch": "jpsre/v20",
+    "checked_files": [
+      "scripts/extract_tabular_source.py",
+      "scripts/parse_official_v20.py",
+      "scripts/parser_guard_v20.py",
+      "scripts/landlock_v20.py",
+      "lib/v20-files.mjs",
+      "test/test_tabular_extractor.py"
+    ],
+    "source_observation": "Python reference safe_xml forbids DOCTYPE/ENTITY in actually parsed parts; parse_xlsx selects only workbook/relations/sheets/sharedStrings/optional styles. Current live NODE_XLSX_WORKER rejects optional customXml; direct equivalence to repository Python implementation UNPROVEN.",
+    "test_cases": [
+      "Accept valid required workbook and optional unreferenced customXml processing instruction without mutation or execution",
+      "Reject malicious DTD/ENTITY within required worksheet",
+      "Reject external worksheet relationship"
+    ],
+    "test_code_committed": true,
+    "validated_by_execution": false,
+    "test_status_reason": "GitHub Actions job completed failure before any visible test steps, logs could not be fetched (BlobNotFound); do not claim tests passed or actual code defect in this branch.",
+    "source_runtime_patch_count": 0,
+    "preview_or_production_deployment_count": 0,
+    "security_bypass_count": 0
+  },
+  "service_capabilities": {
+    "checked_at_jst": "2026-12-11T13:24:13.457+09:00",
+    "version": "v20",
+    "excel_parser_reported_status": "AVAILABLE",
+    "live_original_specific_support": "FAILED_FOR_TWO_KNOWN_ORIGINALS",
+    "qualityState": "HOLD"
+  },
+  "research": {
+    "priority_item": "C02-6",
+    "original_xlsx_values_verified_against_db": 0,
+    "api_four_witness_values": "2017Q1=2017, 2020Q1=2153, 2021Q1=2055, 2024Q1=2137 万人 (from R271)",
+    "source_population_benchmark_revision_hold": true,
+    "canonical_item_count": 109,
+    "provisional_corpus": 51243,
+    "numeric": 48622,
+    "source_markers": 2621,
+    "item_qa_pass": 15,
+    "item_qa_hold": 94,
+    "formal_adoptions": 0,
+    "statistical_analysis": "STOPPED"
+  },
+  "next": [
+    "Get CI runner/job failure explanation or execute isolated tests via a proven environment before any patch/deployment.",
+    "Investigate deployed NODE_XLSX_WORKER source and whether allowlisted required OOXML parts can ignore unreferenced customXml without compromising XML security.",
+    "Resolve LOCAL_LANDLOCK ORIGINAL_READ separately and investigate six INDEX_REGISTRATION_FAILED XML-part records and missing recovery discovery.",
+    "After safe test and review, stage one verified consolidated deployment, then check same original digests under production and compare C02-6 source values with version-specific long series; do not relax existing QA gates."
+  ]
+}

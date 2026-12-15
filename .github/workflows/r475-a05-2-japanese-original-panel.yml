@@ -1,0 +1,52 @@
+name: R475 A05-2 Japanese population 21432 archived official XLSX source cells
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - scripts/research_management/r475_a05_2_japanese_21432_original_xlsx.py
+      - .github/workflows/r475-a05-2-japanese-original-panel.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r475-a05-japanese-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source-first:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install one XLSX reader
+        run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
+      - name: Reuse five official sources and independently extract Japanese population 21432 cells
+        run: |
+          set -euo pipefail
+          python scripts/research_management/r475_a05_2_japanese_21432_original_xlsx.py
+      - name: Commit source-first candidate and independently verify GitHub bytes
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/provisional/R475_A05_2_JAPANESE_47PREF_2017_2024_T10_21432.csv
+          git add data/audits/R475_A05_2_JAPANESE_21432_DIRECT_XLSX_SOURCE_QA.json
+          git commit -m 'R475: archive 21432 Japanese original cells from five existing official XLSX workbooks'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
+          git fetch origin research/acquisition-qa-r142
+          for f in \
+            data/provisional/R475_A05_2_JAPANESE_47PREF_2017_2024_T10_21432.csv \
+            data/audits/R475_A05_2_JAPANESE_21432_DIRECT_XLSX_SOURCE_QA.json; do
+            local_sha="$(sha256sum "$f" | cut -d' ' -f1)"
+            remote_sha="$(git show "origin/research/acquisition-qa-r142:$f" | sha256sum | cut -d' ' -f1)"
+            test "$local_sha" = "$remote_sha"
+            echo "REMOTE_SHA256_PASS $f $local_sha"
+          done

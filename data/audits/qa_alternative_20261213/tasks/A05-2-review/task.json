@@ -1,0 +1,32 @@
+{
+  "task_id": "A05-2-review",
+  "handler": "manual",
+  "route": "manual",
+  "reason": "項目全体の証拠確認を自動化していない",
+  "next_action": "原保存CSVのraw_cellから5表の座標を抽出し、地域×年の単位で比較。千人と人は元単位を保持する。",
+  "dependencies": [],
+  "expected_scope": "2017～2024年",
+  "expected_keys": null,
+  "input_parameters": {
+    "pending_conditions": [
+      {
+        "id": 1,
+        "reason": "未確定列: 統合対象ID、統合対象範囲"
+      },
+      {
+        "id": 2,
+        "reason": "2017～2020年の三重県の年齢・性別228値を照合。残る県・2021年以降・単位と版の接続は未確定。"
+      },
+      {
+        "id": 3,
+        "reason": "2017～2020年の三重県の年齢・性別228値を照合。残る県・2021年以降・単位と版の接続は未確定。"
+      }
+    ]
+  },
+  "last_error": null,
+  "retry_count": 0,
+  "output_paths": [],
+  "checkpoint": "waiting_for_review",
+  "verification_state": "MANUAL_REQUIRED",
+  "checked_at_jst": "2026-12-13T10:05:52.386529+09:00"
+}

@@ -1,0 +1,3819 @@
+{
+  "recorded_at_jst": "2026-12-11T23:57:43.131+09:00",
+  "source_head": "382803dd78a082bf3dfce847e9d9ba5112d8fb71",
+  "sources": [
+    {
+      "path": "data/audits/CODEX_109_CROSS_EVIDENCE_INDEX_20261211.json",
+      "sha": "7098233d40f2cd3e3cd97b81bc5e05e42ca5c07f"
+    },
+    {
+      "path": "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+      "sha": "8ede873aca1a124ffde6db667370760f2dfe0c98"
+    },
+    {
+      "path": "data/audits/R299_COMBINED_CORPUS_MANIFEST.json",
+      "sha": "db65dced21dd8ccbbaffe647ae0004f4a651fafe"
+    }
+  ],
+  "scope": "read-only metadata join; historical denominator decisions not recertified; no statistical analysis",
+  "groups": {
+    "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER": 53,
+    "POLICY_DATE_NO_ADDITIONAL_PERSON_COUNTS": 2,
+    "ANNUAL_POLICY_PROXY_NOT_AFFECTED_PERSONS": 1,
+    "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION": 15,
+    "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION": 22,
+    "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION": 11,
+    "POPULATION_REFERENCE_NOT_ADOPTED": 2,
+    "RATE_UNCOMPUTABLE_MISSING_SPECIFIC_NUMERATOR_AND_ELIGIBLE_DENOM": 1,
+    "DEMOGRAPHIC_COVARIATE_NOT_A_SECOND_POPULATION_SOURCE": 2
+  },
+  "items": [
+    {
+      "id": "P01-2",
+      "title": "Stringency Index",
+      "domain": "P01",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）",
+        "granularity": "日本全国（NAT_TOTAL）・日次",
+        "population_and_measure": "Stringency Index",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P01-6",
+      "title": "緊急事態宣言の発出・適用・解除",
+      "domain": "P01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "POLICY_DATE_NO_ADDITIONAL_PERSON_COUNTS",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Policy intervals are temporal/geographic events; their annual stock is tracked under P01-20 and cannot be summed into unique persons.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）",
+        "granularity": "都道府県別・指定期間",
+        "population_and_measure": "緊急事態宣言の発出・適用・解除",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/policy/verified/policy_intervals.csv",
+          "data/processed/P01_POLICY_EVENT_EVIDENCE_INTEGRATED_V7_20261208.csv"
+        ],
+        "gate": "開始・公示・発出決定日、自治体別適用境界のDot結果待ち。",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P01-7",
+      "title": "まん延防止等重点措置の発出・適用・解除",
+      "domain": "P01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "POLICY_DATE_NO_ADDITIONAL_PERSON_COUNTS",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Policy intervals are temporal/geographic events; their annual stock is tracked under P01-20 and cannot be summed into unique persons.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2021-04-05～2022-03-21（89区間、既存監査範囲）",
+        "granularity": "都道府県別・指定期間",
+        "population_and_measure": "まん延防止等重点措置の発出・適用・解除",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/policy/verified/policy_intervals.csv",
+          "data/processed/P01_POLICY_EVENT_EVIDENCE_INTEGRATED_V7_20261208.csv"
+        ],
+        "gate": "開始・公示・発出決定日、自治体別適用境界のDot結果待ち。",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P01-8",
+      "title": "学校閉鎖政策",
+      "domain": "P01",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）",
+        "granularity": "日本全国（NAT_TOTAL）・日次",
+        "population_and_measure": "学校閉鎖政策",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P01-10",
+      "title": "営業時間短縮要請",
+      "domain": "P01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2021～2022年の一部措置期間",
+        "granularity": "東京都・政策条件及び行政記録",
+        "population_and_measure": "営業時間短縮要請",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P01-20",
+      "title": "政策対象地域及び対象人口",
+      "domain": "P01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "ANNUAL_POLICY_PROXY_NOT_AFFECTED_PERSONS",
+      "prior_population_rate_permission": false,
+      "prior_reason": "177 policy intervals reference annual October-1 prefecture stock through only 116 unique year×prefecture keys, not people affected on policy days.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020～2022年；人口母数2020～2022年",
+        "granularity": "都道府県別・指定期間；人口母数候補：全国・47都道府県、毎年10月1日",
+        "population_and_measure": "政策対象地域及び対象人口",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/processed/P01_POLICY_INTERVAL_POPULATION_ANNUAL_PROXY_20261208.csv",
+          "data/processed/P01_POPULATION_DENOMINATOR_ESTAT_2020_2022_20261208.csv"
+        ],
+        "gate": "年次人口は日次の実際の政策対象・曝露人口を測らない。県内適用地域と基準日の一致が残る。",
+        "population_link": "REFERENCE_ONLY",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P01-22",
+      "title": "政策の法的拘束力",
+      "domain": "P01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2021～2022年の一部措置期間",
+        "granularity": "東京都・政策条件及び行政記録",
+        "population_and_measure": "政策の法的拘束力",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P01-23",
+      "title": "政策の例外規定",
+      "domain": "P01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2022-01-21～02-13",
+        "granularity": "東京都・政策条件及び行政記録",
+        "population_and_measure": "政策の例外規定",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P02-1",
+      "title": "人流",
+      "domain": "P02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020年（全期間未確認）",
+        "granularity": "日次・都道府県別",
+        "population_and_measure": "人流",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P02-13",
+      "title": "自発的な行動変容",
+      "domain": "P02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020年初期",
+        "granularity": "47都道府県モデル・東京都寄与割合",
+        "population_and_measure": "自発的な行動変容",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P03-1",
+      "title": "政策別感染抑制効果",
+      "domain": "P03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020～2021年（研究別、連続系列ではない）",
+        "granularity": "研究別・地域別の公表推定値またはモデル概要",
+        "population_and_measure": "政策別感染抑制効果",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P03-3",
+      "title": "入院抑制効果",
+      "domain": "P03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "未確定",
+        "granularity": "死亡モデルのみ・対象アウトカム未確認",
+        "population_and_measure": "入院抑制効果",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P03-4",
+      "title": "重症化抑制効果",
+      "domain": "P03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "未確定",
+        "granularity": "死亡モデルのみ・対象アウトカム未確認",
+        "population_and_measure": "重症化抑制効果",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P03-5",
+      "title": "死亡抑制効果",
+      "domain": "P03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "first three waves 2020–2021",
+        "granularity": "modeled counterfactual deaths",
+        "population_and_measure": "死亡抑制効果",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P03-6",
+      "title": "医療逼迫軽減効果",
+      "domain": "P03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020～2021年（研究別、連続系列ではない）",
+        "granularity": "研究別・地域別の公表推定値またはモデル概要",
+        "population_and_measure": "医療逼迫軽減効果",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P03-12",
+      "title": "政策別の効果量及び信頼区間",
+      "domain": "P03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2021年3月1日前後21日",
+        "granularity": "都道府県ペア別・研究推定値",
+        "population_and_measure": "政策別の効果量及び信頼区間",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P03-13",
+      "title": "政策効果を推定した先行研究のモデル及び仮定",
+      "domain": "P03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020～2021年（研究別、連続系列ではない）",
+        "granularity": "研究別・地域別の公表推定値またはモデル概要",
+        "population_and_measure": "政策効果を推定した先行研究のモデル及び仮定",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "E00-1",
+      "title": "新規陽性者数",
+      "domain": "E00",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020-01-16～2023-05-08（保存データ1,209日・日付欠落0）",
+        "granularity": "全国・報告日別・新規陽性者報告数",
+        "population_and_measure": "新規陽性者数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "E00-4",
+      "title": "検査陽性率",
+      "domain": "E00",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2022-06-06～2022-08-22週（2週判読保留）",
+        "granularity": "東京都北区・週別・指定検査機関",
+        "population_and_measure": "検査陽性率",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "E00-7",
+      "title": "重症者数",
+      "domain": "E00",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "全国公表CSV照合済み2020-05-09～2023-05-08（1,095日）；補助系列・公表末日はHOLD",
+        "granularity": "全国・日次",
+        "population_and_measure": "重症者数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "E00-8",
+      "title": "死亡者数及び死亡報告増分",
+      "domain": "E00",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020-05-09～2023-05-08（保存1,095日。初日増分は計算対象外）",
+        "granularity": "全国・報告日別・累積死亡報告／日次増分／7日移動平均",
+        "population_and_measure": "死亡者数及び死亡報告増分",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "死亡報告日と発生日の相違、先頭の基準日、地域と訂正値の全要求範囲。",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "E00-12",
+      "title": "変異株構成比",
+      "domain": "E00",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2024年第26～29週",
+        "granularity": "民間検査機関ゲノム解析標本・3系統",
+        "population_and_measure": "変異株構成比",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "E00-13",
+      "title": "ワクチン接種回数及び接種率",
+      "domain": "E00",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2024-03-31累積",
+        "granularity": "全国・年齢4区分・接種回数別",
+        "population_and_measure": "ワクチン接種回数及び接種率",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/processed/E00_13_MHLW_VACCINATION_FINAL_20261207.csv",
+          "data/processed/H01_8_OFFICIAL_MORTALITY_2017_2024_20261207.csv"
+        ],
+        "gate": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "A01-1",
+      "title": "救急搬送困難事案件数",
+      "domain": "A01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "先頭2020-03-30、最後に確認した非コロナ疑い系列2024-03-31（全指標の最終観測日未確定）",
+        "granularity": "週次・消防本部／都道府県別、コロナ疑い区分を含む候補",
+        "population_and_measure": "救急搬送困難事案件数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "各週の参加消防本部・記録変更・対象定義。消防本部の集計を県全体へ外挿しない。",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "A01-3",
+      "title": "救急搬送人員",
+      "domain": "A01",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024年8年",
+        "granularity": "全国・暦年・救急自動車搬送人員（人）／出動件数（件）",
+        "population_and_measure": "救急搬送人員",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "A01-6",
+      "title": "病院収容所要時間",
+      "domain": "A01",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024年8年",
+        "granularity": "全国・暦年・119番通報から現場到着/医師引継ぎまでの平均所要時間（分）",
+        "population_and_measure": "病院収容所要時間",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "A02-1",
+      "title": "外来患者数及び延数",
+      "domain": "A02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）",
+        "granularity": "病院外来患者延数・全国及び47都道府県年次、全国月次；R296全国・年次/月次3病院区分、R297 47都道府県別・各年・総数/精神科/一般/地域医療支援（再掲、非加算）；R298：2017/2018年G4の指定都市・東京都区部・中核市144地域年、各4病院区分（地域の再掲・医療支援病院の再掲は非加算）；R299：2019/2020年G4の都市再掲160地域年×4病院区分、非加算",
+        "population_and_measure": "外来患者数及び延数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "A02-2",
+      "title": "新入院患者数",
+      "domain": "A02",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024年の全国総数（各年12か月＋年計、8年104値）。2017～2020年原本CSV・2021～2024年公式e-Stat API",
+        "granularity": "全国・暦年／月次・病院報告の新入院患者総数（人）・病院／病床別原資料は保持（横断比較は別途HOLD）",
+        "population_and_measure": "新入院患者数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "A02-14",
+      "title": "医療を受けられなかった患者の割合",
+      "domain": "A02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2023年・別標本調査時期未確認",
+        "granularity": "日本オンライン調査・在日ベトナム人別標本",
+        "population_and_measure": "医療を受けられなかった患者の割合",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "A03-4",
+      "title": "がん検診受診者数及び受診率",
+      "domain": "A03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2019・2022年（国民生活基礎調査）；2021年度（地域保健・健康増進事業報告）",
+        "granularity": "調査年・地域コード・がん種・年齢・性別・受診区分別（コード意味未確定）",
+        "population_and_measure": "がん検診受診者数及び受診率",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/processed/E00_13_MHLW_VACCINATION_FINAL_20261207.csv",
+          "data/processed/H01_8_OFFICIAL_MORTALITY_2017_2024_20261207.csv"
+        ],
+        "gate": "2019年以外の対応版、検診ごとの適格年齢と対象期間、行政検診件数と調査率の分離。",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "A03-6",
+      "title": "がん診断時の進行度",
+      "domain": "A03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2018～2022年（749施設）、2018～2023年（738施設）",
+        "granularity": "全国・継続参加施設別集計・がん種別・病期別",
+        "population_and_measure": "がん診断時の進行度",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "A03-14",
+      "title": "診断遅延",
+      "domain": "A03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2018年3月～2019年3月・2020年3月～2021年3月",
+        "granularity": "単一病院・82人対75人",
+        "population_and_measure": "診断遅延",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "A04-1",
+      "title": "COVID-19実入院患者数",
+      "domain": "A04",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2021-12-01～2024-03-06（43公表時点の候補セル）",
+        "granularity": "医療機関別・都道府県別・公表スナップショット（COVID-19入院候補）",
+        "population_and_measure": "COVID-19実入院患者数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "A04-3",
+      "title": "即応病床数",
+      "domain": "A04",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2021-12-01～2024-03-06（43公表時点の候補セル）",
+        "granularity": "医療機関別・都道府県別・公表スナップショット（即応病床候補）",
+        "population_and_measure": "即応病床数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "A05-1",
+      "title": "全国及び都道府県別人口",
+      "domain": "A05",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "POPULATION_REFERENCE_NOT_ADOPTED",
+      "prior_population_rate_permission": false,
+      "prior_reason": "These are population data sources, not blanket permission to divide other items. Match nationality, era, as-of date, age, sex, precision, region and publication edition.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024年各年10月1日（全国＋47都道府県、384セル）",
+        "granularity": "年次・全国及び都道府県・男女計総人口・千人",
+        "population_and_measure": "全国及び都道府県別人口",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/audits/R264_A05_2_2021_2024_T10_T11_VERIFICATION.json"
+        ],
+        "gate": "These are population data sources, not blanket permission to divide other items. Match nationality, era, as-of date, age, sex, precision, region and publication edition.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "A05-2",
+      "title": "年齢階級別人口",
+      "domain": "A05",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "POPULATION_REFERENCE_NOT_ADOPTED",
+      "prior_population_rate_permission": false,
+      "prior_reason": "These are population data sources, not blanket permission to divide other items. Match nationality, era, as-of date, age, sex, precision, region and publication edition.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024年",
+        "granularity": "全国・男女2区分・19年齢階級・年次（日本人人口、直接確認範囲）；R246～R249追加は北海道・青森・岩手・宮城・秋田・山形・福島・茨城×2017～2020年各10月1日×男女3区分×年齢19公表区分・千人・総人口（既存日本人人口とは別系列）；R250追加：栃木・群馬×2017～2020年各10月1日×男女3×年齢19公表区分、総人口・千人（日本人人口とは別系列）；R251追加：埼玉・千葉・東京・神奈川×2017～2020年10月1日×男女3×年齢19公表区分、総人口・千人。2021以降の別版・別統計と合算しない；R252追加：大阪・兵庫×2017～2020年各10月1日×男女3×年齢19公表区分、総人口・千人。既存日本人人口と別系列；R253追加：奈良・和歌山2017～2020年10月1日・総人口、性3×年齢19・千人；R254追加：鳥取・島根2017～2020年10月1日・総人口、男女3×年齢19・千人；R255追加：岡山・広島2017～2020年10月1日・総人口、男女3×年齢19・千人；R256追加：山口・徳島・香川・愛媛各2017～2020年10月1日・総人口、男女3×年齢19・千人（日本人人口は別系列）；R257追加：高知・福岡・佐賀・長崎の2017～2020年10月1日、総人口・男女3×年齢19、千人（別年・日本人人口は含まない）；R258追加：熊本・大分・宮崎・鹿児島の2017～2020年10月1日、総人口・男女3×年齢19、千人（別年・日本人人口は含まない）；R259追加：沖縄2017～2020年10月1日総人口、男女3×年齢19、千人。三重など既存他系列との意味重複を調査まで取得対象外；R261保存済みR147表0004021109三重県228座標、総人口・千人・2017～2020年、二重取得せず正規化。2017～2019年補間補正及び2020年接続点は別年と区別",
+        "population_and_measure": "年齢階級別人口",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/audits/R264_A05_2_2021_2024_T10_T11_VERIFICATION.json"
+        ],
+        "gate": "2021～2024年の表11・表10・公表版を区別。日次曝露の同時点分母として転用しない。",
+        "population_link": "REFERENCE_ONLY",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "A05-13",
+      "title": "実際に稼働可能な医療資源",
+      "domain": "A05",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2024-03-27（ファイル名記載）",
+        "granularity": "都道府県別・即応病床/確保病床",
+        "population_and_measure": "実際に稼働可能な医療資源",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "H01-1",
+      "title": "全死因死亡者数",
+      "domain": "H01",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017年1月～2024年12月（連続96カ月、欠損0）",
+        "granularity": "全国・暦年月次・男女総数・全死因死亡数（人）",
+        "population_and_measure": "全死因死亡者数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "H01-2",
+      "title": "死因別死亡者数",
+      "domain": "H01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024暦年（年次8観測×男女計・男性・女性、死因ごと）",
+        "granularity": "全国、男女計・男性・女性、死因簡単分類139コード、暦年別死亡数・公表粗死亡率（10万人対）",
+        "population_and_measure": "死因別死亡者数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/processed/E00_13_MHLW_VACCINATION_FINAL_20261207.csv",
+          "data/processed/H01_8_OFFICIAL_MORTALITY_2017_2024_20261207.csv"
+        ],
+        "gate": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "H01-3",
+      "title": "超過死亡",
+      "domain": "H01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "不明",
+        "granularity": "全国・研究設定期間別のモデル推定値（6期間）",
+        "population_and_measure": "超過死亡",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "H01-8",
+      "title": "年齢別・性別死亡率",
+      "domain": "H01",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024年（各年・男女別22公表区分、352値）",
+        "granularity": "全国・暦年・全死因・男女別・公表年齢21区分及び総数・人口10万対",
+        "population_and_measure": "年齢別・性別死亡率",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/processed/E00_13_MHLW_VACCINATION_FINAL_20261207.csv",
+          "data/processed/H01_8_OFFICIAL_MORTALITY_2017_2024_20261207.csv"
+        ],
+        "gate": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "H01-11",
+      "title": "COVID-19後遺症",
+      "domain": "H01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "令和6年度調査、12公表値（暦年系列ではない）",
+        "granularity": "八尾市・札幌市、成人・小児別、感染後3・12・24か月、自己申告罹患後症状割合（%）",
+        "population_and_measure": "COVID-19後遺症",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "H01-12",
+      "title": "疾病負担",
+      "domain": "H01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2019–2023",
+        "granularity": "日本全国・年次・22年齢コード・男女別及び合計・全疾病/COVID-19・DALY/YLL/YLD総量/人口10万人当たり/上下限/人口",
+        "population_and_measure": "疾病負担",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/processed/E00_13_MHLW_VACCINATION_FINAL_20261207.csv",
+          "data/processed/H01_8_OFFICIAL_MORTALITY_2017_2024_20261207.csv"
+        ],
+        "gate": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "H02-3",
+      "title": "抑うつ症状の有症率",
+      "domain": "H02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020年5～6月・2021年3～5月",
+        "granularity": "秋田県内単一大学・追跡985人",
+        "population_and_measure": "抑うつ症状の有症率",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "H02-8",
+      "title": "孤独感",
+      "domain": "H02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2021～2025年",
+        "granularity": "全国・年次・年齢8階級",
+        "population_and_measure": "孤独感",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "H02-11",
+      "title": "自殺死亡数及び死亡率の公的集計",
+      "domain": "H02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "暦年2017～2024（既存警察庁資料）、e-Stat暦年取得範囲はR225参照、2020年度",
+        "granularity": "全国年齢・性別死亡数・死亡率、2020年度職業・産業・地域別",
+        "population_and_measure": "自殺死亡数及び死亡率の公的集計",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/processed/E00_13_MHLW_VACCINATION_FINAL_20261207.csv",
+          "data/processed/H01_8_OFFICIAL_MORTALITY_2017_2024_20261207.csv"
+        ],
+        "gate": "警察庁と人口動態の計上基準・暦年と年度・職業分類及び地域分母の同一性。",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "H03-1",
+      "title": "小学生の裸眼視力",
+      "domain": "H03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024年度（小学生312公表候補セル、共通4校種1,248セル）",
+        "granularity": "年度別・小学校・性別・視力区分別、原表数値単位はpercentage_points",
+        "population_and_measure": "小学生の裸眼視力",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/processed/E00_13_MHLW_VACCINATION_FINAL_20261207.csv",
+          "data/processed/H01_8_OFFICIAL_MORTALITY_2017_2024_20261207.csv"
+        ],
+        "gate": "学年別・地域別、検査標本分母、公表年度間の検査時期差。",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "H03-7",
+      "title": "身体活動量",
+      "domain": "H03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "児童生徒2017～2024年度（2020中止）；成人歩数既存期間維持",
+        "granularity": "全国・小学5年／中学2年・男女別・週総運動時間4区分；成人歩数別系列",
+        "population_and_measure": "身体活動量",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "2022年以降の原表接続、対象・年齢・全国補正、運動実施率を歩数と混ぜない。",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "H04-1",
+      "title": "フレイルの発生及び進行",
+      "domain": "H04",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020 May–2021 January",
+        "granularity": "percent",
+        "population_and_measure": "フレイルの発生及び進行",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "H04-5",
+      "title": "介護サービス利用者数",
+      "domain": "H04",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2021～2024年度",
+        "granularity": "全国・年度別、一部月次・介護区分別",
+        "population_and_measure": "介護サービス利用者数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "H04-9",
+      "title": "障害福祉サービス利用状況",
+      "domain": "H04",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2011～2024年各9月",
+        "granularity": "全国・サービス別、2018～2024年都道府県別",
+        "population_and_measure": "障害福祉サービス利用状況",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "複数サービス重複を人の重複除去と混同しない。全要求年・地域の版差。",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "H05-5",
+      "title": "乳幼児健診受診率",
+      "domain": "H05",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024年度（公表受診率候補56件、健診関連保存全260セル）",
+        "granularity": "全国・年度・乳幼児健診の月齢/年齢群別・公表受診率（％）",
+        "population_and_measure": "乳幼児健診受診率",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/processed/E00_13_MHLW_VACCINATION_FINAL_20261207.csv",
+          "data/processed/H01_8_OFFICIAL_MORTALITY_2017_2024_20261207.csv"
+        ],
+        "gate": "2017～2019年度の個別市区町村の除外内訳、公式除外リスト及び地域別公表率の対応が残る。全国原数と公表率は別系列のまま。",
+        "population_link": "対象人員を取得済みの2年度・2年齢群に限定。総人口を分母に置換しない。",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+        "observed_subset": "2017～2024年度、全国・47県、8年齢区分×対象/受診実人員の6,144座標を取得。概況の不詳自治体除外の定義を確認し、2020～2024年度の市区町村原表で両欄の不詳候補を除くと公表率35/35組の丸め範囲に適合。",
+        "denominator_series": "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V2.json",
+        "scope_evidence": [
+          "data/audits/CODEX_ISSUE20_H05_5_DENOMINATOR_AND_REMAINING_YEARS.json",
+          "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V4.json"
+        ]
+      }
+    },
+    {
+      "id": "H05-6",
+      "title": "小児定期予防接種率",
+      "domain": "H05",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020～2025年度",
+        "granularity": "全国・疾病2・接種期2",
+        "population_and_measure": "小児定期予防接種率",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/processed/E00_13_MHLW_VACCINATION_FINAL_20261207.csv",
+          "data/processed/H01_8_OFFICIAL_MORTALITY_2017_2024_20261207.csv"
+        ],
+        "gate": "2025年度・他の定期接種・自治体別の範囲。地図階級を数値に変換しない。",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "H06-1",
+      "title": "インフルエンザ患者報告数",
+      "domain": "H06",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024年8年（対象年次・報告数8、定点当たり8、定点数8）",
+        "granularity": "全国・暦年・インフルエンザ定点の報告数・定点当たり・定点数",
+        "population_and_measure": "インフルエンザ患者報告数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "H06-2",
+      "title": "RSウイルス感染症",
+      "domain": "H06",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024年8年（報告数8、定点数8、定点当たり7。2017年は公式原表で非掲載）",
+        "granularity": "全国・暦年・RSウイルス小児科定点報告数（2017～2024年）・定点当たり（2018～2024年）・定点数",
+        "population_and_measure": "RSウイルス感染症",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "B01-5",
+      "title": "時間外労働",
+      "domain": "B01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2019年9月（調査週）",
+        "granularity": "全国・回答病院常勤医・上位10%境界の年換算",
+        "population_and_measure": "時間外労働",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "B01-7",
+      "title": "心理的負担",
+      "domain": "B01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020～2021年（保存調査対象期間）",
+        "granularity": "回答者・回答病院別集計",
+        "population_and_measure": "心理的負担",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "B01-11",
+      "title": "医療従事者の安全確保状況",
+      "domain": "B01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020年4～5月",
+        "granularity": "ICU医療従事者460人・施設調査",
+        "population_and_measure": "医療従事者の安全確保状況",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "B02-1",
+      "title": "面会制限実施率",
+      "domain": "B02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2021年3月・11月",
+        "granularity": "回答緩和ケア病棟別集計",
+        "population_and_measure": "面会制限実施率",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "B02-4",
+      "title": "終末期患者への面会例外",
+      "domain": "B02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2021年6～7月",
+        "granularity": "救急・集中治療領域の回答施設集計",
+        "population_and_measure": "終末期患者への面会例外",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "B02-6",
+      "title": "インフォームド・コンセントへの影響",
+      "domain": "B02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020年12月～2021年3月、2021年12月～2022年8月（調査記録）",
+        "granularity": "単施設・患者/家族・項目別",
+        "population_and_measure": "インフォームド・コンセントへの影響",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "B02-11",
+      "title": "隔離等による権利制限",
+      "domain": "B02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "歴史的適用期間未確定",
+        "granularity": "全国・感染労働者に対する制度上の措置",
+        "population_and_measure": "隔離等による権利制限",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "B02-12",
+      "title": "人権保障のための例外措置",
+      "domain": "B02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "不明",
+        "granularity": "終末期面会・施設別調査",
+        "population_and_measure": "人権保障のための例外措置",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "B03-1",
+      "title": "トリアージ指針",
+      "domain": "B03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020年3～4月（保存版）",
+        "granularity": "提言文書単位",
+        "population_and_measure": "トリアージ指針",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "B03-9",
+      "title": "年齢・地域・所得・障害等による医療アクセスの差",
+      "domain": "B03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020年4～5月",
+        "granularity": "全国インターネット標本・都道府県感染規模四分位",
+        "population_and_measure": "年齢・地域・所得・障害等による医療アクセスの差",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "B03-10",
+      "title": "配分指針の実際の運用状況",
+      "domain": "B03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020～2023年（2025年回顧調査）",
+        "granularity": "回答高度救命救急センター集計",
+        "population_and_measure": "配分指針の実際の運用状況",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C01-1",
+      "title": "全国学力・学習状況調査得点",
+      "domain": "C01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2019・2021年度",
+        "granularity": "全国・小中学校・国語数学等の平均正答数/率",
+        "population_and_measure": "全国学力・学習状況調査得点",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C01-7",
+      "title": "学習損失に関する効果推定値",
+      "domain": "C01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2018–2021",
+        "granularity": "SD",
+        "population_and_measure": "学習損失に関する効果推定値",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C01-9",
+      "title": "休校日数",
+      "domain": "C01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020-04-01～06-23、2022-01-01～01-31",
+        "granularity": "学校設置者別休業日数分布・休業事象別平均日数",
+        "population_and_measure": "休校日数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C01-12",
+      "title": "不登校児童生徒数",
+      "domain": "C01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "高校2017～2024年度；小中2017・2018・2024年度（不登校）",
+        "granularity": "2017・2018年度：全国・47都道府県・小中合計；2024年度：全国・小中別；高校全国・年度・人数/千人当たり/新規/継続",
+        "population_and_measure": "不登校児童生徒数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C01-16",
+      "title": "家庭環境及び所得別学力格差",
+      "domain": "C01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2013・2017・2021年度",
+        "granularity": "2013・2017・2021年、中学校・国語/数学・SES4階層",
+        "population_and_measure": "家庭環境及び所得別学力格差",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C02-2",
+      "title": "完全失業率",
+      "domain": "C02",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024年（取得済み対象範囲8年、年次24値。公式原典の全提供期間とは区別）",
+        "granularity": "全国・暦年・性別（総数・男性・女性）・完全失業率（％）",
+        "population_and_measure": "完全失業率",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/processed/E00_13_MHLW_VACCINATION_FINAL_20261207.csv",
+          "data/processed/H01_8_OFFICIAL_MORTALITY_2017_2024_20261207.csv"
+        ],
+        "gate": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C02-4",
+      "title": "休業者数",
+      "domain": "C02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017Q1～2024Q4（現行API）；2021Q2～2023Q2（旧参考表）",
+        "granularity": "全国・四半期・男女計・理由別",
+        "population_and_measure": "休業者数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "公表時値と補正値の接続、旧参考表で差がある3期、理由別の採用版。",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C02-6",
+      "title": "非正規雇用者数",
+      "domain": "C02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020～2024年",
+        "granularity": "全国・年次・男女別",
+        "population_and_measure": "非正規雇用者数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C02-15",
+      "title": "業種別雇用変化",
+      "domain": "C02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024年（既存監査による候補55,279行・数値751,425・空欄22,481）",
+        "granularity": "産業分類×暦年/月次×規模×就業形態候補。採用時の系列分類は未確定",
+        "population_and_measure": "業種別雇用変化",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "2017年当時の月別発行ファイルを独立照合していない。今回確認した保存DBと接続用表の選択、事業所ベース・地域・規模・就業形態の研究要件の整合が残る。",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+        "observed_subset": "2017年の全国月次・3産業区分36座標を照合。長期接続用表に対し宿泊・飲食12/12一致、全産業12/12・製造業12/12に差。2017年は補間補正区間内だが、保存DBの接続値置換は2018年1月以降。",
+        "scope_evidence": [
+          "data/audits/CODEX_ISSUE20_C02_15_2017_VINTAGE_COMPARE.json"
+        ]
+      }
+    },
+    {
+      "id": "C03-1",
+      "title": "雇用調整助成金支給件数及び支給額",
+      "domain": "C03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2023-09-22公表（累計終期不明）",
+        "granularity": "全国・公表時点累計",
+        "population_and_measure": "雇用調整助成金支給件数及び支給額",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C03-6",
+      "title": "生活保護申請件数",
+      "domain": "C03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "1956～2023年度（申請1956欠測、1957部分年度）",
+        "granularity": "全国・年度・月平均及び年度累計",
+        "population_and_measure": "生活保護申請件数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C03-13",
+      "title": "支援を受けられなかった人の割合",
+      "domain": "C03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_UNCOMPUTABLE_MISSING_SPECIFIC_NUMERATOR_AND_ELIGIBLE_DENOM",
+      "prior_population_rate_permission": false,
+      "prior_reason": "New social support consultations are not a count of people who did not receive support. No valid numerator or eligible denominator for requested rate.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2019～2023年度",
+        "granularity": "全国・年度別新規相談件数（未受給率の分子・分母なし）",
+        "population_and_measure": "支援を受けられなかった人の割合",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "New social support consultations are not a count of people who did not receive support. No valid numerator or eligible denominator for requested rate.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C04-1",
+      "title": "全国企業倒産件数",
+      "domain": "C04",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024年の年次8値（別概念の休廃業8値は含めない）",
+        "granularity": "全国・暦年・負債総額1000万円以上の企業倒産件数（件）",
+        "population_and_measure": "全国企業倒産件数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "同一白書原表又は原典への直接リンクと同一定義・全対象年の読戻し。",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C04-4",
+      "title": "業種別倒産件数",
+      "domain": "C04",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "年間・月次2017～2024",
+        "granularity": "全国・10産業・暦年／月次",
+        "population_and_measure": "業種別倒産件数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C04-9",
+      "title": "飲食店売上高",
+      "domain": "C04",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2013～2026年9月（月次）；2013～2025年（年平均）",
+        "granularity": "全国・76飲食店・月次／年次・百万円",
+        "population_and_measure": "飲食店売上高",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C05-4",
+      "title": "世帯所得",
+      "domain": "C05",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024所得対象年",
+        "granularity": "全国・年次・9指標",
+        "population_and_measure": "世帯所得",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "調査年と所得年、金額と人員、対象世帯及び2025年調査版との定義接続。",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C05-8",
+      "title": "貧困率",
+      "domain": "C05",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Published rates/percentages use source-specific year, sample/eligible unit, age and denominator; don't recalculate from October-1 total population.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "1985～2024年（3年間隔、2018年新旧基準）",
+        "granularity": "全国・所得年・世帯類型別",
+        "population_and_measure": "貧困率",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/processed/E00_13_MHLW_VACCINATION_FINAL_20261207.csv",
+          "data/processed/H01_8_OFFICIAL_MORTALITY_2017_2024_20261207.csv"
+        ],
+        "gate": "2018年の新旧基準区別、所得年と調査年、子ども・全世帯・現役世帯の適合性。",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C06-1",
+      "title": "DV相談件数",
+      "domain": "C06",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024年度8年",
+        "granularity": "全国・年度・配偶者暴力相談支援センターの相談件数、来所/電話/その他",
+        "population_and_measure": "DV相談件数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C06-2",
+      "title": "児童虐待相談対応件数",
+      "domain": "C06",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024年度8年",
+        "granularity": "全国・年度・児童相談所虐待相談対応件数、虐待4類型、学校/警察経路",
+        "population_and_measure": "児童虐待相談対応件数",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Count or volume alone does not justify dividing by total population; first establish numerator unique entities, definition, reporting period, geography and denominator.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C07-9",
+      "title": "文化活動及びスポーツ活動への参加機会",
+      "domain": "C07",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "文化2019～2024年度；スポーツ2016・2021年；阻害要因2020・2021年度；暫定候補2021・2022年度",
+        "granularity": "全国成人文化鑑賞・参加制約、全国及び都道府県・男女・年齢スポーツ行動者率、全国成人スポーツ阻害理由；2021年度Q16/Q30・2022年度Q29総数/男女の暫定転記40割合",
+        "population_and_measure": "文化活動及びスポーツ活動への参加機会",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "G01-4",
+      "title": "政策決定の科学的根拠",
+      "domain": "G01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020～2023年（資料群）",
+        "granularity": "政策関連専門家提言・政府決定資料、個別政策対応未照合",
+        "population_and_measure": "政策決定の科学的根拠",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "G01-5",
+      "title": "政策発出基準",
+      "domain": "G01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2021-04-15",
+        "granularity": "全国・分科会提言の判断指標",
+        "population_and_measure": "政策発出基準",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "G01-6",
+      "title": "政策解除基準",
+      "domain": "G01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020～2022年",
+        "granularity": "政策イベント別・決定日",
+        "population_and_measure": "政策解除基準",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "G01-8",
+      "title": "政策の事後検証資料",
+      "domain": "G01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020～2024年（監査対象時点）",
+        "granularity": "監査報告・事業・指標別",
+        "population_and_measure": "政策の事後検証資料",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "G01-15",
+      "title": "政策の透明性",
+      "domain": "G01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020年以降（資料群）",
+        "granularity": "会議資料・議事概要・公文書管理に関する政府説明",
+        "population_and_measure": "政策の透明性",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P03-10",
+      "title": "政策強度別の効果",
+      "domain": "P03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020～2021年（研究別、連続系列ではない）",
+        "granularity": "研究別・地域別の公表推定値またはモデル概要",
+        "population_and_measure": "政策強度別の効果",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "G01-16",
+      "title": "政策決定過程における倫理的検討",
+      "domain": "G01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2023年1月11日",
+        "granularity": "2023-01-11アドバイザリーボードELSI専門家提言・7提案",
+        "population_and_measure": "政策決定過程における倫理的検討",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P01-12",
+      "title": "外出自粛要請",
+      "domain": "P01",
+      "qa": "PASS",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）",
+        "granularity": "日本全国（NAT_TOTAL）・日次",
+        "population_and_measure": "外出自粛要請",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P01-18",
+      "title": "隔離政策",
+      "domain": "P01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2023-05-08前後（旧制度開始日未確定）",
+        "granularity": "全国・対象者別政策条件",
+        "population_and_measure": "隔離政策",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "B02-9",
+      "title": "感染者及び関係者への差別",
+      "domain": "B02",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020年3月～2021年9月",
+        "granularity": "看護職調査回答者集計",
+        "population_and_measure": "感染者及び関係者への差別",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "H03-16",
+      "title": "社会性及び発達への影響",
+      "domain": "H03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2014～2020年出生",
+        "granularity": "神戸市・18か月健診・出生群",
+        "population_and_measure": "社会性及び発達への影響",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "P03-9",
+      "title": "政策解除後の効果持続期間",
+      "domain": "P03",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020～2021年（研究別、連続系列ではない）",
+        "granularity": "研究別・地域別の公表推定値またはモデル概要",
+        "population_and_measure": "政策解除後の効果持続期間",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "C05-9",
+      "title": "所得格差",
+      "domain": "C05",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017・2021・2023調査年",
+        "granularity": "全国・世帯単位及び等価所得世帯員単位・4所得定義",
+        "population_and_measure": "所得格差",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+          "data/metadata/c01/c01_fy2017_2024_highschool_eight_year_original_denominator_integrated_qa_20261202.json"
+        ],
+        "gate": "Source context is tested cases, sentinel sites, pupils/enrollment, participants, institutions or sampled units. Population-stock denominators are not interchangeable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "NEW-SUPPLY-01",
+      "title": "一般感染対策用品の需給バランス及び配分格差",
+      "domain": "",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2019Q1～2020Q3；2020年6～12月の配布",
+        "granularity": "全国・四半期・物資別・施設群別",
+        "population_and_measure": "一般感染対策用品の需給バランス及び配分格差",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "X01-1",
+      "title": "全国・都道府県・市区町村",
+      "domain": "X01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020-01-06～2020-06-28（定義台帳記載）",
+        "granularity": "都道府県別・日次（市区町村未確認）",
+        "population_and_measure": "全国・都道府県・市区町村",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "X01-3",
+      "title": "年齢",
+      "domain": "X01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "DEMOGRAPHIC_COVARIATE_NOT_A_SECOND_POPULATION_SOURCE",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Age and sex use the same saved Japanese-population dataset; these are covariates and should not generate duplicate research observations.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024年",
+        "granularity": "全国・年次・性別・19年齢階級（日本人人口）",
+        "population_and_measure": "年齢",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Age and sex use the same saved Japanese-population dataset; these are covariates and should not generate duplicate research observations.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "X01-4",
+      "title": "性別",
+      "domain": "X01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "DEMOGRAPHIC_COVARIATE_NOT_A_SECOND_POPULATION_SOURCE",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Age and sex use the same saved Japanese-population dataset; these are covariates and should not generate duplicate research observations.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024年",
+        "granularity": "全国・年次・性別・19年齢階級（日本人人口）",
+        "population_and_measure": "性別",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Age and sex use the same saved Japanese-population dataset; these are covariates and should not generate duplicate research observations.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "X01-5",
+      "title": "所得",
+      "domain": "X01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2021-02-13まで（研究対象終期）",
+        "granularity": "47都道府県を対象とした所得群別研究推定値（個票なし）",
+        "population_and_measure": "所得",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "X01-12",
+      "title": "障害の有無",
+      "domain": "X01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2019年",
+        "granularity": "2019年WG・ES・制度利用有無別サンプルクロス集計",
+        "population_and_measure": "障害の有無",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "X01-13",
+      "title": "基礎疾患",
+      "domain": "X01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020年4～5月",
+        "granularity": "全国インターネット標本・疾患別推定",
+        "population_and_measure": "基礎疾患",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "X01-16",
+      "title": "季節性",
+      "domain": "X01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2020年基準",
+        "granularity": "CPI季節品目の重み規則",
+        "population_and_measure": "季節性",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "X01-19",
+      "title": "国内外の経済情勢",
+      "domain": "X01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "GDP 2017～2024年度；CPI 2010年1月～2026年10月",
+        "granularity": "全国・年度GDP（名目・実質）、月次季節調整済CPI",
+        "population_and_measure": "国内外の経済情勢",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    },
+    {
+      "id": "X01-20",
+      "title": "パンデミック以前からの長期的傾向",
+      "domain": "X01",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "denominator_class": "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER",
+      "prior_population_rate_permission": false,
+      "prior_reason": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+      "analysis_permission": false,
+      "release_requirements": [
+        "current seven-condition evidence",
+        "formal adoption",
+        "compatible period/geography/unit/denominator",
+        "explicit analysis release"
+      ],
+      "chapter_candidates": [
+        "研究手法",
+        "結果・考察",
+        "引用文献・参考文献"
+      ],
+      "issue20_comparison": {
+        "period": "2017～2024年",
+        "granularity": "全国・年次・失業率",
+        "population_and_measure": "パンデミック以前からの長期的傾向",
+        "denominator_evidence": [
+          "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv"
+        ],
+        "gate": "Not individually certified to use an annual prefecture-population denominator; do not infer per-capita measure from a count or context variable.",
+        "population_link": "NO_NEW_CERTIFICATION",
+        "published_rate_rule": "公表済み割合の分子・分母と対象範囲を出典のまま保持。独自算出は保留。",
+        "acquisition_qa_ref": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json"
+      }
+    }
+  ],
+  "qa": {
+    "PASS": 16,
+    "HOLD": 93,
+    "adopted": 0,
+    "analysis": "STOPPED"
+  },
+  "combined": {
+    "rows": 53361,
+    "numeric": 50726,
+    "markers": 2635
+  },
+  "issue20_followup": {
+    "recorded_at_jst": "2026-12-12T00:30:43.355+09:00",
+    "prior_blob": "4626ca1a3f98a432d0abfcb7a8c814cf229c5bb1",
+    "source_head": "f3670c90e563648eb2f3d1d818fda1e8a404f051",
+    "boundary": "分母適合性の再認証と独自分析なし。",
+    "latest_denominator_update_head": "f6eb3eebac4c399c2e40ce7daf9280331fe855b6",
+    "latest_scope_reconciliation": "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+  }
+}

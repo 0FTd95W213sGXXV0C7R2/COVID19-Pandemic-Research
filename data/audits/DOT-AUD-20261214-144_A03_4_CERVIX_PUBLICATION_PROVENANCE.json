@@ -1,0 +1,96 @@
+{
+  "id": "DOT-AUD-20261214-144",
+  "item": "A03-4",
+  "scheduled_jst": "2026-12-14T04:30:00+09:00",
+  "recorded_jst": "2026-12-14T04:31:20.316+09:00",
+  "input_commit": "8c724ba34a8e67aa129f7d6e7d236f597677bfdd",
+  "scope": "2016年国民生活基礎調査・全国の女性20～69歳・過去2年の子宮頸がん検診受診率。既知の表示差という1座標を対象にした公表経路の目的照合。",
+  "frame": {
+    "type": "PURPOSIVE_FULL_ENUMERATION_WITHIN_SELECTED_DOCUMENTS_NOT_RANDOM",
+    "N": 5,
+    "k": 5,
+    "rate": 1,
+    "reference_pct": "42.3",
+    "match": 2,
+    "different_publication_value": 3,
+    "indeterminate": 0,
+    "cumulative_unique_research_coordinates": 1,
+    "note": "資料5件を照合。統計原値5件の独立照合ではなく単一座標の5公表箇所。修正告知は比較件数外、全刊行物の網羅ではない。"
+  },
+  "evidence": [
+    {
+      "id": "notice",
+      "url": "https://ganjoho.jp/reg_stat/news/2017/index.html",
+      "pdf_page": null,
+      "bytes": 56856,
+      "sha256": "d24564bd8cc96e83192acd9d2b72edb5c3482d3be60ff9f44c6b1393cb654523",
+      "published_pct": null,
+      "locator": "2017-08-10項目：国民生活基礎調査由来の2016年子宮頸がん検診値を修正。数値、地域範囲、修正理由の明示なし。"
+    },
+    {
+      "id": "domestic18",
+      "url": "https://ganjoho.jp/public/qa_links/report/statistics/pdf/cancer_statistics_2018_date_E.pdf",
+      "pdf_page": 52,
+      "bytes": 1856413,
+      "sha256": "5c613b0131ad6859fa52fe0111c41f9d69224c42ee3f473b1d7c9eb9930b3243",
+      "published_pct": "42.3",
+      "locator": "がんの統計2018 表16 女性2016・全国行。NCC国内系列。"
+    },
+    {
+      "id": "domestic19",
+      "url": "https://ganjoho.jp/public/qa_links/report/statistics/pdf/cancer_statistics_2019_data_J.pdf",
+      "pdf_page": 54,
+      "bytes": 4330894,
+      "sha256": "2ccf6f3eae32090664dc33547cd903fc71e7975697a79b3fa826d227c0c5b063",
+      "published_pct": "42.3",
+      "locator": "がんの統計2019 表17 女性2016・全国行。NCC国内系列。"
+    },
+    {
+      "id": "appendix19",
+      "url": "https://ganjoho.jp/public/qa_links/report/statistics/pdf/cancer_statistics_2019_app_J.pdf",
+      "pdf_page": 10,
+      "bytes": 1883205,
+      "sha256": "3a7dfb637b647fdc70818c174108544cc39d2804a37dccba4dcf9191448ca45b",
+      "published_pct": "42.4",
+      "locator": "がんの統計2019 国際比較、Japan (S) 2016、20～69歳、2年。OECD Health Statistics 2019を明記。"
+    },
+    {
+      "id": "mhlw",
+      "url": "https://www.mhlw.go.jp/toukei/list/dl/20-21-h28_rev2.pdf",
+      "pdf_page": 42,
+      "bytes": 10278174,
+      "sha256": "9293f5ce5ffd588137d54bee739f930e0e30a8e015807840ec5b484e8e76f476",
+      "published_pct": "42.4",
+      "locator": "厚労省 平成30年グラフでみる世帯の状況。健康日本21の実績欄、脚注3は20～69歳、過去2年。"
+    },
+    {
+      "id": "policy",
+      "url": "https://www.mhlw.go.jp/wp/seisaku/hyouka/dl/r02_jizenbunseki/zentai.pdf",
+      "pdf_page": 76,
+      "bytes": 18048669,
+      "sha256": "832a51f771d45106646d8159b864e4d162fa1deedc46a5d406796ebe247352e5",
+      "published_pct": "42.4",
+      "locator": "厚労省令和2年度事前分析表・平成28年基準値。旧過去1年を33.7%と別記。"
+    }
+  ],
+  "source_integrity": "公式配信のレスポンスを直接保存したバイトのSHA-256を独立計算。原本ファイルを研究ブランチに重複追加しない。PDFページはファイル先頭からの通番。",
+  "reuse": {
+    "audit": "data/audits/DOT-AUD-20261213-130_A03_4_OFFICIAL_RATE_DEFINITION_RESULT.json",
+    "workbook": "data/raw/research/a03/A03-4_NCC_PREF_CANCER_SCREENING_RATE_2007_2025_20261007.xlsx",
+    "commit": "df2e9d08e077dde20fc1a9a31801a7e3237c8e36",
+    "workbook_sha256": "1ca9430a425aa61e457b17cfc4a1e416fe9580d74555bff5a881fc0f8758931d",
+    "coordinate": "X436",
+    "underlying_pct": "42.34756817764246",
+    "reported_pct": "42.3"
+  },
+  "finding": [
+    "国内NCC系列と厚労省政策資料・OECD引用系列で表示値が分岐。同一2019年刊行物の国内表と国際比較付録にも両値が共存し、出版年だけで判別不可。",
+    "両方が過去2年であり、1年と2年の違いではない。厚労省資料では過去1年は33.7%。",
+    "NCCの修正記録の存在は確定。告知本文が旧値・新値・計算方法を明示しないため、42.4→42.3がその変更だったことや丸めのみが原因とは断定しない。自治体への波及未確認。"
+  ],
+  "protocol": "NCC国内系列の比較では当該版とセルを明示し、厚労省政策・OECD転載の42.4を同系列へ代入しない。両資料の値を保存し、どちらも横断して上書きしない。",
+  "unresolved": "計算差の根因、修正前XLSX、NCCの2016年第11表表記の来歴。修正前版・元の精度または公式の補足が得られた場合のみ追跡。同じ5箇所を繰り返さない。",
+  "research_data_changes": 0,
+  "quality": "HOLD_UNCHANGED",
+  "analysis": "NOT_RUN"
+}

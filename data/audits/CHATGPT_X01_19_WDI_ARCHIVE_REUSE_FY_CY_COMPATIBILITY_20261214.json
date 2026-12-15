@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "item_id": "X01-19",
+  "recorded_at_jst": "2026-12-14T23:36:00+09:00",
+  "recorded_at_precision": "minute (conversation-local clock; not independent wall clock measurement)",
+  "audit_type": "existing_owner_original_archive_reuse_and_temporal_compatibility",
+  "source_archive_evidence": "data/audits/DOT-AUD-20261214-180_X01_19_WDI_ORIGINAL_BYTES.json",
+  "archived_api_responses": [
+    {
+      "path": "data/raw/research/dot-wdi-20261214/X01-19-WDI-GDP-2017-2024.json",
+      "git_blob_sha": "031abc57f977beba00feed2615f8d5fe96e32fd8",
+      "source_sha256_from_dot": "2924c4fe5d94428230010ab7598b840ed44e489e22aaadb95b6195aba05d2663",
+      "source_bytes_from_dot": 5239,
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "rows": 24
+    },
+    {
+      "path": "data/raw/research/dot-wdi-20261214/X01-19-WDI-CPI-2017-2024.json",
+      "git_blob_sha": "ee0c119c25a9fc4c0c5a09a413d674b79ad9199e",
+      "source_sha256_from_dot": "8773ff0db9896d63b81517b2c9bc3e133b3d317e18fc23cf4ecd678b4a2e28c6",
+      "source_bytes_from_dot": 5554,
+      "indicator": "FP.CPI.TOTL.ZG",
+      "rows": 24
+    }
+  ],
+  "checked_this_turn": {
+    "github_files_fetched": 2,
+    "github_blob_sha_match_dot_record": 2,
+    "json_parse_success": 2,
+    "rows": 48,
+    "unique_indicator_geo_year_keys": 48,
+    "countries": [
+      "USA",
+      "CHN",
+      "WLD"
+    ],
+    "years": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "null_or_nonfinite_values": 0,
+    "duplicate_keys": 0,
+    "header_sourceid": "2",
+    "header_lastupdated": "2026-11-11",
+    "source_sha256_recomputed_from_downloaded_bytes": false,
+    "reason": "Github text connector readback provides JSON content and blob SHA, not an independently captured original byte stream; DOT original-byte receiver-side SHA/byte-comparison is reused, not claimed as a new test."
+  },
+  "prior_independent_full_scope_match": {
+    "reference": "data/audits/DOT-AUD-20261214-180_X01_19_WDI_ORIGINAL_BYTES.json",
+    "matched": 48,
+    "expected": 48,
+    "unexpected": 0,
+    "raw_byte_verification": true,
+    "evidence_class": "prior-Dot-attested, not rerun"
+  },
+  "statistical_aggregation": {
+    "world_cpi_2022": "RESOLVED_MEDIAN",
+    "audit": "data/audits/CHATGPT_X01_19_WDI_2022_WORLD_CPI_MEDIAN_179_SOURCE_REPRO_20261214.json",
+    "caution": "World CPI is cross-economy median, not world consumer-expenditure-weighted inflation. Do not linearly aggregate or interpret as weighted world household CPI."
+  },
+  "temporal_join": {
+    "domestic_fiscal_gdp": {
+      "years": "FY2017–FY2024",
+      "period_start_month": 4,
+      "period_end_month_next_year": 3,
+      "unit": "JPY billion level (nominal/real); annual percentage growth must be computed from same-vintage levels before comparison",
+      "vintage_references": [
+        "data/audits/CHATGPT_X01_19_GDP_20260608_VS_20240130_VINTAGE_16_20261214.json",
+        "data/audits/CHATGPT_X01_19_GDP_2017_2024_16_XLSX_API_BOUND_S_PASS_20261214.json"
+      ]
+    },
+    "international_wdi": {
+      "years": "CY2017–CY2024",
+      "period_start_month": 1,
+      "period_end_month": 12,
+      "unit": "annual percent change (GDP volume growth and CPI inflation separately)",
+      "countries": [
+        "USA",
+        "CHN",
+        "WLD"
+      ]
+    },
+    "valid_for_context": "Display as separate contextual yearly series with explicit FY/CY labeling, different units, source vintage and geography, without treating same year labels as exactly coextensive intervals.",
+    "invalid": "Treat Japan FY2022 GDP (2022-04–2023-03) as a contemporaneous observation of WDI CY2022 (2022-01–2022-12); equate GDP level with annual growth percentage; mix real with nominal or cross-vintage GDP levels; equate WLD CPI median with US CPI/general weighted inflation.",
+    "potential_alignment": "For GDP GDP comparisons, acquire Japanese calendar-year real GDP growth from one consistent official source (e.g. Japan national accounts calendar-year series or WDI NY.GDP.MKTP.KD.ZG JPN). Alternatively, use compatible quarterly observations to aggregate Japanese fiscal/calendar windows with a defensible formula and revision-vintage control. Direct calendar-year comparison with USA/CHN/WLD then requires series definition/real-price basis reconciliation.",
+    "for_analysis": "For causal inference, use common chronological frequencies and explicit lags/exposure periods; an annual WDI indicator cannot be transformed into a monthly explanatory variable by repetition or interpolation without a separately justified model; do not start integration/analysis until I/A gates are authorized.",
+    "required_additional_qa": [
+      "Choose precise Japanese calendar-year target or common quarterly aggregation and prove original published observation scope.",
+      "Verify Japan/foreign GDP measurement definitions, vintage and temporal alignment.",
+      "Confirm whether median world CPI is the intended covariate; otherwise use appropriately defined separate country/region indicators."
+    ]
+  },
+  "classification": {
+    "existing_domestic_S": "PASS_BOUNDED",
+    "wdi_source_subseries": "SOURCE_ARCHIVE_EVIDENCE_PRESENT_REVIEW_ELIGIBLE",
+    "wdi_formal_S_promotion": "NOT_CHANGED",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "legacy_qa": "HOLD",
+    "source_pass_item_delta": 0
+  },
+  "scope_and_limitations": [
+    "The 2022 CPI 179-country order-statistic reproduction is previously completed, not re-acquired.",
+    "No new JPSRE host authorization or deployment is implied.",
+    "No independently recomputed raw HTTP SHA in this turn; reuse Dot's documented full-byte audit.",
+    "FY/CY compatibility is a metadata/logic audit; no new matched Japanese calendar-year data were downloaded or analyzed.",
+    "Parallel workers may update QA counts; do not write a stale aggregate count."
+  ]
+}

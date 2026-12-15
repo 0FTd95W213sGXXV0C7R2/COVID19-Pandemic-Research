@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "item": "X01-19",
+  "recorded_at_jst": "2026-12-14T23:51+09:00",
+  "recorded_precision": "approximate minute; JPSRE real tool check at 2026-12-14T23:50:57.228+09:00",
+  "purpose": "Resolve what can and cannot count as X01-19 coverage without inventing unspecified macroeconomic covariates or needlessly reacquiring fixed, source-verified originals",
+  "repository": {
+    "branch": "research/acquisition-qa-r142",
+    "official_research_plan": "README.md",
+    "plan_locus": {
+      "macro_indicators": "C05 chapter real/nominal GDP and CPI",
+      "cross_domain": "X01 chapter domestic and foreign economic conditions and long-term trend, plus region/age/income disaggregation",
+      "acquisition_framework": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv (X01-19 entry at line 109)",
+      "qa": "management/QA_STANDARD_20261214.md"
+    }
+  },
+  "requirement_interpretation": {
+    "explicit_macro_family": [
+      "real GDP",
+      "nominal GDP",
+      "consumer price index",
+      "domestic and foreign economic circumstances"
+    ],
+    "formal_precision": "Plan does not explicitly select target foreign economies, econometric explanatory variables, fixed start/end for all series, or outcome alignment. Do not invent 47-prefecture GDP or international municipal age-gender GDP requirements.",
+    "existing_acquisition_register_dated": "2026-12-08",
+    "old_record_lag": "Original acquisition register is historical and does not include the 2026-12-14 source QA upgrades."
+  },
+  "verified_fixed_bounded_sources": [
+    {
+      "variable": "Japan nominal and real GDP level",
+      "scope": "FY2017-FY2024 Japan national",
+      "status": "S_PASS_BOUNDED",
+      "audit": "data/audits/CHATGPT_X01_19_GDP_2017_2024_16_XLSX_API_BOUND_S_PASS_20261214.json",
+      "version": "2024 fiscal annual national accounts 2026-01-30 and separately 2026-06-08 Q1 second preliminary",
+      "constraints": "Versions differ by five source values and must not be mixed; 2017–24 FY only"
+    },
+    {
+      "variable": "Japan real GDP annual growth",
+      "scope": "CY2017-CY2024 Japan national",
+      "status": "S_PASS_BOUNDED",
+      "audit": "data/audits/CHATGPT_X01_19_JAPAN_CY_REAL_GDP_8_ORIGINAL_QA_20261214.json",
+      "version": "2026-12-08 second estimate",
+      "constraints": "Published 1 decimal; CY only"
+    },
+    {
+      "variable": "Japan monthly seasonally adjusted CPI indices",
+      "scope": "national monthly Jan 2010–Oct 2026, 5 published subseries (1010 values)",
+      "status": "S_PASS_BOUNDED",
+      "audit": "data/audits/CHATGPT_X01_19_DOMESTIC_CPI_SA_201001_202610_1010_BOUND_S_PASS_20261214.json",
+      "constraints": "seasonal adjustment, base and revision fixed. National monthly levels are not directly international annual inflation rates"
+    },
+    {
+      "variable": "WDI real GDP annual growth",
+      "scope": "CY2017-CY2024 USA/CHN/WLD 24 values",
+      "status": "S_PASS_BOUNDED",
+      "audit": "data/audits/CHATGPT_X01_19_WDI_48_ORIGINAL_ACCEPTANCE_AND_GDP_DEFINITION_20261214.json",
+      "version": "WDI source2 lastupdated 2026-11-11",
+      "constraints": "WLD weighted aggregate; source-vintage not synchronized with Cabinet Office"
+    },
+    {
+      "variable": "WDI CPI annual percent inflation",
+      "scope": "CY2017-CY2024 USA/CHN/WLD 24 values",
+      "status": "S_PASS_BOUNDED",
+      "audit": "data/audits/CHATGPT_X01_19_WDI_48_ORIGINAL_ACCEPTANCE_AND_GDP_DEFINITION_20261214.json",
+      "version": "WDI source2 lastupdated 2026-11-11",
+      "constraints": "WLD median, not expenditure-weighted world inflation, cannot directly compare with Japan monthly seasonally-adjusted CPI index"
+    }
+  ],
+  "current_named_integration": {
+    "status": "PASS_BOUNDED_NAMED_USE",
+    "scope": "descriptive comparative CY2017–2024 GDP annual growth Japan/USA/CHN/WLD only",
+    "audit": "data/audits/CHATGPT_X01_19_CY_GDP_DESCRIPTIVE_COMPATIBILITY_I_QA_20261214.json"
+  },
+  "coverage_gates": [
+    {
+      "id": "C-MACRO-01",
+      "question": "Does X01-19 require a particular fixed set of world economies beyond USA/CHN/WLD and a fixed international research observation period?",
+      "status": "RESEARCH_SPECIFICATION_MISSING",
+      "action": "Need research question/outcome to fix geographical selection and period; not safe to search/collect indefinite macro datasets."
+    },
+    {
+      "id": "C-MACRO-02",
+      "question": "Are published national macro series sufficient or are prefectural/industry-level macro covariates needed for a named cross-domain outcome?",
+      "status": "RESEARCH_SPECIFICATION_MISSING",
+      "action": "Do not infer all cross-domain attributes are defined for every economic measure; choose named outcome first."
+    },
+    {
+      "id": "C-MACRO-03",
+      "question": "Does nominal GDP have to be comparable internationally in a specified currency or purchasing-power standard?",
+      "status": "NOT_EVIDENCED",
+      "action": "Existing FY nominal GDP is in Japan nominal billions yen; international real GDP annual growth metric is a different measurement; require explicitly selected purpose before seeking FX/PPP comparators."
+    },
+    {
+      "id": "C-MACRO-04",
+      "question": "Is CPI intended as national monthly seasonally adjusted index, national calendar-year inflation rate, or cross-country inflation?",
+      "status": "NOT_DEFINED",
+      "action": "Separate domestic CPI SA level and WDI annual CPI inflation. WLD is median. Do not combine without definition and period conversion."
+    },
+    {
+      "id": "C-MACRO-05",
+      "question": "What is the exact exogeneity/confounder timing relative to policy implementation and health outcomes?",
+      "status": "NOT_ASSESSED",
+      "action": "Pandemic impact variables may require monthly/quarterly and pre/post temporal lags. A direct join to CY GDP lacks identification and would lead to temporal aggregation bias."
+    },
+    {
+      "id": "C-MACRO-06",
+      "question": "Are requested economic long-term baseline trends from before pandemic sufficiently represented?",
+      "status": "PARTIAL_FIXED",
+      "action": "National Japan CPI starts 2010, real annual GDP for international comparative table starts 2017. Whether baseline is sufficiently long depends on outcome start and specified pre-trend analysis; do not fabricate completeness."
+    },
+    {
+      "id": "C-MACRO-07",
+      "question": "What about official published data beyond current bounded 2017–2024 and through Oct 2026 domestic CPI?",
+      "status": "OUTSIDE_FIXED_SCOPE_NOT_TESTED",
+      "action": "Officially available beyond fixed observations is not proven absent; avoid claiming fully acquired. Fix target period and only then fetch relevant missing published years."
+    }
+  ],
+  "decision": {
+    "S": "PASS_FOR_LISTED_BOUNDED_SOURCES",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "PASS_BOUNDED_NAMED_USE_FOR_DESCRIPTIVE_REAL_GDP_ONLY",
+    "A": "NOT_AUTHORIZED",
+    "old_legacy": "HOLD",
+    "new_S_item_count_increment": 0,
+    "new_acquisitions": 0,
+    "unneeded_reacquisitions_avoided": true,
+    "overall_C_PASS": false,
+    "missing_not_published_claim": false,
+    "main_hypothesis_or_full_study_scope_modified": false
+  },
+  "jpsre": {
+    "service_checked_at_jst": "2026-12-14T23:50:57.228+09:00",
+    "originalAcquisition": "AVAILABLE",
+    "ownerArchive": "AVAILABLE",
+    "csvParser": "AVAILABLE",
+    "pdfParser": "DISABLED",
+    "source_capability_check": "e-Stat official source configured, World Bank not in JPSRE permitted official hosts for this workflow",
+    "new_downloads": "NONE",
+    "note": "JPSRE status is technical readiness, not a new source QA proof."
+  },
+  "next_action": "Select a different existing research HOLD item with bounded source evidence for immediate QA progress, rather than manufacturing X01-19 complete coverage from undefined macro scope. Retain these requirements as explicit C gates until a specific analysis purpose has been defined."
+}

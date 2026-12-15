@@ -1,0 +1,108 @@
+{
+  "audit_id": "CHATGPT_X01_5_2014_INCOME_ORIGINAL_BYTES_AND_47_REPLAY_BOUNDED_SOURCE_20261215",
+  "recorded_at_jst": "2026-12-15T08:13:44.867+09:00",
+  "starting_head": "50311ddc2117079f9afda92abefeee366470d102",
+  "item_id": "X01-5",
+  "scope": "2014 regionally price-adjusted mean annual household income (1,000 JPY) at 47 prefectures, 5 printed intervals in Yoshikawa & Kawachi (2021) supplement",
+  "originals": [
+    {
+      "path": "data/raw/research/x01-5/yoshikawa_kawachi_2021_supplement1.pdf",
+      "archive_bytes": 751699,
+      "sha256_expected": "f10a68d8fe103c3ca4d7fa09ba797c36b69d605222603c52d3c47075db493a6b",
+      "sha256_recalculated": "f10a68d8fe103c3ca4d7fa09ba797c36b69d605222603c52d3c47075db493a6b",
+      "git_blob": "9f03a381976f9f287d350dd842a54bccc1a23a3d",
+      "acquisition_window_jst": [
+        "2026-12-15T04:32:03+09:00",
+        "2026-12-15T04:33:16.446+09:00"
+      ],
+      "exact_http_acquisition_time_unconfirmed": true,
+      "author_doi": "10.1001/jamanetworkopen.2021.17060",
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8281007/supplementaryFiles"
+    },
+    {
+      "path": "data/raw/research/x01-5/stat_kouri_structural_2014_summary.pdf",
+      "archive_bytes": 816216,
+      "sha256_expected": "6c81dab3f3e37ec11a1d2c3625e1f2eec38ccbc47becb23b776381ac34f5f809",
+      "sha256_recalculated": "6c81dab3f3e37ec11a1d2c3625e1f2eec38ccbc47becb23b776381ac34f5f809",
+      "git_blob": "358c22089dbde7c9c7bfe4d76b61b904dca62a0e",
+      "source": "https://www.stat.go.jp/data/kouri/kouzou/pdf/g_2014.pdf",
+      "printed_page": 13
+    }
+  ],
+  "independent_sha256_method": "Read GitHub base64 original bytes, decode, SHA-256 with pure JS; abc NIST test vector validated; compare against earlier auditor manifests. No source re-download.",
+  "jpsre": {
+    "version": "v20",
+    "service_checked_at_jst": "2026-12-15T08:13:44.867+09:00",
+    "stat_table": "0003121607",
+    "metadata_retrieved_at_jst": "2026-12-15T08:12:35.847+09:00",
+    "table_updated": "2026-10-30",
+    "table_title": "［総世帯］地域編第13表　地域別１世帯当たり１か月間の収入と支出",
+    "source": "https://www.e-stat.go.jp/dbview?sid=0003121607",
+    "source_original_api_bytes_independently_verified": false,
+    "existing_values_source_audits": [
+      "data/audits/DOT-AUD-20261215-183_X01_5_2014_GOVERNMENT_INPUT_REPLAY_6.json",
+      "data/audits/DOT-AUD-20261215-184_X01_5_2014_GOVERNMENT_INPUT_REPLAY_47.json"
+    ]
+  },
+  "checks": {
+    "original_sha_matches": 2,
+    "archived_originals_reused": 2,
+    "source_downloads": 0,
+    "expected_prefecture_count": 47,
+    "verified_unique_prefectures": 47,
+    "values_recomputed": 47,
+    "values_matched": 47,
+    "mismatches": [],
+    "formula": "ROUND_HALF_UP(nominal (1000 JPY) ×100 / all-items regional price index)",
+    "author_47_values_source_reference": "data/audits/DOT-AUD-20261215-182_X01_5_YOSHIKAWA_KAWACHI_INCOME.json",
+    "dot_57_published_supplement_coordinates_inherited": true,
+    "reextracted_pdf_cells_this_turn": false,
+    "author_printed_ranges": [
+      [
+        3913,
+        4779
+      ],
+      [
+        4780,
+        5084
+      ],
+      [
+        5085,
+        5479
+      ],
+      [
+        5480,
+        5704
+      ],
+      [
+        5705,
+        6290
+      ]
+    ],
+    "derived_counts": [
+      9,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  "limitations": [
+    "Original author supplementary eTable 2/3 fixed source data only, not individual income, current income, or full causal study results.",
+    "2014 survey year income reference December 2013-November 2014; present e-Stat table updated 2026-10-30; exact author computation code/vintage not confirmed.",
+    "Exact publisher PDF HTTP acquisition time was not registered by prior audit, though audit session time bounds source storage; do not invent exact fetch timestamp.",
+    "Previously audited 57 PDF cells not re-extracted here; performed independent source-byte integrity and independent calculation against stored original/official values.",
+    "No named-policy income-stratified causal effects or downstream model assessed."
+  ],
+  "QA": {
+    "before": "HOLD",
+    "after": "HOLD",
+    "reason": "Proven source-byte integrity and 47-source value replication, but exact original acquisition timestamp and full source-scope boundary certification are not documented sufficiently for unqualified S-PASS; propose bounded S scope after resolving event provenance.",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "formal_adoption": "UNCHANGED",
+    "no_upgrade_this_turn": true
+  },
+  "next": "Recover demonstrable original acquisition event timestamp if available in existing immutable logs, and establish explicit bounded S scope; only then decide formal ledger update, without inflating the full income/covid-effect study."
+}

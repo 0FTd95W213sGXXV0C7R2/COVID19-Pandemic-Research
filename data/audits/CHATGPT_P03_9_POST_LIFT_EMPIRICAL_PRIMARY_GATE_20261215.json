@@ -1,0 +1,75 @@
+{
+  "item": "P03-9",
+  "recorded_at_jst": "2026-12-15T10:35+09:00 (minute-level; service capabilities time 10:35:46.698 JST)",
+  "title": "Primary Japanese post-lift effects: direct outcome and quantity gate",
+  "qa_rule": "management/QA_STANDARD_20261214.md",
+  "sources": [
+    {
+      "title": "How does the impact of the COVID-19 state of emergency change? An analysis of preventive behaviors and mental health using panel data in Japan",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8801907/",
+      "pmcid": "PMC8801907",
+      "method": "Five-wave individual panel survey March-June 2020; DID early 7-prefecture versus delayed 2-prefecture declaration; 8,463 observations, 1,699 groups",
+      "policy_lift": "2020-05-25",
+      "reported_result": "Time 5 post deregulation preventive-behavior coefficient 0.47 (SE 0.02) versus Time 4 0.63 (SE 0.02), and Time 5 × Treatment 0.19 (SE 0.05) for preventive behaviors; effect still detectable at fifth wave.",
+      "coordinates": "Table 1 all genders, Results paragraphs; survey Fig 1",
+      "actual_persistence_duration_days_reported": false,
+      "restriction": "Time 5 is a survey wave, not published time to complete effect disappearance; comparison is timing of declaration, and attenuation is not proven expiration."
+    },
+    {
+      "title": "COVID-19 with Stigma: Theory and Evidence from Mobility Data",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7502807/",
+      "pmcid": "PMC7502807",
+      "method": "Prefecture-day Google mobility fixed and random effects 2020-03-10 through 2020-06-22",
+      "policy_lift": "Prefecture-specific; 2020-05-25 for late-lifting metro areas",
+      "reported_result": "Post-declaration retained mobility suppression: retail post -6.410 (SE 0.387), under -19.955 (SE 0.513), Table 2; other post coefficients negative, statistically significant.",
+      "coordinates": "Data section sample period; Table 2 rows under/post; Conclusion",
+      "actual_persistence_duration_days_reported": false,
+      "restriction": "28-day post-lift analysis window is not survival duration or measured effect death; post dummy averages all post period."
+    },
+    {
+      "title": "Japanese travel behavior trends and change under COVID-19 state-of-emergency declaration: Nationwide observation by mobile phone location data",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7833687/",
+      "pmcid": "PMC7833687",
+      "doi": "10.1016/j.trip.2020.100288",
+      "method": "Observational mobile phone mobility; first Japanese state of emergency",
+      "reported_result": "Reduced trips returned slowly instead of immediately after lifting",
+      "actual_persistence_duration_days_reported": false,
+      "restriction": "Qualitative recovery statement is not a measured duration or causal residual longevity."
+    }
+  ],
+  "primary_endpoint_available": "Empirical continued behavior after lifting observed",
+  "strict_endpoint_missing": "Time from lifting until attenuation to pre-defined zero/significance threshold, with uncertainty and comparable policy-specific causal identification.",
+  "jpsre_v20": {
+    "deployment": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "capabilities_checked_at_jst": "2026-12-15T10:35:46.698+09:00",
+    "publisher_source_input_validation": "BATCH_INPUT_REJECTED",
+    "rejected": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8801907/",
+        "code": "OFFICIAL_HOST_NOT_APPROVED"
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7502807/",
+        "code": "OFFICIAL_HOST_NOT_APPROVED"
+      }
+    ],
+    "source_download_attempted": false,
+    "source_original_archived": false
+  },
+  "evidence_quality": {
+    "original_article_text_read": true,
+    "source_byte_sha256": false,
+    "github_original_archived": false,
+    "primary_value_crosscheck": "Direct on-screen publisher/PMC table only, not independently hashed saved original"
+  },
+  "decision": {
+    "S": "HOLD",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "new_S_PASS": 0,
+    "previous_registered_S_PASS": 93,
+    "previous_registered_S_HOLD": 16
+  },
+  "next_action": "Acquire exact PMC publisher full text original through approved GitHub Action, save unmodified bytes + SHA256, verify readback, inspect wave dates and uncertainty; only consider bounded S-PASS for directly published retained intervention-associated behavior, do not claim elapsed time-to-effect-disappearance."
+}

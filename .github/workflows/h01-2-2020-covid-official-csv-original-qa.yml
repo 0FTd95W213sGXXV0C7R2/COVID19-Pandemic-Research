@@ -1,0 +1,52 @@
+name: H01-2 2020 original e-Stat COVID mortality CSV QA
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - scripts/research_management/h01_2_2020_official_csv_layout_qa.py
+      - .github/workflows/h01-2-2020-covid-official-csv-original-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: h01-2-2020-covid-original
+  cancel-in-progress: false
+jobs:
+  source_qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independently audit all 611 original CSV literal cells
+        run: python scripts/research_management/h01_2_2020_official_csv_layout_qa.py
+      - name: Upload full evidence even when QA remains HOLD
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: h01-2-2020-original-611-cell-audit
+          path: |
+            data/audits/CHATGPT_H01_2_2020_OFFICIAL_CSV_LAYOUT_DIAGNOSTIC_20261215.json
+            data/audits/CHATGPT_H01_2_2020_OFFICIAL_CSV_611_CELL_ORIGINAL_QA_20261215.json
+          if-no-files-found: warn
+      - name: Commit source evidence without quality promotion
+        if: success()
+        run: |
+          set -euo pipefail
+          git config user.name "research-qa-bot"
+          git config user.email "research-qa-bot@users.noreply.github.com"
+          git add -f data/audits/CHATGPT_H01_2_2020_OFFICIAL_CSV_LAYOUT_DIAGNOSTIC_20261215.json data/audits/CHATGPT_H01_2_2020_OFFICIAL_CSV_611_CELL_ORIGINAL_QA_20261215.json
+          git diff --cached --quiet && exit 0
+          git commit -m "audit(H01-2): independently compare 611 2020 COVID mortality original CSV cells"
+          for attempt in 1 2 3 4; do
+            git fetch origin research/acquisition-qa-r142
+            git rebase origin/research/acquisition-qa-r142 || { git rebase --abort || true; exit 1; }
+            git push origin HEAD:research/acquisition-qa-r142 && exit 0
+            sleep 2
+          done
+          exit 1

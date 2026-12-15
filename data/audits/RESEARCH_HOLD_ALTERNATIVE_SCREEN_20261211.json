@@ -1,0 +1,132 @@
+{
+  "recorded_at_jst": "2026-12-11T21:47:43.952+09:00",
+  "sources": [
+    {
+      "path": "data/audits/RESEARCH_LITERATURE_MASTER_IDENTITY_AUDIT_20261211.json",
+      "sha": "82dbdc4e794057769e3e154f3a801a5d48ce51d0"
+    },
+    {
+      "path": "data/audits/RESEARCH_MANUSCRIPT_CITATION_MAP_V7_20261211.json",
+      "sha": "1bb2a63207a4040c47da12db8e1e5344f7631193"
+    },
+    {
+      "path": "data/audits/RESEARCH_HOLD_DENOMINATOR_VINTAGE_AUDIT_20261211.json",
+      "sha": "e8c27b9f6460c18f14b968f3e85c416add2a2b09"
+    },
+    {
+      "path": "data/audits/RESEARCH_HOLD_PDF_AUDIT_20261211.json",
+      "sha": "bb7700fcfd103f875f2f5d727b91e6b6dd47b5fb"
+    }
+  ],
+  "checks": [
+    {
+      "doi": "10.3390/ijerph19159720",
+      "status": "ABSTRACT_RETRIEVED",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9367976/",
+      "n": 5667,
+      "avoided": 382,
+      "percent": 6.7,
+      "age": "children under 2",
+      "design": "online survey",
+      "estimates": [
+        {
+          "exposure": "magazines",
+          "aor": 3.19,
+          "ci": [
+            1.68,
+            6.05
+          ]
+        },
+        {
+          "exposure": "public websites",
+          "aor": 0.58,
+          "ci": [
+            0.43,
+            0.77
+          ]
+        }
+      ],
+      "limit": "Subgroup mothers of children over 6 months; association not causation; not poverty or geographic access."
+    },
+    {
+      "doi": "10.1002/1348-9585.12342",
+      "status": "ABSTRACT_RETRIEVED",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9262317/",
+      "baseline": 27036,
+      "followup": 18560,
+      "analysis": 11081,
+      "period": "Dec 2020–Dec 2021",
+      "estimates": [
+        {
+          "wfun": "≥14",
+          "or": 1.87,
+          "ci": [
+            1.43,
+            2.43
+          ]
+        },
+        {
+          "wfun": "≥21",
+          "or": 3.26,
+          "ci": [
+            2.58,
+            4.12
+          ]
+        }
+      ],
+      "reference": "≤13",
+      "limit": "Food insecurity not care avoidance; overlapping thresholds; association only."
+    },
+    {
+      "doi": "10.1016/j.jjie.2023.101304",
+      "status": "PUBMED_NO_RESULT"
+    },
+    {
+      "doi": "10.11151/eds.112.77",
+      "status": "PUBMED_NO_RESULT"
+    },
+    {
+      "doi": "10.1007/s41649-025-00393-x",
+      "status": "PUBMED_NO_RESULT"
+    },
+    {
+      "doi": "10.31662/jmaj.2023-0040",
+      "status": "HTTP_429"
+    }
+  ],
+  "gates": [
+    {
+      "id": "C05-LIT-01",
+      "decision": "HOLD",
+      "release": "Author clarification or verified correction resolving relevant estimates and denominators",
+      "alternative": "Two abstract-verified adjacent outcomes; no direct replacement"
+    },
+    {
+      "id": "C01-LIT-01",
+      "decision": "HOLD",
+      "release": "Verify published identification assumptions and sensitivity results; resolve timing discrepancy",
+      "alternative": "Two education candidates, PubMed lookup unsuccessful"
+    },
+    {
+      "id": "B01-LIT-01",
+      "decision": "HOLD",
+      "release": "Resolve relevant denominators and table inconsistency",
+      "alternative": "A04-LIT-01 existing limited evidence on ECMO allocation; not moral distress prevalence"
+    },
+    {
+      "id": "A05-LIT-01",
+      "decision": "HOLD",
+      "release": "Identify census vintage and access thresholds",
+      "alternative": "No direct substitute established",
+      "correction": "Earlier 14 indicators superseded by methods 12"
+    }
+  ],
+  "counts": {
+    "attempted": 6,
+    "abstract_retrieved": 2,
+    "no_result": 3,
+    "rate_limited": 1,
+    "hold_released": 0
+  },
+  "qa_change": 0
+}

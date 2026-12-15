@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "recordedAtJST": "2026-12-14T14:58:06.891+09:00",
+  "actor": "Research ChatGPT",
+  "researchBranch": "research/acquisition-qa-r142",
+  "issueId": "T01",
+  "topic": "Owner archive status vs authenticated verification and no-network repair",
+  "environment": {
+    "deploymentId": "dpl_2gEB6VbSnmDbhZLCAqKQn4g39XLq",
+    "commitSha": "0967090aa9036ee378c771260e7104e98c6800daff4dba8a0ce3adc2d6242195",
+    "version": "v20",
+    "checkedAtJST": "2026-12-14T14:57:32.787+09:00",
+    "durableStorageStatus": "CONFIGURED",
+    "originalAcquisitionStatus": "CONFIGURED",
+    "qualityState": "HOLD",
+    "evidenceFreshness": "UNBOUND"
+  },
+  "checks": [
+    {
+      "kind": "list_official_acquisition_recoveries",
+      "parameters": {
+        "state": "REPAIR_REQUIRED",
+        "limit": 20
+      },
+      "result": {
+        "returned": 20,
+        "nextCursor": 102,
+        "qualityState": "HOLD",
+        "note": "Limited page only; not total population"
+      }
+    },
+    {
+      "kind": "verify_official_file",
+      "originalSha256": "3f24787241441b05b340ae14f68a5c5d2046e0eed43ca20cca3ae57cff2f59ef",
+      "provenanceSha256": "952cf55031598397c07327298ed0b68ae787ac47ffaa7ea3d7a6a86c917830b9",
+      "repairIndex": false,
+      "result": "FILE_VERIFICATION_UNAVAILABLE",
+      "listedOriginalSaved": true,
+      "listedFailedStage": "INDEX_REGISTRATION"
+    },
+    {
+      "kind": "verify_official_file",
+      "originalSha256": "a9e888be2807dc7155bc98f5ac6345dcac42950026a6db0dd0d7960f81ad4ebd",
+      "provenanceSha256": "110ead5330db24f85ead40e28a4dc2c673313f7c5ffabb379183b57c996e1725",
+      "repairIndex": false,
+      "result": "FILE_VERIFICATION_UNAVAILABLE",
+      "listedOriginalSaved": true,
+      "listedFailedStage": "INDEX_REGISTRATION"
+    },
+    {
+      "kind": "repair_official_acquisition",
+      "recoveryId": "f7e147ed69a953182c165efe22b83b650199aeab0f4cd780684d2370736d333e",
+      "networkAttempted": false,
+      "before": {
+        "revision": 6,
+        "failedStage": "INDEX_REGISTRATION",
+        "originalSaved": true
+      },
+      "after": {
+        "revision": 7,
+        "failedStage": "ORIGINAL_STORAGE",
+        "originalSaved": null,
+        "acquisitionState": "REPAIR_REQUIRED",
+        "errorCode": "ORIGINAL_WRITE_FAILED",
+        "indexState": "PENDING",
+        "updatedAtJST": "2026-12-14T14:58:05.782+09:00"
+      },
+      "result": "FAILED"
+    }
+  ],
+  "interpretation": "CONFIGURED is not readback success. Owner recovery metadata can report originalSaved=true while authenticated verification fails; on repair attempt the state was refreshed to originalSaved=null and ORIGINAL_WRITE_FAILED. Neither bytes nor source authenticity were validated. The prior DOT164 single-case egress-budget diagnosis must not be generalized to these two records.",
+  "action": "No further repair, refetch or readback attempts pending readable quota/owner storage diagnostics. Avoid unverified PASS, changes to research QA/adoption, deployment and budget.",
+  "nextStep": "Read-only check archive remaining quota and storage write/readback diagnostic; verify one owned original only when capacity allows. Reuse separately SHA-verified GitHub originals for research.",
+  "sourceRecords": [
+    "management/HANDOFF.md DOT-AUD-20261214-164",
+    "management/PROBLEMS.md T01",
+    "data/audits/DOT-AUD-20261214-164_JPSRE_ARCHIVE_BUDGET_TRIAGE.json"
+  ]
+}

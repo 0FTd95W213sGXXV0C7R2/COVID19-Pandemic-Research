@@ -1,0 +1,51 @@
+{
+  "id": "R284-E00-7-SEVERE-CASES",
+  "recorded_at_jst": "2026-12-11T16:31:14.926+09:00",
+  "method": "Independent re-execution of full archived official MHLW CSV Date/ALL literal comparison to GitHub research series; verify date sequence and previously stored 7-day moving averages without deriving new research outcomes; this does not query the live MHLW endpoint.",
+  "sources": {
+    "archived_original": {
+      "path": "data/raw/research/r143/E00-7.csv",
+      "git_blob_sha": "67bc76825dfdbbc59c1f39b7909e2c273fefb259",
+      "reported_official_source_sha256": "9a3947cf629c12461978b1d847e668ef33500c354dc1892bf7727d3d0a9d5a61",
+      "upstream_independent_sha_checked": false
+    },
+    "curated": {
+      "path": "MASTER_01_Epidemiology/data/03_Severe_cases/national_severe_cases_daily_20200509_20230508_with_7dMA.csv",
+      "git_blob_sha": "6e1edb7ccce08c44639de27d338383754e6ad465"
+    },
+    "prior_original_comparison": {
+      "path": "data/audits/ORIGINAL_SOURCE_BATCH_R144_20261208.json",
+      "git_blob_sha": "4539c3b080ef63f5b69f9ca36994b99eecd66457"
+    }
+  },
+  "verification": {
+    "archived_raw_dates": 1096,
+    "curated_dates": 1095,
+    "curated_start": "2020-05-09",
+    "curated_end": "2023-05-08",
+    "curated_date_continuity": 1095,
+    "archived_literal_ALL_matches": 1095,
+    "archived_literal_ALL_mismatches": 0,
+    "curated_duplicate_dates": 0,
+    "seven_day_moving_average_formula_verified": 1089,
+    "seven_day_moving_average_mismatches": 0,
+    "initial_average_nulls": 6,
+    "archived_date_outside_curated": [
+      "2023-05-09"
+    ],
+    "archived_outside_curated_ALL_literal": "60",
+    "prefecture_column_total_coverage_or_missingness": "NOT_VALIDATED",
+    "pre_2020_05_09_supplement_series": "NOT_COMPARABLE_WITHOUT_DEFINITION_AUDIT"
+  },
+  "interpretation": "The 1095-day national ALL value subset has no date gaps and matches the saved original for all rows, and stored MA is internally consistent. The original archive includes an additional 2023-05-09 observation not incorporated in the curated 2023-05-08 ending series. Whether it ought to be included in a formally adopted indicator and whether regional/source definitions remained stable require separate decisions. Do NOT silently extend date range, merge earlier ICU/ventilator supplemental series, or call archived 1095 days complete published series.",
+  "quality": {
+    "bounded_archived_original_to_curated_literal": "PASS",
+    "curated_7dma_arithmetic": "PASS",
+    "national_series_source_definition_full_scope": "HOLD",
+    "all_item_seven_condition_QA": "HOLD",
+    "formal_adoption": "HOLD"
+  },
+  "new_official_downloads": 0,
+  "new_research_observations": 0,
+  "new_statistical_effect_or_analysis": 0
+}

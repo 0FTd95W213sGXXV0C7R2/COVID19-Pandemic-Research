@@ -1,0 +1,52 @@
+name: R449 finish H05-5 municipal exclusions FY2017-FY2019
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - data/requests/r449_h05_municipal_2017_2019.txt
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r449-h05-municipal-originals
+  cancel-in-progress: false
+jobs:
+  obtain-verify-and-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconcile previously archived originals without redownload against all 21 published rates
+        run: |
+          if [ -f data/audits/R450_H05_5_MUNICIPAL_EXCLUSION_RATE_21_OF_21.json ]; then
+            python -c "import json,pathlib; a=json.loads(pathlib.Path('data/audits/R450_H05_5_MUNICIPAL_EXCLUSION_RATE_21_OF_21.json').read_text()); assert a['official_rate_matches']==21 and a['prefecture_age_cases_matching']==935 and a['prefecture_age_cases_disagreeing']==0; print('R450_PRIOR_EVIDENCE_VERIFIED')"
+          else
+            python scripts/research_management/r450_h05_municipal_reconcile.py
+          fi
+      - name: Preserve official raw bytes, parsed CSV and audit with remote GitHub readback
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/research/r449
+          git add data/audits/R450_H05_5_MUNICIPAL_EXCLUSION_RATE_21_OF_21.json
+          if ! git diff --cached --quiet; then git commit -m 'R450: reconcile 21 published municipality-excluded rates using verified originals'; fi
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
+          git fetch origin research/acquisition-qa-r142
+          for path in data/raw/research/r449/*.csv data/audits/R450_H05_5_MUNICIPAL_EXCLUSION_RATE_21_OF_21.json; do
+            git show "origin/research/acquisition-qa-r142:$path" | cmp - "$path"
+          done
+          python - <<'PY'
+          import json, hashlib, pathlib
+          audit = json.loads(pathlib.Path('data/audits/R450_H05_5_MUNICIPAL_EXCLUSION_RATE_21_OF_21.json').read_text())
+          for year in audit['years']:
+              original = pathlib.Path(year['raw_original_path']).read_bytes()
+              assert hashlib.sha256(original).hexdigest() == year['source_raw_sha256']
+          print('R449_RAW_BYTES_REMOTE_READBACK_VERIFIED')
+          PY

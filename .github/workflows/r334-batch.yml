@@ -1,0 +1,22 @@
+name: R334 batch CSV independent verification
+on:
+  push:
+    paths:
+      - data/requests/run_r334.txt
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python scripts/source_first_r334_batch.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/audits/R334_BATCH_CSV_QA.json
+          git commit -m "Save R334 batch verification"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          git fetch origin "$GITHUB_REF_NAME"
+          git show "origin/$GITHUB_REF_NAME:data/audits/R334_BATCH_CSV_QA.json" | cmp - data/audits/R334_BATCH_CSV_QA.json

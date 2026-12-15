@@ -1,0 +1,70 @@
+{
+  "audit_id": "CHATGPT_G01_6_20210108_MHLW_BOUNDED_SOURCE_PASS_20261215",
+  "recorded_at_jst": "2026-12-15T01:40:37.378+09:00",
+  "item_id": "G01-6",
+  "rule": "management/QA_STANDARD_20261214.md#8",
+  "baseline_head": "024e49c2d3ade435f55923e006527f086d034a59",
+  "source": {
+    "publisher": "厚生労働省",
+    "document": "田村大臣会見概要",
+    "dated": "2021-01-08",
+    "date_discrepancy": "HTML title 令和３年１月８日, in-page date 令和2年1月8日（金）; calendar weekday and context indicate 2021, retain inconsistency",
+    "url": "https://www.mhlw.go.jp/stf/kaiken/daijin/0000194708_00310.html",
+    "github_path": "data/raw/research/codex-qa-20261215/G01-6-MHLW-20210108.html",
+    "github_blob_sha": "3625aa485559d97752421e88b031da7f788ac669",
+    "jpsre_acquired_at_jst": "2026-12-15T01:40:19.750+09:00",
+    "jpsre_saved_sha256": "ba77f5b374caa145bc7a7f10ad2ed92b090eee1820b15ad65873c0c4dd572ffe",
+    "jpsre_provenance_sha256": "3135ad077a9b9284e782f36745145673d1872b28e55b041f6cd53a319e039acc",
+    "bytes": 78746,
+    "jpsre_verify_result": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+    "chunk": {
+      "count": 1,
+      "chunkBytes": 78746,
+      "complete": true,
+      "sha256": "ba77f5b374caa145bc7a7f10ad2ed92b090eee1820b15ad65873c0c4dd572ffe"
+    },
+    "cross_storage_git_blob_match": true,
+    "source_content_type": "text/html; charset=UTF-8"
+  },
+  "content_check": {
+    "locator": "会見の詳細／質疑／記者質問に続く大臣回答",
+    "claims": [
+      {
+        "id": "TOKYO_DAILY_500",
+        "value": 500,
+        "unit": "new positive reported cases/day",
+        "area": "Tokyo",
+        "comparison": "below",
+        "type": "ministerial indicative threshold, not legally binding automatic rule",
+        "source_quoted_phrase": "500人を割り込む"
+      },
+      {
+        "id": "COMPREHENSIVE_JUDGMENT",
+        "type": "qualitative",
+        "value": "decision is comprehensive, downward infection trend and medical provision matter",
+        "source_quoted_phrase": "総合的に判断する"
+      }
+    ],
+    "matched": 2,
+    "discrepancies": 0,
+    "independent_previous_audit": "data/audits/DOT-AUD-20261211-03_G01_6_RESULT.json",
+    "prior_mismatch": "2024 draft pandemic guideline incorrectly proposed as 2021 release primary evidence; excluded from this bounded decision"
+  },
+  "risk": {
+    "tier": "C",
+    "reason": "verbatim primary-document reference, no transformed quantitative panel; section 8 direct citation confirms locator, wording and source",
+    "sampling": "both named claims directly checked against archived original"
+  },
+  "decision": {
+    "source_before": "HOLD",
+    "source_after": "PASS",
+    "source_scope": "2021-01-08 MHLW ministerial press-conference published original HTML; two named statements on Tokyo daily 500 as a nonbinding indicator and comprehensive judgment. NOT all policy-release events or scientific estimation.",
+    "coverage_before": "HOLD_UNVERIFIED",
+    "coverage_after": "PARTIAL_ACQUISITION",
+    "coverage_gap": "2020-2022 all events, region-specific implementation and actual government release decisions, advisory versus cabinet hierarchy, 2021-09/11 primary PDF source bytes and versions remain unverified",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "legacy_seven_gate": "HOLD"
+  },
+  "notes": "Same 78746-byte payload Git blob SHA matches existing archived source. Source original SHA verified via JPSRE owner readback but not independently rehashed from GitHub bytes in this call; Git blob identity provides cross-storage byte correspondence. No false claim of independent SHA rehash."
+}

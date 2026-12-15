@@ -1,0 +1,159 @@
+{
+  "audit_id": "CHATGPT_H01_2_2017_PREF02_12_OFFICIAL_CSV_API_2145_20261214",
+  "recorded_at_jst": "2026-12-14T21:20:53+09:00",
+  "recorded_time_basis": "Last API page returned at 21:20:53.821 JST; actual GitHub commit is later",
+  "item": "H01-2",
+  "official": "厚生労働省・e-Stat 人口動態統計確定数 都道府県編 第2表",
+  "table_id": "0003412077",
+  "scope": {
+    "year": 2017,
+    "areas": [
+      "02000",
+      "03000",
+      "04000",
+      "05000",
+      "06000",
+      "07000",
+      "08000",
+      "09000",
+      "10000",
+      "11000",
+      "12000"
+    ],
+    "cause_codes": [
+      "02000",
+      "09000",
+      "10000",
+      "18000",
+      "20000"
+    ],
+    "periods": "annual plus 12 months",
+    "sexes": "total,male,female",
+    "ages": "all ages only"
+  },
+  "results": {
+    "expected": 2145,
+    "matched": 2145,
+    "mismatched": 0,
+    "missing": 0,
+    "api_rows": 2145,
+    "unique_api_coordinates": 2145,
+    "non_numeric_selected": 0,
+    "original_csv_files": 11,
+    "per_prefecture": 195
+  },
+  "method": "Read existing GitHub official CSV (decoded, not raw-byte preservation), extract 13 prefecture/month blocks and five major cause codes x 3 sexes from all-ages column. Separately retrieve e-Stat via JPSRE v20 get_statistics 3 pages and perform exact literal string equality with area/cause/month/sex coordinate mapping. No conversions, imputation or historical version substitution.",
+  "api": {
+    "parameters": {
+      "statsDataId": "0003412077",
+      "cdTime": "2017000000",
+      "cdArea": "02000,03000,04000,05000,06000,07000,08000,09000,10000,11000,12000",
+      "cdCat01": "00100",
+      "cdCat02": "00100,00110,00120",
+      "cdCat03": "02000,09000,10000,18000,20000",
+      "limit": "1000"
+    },
+    "pages": [
+      {
+        "start": 1,
+        "from": 1,
+        "to": 1000,
+        "response_sha256": "2ef84c7acd4902db317ad24749d4700f9b07783602e91a2e9e4275cdbd3581a5",
+        "jst": "2026-12-14T21:20:47.175+09:00"
+      },
+      {
+        "start": 1001,
+        "from": 1001,
+        "to": 2000,
+        "response_sha256": "4c9b568348b4c8153cc97557eb0646290538d19854df218d3c2a0ac67bc82179",
+        "jst": "2026-12-14T21:20:51.535+09:00"
+      },
+      {
+        "start": 2001,
+        "from": 2001,
+        "to": 2145,
+        "response_sha256": "f453fecf113ea973fd8ed8865ffdea98ce314c4c96bd34212fc65b1919e3d4ac",
+        "jst": "2026-12-14T21:20:53.821+09:00"
+      }
+    ]
+  },
+  "source_files": [
+    {
+      "area": "02000",
+      "path": "data/raw/research/original-acquisition-20261213/H01-2-000032026009-b28574463627.csv",
+      "matched": 195
+    },
+    {
+      "area": "03000",
+      "path": "data/raw/research/original-acquisition-20261213/H01-2-000032026010-d9e390a8951e.csv",
+      "matched": 195
+    },
+    {
+      "area": "04000",
+      "path": "data/raw/research/original-acquisition-20261213/H01-2-000032026011-bfbf38e07578.csv",
+      "matched": 195
+    },
+    {
+      "area": "05000",
+      "path": "data/raw/research/original-acquisition-20261213/H01-2-000032026012-bbaf574a4312.csv",
+      "matched": 195
+    },
+    {
+      "area": "06000",
+      "path": "data/raw/research/original-acquisition-20261213/H01-2-000032026013-f06b429b9826.csv",
+      "matched": 195
+    },
+    {
+      "area": "07000",
+      "path": "data/raw/research/original-acquisition-20261213/H01-2-000032026014-6bf866967ec4.csv",
+      "matched": 195
+    },
+    {
+      "area": "08000",
+      "path": "data/raw/research/original-acquisition-20261213/H01-2-000032026015-b33ed51db32f.csv",
+      "matched": 195
+    },
+    {
+      "area": "09000",
+      "path": "data/raw/research/original-acquisition-20261213/H01-2-000032026016-75cc33199245.csv",
+      "matched": 195
+    },
+    {
+      "area": "10000",
+      "path": "data/raw/research/original-acquisition-20261213/H01-2-000032026017-c0a874441a6e.csv",
+      "matched": 195
+    },
+    {
+      "area": "11000",
+      "path": "data/raw/research/original-acquisition-20261213/H01-2-000032026018-685bc7fcf500.csv",
+      "matched": 195
+    },
+    {
+      "area": "12000",
+      "path": "data/raw/research/original-acquisition-20261213/H01-2-000032026019-34d20d99e63a.csv",
+      "matched": 195
+    }
+  ],
+  "cumulative_unique": {
+    "year_2018_pref47": 9165,
+    "year_2017_pref01_prior": 195,
+    "year_2017_pref02_to12_new": 2145,
+    "unique_total": 11505
+  },
+  "quality": {
+    "new_2017_scope": "PASS_BOUNDED_ONLY",
+    "S_pass_items": 31,
+    "S_hold_items": 78,
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "legacy": "HOLD"
+  },
+  "limits": [
+    "Raw original-byte SHA256 not recomputed; GitHub CP932 text decoding differs from raw transport.",
+    "2017 13-47 prefectures and other years except 2018 and previously checked Hokkaido are not certified.",
+    "Only the selected five causes, three sexes, 13 period divisions and all ages are checked.",
+    "2017 fixed publisher CSV vs currently served API counts may have metadata version differences; exact matches limited to selected cells.",
+    "No source downloads, no analysis, no old QA promotion."
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "CHATGPT_X01_1_H01_2_2020_PREFECTURE_DEATH_POPULATION_INTEGRATION_GATE_20261215",
+  "recorded_at_jst": "2026-12-15T08:47:00.001+09:00",
+  "items": [
+    "X01-1",
+    "H01-2"
+  ],
+  "method": "Exact 5-digit prefecture code and name join of already archived 2020 census API population cells and 2020 infectious-disease-class COVID mortality counts; annual-to-month source internal sum, without rate calculation.",
+  "inputs": [
+    {
+      "path": "data/raw/research/R502_H01_2_INFECTIOUS_COVID_PREF_MONTH_2020.json",
+      "github_blob_sha": "2dc96a6651346eaf642ce15c5cf95b6d1e9719e4",
+      "provenance": {
+        "source": "e-Stat",
+        "operation": "getStatsData",
+        "parameters": {
+          "statsDataId": "0003412007",
+          "cdCat02": "In60300009990000",
+          "cdArea": "01000,02000,03000,04000,05000,06000,07000,08000,09000,10000,11000,12000,13000,14000,15000,16000,17000,18000,19000,20000,21000,22000,23000,24000,25000,26000,27000,28000,29000,30000,31000,32000,33000,34000,35000,36000,37000,38000,39000,40000,41000,42000,43000,44000,45000,46000,47000",
+          "cdTime": "2020000000",
+          "limit": "1000"
+        },
+        "retrievedAtJST": "2026-12-13T14:42:49.349+09:00",
+        "sha256": "c1943e89a10a32ecd65be421a92f4dc198ec61c2586b6420bda1b1b9bd31110e",
+        "pagination": {
+          "TOTAL_NUMBER": 611,
+          "FROM_NUMBER": 1,
+          "TO_NUMBER": 611
+        },
+        "upstreamStatus": 0
+      },
+      "official_e_stat_table": "0003412007"
+    },
+    {
+      "path": "data/provisional/X01_1_2020_CENSUS_1964_MUNICIPAL_POPULATION_API_CANDIDATE_20261215.jsonl",
+      "github_blob_sha": "3b8da6dd604ba8df48a0fdd81ea7df400c781f71",
+      "official_e_stat_table": "0003448299",
+      "prior_independent_original": "data/audits/CHATGPT_X01_1_2020_FINAL_CENSUS_XLSX_POPULATION_INDEPENDENT_QA_20261215.json"
+    }
+  ],
+  "outputs": {
+    "join_candidate": "data/provisional/X01_1_H01_2_2020_47PREF_CENSUS_POPULATION_COVID_DEATH_KEYS_20261215.jsonl"
+  },
+  "results": {
+    "source_population_prefectures": 47,
+    "source_death_area_codes": 47,
+    "observations": 611,
+    "unique_observations": 611,
+    "duplicate_keys": [],
+    "expected_observations": 611,
+    "numeric_cells": 294,
+    "source_no_count_markers": 317,
+    "key_name_mismatches": [],
+    "year_month_sum_comparable": 47,
+    "year_month_sum_matched": 47,
+    "annual_dash_codes": [
+      "31000",
+      "32000"
+    ],
+    "population_census_prefecture_sum": 126146099
+  },
+  "source_marker_policy": {
+    "dash_literal": "-",
+    "published_note": "計数のない場合",
+    "original_literal_preserved": true,
+    "numeric_zero_for_rate_imputation": false,
+    "internal_sum_rule": "count no-count markers as additive neutral for year/month consistency only, not an unannotated source-value conversion"
+  },
+  "comparability": {
+    "code_and_name": "PASS_47_OF_47",
+    "source_annual_month_sum": "PASS_47_OF_47_FOR_SOURCE_RECONCILIATION",
+    "population_reference": "2020-10-01 Census resident population",
+    "deaths_reference": "2020 death occurrence by registration and legal infectious disease category; detailed place-of-residence, age and reporting-time compatibility not independently certified",
+    "cause_coverage": "Legal infectious disease classification, not necessarily ICD classification; do not generalize to all COVID attributed deaths or full epidemic history.",
+    "geographical_semantics": "47 prefectures; municipality/ward leaves 1896 not linkable by same code directly.",
+    "time_semantics": "Population on one reference date vs calendar-year/month death counts; any time-weighted exposure denominator requires separate named-use review.",
+    "safe_result": "A structurally keyed candidate only; no death rates, no causal analysis."
+  },
+  "qa": {
+    "X01_1_source_pass_total_before": 92,
+    "X01_1_source_pass_total_after": 92,
+    "C": "PARTIAL_ACQUISITION",
+    "I": "HOLD_FOR_NAMED_USE",
+    "A": "NOT_AUTHORIZED",
+    "legacy": "HOLD",
+    "promotion_109_items": 0
+  },
+  "limitations": [
+    "Death data raw API wrapper is preserved in GitHub, not independently validated as official original HTTP bytes or official CSV origin in this operation.",
+    "No proof that e-Stat legal-infection cause codes cover a consistent COVID mortality definition across time and another source.",
+    "No direct 2020 monthly population series or validated exposure denominators.",
+    "No use of municipal 0 resident case Futaba (07546) as a positive denominator.",
+    "This audit certifies key matching and internal annual/month sums only; does not certify a death rate."
+  ]
+}

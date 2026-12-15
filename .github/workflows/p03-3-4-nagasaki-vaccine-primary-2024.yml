@@ -1,0 +1,80 @@
+name: P03-3 and P03-4 Nagasaki vaccine original QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - '.github/workflows/p03-3-4-nagasaki-vaccine-primary-2024.yml'
+permissions:
+  contents: write
+concurrency:
+  group: p03-3-4-nagasaki-2024-primary
+  cancel-in-progress: false
+jobs:
+  original:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - name: Archive exact NLM original, DOI and clinical-outcome coordinates
+        run: |
+          python - <<'PY'
+          import datetime,hashlib,json,pathlib,urllib.request,urllib.parse,xml.etree.ElementTree as ET,html,re
+          jst=datetime.timezone(datetime.timedelta(hours=9))
+          now=lambda:datetime.datetime.now(jst).isoformat()
+          root=pathlib.Path('data/raw/research/p03-3-4'); root.mkdir(parents=True,exist_ok=True)
+          audits=pathlib.Path('data/audits'); audits.mkdir(parents=True,exist_ok=True)
+          src='https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC10962621/unicode'
+          dest=root/'cai_2024_nagasaki_vaccination_hospital_severity_pmc10962621_original_bioc.xml'
+          receipt=audits/'CODEX_P03_3_4_CAI2024_NAGASAKI_VACCINATION_PRIMARY_ORIGINAL_20261215.json'
+          out={'item':['P03-3','P03-4'],'recorded_at_jst':now(),'source':src,'pmcid':'PMC10962621','doi':'10.1080/21645515.2024.2322795','primary_outcomes':['hospitalization odds ratio by vaccination status','disease-severity odds ratio by vaccination status'],'format':'NLM BioC XML rendition (not publisher PDF binary-equivalent)','status':'HOLD','qa_v2':{'S':'HOLD_PENDING_INDEPENDENT_READBACK','C':'PARTIAL_ACQUISITION','I':'NOT_ASSESSED','A':'NOT_AUTHORIZED'}}
+          try:
+            req=urllib.request.Request(src,headers={'User-Agent':'COVID19-Pandemic-Research/1.0 original-source-qa','Accept':'application/xml'})
+            with urllib.request.urlopen(req,timeout=35) as resp:
+              final=urllib.parse.urlparse(resp.geturl())
+              if final.scheme!='https' or final.hostname!='www.ncbi.nlm.nih.gov':raise ValueError('unexpected source redirect host '+str(final.hostname))
+              data=resp.read(4000001)
+              if resp.status!=200 or len(data)<5000 or len(data)>4000000: raise ValueError('HTTP/length failed')
+              out.update(http_status=resp.status,final_url=resp.geturl(),source_content_type=resp.headers.get('Content-Type'))
+            ET.fromstring(data)
+            full=html.unescape(data.decode('utf-8'))
+            checks={
+               'doi': '10.1080/21645515.2024.2322795' in full,
+               'title': 'Impact of COVID-19 vaccination status on hospitalization and disease severity' in full,
+               'nagasaki': 'Nagasaki' in full,
+               'unvaccinated_n': '23,139' in full,
+               'primary_vaccinated_n':'13,668' in full,
+               'booster_n':'4,575' in full,
+               'hospital_primary_or':'0.759' in full,
+               'hospital_booster_or':'0.261' in full,
+               'severity_primary_or':'0.191' in full,
+               'severity_booster_or':'0.129' in full,
+               'severity_primary_ci':'0.160' in full,
+               'severity_booster_ci':'0.169' in full
+            }
+            if not all(checks.values()):raise ValueError('source coordinates not all present: '+str(checks))
+            sha=hashlib.sha256(data).hexdigest()
+            dest.write_bytes(data)
+            again=dest.read_bytes()
+            if again!=data or hashlib.sha256(again).hexdigest()!=sha:raise ValueError('local full-byte readback mismatch')
+            out.update(status='ORIGINAL_SAVED_LOCAL_SHA_PASS',source_bytes=len(data),source_sha256=sha,local_readback_sha256=sha,path=str(dest),content_checks=checks,original_identity='Cai et al. (2024) vaccine clinical outcomes, not other COVID vaccination observational paper',source_scope='Nagasaki confirmed COVID-19 cases 2020-03-14 to 2022-08-31; comparisons conditional on confirmed infection and vaccination status, not causal policy assignment',interpretation_gate='Published adjusted OR may be quoted; vaccine policy causal or population absolute risk reduction is NOT established',license_gate='NLM BioC OA accession is delivery format; verify article license terms for redistribution')
+          except Exception as err:
+            if dest.exists():dest.unlink()
+            out.update(status='SOURCE_ACQUISITION_OR_QA_FAILED',error=f'{type(err).__name__}: {err}')
+          out['recorded_at_jst']=now()
+          receipt.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps({'status':out['status'],'sha256':out.get('source_sha256'),'bytes':out.get('source_bytes'),'error':out.get('error'),'jst':out['recorded_at_jst']},ensure_ascii=False))
+          PY
+      - name: Commit original or explicit failure receipt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/raw/research/p03-3-4/cai_2024_nagasaki_vaccination_hospital_severity_pmc10962621_original_bioc.xml data/audits/CODEX_P03_3_4_CAI2024_NAGASAKI_VACCINATION_PRIMARY_ORIGINAL_20261215.json || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "archive(P03-3/4): exact Nagasaki Cai 2024 vaccine clinical outcome original"
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142

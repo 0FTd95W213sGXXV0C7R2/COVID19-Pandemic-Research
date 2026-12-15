@@ -1,0 +1,1554 @@
+{
+  "schema_version": "1.0",
+  "recorded_at_jst": "2026-12-14T23:26:49.312+09:00",
+  "item": "X01-19",
+  "context": "External economic conditions; bounded context series from World Bank WDI, not equivalent to Japan's FY GDP or seasonally adjusted monthly CPI",
+  "scope": {
+    "indicators": [
+      "NY.GDP.MKTP.KD.ZG",
+      "FP.CPI.TOTL.ZG"
+    ],
+    "economies": [
+      "USA",
+      "CHN",
+      "WLD"
+    ],
+    "calendar_years": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "unit": "% annual",
+    "expected": 48,
+    "actual": 48,
+    "not_covered": [
+      "other countries and sectors",
+      "monthly/quarterly movements",
+      "currency and trade shocks",
+      "Japan control series with aligned temporal frequency",
+      "full research identification and confounder causal analysis"
+    ]
+  },
+  "retrieval": {
+    "preferred_jpsre_attempt": {
+      "tool": "download_official_url",
+      "url": "https://api.worldbank.org/v2/country/USA;CHN;WLD/indicator/NY.GDP.MKTP.KD.ZG?date=2017:2024&format=json&per_page=100",
+      "error": "OFFICIAL_HOST_NOT_APPROVED",
+      "networkAttempted": false,
+      "sourceId": null,
+      "checkedAtJST": "2026-12-14T23:24:07.975+09:00"
+    },
+    "alternative_provider_WDI_data_attempt": {
+      "provider": "data-worldbank-org",
+      "capability": "indicators/data",
+      "large_batch_status": "HTTP_503_PROVIDER_UNAVAILABLE",
+      "later_one_point_probe": {
+        "country": "USA",
+        "year": 2024,
+        "indicator": "NY.GDP.MKTP.KD.ZG",
+        "value": 2.79318715363841,
+        "source_url": "https://api.worldbank.org/v2/country/USA/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=5&page=1&source=2&date=2024"
+      }
+    },
+    "official_api_scrape": {
+      "tool": "Firecrawl live scrape",
+      "sourceResponseContent": "parsed JSON body preserved in this audit; not the exact source HTTP byte stream",
+      "fullOriginalBytesCaptured": false,
+      "independentOriginalSHA256Verified": false
+    }
+  },
+  "indicator_metadata": {
+    "NY_GDP": {
+      "code": "NY.GDP.MKTP.KD.ZG",
+      "name": "GDP growth (annual %)",
+      "definition": "Annual percentage change in constant-price real gross domestic product, World Bank WDI",
+      "source": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
+    },
+    "FP_CPI": {
+      "code": "FP.CPI.TOTL.ZG",
+      "name": "Inflation, consumer prices (annual %)",
+      "definition": "Annual percentage change in consumer price index, World Bank WDI",
+      "source": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG"
+    }
+  },
+  "checks": {
+    "urls": 2,
+    "api_http_200": 2,
+    "official_source_pages": true,
+    "expected_cells": 48,
+    "observed_cells": 48,
+    "duplicate_keys": 0,
+    "missing_null_values": 0,
+    "nonfinite_numeric_values": 0,
+    "geo_codes": [
+      "USA",
+      "CHN",
+      "WLD"
+    ],
+    "world_inflation_equals_us_years": [
+      2022
+    ],
+    "calendar_year_vs_japan_fiscal_mismatch": true
+  },
+  "flagged_observations": [
+    {
+      "code": "GLOBAL_INFLATION_IDENTICAL_TO_US",
+      "year": 2022,
+      "value": 8.00279982052121,
+      "disposition": "RESOLVED_AS_PUBLISHED_MEDIAN; world 2022 equals USA 90th of 179 numeric economy observations exactly",
+      "resolved_at_jst": "2026-12-14T23:33:34.305+09:00",
+      "source_evidence": "data/audits/CHATGPT_X01_19_WDI_2022_WORLD_CPI_MEDIAN_179_SOURCE_REPRO_20261214.json"
+    }
+  ],
+  "source_snapshots": [
+    {
+      "indicator_id": "NY.GDP.MKTP.KD.ZG",
+      "request_url": "https://api.worldbank.org/v2/country/USA;CHN;WLD/indicator/NY.GDP.MKTP.KD.ZG?date=2017%3A2024&format=json&per_page=100",
+      "metadata": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "sourceURL": "https://api.worldbank.org/v2/country/USA;CHN;WLD/indicator/NY.GDP.MKTP.KD.ZG?date=2017%3A2024&format=json&per_page=100",
+        "scrapeId": "01a274f2-f140-76a4-859a-60c93f0e9d7e",
+        "creditsUsed": 1
+      },
+      "official_result_metadata": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 100,
+        "total": 24,
+        "sourceid": "2",
+        "lastupdated": "2026-11-11"
+      },
+      "official_rows": [
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "CN",
+            "value": "China"
+          },
+          "countryiso3code": "CHN",
+          "date": "2024",
+          "value": 4.95830378788091,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "CN",
+            "value": "China"
+          },
+          "countryiso3code": "CHN",
+          "date": "2023",
+          "value": 5.41600334492955,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "CN",
+            "value": "China"
+          },
+          "countryiso3code": "CHN",
+          "date": "2022",
+          "value": 3.13385438394069,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "CN",
+            "value": "China"
+          },
+          "countryiso3code": "CHN",
+          "date": "2021",
+          "value": 8.57038414981781,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "CN",
+            "value": "China"
+          },
+          "countryiso3code": "CHN",
+          "date": "2020",
+          "value": 2.33950385203023,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "CN",
+            "value": "China"
+          },
+          "countryiso3code": "CHN",
+          "date": "2019",
+          "value": 6.06737806333672,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "CN",
+            "value": "China"
+          },
+          "countryiso3code": "CHN",
+          "date": "2018",
+          "value": 6.757806142324,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "CN",
+            "value": "China"
+          },
+          "countryiso3code": "CHN",
+          "date": "2017",
+          "value": 6.89123916636191,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2024",
+          "value": 2.79318715363841,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2023",
+          "value": 2.93436322440155,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2022",
+          "value": 2.52421385073222,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2021",
+          "value": 6.15202247867526,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2020",
+          "value": -2.081375977796,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2019",
+          "value": 2.58382533052225,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2018",
+          "value": 2.96650506701943,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2017",
+          "value": 2.45762230126449,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "1W",
+            "value": "World"
+          },
+          "countryiso3code": "WLD",
+          "date": "2024",
+          "value": 2.90001340156711,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "1W",
+            "value": "World"
+          },
+          "countryiso3code": "WLD",
+          "date": "2023",
+          "value": 2.85938493335971,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "1W",
+            "value": "World"
+          },
+          "countryiso3code": "WLD",
+          "date": "2022",
+          "value": 3.44001097265658,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "1W",
+            "value": "World"
+          },
+          "countryiso3code": "WLD",
+          "date": "2021",
+          "value": 6.48508887596732,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "1W",
+            "value": "World"
+          },
+          "countryiso3code": "WLD",
+          "date": "2020",
+          "value": -2.8862118545708,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "1W",
+            "value": "World"
+          },
+          "countryiso3code": "WLD",
+          "date": "2019",
+          "value": 2.680308747553,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "1W",
+            "value": "World"
+          },
+          "countryiso3code": "WLD",
+          "date": "2018",
+          "value": 3.28663086462807,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "NY.GDP.MKTP.KD.ZG",
+            "value": "GDP growth (annual %)"
+          },
+          "country": {
+            "id": "1W",
+            "value": "World"
+          },
+          "countryiso3code": "WLD",
+          "date": "2017",
+          "value": 3.44658623167963,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        }
+      ]
+    },
+    {
+      "indicator_id": "FP.CPI.TOTL.ZG",
+      "request_url": "https://api.worldbank.org/v2/country/USA;CHN;WLD/indicator/FP.CPI.TOTL.ZG?date=2017%3A2024&format=json&per_page=100",
+      "metadata": {
+        "status": 200,
+        "contentType": "application/json;charset=utf-8",
+        "sourceURL": "https://api.worldbank.org/v2/country/USA;CHN;WLD/indicator/FP.CPI.TOTL.ZG?date=2017%3A2024&format=json&per_page=100",
+        "scrapeId": "01a274f2-f176-7338-b971-f7e4dd41d15b",
+        "creditsUsed": 1
+      },
+      "official_result_metadata": {
+        "page": 1,
+        "pages": 1,
+        "per_page": 100,
+        "total": 24,
+        "sourceid": "2",
+        "lastupdated": "2026-11-11"
+      },
+      "official_rows": [
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "CN",
+            "value": "China"
+          },
+          "countryiso3code": "CHN",
+          "date": "2024",
+          "value": 0.218128938439177,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "CN",
+            "value": "China"
+          },
+          "countryiso3code": "CHN",
+          "date": "2023",
+          "value": 0.23483682889305,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "CN",
+            "value": "China"
+          },
+          "countryiso3code": "CHN",
+          "date": "2022",
+          "value": 1.9735755573905,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "CN",
+            "value": "China"
+          },
+          "countryiso3code": "CHN",
+          "date": "2021",
+          "value": 0.981015135544881,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "CN",
+            "value": "China"
+          },
+          "countryiso3code": "CHN",
+          "date": "2020",
+          "value": 2.41942189457782,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "CN",
+            "value": "China"
+          },
+          "countryiso3code": "CHN",
+          "date": "2019",
+          "value": 2.89923416358226,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "CN",
+            "value": "China"
+          },
+          "countryiso3code": "CHN",
+          "date": "2018",
+          "value": 2.07479039965576,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "CN",
+            "value": "China"
+          },
+          "countryiso3code": "CHN",
+          "date": "2017",
+          "value": 1.59313600071435,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2024",
+          "value": 2.94952520485207,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2023",
+          "value": 4.11633838374487,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2022",
+          "value": 8.00279982052121,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2021",
+          "value": 4.69785886363742,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2020",
+          "value": 1.23358439630629,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2019",
+          "value": 1.8122100752602,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2018",
+          "value": 2.44258329692816,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "US",
+            "value": "United States"
+          },
+          "countryiso3code": "USA",
+          "date": "2017",
+          "value": 2.13011000365961,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "1W",
+            "value": "World"
+          },
+          "countryiso3code": "WLD",
+          "date": "2024",
+          "value": 3.01447576977999,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "1W",
+            "value": "World"
+          },
+          "countryiso3code": "WLD",
+          "date": "2023",
+          "value": 5.73316283034957,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "1W",
+            "value": "World"
+          },
+          "countryiso3code": "WLD",
+          "date": "2022",
+          "value": 8.00279982052121,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "1W",
+            "value": "World"
+          },
+          "countryiso3code": "WLD",
+          "date": "2021",
+          "value": 3.4676759410803,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "1W",
+            "value": "World"
+          },
+          "countryiso3code": "WLD",
+          "date": "2020",
+          "value": 1.91983527270792,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "1W",
+            "value": "World"
+          },
+          "countryiso3code": "WLD",
+          "date": "2019",
+          "value": 2.21677593359908,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "1W",
+            "value": "World"
+          },
+          "countryiso3code": "WLD",
+          "date": "2018",
+          "value": 2.4508342253648,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        },
+        {
+          "indicator": {
+            "id": "FP.CPI.TOTL.ZG",
+            "value": "Inflation, consumer prices (annual %)"
+          },
+          "country": {
+            "id": "1W",
+            "value": "World"
+          },
+          "countryiso3code": "WLD",
+          "date": "2017",
+          "value": 2.25427651934812,
+          "unit": "",
+          "obs_status": "",
+          "decimal": 1
+        }
+      ]
+    }
+  ],
+  "normalized": [
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "CHN",
+      "geoName": "China",
+      "calendarYear": 2017,
+      "value": 1.59313600071435,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "CHN",
+      "geoName": "China",
+      "calendarYear": 2018,
+      "value": 2.07479039965576,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "CHN",
+      "geoName": "China",
+      "calendarYear": 2019,
+      "value": 2.89923416358226,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "CHN",
+      "geoName": "China",
+      "calendarYear": 2020,
+      "value": 2.41942189457782,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "CHN",
+      "geoName": "China",
+      "calendarYear": 2021,
+      "value": 0.981015135544881,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "CHN",
+      "geoName": "China",
+      "calendarYear": 2022,
+      "value": 1.9735755573905,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "CHN",
+      "geoName": "China",
+      "calendarYear": 2023,
+      "value": 0.23483682889305,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "CHN",
+      "geoName": "China",
+      "calendarYear": 2024,
+      "value": 0.218128938439177,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "USA",
+      "geoName": "United States",
+      "calendarYear": 2017,
+      "value": 2.13011000365961,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "USA",
+      "geoName": "United States",
+      "calendarYear": 2018,
+      "value": 2.44258329692816,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "USA",
+      "geoName": "United States",
+      "calendarYear": 2019,
+      "value": 1.8122100752602,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "USA",
+      "geoName": "United States",
+      "calendarYear": 2020,
+      "value": 1.23358439630629,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "USA",
+      "geoName": "United States",
+      "calendarYear": 2021,
+      "value": 4.69785886363742,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "USA",
+      "geoName": "United States",
+      "calendarYear": 2022,
+      "value": 8.00279982052121,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "USA",
+      "geoName": "United States",
+      "calendarYear": 2023,
+      "value": 4.11633838374487,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "USA",
+      "geoName": "United States",
+      "calendarYear": 2024,
+      "value": 2.94952520485207,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "WLD",
+      "geoName": "World",
+      "calendarYear": 2017,
+      "value": 2.25427651934812,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "WLD",
+      "geoName": "World",
+      "calendarYear": 2018,
+      "value": 2.4508342253648,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "WLD",
+      "geoName": "World",
+      "calendarYear": 2019,
+      "value": 2.21677593359908,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "WLD",
+      "geoName": "World",
+      "calendarYear": 2020,
+      "value": 1.91983527270792,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "WLD",
+      "geoName": "World",
+      "calendarYear": 2021,
+      "value": 3.4676759410803,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "WLD",
+      "geoName": "World",
+      "calendarYear": 2022,
+      "value": 8.00279982052121,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "WLD",
+      "geoName": "World",
+      "calendarYear": 2023,
+      "value": 5.73316283034957,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_cpi_inflation",
+      "indicator": "FP.CPI.TOTL.ZG",
+      "geo": "WLD",
+      "geoName": "World",
+      "calendarYear": 2024,
+      "value": 3.01447576977999,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "CHN",
+      "geoName": "China",
+      "calendarYear": 2017,
+      "value": 6.89123916636191,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "CHN",
+      "geoName": "China",
+      "calendarYear": 2018,
+      "value": 6.757806142324,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "CHN",
+      "geoName": "China",
+      "calendarYear": 2019,
+      "value": 6.06737806333672,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "CHN",
+      "geoName": "China",
+      "calendarYear": 2020,
+      "value": 2.33950385203023,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "CHN",
+      "geoName": "China",
+      "calendarYear": 2021,
+      "value": 8.57038414981781,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "CHN",
+      "geoName": "China",
+      "calendarYear": 2022,
+      "value": 3.13385438394069,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "CHN",
+      "geoName": "China",
+      "calendarYear": 2023,
+      "value": 5.41600334492955,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "CHN",
+      "geoName": "China",
+      "calendarYear": 2024,
+      "value": 4.95830378788091,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "USA",
+      "geoName": "United States",
+      "calendarYear": 2017,
+      "value": 2.45762230126449,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "USA",
+      "geoName": "United States",
+      "calendarYear": 2018,
+      "value": 2.96650506701943,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "USA",
+      "geoName": "United States",
+      "calendarYear": 2019,
+      "value": 2.58382533052225,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "USA",
+      "geoName": "United States",
+      "calendarYear": 2020,
+      "value": -2.081375977796,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "USA",
+      "geoName": "United States",
+      "calendarYear": 2021,
+      "value": 6.15202247867526,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "USA",
+      "geoName": "United States",
+      "calendarYear": 2022,
+      "value": 2.52421385073222,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "USA",
+      "geoName": "United States",
+      "calendarYear": 2023,
+      "value": 2.93436322440155,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "USA",
+      "geoName": "United States",
+      "calendarYear": 2024,
+      "value": 2.79318715363841,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "WLD",
+      "geoName": "World",
+      "calendarYear": 2017,
+      "value": 3.44658623167963,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "WLD",
+      "geoName": "World",
+      "calendarYear": 2018,
+      "value": 3.28663086462807,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "WLD",
+      "geoName": "World",
+      "calendarYear": 2019,
+      "value": 2.680308747553,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "WLD",
+      "geoName": "World",
+      "calendarYear": 2020,
+      "value": -2.8862118545708,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "WLD",
+      "geoName": "World",
+      "calendarYear": 2021,
+      "value": 6.48508887596732,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "WLD",
+      "geoName": "World",
+      "calendarYear": 2022,
+      "value": 3.44001097265658,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "WLD",
+      "geoName": "World",
+      "calendarYear": 2023,
+      "value": 2.85938493335971,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    },
+    {
+      "series": "annual_real_gdp_growth",
+      "indicator": "NY.GDP.MKTP.KD.ZG",
+      "geo": "WLD",
+      "geoName": "World",
+      "calendarYear": 2024,
+      "value": 2.90001340156711,
+      "unit": "percent",
+      "WDI_obs_status": "",
+      "sourceLastUpdated": "2026-11-11",
+      "upstream_release": "World Development Indicators source 2"
+    }
+  ],
+  "qa_decision": {
+    "S": "HOLD_ORIGINAL_HTTP_BYTES_NOT_ARCHIVED; median-method resolved, source candidate-only 48 values",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "source_pass_item_increment": 0,
+    "reason": "JPSRE has no approved World Bank host; officially rendered API JSON via alternate fetch is not stored as authenticated original HTTP bytes with independent SHA/metadata. 2022 WLD CPI=USA issue resolved as WDI median aggregation (USA rank 90/179); maintain distinction from a weighted average. All 48 numerical observations and unique coordinates validated from two complete API pages, but no direct original-byte authentication.",
+    "international_covariate_choice": "PROVISIONAL_RESEARCHER_REVIEW_REQUIRED",
+    "no_automatic_join": true,
+    "median_2022_resolution": "data/audits/CHATGPT_X01_19_WDI_2022_WORLD_CPI_MEDIAN_179_SOURCE_REPRO_20261214.json"
+  },
+  "independent_parameterized_queries": {
+    "method": "World Bank WDI source 2 API via data-worldbank-org provider; alternate one-country one-year official path; same underlying publisher, not independently sourced statistics",
+    "matched": 3,
+    "checked": 3,
+    "observations": [
+      {
+        "country": "WLD",
+        "year": 2022,
+        "indicator": "FP.CPI.TOTL.ZG",
+        "value": 8.00279982052121,
+        "url": "https://api.worldbank.org/v2/country/WLD/indicator/FP.CPI.TOTL.ZG?format=json&per_page=5&page=1&source=2&date=2022"
+      },
+      {
+        "country": "WLD",
+        "year": 2020,
+        "indicator": "NY.GDP.MKTP.KD.ZG",
+        "value": -2.8862118545708,
+        "url": "https://api.worldbank.org/v2/country/WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=5&page=1&source=2&date=2020"
+      },
+      {
+        "country": "USA",
+        "year": 2024,
+        "indicator": "NY.GDP.MKTP.KD.ZG",
+        "value": 2.79318715363841,
+        "url": "https://api.worldbank.org/v2/country/USA/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=5&page=1&source=2&date=2024"
+      }
+    ],
+    "world_2022_inflation_comment": "The independent API query reproduces WLD and USA identical 8.00279982052121 in 2022; no conclusion about aggregation quality without formula/coverage documentation"
+  },
+  "aggregation_metadata": {
+    "indicator": "FP.CPI.TOTL.ZG",
+    "officialAggregationMethod": "Median",
+    "metadataUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/FP.CPI.TOTL.ZG/~/~/~/home",
+    "methodologyUrl": "https://datahelpdesk.worldbank.org/knowledgebase/articles/198549-what-methods-are-used-to-calculate-aggregates-for",
+    "evidence": "data/audits/CHATGPT_X01_19_WDI_2022_WORLD_CPI_MEDIAN_179_SOURCE_REPRO_20261214.json",
+    "year2022": {
+      "world": 8.00279982052121,
+      "median": 8.00279982052121,
+      "usa": 8.00279982052121,
+      "rank": 90,
+      "totalObserved": 179,
+      "missing": 38
+    },
+    "warning": "This World CPI rate is an unweighted median of available economies; not consumer-expenditure-weighted world CPI inflation. Exact identity with USA is not a published-data error."
+  }
+}

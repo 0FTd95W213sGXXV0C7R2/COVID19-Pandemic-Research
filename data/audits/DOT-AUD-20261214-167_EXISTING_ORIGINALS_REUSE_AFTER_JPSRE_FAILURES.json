@@ -1,0 +1,56 @@
+{
+  "auditId": "DOT-AUD-20261214-167",
+  "recordedAtJST": "2026-12-14T16:02:27+09:00",
+  "comparisonDesign": "JPSREの取得障害7件から既存同定済み原本があった3件の目的全数比較。N=k=3、対象内抽出率100%、全障害からのカバー率3/7。無作為標本ではない。",
+  "researchHead": "696ebb010f6cacdaa14a94358f6ba96085e1efa9",
+  "deploymentCheck": {
+    "deploymentId": "dpl_39wr7hygda9xDezj6rXUostAvyui",
+    "commitSha": "70a827d18b6e8451055a0b92e1a44d6da4b5299577236ed9734fdcd808c5034d",
+    "version": "v20"
+  },
+  "externalEngineeringReport": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/blob/d6a9e428fb70efc9c12c1ee7ecda42ed0e2705df6f25939ec89bb445ff415508/research-worker/CODEX_STORAGE_REPAIR_ACCEPTANCE_20261214.md",
+  "results": [
+    {
+      "id": "C04-9",
+      "archive": "data/raw/c04/statgo/link_202501k.xlsx",
+      "gitBlob": "f212f2b77d7256d093186653abaeb0518e889a70",
+      "officialURL": "https://www.stat.go.jp/data/mbss/zuhyou/link_202501k.xlsx",
+      "officialIndex": "https://www.stat.go.jp/data/mbss/yougo.html",
+      "archiveAndOfficialBytes": 23842,
+      "archiveAndOfficialSHA256": "18d2792bc4d0e3fb6e5e0bcf1a59426d8c1eb5233b2d9fe6df4e87ac73d89bf9",
+      "cmp": "EXACT",
+      "interpretation": "2025年1月分の確報公表時のリンク係数（2025-06-23掲載）。JPSREでの404は記録に残すが、同じURLの通常GETはHTTP 200。JPSRE側のみの差の原因不明。速報とは別。"
+    },
+    {
+      "id": "C03-13",
+      "archive": "data/raw/research/issue20-scope/C03-13-FY2023.pdf",
+      "gitBlob": "a06de4869687759f52a6a344695d887ae0235b2d",
+      "officialURL": "https://www.mhlw.go.jp/content/001465170.pdf",
+      "officialIndex": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000092189.html",
+      "archiveAndOfficialBytes": 54165,
+      "archiveAndOfficialSHA256": "7acad2025d42a190a6d0e7661885332161c7127c5a25ac583bf2d705b45b8ecc",
+      "cmp": "EXACT",
+      "interpretation": "令和5年度の全国集計PDF。公式目録の現リンクへの訂正。地方表と別。旧404 URLのバイト同一性は主張しない。"
+    },
+    {
+      "id": "E00-13",
+      "archive": "data/raw/research/issue20-priority-five/001244169.zip",
+      "gitBlob": "017a798792ca19d287ff4047b50ff1cef831782b",
+      "officialURL": "https://www.mhlw.go.jp/content/001244169.zip",
+      "officialIndex": null,
+      "archiveAndOfficialBytes": 4791183,
+      "archiveAndOfficialSHA256": "0981465ced4439d0c4c94d180006d8c4ff64f5364f0f57e4301765046af6fa88",
+      "cmp": "EXACT",
+      "interpretation": "公式ZIP・GitHub原本のバイト一致と独立CRC検査。格納は1 NDJSON、Deflate、非暗号化、展開105435407バイト。ZIP構造の破損はこの検査で認めず。JPSRE内部の拒否理由は未確定、制限解除や取り込み強行は行わない。"
+    }
+  ],
+  "counts": {
+    "matched": 3,
+    "mismatched": 0,
+    "indeterminate": 0,
+    "officialBytes": 4869190,
+    "archivedNew": 0,
+    "jpsreArchiveCalls": 0
+  },
+  "remaining": "この試行の集計・内容の統計的意味、残り4 URLおよびJPSREのZIP対応は対象外。既存原本を再利用し、取得台帳から旧URLを新規保存候補として再試行しない。PASS20/HOLD89維持。"
+}

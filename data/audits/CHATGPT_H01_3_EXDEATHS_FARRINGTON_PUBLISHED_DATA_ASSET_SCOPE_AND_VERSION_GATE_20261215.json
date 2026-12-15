@@ -1,0 +1,123 @@
+{
+  "item_id": "H01-3",
+  "created_at_jst": "2026-12-15T10:01:51.567+09:00",
+  "work_type": "ADDITIONAL_PUBLISHED_SOURCE_DISCOVERY_AND_COVERAGE_VERSION_GATE",
+  "source_provider": "Excess and Exiguous Deaths Dashboard in Japan (research consortium supported by MHLW grant 23HA2005)",
+  "homepage": "https://exdeaths-japan.org/en/",
+  "news": "https://exdeaths-japan.org/news/",
+  "source_site_kind": "research consortium publisher; NOT identical to MHLW direct published raw vital statistics; NOT equivalent to the two scholarly interrupted-time-series papers",
+  "published_data_manifest": {
+    "all_cause_deaths": [
+      {
+        "name": "R_code.R",
+        "url": "https://exdeaths-japan.org/data/R_code.R",
+        "kind": "reproduction code",
+        "downloaded": false
+      },
+      {
+        "name": "Observed.csv",
+        "url": "https://exdeaths-japan.org/data/Observed.csv",
+        "kind": "observed mortality by the dashboard's chosen dimensions; column schema not verified",
+        "downloaded": false
+      },
+      {
+        "name": "Estimates_weighted.csv",
+        "url": "https://exdeaths-japan.org/data/Estimates_weighted.csv",
+        "kind": "weighted model estimates; weights/columns not independently confirmed",
+        "downloaded": false
+      },
+      {
+        "name": "Estimates.csv",
+        "url": "https://exdeaths-japan.org/data/Estimates.csv",
+        "kind": "model estimates; schema not independently confirmed",
+        "downloaded": false
+      }
+    ],
+    "cause_specific": [
+      {
+        "name": "Observed.csv.zip",
+        "url": "https://exdeaths-japan.org/data/Observed.csv.zip",
+        "size_label": "1.9 MB",
+        "downloaded": false
+      },
+      {
+        "name": "Estimates_weighted.csv.zip",
+        "url": "https://exdeaths-japan.org/data/Estimates_weighted.csv.zip",
+        "size_label": "559 KB",
+        "downloaded": false
+      },
+      {
+        "name": "Estimates.csv.zip",
+        "url": "https://exdeaths-japan.org/data/Estimates.csv.zip",
+        "size_label": "559 KB",
+        "downloaded": false
+      },
+      {
+        "name": "Supplementary_data.zip",
+        "url": "https://exdeaths-japan.org/data/Supplementary_data.zip",
+        "size_label": "7.1 MB",
+        "downloaded": false
+      }
+    ]
+  },
+  "official_webpage_evidence": {
+    "research_definition": "Threshold 1=observed deaths minus model point estimate; Threshold 2 based on the 95% one-sided prediction threshold. Excess and exiguous report ranges, and their minimum is thresholded at zero if not exceeding threshold. Never interpret this as a signed point-excess count or two-sided eCI from the published journal models.",
+    "method": "Farrington algorithm, not the two-stage quasi-Poisson interrupted time-series design from Onozuka or Devanathan",
+    "mortality_scope": "All-cause deaths and six named cause categories (including non-COVID all-cause deaths) separated; not interchangeable denominators.",
+    "scope": "The dashboard site indicates all-cause from January 2020 onward and historical reference 2017-2019, research consortium published county/prefecture and period selection.",
+    "update_announced_on": "2026-07-07",
+    "coverage_at_announcement": "all-cause through December 2025; major causes through October 2025",
+    "source_url": "https://exdeaths-japan.org/en/",
+    "other_2022_announcements": [
+      "2022-06-09 nationwide excess-death calculation update",
+      "2022-10-20 nationwide cumulative excess-death calculation update"
+    ],
+    "revision_note": "The news archive advertises method changes, but detailed body for either update is inaccessible in the browsing tool; exact transformation, archived vintage and equivalence are unverified."
+  },
+  "relationship_to_existing_H01_3": {
+    "existing_2024_final_official_observed_monthly_96_original": "data/audits/CHATGPT_H01_3_OFFICIAL_2024_TABLE5_4_96_MONTHLY_ORIGINAL_SOURCE_QA_20261215.json",
+    "scholarly_research_model_gate": "data/audits/CHATGPT_H01_3_DEVANATHAN_ONOZUKA_SOURCE_MODEL_NONADDITIVITY_GATE_20261215.json",
+    "statement": "Dashboard is a THIRD, distinct model and vintage, and the value ranges cannot be joined with or used as a continuation of Onozuka/Devanathan published model estimates. Before any use, identify data columns, population, locality/week definitions, complete date coverage, missingness, reweighting, revision dates and point/threshold definitions."
+  },
+  "acquisition_attempt": {
+    "jpsre_v20": "download_official_url(https://exdeaths-japan.org/data/Observed.csv)",
+    "at_jst": "2026-12-15T10:01:19.826+09:00",
+    "result": "OFFICIAL_HOST_NOT_APPROVED",
+    "failure_stage": "VALIDATION",
+    "network_attempted": false,
+    "bytes_received": 0,
+    "original_saved": false,
+    "retryable": false,
+    "site_links_source": "https://exdeaths-japan.org/en/",
+    "web_csv_direct_click": "NOT_ACCESSIBLE",
+    "container_download": "FAILED",
+    "source_bytes_available_in_tool_response": false,
+    "hash_sha256": null,
+    "owner_readback": false,
+    "exact_column_count": null,
+    "live_records_verified": 0,
+    "do_not_retry_same_host_until_policy_change": true
+  },
+  "quality": {
+    "source": "HOLD",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "status_note": "Source selection/version definitions and exact public CSV link verified, but zero source bytes, zero original source cells and no independent hash; no item PASS",
+    "legacy": "HOLD",
+    "overall_s_pass": 92,
+    "overall_s_hold": 17
+  },
+  "next_steps": [
+    "Do not alter JPSRE host allowlist, permissions or bypass validation; seek duly supported connector download route or research-approved original archival access.",
+    "Only after original byte acquisition, archive publisher source version and source page snapshot, SHA-256, retrieved JST and GitHub readback, inspect header/row structure before interpreting data.",
+    "Resolve dashboard 2022 national aggregation changes (2022-06-09 and 2022-10-20) from actual news record and identify extraction-vintage; avoid comparing unqualified old and new estimates.",
+    "Retain three distinct statistical models: Farrington dashboard, Onozuka 2020 ITS, Devanathan 2020-2023 ITS; no recomputation or policy effects before named integration/analysis approval."
+  ],
+  "sources": [
+    "https://exdeaths-japan.org/en/",
+    "https://exdeaths-japan.org/news/",
+    "https://doi.org/10.1093/ije/dyab216",
+    "https://doi.org/10.1136/bmjph-2024-002357"
+  ]
+}

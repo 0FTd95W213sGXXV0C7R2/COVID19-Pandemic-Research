@@ -1,0 +1,104 @@
+{
+  "id": "DOT-AUD-20261213-117",
+  "jst": "2026-12-13T14:03:30.919+09:00",
+  "start_head": "4307b0383ba72bf3a695d0fc5145b2eb51ebd16d",
+  "plan": {
+    "sha": "b293a4441466e2283f5ddc4886baa6037a6c9104",
+    "p": "data/audits/DOT-AUD-20261213-117_P01_NAGASAKI_JUNE_PLAN.json",
+    "verified": true
+  },
+  "case": "JP-42/2022-06-09/LEVEL1_DINING_WORDING_CHANGE",
+  "counts": {
+    "N": 1,
+    "checked": 1,
+    "rate": 1,
+    "confirmed_formal_transition": 1,
+    "undecidable_exact_prior_dining_wording_change_date": 1,
+    "local_before": 100,
+    "local_after": 101,
+    "national_start": 177,
+    "national_end": 177
+  },
+  "transition": {
+    "decision_announcement": "2022-06-08",
+    "old_last_day": "2022-06-08",
+    "new_level_first_day": "2022-06-09",
+    "old": "2-I 警戒警報",
+    "new": "1 注意報 (level-to-alert table in June packet, not a separately dated issuance claim)",
+    "dining": "June 8 official guidance no longer states 4 per table; certified restaurants, masks during dining and avoiding crowding continue. Governor explicitly describes wording changes but not a substantial policy change; this does not establish a date on which a binding numerical cap ended. April 26 is the last comparable explicit number in our retained source set; May 30 general remarks omit the number but do not establish withdrawal.",
+    "may30": "Level 2-I continuing, no restrictions on socioeconomic activities, basic precautions; June 1 certification campaign is distinct."
+  },
+  "correction": {
+    "issue": "DOT-P01-NAGASAKI-APR20-ALERT-01",
+    "previous": "DOT116 repeated 4/26 transcript's 注意報 when describing April 20.",
+    "finding": "4/20 source PDF actual level table, 5/30 same governor's transcript, 6/6 governor's assembly address and county-authored departmental letter all pair April 20 with 警戒警報.",
+    "revised_value": {
+      "date": "2022-04-20",
+      "level": "2-I",
+      "alert": "警戒警報"
+    },
+    "old_source": {
+      "url": "https://www.pref.nagasaki.jp/governor/kaiken/20220426.html",
+      "commit": "791145398242f280df09c3fa2fec8c96b843b163",
+      "path": "data/audits/DOT-AUD-20261213-116_originals/late.html"
+    },
+    "scope": "Only DOT116 derived alert label; no matching April20 or June9 Nagasaki row in fixed national V7, dates and dining treatment unchanged.",
+    "cause": "Use of retrospective transcript wording without verifying level-to-alert mapping. Why transcript differs is not verified.",
+    "disposition": "Derived correction saved; no overwriting sources; READY_FOR_VALIDATION."
+  },
+  "sources": [
+    {
+      "url": "https://www.pref.nagasaki.jp/governor/kaiken/20220608.html",
+      "archive_commit": "1f72195877fe5e34cc04081ba020a5865673525f",
+      "path": "data/audits/DOT-AUD-20261213-117_originals/june.html",
+      "blob": "b80860d486539cd6723196e8d7d7444d8605bec2",
+      "sha256": "bb401129be8c5a3c3eecdbe126626b6251904128b6f5e817891471fcb8d2e633",
+      "independent_readback": true
+    },
+    {
+      "url": "https://www.pref.nagasaki.jp/governor/kaiken/20220530-2.html",
+      "archive_commit": "1f72195877fe5e34cc04081ba020a5865673525f",
+      "path": "data/audits/DOT-AUD-20261213-117_originals/may.html",
+      "blob": "92c68e2eada25b1ba3b435dcd53a198e62eceaa7",
+      "sha256": "054a918eee9575d9af6d28871f7be8c39637cc1f4ebcfa9d297186584dcb898e",
+      "independent_readback": true
+    },
+    {
+      "url": "https://www.pref.nagasaki.jp/governor/speak/20220606.html",
+      "archive_commit": "1f72195877fe5e34cc04081ba020a5865673525f",
+      "path": "data/audits/DOT-AUD-20261213-117_originals/assembly.html",
+      "blob": "72081c7bdfac229ba24b2eed4a8cb0b8d753cda9",
+      "sha256": "2e839ab178ad8b9e3e5ba9da3924bbc2137d0cc5b29129a4a1cb25bb92321a62",
+      "independent_readback": true
+    },
+    {
+      "url": "https://www.pref.nagasaki.jp/uploads/2022/04/1650446998.pdf",
+      "pdf_pages": [
+        18,
+        23,
+        25
+      ],
+      "bytes": 1417126,
+      "sha256": "bd15d8e792d46c9f68b2094fdb1609add039608c836f95a1c5ac78b376411e9b",
+      "status": "DIRECT_HASH_ONLY"
+    },
+    {
+      "url": "https://www.pref.nagasaki.jp/uploads/2022/06/1654677314.pdf",
+      "pdf_pages": [
+        19,
+        25
+      ],
+      "bytes": 1708840,
+      "sha256": "981f3ed0b6dfb8655c8c8f75cf308d6bd1d180ba8f5c22e6ed44aba08cfb1d32",
+      "status": "DIRECT_HASH_ONLY"
+    },
+    {
+      "url": "https://www.pref.nagasaki.jp/bunrui/hukushi-hoken/hoken-iryo/kansensho/corona_kaiken/corona_onegai51-corona_kaiken/",
+      "bytes": 70885,
+      "sha256": "0f3dea7cd7dd59147d6796821bb0462bb289d3c1199f8f1c5c290317cca66f4a",
+      "status": "DIRECT_HASH_ONLY"
+    }
+  ],
+  "controls": "No analysis; no formal QA/HOLD or production changes.",
+  "resume": "Prioritize any new actionable JPSRE P0; otherwise freeze a disjoint new boundary. Reopen date of dining-guide wording change only on a new dated matched advisory. Research review required for corrected April alert label."
+}

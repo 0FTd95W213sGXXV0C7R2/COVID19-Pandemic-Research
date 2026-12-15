@@ -1,0 +1,143 @@
+{
+  "id": "DOT-AUD-20261213-92",
+  "started_jst": "2026-12-13T01:31:00.513+09:00",
+  "finished_jst": "2026-12-13T01:32:39.437+09:00",
+  "start_head": "e926c22d8daf1d19fc0281075fee9cc9f2a3beeb",
+  "plan_commit": "3277d756906049cf13c27c07015019a66cb22e85",
+  "archive_commit": "ac50303f0d2401ad0576f9504bb6795afc43ebe2",
+  "N": 4,
+  "k": 4,
+  "rate": 1,
+  "match": 2,
+  "source_discrepancy": 1,
+  "indeterminate": 1,
+  "local_unique_confirmed": {
+    "prior": 24,
+    "current": 27,
+    "note": "沖縄の4/1適用は確定、告知上の予定末日のみ相違。千葉は確定累計外。国指定の開始・終了各177は不変。"
+  },
+  "checks": [
+    {
+      "target": "東京都4/24→25",
+      "status": "MATCH",
+      "finding": "4/21発表、4/25–5/22・都内全域。認証証交付・掲示店は4→8人/同一卓、引き続き2時間、全員陰性確認で人数・時間を除外。その他は4人・2時間、酒類提供・持込11–21時の協力依頼を維持。時短でない。イベントは別。",
+      "evidence": [
+        "tokyo_0421.html",
+        "tokyo_april_announcement",
+        "tokyo_april_events"
+      ]
+    },
+    {
+      "target": "東京都5/22→23",
+      "status": "MATCH",
+      "finding": "5/20決定、5/22警戒期間終了、5/23から全域後継。認証・掲示店では人数・滞在制限の協力依頼終了、認証基準順守等は継続。非認証・未掲示店は4人・2時間、酒類提供・持込11–21時を維持。イベントの規模制限は別に存続。5/27改訂FAQの情報は5/20決定PDFで照合。",
+      "evidence": [
+        "tokyo_0520.html",
+        "tokyo_may_decision"
+      ]
+    },
+    {
+      "target": "沖縄県3/31→4/1",
+      "status": "OFFICIAL_SOURCE_DATE_DISCREPANCY",
+      "finding": "3/24決定の全県方針4/1適用は一致。県ページの画像及びaltでは4/14まで、リンクPDF表紙を表示・抽出すると4/28まで。第155回会議資料も4/28表記。第158回の4/14決定版は4/15適用、4/28まで。4/1–14を旧版の運用上の区間、4/15を新版適用日として別記し、3/24 PDFの予定終期4/28を消さない。差の理由・公開順は未確認。4/1版は時短の再導入なし、同一卓4人（認証店の全員検査確認又は介護・介助は例外）、利用2時間以内の法によらない協力依頼（全員検査除外）。イベントは別。",
+      "evidence": [
+        "okinawa_0324.html",
+        "okinawa_0324.pdf pp.1,7–8",
+        "okinawa_banner",
+        "okinawa_155",
+        "okinawa_0414.html",
+        "okinawa_158"
+      ]
+    },
+    {
+      "target": "千葉県3/22後〜6/30",
+      "status": "INDETERMINATE_FIRST_CHANGE",
+      "finding": "3/24会見は1卓4人を基本に広さで調整する県民向けお願いを維持。7/14会見も同じ。第52回3/17から第53回7/19の公開会議一覧を確認。後者は県民・事業者向けの既存要請内容は3/17発表のとおりと記載。ただし会議間の全イベント通知・局別広報の版履歴を網羅していないため、期間内の最初の実質変更は判定不能。変更なし又は規制なしとしない。",
+      "evidence": [
+        "chiba_0324.html",
+        "chiba_0714.html",
+        "chiba_meetings",
+        "chiba_baseline",
+        "chiba_followup"
+      ]
+    }
+  ],
+  "sources": {
+    "okinawa_0324.pdf": {
+      "url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/337/220324taisyohoshin.pdf",
+      "bytes": 669095,
+      "sha256": "01d84fac2f266458af2e4f29be7aed27869091e771729d03e5d088c0333b2de2",
+      "git_blob_sha": "af831ba2328988898319b4b5d5c09e202bf5b419",
+      "path": "data/raw/p01/prefectural_spring_transitions_2022/okinawa_0324.pdf",
+      "commit": "ac50303f0d2401ad0576f9504bb6795afc43ebe2",
+      "sha256_readback_verified": true
+    },
+    "chiba_0324.html": {
+      "url": "https://www.pref.chiba.lg.jp/kouhou/chijishitsu/teirei/r3/220324.html",
+      "bytes": 55054,
+      "sha256": "7f74b41ebc784046a252c484a383c1de9a273ab7e4350cf83748177907acaedf",
+      "git_blob_sha": "0dd27fe60b066d98fc3d7ad0e56bb35d28e3e5db",
+      "path": "data/raw/p01/prefectural_spring_transitions_2022/chiba_0324.html",
+      "commit": "ac50303f0d2401ad0576f9504bb6795afc43ebe2",
+      "sha256_readback_verified": true
+    },
+    "chiba_0714.html": {
+      "url": "https://www.pref.chiba.lg.jp/kouhou/chijishitsu/teirei/r4/220714.html",
+      "bytes": 53294,
+      "sha256": "d7ac65e7cd71ddeb775e0fc4a800846a5a759a5c3ce7495c06851244c32a7e54",
+      "git_blob_sha": "dbfcd939aabba5ef27f51aa6fb11f6c440a7bac3",
+      "path": "data/raw/p01/prefectural_spring_transitions_2022/chiba_0714.html",
+      "commit": "ac50303f0d2401ad0576f9504bb6795afc43ebe2",
+      "sha256_readback_verified": true
+    },
+    "okinawa_0324.html": {
+      "url": "https://www.pref.okinawa.jp/iryokenko/covid19/1018295/1018316/1018317/1018337.html",
+      "bytes": 53199,
+      "sha256": "3833203e44eaa12ab66ad874af48d8c517061bc6c32b15cf206f382c0d254821",
+      "git_blob_sha": "2b2836e1c50f7e70f79017cf5c833e1e99837b27",
+      "path": "data/raw/p01/prefectural_spring_transitions_2022/okinawa_0324.html",
+      "commit": "ac50303f0d2401ad0576f9504bb6795afc43ebe2",
+      "sha256_readback_verified": true
+    },
+    "okinawa_0414.html": {
+      "url": "https://www.pref.okinawa.jp/iryokenko/covid19/1018295/1018316/1018317/1018336.html",
+      "bytes": 47068,
+      "sha256": "5c9424d454118e4863de247569eac079a4b622bf316c14862fdf4ed960b15cb0",
+      "git_blob_sha": "1e3b5b334f230da215a631b793fb0438a31b1c51",
+      "path": "data/raw/p01/prefectural_spring_transitions_2022/okinawa_0414.html",
+      "commit": "ac50303f0d2401ad0576f9504bb6795afc43ebe2",
+      "sha256_readback_verified": true
+    },
+    "tokyo_0421.html": {
+      "url": "https://www.bousai.metro.tokyo.lg.jp/1009757/1021408.html",
+      "bytes": 50555,
+      "sha256": "b388d720fa2c793d02a03de41204a4ddc16d6509ed2573ce095e0db86b7c69fe",
+      "git_blob_sha": "3f3d6f6811937b5ae7f95764e3ae01fb8da85f41",
+      "path": "data/raw/p01/prefectural_spring_transitions_2022/tokyo_0421.html",
+      "commit": "ac50303f0d2401ad0576f9504bb6795afc43ebe2",
+      "sha256_readback_verified": true
+    },
+    "tokyo_0520.html": {
+      "url": "https://www.bousai.metro.tokyo.lg.jp/1009757/1021586.html",
+      "bytes": 45030,
+      "sha256": "3480b8cfb8af873d99651245ac4cca552ee3979f680ef46671f5f0288d2ed43b",
+      "git_blob_sha": "3bb24ca9c9600d8ae530eadd06583040317fc713",
+      "path": "data/raw/p01/prefectural_spring_transitions_2022/tokyo_0520.html",
+      "commit": "ac50303f0d2401ad0576f9504bb6795afc43ebe2",
+      "sha256_readback_verified": true
+    }
+  },
+  "supplementary_direct_source_links": {
+    "tokyo_april_announcement": "https://www.bousai.metro.tokyo.lg.jp/1009757/1021406.html",
+    "tokyo_april_events": "https://www.bousai.metro.tokyo.lg.jp/1009757/1021409.html",
+    "tokyo_may_decision": "https://www.bousai.metro.tokyo.lg.jp/_res/projects/default_project/_page_/001/021/584/20220520/20220520.pdf#page=4",
+    "okinawa_banner": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/337/midasi-0401-0414.png",
+    "okinawa_155": "https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/023/402/155-2.pdf#page=29",
+    "okinawa_158": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/023/402/158-3.pdf#page=16",
+    "chiba_meetings": "https://www.pref.chiba.lg.jp/kenfuku/kansenshou/ncov/index.html",
+    "chiba_baseline": "https://www.pref.chiba.lg.jp/kenfuku/kansenshou/ncov/documents/52kai-siryou.pdf#page=15",
+    "chiba_followup": "https://www.pref.chiba.lg.jp/kenfuku/kansenshou/ncov/documents/53kai-siryou.pdf#page=16"
+  },
+  "changes": "国指定V7・研究QA HOLD・採否・分析変更なし。",
+  "next": "沖縄4/15版は比較済みの境界を重複計上せず、4/29・5/27の後継条件を別監査。千葉は県のイベント通知の版履歴が確保できた場合に差分を確定する。"
+}

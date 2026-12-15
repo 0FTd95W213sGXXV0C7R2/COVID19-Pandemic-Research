@@ -1,0 +1,102 @@
+{
+  "auditId": "DOT-AUD-20261214-165",
+  "recordedAtJST": "2026-12-14T15:02:18+09:00",
+  "scheduledAtJST": "2026-12-14T15:00:00+09:00",
+  "issue": "T01",
+  "baseResearchCommit": "8a240933b60cab37e74de332eb6f3d3761141381",
+  "productionReport": {
+    "commit": "02fcc9b312b5d694b38fab6b8dc26c8260c7f769",
+    "path": "data/audits/RESEARCH_JPSRE_V20_STORAGE_READBACK_TRIAGE_20261214_1458.json",
+    "deployment": "dpl_2gEB6VbSnmDbhZLCAqKQn4g39XLq",
+    "codeCommit": "0967090aa9036ee378c771260e7104e98c6800daff4dba8a0ce3adc2d6242195"
+  },
+  "fixedSource": {
+    "lib/v20-acquisition-recovery.mjs": "1ab919896085c186634206be6c5b6a780c1b444e2abfdab4ce619ae2d66d6c00",
+    "lib/v20-owner-provenance-readback.mjs": "5bd0348a5065d5bce78b5412cce1b5425cb53a56c93259ad9fb374bdbb7e1f8b",
+    "lib/v20-archive-config.mjs": "897f5996c01c21e99c5f9a9dce7d77682a815cf679a289b29a623a12d9f88331",
+    "api/mcp-v20.mjs": "3b9cffd104620a05b5252fbe0b36faf27b6706f30a3de4224c3f87a73b058533"
+  },
+  "method": "固定コミットから取得した2モジュールをNodeで実行。インメモリ台帳、模擬アーカイブ、診断フォーマッタスタブ。外部アクセス・原本PUT・本番設定変更なし。定量研究データの照合ではない。",
+  "results": [
+    {
+      "scenario": "denied",
+      "result": "ORIGINAL_WRITE_FAILED",
+      "reads": [
+        "original"
+      ],
+      "revision": 7,
+      "originalSaved": null,
+      "failedStage": "ORIGINAL_STORAGE"
+    },
+    {
+      "scenario": "inconsistent",
+      "result": "ORIGINAL_WRITE_FAILED",
+      "reads": [
+        "original"
+      ],
+      "revision": 7,
+      "originalSaved": null,
+      "failedStage": "ORIGINAL_STORAGE"
+    },
+    {
+      "scenario": "unavailable",
+      "result": "ORIGINAL_WRITE_FAILED",
+      "reads": [
+        "original"
+      ],
+      "revision": 7,
+      "originalSaved": null,
+      "failedStage": "ORIGINAL_STORAGE"
+    },
+    {
+      "scenario": "missing",
+      "result": "ORIGINAL_MISSING",
+      "reads": [
+        "original"
+      ],
+      "revision": 7,
+      "originalSaved": false,
+      "failedStage": "ORIGINAL_STORAGE"
+    },
+    {
+      "scenario": "wrong_length",
+      "result": "RECOVERY_OBJECT_INTEGRITY",
+      "reads": [
+        "original"
+      ],
+      "revision": 7,
+      "originalSaved": null,
+      "failedStage": "ORIGINAL_STORAGE"
+    },
+    {
+      "scenario": "valid",
+      "result": "DOWNLOADED",
+      "reads": [
+        "original",
+        "provenance",
+        "provenance"
+      ],
+      "revision": 9,
+      "originalSaved": true,
+      "failedStage": null
+    },
+    {
+      "scenario": "provenance_denied_before_original",
+      "reads": [
+        "provenance"
+      ]
+    }
+  ],
+  "testScript": "import assert from 'node:assert/strict';\nimport {createHash} from 'node:crypto';\nimport {officialAcquisitionRecovery} from './v20-acquisition-recovery.mjs';\nimport {verifyOwnedFileProvenance} from './v20-owner-provenance-readback.mjs';\nlet sha=b=>createHash('sha256').update(b).digest('hex');\nlet bytes=Buffer.from('offline fixture'), originalSha256=sha(bytes);\nlet provenance={originalFileSha256:originalSha256,bytes:bytes.length,sourceURL:'https://example.org/original'};\nlet pr=Buffer.from(JSON.stringify({version:1,originalSha256,qualityState:'HOLD',provenance}));\nlet provenanceSha256=sha(pr);\nlet recoveryId=sha(JSON.stringify(['official-acquisition-recovery-v1',originalSha256,provenanceSha256,null]));\nfor (const scenario of ['denied','inconsistent','unavailable','missing','wrong_length','valid']) {\n  let row={schemaVersion:1,recoveryId,originalSha256,provenanceSha256,provenanceBytes:pr.toString('base64'),originalBytes:bytes.length,acquisitionKey:null,acquisitionState:'REPAIR_REQUIRED',lastSuccessfulStage:'PROVENANCE_VERIFIED',indexState:'PENDING',revision:6,originalSaved:true,failedStage:'INDEX_REGISTRATION'};\n  let steps=[], adapter={read:async()=>({value:row,version:row.revision}),compareAndSwap:async(k,v,n)=>{row=n;return true}};\n  let archive={read:async kind=>{steps.push(kind);if(kind==='provenance')return pr;\n    if(scenario==='missing')return null;if(scenario==='wrong_length')return Buffer.from('x');\n    if(scenario!=='valid')throw Error('ARCHIVE_EGRESS_'+scenario.toUpperCase());\n    return bytes;},put:async()=>{steps.push('put');throw Error('unexpected put')}};\n  const service=officialAcquisitionRecovery(adapter,archive);\n  let result;try{result=(await service.repair(recoveryId)).acquisitionState}catch(e){result=e.message}\n  assert.ok(!steps.includes('put'));assert.equal(steps[0],'original');\n  const expected={missing:'ORIGINAL_MISSING',wrong_length:'RECOVERY_OBJECT_INTEGRITY',valid:'DOWNLOADED'}[scenario]??'ORIGINAL_WRITE_FAILED';\n  assert.equal(result,expected);\n  if(expected==='ORIGINAL_WRITE_FAILED'){assert.equal(row.originalSaved,null);assert.equal(row.revision,7);assert.equal(row.failedStage,'ORIGINAL_STORAGE');}\n  console.log(JSON.stringify({scenario,result,reads:steps,revision:row.revision,originalSaved:row.originalSaved,failedStage:row.failedStage}));\n}\nlet reads=[];\nawait assert.rejects(verifyOwnedFileProvenance({read:async k=>{reads.push(k);throw Error('ARCHIVE_EGRESS_DENIED')}},{originalSha256,provenanceSha256}),/ARCHIVE_EGRESS_DENIED/);\nassert.deepEqual(reads,['provenance']);console.log(JSON.stringify({scenario:'provenance_denied_before_original',reads}));\n",
+  "testScriptSha256": "83f03761e6372fd1e95c7b604b2309337ef5622f44ea3020533a0b6008893f5a",
+  "interpretation": [
+    "修復はfinish(id,null)。報告のORIGINAL_STORAGEでoriginalSavedがnullのままのエラーは、元オブジェクトが存在しないことや書込み失敗を証明しない。原本書込みにはoriginal引数が必要で、この経路は原本PUTを行わない。台帳状態は更新され得る。",
+    "転送枠拒否・不整合・到達不可はいずれも報告と同じ外部エラーと台帳状態を再現。今回の実際の低レベルエラーは未観測。",
+    "verify_official_fileは来歴を先に読むため、呼び出し結果だけでは原本のGETへ到達したか不明。",
+    "同固定ソースのGET経路は予約RPCをPOSTする。現在の枠残量を得る副作用のない残量照会としては使えない。能力表示は容量を返さない。"
+  ],
+  "status": "BLOCKED_FOR_LIVE_READBACK",
+  "next": "同一配備・同一時間窓の原本および来歴の低レベル読取結果と、認可済みの副作用のない残容量観測が得られた場合にのみ本番1件を受入。確認までは既存のSHA検証済みGitHub原本を利用し、再修復・再取得しない。",
+  "researchQuality": "HOLD unchanged",
+  "productionOperations": 0
+}

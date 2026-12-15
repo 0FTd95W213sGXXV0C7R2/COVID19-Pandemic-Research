@@ -1,0 +1,37 @@
+{
+  "status": "TESTING_OFFLINE_ONLY",
+  "started_jst": "2026-12-14T22:32:19.761+09:00",
+  "finished_jst": "2026-12-14T22:33:14.964+09:00",
+  "issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/56",
+  "research_read_head": "4de4ff4d3f67964b7e73be86705e9b45018cd325",
+  "deployment_reference": {
+    "deploymentId": "dpl_39wr7hygda9xDezj6rXUostAvyui",
+    "commitSha": "70a827d18b6e8451055a0b92e1a44d6da4b5299577236ed9734fdcd808c5034d",
+    "version": "v20"
+  },
+  "publisher_index": "https://www.mhlw.go.jp/stf/covid-19/open-data.html",
+  "head_observations": [
+    {
+      "url": "https://covid19.mhlw.go.jp/public/opendata/deaths_cumulative_daily.csv",
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "curl_tls_verify_result": 0,
+      "location": null
+    },
+    {
+      "url": "https://covid19.mhlw.go.jp/public/opendata/severe_cases_daily.csv",
+      "status": 200,
+      "content_type": "application/octet-stream",
+      "curl_tls_verify_result": 0,
+      "location": null
+    }
+  ],
+  "probe_scope": "Dot cloud egress, ordinary HTTPS HEAD with certificate verification enabled and redirects not followed; no CSV body downloaded. Not a production Vercel GET or original byte identity proof.",
+  "production_observation_prior": "Both exact URLs rejected before network: OFFICIAL_HOST_NOT_APPROVED. Production capability status available for acquisition/storage/CSV, which does not validate these paths.",
+  "patch_scope": "Offline development candidate on pinned production code; two exact direct-file entries, no host-wide allow; redirects disabled for both so they cannot be silently substituted. No production/engine Git change.",
+  "node": "v24.24.0",
+  "test_source": "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport {officialURL,officialRedirectAllowed,officialSourceId,officialFormatAllowed} from './lib/official-download.mjs';\nconst base='https://covid19.mhlw.go.jp/public/opendata/';\nconst u=base+'severe_cases_daily.csv',v=base+'deaths_cumulative_daily.csv';\nfor(const url of [u,v]) test('Exact source '+url.split('/').at(-1),()=>{\n const accepted=officialURL(url); assert.equal(accepted.href,url); assert.equal(officialSourceId(accepted),'mhlw');\n assert.equal(officialFormatAllowed(accepted,'csv'),true); assert.equal(officialFormatAllowed(accepted,'pdf'),false);\n});\nfor(const [name,url,code] of [\n ['unlisted path',base+'newly_confirmed_cases_daily.csv','OFFICIAL_PATH_NOT_APPROVED'],\n ['query',u+'?v=1','OFFICIAL_PATH_NOT_APPROVED'],\n ['non-HTTPS',u.replace('https:','http:'),'INVALID_OFFICIAL_URL'],\n ['different host',u.replace('covid19.mhlw.go.jp','other.mhlw.go.jp'),'OFFICIAL_HOST_NOT_APPROVED'],\n ])test(name,()=>assert.throws(()=>officialURL(url),{code}));\ntest('Registered sources cannot redirect to each other',()=>{assert.equal(officialRedirectAllowed(officialURL(u),officialURL(v)),false);assert.equal(officialRedirectAllowed(officialURL(v),officialURL(u)),false)});\ntest('Registered source cannot redirect to the main MHLW host',()=>assert.equal(officialRedirectAllowed(officialURL(u),officialURL('https://www.mhlw.go.jp/stf/covid-19/open-data.html')),false));\ntest('Legacy MHLW same-host redirect unchanged',()=>assert.equal(officialRedirectAllowed(officialURL('https://www.mhlw.go.jp/'),officialURL('https://www.mhlw.go.jp/stf/covid-19/open-data.html')),true));\n",
+  "source_blob_verification_test_results_and_candidate_diff": "config/public-statistics-sources.json 80104023ac051e1f1453a1d8e5cda6bf9c41dbf74f932a2886f7ded9a3e7f287\nlib/official-download.mjs ad66409b4abcd481627d31acd2822a6f2b42e9583e928a2121f4e69abc5f1afd\n✔ Exact source severe_cases_daily.csv (1.012061ms)\n✔ Exact source deaths_cumulative_daily.csv (0.13413ms)\n✔ unlisted path (0.553096ms)\n✔ query (0.106839ms)\n✔ non-HTTPS (0.094281ms)\n✔ different host (0.069414ms)\n✔ Registered sources cannot redirect to each other (0.182593ms)\n✔ Registered source cannot redirect to the main MHLW host (0.097376ms)\n✔ Legacy MHLW same-host redirect unchanged (0.136724ms)\nℹ tests 9\nℹ suites 0\nℹ pass 9\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 100.962819\n--- a/config/public-statistics-sources.json\n+++ b/config/public-statistics-sources.json\n@@ -64,6 +64,24 @@\n       \"verifiedExamples\": [\n         \"人口動態統計 XLS\",\n         \"人口動態統計 PDF\"\n+      ],\n+      \"directFiles\": [\n+        {\n+          \"url\": \"https://covid19.mhlw.go.jp/public/opendata/severe_cases_daily.csv\",\n+          \"format\": \"csv\",\n+          \"enabled\": true,\n+          \"verificationStatus\": \"HTTP_METADATA_CONFIRMED\",\n+          \"contentType\": \"application/octet-stream\",\n+          \"allowRedirects\": false\n+        },\n+        {\n+          \"url\": \"https://covid19.mhlw.go.jp/public/opendata/deaths_cumulative_daily.csv\",\n+          \"format\": \"csv\",\n+          \"enabled\": true,\n+          \"verificationStatus\": \"HTTP_METADATA_CONFIRMED\",\n+          \"contentType\": \"application/octet-stream\",\n+          \"allowRedirects\": false\n+        }\n       ]\n     },\n     {\n--- a/lib/official-download.mjs\n+++ b/lib/official-download.mjs\n@@ -9,7 +9,7 @@\n  return url.origin+path+url.search;\n }\n const individualFiles=new Map(registry.sources.flatMap(source=>(source.directFiles??[]).filter(file=>file.enabled)\n- .map(file=>[fileKey(new URL(file.url)),{sourceId:source.id,format:file.format,usageStatus:source.usageStatus,citationRequirements:source.citationRequirements}])));\n+ .map(file=>[fileKey(new URL(file.url)),{sourceId:source.id,format:file.format,allowRedirects:file.allowRedirects,usageStatus:source.usageStatus,citationRequirements:source.citationRequirements}])));\n const directHosts=new Set([...individualFiles.keys()].map(url=>new URL(url).hostname));\n export const sourceRegistry=registry;\n export function officialFilePolicy(url){return individualFiles.get(fileKey(url))??null;}\n@@ -38,6 +38,7 @@\n  return !rule||rule.supportedFormats.includes(format)&&url.pathname.toLowerCase().endsWith('.'+format);\n }\n export function officialRedirectAllowed(from,to){\n+ if(individualFiles.get(fileKey(from))?.allowRedirects===false)return false;\n  if(from.hostname===to.hostname)return true;\n  if(hasLegacy(from.hostname)&&hasLegacy(to.hostname))return true;\n  return rules.get(from.hostname)?.allowedRedirectHosts.includes(to.hostname)??false;\n",
+  "archive_reuse": "Existing research GitHub E00-7 and E00-8 originals reused without re-download or statistical re-audit. No QA status change.",
+  "next": "Integrate against current engine HEAD after checking ownership and competing fixes; run pinned transport and owned readback regression with CSV/unknown MIME control. Once approved protected preview and usual gates are available, verify byte identity/readback against archived SHA without a blind production retry; hold deployment until gates pass. #55 remains separate and its production cause unresolved."
+}

@@ -1,0 +1,103 @@
+{
+  "audit_id": "CHATGPT_X01_5_EXISTING_ESTAT_COLLECTION_PAGE_READ_EGRESS_REGRESSION_20261215",
+  "recorded_at_jst": "2026-12-15T12:04:28.159+09:00",
+  "actor": "research_chat",
+  "research_item": "X01-5",
+  "objective": "Independently confirm whether an existing completed owner-scoped 2014 prefectural income e-Stat statistical collection is currently readable without any source refetch.",
+  "baseline": {
+    "framework": "management/QA_STANDARD_20261214.md",
+    "total_items": 109,
+    "global_source_PASS": 104,
+    "global_source_HOLD": 5,
+    "legacy_PASS": 20,
+    "legacy_HOLD": 89
+  },
+  "source": {
+    "official_url": "https://www.e-stat.go.jp/dbview?sid=0003121607",
+    "statsDataId": "0003121607",
+    "year": 2014,
+    "household_scope": "all households",
+    "unit": "1000 JPY per household/year",
+    "exact_predefined_area_count": 47,
+    "original_acquisition_jst": null,
+    "upstream_original_bytes_independently_exported": false
+  },
+  "jpsre": {
+    "deployment": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "version": "v20",
+    "capability_check_jst": "2026-12-15T12:02:46.149+09:00",
+    "job_id": "4279dcccc578ac982d61c0d02d1b065f8ae1074fc5d8eb048dedd4325ab609f8",
+    "get_statistical_collection": {
+      "state": "COMPLETE",
+      "revision": 2,
+      "verified_pages": 1,
+      "verified_rows": 47,
+      "reported_total": 47,
+      "next_position": null,
+      "source_mode": "live",
+      "quality_state": "HOLD",
+      "query_sha256": "f79e885919a6b229ba17fcae317c75f8d99afdee4f2e2c3face1571471208e39",
+      "last_verified_page_sha256": "0b6bc7ea7f92875ed5dba145327821c42b0df815f042b2d0d43bdb02c1b66798",
+      "coverage": "requested 47 prefecture codes plus exactly 1 per non-area category, all observed"
+    },
+    "archived_page_read": {
+      "page": 1,
+      "offset": 0,
+      "limit": 3,
+      "status": "ERROR",
+      "error_code": "ARCHIVE_EGRESS_DENIED",
+      "request_attempts_this_turn": 1,
+      "source_network_retrieval": false
+    },
+    "difference_from_historical": {
+      "prior_readback_success": "2026-12-15 around 08:29 JST as in JPSRE_ISSUE61_DOT_X01_5_HISTORIC_STAT_RAW_READBACK_20261215.json; 1 row",
+      "present": "12:03 JST metadata is accessible but the bounded stored page read failed",
+      "hypothesis": "Owner archive egress reservation or quota/policy changed; diagnostic error alone does not establish cause or missing object"
+    },
+    "service_quality_state": "HOLD"
+  },
+  "jpsre_issue_refs": [
+    "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/61",
+    "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/66"
+  ],
+  "prior_audit_refs": [
+    "data/audits/CHATGPT_X01_5_ESTAT_2014_47_OFFICIAL_API_COLLECTION_COMPLETION_20261215.json",
+    "data/audits/JPSRE_ISSUE61_DOT_X01_5_HISTORIC_STAT_RAW_READBACK_20261215.json",
+    "data/audits/CHATGPT_X01_5_SOURCE_ACQUISITION_PROVENANCE_GATE_20261215.json"
+  ],
+  "publisher_archive_check": {
+    "b03_9_primary_study": "Abel et al., BMC Public Health 2024 DOI 10.1186/s12889-024-20147-y",
+    "public_publisher_pdf": "https://link.springer.com/content/pdf/10.1186/s12889-024-20147-y.pdf",
+    "public_web_pdf_viewed_and_page_screenshots_checked": true,
+    "external_pdf_download_in_container": "DNS_NAME_RESOLUTION_FAILED",
+    "supplement_docx_in_container": "DNS_NAME_RESOLUTION_FAILED",
+    "publisher_original_bytes_saved_to_github": false,
+    "source_qa": "HOLD",
+    "raw_pdf_original_sha256": null,
+    "no_bypass_or_fake_original": true,
+    "verification_source": "https://link.springer.com/content/pdf/10.1186/s12889-024-20147-y.pdf"
+  },
+  "decision": {
+    "x01_5_s": "HOLD",
+    "b03_9_s": "HOLD",
+    "global_s_pass_after": 104,
+    "global_s_hold_after": 5,
+    "promoted": 0,
+    "analysis": "NOT_AUTHORIZED",
+    "reason": "Persisted collection metadata and digest do not prove current owner-byte readback, actual historical source HTTP time, author source-vintage equivalence or full source content. B03-9 original still unarchived."
+  },
+  "next": [
+    "Investigate JPSRE owner-authorized archive egress reservation using existing job ID; no source refetch, no bypass, no repeated read attempts while denied.",
+    "Separate historical successful read receipt from presently denied read and collect provider-side authorized quota/reservation diagnostic.",
+    "Use existing GitHub-archived author 47 income values and government xls for independent comparisons; keep author 2014 population and source date distinct.",
+    "Restore approved external publisher original acquisition for B03-9 and archive PDF/DOCX with raw byte verification before bounded S promotion."
+  ],
+  "resource_effects": {
+    "new_source_downloads": 0,
+    "new_jobs": 0,
+    "retries_on_denied_page": 0,
+    "production_changes": 0,
+    "analysis_runs": 0,
+    "Codex_runs": 0
+  }
+}

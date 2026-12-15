@@ -1,0 +1,187 @@
+{
+  "auditId": "R276",
+  "recordedAtJST": "2026-12-11T14:17:55.097+09:00",
+  "actor": "research_chat",
+  "scope": "R275 V2 owner-original index overflow staging follow-up: reproduce concurrent CAS failure, fix bounded retries and verify preservation at 8-shard capacity",
+  "sourceResearch": {
+    "repo": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+    "branch": "research/acquisition-qa-r142",
+    "headBeforeAudit": "05dc89c7732a16d445d94cb78d25e6a676e2cdea",
+    "priorAudit": "data/audits/R275_NODE22_REAL_XLSX_AND_OWNER_INDEX_V2_STAGING_20261211.json",
+    "topPolicy": "README.md",
+    "operationPolicy": "management/POLICY.md"
+  },
+  "engine": {
+    "repo": "0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+    "base": "fix/v20-xlsx-xml-m11-20261207",
+    "candidateBranch": "research/r275-owner-index-v2-overflow-20261211",
+    "candidateHead": "4ee11b0d473966ceaad495266de0d2e05b6fec2d8edd7f517373e57bd0540251",
+    "pullRequest": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/43",
+    "draft": true,
+    "merged": false,
+    "sourceCode": "lib/v20-owner-original-index.mjs",
+    "sourceBlob": "81391f18655c88b78b9151aec6b1ffe7371c2b53d590b9e457b4dbef8cfce512",
+    "sourceChangeCommit": "3f6d3717b4dca2cd5ef2cf3c0b9966892d3112a5401122ba058207a15957de05",
+    "testFile": "test/v20-owner-index-overflow-r275.test.mjs",
+    "testBlob": "2ea2368b270d9184901ec00d7dfb05a92fcddd403ab101e5cddcb2a10d2070e2",
+    "testChangeCommits": [
+      "6bfa3bfa1c369eec8742b9f7756e4eb5f8da86cb6abcc0ac29a4794510a0636c",
+      "4ee11b0d473966ceaad495266de0d2e05b6fec2d8edd7f517373e57bd0540251"
+    ],
+    "reviewComment": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/43#issuecomment-7610794817",
+    "issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/40",
+    "issueComment": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/40#issuecomment-7610797762"
+  },
+  "node22": {
+    "provider": "Vercel isolated nonpersistent Sandbox",
+    "project": "jpsre-v20-chatgpt",
+    "region": "hnd1",
+    "session": "sbx_ccVaYHKNsvh0grEFza27m2YLyOsP",
+    "sandboxName": "r275-index-regression-jst-1211",
+    "networkPolicy": "custom allow registry.npmjs.org",
+    "source": "exact GitHub candidate head loaded into isolated sandbox from fetch_file; owner/index/provenance modules and committed test files",
+    "engineVersion": "v22.16.0",
+    "engineCommand": "npm exec --yes --package=node@22.16.0 -- node --test test/v20-owner-index-overflow-r275.test.mjs",
+    "initial3TestCommand": "cmd_bfcbfaee345d414b8e9b0a37ed8f",
+    "initial3TestResult": {
+      "passed": 3,
+      "failed": 0
+    },
+    "discoveredConcurrencyFailure": {
+      "command": "cmd_f97a77aeca444dd4a504a6035932",
+      "sourcePreFix": "lib/v20-owner-original-index.mjs",
+      "parallelWriters": 96,
+      "passed": 4,
+      "failed": 1,
+      "error": "ORIGINAL_INDEX_CONFLICT",
+      "cause": "Eight bounded optimistic CAS retry rounds exhausted under 96 simulated simultaneous owner registrations; writes fail visibly rather than silent success.",
+      "productionImplications": "Exact source service concurrency unknown; this isolated fixture failure is a candidate-code defect, not evidence of production data loss."
+    },
+    "codeFix": {
+      "oldAttemptBudget": 8,
+      "newAttemptBudget": 32,
+      "retryDelay": "Per-record hash-keyed deterministic 0-12 ms jitter plus exponentially rising delay capped at 48 ms, executed on CAS collision / bounded transient storage errors; throws ORIGINAL_INDEX_CONFLICT after bounded retries",
+      "unchangedProperties": [
+        "V1 index remains byte-stable",
+        "Owner HMAC-scoped V2 shards remain max 8 x 60,000 JSON bytes",
+        "Strict original/provenance verification",
+        "No cross-owner access",
+        "No unbounded shard allocation",
+        "No external fetch from source",
+        "Quality HOLD and semantic acceptance false"
+      ]
+    },
+    "finalRun": {
+      "command": "cmd_de523cf8697c4f6386a603a9bb85",
+      "atJST": "2026-12-11T14:14:35.262+09:00",
+      "sourceCommit": "4ee11b0d473966ceaad495266de0d2e05b6fec2d8edd7f517373e57bd0540251",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "durationMs": 969.724563,
+      "testsDetail": [
+        {
+          "name": "V1 immutable + V2 pagination and idempotent registration",
+          "result": "PASS",
+          "v1Preserved": 90,
+          "v2Added": 150,
+          "v2ShardCount": 2,
+          "fullScanned": 240,
+          "bytesPreserved": true
+        },
+        {
+          "name": "HMAC owner scope separation after V2 registration",
+          "result": "PASS",
+          "crossOwnerExposure": false
+        },
+        {
+          "name": "Original/provenance exact readback from V2 stays HOLD",
+          "result": "PASS",
+          "statisticalSemanticsVerified": false,
+          "sourceIndependentlyAuthenticated": false
+        },
+        {
+          "name": "96 concurrent CAS writes + replay + page retrieval",
+          "result": "PASS",
+          "parallelWriters": 96,
+          "uniqueRegistered": 96,
+          "duplicateAfterReplay": 0
+        },
+        {
+          "name": "V1 verified acquisition recovery after V2 append",
+          "result": "PASS",
+          "originalAndProvenanceReadbackVerified": true,
+          "statisticalSemanticsVerified": false
+        },
+        {
+          "name": "8-shard ceiling fails closed without data loss",
+          "result": "PASS",
+          "syntheticAcceptedEntries": 776,
+          "shards": 8,
+          "limitBytesPerShard": 60000,
+          "hardStop": "ORIGINAL_INDEX_CAPACITY",
+          "ninthShardCreated": false,
+          "existingEntriesAfterFailure": 776,
+          "dataLossObserved": false
+        }
+      ],
+      "limitations": [
+        "These are in-memory owner adapter fixtures, not live production durable backing-store tests.",
+        "776 is a synthetic capacity and must not be interpreted as the count of accessible official files.",
+        "96 concurrent succeeds in this deterministic isolation test; distributed production race paths and load variance remain unproven.",
+        "Full repository test suite and GitHub Actions workflow remain unverified."
+      ]
+    },
+    "fullSuiteAttempt": {
+      "requested": "Existing test/v20-owner-original-index.test.mjs plus transitive imports and full Node22 regression",
+      "environment": "same nonpersistent sandbox",
+      "status": "NOT_EXECUTED",
+      "blocker": "Sandbox stopped during transitive test module materialization; do not claim existing baseline test PASS.",
+      "sandboxStopped": true
+    },
+    "githubActions": {
+      "latestRun": 48719160577,
+      "commit": "4ee11b0d473966ceaad495266de0d2e05b6fec2d8edd7f517373e57bd0540251",
+      "conclusion": "failure",
+      "runnerId": 0,
+      "steps": 0,
+      "elapsedSeconds": 2,
+      "status": "No test steps executed; runner provisioning problem still unknown."
+    }
+  },
+  "jpsreLiveStatus": {
+    "checkedAtJST": "2026-12-11T14:17:20.155+09:00",
+    "qualityState": "HOLD",
+    "version": "v20",
+    "deploymentId": "dpl_5UU7vNYtShwBez5gwR4dsQebMtXZ",
+    "currentOwnerIndexedOriginalsFromPriorR275": 109,
+    "ownerIndexCoverage": "REGISTERED_OWNER_ORIGINALS_ONLY",
+    "liveIndexExactBytes": "UNKNOWN",
+    "liveIndexRootCause": "UNCONFIRMED",
+    "repairIndexForTwoChildXML": "FAILED_IN_R274_NO_NEW_ATTEMPT",
+    "newSourceDownloads": 0,
+    "newLiveMutations": 0
+  },
+  "researchImpact": {
+    "researchItems": 109,
+    "provisionalRecords": 51243,
+    "numericRecords": 48622,
+    "originalMarkers": 2621,
+    "qaPassItems": 15,
+    "qaHoldItems": 94,
+    "formallyAdoptedItems": 0,
+    "statisticalAnalysis": "STOPPED",
+    "newResearchData": 0,
+    "productionDeployments": 0,
+    "sourceOriginalBytesModified": 0,
+    "scope": "Infrastructure test only, not statistical-semantic QA."
+  },
+  "remainingReleaseGates": [
+    "Verify actual deployed owner-index implementation and exact reported INDEX_REGISTRATION_FAILED upstream cause, without leaking owner records.",
+    "Execute full existing owner-index suite and broader source parser/security regression under exact Node22/pinned dependencies (current GitHub Actions runner_id=0, steps=0).",
+    "Validate mixed-version V1/V2 readers, CAS behaviour with real durable adapter and concurrent writes, shard ceilings and public search offset<=1000.",
+    "Coordinate all validated pending fixes in one production release after rollback/quota review; then confirm same original SHA/provenance indexed and live Excel route fixed.",
+    "Do not promote 109 research items or provisional 51,243 study records without official-source vintage/coordinate/semantic QA."
+  ],
+  "conclusion": "ISOLATED_6_OF_6_PASS_BUT_PRODUCTION_T01_T03_HOLD"
+}

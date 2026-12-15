@@ -1,0 +1,170 @@
+{
+  "audit_id": "CHATGPT_P03_4_ITEMS_BOUNDED_PMC_ORIGINAL_SHA_QA_20261215",
+  "recorded_at_jst": "2026-12-15T01:46:05.668+09:00",
+  "policy": "management/QA_STANDARD_20261214.md section 8",
+  "baseline_head": "42393f8829ded9e0ff202394b554925ed54c4f9d",
+  "jpsre": {
+    "version": "v20",
+    "deployment_id": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "checked_at_jst": "2026-12-15T01:46:05.668+09:00",
+    "download_count": 0,
+    "comment": "Two already archived PMC publications reused; PMC host not on JPSRE official allowlist. No redundant disallowed URL retries."
+  },
+  "originals": [
+    {
+      "doi": "10.1016/j.idm.2020.08.004",
+      "pmcid": "PMC7429510",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7429510/",
+      "path": "data/raw/research/issue20-scope/P03-9-pmc7429510.html",
+      "acquired_at_jst": "2026-12-12T07:56:44.157+09:00",
+      "bytes": 173257,
+      "previous_sha256": "c56b714a40f8919f0f3fc2290d9618e82c77b0d450c4b7541f0512165152e10a",
+      "new_sha256": "c56b714a40f8919f0f3fc2290d9618e82c77b0d450c4b7541f0512165152e10a",
+      "git_blob": "6d8d72def940c3fcd3d97869916082ce91276102",
+      "readback": "MATCH"
+    },
+    {
+      "doi": "10.1098/rsos.202169",
+      "pmcid": "PMC8101538",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8101538/",
+      "path": "data/raw/research/issue20-scope/P03-9-pmc8101538.html",
+      "acquired_at_jst": "2026-12-12T07:56:44.137+09:00",
+      "bytes": 184062,
+      "previous_sha256": "8d28d2138dcb7318222a16ec5d3db582e0158f887cc879899a38ef24e9e3c82f",
+      "new_sha256": "8d28d2138dcb7318222a16ec5d3db582e0158f887cc879899a38ef24e9e3c82f",
+      "git_blob": "779e14136e1b850e567a354dfe897d0949486b34",
+      "readback": "MATCH"
+    }
+  ],
+  "sha256_method": "Independent UTF-8 byte encoding of GitHub archived original, in-process SHA-256 64-round implementation verified on 'abc' standard vector ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad. Read-back matches acquisition SHA-256 for both originals.",
+  "evidence": {
+    "type": "Direct publisher article statements and reported model values; not a transformed dataset",
+    "risk_tier": "A (unknown eventual use)",
+    "sampling": "All selected quoted estimates and intervals verified against saved primary HTML; direct-quotation exception under section 8",
+    "kuniya": {
+      "period": "2020-04-07 to 2020-05-25",
+      "SEIR_model": true,
+      "weighted_least_squares": true,
+      "k": 0.14,
+      "modeled_contact_reduction_percent": 86,
+      "controlled_reproduction": 0.36,
+      "controlled_reproduction_CI95": [
+        0.34,
+        0.39
+      ],
+      "post_lifting_Re_at": "2020-06-30",
+      "post_lifting_Re": 1.17,
+      "post_lifting_Re_CI95": [
+        1.08,
+        1.26
+      ]
+    },
+    "jung": {
+      "method": "negative-binomial mixture / reconstructed next-generation matrix / MCMC scenarios",
+      "hypothetical_high_risk_reduction_percent": [
+        0,
+        10,
+        30,
+        50
+      ],
+      "tokyo": {
+        "s1": 1.78,
+        "s2": {
+          "R": 1.62,
+          "CrI95": [
+            1.58,
+            1.66
+          ]
+        },
+        "s3": {
+          "R": 1.3,
+          "CrI95": [
+            1.27,
+            1.33
+          ]
+        },
+        "s4": {
+          "R": 0.98,
+          "CrI95": [
+            0.95,
+            1
+          ]
+        }
+      },
+      "osaka": {
+        "s2": {
+          "R": 1.44,
+          "CrI95": [
+            1.38,
+            1.49
+          ]
+        },
+        "s3": {
+          "R": 1.16,
+          "CrI95": [
+            1.11,
+            1.2
+          ]
+        },
+        "s4": {
+          "R": 0.87,
+          "CrI95": [
+            0.84,
+            0.9
+          ]
+        }
+      },
+      "CI_type": "Bayesian credible intervals, not frequentist CI"
+    },
+    "discrepancies": 0
+  },
+  "decisions": [
+    {
+      "id": "P03-1",
+      "source_before": "HOLD",
+      "source_after": "PASS",
+      "scope": "Only Kuniya (2020) model estimated first-wave infection-control effect and Jung (2021) Tokyo/Osaka phase R; not causal effectiveness of all policies.",
+      "coverage": "PARTIAL_ACQUISITION",
+      "gap": "Causal policy-specific impact across regions, time and interventions unverified."
+    },
+    {
+      "id": "P03-10",
+      "source_before": "HOLD",
+      "source_after": "PASS",
+      "scope": "Only Jung 2021 hypothetical 0/10/30/50% high-risk transmission reductions and reported Tokyo/Osaka reproduction-number projections.",
+      "coverage": "PARTIAL_ACQUISITION",
+      "gap": "Hypothetical intensity scenarios cannot be treated as actual implemented policy effects."
+    },
+    {
+      "id": "P03-12",
+      "source_before": "HOLD",
+      "source_after": "PASS",
+      "scope": "Only published Kuniya k=0.14, 86% modeled contact reduction, Rc 0.36 CI95 0.34–0.39, post-lifting Re 1.17 CI95 1.08–1.26 and Jung scenario R with Bayesian CrI; not causal effect CI.",
+      "coverage": "PARTIAL_ACQUISITION",
+      "gap": "Policy-specific causal effect and confidence interval for 86% contact reduction are not established; Rc/Re intervals are different estimands."
+    },
+    {
+      "id": "P03-13",
+      "source_before": "HOLD",
+      "source_after": "PASS",
+      "scope": "Only Kuniya SEIR constant k / weighted least-squares and Jung next-generation-matrix high/low risk model/MCMC scenario design and assumptions.",
+      "coverage": "PARTIAL_ACQUISITION",
+      "gap": "Other study designs and intervention-model assumptions not reviewed."
+    }
+  ],
+  "hold_not_promoted": {
+    "id": "P03-9",
+    "reason": "Neither archived original gives policy-effect persistence duration or effect disappearance threshold after lifting; June 30 R and model projections are not the requested estimand."
+  },
+  "safeguards": [
+    "No unobserved causal policy effectiveness inferred.",
+    "95% CrI retained as credible intervals, not CI.",
+    "Tokyo scenario 4 CrI reaches 1.00.",
+    "No replacement of missing values or study-wide scope with subset."
+  ],
+  "integration": "NOT_ASSESSED",
+  "analysis": "NOT_AUTHORIZED",
+  "legacy": "HOLD unchanged",
+  "new_data_reacquisition": 0,
+  "new_statistical_analysis": false
+}

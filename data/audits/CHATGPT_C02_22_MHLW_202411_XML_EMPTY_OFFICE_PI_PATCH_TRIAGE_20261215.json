@@ -1,0 +1,83 @@
+{
+  "audit_id": "C02-15-22",
+  "recorded_at_jst": "2026-12-15T01:21:29.002+09:00",
+  "item_id": "C02-15",
+  "scope": "MHLW 2024-11 labor survey regional monthly 4-sheet XLSX parser rejection; isolated security fix",
+  "jpsre_v20": {
+    "deployment_id": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "commit_sha": "9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c",
+    "original_sha256": "99036d18b2078a992dd3fd3170456b20aa1d312c302a85c72fe9bd6f595008cc",
+    "provenance_sha256": "c57fc3425d89d1e17aa7d07e0d508e8fa6f49a044c94b0c9af9b3a9b7bd9848c",
+    "source_url": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r06/0611/xlsx/0611.xlsx",
+    "original_retrieved_at_jst": "2026-12-14T16:23:24.178+09:00",
+    "bytes": 41728,
+    "original_verified": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+    "last_reproduction_at_jst": "2026-12-15T01:21:04.802+09:00",
+    "parser_code": "XLSX_XML_FORBIDDEN",
+    "xml_rejection": {
+      "reason": "PROCESSING_INSTRUCTION_ARGUMENT",
+      "partCategory": "CUSTOM_XML_ITEM"
+    },
+    "parser_stage": "REMAINING_ZIP",
+    "parsed_sheet_count_before_rejection": 4,
+    "cells_before_rejection": 2556,
+    "parse_success": false
+  },
+  "github_archive": {
+    "path": "data/raw/research/r475_c02_15_mhlw_local_202411/0611.xlsx",
+    "commit": "90ed928ddf1b9d7f42d5cf362bb872a5f53ed478",
+    "git_blob_sha1": "d09da7df779ec6e9ea980ebcfdae94d3cb493d94",
+    "base64_readback_exact_after_whitespace_normalization": true,
+    "decoded_bytes": 41728,
+    "magic": "ZIP_PK",
+    "new_http_downloads": 0
+  },
+  "independent_zip_evidence": {
+    "archive_entries": 31,
+    "shared_strings": 75,
+    "worksheets": 4,
+    "cell_count_per_sheet": [
+      506,
+      506,
+      506,
+      506
+    ],
+    "custom_xml_item1_processing_instruction": "<?mso-contentType?>",
+    "custom_xml_item1_processing_instruction_args": "",
+    "zip_original_binary_read_from": "JPSRE owner-authenticated read_official_file_chunk",
+    "source_binary_re_read_from": "GitHub fetch_file base64",
+    "note": "Previous interactive ZIP member extraction checked 2024-11 original. This record does not certify independent statistical-cell values for this MHLW series."
+  },
+  "repair": {
+    "repository": "0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+    "branch": "fix/v20-c02-15-office-empty-pi-20261215",
+    "commit": "dc8007dd291300bb7eed9eb946f5b26ca14503ed9c63e097a0a667a9885da131",
+    "workflow_commit": "31f7a3136515ab50093b9650a9bf09ff228f9f30470d90e74b54c1f6b7dfa972",
+    "pull_request": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/60",
+    "draft": true,
+    "changed": "Allow a single argument-free Office mso-contentType processing instruction in an unused numeric customXml/itemN.xml; keep rejecting arbitrary PIs, multiple PIs, DTD, external rels, XInclude, xml:base and worksheet PIs.",
+    "test_run_ids": [
+      49332059222,
+      49332058935
+    ],
+    "test_status": "FAILURE_UNDIAGNOSED",
+    "ci_logs_accessible": false,
+    "ci_job_steps_available": false,
+    "merged": false,
+    "production_deployed": false,
+    "release_gate": "Do not merge or deploy without passing targeted & security regressions plus exact owner archived original parser acceptance."
+  },
+  "qa": {
+    "source": "HOLD for this particular MHLW XLSX; preserved Saitama bounded PASS and national labor force bounded PASS",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "new_item_source_pass": 0,
+    "statistical_adoption": 0
+  },
+  "next": [
+    "Diagnose GitHub Actions failures with available runner logs/check annotations; compare with baseline failure on same branch before fix.",
+    "Run targeted XML security and exact archived original 2024-11 acceptance in isolated environment.",
+    "After green checks and production release gate, merge fix and release in one batch; re-check owner original hash and parsed source values."
+  ]
+}

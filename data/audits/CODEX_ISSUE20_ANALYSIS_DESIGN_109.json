@@ -1,0 +1,2520 @@
+{
+  "recorded_at_jst": "2026-12-12T00:30:43.355+09:00",
+  "inputs": [
+    {
+      "path": "data/audits/R303_THESIS_EVIDENCE_AND_RECEIPT_PLAN_20261211.json",
+      "git_blob": "553c7a236ef382a1f7e51a4c1059dd47c257e3e4",
+      "sha256": "7e21ce3eaacc446c155aa6599ea2d22fc73db7d742150e7f6f4f0e96f7b9e648"
+    },
+    {
+      "path": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "git_blob": "a864af50e96b3a7f1c5d47154345e46f379abf2e",
+      "sha256": "bccff8457fb29cd5541878698cc4639a99e5bb66ddee20931ff4ee074c8e1231"
+    }
+  ],
+  "common_design_gates": {
+    "記述統計": "対象範囲・分母・単位・版を確認",
+    "時系列": "頻度間隔・定義一貫性・構造的欠測・自己相関",
+    "中断時系列": "事前に時点を固定、十分な前後観測・季節性・同時介入を検討",
+    "差の差": "比較群・事前傾向・曝露タイミング・波及・組成変化を確認",
+    "回帰": "時間順序・評価対象・交絡測定・欠測・推論単位を事前指定"
+  },
+  "confounding": [
+    [
+      "policy endogeneity",
+      "prior infection and hospital pressure",
+      "reverse causality"
+    ],
+    [
+      "voluntary behavior",
+      "distinguish mediator from confounder",
+      "avoid conditioning on post-treatment mediator for total effect"
+    ],
+    [
+      "time",
+      "seasonality, secular trend, autocorrelation, lag",
+      "pre-specify windows"
+    ],
+    [
+      "concurrent changes",
+      "variants, vaccination, economic shocks, other policies",
+      "acknowledge nonidentifiability"
+    ],
+    [
+      "measurement",
+      "definition breaks, missingness, reporting frame",
+      "no zero imputation"
+    ],
+    [
+      "regional differences",
+      "population structure, healthcare capacity, spillovers",
+      "check comparability"
+    ]
+  ],
+  "figure_specs": [
+    [
+      "time series",
+      "same definition, dates, units; show missingness"
+    ],
+    [
+      "regional comparison",
+      "compatible denominators and periods"
+    ],
+    [
+      "effect estimates",
+      "estimand, confidence interval, assumptions; only after release"
+    ],
+    [
+      "ethical matrix",
+      "separate benefits, harms, distribution, uncertainty; no composite score"
+    ]
+  ],
+  "ethical_design": [
+    {
+      "axis": "必要性",
+      "required_fields": [
+        "policy",
+        "population",
+        "period",
+        "benefit evidence",
+        "harm evidence",
+        "alternative",
+        "uncertainty",
+        "normative judgment"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "axis": "有効性",
+      "required_fields": [
+        "policy",
+        "population",
+        "period",
+        "benefit evidence",
+        "harm evidence",
+        "alternative",
+        "uncertainty",
+        "normative judgment"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "axis": "比例性",
+      "required_fields": [
+        "policy",
+        "population",
+        "period",
+        "benefit evidence",
+        "harm evidence",
+        "alternative",
+        "uncertainty",
+        "normative judgment"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "axis": "公平性",
+      "required_fields": [
+        "policy",
+        "population",
+        "period",
+        "benefit evidence",
+        "harm evidence",
+        "alternative",
+        "uncertainty",
+        "normative judgment"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "axis": "最小制限性",
+      "required_fields": [
+        "policy",
+        "population",
+        "period",
+        "benefit evidence",
+        "harm evidence",
+        "alternative",
+        "uncertainty",
+        "normative judgment"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "axis": "自律尊重",
+      "required_fields": [
+        "policy",
+        "population",
+        "period",
+        "benefit evidence",
+        "harm evidence",
+        "alternative",
+        "uncertainty",
+        "normative judgment"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "axis": "透明性",
+      "required_fields": [
+        "policy",
+        "population",
+        "period",
+        "benefit evidence",
+        "harm evidence",
+        "alternative",
+        "uncertainty",
+        "normative judgment"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "axis": "手続的公正",
+      "required_fields": [
+        "policy",
+        "population",
+        "period",
+        "benefit evidence",
+        "harm evidence",
+        "alternative",
+        "uncertainty",
+        "normative judgment"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "axis": "時間的妥当性",
+      "required_fields": [
+        "policy",
+        "population",
+        "period",
+        "benefit evidence",
+        "harm evidence",
+        "alternative",
+        "uncertainty",
+        "normative judgment"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "axis": "可逆性・回復可能性",
+      "required_fields": [
+        "policy",
+        "population",
+        "period",
+        "benefit evidence",
+        "harm evidence",
+        "alternative",
+        "uncertainty",
+        "normative judgment"
+      ],
+      "status": "UNASSESSED"
+    },
+    {
+      "axis": "補償・支援",
+      "required_fields": [
+        "policy",
+        "population",
+        "period",
+        "benefit evidence",
+        "harm evidence",
+        "alternative",
+        "uncertainty",
+        "normative judgment"
+      ],
+      "status": "UNASSESSED"
+    }
+  ],
+  "items": [
+    {
+      "id": "P01-2",
+      "title": "Stringency Index",
+      "role_candidate": "政策の説明変数候補又は根拠資料",
+      "observed_period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）",
+      "outcome_or_exposure_candidate": "Stringency Index",
+      "methods": [
+        "日付と適用範囲の記述",
+        "対象政策の比較設計は適用時点の検証後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P01-6",
+      "title": "緊急事態宣言の発出・適用・解除",
+      "role_candidate": "政策の説明変数候補又は根拠資料",
+      "observed_period": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）",
+      "outcome_or_exposure_candidate": "緊急事態宣言の発出・適用・解除",
+      "methods": [
+        "日付と適用範囲の記述",
+        "対象政策の比較設計は適用時点の検証後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P01-7",
+      "title": "まん延防止等重点措置の発出・適用・解除",
+      "role_candidate": "政策の説明変数候補又は根拠資料",
+      "observed_period": "2021-04-05～2022-03-21（89区間、既存監査範囲）",
+      "outcome_or_exposure_candidate": "まん延防止等重点措置の発出・適用・解除",
+      "methods": [
+        "日付と適用範囲の記述",
+        "対象政策の比較設計は適用時点の検証後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P01-8",
+      "title": "学校閉鎖政策",
+      "role_candidate": "政策の説明変数候補又は根拠資料",
+      "observed_period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）",
+      "outcome_or_exposure_candidate": "学校閉鎖政策",
+      "methods": [
+        "日付と適用範囲の記述",
+        "対象政策の比較設計は適用時点の検証後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P01-10",
+      "title": "営業時間短縮要請",
+      "role_candidate": "政策の説明変数候補又は根拠資料",
+      "observed_period": "2021～2022年の一部措置期間",
+      "outcome_or_exposure_candidate": "営業時間短縮要請",
+      "methods": [
+        "日付と適用範囲の記述",
+        "対象政策の比較設計は適用時点の検証後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P01-20",
+      "title": "政策対象地域及び対象人口",
+      "role_candidate": "政策の説明変数候補又は根拠資料",
+      "observed_period": "2020～2022年；人口母数2020～2022年",
+      "outcome_or_exposure_candidate": "政策対象地域及び対象人口",
+      "methods": [
+        "日付と適用範囲の記述",
+        "対象政策の比較設計は適用時点の検証後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P01-22",
+      "title": "政策の法的拘束力",
+      "role_candidate": "政策の説明変数候補又は根拠資料",
+      "observed_period": "2021～2022年の一部措置期間",
+      "outcome_or_exposure_candidate": "政策の法的拘束力",
+      "methods": [
+        "日付と適用範囲の記述",
+        "対象政策の比較設計は適用時点の検証後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P01-23",
+      "title": "政策の例外規定",
+      "role_candidate": "政策の説明変数候補又は根拠資料",
+      "observed_period": "2022-01-21～02-13",
+      "outcome_or_exposure_candidate": "政策の例外規定",
+      "methods": [
+        "日付と適用範囲の記述",
+        "対象政策の比較設計は適用時点の検証後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P02-1",
+      "title": "人流",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2020年（全期間未確認）",
+      "outcome_or_exposure_candidate": "人流",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P02-13",
+      "title": "自発的な行動変容",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2020年初期",
+      "outcome_or_exposure_candidate": "自発的な行動変容",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P03-1",
+      "title": "政策別感染抑制効果",
+      "role_candidate": "先行研究の推定結果又は政策効果の目的変数候補",
+      "observed_period": "2020～2021年（研究別、連続系列ではない）",
+      "outcome_or_exposure_candidate": "政策別感染抑制効果",
+      "methods": [
+        "原著推定と不確実性の報告",
+        "中断時系列・差の差は識別条件評価後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P03-3",
+      "title": "入院抑制効果",
+      "role_candidate": "先行研究の推定結果又は政策効果の目的変数候補",
+      "observed_period": "未確定",
+      "outcome_or_exposure_candidate": "入院抑制効果",
+      "methods": [
+        "原著推定と不確実性の報告",
+        "中断時系列・差の差は識別条件評価後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P03-4",
+      "title": "重症化抑制効果",
+      "role_candidate": "先行研究の推定結果又は政策効果の目的変数候補",
+      "observed_period": "未確定",
+      "outcome_or_exposure_candidate": "重症化抑制効果",
+      "methods": [
+        "原著推定と不確実性の報告",
+        "中断時系列・差の差は識別条件評価後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P03-5",
+      "title": "死亡抑制効果",
+      "role_candidate": "先行研究の推定結果又は政策効果の目的変数候補",
+      "observed_period": "first three waves 2020–2021",
+      "outcome_or_exposure_candidate": "死亡抑制効果",
+      "methods": [
+        "原著推定と不確実性の報告",
+        "中断時系列・差の差は識別条件評価後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P03-6",
+      "title": "医療逼迫軽減効果",
+      "role_candidate": "先行研究の推定結果又は政策効果の目的変数候補",
+      "observed_period": "2020～2021年（研究別、連続系列ではない）",
+      "outcome_or_exposure_candidate": "医療逼迫軽減効果",
+      "methods": [
+        "原著推定と不確実性の報告",
+        "中断時系列・差の差は識別条件評価後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P03-12",
+      "title": "政策別の効果量及び信頼区間",
+      "role_candidate": "先行研究の推定結果又は政策効果の目的変数候補",
+      "observed_period": "2021年3月1日前後21日",
+      "outcome_or_exposure_candidate": "政策別の効果量及び信頼区間",
+      "methods": [
+        "原著推定と不確実性の報告",
+        "中断時系列・差の差は識別条件評価後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P03-13",
+      "title": "政策効果を推定した先行研究のモデル及び仮定",
+      "role_candidate": "先行研究の推定結果又は政策効果の目的変数候補",
+      "observed_period": "2020～2021年（研究別、連続系列ではない）",
+      "outcome_or_exposure_candidate": "政策効果を推定した先行研究のモデル及び仮定",
+      "methods": [
+        "原著推定と不確実性の報告",
+        "中断時系列・差の差は識別条件評価後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "E00-1",
+      "title": "新規陽性者数",
+      "role_candidate": "交絡・基準・分母候補。推定対象によって目的変数又は媒介にもなり得る",
+      "observed_period": "2020-01-16～2023-05-08（保存データ1,209日・日付欠落0）",
+      "outcome_or_exposure_candidate": "新規陽性者数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "同一人口・版・時間軸で連結できる場合に共変量を検討"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "E00-4",
+      "title": "検査陽性率",
+      "role_candidate": "交絡・基準・分母候補。推定対象によって目的変数又は媒介にもなり得る",
+      "observed_period": "2022-06-06～2022-08-22週（2週判読保留）",
+      "outcome_or_exposure_candidate": "検査陽性率",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "同一人口・版・時間軸で連結できる場合に共変量を検討"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "E00-7",
+      "title": "重症者数",
+      "role_candidate": "交絡・基準・分母候補。推定対象によって目的変数又は媒介にもなり得る",
+      "observed_period": "全国公表CSV照合済み2020-05-09～2023-05-08（1,095日）；補助系列・公表末日はHOLD",
+      "outcome_or_exposure_candidate": "重症者数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "同一人口・版・時間軸で連結できる場合に共変量を検討"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "E00-8",
+      "title": "死亡者数及び死亡報告増分",
+      "role_candidate": "交絡・基準・分母候補。推定対象によって目的変数又は媒介にもなり得る",
+      "observed_period": "2020-05-09～2023-05-08（保存1,095日。初日増分は計算対象外）",
+      "outcome_or_exposure_candidate": "死亡者数及び死亡報告増分",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "同一人口・版・時間軸で連結できる場合に共変量を検討"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "E00-12",
+      "title": "変異株構成比",
+      "role_candidate": "交絡・基準・分母候補。推定対象によって目的変数又は媒介にもなり得る",
+      "observed_period": "2024年第26～29週",
+      "outcome_or_exposure_candidate": "変異株構成比",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "同一人口・版・時間軸で連結できる場合に共変量を検討"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "E00-13",
+      "title": "ワクチン接種回数及び接種率",
+      "role_candidate": "交絡・基準・分母候補。推定対象によって目的変数又は媒介にもなり得る",
+      "observed_period": "2024-03-31累積",
+      "outcome_or_exposure_candidate": "ワクチン接種回数及び接種率",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "同一人口・版・時間軸で連結できる場合に共変量を検討"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "A01-1",
+      "title": "救急搬送困難事案件数",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "先頭2020-03-30、最後に確認した非コロナ疑い系列2024-03-31（全指標の最終観測日未確定）",
+      "outcome_or_exposure_candidate": "救急搬送困難事案件数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "A01-3",
+      "title": "救急搬送人員",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2017～2024年8年",
+      "outcome_or_exposure_candidate": "救急搬送人員",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "A01-6",
+      "title": "病院収容所要時間",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2017～2024年8年",
+      "outcome_or_exposure_candidate": "病院収容所要時間",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "A02-1",
+      "title": "外来患者数及び延数",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）",
+      "outcome_or_exposure_candidate": "外来患者数及び延数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "A02-2",
+      "title": "新入院患者数",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2017～2024年の全国総数（各年12か月＋年計、8年104値）。2017～2020年原本CSV・2021～2024年公式e-Stat API",
+      "outcome_or_exposure_candidate": "新入院患者数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "A02-14",
+      "title": "医療を受けられなかった患者の割合",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2023年・別標本調査時期未確認",
+      "outcome_or_exposure_candidate": "医療を受けられなかった患者の割合",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "A03-4",
+      "title": "がん検診受診者数及び受診率",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2019・2022年（国民生活基礎調査）；2021年度（地域保健・健康増進事業報告）",
+      "outcome_or_exposure_candidate": "がん検診受診者数及び受診率",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "A03-6",
+      "title": "がん診断時の進行度",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2018～2022年（749施設）、2018～2023年（738施設）",
+      "outcome_or_exposure_candidate": "がん診断時の進行度",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "A03-14",
+      "title": "診断遅延",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2018年3月～2019年3月・2020年3月～2021年3月",
+      "outcome_or_exposure_candidate": "診断遅延",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "A04-1",
+      "title": "COVID-19実入院患者数",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2021-12-01～2024-03-06（43公表時点の候補セル）",
+      "outcome_or_exposure_candidate": "COVID-19実入院患者数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "A04-3",
+      "title": "即応病床数",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2021-12-01～2024-03-06（43公表時点の候補セル）",
+      "outcome_or_exposure_candidate": "即応病床数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "A05-1",
+      "title": "全国及び都道府県別人口",
+      "role_candidate": "交絡・基準・分母候補。推定対象によって目的変数又は媒介にもなり得る",
+      "observed_period": "2017～2024年各年10月1日（全国＋47都道府県、384セル）",
+      "outcome_or_exposure_candidate": "全国及び都道府県別人口",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "同一人口・版・時間軸で連結できる場合に共変量を検討"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "A05-2",
+      "title": "年齢階級別人口",
+      "role_candidate": "交絡・基準・分母候補。推定対象によって目的変数又は媒介にもなり得る",
+      "observed_period": "2017～2024年",
+      "outcome_or_exposure_candidate": "年齢階級別人口",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "同一人口・版・時間軸で連結できる場合に共変量を検討"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "A05-13",
+      "title": "実際に稼働可能な医療資源",
+      "role_candidate": "交絡・基準・分母候補。推定対象によって目的変数又は媒介にもなり得る",
+      "observed_period": "2024-03-27（ファイル名記載）",
+      "outcome_or_exposure_candidate": "実際に稼働可能な医療資源",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "同一人口・版・時間軸で連結できる場合に共変量を検討"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H01-1",
+      "title": "全死因死亡者数",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2017年1月～2024年12月（連続96カ月、欠損0）",
+      "outcome_or_exposure_candidate": "全死因死亡者数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H01-2",
+      "title": "死因別死亡者数",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2017～2024暦年（年次8観測×男女計・男性・女性、死因ごと）",
+      "outcome_or_exposure_candidate": "死因別死亡者数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H01-3",
+      "title": "超過死亡",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "不明",
+      "outcome_or_exposure_candidate": "超過死亡",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H01-8",
+      "title": "年齢別・性別死亡率",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2017～2024年（各年・男女別22公表区分、352値）",
+      "outcome_or_exposure_candidate": "年齢別・性別死亡率",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H01-11",
+      "title": "COVID-19後遺症",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "令和6年度調査、12公表値（暦年系列ではない）",
+      "outcome_or_exposure_candidate": "COVID-19後遺症",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H01-12",
+      "title": "疾病負担",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2019–2023",
+      "outcome_or_exposure_candidate": "疾病負担",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H02-3",
+      "title": "抑うつ症状の有症率",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2020年5～6月・2021年3～5月",
+      "outcome_or_exposure_candidate": "抑うつ症状の有症率",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H02-8",
+      "title": "孤独感",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2021～2025年",
+      "outcome_or_exposure_candidate": "孤独感",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H02-11",
+      "title": "自殺死亡数及び死亡率の公的集計",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "暦年2017～2024（既存警察庁資料）、e-Stat暦年取得範囲はR225参照、2020年度",
+      "outcome_or_exposure_candidate": "自殺死亡数及び死亡率の公的集計",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H03-1",
+      "title": "小学生の裸眼視力",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2017～2024年度（小学生312公表候補セル、共通4校種1,248セル）",
+      "outcome_or_exposure_candidate": "小学生の裸眼視力",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H03-7",
+      "title": "身体活動量",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "児童生徒2017～2024年度（2020中止）；成人歩数既存期間維持",
+      "outcome_or_exposure_candidate": "身体活動量",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H04-1",
+      "title": "フレイルの発生及び進行",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2020 May–2021 January",
+      "outcome_or_exposure_candidate": "フレイルの発生及び進行",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H04-5",
+      "title": "介護サービス利用者数",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2021～2024年度",
+      "outcome_or_exposure_candidate": "介護サービス利用者数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H04-9",
+      "title": "障害福祉サービス利用状況",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2011～2024年各9月",
+      "outcome_or_exposure_candidate": "障害福祉サービス利用状況",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H05-5",
+      "title": "乳幼児健診受診率",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2017～2024年度（公表受診率候補56件、健診関連保存全260セル）",
+      "outcome_or_exposure_candidate": "乳幼児健診受診率",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H05-6",
+      "title": "小児定期予防接種率",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2020～2025年度",
+      "outcome_or_exposure_candidate": "小児定期予防接種率",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H06-1",
+      "title": "インフルエンザ患者報告数",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2017～2024年8年（対象年次・報告数8、定点当たり8、定点数8）",
+      "outcome_or_exposure_candidate": "インフルエンザ患者報告数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H06-2",
+      "title": "RSウイルス感染症",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2017～2024年8年（報告数8、定点数8、定点当たり7。2017年は公式原表で非掲載）",
+      "outcome_or_exposure_candidate": "RSウイルス感染症",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "B01-5",
+      "title": "時間外労働",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2019年9月（調査週）",
+      "outcome_or_exposure_candidate": "時間外労働",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "B01-7",
+      "title": "心理的負担",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2020～2021年（保存調査対象期間）",
+      "outcome_or_exposure_candidate": "心理的負担",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "B01-11",
+      "title": "医療従事者の安全確保状況",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2020年4～5月",
+      "outcome_or_exposure_candidate": "医療従事者の安全確保状況",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "B02-1",
+      "title": "面会制限実施率",
+      "role_candidate": "制度・倫理・実態の根拠候補",
+      "observed_period": "2021年3月・11月",
+      "outcome_or_exposure_candidate": "面会制限実施率",
+      "methods": [
+        "根拠資料の比較",
+        "分母が確認された指標に限定して記述"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "B02-4",
+      "title": "終末期患者への面会例外",
+      "role_candidate": "制度・倫理・実態の根拠候補",
+      "observed_period": "2021年6～7月",
+      "outcome_or_exposure_candidate": "終末期患者への面会例外",
+      "methods": [
+        "根拠資料の比較",
+        "分母が確認された指標に限定して記述"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "B02-6",
+      "title": "インフォームド・コンセントへの影響",
+      "role_candidate": "制度・倫理・実態の根拠候補",
+      "observed_period": "2020年12月～2021年3月、2021年12月～2022年8月（調査記録）",
+      "outcome_or_exposure_candidate": "インフォームド・コンセントへの影響",
+      "methods": [
+        "根拠資料の比較",
+        "分母が確認された指標に限定して記述"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "B02-11",
+      "title": "隔離等による権利制限",
+      "role_candidate": "制度・倫理・実態の根拠候補",
+      "observed_period": "歴史的適用期間未確定",
+      "outcome_or_exposure_candidate": "隔離等による権利制限",
+      "methods": [
+        "根拠資料の比較",
+        "分母が確認された指標に限定して記述"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "B02-12",
+      "title": "人権保障のための例外措置",
+      "role_candidate": "制度・倫理・実態の根拠候補",
+      "observed_period": "不明",
+      "outcome_or_exposure_candidate": "人権保障のための例外措置",
+      "methods": [
+        "根拠資料の比較",
+        "分母が確認された指標に限定して記述"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "B03-1",
+      "title": "トリアージ指針",
+      "role_candidate": "制度・倫理・実態の根拠候補",
+      "observed_period": "2020年3～4月（保存版）",
+      "outcome_or_exposure_candidate": "トリアージ指針",
+      "methods": [
+        "根拠資料の比較",
+        "分母が確認された指標に限定して記述"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "B03-9",
+      "title": "年齢・地域・所得・障害等による医療アクセスの差",
+      "role_candidate": "制度・倫理・実態の根拠候補",
+      "observed_period": "2020年4～5月",
+      "outcome_or_exposure_candidate": "年齢・地域・所得・障害等による医療アクセスの差",
+      "methods": [
+        "根拠資料の比較",
+        "分母が確認された指標に限定して記述"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "B03-10",
+      "title": "配分指針の実際の運用状況",
+      "role_candidate": "制度・倫理・実態の根拠候補",
+      "observed_period": "2020～2023年（2025年回顧調査）",
+      "outcome_or_exposure_candidate": "配分指針の実際の運用状況",
+      "methods": [
+        "根拠資料の比較",
+        "分母が確認された指標に限定して記述"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C01-1",
+      "title": "全国学力・学習状況調査得点",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2019・2021年度",
+      "outcome_or_exposure_candidate": "全国学力・学習状況調査得点",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C01-7",
+      "title": "学習損失に関する効果推定値",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2018–2021",
+      "outcome_or_exposure_candidate": "学習損失に関する効果推定値",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C01-9",
+      "title": "休校日数",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2020-04-01～06-23、2022-01-01～01-31",
+      "outcome_or_exposure_candidate": "休校日数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C01-12",
+      "title": "不登校児童生徒数",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "高校2017～2024年度；小中2017・2018・2024年度（不登校）",
+      "outcome_or_exposure_candidate": "不登校児童生徒数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C01-16",
+      "title": "家庭環境及び所得別学力格差",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2013・2017・2021年度",
+      "outcome_or_exposure_candidate": "家庭環境及び所得別学力格差",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C02-2",
+      "title": "完全失業率",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2017～2024年（取得済み対象範囲8年、年次24値。公式原典の全提供期間とは区別）",
+      "outcome_or_exposure_candidate": "完全失業率",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C02-4",
+      "title": "休業者数",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2017Q1～2024Q4（現行API）；2021Q2～2023Q2（旧参考表）",
+      "outcome_or_exposure_candidate": "休業者数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C02-6",
+      "title": "非正規雇用者数",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2020～2024年",
+      "outcome_or_exposure_candidate": "非正規雇用者数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C02-15",
+      "title": "業種別雇用変化",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2017～2024年（既存監査による候補55,279行・数値751,425・空欄22,481）",
+      "outcome_or_exposure_candidate": "業種別雇用変化",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C03-1",
+      "title": "雇用調整助成金支給件数及び支給額",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2023-09-22公表（累計終期不明）",
+      "outcome_or_exposure_candidate": "雇用調整助成金支給件数及び支給額",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C03-6",
+      "title": "生活保護申請件数",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "1956～2023年度（申請1956欠測、1957部分年度）",
+      "outcome_or_exposure_candidate": "生活保護申請件数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C03-13",
+      "title": "支援を受けられなかった人の割合",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2019～2023年度",
+      "outcome_or_exposure_candidate": "支援を受けられなかった人の割合",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C04-1",
+      "title": "全国企業倒産件数",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2017～2024年の年次8値（別概念の休廃業8値は含めない）",
+      "outcome_or_exposure_candidate": "全国企業倒産件数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C04-4",
+      "title": "業種別倒産件数",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "年間・月次2017～2024",
+      "outcome_or_exposure_candidate": "業種別倒産件数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C04-9",
+      "title": "飲食店売上高",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2013～2026年9月（月次）；2013～2025年（年平均）",
+      "outcome_or_exposure_candidate": "飲食店売上高",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C05-4",
+      "title": "世帯所得",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2017～2024所得対象年",
+      "outcome_or_exposure_candidate": "世帯所得",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C05-8",
+      "title": "貧困率",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "1985～2024年（3年間隔、2018年新旧基準）",
+      "outcome_or_exposure_candidate": "貧困率",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C06-1",
+      "title": "DV相談件数",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2017～2024年度8年",
+      "outcome_or_exposure_candidate": "DV相談件数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C06-2",
+      "title": "児童虐待相談対応件数",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2017～2024年度8年",
+      "outcome_or_exposure_candidate": "児童虐待相談対応件数",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C07-9",
+      "title": "文化活動及びスポーツ活動への参加機会",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "文化2019～2024年度；スポーツ2016・2021年；阻害要因2020・2021年度；暫定候補2021・2022年度",
+      "outcome_or_exposure_candidate": "文化活動及びスポーツ活動への参加機会",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "G01-4",
+      "title": "政策決定の科学的根拠",
+      "role_candidate": "政策の説明変数候補又は根拠資料",
+      "observed_period": "2020～2023年（資料群）",
+      "outcome_or_exposure_candidate": "政策決定の科学的根拠",
+      "methods": [
+        "日付と適用範囲の記述",
+        "対象政策の比較設計は適用時点の検証後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "G01-5",
+      "title": "政策発出基準",
+      "role_candidate": "政策の説明変数候補又は根拠資料",
+      "observed_period": "2021-04-15",
+      "outcome_or_exposure_candidate": "政策発出基準",
+      "methods": [
+        "日付と適用範囲の記述",
+        "対象政策の比較設計は適用時点の検証後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "G01-6",
+      "title": "政策解除基準",
+      "role_candidate": "政策の説明変数候補又は根拠資料",
+      "observed_period": "2020～2022年",
+      "outcome_or_exposure_candidate": "政策解除基準",
+      "methods": [
+        "日付と適用範囲の記述",
+        "対象政策の比較設計は適用時点の検証後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "G01-8",
+      "title": "政策の事後検証資料",
+      "role_candidate": "政策の説明変数候補又は根拠資料",
+      "observed_period": "2020～2024年（監査対象時点）",
+      "outcome_or_exposure_candidate": "政策の事後検証資料",
+      "methods": [
+        "日付と適用範囲の記述",
+        "対象政策の比較設計は適用時点の検証後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "G01-15",
+      "title": "政策の透明性",
+      "role_candidate": "政策の説明変数候補又は根拠資料",
+      "observed_period": "2020年以降（資料群）",
+      "outcome_or_exposure_candidate": "政策の透明性",
+      "methods": [
+        "日付と適用範囲の記述",
+        "対象政策の比較設計は適用時点の検証後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P03-10",
+      "title": "政策強度別の効果",
+      "role_candidate": "先行研究の推定結果又は政策効果の目的変数候補",
+      "observed_period": "2020～2021年（研究別、連続系列ではない）",
+      "outcome_or_exposure_candidate": "政策強度別の効果",
+      "methods": [
+        "原著推定と不確実性の報告",
+        "中断時系列・差の差は識別条件評価後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "G01-16",
+      "title": "政策決定過程における倫理的検討",
+      "role_candidate": "政策の説明変数候補又は根拠資料",
+      "observed_period": "2023年1月11日",
+      "outcome_or_exposure_candidate": "政策決定過程における倫理的検討",
+      "methods": [
+        "日付と適用範囲の記述",
+        "対象政策の比較設計は適用時点の検証後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P01-12",
+      "title": "外出自粛要請",
+      "role_candidate": "政策の説明変数候補又は根拠資料",
+      "observed_period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）",
+      "outcome_or_exposure_candidate": "外出自粛要請",
+      "methods": [
+        "日付と適用範囲の記述",
+        "対象政策の比較設計は適用時点の検証後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P01-18",
+      "title": "隔離政策",
+      "role_candidate": "政策の説明変数候補又は根拠資料",
+      "observed_period": "2023-05-08前後（旧制度開始日未確定）",
+      "outcome_or_exposure_candidate": "隔離政策",
+      "methods": [
+        "日付と適用範囲の記述",
+        "対象政策の比較設計は適用時点の検証後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "B02-9",
+      "title": "感染者及び関係者への差別",
+      "role_candidate": "制度・倫理・実態の根拠候補",
+      "observed_period": "2020年3月～2021年9月",
+      "outcome_or_exposure_candidate": "感染者及び関係者への差別",
+      "methods": [
+        "根拠資料の比較",
+        "分母が確認された指標に限定して記述"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "H03-16",
+      "title": "社会性及び発達への影響",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2014～2020年出生",
+      "outcome_or_exposure_candidate": "社会性及び発達への影響",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "P03-9",
+      "title": "政策解除後の効果持続期間",
+      "role_candidate": "先行研究の推定結果又は政策効果の目的変数候補",
+      "observed_period": "2020～2021年（研究別、連続系列ではない）",
+      "outcome_or_exposure_candidate": "政策解除後の効果持続期間",
+      "methods": [
+        "原著推定と不確実性の報告",
+        "中断時系列・差の差は識別条件評価後"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "C05-9",
+      "title": "所得格差",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2017・2021・2023調査年",
+      "outcome_or_exposure_candidate": "所得格差",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "NEW-SUPPLY-01",
+      "title": "一般感染対策用品の需給バランス及び配分格差",
+      "role_candidate": "政策、時点、背景を定義した後の目的変数候補",
+      "observed_period": "2019Q1～2020Q3；2020年6～12月の配布",
+      "outcome_or_exposure_candidate": "一般感染対策用品の需給バランス及び配分格差",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "複数時点・対照が整う場合の時系列又は回帰候補"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "X01-1",
+      "title": "全国・都道府県・市区町村",
+      "role_candidate": "交絡・基準・分母候補。推定対象によって目的変数又は媒介にもなり得る",
+      "observed_period": "2020-01-06～2020-06-28（定義台帳記載）",
+      "outcome_or_exposure_candidate": "全国・都道府県・市区町村",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "同一人口・版・時間軸で連結できる場合に共変量を検討"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "X01-3",
+      "title": "年齢",
+      "role_candidate": "交絡・基準・分母候補。推定対象によって目的変数又は媒介にもなり得る",
+      "observed_period": "2017～2024年",
+      "outcome_or_exposure_candidate": "年齢",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "同一人口・版・時間軸で連結できる場合に共変量を検討"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "X01-4",
+      "title": "性別",
+      "role_candidate": "交絡・基準・分母候補。推定対象によって目的変数又は媒介にもなり得る",
+      "observed_period": "2017～2024年",
+      "outcome_or_exposure_candidate": "性別",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "同一人口・版・時間軸で連結できる場合に共変量を検討"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "X01-5",
+      "title": "所得",
+      "role_candidate": "交絡・基準・分母候補。推定対象によって目的変数又は媒介にもなり得る",
+      "observed_period": "2021-02-13まで（研究対象終期）",
+      "outcome_or_exposure_candidate": "所得",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "同一人口・版・時間軸で連結できる場合に共変量を検討"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "X01-12",
+      "title": "障害の有無",
+      "role_candidate": "交絡・基準・分母候補。推定対象によって目的変数又は媒介にもなり得る",
+      "observed_period": "2019年",
+      "outcome_or_exposure_candidate": "障害の有無",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "同一人口・版・時間軸で連結できる場合に共変量を検討"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "X01-13",
+      "title": "基礎疾患",
+      "role_candidate": "交絡・基準・分母候補。推定対象によって目的変数又は媒介にもなり得る",
+      "observed_period": "2020年4～5月",
+      "outcome_or_exposure_candidate": "基礎疾患",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "同一人口・版・時間軸で連結できる場合に共変量を検討"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "X01-16",
+      "title": "季節性",
+      "role_candidate": "交絡・基準・分母候補。推定対象によって目的変数又は媒介にもなり得る",
+      "observed_period": "2020年基準",
+      "outcome_or_exposure_candidate": "季節性",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "同一人口・版・時間軸で連結できる場合に共変量を検討"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "X01-19",
+      "title": "国内外の経済情勢",
+      "role_candidate": "交絡・基準・分母候補。推定対象によって目的変数又は媒介にもなり得る",
+      "observed_period": "GDP 2017～2024年度；CPI 2010年1月～2026年10月",
+      "outcome_or_exposure_candidate": "国内外の経済情勢",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "同一人口・版・時間軸で連結できる場合に共変量を検討"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    },
+    {
+      "id": "X01-20",
+      "title": "パンデミック以前からの長期的傾向",
+      "role_candidate": "交絡・基準・分母候補。推定対象によって目的変数又は媒介にもなり得る",
+      "observed_period": "2017～2024年",
+      "outcome_or_exposure_candidate": "パンデミック以前からの長期的傾向",
+      "methods": [
+        "同一定義・版・単位内の記述統計",
+        "同一人口・版・時間軸で連結できる場合に共変量を検討"
+      ],
+      "r303_chapter": "結果・考察（採用後の候補）",
+      "common_windows": [
+        "2017–2019（基準候補）",
+        "2020–2023-05-07（主期間候補）",
+        "2023-05-08–2024（回復期候補）"
+      ],
+      "comparison_candidate": "同一期間・母集団・版の地域又は資料内比較。対照群の確定は個別承認。",
+      "lag_candidate": "同時点と出典又は機序から事前指定できる遅れ。ラグ長未確定。",
+      "confounding_reference": "data/audits/R304_BIBLIOGRAPHY_AND_EVALUATION_DESIGN.json",
+      "eligible_to_execute": false
+    }
+  ],
+  "analysis": "STOPPED"
+}

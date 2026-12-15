@@ -1,0 +1,36 @@
+name: Bulk research QA evidence reconciliation
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - data/requests/qa_bulk_trigger.txt
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: qa-bulk-reconcile-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - name: Audit all available evidence in one local pass
+        run: python scripts/qa_evidence_bulk_reconcile.py
+      - name: Save and remotely verify audit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/audits/QA_EVIDENCE_BULK_RECONCILIATION_20261213.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record evidence-wide QA coverage, missing sources and adoption"
+            git pull --rebase origin research/acquisition-qa-r142
+            git push origin HEAD:research/acquisition-qa-r142
+          fi
+          git fetch origin research/acquisition-qa-r142
+          git show origin/research/acquisition-qa-r142:data/audits/QA_EVIDENCE_BULK_RECONCILIATION_20261213.json | cmp - data/audits/QA_EVIDENCE_BULK_RECONCILIATION_20261213.json

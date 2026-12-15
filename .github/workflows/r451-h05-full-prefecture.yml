@@ -1,0 +1,37 @@
+name: R451 H05-5 full eight-year prefecture and official published-rate QA
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: [data/requests/r451_h05_full_prefecture.txt]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r451-h05-eight-year
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify 8 annual original municipal files against 56 publisher rates and all prefecture subtotals
+        run: python scripts/research_management/r451_h05_prefecture_2017_2024.py
+      - name: Save verified evidence and remote GitHub readback
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/processed/H05_5_PREFECTURE_RATES_FROM_OFFICIAL_MUNICIPAL_2017_2024_R451.csv
+          git add data/audits/R451_H05_5_8YEAR_47PREF_RATE_COVERAGE.json
+          git commit -m 'R451 validate 56 national rates and 2632 prefecture age-year records'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
+          git fetch origin research/acquisition-qa-r142
+          git show origin/research/acquisition-qa-r142:data/processed/H05_5_PREFECTURE_RATES_FROM_OFFICIAL_MUNICIPAL_2017_2024_R451.csv | cmp - data/processed/H05_5_PREFECTURE_RATES_FROM_OFFICIAL_MUNICIPAL_2017_2024_R451.csv
+          git show origin/research/acquisition-qa-r142:data/audits/R451_H05_5_8YEAR_47PREF_RATE_COVERAGE.json | cmp - data/audits/R451_H05_5_8YEAR_47PREF_RATE_COVERAGE.json

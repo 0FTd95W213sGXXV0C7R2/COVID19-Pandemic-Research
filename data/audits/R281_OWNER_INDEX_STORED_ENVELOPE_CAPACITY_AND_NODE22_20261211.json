@@ -1,0 +1,128 @@
+{
+  "id": "R281",
+  "recordedAtJST": "2026-12-11T16:05:57.174+09:00",
+  "scope": "GitHub PR43 V2 shard stored-envelope byte budget repair, focused Node22 regression and GitHub CI check; no production calls/merge/deploy",
+  "repos": {
+    "research": {
+      "full_name": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+      "branch": "research/acquisition-qa-r142",
+      "headBefore": "f716efc7c01ddd6268a57a9624a24ff320ff2c52"
+    },
+    "engine": {
+      "full_name": "0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+      "branch": "research/r275-owner-index-v2-overflow-20261211",
+      "headBefore": "8c843032e7e19ce23ecdda8a77f41ffd080f8c26867a246a99ca81b1dcc6f4c9",
+      "headAfter": "d7c20b1aeba431d2e0ee574bd1c550b426cfed6fd3890c9d76bad6dccbacca6c",
+      "pr43Draft": true,
+      "pr43Merged": false
+    }
+  },
+  "finding": {
+    "type": "WRITE_READ_SIZE_INVARIANT_VIOLATION",
+    "file": "lib/v20-owner-original-index.mjs",
+    "originalBlobSHA256": "ba96735c1c5a675f201d7781bed9562c4f07b309da7e8a6f59e8b89f9520560c",
+    "symptom": "V2 register previously used serialized {entries} logical byte count <=60000, while readShards rejected stored {entries,ownerScope} JSON >60000; ownerJobAdapter appends ownerScope of 64 ASCII hex chars, adding exactly 80 serialized bytes.",
+    "reproduction": {
+      "logicalBytes": 59999,
+      "storedBytes": 60079,
+      "previousRegisterWouldAccept": true,
+      "previousReadWouldReject": true,
+      "scope": "synthetic record; not production stored data"
+    },
+    "rootCause": "Inconsistent byte-count envelope between candidate writer and reader (confirmed in GitHub source and focused offline Node22 fixture); NOT a determination of live INDEX_REGISTRATION_FAILED root cause."
+  },
+  "fix": {
+    "sourceCommit": "35774de43e17f9f78d54eb4231db69189539678901620bc7644e93e4397c2423",
+    "sourceBlobSHA256": "358e1c58f27f8a3219bb3cc4e090a2b3e2a47adcca3695ccc5820d7000caf6f7",
+    "change": "Writer checks full serialized stored JSON envelope incl 64-character ownerScope for both rollover and single-record bound; reader's existing full-store 60000-byte check unchanged.",
+    "testCommit": "d7c20b1aeba431d2e0ee574bd1c550b426cfed6fd3890c9d76bad6dccbacca6c",
+    "testBlobSHA256": "5b7c3534fe0d6ea98e8338f2d1e15397c5c08a95c2010faee7925273677519ba",
+    "testFile": "test/v20-owner-index-overflow-r275.test.mjs",
+    "newCommittedTestCases": 1,
+    "checks": [
+      "exact 60000 stored bytes accepted and searchable",
+      "60001 stored bytes rejected with ORIGINAL_INDEX_CAPACITY before any new shard created",
+      "subsequent normal record rolls over to next shard without overwriting the first",
+      "post-rollover entries remain queryable"
+    ],
+    "status": "COMMITTED_TO_DRAFT_PR_NOT_DEPLOYED"
+  },
+  "focusedTest": {
+    "execution": "local isolated Node.js v22.16.0, standard node:test, no dependency installation, no repository checkout",
+    "sourceVerifiedByGitSHA256": true,
+    "oldOriginalBlobVerifiedByGitSHA256": true,
+    "oldReproduction": {
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "exitCode": 1,
+      "reason": "Missing expected rejection for stored payload 60001; pre-patch writer ignored 80-byte owner scope"
+    },
+    "fixedSource": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "exitCode": 0,
+      "scenarios": [
+        "60000/60001 byte boundary, next-shard rollover",
+        "missing middle shard fails closed",
+        "oversized stored JSON fails closed"
+      ]
+    },
+    "limitations": [
+      "The executed Node-focused tests imported the exact new owner-index source Git blob but replaced the provenance verifier and persisted owner adapter with local deterministic fixtures. This is not the committed repository 7-file suite.",
+      "The new test appended to the GitHub repo has not been executed by GitHub Actions.",
+      "Full 116+ repository Node tests and Python tests have not been run.",
+      "Real owner-scoped GitHub durable adapter and deployed JPSRE owner storage have not been used."
+    ]
+  },
+  "CI": {
+    "newCandidateRuns": [
+      {
+        "run": 48733353443,
+        "head": "d7c20b1aeba431d2e0ee574bd1c550b426cfed6fd3890c9d76bad6dccbacca6c",
+        "result": "failure",
+        "steps": 0
+      },
+      {
+        "run": 48733360292,
+        "head": "d7c20b1aeba431d2e0ee574bd1c550b426cfed6fd3890c9d76bad6dccbacca6c",
+        "result": "failure",
+        "steps": 0
+      }
+    ],
+    "runnerId": "not populated in normalized fetch_workflow_run_jobs output; prior runs reported 0",
+    "rootCause": "UNKNOWN",
+    "manualRerunCalls": 0,
+    "conclusion": "New commit Actions still fails before recorded test steps; no green CI evidence."
+  },
+  "currentLiveIssues": {
+    "productionDeploymentIdFromR278": "dpl_5UU7vNYtShwBez5gwR4dsQebMtXZ",
+    "liveRegistrationFailureRootCause": "UNKNOWN",
+    "liveV1IndexSerializedBytes": "UNKNOWN",
+    "storedOriginalReadbackFromR278": "lt01-a20.xlsx and lt01-a40.xlsx 2/2 verified; absent from registered index search",
+    "Landlock": "UNRESOLVED",
+    "productionRelease": "BLOCKED",
+    "safeRollback": "V2-compatible read-only required after any V2 write"
+  },
+  "researchCounters": {
+    "trackedItems": 109,
+    "provisionalRows": 51243,
+    "numericRows": 48622,
+    "markerRows": 2621,
+    "qaPass": 15,
+    "qaHold": 94,
+    "formallyAdopted": 0,
+    "statisticalAnalysis": "STOPPED"
+  },
+  "productionMutations": 0,
+  "officialNewDownloads": 0,
+  "fullSuiteCertified": false,
+  "next": [
+    "Run checked-in R281 test plus 7-file scope and full repository suite once reproducible Actions runner or isolated complete workspace is available.",
+    "Investigate precise live V1 object bytes/registration error with bounded nonsecret owner-scoped read-only diagnostics.",
+    "Test actual durable adapter rollover with immutable old-V1 snapshot, concurrency, mixed V1/V2 reads and V2-safe read-only rollback.",
+    "Do not merge PR43 or deploy until security/quota/rollback and live diagnostic release gates pass."
+  ],
+  "status": "R281_DRAFT_SOURCE_FIX_AND_FOCUSED_NODE22_GREEN_LIVE_AND_CI_HOLD"
+}

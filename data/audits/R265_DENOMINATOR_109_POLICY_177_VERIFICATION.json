@@ -1,0 +1,115 @@
+{
+  "id": "R265",
+  "recorded_at_jst": "2026-12-10T23:21:20+09:00",
+  "actor": "research_chat",
+  "plan": "data/audits/R265_DENOMINATOR_REGISTER_SCOPE_AND_P01_JOIN_PLAN.json",
+  "plan_commit": "b01eb3d93b50fc3f466eb7510b3032a0f76b41bf",
+  "starting_head": "e6b6a852f24e5d1a4f117aff0bcb17664c96c006",
+  "input_files": [
+    {
+      "path": "data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv",
+      "blob_sha": "beef115e251bb9cf6d423b22ef8213cd1ffdfa85",
+      "records": 109,
+      "csv_width_errors": 0
+    },
+    {
+      "path": "data/policy/verified/policy_intervals.csv",
+      "blob_sha": "cb070fc3f37f8b1988c8e0101f7cf89b80174cb7",
+      "records": 177,
+      "csv_width_errors": 0
+    },
+    {
+      "path": "data/processed/P01_POLICY_EVENT_EVIDENCE_INTEGRATED_V7_20261208.csv",
+      "blob_sha": "2af3c9b2250d423529b4892d55686466c88dcd8a",
+      "records": 177,
+      "csv_width_errors": 0
+    },
+    {
+      "path": "data/processed/P01_POPULATION_DENOMINATOR_ESTAT_2020_2022_20261208.csv",
+      "blob_sha": "6dfdfd2262e0648060d2843512c77f9dcbbceea9",
+      "records": 144,
+      "csv_width_errors": 0
+    },
+    {
+      "path": "data/processed/P01_POLICY_INTERVAL_POPULATION_ANNUAL_PROXY_20261208.csv",
+      "blob_sha": "fd05011a04077ca49f3e2c18c265acd626428543",
+      "records": 177,
+      "csv_width_errors": 0
+    }
+  ],
+  "results": {
+    "register_rows": 109,
+    "unique_item_ids": 109,
+    "mapped_item_rows": 109,
+    "mapped_class_counts": {
+      "NO_SPECIFIC_TOTAL_POPULATION_JOIN_CERTIFIED_FROM_REGISTER": 53,
+      "POLICY_DATE_NO_ADDITIONAL_PERSON_COUNTS": 2,
+      "ANNUAL_POLICY_PROXY_NOT_AFFECTED_PERSONS": 1,
+      "COUNT_NO_UNAUTHORIZED_POPULATION_RATE_DERIVATION": 15,
+      "SAMPLE_SITE_ELIGIBILITY_OR_COHORT_DENOM_NOT_TOTAL_POPULATION": 22,
+      "RATE_OR_PERCENT_ALREADY_PUBLISHED__USE_OWN_SOURCE_DEFINITION": 11,
+      "POPULATION_REFERENCE_NOT_ADOPTED": 2,
+      "RATE_UNCOMPUTABLE_MISSING_SPECIFIC_NUMERATOR_AND_ELIGIBLE_DENOM": 1,
+      "DEMOGRAPHIC_COVARIATE_NOT_A_SECOND_POPULATION_SOURCE": 2
+    },
+    "policy_intervals": 177,
+    "verified_proxy_joins": 177,
+    "policy_rows": 177,
+    "event_rows": 177,
+    "population_rows": 144,
+    "distinct_population_reference_year_prefecture": 116,
+    "repeated_population_reference_keys": 61,
+    "policy_year_breakdown": {
+      "2020": 47,
+      "2021": 94,
+      "2022": 36
+    },
+    "policy_series_breakdown": {
+      "emergency_2020": 47,
+      "emergency_2021": 41,
+      "priority_2021": 53,
+      "priority_2022": 36
+    },
+    "policy_start_vs_october_reference_date": {
+      "before": 177,
+      "after": 0,
+      "same": 0
+    },
+    "annual_population_country_equals_sum_of_prefectures": {
+      "2020": {
+        "rows": 48,
+        "regions": 48,
+        "national": 126146099,
+        "prefectureSum": 126146099,
+        "delta": 0
+      },
+      "2021": {
+        "rows": 48,
+        "regions": 48,
+        "national": 125502290,
+        "prefectureSum": 125502290,
+        "delta": 0
+      },
+      "2022": {
+        "rows": 48,
+        "regions": 48,
+        "national": 124946789,
+        "prefectureSum": 124946789,
+        "delta": 0
+      }
+    },
+    "join_missing": 0,
+    "join_duplicate": 0,
+    "join_mismatch": 0
+  },
+  "witness_path": "data/audits/R265_P01_20_POLICY_INTERVAL_POPULATION_177_JOIN_WITNESS.jsonl",
+  "matrix_path": "data/audits/R265_PRIORITY_109_DENOMINATOR_COMPATIBILITY_MATRIX.jsonl",
+  "interpretation": "All 177 existing annual-reference population joins match saved policy/evidence/official-population files; all 177 policy starts precede October-1 reference date, so this cannot be the actual population on policy dates. 109-item matrix is eligibility triage, not approval for 109 population-normalized analyses.",
+  "limits": [
+    "No source-specific epidemiological denominator adoption.",
+    "Source national sums match 47 prefecture counts as archived; not an independent source byte audit.",
+    "Published rate denominators and eligibility may depend on survey, fiscal year, dose schedule, case definition or sentinel institutions; 10/1 population must not substitute.",
+    "No actual exposed-person counts, time series interpolation, causal analysis or newly derived rates.",
+    "No change to 109 canonical variable definitions, corpus totals, PASS15/HOLD94 or analysis STOPPED."
+  ]
+}

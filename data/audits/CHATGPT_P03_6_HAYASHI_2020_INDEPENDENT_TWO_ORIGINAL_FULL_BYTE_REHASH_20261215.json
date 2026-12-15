@@ -1,0 +1,66 @@
+{
+  "audit_id": "CHATGPT_P03_6_HAYASHI_2020_INDEPENDENT_TWO_ORIGINAL_FULL_BYTE_REHASH_20261215",
+  "item_id": "P03-6",
+  "recorded_at_jst": "2026-12-15T13:24:00+09:00",
+  "citation": "Hayashi K, Kayano T, Sorano S, Nishiura H. Hospital Caseload Demand in the Presence of Interventions during the COVID-19 Pandemic: A Modeling Study. J Clin Med. 2020;9:3065.",
+  "original_audit": "data/audits/DOT-AUD-20261215-194_P03_6_HAYASHI_PRIMARY_SUPPLEMENT.json",
+  "source_manifest": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7598167.1/PMC7598167.1.json",
+  "originals": [
+    {
+      "path": "data/raw/research/p03-6/hayashi_et_al_2020_pmc7598167v1.pdf",
+      "official_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7598167.1/PMC7598167.1.pdf",
+      "bytes": 857091,
+      "git_blob": "36c0249269ebf1300f4f702cb89c441bfb550549",
+      "expected_sha256": "0488274810d45f56e38f2beeb4b5e80af12c89748532e52a10d1d3a23f1eb4b4",
+      "independently_recalculated_sha256": "0488274810d45f56e38f2beeb4b5e80af12c89748532e52a10d1d3a23f1eb4b4",
+      "match": true
+    },
+    {
+      "path": "data/raw/research/p03-6/hayashi_et_al_2020_pmc7598167v1_supplement.xlsx",
+      "official_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7598167.1/jcm-09-03065-s001.xlsx",
+      "bytes": 76448,
+      "git_blob": "f209cc4954ab052544f1681b52429a60ac91f0f4",
+      "expected_sha256": "2b8cd5b075eda7c258319ebf4e9cff08b4344a3b5d79a65043b9a4ddf1cc7a0a",
+      "independently_recalculated_sha256": "2b8cd5b075eda7c258319ebf4e9cff08b4344a3b5d79a65043b9a4ddf1cc7a0a",
+      "match": true
+    }
+  ],
+  "method": "Independent full base64 decode from GitHub fetch_file encoding=base64 and SHA-256 recomputation, constants derived from fractional cube-roots of first 64 primes, initial constants derived from fractional square-roots of first eight primes, validated against NIST SHA-256 abc vector ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad. Each original full byte count, Git blob SHA-1, previously recorded SHA256 compared.",
+  "quality_correction": {
+    "error": "An earlier first-pass manual SHA256 implementation omitted round constant 1925078388 (0x72be5d74) at K[12], which produced an incorrect candidate hash for the supplemental XLSX. This bug is in the temporary audit calculation, NOT original data.",
+    "incorrect_earlier_computed_xlsx_digest": "d5ebb80bffe251f92b3d6bbd17613052806bbdafd3ffa4c90a844fc9c5afa139",
+    "correct_xlsx_digest": "2b8cd5b075eda7c258319ebf4e9cff08b4344a3b5d79a65043b9a4ddf1cc7a0a",
+    "correct_pdf_digest": "0488274810d45f56e38f2beeb4b5e80af12c89748532e52a10d1d3a23f1eb4b4",
+    "status": "RESOLVED_CALCULATION_BUG_NO_SOURCE_MISMATCH"
+  },
+  "prior_published_value_checks": {
+    "source": "Full matched coordinate consistency check between the two sheets of the same source, not external validation of the model and not a random sample. openpyxl cached values; raw OOXML/sharedStrings independently confirms the suspect label.",
+    "original_supplement_numeric_pairs": 2592,
+    "matched": 2592,
+    "reported_label_mismatch": 1,
+    "not_repeated_this_turn": true,
+    "meaning": "Modelled scenario outputs, not observed hospital resources or empirical treatment effects."
+  },
+  "jpsre_v20": {
+    "checked_at_jst": "2026-12-15T13:23:59.445+09:00",
+    "qualityState": "HOLD",
+    "source_routes_checked": [
+      "estat",
+      "mhlw"
+    ],
+    "pdf_parser_status": "DISABLED",
+    "direct_pmc_open_access_host_available_in_jpsre": false,
+    "original_download_attempted": false
+  },
+  "qa": {
+    "bounded_original_source": "PASS_for_exact_Hayashi_2020_PDF_and_supplement_original_integrity",
+    "item_source": "HOLD",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "global_source_pass_count": 104,
+    "global_source_hold_count": 5,
+    "new_item_pass": 0
+  },
+  "next": "Independent model-to-observed-link/denominator validation of P03-6. No re-download of already preserved files, no inference of causal hospital relief from scenario simulations."
+}

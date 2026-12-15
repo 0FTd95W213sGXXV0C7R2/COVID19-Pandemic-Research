@@ -1,0 +1,46 @@
+{
+  "auditId": "DOT-AUD-20261214-168",
+  "recordedAtJST": "2026-12-14T16:36:01+09:00",
+  "researchHead": "07d6248a61b4ed68d29d604063734accdead19d7",
+  "researchId": "C07-9",
+  "issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/51",
+  "priorEvidence": "data/audits/RESEARCH_C07_9_CULTURE_2024_Q1SQ1_Q9_ORIGINAL_VIEW_QA_20261214.json",
+  "publisher": "文化庁",
+  "reportTitle": "文化に関する世論調査 報告書",
+  "surveyFiscalYear": 2024,
+  "surveyPeriod": "2025-01-31 to 2025-02-05",
+  "reportPublicationLabel": "令和7年3月",
+  "original": {
+    "url": "https://www.bunka.go.jp/tokei_hakusho_shuppan/tokeichosa/pdf/94237401_01.pdf",
+    "httpStatus": 200,
+    "redirectsFollowed": 0,
+    "bytes": 2370168,
+    "sha256": "2013b3fbb6149d009070d82142f3a95d3e49cd9f814b48b370a250964f786ef6",
+    "pages": 117,
+    "pdfVersion": "1.7",
+    "encrypted": "AES (print and copy permitted; change and annotations restricted)",
+    "path": "data/raw/c07/bunka/fy2024/94237401_01.pdf",
+    "heldUnmodified": true
+  },
+  "otherOfficialEdition": {
+    "catalog": "https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/23/01/index.html",
+    "URL": "https://www.bunka.go.jp/seisaku/bunkashingikai/seisaku/23/01/pdf/94238901_01.pdf",
+    "httpStatus": 200,
+    "redirectsFollowed": 0,
+    "bytes": 1739108,
+    "sha256": "ad6539317ffb29523bed86e1dbe378bef67d1415b3350b66ce65aec46d93fe11",
+    "pages": 117,
+    "pdfVersion": "1.6",
+    "encrypted": "AES (print and copy permitted; change and annotations restricted)",
+    "archived": false,
+    "sameBytes": false
+  },
+  "licenseNotes": {
+    "publisherPolicy": "https://www.bunka.go.jp/bunkacho_homepage/index.html",
+    "linkedGovernmentTerms": "https://www.mext.go.jp/b_menu/1351168.htm",
+    "attribution": "出典：文化庁『文化に関する世論調査 報告書』（令和7年3月）。公式PDF無改変。第三者権利は別。"
+  },
+  "method": "公式HTTPSの二つの明示URLを1回ずつ、リダイレクト追従なし・16MB上限で取得。ローカルsha256sumおよびpdfinfoで検査。対象は原本2版の識別、調査PDF原本1/1、無改変。新規の原値監査やQ1SQ1・Q9の採用判定はしない。",
+  "diagnosis": "既報の実障害はホスト事前拒否。元PDFと会議配布版はいずれもAESであるため、ホスト許可だけで既存の暗号化PDF検査まで通るとは判断できない。JPSRE実取得の再試行・設定変更・暗号化解除はなし。",
+  "next": "研究は調査ページ版の固定GitHub原本を再利用。Issue #51は開いたまま、解析の隔離ポリシーを変えず、許可と原本受入を別段階で確認。正式QA PASS20/HOLD89を維持。"
+}

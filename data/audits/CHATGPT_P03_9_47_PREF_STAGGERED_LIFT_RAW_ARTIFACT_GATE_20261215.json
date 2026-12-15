@@ -1,0 +1,150 @@
+{
+  "audit_id": "P03_9_47_PREF_STAGGERED_LIFT_RAW_ARTIFACT_GATE_20261215",
+  "recorded_at_jst": "2026-12-15T01:20:33.760+09:00",
+  "repository": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+  "branch": "research/acquisition-qa-r142",
+  "policy_evidence": {
+    "source_path": "data/policy/staging/emergency_2020_prefecture_intervals.csv",
+    "blob_sha": "13880e2e1e5ca312c180c75ccb2a836529a0ce54",
+    "rows": 47,
+    "unique_prefectures": 47,
+    "cohorts": [
+      {
+        "date": "2020-05-14",
+        "prefectures": [
+          "青森県",
+          "岩手県",
+          "宮城県",
+          "秋田県",
+          "山形県",
+          "福島県",
+          "茨城県",
+          "栃木県",
+          "群馬県",
+          "新潟県",
+          "富山県",
+          "石川県",
+          "福井県",
+          "山梨県",
+          "長野県",
+          "岐阜県",
+          "静岡県",
+          "愛知県",
+          "三重県",
+          "滋賀県",
+          "奈良県",
+          "和歌山県",
+          "鳥取県",
+          "島根県",
+          "岡山県",
+          "広島県",
+          "山口県",
+          "徳島県",
+          "香川県",
+          "愛媛県",
+          "高知県",
+          "福岡県",
+          "佐賀県",
+          "長崎県",
+          "熊本県",
+          "大分県",
+          "宮崎県",
+          "鹿児島県",
+          "沖縄県"
+        ]
+      },
+      {
+        "date": "2020-05-21",
+        "prefectures": [
+          "京都府",
+          "大阪府",
+          "兵庫県"
+        ]
+      },
+      {
+        "date": "2020-05-25",
+        "prefectures": [
+          "北海道",
+          "埼玉県",
+          "千葉県",
+          "東京都",
+          "神奈川県"
+        ]
+      }
+    ],
+    "designation_start_counts": [
+      [
+        "2020-04-16",
+        40
+      ],
+      [
+        "2020-04-07",
+        7
+      ]
+    ],
+    "government_source_urls": [
+      "https://www.cas.go.jp/jp/seisakukaigi/novel_coronavirus/th_siryou/sidai_r020416.pdf",
+      "https://www.cas.go.jp/jp/seisakukaigi/novel_coronavirus/th_siryou/houkoku_r020604.pdf",
+      "https://www.cas.go.jp/jp/seisakukaigi/novel_coronavirus/th_siryou/sidai_r020525.pdf"
+    ],
+    "caution": "Removal date denotes decision, not independently verified midnight effective time. Full government PDF original hash not verified now."
+  },
+  "source_provenance": {
+    "national_derived_csv": "MASTER_01_Epidemiology/data/01_New_cases/national_new_cases_daily_20200116_20230508.csv",
+    "original_csv": "https://covid19.mhlw.go.jp/public/opendata/newly_confirmed_cases_daily.csv",
+    "original_SHA256_readme_record": "6493df56c3b46ee15bae36e69de1c176562e8535efd95b0aa15452d61e6ad9d7",
+    "workflow": ".github/workflows/mhlw-m1-acquisition-audit.yml",
+    "workflow_run_id": 44047413844,
+    "retention_days": 14,
+    "archived_artifacts_in_run_now": 0,
+    "current_artifacts_first_page_name_match": 0,
+    "raw_csv_repo_tree_verified": "No raw CSV under data/raw/mhlw in inspected 9435-path recursive tree",
+    "original_bytes_available_in_inspected_paths": false,
+    "original_sha_independently_recomputed_now": false,
+    "limitation": "Do not generalize non-detection in one archived run and subset of indexed storage to every possible backup."
+  },
+  "jpsre": {
+    "service_checked": true,
+    "original_acquisition": "AVAILABLE",
+    "mhlw_allowlisted_host": "www.mhlw.go.jp",
+    "source_host": "covid19.mhlw.go.jp",
+    "source_host_allowlisted": false,
+    "saved_sha_filter_scanned": 32,
+    "saved_sha_filter_matched": 0,
+    "index_scan_complete": false,
+    "download_attempted": false
+  },
+  "research_design": {
+    "policy_timing": "May 14: 39 prefectures, May 21: 3, May 25: 5",
+    "must_use_prefecture_case_panel": true,
+    "only_verified_repo_case_series": "nationwide Date/ALL derived",
+    "observation_vs_causation": "Observed policy removal decision dates do not establish causal infection effects. Date-of-report is not date of-onset/infection.",
+    "design_gates": [
+      "Independent raw Date+47 prefecture case count archive",
+      "ALL equals prefecture sum audit every day",
+      "Full source provenance authenticated with SHA256",
+      "Accurate legal effect date/time and delayed case reports",
+      "Common pretrends, holiday/testing/reporting shifts, partial interference",
+      "No May 25 one-off national binary indicator",
+      "No fake policy residual duration"
+    ]
+  },
+  "formal_qa": {
+    "S_PASS_total": 82,
+    "total": 109,
+    "P03_S_PASS": 0,
+    "P03_n": 9,
+    "new_PASS": 0,
+    "P03_9": {
+      "S": "HOLD",
+      "C": "HOLD_UNVERIFIED",
+      "I": "NOT_ASSESSED",
+      "A": "NOT_AUTHORIZED"
+    }
+  },
+  "next": [
+    "Recover previously acquired 47-prefecture MHLW raw CSV from alternate verified archive where possible; workflow artifact has 14 day retention and no longer listed for run 44047413844.",
+    "If official permitted acquisition route becomes available, archive and independently hash raw 47-prefecture CSV, then read back and match ALL.",
+    "Construct cohort/time axis and 7/14/21/28 day summaries only after original prefecture data verified; no causal claims until explicit counterfactual design."
+  ]
+}

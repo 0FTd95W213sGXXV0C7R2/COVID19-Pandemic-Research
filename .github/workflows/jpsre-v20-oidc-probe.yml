@@ -1,0 +1,87 @@
+name: JPSRE v20 scoped OIDC catalogue probe
+on:
+  workflow_call:
+    outputs:
+      status:
+        description: Non-secret diagnostic status
+        value: ${{ jobs.probe.outputs.status }}
+permissions: {}
+jobs:
+  probe:
+    permissions:
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      status: ${{ steps.probe.outputs.status }}
+    steps:
+      - id: probe
+        name: Authenticate and make one allowlisted catalogue request
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.error, urllib.parse, urllib.request
+          
+          TARGET = 'https://jpsre-v20-chatgpt.vercel.app/api/mcp-v20'
+          AUD = TARGET + '#covid-research-catalog'
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect())
+          
+          def read(url, token, data=None):
+              headers = {'Authorization': 'Bearer ' + token, 'Accept': 'application/json'}
+              if data is not None:
+                  headers['Content-Type'] = 'application/json'
+              with opener.open(urllib.request.Request(url, data, headers), timeout=25) as response:
+                  if response.headers.get_content_type() != 'application/json':
+                      raise ValueError('content-type')
+                  raw = response.read(2_000_001)
+                  if len(raw) > 2_000_000:
+                      raise ValueError('size')
+                  return json.loads(raw)
+          
+          def rpc(token, number, method, params):
+              payload = json.dumps(dict(jsonrpc='2.0', id=number, method=method, params=params)).encode()
+              doc = read(TARGET, token, payload)
+              if doc.get('jsonrpc') != '2.0' or doc.get('id') != number or 'error' in doc:
+                  raise ValueError('rpc')
+              return doc['result']
+          
+          status = 'HOLD_OIDC_UNAVAILABLE'
+          try:
+              url = urllib.parse.urlsplit(os.environ['ACTIONS_ID_TOKEN_REQUEST_URL'])
+              if (url.scheme != 'https' or not (url.hostname or '').endswith('.actions.githubusercontent.com')
+                      or url.username or url.password or url.port not in (None, 443) or url.fragment):
+                  raise ValueError('issuer endpoint')
+              query = [(k, v) for k, v in urllib.parse.parse_qsl(url.query) if k != 'audience']
+              query.append(('audience', AUD))
+              oidc_url = urllib.parse.urlunsplit(url._replace(query=urllib.parse.urlencode(query)))
+              token = read(oidc_url, os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN'])['value']
+              if not isinstance(token, str) or not token or len(token) > 12000 or any(c.isspace() for c in token):
+                  raise ValueError('invalid token shape')
+              status = 'HOLD_PROBE_RESPONSE'
+              response = rpc(token, 1, 'initialize', {'protocolVersion':'2025-03-26','capabilities':{},
+                    'clientInfo':{'name':'covid-research-catalog-probe','version':'1'}})
+              if response['serverInfo']['name'] != 'jpsre':
+                  raise ValueError('server')
+              tools = rpc(token, 2, 'tools/list', {})['tools']
+              if [tool['name'] for tool in tools] != ['search_official_files']:
+                  raise ValueError('unexpected permissions')
+              result = rpc(token, 3, 'tools/call', {'name':'search_official_files','arguments':{'parameters':{
+                  'statsCode':'00450061','surveyYears':'2025','limit':'1'}}})
+              doc = json.loads(result['content'][0]['text'])
+              if result.get('isError') is not False or str(doc['data']['GET_DATA_CATALOG']['RESULT']['STATUS']) != '0':
+                  raise ValueError('catalogue')
+              status = 'AUTHENTICATED_CATALOG_READ'
+          except urllib.error.HTTPError as exc:
+              if status != 'HOLD_OIDC_UNAVAILABLE':
+                  status = 'HOLD_HTTP_' + str(exc.code)
+          except (AttributeError, KeyError, IndexError, ValueError, TypeError, OSError, RecursionError):
+              pass
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
+              out.write('status=' + status + '\n')
+          print(status)
+          if status != 'AUTHENTICATED_CATALOG_READ':
+              raise SystemExit(1)
+          PY

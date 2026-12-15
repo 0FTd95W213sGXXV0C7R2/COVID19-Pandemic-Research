@@ -1,0 +1,40 @@
+{
+  "recorded_at_jst": "2026-12-12T19:42:55.143+09:00",
+  "method": "static review, not execution",
+  "sources": {
+    "orchestrator": "543835f8b638756eab147aab599ad540d0844176",
+    "research_gate": "e897eba4c32a8ba2f63ef77de4b3d9ee4bbb11aa",
+    "register_update": "cc4ae45ea3fe8a12f640baf193ce181fb6f71f4b",
+    "run_report": "09516053ca773aff155643b7e8b5b71ab3fa718b"
+  },
+  "findings": [
+    {
+      "id": "R381-1",
+      "severity": "P0",
+      "detail": "research gate assigns HOLD unconditionally and conditions 1-3 never promoted; no research QA completion path"
+    },
+    {
+      "id": "R381-2",
+      "severity": "P0",
+      "detail": "historical_r364 has no declared dependency on manifest_r361; failed manifest may allow stale inputs; test failures do not block pipeline"
+    },
+    {
+      "id": "R381-3",
+      "severity": "P1",
+      "detail": "register update links mutable branch, not immutable commit; proposal apply false not checked by apply, environment controls mutation"
+    },
+    {
+      "id": "R381-4",
+      "severity": "P1",
+      "detail": "final publish count only printed, not in persisted report; no semantic HOLD propagation for live JPSRE"
+    },
+    {
+      "id": "R381-5",
+      "severity": "P1",
+      "detail": "inject_failure records exit 97 but continues assess; not actual abrupt interruption test"
+    }
+  ],
+  "decision": "HOLD",
+  "qa_changed": false,
+  "analysis": "NOT_RUN"
+}

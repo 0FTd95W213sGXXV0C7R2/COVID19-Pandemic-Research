@@ -1,0 +1,121 @@
+name: X01-5 saved JAMA supplement extraction QA
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - .github/workflows/x01-5-supplement-existing-source-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inspect-saved-supplement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          persist-credentials: true
+      - name: Verify and extract pre-existing CC BY source without network refetch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip -q install pypdf
+          python - <<'PY'
+          import hashlib, json, pathlib
+          from datetime import datetime,timezone,timedelta
+          from pypdf import PdfReader
+          src=pathlib.Path('data/raw/research/x01-5/yoshikawa_kawachi_2021_supplement1.pdf')
+          raw=src.read_bytes()
+          sha=hashlib.sha256(raw).hexdigest()
+          reader=PdfReader(str(src))
+          pages=[p.extract_text(extraction_mode='layout') or '' for p in reader.pages]
+          entire='\n\n'.join(f'=== PDF PAGE {i+1} ===\n{s}' for i,s in enumerate(pages))
+          jst=datetime.now(timezone(timedelta(hours=9))).isoformat(timespec='seconds')
+          assessment={
+            'item':'X01-5','recorded_at_jst':jst,'actor':'GitHub Actions (non-Codex)',
+            'source':'https://pmc.ncbi.nlm.nih.gov/articles/PMC8281007/',
+            'original_path':str(src),'source_publication':'Yoshikawa and Kawachi, JAMA Network Open 2021, CC BY 4.0, PMCID PMC8281007',
+            'original_bytes':len(raw),'original_sha256':sha,'pdf_pages':len(reader.pages),
+            'extracted_page_characters':[len(p) for p in pages],
+            'markers':{x:entire.lower().count(x.lower()) for x in ['eTable 1','eTable 2','eTable 3','household income','Gini','cut-off','prefecture']},
+            'new_source_fetch_count':0,'status':'EXTRACTION_CANDIDATE_ONLY',
+            'source_qa':'HOLD_UNTIL_DIRECT_VALUE_AND_VERSION_AUDIT',
+            'coverage':'PARTIAL_ACQUISITION','integration':'NOT_ASSESSED','analysis':'NOT_AUTHORIZED',
+            'quality_note':'pypdf layout extraction may reorder columns; PDF visual page inspection and exact eTable coordinate checks required before numerical S-PASS',
+          }
+          out=pathlib.Path('data/provisional/X01_5_2021_JAMA_SUPPLEMENT_EXTRACTED_TEXT_20261215.txt')
+          out.parent.mkdir(parents=True,exist_ok=True)
+          out.write_text('Original CC BY: Yoshikawa Y, Kawachi I. JAMA Network Open 2021. DOI 10.1001/jamanetworkopen.2021.17060.\nSaved raw source: '+str(src)+'\n\n'+entire,encoding='utf-8')
+          audit=pathlib.Path('data/audits/CHATGPT_X01_5_JAMA_SUPPLEMENT_SAVED_ORIGINAL_EXTRACTION_20261215.json')
+          audit.parent.mkdir(parents=True,exist_ok=True)
+          audit.write_text(json.dumps(assessment,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps(assessment,ensure_ascii=False))
+          PY
+      - name: Independent poppler cross-reader and 47-region original-value gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v pdftotext >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; fi
+          python - <<'PY'
+          import re,json,hashlib,pathlib,subprocess
+          from datetime import datetime,timezone,timedelta
+          src=pathlib.Path('data/raw/research/x01-5/yoshikawa_kawachi_2021_supplement1.pdf')
+          existing=pathlib.Path('data/provisional/X01_5_2021_JAMA_SUPPLEMENT_EXTRACTED_TEXT_20261215.txt').read_text(encoding='utf-8')
+          pypdf_p3=existing.split('=== PDF PAGE 3 ===',1)[1].split('=== PDF PAGE 4 ===',1)[0]
+          pypdf_p5=existing.split('=== PDF PAGE 5 ===',1)[1].split('=== PDF PAGE 6 ===',1)[0]
+          pop3=subprocess.check_output(['pdftotext','-f','3','-l','3','-layout',str(src),'-'],text=True)
+          pop5=subprocess.check_output(['pdftotext','-f','5','-l','5','-layout',str(src),'-'],text=True)
+          def parse_rows(t):
+              out=[]
+              for ln in t.splitlines():
+                  m=re.match(r'^\s*(\d{1,2})\s+([A-Za-z]+)\s+([1-9],[0-9]{3})(?=\s)',ln)
+                  if m:out.append((int(m.group(1)),m.group(2),int(m.group(3).replace(',',''))))
+              return out
+          def parse_intervals(t):
+              vals=re.findall(r'([0-9],[0-9]{3})\s*[-–]\s*([0-9],[0-9]{3})',t)
+              return [(int(x.replace(',','')),int(y.replace(',',''))) for x,y in vals[:5]]
+          pypdf_rows,poppler_rows=parse_rows(pypdf_p3),parse_rows(pop3)
+          int_a,int_b=parse_intervals(pypdf_p5),parse_intervals(pop5)
+          expected=[(3913,4779),(4780,5084),(5085,5479),(5480,5704),(5705,6290)]
+          counts=[0]*5
+          for _,_,v in pypdf_rows:
+              matches=[i for i,(low,high) in enumerate(int_a) if low<=v<=high]
+              if len(matches)==1:counts[matches[0]]+=1
+          result={
+             'item':'X01-5','recorded_at_jst':datetime.now(timezone(timedelta(hours=9))).isoformat(timespec='seconds'),
+             'source_original':str(src),'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),
+             'independent_reader_a':'pypdf layout text previously archived',
+             'independent_reader_b':'Poppler pdftotext -layout, from same saved PDF',
+             'source_page_income':3,'source_page_cutoffs':5,'source_page_definition':2,
+             'read_a_prefecture_count':len(pypdf_rows),'read_b_prefecture_count':len(poppler_rows),
+             'matched_original_coordinates':sum(x==y for x,y in zip(pypdf_rows,poppler_rows)),
+             'readers_identical':pypdf_rows==poppler_rows,'source_income_intervals_a':int_a,
+             'source_income_intervals_b':int_b,'source_intervals_expected':expected,
+             'source_quintile_counts':counts,
+             'prefecture_rows': [{'ordinal':no,'prefecture_en':name,'adjusted_annual_household_income_thousand_jpy':val,'original_page':3} for no,name,val in pypdf_rows],
+             'provenance':'CC BY 4.0 published supplementary eTable2/eTable3; JAMA Network Open 2021; PMCID PMC8281007',
+             'source_status':'PASS_CANDIDATE_BOUNDED_PUBLISHED_INCOME_VALUES_ONLY',
+             'coverage':'PARTIAL_ACQUISITION','integration':'NOT_ASSESSED','analysis':'NOT_AUTHORIZED',
+             'important_limits':['Not independently verified 2014 government input data','Not individual respondent income','Does not establish regional-price adjustment formula or causal effects','eTable4 COVID case total is outside accepted value coordinates']
+          }
+          assert len(pypdf_rows)==len(poppler_rows)==47,(len(pypdf_rows),len(poppler_rows))
+          assert pypdf_rows==poppler_rows,'INDEPENDENT_READER_DISAGREEMENT'
+          assert [v[0] for v in pypdf_rows]==list(range(1,48))
+          assert len({v[1] for v in pypdf_rows})==47
+          assert int_a==int_b==expected,(int_a,int_b)
+          assert sum(counts)==47 and counts==[9,9,9,10,10],counts
+          assert result['source_sha256']=='f10a68d8fe103c3ca4d7fa09ba797c36b69d605222603c52d3c47075db493a6b'
+          path=pathlib.Path('data/audits/CHATGPT_X01_5_JAMA_SUPPLEMENT_47_CROSSREADER_SOURCE_QA_20261215.json')
+          path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps({k:v for k,v in result.items() if k!='prefecture_rows'},ensure_ascii=False))
+          PY
+      - name: Commit verified extraction evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/audits/CHATGPT_X01_5_JAMA_SUPPLEMENT_SAVED_ORIGINAL_EXTRACTION_20261215.json data/audits/CHATGPT_X01_5_JAMA_SUPPLEMENT_47_CROSSREADER_SOURCE_QA_20261215.json data/provisional/X01_5_2021_JAMA_SUPPLEMENT_EXTRACTED_TEXT_20261215.txt
+          if ! git diff --cached --quiet; then git commit -m "audit(X01-5): extract previously archived original supplement for direct-value QA"; git pull --rebase origin research/acquisition-qa-r142; git push origin HEAD:research/acquisition-qa-r142; fi

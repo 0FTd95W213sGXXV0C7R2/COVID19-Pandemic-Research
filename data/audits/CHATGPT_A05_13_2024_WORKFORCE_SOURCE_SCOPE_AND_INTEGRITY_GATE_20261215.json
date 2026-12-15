@@ -1,0 +1,115 @@
+{
+  "id": "CHATGPT_A05_13_2024_WORKFORCE_SOURCE_SCOPE_AND_INTEGRITY_GATE_20261215",
+  "item": "A05-13",
+  "recorded_at_jst": "2026-12-15T09:53:53.856+09:00",
+  "timestamp_basis": "JPSRE last observed session JST; GitHub commit later",
+  "prior_bed_snapshot": {
+    "date": "2024-03-27T00:00+09:00",
+    "official_url": "https://www.mhlw.go.jp/content/001238244.xlsx",
+    "sha256": "e060effe433db80cfd1d6ff3bf3910f1275fc5860fd4cebd93b9ec5f72abf9af",
+    "bed_cells": "282/282 S-PASS, 47 prefectures and six columns, no worker-hours"
+  },
+  "existing_gmis_facility_sources": {
+    "audit": "data/audits/R337_GMIS_DEFINITION_COVERAGE.json",
+    "snapshots": 43,
+    "range": "2021-12-01..2024-03-06",
+    "published_field_set": [
+      "secured",
+      "immediate",
+      "inpatient"
+    ],
+    "conclusion": "Existing 43 saved public facility CSV inventories offer three observed metric fields, not shifts/person-hours"
+  },
+  "weekly_aggregate_sources": {
+    "audit": "data/metadata/a04/weekly_schema_gmis_coverage_diagnostic_20261130.json",
+    "snapshots": 171,
+    "range": "2020-12-23..2024-03-27",
+    "schema_variants": 9,
+    "limitation": "Audited sampled label sets do not demonstrate whole file field absence; earlier 2024-03-27 sheet audit found bed and patient columns"
+  },
+  "official_web_sources": [
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00130.html",
+      "finding": "G-MIS collects information on beds and medical staff; collection does not imply public release of exact shifts or work hours"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/open_data_00018.html",
+      "finding": "2024 reporting results available as hospital facility, ward, and clinic workbooks; unreported institutions omitted"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/10800000/001613447.pdf",
+      "page_zero_based": 39,
+      "finding": "2024 reporting item 'departmental staff counts' refers to July 1 snapshot"
+    }
+  ],
+  "alternative": {
+    "official_xlsx": "https://www.mhlw.go.jp/content/10800000/001299890.xlsx",
+    "item": "2024 annual hospital bed-function report facility staff counts",
+    "reference_date": "2024-07-01",
+    "target_date": "2024-03-27",
+    "date_difference_days": 96,
+    "not_equivalent_to": "Actual on-duty COVID care personnel and hours at the same time and facility as March 27 G-MIS snapshot"
+  },
+  "JPSRE_search": {
+    "statistics": [
+      {
+        "term": "医療機関 勤務時間 職員",
+        "matches": 0,
+        "atJST": "2026-12-15T09:51:03.293+09:00"
+      },
+      {
+        "term": "G-MIS",
+        "matches": 0,
+        "atJST": "2026-12-15T09:51:13.639+09:00"
+      }
+    ],
+    "official_catalog": [
+      {
+        "term": "G-MIS",
+        "matches": 0,
+        "atJST": "2026-12-15T09:51:16.177+09:00"
+      },
+      {
+        "term": "医療従事者 勤務時間",
+        "matches": 0,
+        "atJST": "2026-12-15T09:51:18.585+09:00"
+      }
+    ],
+    "limitation": "Exact term matches zero do not prove no relevant official source exists"
+  },
+  "JPSRE_original_attempt": {
+    "URL": "https://www.mhlw.go.jp/content/10800000/001299890.xlsx",
+    "atJST": "2026-12-15T09:52:12.104+09:00",
+    "http_status": 200,
+    "received_bytes": 6612551,
+    "expected_bytes": 6612551,
+    "download_max_bytes": 16000000,
+    "error": "INTEGRITY_MISMATCH",
+    "reason": "FILE_STRUCTURE_UNVERIFIED",
+    "original_saved": false,
+    "original_sha256_verified": false,
+    "retryable": false,
+    "attempts": 1,
+    "issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/65",
+    "fallback": "Container download could not resolve source host; no alternative saved original"
+  },
+  "QA": {
+    "S_2024_03_27_beds": "PASS_FOR_SIX_COLUMNS_ONLY",
+    "S_2024_annual_personnel": "HOLD",
+    "S_A05_13_overall": "HOLD",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "global_S_PASS": 92,
+    "global_S_HOLD": 17,
+    "new_global_PASS": 0,
+    "personnel_cells_audited": 0,
+    "workhours_cells_audited": 0,
+    "analyses": 0
+  },
+  "next": [
+    "Fix and verify JPSRE integrity rejection issue65 without weakening byte validation; inspect original format first.",
+    "Separate 2024 annual July1 staff counts from March27 COVID-ready beds. No automatic joins.",
+    "Find official on-duty headcounts/person-hours same date and facility, or document specific proven public limits. No imputation."
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "audit_id": "CHATGPT_H01_12_2019_COVID_YLD_AGE_SEX_PRIMARY_API_STRUCTURE_20261214",
+  "recorded_at_jst": "2026-12-14T19:13:38+09:00",
+  "framework": "management/QA_STANDARD_20261214.md",
+  "scope": "H01-12 Japanese population, WHO GHE public API archived 2019 COVID-19 YLD age/sex values and WHO GHE 2026 release edition; source/API validation only, no independent publisher XLSX comparison",
+  "source_json": {
+    "repo_path": "data/raw/research/issue21-health/H01-12-2019.json",
+    "git_blob": "ed4cf4c3c092bc01a2d1c272f8cdea08462c85b4",
+    "github_source_records": 132,
+    "api_context": "https://xmart-api-public.who.int/DEX_CMS/$metadata#GHE_FULL",
+    "country_basis": "Country JPN is fixed in archived official request URL, absent from JSON individual row attributes."
+  },
+  "previous_qa": "data/audits/R536_H01_12_WHO_API_2019_2023_CANDIDATE_DIRECT_CHECK.json",
+  "tests": {
+    "source_json_parsed": true,
+    "covid_rows": 66,
+    "age_codes": [
+      "TOTAL",
+      "Y0T1",
+      "D0T27",
+      "M1T11",
+      "Y1T4",
+      "Y_GE85",
+      "Y10T14",
+      "Y15T19",
+      "Y20T24",
+      "Y25T29",
+      "Y30T34",
+      "Y35T39",
+      "Y40T44",
+      "Y45T49",
+      "Y50T54",
+      "Y55T59",
+      "Y60T64",
+      "Y65T69",
+      "Y70T74",
+      "Y75T79",
+      "Y80T84",
+      "Y5T9"
+    ],
+    "nonoverlap_rule": "TOTAL excluded; D0T27 + M1T11 are subdivisions of Y0T1, not separate additional age groups; sum 19 non-overlapping remaining age bins",
+    "sex_age_crosschecks": [
+      {
+        "sex": "TOTAL",
+        "api_total_yld": 346.63,
+        "api_total_yll": 0,
+        "non_overlapping_age_bins": 19,
+        "age_bin_yld_sum": 346.64,
+        "age_sum_minus_api_total": 0.01,
+        "positive_yld_bins": 19,
+        "nonzero_yll_age_bins": 0,
+        "pop_total": 126699422,
+        "pop_bins_sum": 126699422,
+        "api_yld_interval": [
+          180.94,
+          583.64
+        ],
+        "api_daly_interval": [
+          109.62,
+          583.64
+        ]
+      },
+      {
+        "sex": "MALE",
+        "api_total_yld": 181.75,
+        "api_total_yll": 0,
+        "non_overlapping_age_bins": 19,
+        "age_bin_yld_sum": 181.76,
+        "age_sum_minus_api_total": 0.01,
+        "positive_yld_bins": 19,
+        "nonzero_yll_age_bins": 0,
+        "pop_total": 61908356,
+        "pop_bins_sum": 61908356,
+        "api_yld_interval": [
+          95.08,
+          304.49
+        ],
+        "api_daly_interval": [
+          59.01,
+          304.49
+        ]
+      },
+      {
+        "sex": "FEMALE",
+        "api_total_yld": 164.88,
+        "api_total_yll": 0,
+        "non_overlapping_age_bins": 19,
+        "age_bin_yld_sum": 164.87,
+        "age_sum_minus_api_total": -0.01,
+        "positive_yld_bins": 19,
+        "nonzero_yll_age_bins": 0,
+        "pop_total": 64791066,
+        "pop_bins_sum": 64791066,
+        "api_yld_interval": [
+          85.85,
+          279.14
+        ],
+        "api_daly_interval": [
+          50.62,
+          279.14
+        ]
+      }
+    ],
+    "sex_total_reconstruction": 346.63,
+    "positive_yld_nonoverlap_age_sex_bins": 57,
+    "tolerance": "0.02 years for source API YLD arithmetic rounding only; population exact"
+  },
+  "publisher_publication": {
+    "who_2026_global_health_estimates_url": "https://www.who.int/data/global-health-estimates/",
+    "who_2026_data_tables_url": "https://www.who.int/data/gho/data/themes/mortality-and-global-health-estimates/global-health-estimates-leading-causes-of-dalys/",
+    "source_release_range": "GHE 2023 edition, published in 2026, reference years including 2019. Publisher says 2000-2023 edition is not directly comparable with prior published estimates.",
+    "who_raw_2019_yld_workbook": "data/raw/research/original-acquisition-20261213/H01-12-WHO-yld-2019.xlsx",
+    "who_raw_workbook_sha256": "53fa97daaa0fbc980dafd297c1a112ff1a9a19c8a8e43b6a6a4566a2658f7943",
+    "who_raw_workbook_bytes": 12160348,
+    "raw_workbook_direct_cell_match": "NOT_PERFORMED"
+  },
+  "jpsre": {
+    "deployment": "dpl_39wr7hygda9xDezj6rXUostAvyui",
+    "source_config_who": "ABSENT_FROM_ALL_28_REGISTERED_SOURCE_IDS",
+    "source_catalog_entries_checked": 28,
+    "maximum_parser_excel_bytes": 2000000,
+    "who_workbook_exceeds_parser": true,
+    "originals_redownloaded": 0,
+    "claim": "No JPSRE v20 source-scoped WHO parser route or capability to handle saved 12.16 MB WHO XLSX in current owner session."
+  },
+  "interpretation": "The 2019 WHO GHE API attributes 346.63 Japanese COVID-19 YLD but 0 YLL to Japan. All 19 mutually exclusive age bins in all three sex strata are positive; sum reconciles to 0.01 rounding, populations reconcile exactly. This strongly disfavors a one-row CSV transcription error within the saved WHO API, but DOES NOT establish actual pre-pandemic COVID burden, WHO modelling intent, or equality with WHO 2026 publisher XLSX.",
+  "outstanding": [
+    "Direct 2019 WHO publisher workbook independent source-cell comparison",
+    "Official methodology/meaning of 2019 COVID YLD nonzero",
+    "Confirmed YLD/DALY interval confidence/uncertainty level and cause/age classifications",
+    "Full requested H01-12 published-scope match"
+  ],
+  "qa": {
+    "S_before": "HOLD",
+    "S_after": "HOLD",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "legacy": "HOLD",
+    "aggregate_S_PASS": 30,
+    "aggregate_S_HOLD": 79
+  },
+  "analysis_performed": false,
+  "source_data_modified": false,
+  "new_original_downloads": 0
+}

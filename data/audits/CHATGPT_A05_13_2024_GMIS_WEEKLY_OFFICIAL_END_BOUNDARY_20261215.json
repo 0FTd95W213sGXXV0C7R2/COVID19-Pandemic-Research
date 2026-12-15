@@ -1,0 +1,83 @@
+{
+  "id": "CHATGPT_A05_13_2024_GMIS_WEEKLY_OFFICIAL_END_BOUNDARY_20261215",
+  "recorded_at_jst": "2026-12-15T09:57:21.332+09:00",
+  "timestamp_basis": "JPSRE service capabilities timestamp, source verification session; GitHub commit later",
+  "item": "A05-13",
+  "purpose": "Distinguish independently published official facility G-MIS and prefecture weekly COVID bed-survey terminal dates; stop post-end false missing-data/HOLD misclassification.",
+  "source_a": {
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/newpage_00023.html",
+    "official_direct_statement": "本調査は2024年３月27日０時時点分の公表をもって、終了いたしました。",
+    "last_publication_observation": "2024-03-27 00:00 JST",
+    "source_type": "prefecture COVID inpatient care and bed survey",
+    "archive_metadata": "data/metadata/a04/weekly_schema_gmis_coverage_diagnostic_20261130.json",
+    "archived_snapshots": 171,
+    "snapshot_range": "2020-12-23..2024-03-27",
+    "last_snapshot_sha256": "e060effe433db80cfd1d6ff3bf3910f1275fc5860fd4cebd93b9ec5f72abf9af",
+    "last_snapshot_s": "2024-03-27 47 prefectures x six bed columns 282/282 previously S-PASS"
+  },
+  "source_b": {
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00327.html",
+    "latest_official_display": "令和６年３月６日実績日［250KB］",
+    "latest_observation": "2024-03-06",
+    "archived_manifest": "data/audits/R337_GMIS_DEFINITION_COVERAGE.json",
+    "archived_snapshots": 43,
+    "snapshot_range": "2021-12-01..2024-03-06",
+    "published_csv_columns": [
+      "secured",
+      "immediate",
+      "inpatient"
+    ],
+    "excluded_from_public_csv": [
+      "COVID suspected-case beds and hospitals",
+      "temporary medical facilities"
+    ],
+    "facility_report_note": "Facilities with secured beds under prefectural bed plans only. Their sums need not equal the prefectural plan totals. No verified worker-hour column in the 43 archived files.",
+    "note": "Official facility page lists March 6 as latest; it does not explicitly state a universal endpoint for every future G-MIS dataset."
+  },
+  "source_c": {
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/open_data_00018.html",
+    "source": "2024 annual hospital bed function staffing report",
+    "observation": "2024-07-01",
+    "separation_from_20240327_days": 96,
+    "previous_download_error": "FILE_STRUCTURE_UNVERIFIED",
+    "related_issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/65",
+    "issue_state": "OPEN",
+    "raw_bytes_saved": false
+  },
+  "finding": {
+    "different_observation_endpoints_days": 21,
+    "post_20240327_for_source_a": "NO_PUBLICATION_IN_THIS_ENDED_SURVEY, not missing CSV or numeric 0",
+    "same_date_20240327_source_b": "NOT_PUBLICLY_DOCUMENTED_IN_INSPECTED_FACILITY_INDEX",
+    "no_automatic_cross_series_join": true,
+    "no_official_nonexistence_claim_for_all_GMIS": true,
+    "no_worker_shift_claim": true
+  },
+  "JPSRE_v20": {
+    "checkedAtJST": "2026-12-15T09:57:21.332+09:00",
+    "deploymentId": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "version": "v20",
+    "source_redownloads": 0
+  },
+  "QA": {
+    "specific_source_a_post_end_C": "LIMITED_PUBLISHED (official survey ended 2024-03-27)",
+    "item_overall_S": "HOLD",
+    "item_overall_C": "PARTIAL_ACQUISITION",
+    "item_I": "NOT_ASSESSED",
+    "item_A": "NOT_AUTHORIZED",
+    "global_S_PASS": 92,
+    "global_S_HOLD": 17,
+    "new_item_PASS": 0,
+    "stats_analysis": 0
+  },
+  "next": [
+    "Do not search for post-March-27 rows in the ended survey without official notice of resumption or revision.",
+    "Investigate exact March-27 staffing per facility through other authorized original sources; keep dated March-6 and July-1 sources distinct.",
+    "Codex issue65 independent Excel integrity check and owner-original verification before source QA; no blind retries."
+  ],
+  "references": [
+    "https://www.mhlw.go.jp/stf/seisakunitsuite/newpage_00023.html",
+    "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00327.html",
+    "data/audits/CHATGPT_A05_13_20240327_ORIGINAL_282_BED_CELLS_SCOPED_SOURCE_PASS_20261215.json",
+    "data/audits/R337_GMIS_DEFINITION_COVERAGE.json"
+  ]
+}

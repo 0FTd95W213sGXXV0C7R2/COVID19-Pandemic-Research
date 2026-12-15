@@ -1,0 +1,75 @@
+name: P03-9 post-lift primary source archive
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - '.github/workflows/p03-9-post-lift-primary-source.yml'
+permissions:
+  contents: write
+concurrency:
+  group: p03-9-post-lift-original
+  cancel-in-progress: false
+jobs:
+  source:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - name: Acquire PMC OA full text with provenance and source QA
+        run: |
+          python - <<'PY'
+          import datetime, hashlib, json, pathlib, urllib.request, urllib.parse, xml.etree.ElementTree as ET, time
+          from html import unescape
+          import re
+          root=pathlib.Path('data/raw/research/p03-9')
+          audits=pathlib.Path('data/audits')
+          root.mkdir(parents=True,exist_ok=True); audits.mkdir(parents=True,exist_ok=True)
+          jst=datetime.timezone(datetime.timedelta(hours=9))
+          now=lambda:datetime.datetime.now(jst).isoformat()
+          studies=[('PMC8801907','preventive_behaviors_post_lifting'),('PMC7502807','stigma_mobility_post_lifting'),('PMC7833687','japanese_travel_behavior_post_lifting')]
+          out={'item':'P03-9','recorded_at_jst':now(),'status':'PENDING','classification':'BOUNDED_SOURCE_ONLY_NOT_EFFECT_SURVIVAL_DURATION','sources':[],'qa_v2':{'S':'HOLD','C':'PARTIAL_ACQUISITION','I':'NOT_ASSESSED','A':'NOT_AUTHORIZED'}}
+          for pmcid,key in studies:
+            entry={'pmcid':pmcid,'source_url':f'https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/{pmcid}/unicode','status':'HOLD'}
+            try:
+              req=urllib.request.Request(entry['source_url'],headers={'User-Agent':'COVID19-Pandemic-Research/1.0 (open access research provenance)','Accept':'application/xml'})
+              with urllib.request.urlopen(req,timeout=35) as resp:
+                final=resp.geturl()
+                parts=urllib.parse.urlparse(final)
+                if parts.scheme!='https' or parts.hostname not in ('www.ncbi.nlm.nih.gov','www.ncbi.nlm.nih.gov'):
+                  raise ValueError('unexpected redirect host '+str(parts.hostname))
+                data=resp.read(6000001)
+                entry['http_status']=resp.status; entry['final_url']=final
+                if resp.status!=200 or not 1000<len(data)<=6000000:raise ValueError('invalid response or length')
+              tree=ET.fromstring(data)
+              fulltext=' '.join(t.strip() for t in tree.itertext() if t and t.strip())
+              checks={'pmcid_present':pmcid in fulltext or pmcid in data.decode('utf-8','replace'),'covid_text_present':'COVID' in fulltext or 'covid' in fulltext.lower(),'lifting_related':any(s in fulltext.lower() for s in ('after the state of emergency','deregulation','after the emergency','after the declaration','lifted')),'nonempty_text':len(fulltext)>1000}
+              if not all((checks['covid_text_present'],checks['nonempty_text'])):raise ValueError('source content gate '+str(checks))
+              digest=hashlib.sha256(data).hexdigest()
+              dest=root/(pmcid+'_'+key+'_original_bioc.xml')
+              dest.write_bytes(data)
+              restored=dest.read_bytes()
+              if restored!=data or hashlib.sha256(restored).hexdigest()!=digest:raise ValueError('readback byte mismatch')
+              entry.update(status='ORIGINAL_SAVED_AND_LOCAL_READBACK_PASS',source_bytes=len(data),source_sha256=digest,source_path=str(dest),checks=checks,source_original_format='NLM BioC XML',license_note='PMC is a delivery host; copyright/reuse license must be separately checked before redistribution; review unmodified source only',original_equivalence='BioC rendition of publisher full text; publisher PDF identity not established',qa_gate='HOLD_PENDING_INDEPENDENT_SOURCE_READBACK_AND_ENDPOINT_CHECK')
+            except Exception as ex:
+              entry.update(status='ACQUISITION_OR_VALIDATION_FAILED',error=f'{type(ex).__name__}: {ex}')
+            out['sources'].append(entry)
+          out['recorded_at_jst']=now()
+          out['status']='ORIGINALS_BOUNDED_QA' if any(s['status']=='ORIGINAL_SAVED_AND_LOCAL_READBACK_PASS' for s in out['sources']) else 'HOLD_NO_ORIGINALS'
+          p=audits/'CODEX_P03_9_POST_LIFT_PRIMARY_SOURCE_ACQUISITION_20261215.json'
+          p.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps({'recorded_at_jst':out['recorded_at_jst'],'status':out['status'],'sources':[{'pmcid':x['pmcid'],'status':x['status'],'sha256':x.get('source_sha256'),'error':x.get('error')} for x in out['sources']]},ensure_ascii=False))
+          PY
+      - name: Commit primary text or explicit failure evidence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/raw/research/p03-9/ data/audits/CODEX_P03_9_POST_LIFT_PRIMARY_SOURCE_ACQUISITION_20261215.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "archive(P03-9): bounded post-lift originals and source QA"
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142

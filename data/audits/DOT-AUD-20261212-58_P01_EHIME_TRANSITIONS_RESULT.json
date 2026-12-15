@@ -1,0 +1,96 @@
+{
+  "id": "DOT-AUD-20261212-58",
+  "started_jst": "2026-12-12T06:01:18.667+09:00",
+  "finished_jst": "2026-12-12T06:02:22.440+09:00",
+  "plan_commit": "8ea0af8ce2783a0994b2187c02cdf1266dc80ea6",
+  "input": "data/processed/P01_POLICY_EVENT_EVIDENCE_INTEGRATED_V7_20261208.csv",
+  "input_blob": "2af3c9b2250d423529b4892d55686466c88dcd8a",
+  "N": 1,
+  "k": 1,
+  "rate": 1,
+  "verified_local_transition": 1,
+  "local_transition_mismatch_with_v7": 0,
+  "indeterminate_within_main_scope": 0,
+  "ancillary_source_conflicts": 2,
+  "national_start_verified": 177,
+  "national_end_verified": 177,
+  "cumulative_unique_local_initial_intervals": 11,
+  "cumulative_unique_local_transition_intervals": 11,
+  "rows": [
+    {
+      "key": "P116",
+      "region": "愛媛県",
+      "national_extension_decided": "2021-05-07",
+      "original_planned_last": "2021-05-11",
+      "extended_planned_last": "2021-05-31",
+      "national_removal_decided": "2021-05-21",
+      "last_actual_priority": "2021-05-22",
+      "first_non_priority": "2021-05-23T00:00:00+09:00",
+      "extension_county_policy_announced": "2021-05-10",
+      "county_independent_warning_end": "2021-05-31",
+      "matsuyama": [
+        {
+          "when": "4/25～5/22 24:00",
+          "article": "31-6(1)",
+          "coverage": "松山市全域、屋内常設の飲食店営業許可店舗、酒類提供の有無を問わない。宅配・テイクアウトは対象外。",
+          "hours": "05:00–20:00",
+          "alcohol": "11:00–19:00"
+        },
+        {
+          "when": "5/23 00:00～5/31 24:00",
+          "article": "24(9)",
+          "coverage": "松山市全域の上記店舗のうち酒類提供店に縮小",
+          "hours": "05:00–21:00",
+          "alcohol": "11:00–20:30"
+        }
+      ],
+      "outside": {
+        "when": "4/26 00:00～5/31 24:00",
+        "geography": "松山市以外19市町",
+        "article": "24(9)",
+        "coverage": "許可と屋内常設スペースのある酒類提供店、宅配・テイクアウト除外",
+        "hours": "05:00–21:00",
+        "alcohol": "11:00–20:30",
+        "change_on_5_23": false
+      },
+      "evidence": [
+        "https://www.mhlw.go.jp/content/10900000/000806497.pdf#page=6",
+        "https://www.pref.ehime.jp/uploaded/attachment/91779.pdf#page=1",
+        "https://www.pref.ehime.jp/uploaded/attachment/91779.pdf#page=3",
+        "https://www.pref.ehime.jp/uploaded/attachment/91779.pdf#page=5",
+        "https://www.pref.ehime.jp/page/17356.html",
+        "https://www.pref.ehime.jp/uploaded/attachment/110358.pdf#page=147",
+        "https://www.pref.ehime.jp/uploaded/attachment/110358.pdf#page=148",
+        "https://www.pref.ehime.jp/uploaded/attachment/91816.pdf#page=4",
+        "https://www.pref.ehime.jp/page/17368.html",
+        "https://www.city.matsuyama.ehime.jp/hodo/r3/202105/1374812021052.html"
+      ]
+    }
+  ],
+  "ancillary": [
+    {
+      "field": "松山市4/22–24の飲食店の酒類提供終了時刻",
+      "reported": "県2024年振り返りの表は20:30",
+      "adopted": "19:00（同時期の県事業者用資料、市の案内）",
+      "sources": [
+        "https://www.pref.ehime.jp/uploaded/attachment/110358.pdf#page=147",
+        "https://www.pref.ehime.jp/uploaded/attachment/92953.pdf#page=16",
+        "https://www.city.matsuyama.ehime.jp/hodo/r3/202104/jitannyousei.html"
+      ],
+      "scope": "重点措置前3日だけ。20:30は前区間の値とも同じだが、記載の原因は未確認。V7には酒類時刻の列なし。"
+    },
+    {
+      "field": "松山市4/22–24の時短法条",
+      "reported": "5/10県まとめは時短全体4/22以後と31-6(1)を一欄に併記",
+      "adopted": "4/22–24は24(9)。31-6(1)は4/25以降。",
+      "sources": [
+        "https://www.pref.ehime.jp/uploaded/attachment/91779.pdf#page=4",
+        "https://www.pref.ehime.jp/uploaded/attachment/92953.pdf#page=16",
+        "https://www.pref.ehime.jp/uploaded/attachment/110358.pdf#page=145"
+      ],
+      "scope": "継続する時短の開始日と法的根拠の始期が同じではない。"
+    }
+  ],
+  "limits": "法的要請の確認で実遵守・政策効果・原典バイトの独立SHAは未確認。別業態の規制は集計外。V7、HOLD、採用・分析状態を変更しない。JPSREジョブと配備は変更なし。",
+  "next": "V7の5/9重点指定（岐阜・三重）を固定し、初版地域・根拠法・対象業種・時短・酒類を同時期県資料で比較。5/12以降の別群は後続。"
+}

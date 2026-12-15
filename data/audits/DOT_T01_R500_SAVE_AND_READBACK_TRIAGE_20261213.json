@@ -1,0 +1,318 @@
+{
+  "audit_id": "DOT-T01-R500-20261213",
+  "recorded_at_jst": "2026-12-13T15:02:33.212+09:00",
+  "source_head": "e3135d0dc5f3b6ce67f7d8a565ceae54750e6077",
+  "issue_state": "INVESTIGATING",
+  "deployment": {
+    "id": "dpl_5UU7vNYtShwBez5gwR4dsQebMtXZ",
+    "readyState": "READY",
+    "target": "production"
+  },
+  "incident": {
+    "table": "0003411654",
+    "owner_get": {
+      "jobId": "548238d0abd5f60db3713eaa0872aec9619afee6b1c12290bdd64f58d361a164",
+      "state": "PAUSED",
+      "revision": 6,
+      "status": {
+        "complete": false,
+        "reason": "save_failed",
+        "sourceMode": "live",
+        "checkpointVersion": "v20-server",
+        "querySha256": "d6ea5297f709e5e0b56d9d73c1aa0275279d440544b7325cbe899e0a4e4314f8",
+        "verifiedPages": 2,
+        "verifiedRows": 100,
+        "reportedTotal": 784,
+        "nextPosition": 101,
+        "lastVerifiedPageSha256": "c8139c9c0cdbece22a28c1ad15eb60321f0fbcf385b5c0c1d2260b6a53343816",
+        "qualityState": "HOLD",
+        "exactFilterCoverage": {
+          "scope": "explicit_codes_per_axis_only",
+          "sourceScan": "partial",
+          "axes": [
+            {
+              "axis": "time",
+              "requestedCodes": 8,
+              "observedCodes": 8
+            }
+          ]
+        }
+      },
+      "qualityState": "HOLD",
+      "executionMode": "OWNER_REQUEST"
+    },
+    "read_only_attempts": [
+      {
+        "pages": [
+          1,
+          2
+        ],
+        "limit": 1,
+        "offset": 0,
+        "result": "INVALID_ARGUMENT"
+      },
+      {
+        "pages": [
+          1,
+          2
+        ],
+        "limit": 1,
+        "offset": "omitted",
+        "result": "INVALID_ARGUMENT"
+      }
+    ],
+    "reason": "既知のsave_failedが別のジョブでも再現。原因がR412と同一であることは未確認。"
+  },
+  "complete_control": {
+    "prior_acceptance": "20102b6c0dd6a2dc107b3b10f5c8122dfb1febf3",
+    "owner_get": {
+      "jobId": "868f5db486ad7a19ece729fb693d5fa08fdfd0fd8f3a7cd9c8a171855d60d1d5",
+      "state": "COMPLETE",
+      "revision": 4,
+      "status": {
+        "complete": true,
+        "reason": "complete",
+        "sourceMode": "live",
+        "checkpointVersion": "v20-server",
+        "querySha256": "fd798b6d61c4982535c113f77869b94242478bf8866d0db022ba868921dacad9",
+        "verifiedPages": 2,
+        "verifiedRows": 54,
+        "reportedTotal": 54,
+        "nextPosition": null,
+        "lastVerifiedPageSha256": "0366a030decb2a90fce41fc534092aa7f30e44a8987663eb95ad9478c7ad7596",
+        "qualityState": "HOLD",
+        "exactFilterCoverage": {
+          "scope": "explicit_codes_per_axis_only",
+          "sourceScan": "finished",
+          "axes": [
+            {
+              "axis": "area",
+              "requestedCodes": 1,
+              "observedCodes": 1
+            },
+            {
+              "axis": "cat01",
+              "requestedCodes": 3,
+              "observedCodes": 3
+            },
+            {
+              "axis": "cat02",
+              "requestedCodes": 18,
+              "observedCodes": 18
+            },
+            {
+              "axis": "cat03",
+              "requestedCodes": 1,
+              "observedCodes": 1
+            },
+            {
+              "axis": "tab",
+              "requestedCodes": 1,
+              "observedCodes": 1
+            },
+            {
+              "axis": "time",
+              "requestedCodes": 1,
+              "observedCodes": 1
+            }
+          ]
+        }
+      },
+      "qualityState": "HOLD",
+      "executionMode": "OWNER_REQUEST"
+    },
+    "page_reads": [
+      {
+        "page": null,
+        "limit": 1,
+        "offset": 0,
+        "code": "INVALID_ARGUMENT",
+        "obs_count": 0,
+        "apiResponseSha256": null
+      },
+      {
+        "page": null,
+        "limit": "omitted",
+        "offset": "omitted",
+        "code": "INVALID_ARGUMENT",
+        "obs_count": 0,
+        "apiResponseSha256": null,
+        "isError": true
+      }
+    ],
+    "interpretation": "既存の完了済みジョブでも同じ読戻しエラーが返るため、今回の読戻しエラーだけでは未完了・原本破損・保存拒否の区別はできない。ジョブ状態・最後の報告ハッシュ保持は確認したが、実バイトの保存状態は判定不能。"
+  },
+  "source_check": {
+    "repo": "0FTd95W213sGXXV0C7R2/japan-public-statistics-engine",
+    "ref": "d3ea1e30469ddd4233e68907df27d62a64257d255deb66492c243104969f1c78",
+    "path": "api/mcp-v20.mjs",
+    "notes": "固定候補の公開型変換・引数検査関数を同じスキーマで実行。実稼働のコネクタ送信引数・中継変換・実行時コードと同一という証明ではない。",
+    "tests": [
+      {
+        "case_id": "explicit",
+        "expected": "pass",
+        "actual": "pass",
+        "ok": true
+      },
+      {
+        "case_id": "offset_omitted",
+        "expected": "pass",
+        "actual": "pass",
+        "ok": true
+      },
+      {
+        "case_id": "both_optional_omitted",
+        "expected": "pass",
+        "actual": "pass",
+        "ok": true
+      },
+      {
+        "case_id": "invalid_ordinal",
+        "expected": "reject",
+        "actual": "reject",
+        "ok": true
+      },
+      {
+        "case_id": "not_integer",
+        "expected": "reject",
+        "actual": "reject",
+        "ok": true
+      },
+      {
+        "case_id": "negative_offset",
+        "expected": "reject",
+        "actual": "reject",
+        "ok": true
+      },
+      {
+        "case_id": "invalid_limit",
+        "expected": "reject",
+        "actual": "reject",
+        "ok": true
+      }
+    ]
+  },
+  "runtime_logs": {
+    "from_jst": "2026-12-13T14:25:00+09:00",
+    "until_jst": "2026-12-13T14:42:00+09:00",
+    "filter": "本番配備＋該当ジョブID、レベル別件数のみ",
+    "matching_groups": 0,
+    "interpretation": "ログなしや原因なしを意味しない。保存サブ工程特定不可。"
+  },
+  "fallback": {
+    "path": "data/audits/R493_H01_2_TABLE59_SEQUENTIAL.json",
+    "ref": "e3135d0dc5f3b6ce67f7d8a565ceae54750e6077",
+    "blob": "114b89e72c83d6e6479c128ee4e431c2693de916",
+    "fields": [
+      "audit_id",
+      "recorded_at_jst",
+      "pages",
+      "rows",
+      "unique",
+      "expected"
+    ],
+    "distinct": 784,
+    "rows": 784,
+    "continuous": true,
+    "pages": [
+      {
+        "p": {
+          "TOTAL_NUMBER": 784,
+          "FROM_NUMBER": 1,
+          "TO_NUMBER": 100,
+          "NEXT_KEY": 101
+        },
+        "len": 100,
+        "table": "0003411654",
+        "version": "2026-11-30"
+      },
+      {
+        "p": {
+          "TOTAL_NUMBER": 784,
+          "FROM_NUMBER": 101,
+          "TO_NUMBER": 200,
+          "NEXT_KEY": 201
+        },
+        "len": 100,
+        "table": "0003411654",
+        "version": "2026-11-30"
+      },
+      {
+        "p": {
+          "TOTAL_NUMBER": 784,
+          "FROM_NUMBER": 201,
+          "TO_NUMBER": 300,
+          "NEXT_KEY": 301
+        },
+        "len": 100,
+        "table": "0003411654",
+        "version": "2026-11-30"
+      },
+      {
+        "p": {
+          "TOTAL_NUMBER": 784,
+          "FROM_NUMBER": 301,
+          "TO_NUMBER": 400,
+          "NEXT_KEY": 401
+        },
+        "len": 100,
+        "table": "0003411654",
+        "version": "2026-11-30"
+      },
+      {
+        "p": {
+          "TOTAL_NUMBER": 784,
+          "FROM_NUMBER": 401,
+          "TO_NUMBER": 500,
+          "NEXT_KEY": 501
+        },
+        "len": 100,
+        "table": "0003411654",
+        "version": "2026-11-30"
+      },
+      {
+        "p": {
+          "TOTAL_NUMBER": 784,
+          "FROM_NUMBER": 501,
+          "TO_NUMBER": 600,
+          "NEXT_KEY": 601
+        },
+        "len": 100,
+        "table": "0003411654",
+        "version": "2026-11-30"
+      },
+      {
+        "p": {
+          "TOTAL_NUMBER": 784,
+          "FROM_NUMBER": 601,
+          "TO_NUMBER": 700,
+          "NEXT_KEY": 701
+        },
+        "len": 100,
+        "table": "0003411654",
+        "version": "2026-11-30"
+      },
+      {
+        "p": {
+          "TOTAL_NUMBER": 784,
+          "FROM_NUMBER": 701,
+          "TO_NUMBER": 784
+        },
+        "len": 84,
+        "table": "0003411654",
+        "version": "2026-11-30"
+      }
+    ],
+    "note": "保存済みe-Stat接続応答を読み戻し、固有座標・総数・表ID・版・範囲を独立再集計。公式一次原本との値の一致や生バイトの独立SHA-256は今回未検証。"
+  },
+  "impact": "対象表はv19代替が784/784で新規取得不要。1つの既知完了ジョブでページ読戻しが利用できないが影響の全範囲は未確認。取得機能全体の停止・データ消失と判断しない。",
+  "writes": {
+    "resumed": 0,
+    "submitted": 0,
+    "upstream_refetch": 0,
+    "deployed": 0
+  },
+  "monthly_free_quota": "未確認",
+  "research_qa": "HOLD_UNCHANGED",
+  "restart": "同一ジョブへの再開・同条件の読み戻しの反復を停止。コネクタに実送信された引数の非機密診断が使える場合は固定候補と比較し、既存保護プレビューで同一の読取専用正常系／異常系を再現する。そうでなければ管理済み条件の変更、または具体的な保存段階診断が出た場合のみ再確認。認証・課金・権限変更なし。並行研究は保存済みR493を使用。"
+}

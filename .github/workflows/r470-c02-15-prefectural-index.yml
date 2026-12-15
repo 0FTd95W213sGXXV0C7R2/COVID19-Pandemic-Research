@@ -1,0 +1,53 @@
+name: R470 archive public prefectural MLS monthly primary source index
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - scripts/research_management/r470_c02_15_mls_prefectural_month_index.py
+      - .github/workflows/r470-c02-15-prefectural-index.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  official-index:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install beautifulsoup4
+      - run: python scripts/research_management/r470_c02_15_mls_prefectural_month_index.py
+      - name: Save official prefectural index original bytes and audit remote SHA
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/audits/R470_C02_15_2020_2024_PREFECTURAL_MLS_MONTHLY_PUBLICATION_INDEX.json
+          git add -f data/raw/research/r470_c02_15_prefectural_index/mhlw_national_prefectural_publications.html
+          git commit -m 'R470 preserve official prefectural monthly survey primary index source'
+          pushed=0
+          for attempt in $(seq 1 20); do
+            git fetch origin research/acquisition-qa-r142
+            git rebase origin/research/acquisition-qa-r142
+            if git push origin HEAD:research/acquisition-qa-r142; then pushed=1; break; fi
+            sleep 2
+          done
+          test "$pushed" -eq 1
+          git fetch origin research/acquisition-qa-r142
+          python - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          p='data/audits/R470_C02_15_2020_2024_PREFECTURAL_MLS_MONTHLY_PUBLICATION_INDEX.json'
+          a=json.loads(Path(p).read_text(encoding='utf-8'))
+          for path,expect in [(a['original_path'],a['original_sha256']),(p,hashlib.sha256(Path(p).read_bytes()).hexdigest())]:
+            remote=subprocess.check_output(['git','show','origin/research/acquisition-qa-r142:'+path])
+            assert hashlib.sha256(remote).hexdigest()==expect
+          print('R470 official regional index byte SHA proof complete')
+          PY

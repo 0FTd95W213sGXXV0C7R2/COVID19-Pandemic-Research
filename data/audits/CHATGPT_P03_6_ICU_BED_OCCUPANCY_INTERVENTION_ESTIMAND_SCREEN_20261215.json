@@ -1,0 +1,60 @@
+{
+  "audit_id": "CHATGPT_P03_6_ICU_BED_OCCUPANCY_INTERVENTION_ESTIMAND_SCREEN_20261215",
+  "recorded_at_jst": "2026-12-15T08:10:00.211+09:00",
+  "starting_head": "d0c5f78e5bcaf1bdcc14e85e4a98b690e9abcf06",
+  "item_id": "P03-6",
+  "research_target": "Named pandemic policy's impact on health-system strain, with causal comparison and uncertainty; not merely pandemic-era occupancy difference",
+  "candidate_studies": [
+    {
+      "source": "https://link.springer.com/article/10.1186/s40560-022-00645-0",
+      "doi": "10.1186/s40560-022-00645-0",
+      "title": "Impact of the COVID-19 pandemic on critical care utilization in Japan: a nationwide inpatient database study",
+      "design": "Nationwide inpatient database interrupted-time-series: pandemic onset (2020-02-09) breakpoint, NOT a named intervention breakpoint",
+      "reported": {
+        "mean_icu_before_pct": 51.5,
+        "mean_icu_during_pct": 47.5,
+        "icu_its_level_change": -4.29,
+        "icu_95ci": [
+          -5.69,
+          -2.88
+        ],
+        "hdu_its_level_change": -8.12,
+        "hdu_95ci": [
+          -9.02,
+          -7.22
+        ]
+      },
+      "unit_note": "The article writes percentages for the level shift, interpret as occupancy rate level points if quoting only with exact paper's model specification; do not assert relative percent or causal policy effects",
+      "qa": "RELEVANT_STRONGER_OUTCOME_MEASUREMENT_BUT_NOT_POLICY_ESTIMAND",
+      "why_fail": "Break at beginning of COVID pandemic, simultaneous infection incidence, voluntary behavior, and health care disruption; reduction in general ICU occupancy is not proof policy freed COVID beds"
+    },
+    {
+      "source": "https://www.mdpi.com/2227-9032/12/22/2307",
+      "doi": "10.3390/healthcare12222307",
+      "title": "Changes in Healthcare Utilization in Japan in the Aftermath of the COVID-19 Pandemic",
+      "design": "Monthly nationally aggregated hospital report 2012-2023; trends/expected counterfactual for pandemic period, emergency periods displayed descriptively; not separately identified policy-specific effects",
+      "reported": {
+        "pre_2017_2019_general_bed_occupancy_pct": 73.5,
+        "pandemic_2020_2022_general_bed_occupancy_pct": 67.5,
+        "difference_percentage_points": -6,
+        "pre_yearly_avg_new_hospitalizations": 1291847,
+        "pandemic_yearly_avg_new_hospitalizations": 1170022
+      },
+      "qa": "REFERENCE_ON_NATIONAL_HEALTHCARE_UTILIZATION_NOT_CAUSAL_POLICY_ESTIMAND",
+      "why_fail": "Includes all-cause healthcare utilization with substitution and care avoidance; reduced utilization may indicate foregone care, not reduced need or greater capacity. Bed occupancy has no prediction interval in article's rate figures."
+    }
+  ],
+  "sources_read": "Publisher HTML result/methods and tables; source PDFs not fetched or archived in this session",
+  "original_bytes_saved": false,
+  "pdf_sha256_recalculated": false,
+  "new_downloads": 0,
+  "estimates_independently_rederived": false,
+  "decision": {
+    "before": "HOLD",
+    "after": "HOLD",
+    "official_pass": 92,
+    "official_hold": 17,
+    "reason": "No study identifies attributable effect of a named COVID-19 prevention intervention on strain under appropriately specified counterfactual. Both papers are contextual screening candidates only, not formally accepted new data."
+  },
+  "next": "Search policy-specific multi-region/timing variation or credible quasi-experimental design with hospital COVID occupancy/bed-days/ICU admissions as outcome and intervention timing, confounder controls and uncertainty. Preserve authentic source bytes and verify before adoption."
+}

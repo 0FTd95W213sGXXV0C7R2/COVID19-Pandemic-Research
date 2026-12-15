@@ -1,0 +1,30 @@
+name: R330 source-first G-MIS
+on:
+  push:
+    paths:
+      - data/requests/run_r330_source_first.txt
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python scripts/source_first_r330_gmis.py
+          sha256sum data/metadata/mhlw/gmis_bed_candidate_cells_r330.csv > /tmp/r330.sha
+          python scripts/source_first_r330_gmis.py
+          sha256sum -c /tmp/r330.sha
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/metadata/mhlw/gmis_bed_candidate_cells_r330.csv data/audits/R330_SOURCE_FIRST_GMIS.json
+          git commit -m "Save R330 regenerated candidate and technical audit"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          git fetch origin "$GITHUB_REF_NAME"
+          git show "origin/$GITHUB_REF_NAME:data/metadata/mhlw/gmis_bed_candidate_cells_r330.csv" | sha256sum

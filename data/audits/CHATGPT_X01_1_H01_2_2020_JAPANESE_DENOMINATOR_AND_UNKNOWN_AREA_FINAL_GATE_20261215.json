@@ -1,0 +1,87 @@
+{
+  "id": "CHATGPT_X01_1_H01_2_2020_JAPANESE_DENOMINATOR_AND_UNKNOWN_AREA_FINAL_GATE_20261215",
+  "recorded_at_jst": "2026-12-15T08:56:08.418+09:00",
+  "items": [
+    "X01-1",
+    "H01-2"
+  ],
+  "source_reports": [
+    {
+      "path": "data/audits/CHATGPT_X01_1_H01_2_2020_MHLW_PDF_47_CELL_INDEPENDENT_QA_20261215.json",
+      "blob_sha": "7afdcfedcc412e6f0354540a4707a169fc843dad"
+    },
+    {
+      "path": "data/audits/CHATGPT_X01_1_H01_2_2020_MHLW_OFFICIAL_JAPANESE_DENOMINATOR_QA_20261215.json",
+      "blob_sha": "ef20ceb033ce228a9afeb99c6ee259a0c4741d47"
+    },
+    {
+      "path": "data/audits/CHATGPT_X01_1_H01_2_2020_COVID_PREF_NATIONAL_UNKNOWN_RECONCILIATION_20261215.json",
+      "blob_sha": "33668b884bb27b1317c8674031fbbc7c24fa209a"
+    },
+    {
+      "path": "data/audits/CHATGPT_X01_1_H01_2_2020_PREFECTURE_DEATH_POPULATION_INTEGRATION_GATE_20261215.json",
+      "blob_sha": "226541e9d6c9bace4c75df0495c4e00217c9f895"
+    }
+  ],
+  "official_sources": {
+    "MHLW_denominator": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei20/dl/13_jin.pdf",
+    "MHLW_2020_final_methodology": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei20/dl/01_cho.pdf",
+    "death_eStat": "https://www.e-stat.go.jp/dbview?sid=0003412007",
+    "census_eStat": "https://www.e-stat.go.jp/dbview?sid=0003448299"
+  },
+  "published_rate_basis_2020": {
+    "reference_date": "2020-10-01",
+    "official_japanese_population": 123398962,
+    "original_pdf_path": "data/raw/research/x01_1_2020_denominator/mhlw_kakutei20_13_jin.pdf",
+    "original_pdf_sha256": "3d74ef55343955f72a5b0062be63112da0b9dccf3039db715ff0ce87f90aae37",
+    "independent_original_pdf_cell_matches": 47,
+    "original_cell_mismatches": 0,
+    "reference_source": "2020 Census unknown-completion Japanese population reference table",
+    "official_generic_cause_death_rate_formula": "Annual cause-specific deaths / Oct 1 Japanese-population * 100000; only after numerator definition match."
+  },
+  "confirmed_mismatch": {
+    "census_all_nationalities_2020": 126146099,
+    "MHLW_2020_japanese_population": 123398962,
+    "difference": 2747137,
+    "prefecture_code_name_matches": 47,
+    "source_death_2020_annual_monthly_cells": 611,
+    "source_death_2020_national": 3466,
+    "source_death_2020_prefecture_sum": 3465,
+    "source_death_2020_unknown_geography": 1,
+    "source_death_2020_foreign_literal": "-",
+    "national_death_reconciliation": "3466=3465+1"
+  },
+  "qa": {
+    "S_original_denominator": "PASS_BOUNDED_2020_MHLW_47_PREF_JAPANESE_DENOMINATOR_PDF",
+    "C": "PARTIAL_ACQUISITION",
+    "I_for_side_by_side_descriptive_use": "PASS_FOR_NAMED_USE_ONLY_WITH_SEPARATELY_LABELED_RAW_VALUES_AND_UNALLOCATED_COUNT_1",
+    "I_for_annual_or_monthly_mortality_rate": "HOLD_FOR_NAMED_USE",
+    "A": "NOT_AUTHORIZED",
+    "formal_109_S_PASS_before": 92,
+    "formal_109_S_PASS_after": 92,
+    "formal_109_S_HOLD": 17,
+    "legacy_pass": 20,
+    "legacy_hold": 89,
+    "promotions": 0
+  },
+  "limitations": [
+    "Census all-nationality population is not the official Japanese denominator.",
+    "2020 deaths are legal-infectious-disease category, not necessarily ICD-defined COVID deaths.",
+    "Numerator table 0003412007 Japan/Japanese scope and revision remain table-specific unconfirmed; generic finalized survey scope does not guarantee this exact table.",
+    "National 3466 includes one unknown-geography death and cannot be replaced by 47-prefecture total 3465.",
+    "No rates or novel analysis calculated."
+  ],
+  "JPSRE_issue": {
+    "id": 63,
+    "url": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63",
+    "error": "RECOVERY_STATE_WRITE_FAILED / RECOVERY_LEDGER_UNAVAILABLE on 2020 methodology PDF 137370 bytes HTTP200; repair returned ORIGINAL_MISSING",
+    "recovery_id": "cddde57ccf2e96736c060dae669b674303a76435dc38d37378b867222b53f938",
+    "original_verified": false,
+    "redownload_performed": false
+  },
+  "next": [
+    "Verify table-specific exact 2020 death population and resident scope; classify legal-infection cause vs ICD and vintage before rate calculations.",
+    "Keep national unknown geography 1 unallocated.",
+    "Recover methodology PDF only by authenticated recovery or separately authorized new acquisition, not infinite repeated requests."
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "audit_id": "CHATGPT_C04_9_ADJUSTED_MONTHLY_165_BOUND_S_PASS_20261214",
+  "recorded_at_jst": "2026-12-14T22:05:57.953+09:00",
+  "item_id": "C04-9",
+  "decision": "S_PASS_BOUNDED_MONTHLY",
+  "source_scope": {
+    "publisher": "総務省・e-Stat",
+    "dataset": "サービス産業動態統計調査",
+    "stats_data_id": "0004024060",
+    "publication": "2026-11-24",
+    "indicator": "76飲食店,事業活動別売上(収入)金額,全国,月次,百万円",
+    "period": "2013-01 to 2026-09",
+    "observations": 165,
+    "pre_2025_retro_adjusted": true,
+    "post_2025_survey_transition": true
+  },
+  "saved_evidence": {
+    "archived_official_response": "data/audits/r168_api/0004024060.json",
+    "archive_blob_sha1": "b67fe4568deec5c86a95978c3c842098c6e9e05e",
+    "archive_retrieved_jst": "2026-12-08T14:49:23.220+09:00",
+    "archived_api_wrapper_sha256": "4f35f7616eeee6f2b3265fd7eef9fc418ea47d9baa1440c06079ac2a83a2d613",
+    "raw_http_original_byte_sha_verified": false,
+    "archive_readback": true,
+    "normalized": "data/processed/C04_9_RESTAURANT_ADJUSTED_R172.csv",
+    "normalized_blob_sha1": "4430274ef7d06ea97c9285bdf028d825978bfb84",
+    "curated_candidate": "data/curated/research_candidates/R288_C04_9_RESTAURANT_ADJUSTED_MONTHLY_2017_2024_HOLD.csv",
+    "curated_blob_sha1": "08224135d8d875ef51759eec840dd3ea2482048c",
+    "publisher_coefficient_xlsx": "data/raw/c04/statgo/link_202501k.xlsx",
+    "publisher_coefficient_original_sha256": "18d2792bc4d0e3fb6e5e0bcf1a59426d8c1eb5233b2d9fe6df4e87ac73d89bf9",
+    "publisher_coefficient_cell": "L32",
+    "publisher_coefficient": "0.84705220"
+  },
+  "checks": {
+    "archived_official_rows": 165,
+    "source_unique_months": 165,
+    "source_all_numeric": true,
+    "normalized_rows": 165,
+    "source_normalized_literal_matches": 165,
+    "source_normalized_mismatches": 0,
+    "curated_2017_2024_rows": 96,
+    "curated_processed_matches": 96,
+    "live_e_stat_recheck_2017_2024_matches": 96,
+    "live_e_stat_page_complete": true,
+    "publisher_link_reconciliation_old_new_144_months": 144,
+    "prior_link_random_sample_unique": 112,
+    "prior_random_sample_matches": 112
+  },
+  "status": {
+    "S": "PASS",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED"
+  },
+  "limitations": [
+    "S only accepts the identified official adjusted monthly literal series, not causal study data or all restaurant-sales measurements.",
+    "2025 survey transition and retrospective revised 2013-2024 estimates flagged explicitly, not homogeneous unadjusted observations.",
+    "2017 and 2018 annual values in revised 0004024069 do not follow displayed monthly mean within strict same-vintage rounding envelope; all annual tables excluded, pending publisher version clarification.",
+    "Prefectural values and seasonally adjusted transformations unverified.",
+    "JPSRE original raw HTTP bytes were not independently archived/hashed, but GitHub-stored official API response/normalized data were read back and direct official e-Stat endpoint rechecked; do not confuse GitHub evidence with JPSRE owner original verification."
+  ],
+  "supporting_audits": [
+    "data/audits/R286_C05_4_C04_9_OFFICIAL_VINTAGE_SOURCE_GATE_20261211.json",
+    "data/audits/R288_C04_C05_168_BOUNDED_ECONOMIC_CANDIDATES_QA_20261211.json",
+    "data/audits/DOT-AUD-20261211-32_C04_9_LINK_RESULT.json",
+    "data/audits/R291_C04_9_LINK_COEFFICIENT_OFFICIAL_112_RANDOM_SAMPLE_RESULT_20261211.json",
+    "data/audits/R292_C04_9_PUBLISHER_METHOD_AND_ANNUAL_VINTAGE_SOURCE_GATE_20261211.json",
+    "data/audits/DOT-AUD-20261211-39_R293_2024_2025_XLSX_RESULT.json",
+    "data/audits/CHATGPT_C04_9_C02_4_JPSRE_OFFICIAL_BOUNDED_EVIDENCE_20261214.json"
+  ],
+  "source_urls": [
+    "https://www.e-stat.go.jp/dbview?sid=0004024060",
+    "https://www.stat.go.jp/data/mbss/zuhyou/link_202501k.xlsx"
+  ]
+}

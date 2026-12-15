@@ -1,0 +1,69 @@
+{
+  "audit_id": "DOT-AUD-20261213-112",
+  "jst": "2026-12-13T11:33:06.656+09:00",
+  "start_head": "6770b0135ac66ff12a14893ae6f9240f604469ca",
+  "plan": {
+    "commit": "deaba80dde495c437ad8171ee940da71590f4e97",
+    "path": "data/audits/DOT-AUD-20261213-112_P01_FUKUSHIMA_MARCH23_PLAN.json",
+    "exact_readback": true
+  },
+  "scope": "P01-6/7/10, Fukushima, 2023-03-23; data QA only",
+  "method": "Fixed purposive census of high-risk case before original inspection; excluded from random sample statistics.",
+  "N": 1,
+  "inspected": 1,
+  "sampling_rate": 1,
+  "case_id": "JP-07/2023-03-23/GOVERNOR/DINING",
+  "candidate_note": "Forwarded restart hypothesis, not a row in the fixed P01 V7 CSV. Specific March 23 meal language was not supported. The archive includes similar language under 2022-06-09, outside this date section.",
+  "count": {
+    "official_boundary_confirmed": 1,
+    "material_candidate_correction": 1,
+    "stored_candidate_mismatch": 0,
+    "undecidable": 0,
+    "local_unique_before": 95,
+    "local_unique_after": 96,
+    "duplicates": 0,
+    "national_start": 177,
+    "national_end": 177
+  },
+  "result": {
+    "policy_region": "Fukushima prefecture",
+    "announcement_and_effective": "2023-03-23",
+    "classification": "Prefectural monitoring level reduced to Level 1, without a new dining boundary verified in reviewed sources.",
+    "preceding_metric_date": "2023-03-22; not the effective date",
+    "mask": "Individual judgment from March 13 still applies; prioritized situations and cooperation with requests by businesses remain.",
+    "dining": "Meeting material 6 incorporates the March 13 version (PDF page 22) and repeats on PDF page 25: avoid attendance if ill and moving between tables, space tables, recommend certified premises and two-sided mitigations. No general numeric limits or new dining-specific legal order in the documents reviewed.",
+    "limitations": "No inference about every municipal/venue policy, individual compliance, or nationwide designations; no retroactive attribution of the June 9, 2022 passage."
+  },
+  "sources": [
+    {
+      "url": "https://www.pref.fukushima.lg.jp/sec/21045c/governor-message.html",
+      "section": "令和5年3月23日（木曜日）県民の皆様への知事メッセージ (heading-bounded)",
+      "bytes": 255074,
+      "sha256": "b9dda5e2286ce8c00a05e65f1d5079180c5ee27bd193fd5b8c1b691d205c8db2",
+      "repository_status": "Reused exact previously archived bytes; separately read back and binary cmp passed.",
+      "archive_commit": "131551c925ab795cb9dc5014dc1eebf23a7c0c9d",
+      "archive_path": "data/audits/DOT-AUD-20261213-103_originals/fmsg.html"
+    },
+    {
+      "url": "https://www.pref.fukushima.lg.jp/uploaded/attachment/564642.pdf",
+      "pdf_pages": [
+        1,
+        11,
+        22,
+        25
+      ],
+      "bytes": 6030368,
+      "sha256": "a24d842663c93202ba0fe1f1801a00998c52d850f4db2d34956ea4cb574a672f",
+      "repository_status": "Direct official bytes hashed; no full raw archive this run"
+    },
+    {
+      "url": "https://www.pref.fukushima.lg.jp/site/chiji/kaiken20230327.html",
+      "section": "COVID-19 response Q&A; corroboration of prior week Level 1",
+      "bytes": 36979,
+      "sha256": "cd37ba915c3971550c39f230122c59f96842f7f55e50b201c31e027b219466df",
+      "repository_status": "Direct official bytes hashed; not newly archived"
+    }
+  ],
+  "qa": "HOLD unchanged, no research analysis, no production change",
+  "resume": "Prioritize new tractable JPSRE issues. If stable, freeze a distinct next local boundary, e.g. Fukushima 2023-05-08 prefectural basic measures and dated scheme changes without assuming they share an end date. Do not repeat March 13 or March 23."
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "recordedAtJST": "2026-12-14T18:12:48+09:00",
+  "item": "C07-9",
+  "subject": "JPSRE v20 isolated XLS parser Issue #52: diagnostic PR #53 blocked by GitHub Actions runner allocation",
+  "jpsre": {
+    "checkedAtJST": "2026-12-14T18:11:16.330+09:00",
+    "deploymentId": "dpl_39wr7hygda9xDezj6rXUostAvyui",
+    "commitSha": "70a827d18b6e8451055a0b92e1a44d6da4b5299577236ed9734fdcd808c5034d",
+    "xlsRoute": "LOCAL_LANDLOCK",
+    "xlsStatus": "UNKNOWN",
+    "sourceOriginalSha256": "b423a16054ce4ae3a304f478a531819871b653dd1609218cc4fbf6fb6a551633",
+    "sourceRedownloads": 0,
+    "productionParseRecovered": false
+  },
+  "github": {
+    "parserIssue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/52",
+    "ciIssue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/54",
+    "diagnosticPR": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/53",
+    "prHead": "b31a6c10eee702e0e5edc28004caa64a18d8b4bf35acf12d746e069ad1cd1987",
+    "prState": "OPEN_DRAFT",
+    "ciAttempt1": {
+      "runId": 49250986607,
+      "attempt": 1,
+      "jobId": 151520693609,
+      "runnerId": 0,
+      "steps": 0,
+      "result": "failure"
+    },
+    "ciAttempt2": {
+      "runId": 49250986607,
+      "attempt": 2,
+      "jobId": 151522709265,
+      "runnerId": 0,
+      "steps": 0,
+      "result": "failure",
+      "trigger": "rerun_failed_workflow_run_jobs"
+    },
+    "ciPullRequestRun": {
+      "runId": 49251048216,
+      "jobId": 151520904127,
+      "runnerId": 0,
+      "steps": 0,
+      "result": "failure"
+    },
+    "ciIndependentBranchRun": {
+      "runId": 49250959117,
+      "branch": "jpsre/v20-jobs",
+      "jobId": 151520603135,
+      "runnerId": 0,
+      "steps": 0,
+      "result": "failure"
+    },
+    "logs": "404 BlobNotFound",
+    "diagnosis": "MULTIPLE_RUNS_FAILED_BEFORE_RUNNER_ALLOCATION",
+    "rootCause": "UNKNOWN",
+    "unverifiedHypotheses": [
+      "billing/usage allowance",
+      "runner availability",
+      "GitHub Actions settings",
+      "platform issue"
+    ],
+    "codeFailureEstablished": false
+  },
+  "validation": {
+    "sourceExcerptMock": "PASS_5_OF_5",
+    "nativeNodeExecution": "NOT_RUN",
+    "isolatedWorkerExecution": "NOT_RUN",
+    "protectedPreview": "NOT_RUN",
+    "productionDeployment": "UNCHANGED"
+  },
+  "researchQA": {
+    "itemStatus": "HOLD",
+    "formalPass": 20,
+    "formalHold": 89
+  },
+  "next": [
+    "Resolve Issue #54 by checking Actions account settings/runner allocation and obtain actual logs; do not claim billing root cause without evidence",
+    "Run node --test test/v20-xls-launch-phase.test.mjs against PR #53, plus focused parser isolation regressions",
+    "After native CI approval, protected preview and exactly one authenticated saved-XLS parser call to classify launchPhase",
+    "Follow with runtime repair and source-linked parsed-cell readback, then research semantics verification"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "audit_id": "CHATGPT_X01_5_JAMA_2021_HOUSEHOLD_INCOME_VINTAGE_GATES_AND_2014_ESTAT_48_CANDIDATE_20261215",
+  "recorded_at_jst": "2026-12-15T09:17:47+09:00",
+  "item_id": "X01-5",
+  "initial_register_status": "S-HOLD",
+  "research_authority": "SOURCE_QA_ONLY_NO_MODEL_CALCULATION",
+  "publisher_paper": {
+    "authors": "Yoshikawa Y, Kawachi I",
+    "year": 2021,
+    "title": "Association of Socioeconomic Characteristics With Disparities in COVID-19 Outcomes in Japan",
+    "doi": "10.1001/jamanetworkopen.2021.17060",
+    "article_url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2781935",
+    "open_publisher_pdf": "https://jamanetwork.com/journals/jamanetworkopen/articlepdf/2781935/yoshikawa_2021_oi_210511_1625605510.52562.pdf",
+    "original_pdf_binaries_saved": false,
+    "source_text_checked": true,
+    "model_mean_household_income": "mean annual household income adjusted by regional price parities",
+    "source_access_date_cited": "2021-02-01",
+    "prefectures": 47,
+    "outcome_window_end": "2021-02-13",
+    "reference_18": "Statistics Bureau of Japan, National Survey of Family Income and Expenditure",
+    "reference_19": "Statistics Bureau of Japan, Results of Retail Price Survey (structural survey)",
+    "data_age_warning": "Social-economic exposure survey vintage is distinct from COVID outcome observation end 2021-02-13",
+    "income_rr_not_income_observation": true
+  },
+  "excluded_noncontemporaneous_candidates": [
+    {
+      "statsDataId": "0003426444",
+      "survey": "2019年全国家計構造調査",
+      "openDate": "2021-05-18",
+      "updatedDate": "2026-10-30",
+      "reason": "Current e-Stat table first published after paper's 2021-02-01 source-access date; cannot be the specific e-Stat published table accessed then."
+    },
+    {
+      "statsDataId": "0003426593",
+      "survey": "2014年資料の2019年集計法による遡及集計",
+      "openDate": "2021-05-18",
+      "reason": "Retrospective 2019-method vintage published after author source-access date; not proven original input"
+    }
+  ],
+  "official_2014_candidate": {
+    "statsDataId": "0003121770",
+    "openDate": "2015-12-22",
+    "updatedDate": "2026-10-30",
+    "title": "平成26年全国消費実態調査 二人以上の世帯 地域編第24表",
+    "source_url": "https://www.e-stat.go.jp/dbview?sid=0003121770",
+    "population": "二人以上の世帯",
+    "household_category_code": "07001",
+    "household_attribute_code": "00010",
+    "income_code": "00170",
+    "table_code": "003",
+    "time_code": "2014000000",
+    "unit": "千円",
+    "regional_price_parities_adjustment": "NOT_PRESENT_IN_SELECTED_ORIGINAL_OBSERVATION",
+    "year": "2014",
+    "job_id": "1cbbd74cabb1802d13b2f1cdd8fcb0f20b1f5e0c482efb4c3d604139743dfb9a",
+    "status": "COMPLETE",
+    "verified_pages": 1,
+    "reported_rows": 48,
+    "read_rows": 48,
+    "expected_area_set": "00000+01000..47000",
+    "unique_area_codes": 48,
+    "national_value": 6394,
+    "region_count": 47,
+    "all_values_numeric": true,
+    "duplicate_area_codes": 0,
+    "unknown_marker_count": 0,
+    "archived_jpsre_api_page_sha256": "111d310df8f0f24c38c97d3befb543f41dc69afe575e3f16bbbf737248735970",
+    "official_http_body_original_sha_verified": false,
+    "saved_candidate": "data/provisional/X01_5_2014_TWO_PLUS_HOUSEHOLD_ANNUAL_INCOME_48_ESTATS_API_20261215.json",
+    "candidate_git_commit": "c7d6f6da326d960599ef8855c0ebd3342b128397",
+    "candidate_github_readback": true
+  },
+  "quality": {
+    "bounded_api_coordinates": "48/48",
+    "published_exact_author_dataset": "UNRESOLVED",
+    "reason": [
+      "Only 2+ person households; original article does not specify identical denominator in checked main text",
+      "No official regional price parity adjustment reproduced; no exact quintile mapping or income thresholds from supplementary eTables",
+      "Metadata current updatedDate 2026-10-30, cannot equate current API vintage with original author survey snapshot",
+      "JPSRE API page SHA not independent official HTTP response byte integrity",
+      "No approved original for joint income-and-price parity source, do not use RR as real income observation"
+    ],
+    "source_before": "HOLD",
+    "source_after": "HOLD",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "aggregate_before": {
+      "pass": 92,
+      "hold": 17
+    },
+    "aggregate_after": {
+      "pass": 92,
+      "hold": 17
+    },
+    "new_s_pass": 0
+  },
+  "next_actions": [
+    "Identify the exact 2014 National Survey of Family Income and Expenditure income table used by Yoshikawa and Kawachi including 2+ vs all households and whether supplied in eTable 1",
+    "Locate 2014/author-vintage retail price regional parity by prefecture and confirm division/multiplication convention and base year without computing new derived data until authorized",
+    "Extract and verify eTables 1–3 from original publisher supplement to compare 47 prefecture values, regional parity and quintile cutoffs",
+    "Acquire actual official source original bytes and authenticated SHA readback before S-PASS; retain full 48 current API page as bounded candidate only"
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "recorded_at_jst": "2026-12-13T10:09:52.412+09:00",
+  "work_unit": "R442 source-first direct API comparison and 3-year screening source alignment",
+  "operator": "ChatGPT",
+  "source_tool": "JPSRE v20 / official e-Stat API",
+  "items": [
+    {
+      "id": "C02-4",
+      "action": "Independent upstream getStatsData query over fixed research scope, compared every original value and seven-axis coordinate against saved R152; separately rechecked 12 legacy mismatch cells",
+      "source_table": "0003024374",
+      "official_url": "https://www.e-stat.go.jp/dbview?sid=0003024374",
+      "request_parameters": {
+        "statsDataId": "0003024374",
+        "cdTimeFrom": "2017000103",
+        "cdTimeTo": "2024001012",
+        "cdCat01": "0",
+        "cdCat03": "00",
+        "cdCat04": "00",
+        "limit": "1000"
+      },
+      "query_performed_at_jst": "2026-12-13T10:09:37.044+09:00",
+      "source_recorded_response_sha256": "1755f38bd0e3c8426c7ab8654f5d6f3fb2ac4bf3df990502c43b6279df769630",
+      "api_table_revision": "2026-11-10",
+      "comparison": {
+        "saved_evidence": "data/audits/R152_ABSENCE_REASON_SELECTED.json",
+        "saved_file_blob_sha": "4b745f19e49149d15216bfd97f5565c4b9f28502",
+        "expected": 288,
+        "received": 288,
+        "unique_original_keys": 288,
+        "unique_new_keys": 288,
+        "missing_new": 0,
+        "extra_new": 0,
+        "original_value_mismatches": 0
+      },
+      "publication_vintage_differences": {
+        "old_excerpt_path": "data/provisional/employment/lfs_absence_reference_20230808_excerpt.csv",
+        "old_excerpt_file_blob_sha": "0c47829410563479cd167a87a2ed84a7c88a7526",
+        "prior_difference_audit": "data/audits/R153_ABSENCE_VERSION_COMPARISON.json",
+        "prior_audit_blob_sha": "cd4ff3fce8fece91c27d6841a3d39a8e6cfcadb1",
+        "verified_differences": [
+          {
+            "quarter": "2021-Q2",
+            "category_code": "001",
+            "archived_value": 197,
+            "official_current_value": 196,
+            "recorded_current_value": 196,
+            "delta_current_minus_archived": -1
+          },
+          {
+            "quarter": "2021-Q2",
+            "category_code": "004",
+            "archived_value": 23,
+            "official_current_value": 22,
+            "recorded_current_value": 22,
+            "delta_current_minus_archived": -1
+          },
+          {
+            "quarter": "2021-Q2",
+            "category_code": "005",
+            "archived_value": 94,
+            "official_current_value": 93,
+            "recorded_current_value": 93,
+            "delta_current_minus_archived": -1
+          },
+          {
+            "quarter": "2021-Q2",
+            "category_code": "006",
+            "archived_value": 44,
+            "official_current_value": 43,
+            "recorded_current_value": 43,
+            "delta_current_minus_archived": -1
+          },
+          {
+            "quarter": "2021-Q3",
+            "category_code": "001",
+            "archived_value": 222,
+            "official_current_value": 221,
+            "recorded_current_value": 221,
+            "delta_current_minus_archived": -1
+          },
+          {
+            "quarter": "2021-Q3",
+            "category_code": "004",
+            "archived_value": 29,
+            "official_current_value": 28,
+            "recorded_current_value": 28,
+            "delta_current_minus_archived": -1
+          },
+          {
+            "quarter": "2021-Q3",
+            "category_code": "005",
+            "archived_value": 119,
+            "official_current_value": 118,
+            "recorded_current_value": 118,
+            "delta_current_minus_archived": -1
+          },
+          {
+            "quarter": "2021-Q3",
+            "category_code": "006",
+            "archived_value": 48,
+            "official_current_value": 47,
+            "recorded_current_value": 47,
+            "delta_current_minus_archived": -1
+          },
+          {
+            "quarter": "2021-Q4",
+            "category_code": "001",
+            "archived_value": 184,
+            "official_current_value": 182,
+            "recorded_current_value": 182,
+            "delta_current_minus_archived": -2
+          },
+          {
+            "quarter": "2021-Q4",
+            "category_code": "005",
+            "archived_value": 124,
+            "official_current_value": 122,
+            "recorded_current_value": 122,
+            "delta_current_minus_archived": -2
+          },
+          {
+            "quarter": "2021-Q4",
+            "category_code": "006",
+            "archived_value": 58,
+            "official_current_value": 57,
+            "recorded_current_value": 57,
+            "delta_current_minus_archived": -1
+          },
+          {
+            "quarter": "2021-Q4",
+            "category_code": "008",
+            "archived_value": 20,
+            "official_current_value": 19,
+            "recorded_current_value": 19,
+            "delta_current_minus_archived": -1
+          }
+        ],
+        "official_explanation": "労働力調査では結果を算出するための基礎となる人口（ベンチマーク人口）として推計人口を用いています。<br />1982年から5年ごとに算出の基礎となるベンチマーク人口の基準を切り替えており、それぞれ切替えに伴う変動があります。<br />長期時系列表や速報では、2005年10月から2021年12月までの期間を含む数値を、基準切替え後のベンチマーク人口に基づいて遡及又は補正した時系列接続用数値に置き換えて掲載しています。<br />結果原表及びデータベース収録の数値は、公表当時の数値です。<br />このため、当該期間は、長期時系列表の数値とデータベースの数値とで異なる場合があります。",
+        "explanation_conclusion": "Official primary-table values versus retrospective long-series benchmark-population-adjusted values may differ. All 12 current official values were verified. The archived old excerpt's origin/version is NOT independently established, so the specific difference cause remains a plausible mechanism, not directly established provenance.",
+        "recommendation": "Use 288 cells from one official raw version as a single bounded original-value series; preserve legacy values separately; use retrospectively adjusted official series only after retrieving exact same-category version with evidence.",
+        "official_version_documentation": {
+          "url": "https://www.stat.go.jp/data/roudou/benchpop/change.html",
+          "publisher": "Statistics Bureau of Japan",
+          "description": "Benchmark population switched for detailed quarterly series at 2022 Q1; retrospective 2020-census basis results available for 2020Q4 through 2021Q4; separate interpolation references cover 2018Q1-2020Q3",
+          "interpretation": "The 12 mismatched 2021 quarter cells fall in the retrospective recalculation interval. But the stored old excerpt's direct publisher original and version are still not fixed."
+        }
+      },
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED"
+    },
+    {
+      "id": "A03-4",
+      "action": "Official metadata alignment 2016, 2019, 2022 and direct sample getStatsData for a common coordinate",
+      "source_periods": [
+        2016,
+        2019,
+        2022
+      ],
+      "screening_original_samples": [
+        {
+          "survey_year": 2016,
+          "statsDataId": "0003201670",
+          "title": "世帯人員（第4表～第10表） 世帯人員（20歳以上），がん検診受診状況（複数回答）・性・年齢（5歳階級）・都道府県－21大都市（再掲）別",
+          "source_updated_date": "2026-11-18",
+          "source_observed_year": "201601-201612",
+          "official_release_date": "2020-03-11",
+          "source_retrieved_at_jst": "2026-12-13T10:09:39.607+09:00",
+          "source_page_sha256_reported": "a99af70a4729984c8b43c25c1b61d93c15f044a38fa2b44f5927fcac8727769e",
+          "source_metadata_sha256_reported": "d56a1f91bfb4c29532d26ca14f0a45e06ebb601ff8d63c3603fbd9b385cfeed1",
+          "matching_scope": {
+            "geography_code": "00000",
+            "age_code": "280",
+            "age_label": "４０～４４歳",
+            "sex_code": "1",
+            "sex_label": "総数",
+            "cancer_screening": "120",
+            "cancer_screening_name": "胃がん検診",
+            "screening_window": "120",
+            "screening_window_label": "過去1年間",
+            "screening_response": "120",
+            "screening_response_label": "受けた"
+          },
+          "raw_value": "3435",
+          "raw_unit": "千人"
+        },
+        {
+          "survey_year": 2019,
+          "statsDataId": "0003442407",
+          "title": "都道府県別（第114表～第140表） 世帯人員（20歳以上），がん検診受診状況・性・年齢（５歳階級）・都道府県－21大都市（再掲）別",
+          "source_updated_date": "2026-11-18",
+          "source_observed_year": "201901-201912",
+          "official_release_date": "2022-01-31",
+          "source_retrieved_at_jst": "2026-12-13T10:09:42.537+09:00",
+          "source_page_sha256_reported": "0823a260261679ee2422c1c552a8c201a2b7e61dc22198b5973a4ce47c430b94",
+          "source_metadata_sha256_reported": "f7eb5ab892a94e562f91dd03bce93243859ef2edbbd38ac94a62541844ccad9a",
+          "matching_scope": {
+            "geography_code": "00000",
+            "age_code": "280",
+            "age_label": "４０～４４歳",
+            "sex_code": "1",
+            "sex_label": "総数",
+            "cancer_screening": "120",
+            "cancer_screening_name": "胃がん検診",
+            "screening_window": "120",
+            "screening_window_label": "過去1年間",
+            "screening_response": "120",
+            "screening_response_label": "受けた"
+          },
+          "raw_value": "3364",
+          "raw_unit": "千人"
+        },
+        {
+          "survey_year": 2022,
+          "statsDataId": "0002041074",
+          "title": "07 都道府県別（第115表～第141表） 世帯人員（20歳以上），がん検診受診状況（複数回答）・性・年齢（５歳階級）・都道府県－21大都市（再掲）別",
+          "source_updated_date": "2026-11-18",
+          "source_observed_year": "202201-202212",
+          "official_release_date": "2024-03-25",
+          "source_retrieved_at_jst": "2026-12-13T10:09:45.039+09:00",
+          "source_page_sha256_reported": "0bf3428dd03c692a2303978d5bbd1558eba6be2e1fc90f75deb421579ff480cb",
+          "source_metadata_sha256_reported": "912eadc53121d497a015976dddd45363aca7a253b27facc2cbab969665866aaf",
+          "matching_scope": {
+            "geography_code": "00000",
+            "age_code": "280",
+            "age_label": "４０～４４歳",
+            "sex_code": "1",
+            "sex_label": "総数",
+            "cancer_screening": "120",
+            "cancer_screening_name": "胃がん検診",
+            "screening_window": "120",
+            "screening_window_label": "過去１年間",
+            "screening_response": "120",
+            "screening_response_label": "受けた"
+          },
+          "raw_value": "2655",
+          "raw_unit": "千人"
+        }
+      ],
+      "validated_common_age": "40–44 years",
+      "validated_common_screening": "stomach cancer screening / received / past one year / all sexes / nationwide",
+      "source_url_prefix": "https://www.e-stat.go.jp/dbview?sid=",
+      "sampling_note": "One deliberately selected original coordinate per official source; not a statistical random audit and not evidence of complete temporal/region scope. 2017/2018/2020/2021/2023/2024 corresponding tables are not verified by these queries.",
+      "observation_warning": "Three triennial survey sources are NOT continuous annual time series and do not imply policy causation or a percentage denominator. Annual missing years must not be silently interpolated.",
+      "qa": "HOLD",
+      "formal_adoption": "NOT_ADOPTED",
+      "survey_design_official": {
+        "url": "https://www.mhlw.go.jp/stf/toukei/kokuminseikatsu2.html",
+        "publisher": "Ministry of Health, Labour and Welfare",
+        "survey_design": "Full-scale survey conducted once every three years; health questionnaire including cancer screening is collected only in full-scale survey",
+        "classification": "2016, 2019, 2022 official large-scale survey source years independently confirmed; other calendar years must not be treated as automatic missing API pages",
+        "current_2025_full_scale_year": "2025 full-scale survey stated by official publisher, but item-level public result availability and compatibility not verified"
+      }
+    }
+  ],
+  "provenance": {
+    "independent_http_transport_byte_sha_verified": false,
+    "original_jpsre_responses_archived_in_this_commit": false,
+    "analysis": "NOT_RUN",
+    "qa_before": {
+      "PASS": 18,
+      "HOLD": 91
+    },
+    "qa_after": {
+      "PASS": 18,
+      "HOLD": 91
+    }
+  },
+  "record_updated_at_jst": "2026-12-13T10:10:38.697+09:00"
+}

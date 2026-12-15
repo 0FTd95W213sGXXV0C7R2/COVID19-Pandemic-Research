@@ -1,0 +1,88 @@
+{
+  "item": "H02-3",
+  "recorded_at_jst": "2026-12-15T10:56:10.186+09:00",
+  "framework": "management/QA_STANDARD_20261214.md §8",
+  "classification": "BOUNDED_ORIGINAL_SOURCE_S_PASS_ONLY",
+  "source": {
+    "title": "Nomura et al. (2022) Longitudinal survey of depressive symptoms among university students during the COVID-19 pandemic in Japan",
+    "doi": "10.3389/fpsyg.2022.863300",
+    "publisher_fulltext": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.863300/full",
+    "official_supplement": "https://public-pages-files-2025.frontiersin.org/articles/863300/file/data_sheet_1.pdf/863300_supplementary-materials_datasheets_1_pdf/1",
+    "pmc": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9454255/",
+    "publisher_pdf": {
+      "path": "data/raw/research/h02-3/nomura_et_al_2022_frontiers_863300.pdf",
+      "bytes": 1743182,
+      "sha256": "33d9d9a49c9e748d0d29ff841b98edb2446ae42f85cd276e0ddedd1787ed9026",
+      "git_blob": "4f1c25c8b7953e79a8d9bdeb7e38b2ec1554efb4",
+      "byte_readback_verification": "previous independently computed SHA-256 from complete GitHub base64 full-byte readback, documented at CHATGPT_H02_3_NOMURA_FIGURE_CAPTION_AND_SUPPLEMENT_LOCATOR_20261215.json.followup_independent_saved_pdf_byte_audit"
+    },
+    "supplement_pdf": {
+      "path": "data/raw/research/h02-3/nomura_et_al_2022_supplement_s1_pmc9454255v1.pdf",
+      "bytes": 104657,
+      "sha256": "754d9cf6a3700bdaf23c6188eaeeb5c904e989451bdabd352a955bf1423af699",
+      "git_blob": "fc19441f9511c294ef5108f41250fa21d7069f52",
+      "byte_readback_verification": "previous complete immutable GitHub byte readback SHA256 match recorded DOT-AUD-20261215-190_H02_3_PMC_SUPPLEMENT_S1.json",
+      "distribution_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9454255.1/Data_Sheet_1.PDF"
+    }
+  },
+  "published_bounded_observation": {
+    "study_population": "University students from a single university in Akita, Japan; 985 students responding to both surveys",
+    "denominator_n": 985,
+    "measurement": "Patient Health Questionnaire-9 (PHQ-9) total score ≥10 indicating moderate-or-worse depressive symptoms; a symptom-screen threshold, not an independently confirmed diagnosis",
+    "t1": "May–June 2020",
+    "t2": "March–May 2021",
+    "t1_prevalence_pct": 11.5,
+    "t1_published_95pct_ci": [
+      9.5,
+      13.6
+    ],
+    "t2_prevalence_pct": 16.6,
+    "t2_published_95pct_ci": [
+      14.4,
+      19.1
+    ],
+    "source_coordinates": [
+      "Publisher full text Results: threshold and T1/T2 11.5→16.6%",
+      "Official Supplementary Table S1, row PHQ9 ≥10, column All T1 and All T2, p.1",
+      "Saved publisher original PDF: published original text/Results, not Figure 1 disputed captions"
+    ],
+    "source_validation": "Publisher main text and supplementary S1 both directly report exactly the same percentages, population n, cutoff and survey periods. The official supplementary PDF URL rendered source table directly via web extraction. GitHub original PDF SHA/verifications are reused rather than downloading again.",
+    "exact_t2_case_count": "NOT_REPORTED_IN_AUTHOR_SUPPLEMENT; NEVER BACK_CALCULATE_FROM_ROUNDED_PERCENT",
+    "risk_tier": "A; direct citation only; raw participant data not available"
+  },
+  "known_conflicts": {
+    "figure1_mislabeled_missingness": "Methods/figure T1 missing PHQ 83, T2 missing PHQ 80 while figure caption reverses these (80/83); do not use figure captions for missing count or denominator reconstruction.",
+    "figure1_mislabeled_risk_sets": "PHQ-9 onset denominator n=872 and other outcome risk set n=928 reversed by caption. Original results/main/other unambiguous evidence distinguish them; these are not adopted into this prevalence-only S-PASS.",
+    "formal_author_erratum": "Not verified; neither assume corrected nor assert absent.",
+    "s1_rounded_categories": "Summed separately rounded PHQ-9 category percentages can differ from published PHQ9≥10 row (T2 sum = 16.7% versus direct 16.6%). Use author direct threshold row only."
+  },
+  "scope_limitations": [
+    "Single university/online voluntary responding cohort; selection bias and lack of national representativeness",
+    "No nationwide age/sex/prefecture coverage in this one source",
+    "Paired cohort n=985 does not equal national survey population",
+    "Cannot infer prevalence counts from rounded percentages",
+    "No policy-specific causal effect established",
+    "Figure-caption contradictions retained as unresolved for any use involving those captions"
+  ],
+  "reuse_qa": [
+    "data/audits/H02-3_NOMURA_PHQ9_DIRECT_CITATION_20261215.json",
+    "data/audits/CHATGPT_H02_3_NOMURA_FIGURE_CAPTION_AND_SUPPLEMENT_LOCATOR_20261215.json",
+    "data/audits/DOT-AUD-20261215-190_H02_3_PMC_SUPPLEMENT_S1.json"
+  ],
+  "pdf_screenshot_note": "Web PDF screenshot attempt returned tool error; confirmed published table text via official supplement extract and prior publisher/PMC original independent audit. No claim of new visual screenshot verification.",
+  "jpsre_v20": {
+    "service_checked_at_jst": "2026-12-15T10:56:10.186+09:00",
+    "source_host_gate": "OFFICIAL_HOST_NOT_APPROVED for publisher PDF; no new JPSRE acquisition or host restriction bypass",
+    "original_reacquisition": 0
+  },
+  "decision": {
+    "S": "PASS",
+    "scope": "Fixed 2022 original study only: paired n=985 Akita university students T1 PHQ-9≥10 11.5% (95%CI 9.5–13.6%) and T2 16.6% (95%CI 14.4–19.1%), with exact unmodified original PDFs saved and independently SHA readback verified",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "formal_adoption": "NOT_ADOPTED",
+    "new_statistical_analysis": 0
+  },
+  "research_scope_gap": "National and regional depressive-symptom prevalence or policy attribution not covered. Figure1 inconsistencies remain for their coordinates; no T2 case count fabricated."
+}

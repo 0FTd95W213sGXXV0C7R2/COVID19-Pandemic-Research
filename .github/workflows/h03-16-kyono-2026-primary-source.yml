@@ -1,0 +1,92 @@
+name: H03-16 Kyono 2026 original source archive
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - '.github/workflows/h03-16-kyono-2026-primary-source.yml'
+permissions:
+  contents: write
+concurrency:
+  group: h03-16-kyono-2026
+  cancel-in-progress: false
+jobs:
+  source:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - name: Read official article PDF and preserve original bytes
+        run: |
+          python -m pip install -q pypdf==6.4.1
+          python - <<'PY'
+          import datetime,hashlib,io,json,pathlib,urllib.request,urllib.parse
+          from pypdf import PdfReader
+          jst=datetime.timezone(datetime.timedelta(hours=9))
+          root=pathlib.Path("data/raw/research/h03-16");root.mkdir(parents=True,exist_ok=True)
+          dest=root/"kyono_2026_bmjpaedsopen_original.pdf"
+          audit=pathlib.Path("data/audits/CHATGPT_H03_16_KYONO2026_OFFICIAL_PDF_ARCHIVE_QA_20261215.json")
+          audit.parent.mkdir(parents=True,exist_ok=True)
+          urls=[
+            "https://bmjpaedsopen.bmj.com/content/bmjpo/10/1/e003832.full.pdf",
+            "https://pmc-oa-opendata.s3.amazonaws.com/PMC12878251.1/PMC12878251.1.pdf",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC12878251/pdf/bmjpo-10-1.pdf"
+          ]
+          allowed={"bmjpaedsopen.bmj.com","pmc-oa-opendata.s3.amazonaws.com","pmc.ncbi.nlm.nih.gov"}
+          result={"item":"H03-16","recorded_at_jst":datetime.datetime.now(jst).isoformat(),"doi":"10.1136/bmjpo-2025-003832","source_urls_attempted":[],"status":"ACQUISITION_FAILED","source_sha256":None,"original_path":str(dest),"license":"CC BY-NC, original unmodified","scope":"Kobe city 18-month checkups, 2014-2020 births, 63,703 neurodevelopment assessments; descriptive citation only","qa_v2":{"S":"HOLD","C":"PARTIAL_ACQUISITION","I":"NOT_ASSESSED","A":"NOT_AUTHORIZED"}}
+          for url in urls:
+            try:
+              req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (research provenance integrity)","Accept":"application/pdf"})
+              with urllib.request.urlopen(req,timeout=25) as r:
+                final=r.geturl(); host=urllib.parse.urlparse(final).hostname
+                if urllib.parse.urlparse(final).scheme!="https" or host not in allowed:raise ValueError("unapproved redirect host "+str(host))
+                data=r.read(12000001)
+                if r.status!=200 or len(data)>12000000 or len(data)<120000 or not data.startswith(b"%PDF-") or b"%%EOF" not in data[-2048:]:raise ValueError("HTTP/PDF structure/size rejected")
+              doc=PdfReader(io.BytesIO(data),strict=True)
+              count=len(doc.pages)
+              if not 5<=count<=20:raise ValueError("unexpected page count "+str(count))
+              alltext="\n".join((p.extract_text() or "") for p in doc.pages)
+              for word in ["Kyono","neurodevelopment","meaningful words","COVID"]:
+                if word.lower() not in alltext.lower():raise ValueError("source identity missing "+word)
+              ratios=[
+                ("abnormal_pre",4220,41521,10.2,1),
+                ("abnormal_during",645,5039,12.8,1),
+                ("no_words_pre",1996,41521,4.8,1),
+                ("no_words_during",360,5039,7.1,1),
+                ("social_pre",260,41521,0.63,2),
+                ("social_during",29,5039,0.58,2),
+                ("independent_pre",233,41521,0.56,2),
+                ("independent_during",29,5039,0.58,2),
+                ("walk_during",31,5039,0.62,2),
+                ("walk_pre",453,41521,1.1,1)
+              ]
+              checked=[]
+              for label,n,d,p,digits in ratios:
+                calc=round(n/d*100,digits)
+                if abs(calc-p)>0.001:raise ValueError("printed denominator inconsistency "+label)
+                checked.append({"variable":label,"count":n,"denominator":d,"printed_percent":p,"recomputed":calc,"match":True})
+              sha=hashlib.sha256(data).hexdigest()
+              dest.write_bytes(data)
+              if dest.read_bytes()!=data or hashlib.sha256(dest.read_bytes()).hexdigest()!=sha:raise ValueError("local readback mismatch")
+              result.update(status="ORIGINAL_SAVED_AND_LOCAL_READBACK_PASS",source_url=url,final_url=final,source_bytes=len(data),source_sha256=sha,pages=count,all_original_bytes_readback=True,arithmetic_checks=checked,qa_v2={"S":"HOLD_PENDING_GITHUB_REMOTE_READBACK","C":"PARTIAL_ACQUISITION","I":"NOT_ASSESSED","A":"NOT_AUTHORIZED"})
+              result["source_urls_attempted"].append({"url":url,"status":"SOURCE_ACCEPTED"})
+              break
+            except Exception as e:
+              result["source_urls_attempted"].append({"url":url,"error":type(e).__name__+": "+str(e)[:200]})
+          if result["status"]!="ORIGINAL_SAVED_AND_LOCAL_READBACK_PASS" and dest.exists():dest.unlink()
+          audit.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({k:result.get(k) for k in ("status","source_url","source_bytes","source_sha256","pages","source_urls_attempted")},ensure_ascii=False))
+          PY
+      - name: Commit unmodified PDF or failure receipt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/raw/research/h03-16/ data/audits/CHATGPT_H03_16_KYONO2026_OFFICIAL_PDF_ARCHIVE_QA_20261215.json
+          git diff --cached --quiet && exit 0
+          git commit -m "archive(H03-16): official Kyono primary PDF and exact table ratio QA"
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142

@@ -1,0 +1,71 @@
+{
+  "recorded_at_jst": "2026-12-14T15:56:33+09:00",
+  "direction": "URL_DESC",
+  "excluded_parallel_item": "X01-19",
+  "queue_path": "data/audits/RESEARCH_HOLD89_URL_ACQUISITION_QUEUE_20261214.json",
+  "notes": "JPSRE get_service_capabilities reports original acquisition and durable storage AVAILABLE. Source URLs 7,8,9 and 20 returned HTTP_ERROR/404 with diagnostic finalUrl truncated to site root, although external source page confirms 201712.pdf exists. URL 4 rejected as OFFICIAL_HOST_NOT_APPROVED (www5.cao.go.jp). Existing GitHub originals reused for URLs 4 and 6. No new originals were saved.",
+  "events": [
+    {
+      "descending": 4,
+      "url": "https://www5.cao.go.jp/j-j/cr/cr22/pdf/chr22_4-1.pdf",
+      "itemIds": [
+        "P01-6",
+        "P01-7"
+      ],
+      "result": "REUSE_GITHUB_MANIFEST",
+      "sha256": "c7a28a964ca3285fae1451599443b5d7351611a4741cb23a700f7e43acdf0d66"
+    },
+    {
+      "descending": 6,
+      "url": "https://www.stat.go.jp/info/t-news/pdf/2504.pdf",
+      "itemIds": [
+        "X01-20"
+      ],
+      "result": "REUSE_GITHUB_MANIFEST",
+      "sha256": "444076090967c2289fa269564a2a961b8d3aa6c3374d59e4269705a5fb0ebfeb"
+    },
+    {
+      "descending": 7,
+      "url": "https://www.stat.go.jp/data/roudou/rireki/tsuki/pdf/201712.pdf",
+      "itemIds": [
+        "C02-15"
+      ],
+      "result": "JPSRE_HTTP_404_NO_SAVE",
+      "sourceBrowserCheck": "HTTP_200_PDF",
+      "comment": "JPSRE diagnostic finalUrl unexpectedly https://www.stat.go.jp/"
+    },
+    {
+      "descending": 8,
+      "url": "https://www.stat.go.jp/data/roudou/rireki/tsuki/pdf/201711.pdf",
+      "itemIds": [
+        "C02-15"
+      ],
+      "result": "JPSRE_HTTP_404_NO_SAVE"
+    },
+    {
+      "descending": 9,
+      "url": "https://www.stat.go.jp/data/roudou/rireki/tsuki/pdf/201710.pdf",
+      "itemIds": [
+        "C02-15"
+      ],
+      "result": "JPSRE_HTTP_404_NO_SAVE"
+    },
+    {
+      "descending": 20,
+      "url": "https://www.stat.go.jp/data/roudou/pdf/setsuzoku2022.pdf",
+      "itemIds": [
+        "C02-15"
+      ],
+      "result": "JPSRE_HTTP_404_NO_SAVE"
+    },
+    {
+      "descending": 4,
+      "url": "https://www5.cao.go.jp/j-j/cr/cr22/pdf/chr22_4-1.pdf",
+      "itemIds": [
+        "P01-6",
+        "P01-7"
+      ],
+      "result": "JPSRE_HOST_NOT_APPROVED_NO_SAVE"
+    }
+  ]
+}

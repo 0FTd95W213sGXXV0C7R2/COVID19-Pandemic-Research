@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {validate} from './validate_jpsre_connector_pages.mjs';
+const read=p=>readFileSync(new URL('../../data/audits/JPSRE_T01_NO_COST_20261209/'+p,import.meta.url),'utf8');
+const plan=JSON.parse(read('plan.json'));
+const pages=[1,3,5,7].map(i=>read('page-'+String(i).padStart(6,'0')+'.json'));
+const mutate=(i,fn)=>pages.map((p,j)=>{if(i!==j)return p;const x=JSON.parse(p);fn(x,x.data.GET_STATS_DATA.STATISTICAL_DATA);return JSON.stringify(x);});
+test('first page is resumable at 3',()=>assert.equal(validate(plan,pages.slice(0,1)).nextPosition,3));
+test('all 8 exact coordinates are independently derived from 4 pages',()=>{const s=validate(plan,pages);assert.equal(s.verifiedRows,8);assert.equal(s.state,'COMPLETE');assert.equal(s.nextPosition,null);assert.equal(s.originalBytesArchived,false);});
+test('last page alone does not prove completion',()=>assert.throws(()=>validate(plan,pages.slice(3))));
+test('skipped and repeated pages fail',()=>{assert.throws(()=>validate(plan,[pages[0],pages[2]]));assert.throws(()=>validate(plan,[pages[0],pages[0]]));});
+test('duplicate coordinates and changed exact scope fail',()=>{assert.throws(()=>validate(plan,mutate(3,(_,d)=>d.DATA_INF.VALUE[1]['@time']=d.DATA_INF.VALUE[0]['@time'])));assert.throws(()=>validate(plan,mutate(3,(_,d)=>d.DATA_INF.VALUE[1]['@area']='01000')));});
+test('changing source total, table revision or continuation fails',()=>{assert.throws(()=>validate(plan,mutate(2,(x,d)=>{d.RESULT_INF.TOTAL_NUMBER=9;x.provenance.pagination.TOTAL_NUMBER=9;})));assert.throws(()=>validate(plan,mutate(1,(_,d)=>d.TABLE_INF.UPDATED_DATE='wrong')));assert.throws(()=>validate(plan,mutate(0,(x,d)=>{d.RESULT_INF.NEXT_KEY=4;x.provenance.pagination.NEXT_KEY=4;})));});
+test('tampering final length and expected population fails',()=>{assert.throws(()=>validate(plan,mutate(3,(_,d)=>d.DATA_INF.VALUE.pop())));const extra={...plan,exactCoordinates:[...plan.exactCoordinates,{"@area":"00000","@cat01":"100","@time":"9999000000"}]};assert.throws(()=>validate(extra,pages));});

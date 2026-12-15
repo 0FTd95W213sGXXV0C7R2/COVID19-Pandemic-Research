@@ -1,0 +1,44 @@
+name: R355 evidence-linked adoption gate
+on:
+  push:
+    paths:
+      - 'scripts/source_first_adoption_gate_r355.py'
+      - 'data/requests/r355_trigger.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r355-adoption-gate
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+      - name: Run evidence-bound adoption assessment
+        run: python scripts/source_first_adoption_gate_r355.py
+      - name: Verify no adoption and preserve result
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('data/audits/source_first/adoption_gate_r355.json')
+          j=json.loads(p.read_text())
+          assert len(j['items'])==109
+          assert sum(j['counts'].values())==109
+          assert j['counts']['ELIGIBLE_FOR_ADOPTION']==0
+          assert all(not x['analysis_permission'] for x in j['items'])
+          assert j['formal_adoption_mutated'] is False
+          print(j['counts'])
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/audits/source_first/adoption_gate_r355.json
+          git commit -m 'R355 persist evidence linked adoption assessment'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
+          git fetch origin research/acquisition-qa-r142
+          git show origin/research/acquisition-qa-r142:data/audits/source_first/adoption_gate_r355.json | cmp - data/audits/source_first/adoption_gate_r355.json

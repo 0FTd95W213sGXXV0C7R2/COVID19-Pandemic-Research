@@ -1,0 +1,32 @@
+{
+  "task_id": "A01-1-review",
+  "handler": "manual",
+  "route": "manual",
+  "reason": "項目全体の証拠確認を自動化していない",
+  "next_action": "既存消防庁XLSXと週次PDFの版・期間を照合し、未対応週と様式変更前後の必須欄を特定する。",
+  "dependencies": [],
+  "expected_scope": "先頭2020-03-30、最後に確認した非コロナ疑い系列2024-03-31（全指標の最終観測日未確定）",
+  "expected_keys": null,
+  "input_parameters": {
+    "pending_conditions": [
+      {
+        "id": 1,
+        "reason": "未確定列: 統合対象ID、統合対象範囲"
+      },
+      {
+        "id": 2,
+        "reason": "消防庁保存XLSXとPDF前年同期の座標照合2,652値を再利用。全期間・様式差の確認が残る。"
+      },
+      {
+        "id": 3,
+        "reason": "消防庁保存XLSXとPDF前年同期の座標照合2,652値を再利用。全期間・様式差の確認が残る。"
+      }
+    ]
+  },
+  "last_error": null,
+  "retry_count": 0,
+  "output_paths": [],
+  "checkpoint": "waiting_for_review",
+  "verification_state": "MANUAL_REQUIRED",
+  "checked_at_jst": "2026-12-13T10:05:52.223709+09:00"
+}
