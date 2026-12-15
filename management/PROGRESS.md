@@ -3012,3 +3012,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T14:43:29.851+09:00／P03-6 Hayashi原著のUndermind全文検証
 - [新規監査](../data/audits/P03-6_HAYASHI_FULLTEXT_FORMAL_SOURCE_REVIEW_20261215.json)：全文Methods §2.3/2.4、Table1、Fig2/3を確認。予測ピーク入院2088/2650/4272、遅延1/3/7日、入院仮定のFig2図注と本文/補足表の不一致を記録。原本2件SHA、2592組数値一致は既存GitHub証拠を再利用。原本取得HTTPの正確なJSTは未確認（GitHub初回コミットは13:02:26 JST）。Sugishita全文はUndermindでも取得不可。限定原本忠実度PASS、正式P03-6 S-HOLD、新規昇格0。I/A移行なし。Undermind記録：https://app.undermind.ai/projects/8c0e3d60-1a7d-4dae-a7cf-0bf1c6599e47?path=/P03-6_Hayashi2020_fulltext_source_QA_20261215.md
+
+
+### 2026-12-15T14:44:46.406+09:00／109項目を網羅する政策・便益・損失対応マトリクスを作成
+- ユーザーの研究目的（政策→便益と政策→損失）に合わせ、[109項目政策・便益・損失対応マトリクス](POLICY_BENEFIT_HARM_MATRIX_20261215.md)、[機械可読109行・341候補リンク](../data/metadata/POLICY_BENEFIT_HARM_109_MATRIX_20261215.json) をGitHubへ保存・全文読み戻し一致。
+- 正式台帳・SAPの109固有IDと完全一致（欠落0）、政策系統11、候補接続341（すべて未検証の仮説であり、推定済み政策効果0）。元台帳のS=PASS104/HOLD5、C=COMPLETE19/LIMITED5/PARTIAL79/HOLD_UNVERIFIED6を固定根拠として付与。正式QA変更0、分析未実行、原本再取得0、Codex起動0。
+- 項目ごとに研究上の役割、便益/損失/交絡/説明変数/一次研究推定値等の区分、政策候補、異なる説明要因、出典の粒度、S/C/I、SAP方法、個別の制約を記録。該当政策を因果的に関連したと認定したものではない。
+- 次工程：各政策×アウトカムの一次仮説で曝露・観測指標・比較地域・期間・交絡・I-QA・識別仮定を特定し、実データで個別分析計画を精査する。109項目全件維持。
