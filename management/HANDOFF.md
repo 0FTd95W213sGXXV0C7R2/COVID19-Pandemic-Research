@@ -4239,3 +4239,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 出版社公式Abstract・Resultsと原著PDFの固定6座標を照合：モデル上の2019年相当夜間移動・PHSMなし反実仮想死亡の点推定、大阪第1/2/3波 71,525/13,589/18,814、東京57,018/4,361/17,100。**実測死亡・政策による救命人数と解釈しない**。個別政策に分解不可、Table1の観測値全数と詳細CIは今回未監査でS-PASS範囲外。2019夜間人口、世代時間3.5日、観測cCFR固定、波間免疫なし、報告率25%等の前提に依存。
 - [正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) commit `beaac15ae0181e7d0230b22ca51dc9b2831376f8`、保存後全文読み戻し一致。P03-5をモデル6公表点推定限定S=PASSへ昇格、**S-PASS102→103／HOLD7→6**、C=PARTIAL_ACQUISITION／I=NOT_ASSESSED／A=NOT_AUTHORIZED、旧七条件20 PASS／89 HOLDを保存。新規分析0。
 - JPSRE v20はCambridgeホストで `OFFICIAL_HOST_NOT_APPROVED`（通信0B）、無断解除せずGitHub Actions正規経路取得。JPSRE PDF parser=DISABLEDのため保存原本独立確認はGitHub経由で実施。
+
+
+### 2026-12-15 11:16 JST／S-PASS103項目の研究上のリスク監査開始
+- [監査原本](../data/audits/CHATGPT_S_PASS_FINAL_RESEARCH_RISK_REVIEW_20261215.json) commit `6582f84e92c16f8e99846af89682d20bd6d28df8`、読戻し・12対象ID/9リスク群・103/6再集計一致。PROGRESS反映 commit `85cfa06699daf7262136c4893565bbcbb17b3e16`。使用規程は[QA四段階](QA_STANDARD_20261214.md)。
+- 主要研究リスク：P03-5反実仮想モデル点推定の過剰因果解釈、P03-3/4の調整ORと症例条件付け、H02-3原著図注83/80および872/928分母齟齬、C01-7公刊版・working版差と学年記述、H03-16社会性指標の非有意、A04-1/3未報告3,165施設行、C05-8公表除外県、X01-19 GDP年度・暦年・版およびWLD CPI中央値、P02-1/P03-9の行動指標・解除後18日の誤解。すべて研究利用上の独立した注意点として記録、S判定変更せず。
+- 現行S=PASS103/HOLD6、C=COMPLETE19/LIMITED5/PARTIAL74/HOLD_UNVERIFIED5（S-PASS内）、I=NOT_ASSESSED99/HOLD_FOR_NAMED_USE3/PASS_BOUNDED_NAMED_USE1、A=NOT_AUTHORIZED103。旧七条件20 PASS/89 HOLD、分析は未許可。既存証拠レビューのみで新規原本再取得・独立原値検算なし。残り91 S-PASS項目の研究リスク個別照合、本文使用前の各用途I検証を継続。
