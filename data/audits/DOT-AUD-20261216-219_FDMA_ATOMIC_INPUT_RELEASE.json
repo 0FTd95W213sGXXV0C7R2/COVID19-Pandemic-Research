@@ -1,0 +1,45 @@
+{
+  "id": "DOT-AUD-20261216-219",
+  "at_jst": "2026-12-16T02:01:36.912+09:00",
+  "state": "READY_FOR_VALIDATION",
+  "atomic_release": {
+    "c": "a712f651e7a0792e7a705d3f94817de3b4259f87",
+    "tree": "adcab9055a53068b102f9d0f67a81923a6b45510",
+    "base": "1dc09bcf0d818c9f09dc06e256e3589e41c69664",
+    "changed": {
+      "data/analysis_confirmed/d_group_fdma_policy_weekly_20261216.csv": "f06353e0776f9a12298548f39cab0f684192c073",
+      "data/analysis_confirmed/d_group_fdma_policy_weekly_qa_20261216.json": "dfd302ddceba113cc3e9309891c5a90714743225",
+      "scripts/methodology_v12_fdma_descriptive.py": "0aeb3877e55c89b811b837a34e503fdec0390546",
+      "data/analysis_confirmed/README.md": "48ee7ff736bfedf93c4d9617938fb0de98aadfa6"
+    }
+  },
+  "prior_corrected_input_audit": "864e4fac46fa89305b4d9cf43e34a636f0841276",
+  "comparison": {
+    "source_rows": 5408,
+    "committed_files": 4,
+    "byte_equal_readbacks": 4,
+    "native_source_cells_verified_in_prior_audit": 10816,
+    "new_official_retrievals": 0,
+    "new_source_cells_checked": 0
+  },
+  "local_regressions": {
+    "checks": [
+      "Corrected full panel: counts and no formal adoption",
+      "March 7: blank, 51 valid fire departments, no comparison",
+      "March 14: 52 valid departments, 3,764, descriptive-only",
+      "Both candidate sample sizes and inference blocked",
+      "Reject old CSV with new QA",
+      "Reject wrong March 14 sum"
+    ],
+    "passed": 6,
+    "output": [
+      "{\"recorded_at_jst\": \"2026-12-16T02:01:03.287561+09:00\", \"observed_rows\": 5408, \"fire_departments\": 52, \"candidate_ids\": [\"74\", \"142\"], \"missing_total_cases\": 1, \"policy_group_summary_rows\": 5, \"weekly_summary_rows\": 131, \"headquarters_summary_rows\": 104, \"formal_adoption\": \"NONE\"}",
+      "CORRECTED_PANEL_PASS_4_CHECKS 43ae0adbfa897db7dfc38952d0e14d3fdb5d3f032af1b9811d316fbf2d8cd064 b6688dacf5bceaca314dc5ebb66f18a8579503c3ed53189e5f27804e332b47b2",
+      "STALE_CSV_REJECTED",
+      "INCORRECT_WEEK_SUM_REJECTED"
+    ]
+  },
+  "publication": "CSV, QA, parser and README advanced in one non-force commit with expected old branch SHA; all four exact contents independently read back. Workflow definition unchanged. No Actions dispatch and no new analysis artifact published.",
+  "known_limit": "Prior descriptive outputs still represent earlier source hash, keep separate. Geography at prefecture level only, no local causal inference, no adoption change. Research side confirmation pending.",
+  "next": "On a normally authorized run, verify new SHA in produced summary, March 7 incomplete and March 14 complete, and no stale outputs. If release conflicts, don't force or spend additional quota."
+}
