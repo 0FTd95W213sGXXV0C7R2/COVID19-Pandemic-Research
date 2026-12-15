@@ -1,0 +1,110 @@
+{
+  "audit_id": "CHATGPT_H01_3_PREFECTURE_MONTH_COVID_DEATHS_API_CANDIDATE_QA_20261215",
+  "recorded_at_jst": "2026-12-15T23:58:30+09:00",
+  "source": {
+    "agency": "厚生労働省",
+    "table_id": "0003412007",
+    "title": "感染症による死亡数，死因（感染症分類）・都道府県（特別区－指定都市再掲）・死亡月別",
+    "official_url": "https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003412007",
+    "unit": "人",
+    "time_basis": "死亡月",
+    "area_scope": "47都道府県（特別区・指定都市再掲、外国、不詳を除外）",
+    "table_note": "感染症の分類名は感染症法上の疾病名に基づき、ICD分類名とは必ずしも一致しない。"
+  },
+  "category_by_year": [
+    {
+      "year": "2020",
+      "category_code": "In60300009990000",
+      "category_label": "In603_(2020年以前)新型コロナウイルス感染症",
+      "api_response_sha256": "f9ff48efd6de341a91f1e4d8585444be870ec1f33830388b6da38bffb2e87044",
+      "retrieved_at_jst": "2026-12-15T23:59:56.945+09:00",
+      "reported_total_rows": 923,
+      "returned_rows": 923,
+      "page_complete": true
+    },
+    {
+      "year": "2021",
+      "category_code": "In60300009992021",
+      "category_label": "In603_(2022年以前)新型コロナウイルス感染症",
+      "api_response_sha256": "84452ff1fbf0867a94150d9eef17e08c8d227bff20630c63eb681c5a185ca7c5",
+      "retrieved_at_jst": "2026-12-16T00:00:04.377+09:00",
+      "reported_total_rows": 923,
+      "returned_rows": 923,
+      "page_complete": true
+    },
+    {
+      "year": "2022",
+      "category_code": "In60300009992021",
+      "category_label": "In603_(2022年以前)新型コロナウイルス感染症",
+      "api_response_sha256": "4dc1824ea3466edb930e5bc522a3f130b1a8d18713c0f30788a94eb6c09bed37",
+      "retrieved_at_jst": "2026-12-16T00:00:07.726+09:00",
+      "reported_total_rows": 923,
+      "returned_rows": 923,
+      "page_complete": true
+    }
+  ],
+  "extraction": {
+    "period": "2020-01 to 2022-12",
+    "expected_rows": 1692,
+    "actual_rows": 1692,
+    "unique_year_month_prefecture_keys": 1692,
+    "expected_prefectures": 47,
+    "expected_months_per_prefecture_year": 12,
+    "missing_or_duplicate_keys": 0
+  },
+  "annual_reconciliation": [
+    {
+      "year": "2020",
+      "api_rows": 923,
+      "prefecture_month_rows": 564,
+      "unique_prefectures": 47,
+      "non_numeric_month_markers": 315,
+      "national_annual_total": 3466,
+      "prefecture_annual_sum": 3465,
+      "foreign_annual": 0,
+      "unknown_annual": 1,
+      "annual_reconciliation": true,
+      "prefecture_month_vs_annual_mismatches": []
+    },
+    {
+      "year": "2021",
+      "api_rows": 923,
+      "prefecture_month_rows": 564,
+      "unique_prefectures": 47,
+      "non_numeric_month_markers": 76,
+      "national_annual_total": 16766,
+      "prefecture_annual_sum": 16744,
+      "foreign_annual": 2,
+      "unknown_annual": 20,
+      "annual_reconciliation": true,
+      "prefecture_month_vs_annual_mismatches": []
+    },
+    {
+      "year": "2022",
+      "api_rows": 923,
+      "prefecture_month_rows": 564,
+      "unique_prefectures": 47,
+      "non_numeric_month_markers": 9,
+      "national_annual_total": 47638,
+      "prefecture_annual_sum": 47608,
+      "foreign_annual": 2,
+      "unknown_annual": 28,
+      "annual_reconciliation": true,
+      "prefecture_month_vs_annual_mismatches": []
+    }
+  ],
+  "markers": {
+    "literal": "-",
+    "meaning": "計数のない場合",
+    "handling": "Original marker retained; numeric analysis field coded as zero and value_status=no_count_marker. No interpolation."
+  },
+  "quality_state": "HOLD",
+  "limitations": [
+    "Live JPSRE getStatsData API pages are complete (923/923 rows for each year), but durable statistical-collection jobs failed at save stage. Official original HTTP bytes and archived-page readback are therefore not verified.",
+    "Year-specific legal infectious-disease classification codes differ between 2020 and 2021-2022; preserve codes and labels. Do not equate this classification with ICD underlying-cause classification without an explicit validated crosswalk.",
+    "The table includes city-level re-tabulations in addition to prefectures. This candidate selects only the 47 prefectural area codes to avoid double counting.",
+    "This candidate covers 2020-2022 only; it does not include 2023-2024.",
+    "This is a candidate for analysis, not a formal source PASS or analysis authorization."
+  ],
+  "decision": "Candidate dataset saved for subsequent original-byte acquisition, readback, formal QA, and integration review. Do not use as an approved outcome until those gates pass."
+}
