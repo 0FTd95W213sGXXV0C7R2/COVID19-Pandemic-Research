@@ -4296,3 +4296,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 ### 2026-12-15T11:45:56.828+09:00／H01-3原著全文照合・2論文6期間（ChatGPT/Undermind）
 - 起点：2026-12-15正式109項目S=PASS103/HOLD6。GitHub[監査記録](../data/audits/CHATGPT_H01_3_UNDERMIND_FULLTEXT_TABLE1_CHECK_20261215.json)と[Undermind全文記録](https://app.undermind.ai/projects/8c0e3d60-1a7d-4dae-a7cf-0bf1c6599e47?path=/H01-mortality/H01_2026-12-15_Dev25_Ono21_fulltext_Table1_QA.md)を保存・読戻し。Devanathan Table 1の5行、Onozuka Table 1の1行を既存6行CSVと照合、点推計・95% eCI・対象期間6/6一致。不一致0。観測死亡5,927,372はDevanathan全期間、1,190,409はOnozuka 2020-02-13以降。両研究の起点と死亡データ版を混合しない。
 - PDF所在はUndermindで確認したがバイト取得・SHA256・永続保存・読み戻し未実施。JPSREは学術ホスト未対応、修復Genspark担当につき再取得・復旧0。本2本の論文自体は原本バイト検証HOLD。一方、同時進行で確認したFarrington公表ダッシュボード3原本の[限定S-PASS](../data/audits/CHATGPT_H01_3_EXDEATHS_FARRINGTON_3_ORIGINALS_BOUNDED_S_PASS_20261215.json)により、H01-3**項目S=PASS**、正式総数104/109（残5）。I=NOT_ASSESSED、A=NOT_AUTHORIZED維持。次回の直接不足条件は正規バイト保存と独立読み戻し照合。新規S-PASS0。Codex利用0。
+
+### 2026-12-15T11:47:50.391+09:00／C04-9 同一公表版の年次・月次整合4/4・2014改訂差完全再現
+- [原値52セルの新規監査](../data/audits/CHATGPT_C04_9_SAME_PDF_VINTAGE_2013_2015_RECONCILIATION_20261215.json) commit f299d5c012b94b7776e047030377eeb0e96b2edd、GitHub読み戻しPASS。総務省2014-12結果速報p15 (2015-02-27)と2015-12結果速報p15 (2016-02-29)の「76飲食店」年次及び各12月次値4組について、公表年次と表示月次平均の差−0.1667/−0.25/−0.25/+0.1667百万円、4/4丸め範囲内。2014速報から確定への年次改訂−1089百万円は10月−9950・11月−6248・12月＋3130百万円の改訂を合算して12で割ると完全一致。詳細と公表時点の区別は新監査JSON参照。
+- JPSRE v20で2015年公表データカタログ47/47件を全ページ確認。関連XLS 2原本HTTP200/候補バイト受信後ORIGINAL_STORAGEでARCHIVE_EGRESS_DENIED・originalSaved=null。再DLなし、復旧IDは新監査JSONと[技術Issue #66](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/66#issuecomment-7721554672)に記録。所有者保存原本検証はHOLD、当時版PDFの当該ページの目視照合とは区別。
+- **次作業**：2017/19/21/23/25年のリンク調整のうち原典版切替の候補を1つ選び、同一日付の月次/年次/リンク係数・2026登録版を突合し後年不整合の発生時点を検証する。闇雲な過去原本の再取得や分析はしない。C04-9 S=PASSは現行改訂165月次の限定値、C=PARTIAL、I=NOT_ASSESSED、A=NOT_AUTHORIZED。正式109件のS=PASS103/HOLD6は不変。Codex使用なし。
+
