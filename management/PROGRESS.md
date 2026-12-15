@@ -2806,3 +2806,8 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - [正式109台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)でH01-3の**S=PASS（当該公開版の全死因・Farrington週次モデル公表座標限定）**を認定。**S-PASS103→104、S-HOLD6→5**。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。旧七条件20 PASS／89 HOLD維持。[正式昇格コミット](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/commit/c056cc65d7c4691086db80a0da977859ae121fc0)。
 - **厳守する範囲差**：研究班のFarrington期待死亡・予測上下限は実測死亡でも政策因果効果でもない。2022年の研究班集計方法変更前版、2024年人口動態統計確定死亡の行政統計との人口・改訂差、Onozuka・Devanathanの別の推定モデル、死因別・属性別・研究内結合の適合は**未認定**。実際に超過死亡人数を算出するモデル分析や他モデルとの接合は行っていない。元CSV公開と第三者への再配布可能条件は別事項として扱う。
 - 今回JMIR遠隔診療研究の出版社原本取得検証はHTTP202で本文未取得。[実行記録](../data/audits/CHATGPT_B03_9_JMIR_PUBLISHER_ARCHIVE_20261215.json)を保存、B03-9 S-HOLD据置。JPSRE v20の公式ホスト制限・PDFパーサ制約を変えず、通常GitHub Actionsで公刊の別研究班のオリジナルCSVだけを取得。Codex利用0。残HOLDはP03-6、A05-13、B03-9、C03-13、X01-5。次は原本収集困難な一般医療アクセスの分子分母と政策別医療逼迫軽減を原著レベルで照合。
+
+
+### 2026-12-15T11:45:56.828+09:00／H01-3 原著2件の全文表による6行独立数値照合
+- [監査JSON](../data/audits/CHATGPT_H01_3_UNDERMIND_FULLTEXT_TABLE1_CHECK_20261215.json)・[Undermind全文監査記録](https://app.undermind.ai/projects/8c0e3d60-1a7d-4dae-a7cf-0bf1c6599e47?path=/H01-mortality/H01_2026-12-15_Dev25_Ono21_fulltext_Table1_QA.md)：Devanathan 2025（doi:10.1136/bmjph-2024-002357）PDF p.4 Table 1の2020～23年と累積の点推計・95% eCIを、Onozuka 2022（doi:10.1093/ije/dyab216）PDF p.4 Table 1の観測死亡1,190,409・超過死亡-20,982（95% eCI -38,367～-5,472）を原著全文で直接再照合。既存6行CSVの値・分析期間は6/6一致、年別点推計の和219,516も一致。Onozukaの累積は2020-02-13開始でFigure 1の2020-01-14時系列とは期間が異なる。2020年死亡データは早期公表版。
+- UndermindでPDF本文の表位置確認、両PDF利用可能を確認。一方、原本バイト取得・SHA-256・独立読み戻し・永続保存は未実施。出版社PDFへの取得環境DNS失敗。JPSRE取得先28機関に学術出版社なし（再取得・復旧0）。**H01-3 S-HOLD維持**。正式109件S-PASS103/S-HOLD6、旧QA不変、分析未実施。次回：許可済み経路で原本バイトを保存・ハッシュ・読み戻し独立照合してから限定S再審査。
