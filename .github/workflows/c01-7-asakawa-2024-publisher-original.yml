@@ -1,0 +1,71 @@
+name: C01-7 Asakawa 2024 publisher learning-loss original
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - '.github/workflows/c01-7-asakawa-2024-publisher-original.yml'
+permissions:
+  contents: write
+concurrency:
+  group: c01-7-asakawa-2024
+  cancel-in-progress: false
+jobs:
+  original:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - name: Archive Springer version-of-record PDF and fixed original coefficients
+        run: |
+          python -m pip install -q pypdf==6.4.1
+          python - <<'PY'
+          import datetime,hashlib,io,json,pathlib,urllib.request,urllib.parse
+          from pypdf import PdfReader
+          jst=datetime.timezone(datetime.timedelta(hours=9));now=lambda:datetime.datetime.now(jst).isoformat()
+          src='https://link.springer.com/content/pdf/10.1007/s11150-024-09715-8.pdf'
+          root=pathlib.Path('data/raw/research/c01-7');root.mkdir(parents=True,exist_ok=True)
+          aud=pathlib.Path('data/audits');aud.mkdir(parents=True,exist_ok=True)
+          dest=root/'asakawa_ohtake_sano_2024_amagasaki_publisher_vor.pdf'
+          receipt=aud/'CODEX_C01_7_ASAKAWA2024_SPRINGER_VOR_ORIGINAL_QA_20261215.json'
+          result={'item':'C01-7','at_jst':now(),'source':src,'doi':'10.1007/s11150-024-09715-8','version':'version of record first online 2024-06-19, issue 2025','license':'Creative Commons Attribution 4.0 International, unmodified source with attribution','status':'HOLD','scope':'Amagasaki local DID math and Japanese test effects, not school closure-only causality','qa':{'S':'HOLD','C':'PARTIAL_ACQUISITION','I':'NOT_ASSESSED','A':'NOT_AUTHORIZED'}}
+          try:
+            req=urllib.request.Request(src,headers={'User-Agent':'COVID19-Pandemic-Research/1.0 exact-source-QA','Accept':'application/pdf'})
+            with urllib.request.urlopen(req,timeout=40) as resp:
+              url=urllib.parse.urlparse(resp.geturl())
+              if url.scheme!='https' or url.hostname not in ('link.springer.com','static-content.springer.com','media.springernature.com'): raise ValueError('unapproved publisher redirect '+str(url.hostname))
+              data=resp.read(16000001)
+              result.update(http_status=resp.status,final_url=resp.geturl(),content_type=resp.headers.get('content-type'))
+              if resp.status!=200 or len(data)<150000 or len(data)>16000000:raise ValueError('size or status rejected')
+              if not data.startswith(b'%PDF-') or b'%%EOF' not in data[-2048:]:raise ValueError('PDF magic or EOF rejected')
+            pdf=PdfReader(io.BytesIO(data),strict=False)
+            pages=len(pdf.pages)
+            if pages<30 or pages>45:raise ValueError('unexpected publisher page count '+str(pages))
+            excerpt=' '.join((pdf.pages[i].extract_text() or '') for i in [0,1,2,3])
+            checks={'doi':'10.1007/s11150-024-09715-8' in excerpt,'asakawa':'Asakawa' in excerpt,'amagasaki':'Amagasaki' in excerpt,'main_math_7_month':'0.133' in excerpt,'main_math_19_month':'0.249' in excerpt,'main_japanese_19_month':'0.113' in excerpt,'two_windows':'7 and 19' in excerpt}
+            if not all(checks.values()):raise ValueError('publisher original not matching fixed published abstract '+str(checks))
+            digest=hashlib.sha256(data).hexdigest()
+            dest.write_bytes(data)
+            back=dest.read_bytes()
+            if back!=data or hashlib.sha256(back).hexdigest()!=digest:raise ValueError('disk readback changed')
+            result.update(status='VOR_ORIGINAL_SAVED_LOCAL_SHA_PASS',source_bytes=len(data),pages=pages,source_sha256=digest,readback_sha256=hashlib.sha256(back).hexdigest(),source_path=str(dest),exact_abstract_checks=checks,source_qa='HOLD_PENDING_INDEPENDENT_GITHUB_FULL_BYTE_READBACK',numeric_coordinates={'math_7mo_SD':-0.133,'math_19mo_SD':-0.249,'japanese_19mo_SD':-0.113},caveat='Published abstract differs from earlier working-paper conclusion estimates. Do not infer effect of closure alone or national scores.')
+          except Exception as e:
+            if dest.exists():dest.unlink()
+            result.update(status='SOURCE_ACQUISITION_OR_QA_FAILED',error=f'{type(e).__name__}: {e}')
+          result['at_jst']=now()
+          receipt.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps({'status':result['status'],'bytes':result.get('source_bytes'),'pages':result.get('pages'),'sha':result.get('source_sha256'),'error':result.get('error'),'recorded_jst':result['at_jst']},ensure_ascii=False))
+          PY
+      - name: Save source or failure evidence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/raw/research/c01-7/asakawa_ohtake_sano_2024_amagasaki_publisher_vor.pdf data/audits/CODEX_C01_7_ASAKAWA2024_SPRINGER_VOR_ORIGINAL_QA_20261215.json || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "archive(C01-7): exact Springer published Amagasaki learning-loss source"
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
