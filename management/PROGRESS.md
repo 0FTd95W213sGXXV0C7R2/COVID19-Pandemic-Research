@@ -2444,3 +2444,11 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - `05.pdf`（Ⅴ 比率の解説）1,570,689BはHTTP200後、`RECOVERY_STATE_WRITE_FAILED / RECOVERY_PREPARATION_FAILED`。復旧ID `54c2250a3da2ee10502fc03333d287362157c2989a845823babf4fc55d85dda1`、無再取得修復1回で`ORIGINAL_MISSING`、保存0・S-HOLD。既存[JPSRE本体#63](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63#issuecomment-7718815871)へ新再現と対照成功例を記録。
 - [全原本SHA/来歴/保存・修復経緯監査](../data/audits/CHATGPT_H01_2_2020_SPLIT_REPORT_OWNER_ORIGINAL_ARCHIVE_QA_20261215.json)をGitHub作成・読戻しPASS。公式の編集内容3頁・調査対象6頁・観察対象74頁のウェブPDF画面を直接確認。**Sとして方法論原本3ファイル限定の保存QAを通過**したが、H01-2統計表全体のS加点はせず、従前I=`PASS_FOR_NAMED_USE`（2020年・In603・47県・日本人人口10万人対の定義適合のみ）、C=`PARTIAL_ACQUISITION`、A=`NOT_AUTHORIZED`、109項目S-PASS92/HOLD17を維持。死亡650/650と人口47/47は再取得・再監査せず。死亡率計算0・研究分析0・実装/配備0。
 - 再開点：`05.pdf`の本番復旧/保存をCodex側が完了した後に同一SHAで原本・来歴読戻しを確認。必要なら章別PDF4件を別版として管理（全体版バイトSHAと混同しない）。率の実生成時は県・期間・分母単位・住所不詳1件を保持し結果を別I監査。#63の隔離回帰・保護Preview受入後以外の再取得や配備はしない。
+
+
+### 2026-12-15 09:32:52 JST／X01-5：2014年地域物価指数XLS 48地域×2列の原値検証確定
+- JPSRE v20の2014年小売物価統計調査（構造編）公式XLS原本 `a0010.xls`（2015-06-30公表、72,704B、SHA-256 `38833387bed96a942d8a35264b43c2b95ad2d26f5fb8fc9b4989788550372dbe`）を前回GitHubに保存し、base64全量読み戻し一致確認済み。原本パス：[2014年物価原本](../data/raw/research/x01_5_2014_price_parity/estat_2014_retail_price_structural_regional_index_a0010.xls)、取得JSTは2026-12-15T09:21:05.350+09:00。
+- [物価指数48件](../data/provisional/X01_5_2014_PRICE_INDEX_48_OFFICIAL_XLS_COORDINATES_20261215.json)の**全国+47都道府県の地域コード・地域名48/48、2指数の値96/96**を原本ワークシートA0010の該当座標（全国20行、47都道府県33～79行、コードH列・地域名J列・指数N/O列）と照合。**数値/コード/地域名不一致0件**。既存[2014年世帯所得48件](../data/provisional/X01_5_2014_TWO_PLUS_HOUSEHOLD_ANNUAL_INCOME_48_ESTATS_API_20261215.json)と地域キー48/48一致、重複/欠落0。所得原値は再取得なし。
+- 「持家の帰属家賃を除く総合」と「家賃を除く総合」は48地域中46地域で数値が異なる。原著で採用した列は未確定、所得系列は二人以上の世帯に限られ、原著の**地域物価差調整済み平均世帯所得**と直接同一視しない。派生した調整済み所得・五分位は計算していない。
+- [監査JSON](../data/audits/CHATGPT_X01_5_2014_PRICE_PARITY_XLS_48_ORIGINAL_CELL_AND_INCOME_KEY_RECONCILIATION_20261215.json) commit `23e1219fdbd25170922d2d6d9eb6af568490792a` 保存・全文読戻し一致。新規原本取得0、コード修正0。**X01-5 S-HOLD、全109件S-PASS92/S-HOLD17（新規昇格0）**、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。
+- 次は[原著](https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2781935)の補足資料で世帯範囲・物価指数の列・所得年・地域物価差調整式・所得五分位の境界を直接確定する。現在のキー一致をモデル再現性の証明とはせず、原本の重複取得をしない。
