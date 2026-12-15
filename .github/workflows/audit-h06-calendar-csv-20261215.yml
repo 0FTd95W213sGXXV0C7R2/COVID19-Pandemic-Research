@@ -1,0 +1,21 @@
+name: Audit H06 CSV calendar
+on:
+  push:
+    paths: ['.github/workflows/audit-h06-calendar-csv-20261215.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python scripts/audit_h06_calendar_csv_20261215.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/analysis_items/H06_calendar_csv_direct_audit_20261215.json
+          git commit -m "Record H06 direct CSV calendar audit"
+          git pull --rebase origin main
+          git push origin HEAD:main
