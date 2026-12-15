@@ -4496,3 +4496,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 ### 2026-12-15 14:31 JST／JPSRE #66：転送予約枠の消費集中を確認
 - [読取専用集計](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/4a54fef91d2a0f9e42af6bec90ce285ddc0d595a/data/audits/DOT-JPSRE-66_EGRESS_CONCENTRATION_AND_ATTRIBUTION_20261215.json)：12/6 16時・17時台（JST）だけで約20.60億B、32日窓の予約量の51.50%。1 MB以上の553予約が77.24%を占める一方、1 KiB以下の1,913予約は0.034%。残り65 Bは前回と同じ。
 - 台帳は時刻・サイズのみで、用途・所有者・GET結果からの原因特定は不可。回復前の再試行なし。将来の検証は大きい読戻しを優先し、予約と実転送を区別する。独立SHA・アクセス保護・研究HOLDは維持。
+
+
+### 2026-12-15T14:34:53.392+09:00／P03-6 登録済みSugishita原著抄録照合
+- [監査](../data/audits/P03-6_SUGISHITA_PUBLISHER_ABSTRACT_CROSSCHECK_20261215.json)：出版社抄録と既存登録の反実仮想枯渇日・外出抑制閾値2/2一致。R0、入力期間、仮想介入開始日を追記。実測政策効果ではない。PDF原本未検証、S-HOLD、昇格0。JPSRE稼働情報のみ、転送なし、Codexなし。
