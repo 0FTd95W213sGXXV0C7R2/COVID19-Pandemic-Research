@@ -2459,3 +2459,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 失敗済み`05.pdf`（比率の解説）のSHA `bdbf3590...`に対する`inspect_official_file`は**`ORIGINAL_UNAVAILABLE`**、保存完了を証明できず引き続きS-HOLD。既存復旧ID`54c2250a3da2ee10502fc03333d287362157c2989a845823babf4fc55d85dda1`の修復再実行・原本再DLなし。[本体Issue #63](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63)で実装修正を待つ。
 - `07.pdf`に対するPDF転送準備では1,271,423B・SHA一致・5チャンクを確認。ただしチャット添付未確認、OCR未実行。`read_official_file_chunk`一試行は`FILE_TRANSFER_CHUNK_RANGE`となり、**追加チャンク読込の成功を主張しない**。保存原本自体の既存認証PASSは別の`verify_official_file`結果による。
 - 進捗指標：2020年の用途限定I=`PASS_FOR_NAMED_USE`（定義適合のみ）を継承、C=`PARTIAL_ACQUISITION`、A=`NOT_AUTHORIZED`、109件S-PASS92/HOLD17のまま。新規原本0、新規全体PASS0、率計算0・分析0・配備0。次回は#63の隔離修正・Preview受入証拠が出た場合に限り05保存復旧と原本/来歴SHA照合を行う。同一失敗の反復探索は禁止。
+
+
+### 2026-12-15 09:43 JST／H01-2・A05-13：保存済み原本索引の全走査と障害分離
+- [全索引監査](../data/audits/CHATGPT_H01_2_A05_13_OWNER_INDEX_FULL_SCAN_BLOCKER_SPLIT_20261215.json)をGitHub保存・読み戻しPASS。JPSRE v20本番 `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ`（2026-12-15T09:43:34.370+09:00確認）を使用。所有者**登録済み原本索引412レコードを13区間（0～384）、各対象SHAについて末尾まで完全走査**し、H01-2の`05.pdf`予想SHA `bdbf3590...` とA05-13のG-MIS関連SHA `e060effe...`は各0件。これは**REGISTERED_OWNER_ORIGINALS_ONLY**の一致0であり、GitHub等の外部原本不存在や未登録データ不存在は示さない。前回の登録済み407件から索引の総件数が増えているため、今回時点の結果として扱う。
+- H01-2：`05.pdf`は旧`ORIGINAL_MISSING`、[JPSRE Issue #63](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63) OPEN、ソース原本S-HOLD継続。既保存`maegaki.pdf`、`01.pdf`、`07.pdf`各原本の過去PASSは維持。2020年の用途限定I=`PASS_FOR_NAMED_USE`（定義のみ）も不変。
+- A05-13：既存[リスクA標本設計](../data/audits/CHATGPT_A05_13_RISK_A_BED_CELL_GATE_20261215.json)で候補282座標、必要178セル、照合済み0。原本索引一致0なのでS-HOLD維持。次は**既存GitHub上の2024-03-27原本をバイトSHAで独立に探索**し、真正原本が確認できた場合に限り必要セル178以上の独立原値監査へ進める。実データの不足を管理メモの追加だけでPASSに昇格させない。
+- 今回、新規原本取得・重複DL・コード修正・復旧再実行・統計分析0、新規109件S-PASS0。**全109件 S-PASS92 / HOLD17、A=NOT_AUTHORIZEDを維持**。同一条件の索引再走査は新しい保存成功・修正証拠が出るまで不要。
