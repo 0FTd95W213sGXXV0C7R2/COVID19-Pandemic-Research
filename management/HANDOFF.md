@@ -3963,3 +3963,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 09:59:45 JST — A03-14 direct diagnostic interval
 [Audit](../data/audits/A03-14_TERASHIMA_DIRECT_INTERVAL_20261215.json): existing DOI Terashima et al table 2 directly measures first hospital visit to pathology, 21.5±31.1 vs 17.9±14.5 days, p=.91, n82/75. Pre-visit separate. Single center, exclusions, no causal inference. Original binary and independent table comparison pending. S-HOLD.
+
+
+### 2026-12-15T09:59:49.418+09:00／H01-3 Devanathan/Onozuka 出版社原著QA・層別非加法性の固定
+- 新規監査：[H01-3 出版社原著2報・観測期間差・層別非加法性](../data/audits/CHATGPT_H01_3_DEVANATHAN_ONOZUKA_SOURCE_MODEL_NONADDITIVITY_GATE_20261215.json)（記録JST 2026-12-15 09:59、コミット `a76c0c8487cbde1b0be46a2c513b1eb25bb4e0b0`、GitHub再読込全文一致）。2024年確定月次原本のJPSRE owner読戻しPASS再確認、再取得0。Sider Scholar（OpenAlex/PubMed）・出版社HTMLで書誌と原著表を照合したが、論文PDF/付属資料の原バイト保存は未実施。
+- Onozuka 2022 表1：観測死亡の男女和・5年齢階級和は全国**1,190,409**に各一致。一方超過死亡**男女和-22,582 vs 全体-20,982（-1,600）／年齢和-23,895 vs 全体-20,982（-2,913）**。層別別モデルの非加法性と推測可能でも原因は未独立確定、原著原表誤記と断定せず、層別和を全国の推定値にしない。モデル用2020死亡は当時**速報日次版**、2024確定月次公式CSVで置換不可。Onozuka表1対象2020-02-13～12-31、モデル起点2020-01-14を分ける。
+- Devanathan 2025：2020-01-14～2023-12-31の超過死亡+219,516、2020～23の4期累積（-22,045、+31,791、+119,060、+90,710）の和は219,516で一致。2原著間の2020期間・モデル・元資料版が非同一のため連結禁止。
+- **項目H01-3 S=HOLD、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED、109件S92/HOLD17維持。** 既存2024年確定月次96セルの限定原本S-PASSは維持、超過死亡推計S昇格なし。次は出版社正式付録の保存版/原本SHA/構造と、同じモデル・同じ死亡入力・日付座標に対応する期待死亡（基準線）・区間・県別の公開範囲。新規分析はユーザー許可まで禁止。
