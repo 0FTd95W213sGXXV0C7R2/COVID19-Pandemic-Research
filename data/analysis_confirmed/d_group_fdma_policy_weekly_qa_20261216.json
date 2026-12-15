@@ -1,0 +1,115 @@
+{
+  "recorded_jst": "2026-12-16T00:57:45.448+09:00",
+  "classification": "DESCRIPTIVE_PANEL_HOLD",
+  "formal_adoption": "HOLD",
+  "note": "Fire-department sample, not complete prefecture incidence. Weekly policy exposure measures day overlap, not causal effects.",
+  "source": {
+    "path": "data/raw/fdma/emergency_transport/coronavirus_data.xlsx",
+    "blob": "6082563b37d2cde972b5e1f5a1f9094d476157a7",
+    "excel_sheets": [
+      "搬送困難事案（今回）",
+      "搬送困難事案（前年同期）",
+      "うちコロナ疑い事案（今回）",
+      "うち非コロナ疑い事案（今回）"
+    ],
+    "fire_departments": 52,
+    "prefectures": 47,
+    "weekly_period_start": "2020-03-30",
+    "weekly_period_end": "2022-03-27",
+    "weeks": 104,
+    "numerical_total_cases": 5407,
+    "numerical_component_case_pairs": 2704,
+    "source_mismatch_weeks": [
+      {
+        "week": "2022-03-07",
+        "source_column": "DA",
+        "source_sum": 4210,
+        "published_sum": 4209,
+        "missing_cells": 0,
+        "component_mismatch_cells": 1,
+        "reconciles": false
+      },
+      {
+        "week": "2022-03-14",
+        "source_column": "DB",
+        "source_sum": 3763,
+        "published_sum": 3764,
+        "missing_cells": 1,
+        "component_mismatch_cells": 0,
+        "reconciles": false
+      }
+    ],
+    "component_mismatches": [
+      {
+        "week": "2022-03-07",
+        "prefecture": "秋田県",
+        "fire_department": "秋田市消防本部",
+        "row": 10,
+        "total": 1,
+        "covid": 0,
+        "noncovid": 0
+      }
+    ],
+    "missing_total_cells": [
+      {
+        "week": "2022-03-14",
+        "prefecture": "秋田県",
+        "fire_department": "秋田市消防本部",
+        "row": 10,
+        "col": "DB"
+      }
+    ],
+    "source_header_date_errors": []
+  },
+  "policies": {
+    "P01-6": {
+      "path": "data/analysis_ready/items/P01-6.csv",
+      "blob": "100387c00a92d705c1fe57e3eab5bcb365f71033",
+      "intervals": 88
+    },
+    "P01-7": {
+      "path": "data/analysis_ready/items/P01-7.csv",
+      "blob": "bd5cfa727a679830767d77bde49272bf4c2f913c",
+      "intervals": 89
+    }
+  },
+  "join": {
+    "panel_rows": 5408,
+    "candidate_pairs": [
+      {
+        "candidate_id": 74,
+        "x_id": "P01-6",
+        "y_id": "A01-1",
+        "x_fields": [
+          "emergency_days_lower",
+          "emergency_days_upper"
+        ],
+        "y_field": "transport_difficulty_total",
+        "allowed_week_start": "2020-03-30",
+        "last_exposure_week": "2021-09-27"
+      },
+      {
+        "candidate_id": 142,
+        "x_id": "P01-7",
+        "y_id": "A01-1",
+        "x_fields": [
+          "priority_days_lower",
+          "priority_days_upper"
+        ],
+        "y_field": "transport_difficulty_total",
+        "allowed_week_start": "2021-03-29",
+        "last_exposure_week": "2022-03-21"
+      }
+    ],
+    "emergency_ambiguous_headquarters_week_count": 52,
+    "headquarters_week_with_any_exposure": {
+      "emergency": 696,
+      "priority": 619
+    },
+    "exposure_method": "Daily union across intervals per prefecture; boundary-day lower excludes release_decision_boundary end date, upper includes it. Inclusive end dates counted in both.",
+    "case_missing": "Blank is missing, not zero",
+    "component_missing": "Blank before 2021-03-29 means subset was not published",
+    "source_original_national_totals": "Not substituted for sum of 52 headquarters; discrepancies retained and flagged",
+    "unit": "cases per week per selected fire headquarters"
+  }
+}
