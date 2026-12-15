@@ -1676,3 +1676,8 @@
 ### 2026-12-16T01:30:49.195+09:00／DOT-AUD-20261216-218・DOT217追補：消防庁週次パネルの修正候補を保存（READY_FOR_VALIDATION）
 - [修正候補CSV](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/b7369b52dd6e87cb82216c8630f122b9cdf29644/data/analysis_ready/DOT_A01_1_FDMA_POLICY_WEEKLY_CORRECTED_20261216.csv)／[差分・読み戻し](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/864e4fac46fa89305b4d9cf43e34a636f0841276/data/audits/DOT-AUD-20261216-218_FDMA_CORRECTED_PANEL_READBACK.json)。固定元から秋田市の2総数セル、対応する行フラグ、両対象週52本部ずつの集計フラグだけを修正。5,408/5,408キーの保存読戻し一致（100%、固有5,408、重複・判定不能0）。前回の原典照合範囲10,816セルに残る転記差は0。元XLSXの再取得・再照合は行っていない。
 - 3月7日週は数値合計4,209・原表空欄1のため不完全のまま。3月14日週は52数値・原表合計3,764と一致。稼働中の入力や既存要約は上書きせず、旧集計は両週を除外した旧版。新規分析・CI再実行・採否変更なし。次回は担当側が版を認識し、CSVとQAフラグを同時に切替・読み戻す。地域区分の注意とHOLDを維持。
+
+### 2026-12-16T02:01:36.912+09:00／DOT-AUD-20261216-219・DOT217/218追補：FDMA修正CSVとQAを同時反映（READY_FOR_VALIDATION）
+- [修正コミット](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/commit/a712f651e7a0792e7a705d3f94817de3b4259f87)／[実行証拠](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/642083e9954b75bdeb5c0671d78c33fc1b5c773d/data/audits/DOT-AUD-20261216-219_FDMA_ATOMIC_INPUT_RELEASE.json)。5,408行の修正CSV、対応QA、週フラグ検証、利用案内を非強制の1コミットで同時反映し、4ファイルの内容を読戻し一致。前回原典10,816セルの照合を再利用、新規原典照合0。
+- ローカル回帰6/6。3月7日週は51有値・空欄1として比較から除外。3月14日週は52有値・3,764。旧CSVと新版QAの混用、不正な週計を拒否。74/142は記述用のみ。追加契約・CI再実行・研究採否変更なし。
+- 保存済み要約は旧入力版であり、内容を上書きしていない。次の承認済み実行で新入力SHA・要約・比較の範囲を確認し、研究側確認まで解消確定しない。消防本部の直接曝露として読まないこと、HOLD維持。
