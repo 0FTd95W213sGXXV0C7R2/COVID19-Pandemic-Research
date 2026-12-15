@@ -3856,3 +3856,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 09:27 JST A05-13 独立照合残件
 [監査](../data/audits/CHATGPT_A05_13_EXISTING_DEBUG_CELL_CROSSCHECK_20261215.json)：20/20重点一致、無作為標本0/178。Codex作業候補：既存XLSXをopenpyxl data_onlyで読み、F/G/L/M/R/S×9:55を直接XML抽出JSONと全282照合、ふりがな除外、取得JST確認。再取得不要。S判定は限定範囲のみ、研究要求の人員勤務時間不足を保持。実行未依頼・未確認。
+
+
+### 2026-12-15 09:29:32 JST P03-5 出版社原著確認
+[監査](../data/audits/CHATGPT_P03_5_SWE_PUBLISHER_SCOPE_20261215.json)：Swe 2026抄録6推定値、2019夜間人口反実仮想・52週モデル。JPSRE検索0件。原本・表1・補足資料未検証、個別政策効果と区別、S-HOLD。分析なし。
