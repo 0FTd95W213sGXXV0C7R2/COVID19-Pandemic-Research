@@ -1,0 +1,111 @@
+{
+  "title": "Exploratory national monthly policy-outcome correlation",
+  "period": "2020-01 to 2022-12",
+  "n_months": 36,
+  "grain": "national monthly",
+  "source": "data/analysis_ready/CROSS_DOMAIN_NATIONAL_MONTH_MASTER_CANDIDATE_20261215.csv",
+  "source_blob_sha": "89fc6bca2da6dc3499756212fa210ddcbf7b189d",
+  "source_quality": "HOLD",
+  "recorded_at_jst": "2026-12-15T23:24:43.784+09:00",
+  "method": "Pearson and Spearman correlations on observed levels; first-difference sensitivity; lag +1 month (policy_t against outcome_t+1) also calculated in working analysis. No p-values, no causal inference, no seasonal/trend adjustment, no missing-value imputation.",
+  "results": [
+    {
+      "policy": "stringency_mean",
+      "outcome": "unemployment_rate_pct",
+      "n": 36,
+      "pearson": 0.4466830528526039,
+      "spearman": 0.287287260091043,
+      "diff_n": 35,
+      "diff_pearson": 0.3844304438524248,
+      "diff_spearman": 0.33790565888397933
+    },
+    {
+      "policy": "stringency_mean",
+      "outcome": "npa_suicide_count",
+      "n": 36,
+      "pearson": 0.03737848252155232,
+      "spearman": -0.1331358239392748,
+      "diff_n": 35,
+      "diff_pearson": -0.0206681465295595,
+      "diff_spearman": -0.1305843083683726
+    },
+    {
+      "policy": "stringency_mean",
+      "outcome": "real_wage_index",
+      "n": 36,
+      "pearson": 0.006543369426598292,
+      "spearman": 0.08882304581956386,
+      "diff_n": 35,
+      "diff_pearson": -0.12345288393195478,
+      "diff_spearman": -0.1087338378200054
+    },
+    {
+      "policy": "school_code3_days",
+      "outcome": "unemployment_rate_pct",
+      "n": 36,
+      "pearson": 0.0544819699007139,
+      "spearman": 0.0610014864612794,
+      "diff_n": 35,
+      "diff_pearson": 0.3379255056721314,
+      "diff_spearman": 0.3532645667718504
+    },
+    {
+      "policy": "school_code3_days",
+      "outcome": "npa_suicide_count",
+      "n": 36,
+      "pearson": -0.2731064600957551,
+      "spearman": -0.27712648054567784,
+      "diff_n": 35,
+      "diff_pearson": 0.19118452410977654,
+      "diff_spearman": 0.20736676655478958
+    },
+    {
+      "policy": "school_code3_days",
+      "outcome": "real_wage_index",
+      "n": 36,
+      "pearson": -0.15570213496844154,
+      "spearman": -0.10878403985915122,
+      "diff_n": 35,
+      "diff_pearson": -0.16414883443167025,
+      "diff_spearman": -0.08048893313958813
+    },
+    {
+      "policy": "stayhome_code1_days",
+      "outcome": "unemployment_rate_pct",
+      "n": 36,
+      "pearson": 0.3059092397148809,
+      "spearman": 0.05555586321120151,
+      "diff_n": 35,
+      "diff_pearson": 0.2918004072262073,
+      "diff_spearman": 0.18125237330112418
+    },
+    {
+      "policy": "stayhome_code1_days",
+      "outcome": "npa_suicide_count",
+      "n": 36,
+      "pearson": 0.33744035930389954,
+      "spearman": 0.3526703772150994,
+      "diff_n": 35,
+      "diff_pearson": 0.0530175102127172,
+      "diff_spearman": 0.2798581074091787
+    },
+    {
+      "policy": "stayhome_code1_days",
+      "outcome": "real_wage_index",
+      "n": 36,
+      "pearson": 0.009457571717413822,
+      "spearman": 0.1547379634984876,
+      "diff_n": 35,
+      "diff_pearson": -0.2357328259933217,
+      "diff_spearman": -0.10762357056369909
+    }
+  ],
+  "limitations": [
+    "Input master is marked HOLD; exploratory only, not formally approved for inferential use.",
+    "National monthly aggregate has only 36 observations and substantial autocorrelation/seasonality risk.",
+    "Policy index and day-count variables are not independent; several stay-home levels are constant or absent.",
+    "First differences are adjacent-month changes, not a causal estimate.",
+    "Suicide counts are raw counts, not population-standardized rates.",
+    "Unemployment and wages may be affected by secular trend and other policies."
+  ]
+}
