@@ -1,0 +1,64 @@
+{
+  "id": "DOT-AUD-20261215-195",
+  "item": "H01-12",
+  "started_at_jst": "2026-12-15T13:30:00+09:00",
+  "recorded_at_jst": "2026-12-15T13:33:08.288+09:00",
+  "initial_head": "bc010dff27284be6407eec570ca9bb5b7b1efa1a",
+  "sampling": {
+    "method": "Purposive check of three interpretation claims only; not a random sample. No numerical estimates re-extracted and no tests of the disease model.",
+    "N": 3,
+    "k": 3,
+    "rate": 1,
+    "agreed": 2,
+    "disagreement": 0,
+    "unresolved": 1
+  },
+  "sources": {
+    "who": {
+      "url": "https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/ghe2023_daly_methods.pdf#page=15",
+      "bytes": 1299998,
+      "sha256": "ce928a753647d82809fa85f3c3b52ab849b77dee5132414e5445f704de30d39c",
+      "locator": "printed pages 14–15, section 4 and 4.2; Annex A cause 395"
+    },
+    "gbd": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12535840.1/mmc1.pdf",
+      "manifest": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12535840.1/PMC12535840.1.json",
+      "doi": "10.1016/S0140-6736(25)01637-X",
+      "bytes": 82917810,
+      "sha256": "13abb92a6fa6d898d86684e1fffbf0f5d9e29f2c12ace88aca82aa8445d6b8be",
+      "md5": "a822ec8d26249b54768035326035ea6f",
+      "manifest_match": true,
+      "locator": "Appendix 1 printed pp. 380–381, 384–385, 387"
+    },
+    "official_surveillance": {
+      "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2020-DON237",
+      "published": "2020-01-17",
+      "loc": "Description of the situation",
+      "scope": "Laboratory confirmation/report 2020-01-15 according to detailed WHO notice; notification chronology is not used to infer any unobserved infections."
+    },
+    "mhlw": {
+      "url": "https://www.mhlw.go.jp/content/10900000/000639223.pdf#page=3",
+      "loc": "Official public chronology first case January 16; different presentation of reporting date, same calendar year."
+    }
+  },
+  "prior": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/bc010dff27284be6407eec570ca9bb5b7b1efa1a/data/audits/DOT-AUD-20261214-175_H01_12_WHO_JPN_2019_YLD_WORKBOOK_API.json",
+  "checks": [
+    {
+      "claim": "YLD is modeled loss of healthy life, not a case count or a measure specific to long COVID.",
+      "status": "supported",
+      "proof": "WHO Section 4 prevalence × disability weights and comorbidity; GBD appendix explicitly models acute and post-acute separately."
+    },
+    {
+      "claim": "The first officially reported laboratory-confirmed case in the named surveillance chronology is in 2020, not 2019.",
+      "status": "supported",
+      "proof": "WHO detailed DON identifies January 15 and Japanese MHLW public chronology January 16; neither validates 2019 as baseline estimate."
+    },
+    {
+      "claim": "The official modeling sources explain the nonzero 2019 Japan-specific value or give exact source input and date semantics.",
+      "status": "unresolved",
+      "proof": "No exact Japan backcast or upstream day cutoff found in these cited sections. Search publications from 2020–2023 is literature eligibility, not model observation-period restriction."
+    }
+  ],
+  "limitations": "No release-to-release equivalence, CI verification, or exposure causal inference. No source or label changed. Both PDFs fingerprinted without GitHub redistribution (appendix large), prior workbook not fetched again.",
+  "resume": "Recheck only if WHO/IHME publishes Japan-specific provenance or year rule. Preserve GHE 2019 value for reproducibility; do not substitute zero, use as confirmed patients, treat as onset timing, or use as a validated observed pre-pandemic baseline. Named research-use validation and current formal dispositions remain separate."
+}
