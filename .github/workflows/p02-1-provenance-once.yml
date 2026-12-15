@@ -1,0 +1,20 @@
+name: P02-1 provenance correction
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: [.github/workflows/p02-1-provenance-once.yml]
+permissions:
+  contents: write
+jobs:
+  correction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply and verify
+        run: |
+          python3 data/analysis_ready/fix_p02_1_provenance.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/analysis_ready/schema16/P02-1.csv data/analysis_ready/P02_1_PROVENANCE_EXECUTION_AUDIT.json
+          git commit -m "Apply verified P02-1 provenance correction"
+          git push origin HEAD:research/acquisition-qa-r142
