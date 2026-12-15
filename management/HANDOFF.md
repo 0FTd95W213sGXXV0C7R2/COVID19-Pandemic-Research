@@ -3934,3 +3934,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - JPSRE v20ではe-Stat API・データカタログを`G-MIS`、`医療機関 勤務時間 職員`、`医療従事者 勤務時間`の限定語で検索し各0件（09:51:03～09:51:18 JST）。これは**検索語一致0のみ**で公式系列の不存在を示さない。代替の厚労省施設票原本 `https://www.mhlw.go.jp/content/10800000/001299890.xlsx` をJPSREで1回取得したがHTTP200、6,612,551B受信後 `INTEGRITY_MISMATCH / FILE_STRUCTURE_UNVERIFIED`、originalSaved=false／retryable=false／原本SHA未検証（09:52:12.104 JST）。別経路の直接取得も実行環境DNS失敗、保存・原値照合には至らず。**原本S-HOLD**。
 - JPSRE整合性エラーは[本体Issue #65](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/65)へ検証条件（拡張子判定のみ禁止、真正ZIP/Office構造確認、16MB限界、owner保存認証SHA、保護Preview）を起票。#63とは原因段階が異なるため分離。実装修正・再DL・本番配備は未実施。
 - **A05-13全体S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED、109件S-PASS92/HOLD17変化なし。** 職員・勤務時間原本の同時点観測値を創作しない。次回は#65修正後の原本形式確認／保存QAと、3月27日実働職員・勤務時間の同施設別公表範囲を直接調査。2024年度年次職員数は別候補扱いでI結合しない。
+
+
+### 2026-12-15 09:56:19 JST — P03-4
+[Host blocker](../data/audits/P03-4_MOTIVATE_HOST_BLOCK_20261215.json): LSHTM PDF host not approved; no network attempted. Codex to obtain authorized original, verify SHA256 and resolve CI discrepancies against publisher tables; do not bypass policy. S-HOLD.
