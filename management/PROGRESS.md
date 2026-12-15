@@ -2726,3 +2726,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T11:05:20.772+09:00／C03-13 非Codex原本検証
 - [通常Actions](../.github/workflows/c03-13-miniren-source-check.yml)追加、読戻し一致。公式PDFの一時取得・Python/sha256sum照合・監査JSONのみ保存。再配布許可未確認のためPDF公開コミットなし。実行結果未確定ならS-HOLD維持。Codex使用0。
+
+
+### 2026-12-15T11:04:19.954+09:00／P03-3 入院抑制効果：Cai 2024 長崎県原著限定S-PASS／P03-4重複回避
+- [一次原著・2アウトカムの直接原値監査](../data/audits/CHATGPT_P03_3_4_CAI2024_BOUNDED_SOURCE_S_PASS_20261215.json) commit `1bd5fd1b18cccbe15b81e3801c1f9b0bb98c480f`、全内容読み戻し一致。原著：Cai et al. (2024) DOI https://doi.org/10.1080/21645515.2024.2322795、PMCID PMC10962621。NLM BioC XML正式原本は[保存先](../data/raw/research/p03-3-4/cai_2024_nagasaki_vaccination_hospital_severity_pmc10962621_original_bioc.xml) 84,269B、SHA-256 `596b080e216d7d38e2044de5c0296084c47a8371f7cc3feb3f39b69ae3746823`、GitHub base64全量独立SHA-256計算一致。取得 [GitHub Actions #49443478529](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49443478529)成功、取得JST `2026-12-15T11:03:49.719069+09:00`、原本取得1件、JPSRE v20新規取得0。
+- 2020-03-14～2022-08-31長崎県の確定陽性患者41,382人（非接種23,139、初回1～2回接種13,668、追加接種4,575）における**接種状況別入院オッズ比**：初回接種0.759(95%CI 0.654–0.881)、追加接種0.261(0.207–0.328)。重症度原著は34,259人で2～4 vs 1を解析し、0.191(0.160–0.228)／0.129(0.099–0.169)を公表。ただし**中等症のレベル2を含む**定義に注意。臨床アウトカムを直接公表する観察研究であり、宣言・行動制限など個別政策の因果効果、ワクチン接種の人口全体の予防件数、全国推計を示さない。
+- 正式[109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) commit `d608fcde05a731bdebb4895d477517b59ab85a08`、全文読み戻し一致、**P03-3を限定S=PASS**（C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED）。**他担当がP03-4をMOTIVATE2023原著で既にS-PASSに更新済み**だったため今回P03-4を変更せず、二重昇格しない。更新直前S-PASS100/HOLD9→直後101/HOLD8（109不変）、旧七条件20/89と正式採用NOT_ADOPTEDも維持。P03-3の主な未完はワクチン接種状況との観察関連を超える実施政策固有の入院抑制の因果推定。
