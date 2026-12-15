@@ -1,0 +1,65 @@
+name: Weekly and prefecture remaining 11 sensitivity checks
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - scripts/methodology_v12_remaining_sensitivity.py
+      - scripts/methodology_v12_primitives.py
+      - data/analysis_confirmed/observations.csv
+      - data/analysis_confirmed/batch.csv
+      - data/analysis_ready/CROSS_DOMAIN_PREFECTURE_MONTH_MASTER_CANDIDATE_20261215.csv
+      - .github/workflows/methodology-v12-remaining-sensitivity.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: methodology-v12-remaining-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            scripts
+            data/analysis_confirmed
+            data/analysis_ready/CROSS_DOMAIN_PREFECTURE_MONTH_MASTER_CANDIDATE_20261215.csv
+            data/analysis_results/methodology_v12_remaining_sensitivity
+            .github/workflows/methodology-v12-remaining-sensitivity.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26' 'pandas>=2.2' 'scipy>=1.12' 'statsmodels>=0.14'
+      - run: python scripts/methodology_v12_remaining_sensitivity.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: remaining-weekly-and-prefecture-sensitivity
+          path: data/analysis_results/methodology_v12_remaining_sensitivity/
+      - name: Save versioned sensitivity results
+        run: |
+          set -euo pipefail
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          tmp=$(mktemp -d)
+          tar -cf "$tmp/results.tar" data/analysis_results/methodology_v12_remaining_sensitivity
+          sha256sum data/analysis_confirmed/observations.csv data/analysis_confirmed/batch.csv data/analysis_ready/CROSS_DOMAIN_PREFECTURE_MONTH_MASTER_CANDIDATE_20261215.csv > "$tmp/input.sha256"
+          for attempt in 1 2 3 4 5; do
+            git fetch --no-tags origin research/acquisition-qa-r142
+            git reset --hard FETCH_HEAD
+            sha256sum -c "$tmp/input.sha256"
+            tar -xf "$tmp/results.tar"
+            git add data/analysis_results/methodology_v12_remaining_sensitivity/
+            if git diff --cached --quiet; then
+              echo "Verified results already current"
+              exit 0
+            fi
+            git commit -m "Save remaining 11 exploratory sensitivity results [skip ci]"
+            if git push origin HEAD:research/acquisition-qa-r142; then
+              echo "Version-verified sensitivity results saved"
+              exit 0
+            fi
+          done
+          exit 1
