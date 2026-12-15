@@ -1,0 +1,375 @@
+{
+  "recorded_at_jst": "2026-12-15T18:23:00+09:00",
+  "report_type": "H19_CSV_QA_SCOPE_GATE_PREFLIGHT",
+  "sources": {
+    "crosswalk": "data/analysis_items/H19_formal_QA_crosswalk_20261215.json",
+    "formal_register": "research/acquisition-qa-r142:data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+    "standard": "research/acquisition-qa-r142:management/QA_STANDARD_20261214.md"
+  },
+  "counts": {
+    "csv_exists": 19,
+    "source_pass": 19,
+    "formal_adopted_items": 5,
+    "analysis_authorized_items": 0
+  },
+  "rules": [
+    "CSVにある品質判定文字列HOLDを一律PASSに書き換えない。S-PASSはitem-wide row certificationではない。",
+    "行レベル認定はitem_id + source_vintage + original_coordinate + geographic/temporal/demographic axisで証拠一致を確認する。",
+    "一致証拠のない行はROW_QA_UNASSESSEDとする。新規移植行の自動採用禁止。",
+    "C=PARTIAL_ACQUISITION/HOLD_UNVERIFIEDは限定公表座標のみS-PASSを伝播させる。",
+    "正式研究採用は元台帳でADOPTEDの既存の認定座標のみ。統合I未審査、分析Aは全件NOT_AUTHORIZED。"
+  ],
+  "status": "PREFLIGHT_ONLY_NOT_ROW_CERTIFICATION",
+  "exceptions": [
+    {
+      "id": "H01-3",
+      "issue": "CSVの先頭行はDevanathan2025。S-PASS認定はFarringtonダッシュボード版で、別モデルの値には適用不可。",
+      "severity": "HIGH"
+    },
+    {
+      "id": "H02-3",
+      "issue": "CSVに原著ファイル未保存と記載される一方、QA台帳は限定原本PASS。出典・版の移行履歴の整合を要確認。",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "H03-1",
+      "issue": "S=PASSながらC=HOLD_UNVERIFIED。分母・視力区分の定義解決まで研究採用不可。",
+      "severity": "HIGH"
+    },
+    {
+      "id": "H05-5",
+      "issue": "公表全国率56値は認定済みでも、市町村除外や別の人数セルを同時認定できない。",
+      "severity": "HIGH"
+    },
+    {
+      "id": "H06-1",
+      "issue": "既存正式採用は2017–2024定点年次系列。新規週次・都道府県行は別の座標照合が必要。",
+      "severity": "HIGH"
+    },
+    {
+      "id": "H06-2",
+      "issue": "既存正式採用は2017–2024定点年次系列。新規週次・都道府県行は別の座標照合が必要。",
+      "severity": "HIGH"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "H01-1",
+      "csv_path": "data/analysis_items/H01-1.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "COMPLETE",
+      "formal_adoption": "ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "取得範囲確定・公式e-Stat96/96値一致・指定7条件品質保証合格／正式研究採用HOLD",
+      "source_evidence": [
+        "data/audits/BATCH_SCOPE_AND_OFFICIAL_R138_20261208.json",
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    },
+    {
+      "item_id": "H01-2",
+      "csv_path": "data/analysis_items/H01-2.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "PARTIAL_ACQUISITION",
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "LIMITED_OFFICIAL_SOURCE_ONLY: 2018 all 47 prefectures 9,165 fixed source cells; 2017-2024 Hokkaido 1,560 selected cells; plus 2017, 2019-2024 selected five prefecture/year source-to-archived-API exact literal checks (6,045 executed this turn, 5,850 newly scoped cells outside the previously verified Hokkaido 2017-24 and 2018 all 47). Coverage remains bounded by 5 major causes / 13 annual and month partitions / all ages / sex-specific available APIs; 2022 all-sex 3 cause codes only; 2023-24 newly checked male/female only. No claim of all 47 prefectures in non-2018 years.",
+      "source_evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
+        "data/audits/R530_H01_2_MAJOR5_SEX_MONTH_2017_2024_FULL_EVIDENCE.json",
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
+        "data/audits/CHATGPT_GITHUB_CP932_ORIGINAL_BASE64_TRANSPORT_QA_20261214.json",
+        "data/audits/CHATGPT_QA_V2_H01_2_2018_AOMORI_SOURCE_195_FULL_CROSSCHECK_20261214.json",
+        "data/audits/CHATGPT_H01_2_HOKKAIDO_2017_2024_FIVE_CAUSES_1560_SOURCE_CROSSCHECK_20261214.json",
+        "data/audits/CHATGPT_QA_V2_H01_2_2018_PREF47_OFFICIAL_CSV_9165_FULL_SOURCE_CHECK_20261214.json",
+        "data/audits/CHATGPT_H01_2_2017_PREF02_12_OFFICIAL_CSV_API_2145_20261214.json",
+        "data/audits/CHATGPT_H01_2_2019_FIVE_PREFS_975_DIRECT_CSV_API_20261214.json",
+        "data/audits/CHATGPT_H01_2_2020_2021_FIVE_PREFS_1950_DIRECT_CSV_API_20261214.json",
+        "data/audits/CHATGPT_H01_2_2017_AND_2022_2024_FIVE_PREFS_3120_DIRECT_CSV_API_20261214.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    },
+    {
+      "item_id": "H01-3",
+      "csv_path": "data/analysis_items/H01-3.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "PARTIAL_ACQUISITION",
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "研究班『日本の超過および過少死亡数ダッシュボード』の2026年12月15日現在公開版Farrington法の全死因48地域（47都道府県＋全国）・2017年1月1日～2025年12月28日の470週、Observed／Estimated／95Upper／95Lowerの各公表原値。補正あり／なし推定ファイル計2本、別途歴史的観測65088行。公表時点版に限定し、他原著の超過死亡モデルを含まない。",
+      "source_evidence": [
+        "data/audits/CHATGPT_H01_3_EXDEATHS_FARRINGTON_3_ORIGINALS_BOUNDED_S_PASS_20261215.json",
+        "data/audits/CHATGPT_H01_3_EXDEATHS_3_PUBLISHED_ORIGINALS_20261215.json",
+        "data/audits/CHATGPT_H01_3_EXDEATHS_ARCHIVED_THREE_SOURCE_CROSSCHECK_20261215.json",
+        "data/audits/CHATGPT_H01_3_EXDEATHS_FARRINGTON_PUBLISHED_DATA_ASSET_SCOPE_AND_VERSION_GATE_20261215.json",
+        "data/metadata/h01/h01_original_excess_mortality_papers_model_estimate_6_periods_20261203.csv",
+        "docs/H01_MHLW_2017_2024_ANNUAL_FINAL_AND_EXCESS_MORTALITY_METHOD_AUDIT_20261203.md",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    },
+    {
+      "item_id": "H01-8",
+      "csv_path": "data/analysis_items/H01-8.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "COMPLETE",
+      "formal_adoption": "ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "対応データあり・指定7条件QA合格（全国年齢別・性別公表死亡率352値）／正式研究採用HOLD",
+      "source_evidence": [
+        "data/audits/SOURCE_BATCH_R147_20261208.json",
+        "data/audits/H01_8_OFFICIAL_MORTALITY_API_20261207.json",
+        "data/audits/R147_API_mortality_selected.json",
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    },
+    {
+      "item_id": "H01-11",
+      "csv_path": "data/analysis_items/H01-11.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "PARTIAL_ACQUISITION",
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "Direct citation only: FY2024 two-city adult/child self-reported symptom percentages at 3,12,24 months, 12 values, MHLW PDF p15",
+      "source_evidence": [
+        "data/audits/CHATGPT_H01_11_FINAL_BOUNDED_QA_20261214.json",
+        "data/audits/CHATGPT_H01_11_SOURCE_AND_DENOMINATOR_20261214.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    },
+    {
+      "item_id": "H01-12",
+      "csv_path": "data/analysis_items/H01-12.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "PARTIAL_ACQUISITION",
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "WHO 2019年日本、疾患コード395のYLD・YLL・DALY掲載点推計、8年齢表×3性区分×3指標。",
+      "source_evidence": [
+        "data/audits/CODEX_QA_20261215_H01-12_SOURCE.json",
+        "data/raw/research/original-acquisition-20261213/H01-12-WHO-yll-2019.xlsx",
+        "data/raw/research/original-acquisition-20261213/H01-12-WHO-daly-2019.xlsx",
+        "data/raw/research/original-acquisition-20261213/H01-12-WHO-yld-2019.xlsx",
+        "data/audits/DOT-AUD-20261214-175_H01_12_WHO_JPN_2019_YLD_WORKBOOK_API.json",
+        "data/audits/DOT-AUD-20261214-176_H01_12_WHO_JPN_2019_YLL_DALY_WORKBOOK_API.json",
+        "data/audits/H01_WHO_GHE_INTEGRATED_AUDIT_20261207.json",
+        "data/curated/H01_WHO_GHE_JPN_2019_2023_660.csv",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
+        "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
+        "data/audits/CHATGPT_H01_12_2019_COVID_YLD_AGE_SEX_PRIMARY_API_STRUCTURE_20261214.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    },
+    {
+      "item_id": "H02-3",
+      "csv_path": "data/analysis_items/H02-3.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "PARTIAL_ACQUISITION",
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "限定原本QA：Nomura et al. (2022) 秋田県内単一大学で両回回答985人のPHQ-9≥10有症割合。T1（2020年5～6月）11.5%（95%CI 9.5–13.6%）、T2（2021年3～5月）16.6%（95%CI 14.4–19.1%）の出版原値だけ。",
+      "source_evidence": [
+        "data/audits/CHATGPT_H02_3_NOMURA_PUBLISHED_PHQ9_THRESHOLD_BOUNDED_SOURCE_S_PASS_20261215.json",
+        "data/raw/research/h02-3/nomura_et_al_2022_frontiers_863300.pdf",
+        "data/raw/research/h02-3/nomura_et_al_2022_supplement_s1_pmc9454255v1.pdf",
+        "data/audits/CHATGPT_H02_3_NOMURA_FIGURE_CAPTION_AND_SUPPLEMENT_LOCATOR_20261215.json",
+        "data/audits/DOT-AUD-20261215-190_H02_3_PMC_SUPPLEMENT_S1.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    },
+    {
+      "item_id": "H02-8",
+      "csv_path": "data/analysis_items/H02-8.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "PARTIAL_ACQUISITION",
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "S限定PASS：内閣府「人々のつながりに関する基礎調査」2021～2025年、全国・年次・有効回答者数5＋直接質問6区分割合30＋年齢8階級『しばしばある・常にある』割合40＝計75固定原値",
+      "source_evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CHATGPT_H02_8_OFFICIAL_2021_2025_XLSX_SOURCE_PARSER_STORAGE_GATE_20261214.json",
+        "data/audits/CHATGPT_H02_8_NATIONAL_2021_2025_75_OFFICIAL_PDF_BOUNDED_S_PASS_20261214.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    },
+    {
+      "item_id": "H02-11",
+      "csv_path": "data/analysis_items/H02-11.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "PARTIAL_ACQUISITION",
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "fixed 2024 workbook historical 2017-2024 national Hi16 age/sex/cause 1080 cells; additional bounded FY2020 occupation/industry/region 3903 coordinates (see bounded_extension)",
+      "source_evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CHATGPT_H02_11_2024_1080_XLSX_API_FULL_S_PASS_20261215.json",
+        "data/provisional/H02_11_2024_1080_XLSX_API_SOURCE_CROSSWALK.jsonl",
+        "data/raw/research/h02_11_vital_2024_table515/mc150000.xlsx",
+        "data/audits/CHATGPT_H02_11_OCCUPATION_INDUSTRY_BOUNDED_S_PASS_20261215.json",
+        "data/audits/CHATGPT_H02_11_REGION_ARCHIVE_READBACK_20261215.json",
+        "data/audits/CHATGPT_H02_11_CALENDAR_AUTOMATED_DIGEST_GATE_20261215.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    },
+    {
+      "item_id": "H03-1",
+      "csv_path": "data/analysis_items/H03-1.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "HOLD_UNVERIFIED",
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "文科省e-Stat固定公表XLSXの小学校区分・2017～2024年度・全国×3性別×13視力原欄312掲載百分率に限定（学年・県別は含まない）",
+      "source_evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_ISSUE20_H03_1_UPDATED_WORKBOOK_SAMPLE_PLAN.json",
+        "data/metadata/h03/h03_mext_2017_2024_vision_original_cells_20261201.csv",
+        "data/audits/CHATGPT_QA_V2_H03_1_ELEMENTARY_VISION_312_SOURCE_REUSE_20261214.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    },
+    {
+      "item_id": "H03-7",
+      "csv_path": "data/analysis_items/H03-7.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "PARTIAL_ACQUISITION",
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "厚生労働省・e-Stat国民健康・栄養調査の2017～2019年の成人20歳以上歩数表（0003224464、公開2021-08-11）に限定。年齢/再掲11×性別3×指標3＝各年99、計297公表原値。",
+      "source_evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CHATGPT_H03_7_NATIONAL_ADULT_STEPS_2017_2019_297_BOUND_S_PASS_20261214.json",
+        "data/audits/R147_API_steps_2017.json",
+        "data/audits/R147_API_steps_2018.json",
+        "data/audits/R147_API_steps_2019.json",
+        "data/audits/H03_7_STEPS_API_20261208.json",
+        "data/audits/SOURCE_BATCH_R147_20261208.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    },
+    {
+      "item_id": "H04-1",
+      "csv_path": "data/analysis_items/H04-1.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "PARTIAL_ACQUISITION",
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "Shinohara et al., Arch Gerontol Geriatr 2022 98:104562, prospective 2020-2021 Takasaki City six-month frailty incidence in 492 baseline non-frail older study respondents; published counts/FSI definition only.",
+      "source_evidence": [
+        "data/audits/CHATGPT_H04_1_SHINOHARA2022_TAKASAKI_FRAILTY_BOUNDED_SOURCE_S_PASS_20261215.json",
+        "data/raw/research/h04-1/shinohara_2022_arch_gerontol_geriatr_104562_pmc8524810.pdf",
+        "data/audits/CHATGPT_H04_1_SHINOHARA2022_PRIMARY_ORIGINAL_QA_20261215.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    },
+    {
+      "item_id": "H04-5",
+      "csv_path": "data/analysis_items/H04-5.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "PARTIAL_ACQUISITION",
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "Direct official citation only: nationwide annual total cumulative and actual recipients FY2020–2024, table 1, 10 values; excludes monthly and other coordinates",
+      "source_evidence": [
+        "data/audits/CHATGPT_H04_5_2023_SHA_AND_ANNUAL_FINAL_20261214.json",
+        "data/audits/CHATGPT_H04_5_INDEPENDENT_SHA_20261214.json",
+        "data/audits/CHATGPT_H04_5_OFFICIAL_PDF_ACQUISITION_20261214.json",
+        "data/audits/CHATGPT_H04_5_ANNUAL_EDITION_CROSSCHECK_20261214.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    },
+    {
+      "item_id": "H04-9",
+      "csv_path": "data/analysis_items/H04-9.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "PARTIAL_ACQUISITION",
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "S限定：令和6年社会福祉施設等調査・2024年9月全国のサービス別利用実人員7サービス、H32-01～04総数欄とH43全国行の同一公表値を7/7照合",
+      "source_evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CHATGPT_H04_9_2011_2024_OFFICIAL_XLS_OWNER_READBACK_AND_PARSER_GATE_20261214.json",
+        "data/audits/CHATGPT_H04_9_2024_H32_01_04_FOUR_OFFICIAL_CSV_SOURCE_QA_20261214.json",
+        "data/audits/CHATGPT_H04_9_2024_NATIONAL_SEVEN_USER_COUNTS_CROSS_TABLE_BOUNDED_S_PASS_20261214.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    },
+    {
+      "item_id": "H05-5",
+      "csv_path": "data/analysis_items/H05-5.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "LIMITED_PUBLISHED",
+      "formal_adoption": "ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "2017–2024年の公表済み56全国受診率全件原典再現（56/56）。全国＋47都道府県×8年齢区分×対象人員/受診実人員6144元座標を既存原典と保持。47県×7公表率年齢群×8年=2632地域派生率は不詳自治体除外で算出。原表との直接比較可能2491/2491一致、不詳を含む141件は派生率として明示。8番目の公表率がない年齢群は非公表NA、人数系列は保持。",
+      "source_evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CODEX_P0_16_SCOPE_AND_EVIDENCE_20261211.json",
+        "data/audits/CODEX_ISSUE20_ADDITIONAL_SOURCE_CHECKS.json",
+        "data/audits/CODEX_ISSUE20_COMBINED_CORPUS_MANIFEST_V2.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    },
+    {
+      "item_id": "H05-6",
+      "csv_path": "data/analysis_items/H05-6.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "PARTIAL_ACQUISITION",
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "厚生労働省・公式PDF固定版の全国・2020～2025年度×麻しん/風しん×第1/2期の24公表接種率セル限定。2020年は2025-09-29ファイル、2021～2024年は同公表版、2025年は2026-10-21版。",
+      "source_evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CHATGPT_H05_6_EXISTING_PDF_PROVENANCE_GATE_20261214.json",
+        "data/audits/CHATGPT_H05_6_MR_24_DIRECT_PDF_CSV_20261214.json",
+        "data/audits/CHATGPT_H05_6_QAV2_SOURCE_PASS_ADOPTION_20261214.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    },
+    {
+      "item_id": "H06-1",
+      "csv_path": "data/analysis_items/H06-1.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "COMPLETE",
+      "formal_adoption": "ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "対応データあり・取得範囲確定（定点報告系列2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+      "source_evidence": [
+        "data/audits/H06_1_H06_2_SEVEN_CONDITION_QA_R136_20261208.json",
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    },
+    {
+      "item_id": "H06-2",
+      "csv_path": "data/analysis_items/H06-2.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "COMPLETE",
+      "formal_adoption": "ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "対応データあり・取得範囲確定（定点報告系列2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+      "source_evidence": [
+        "data/audits/H06_1_H06_2_SEVEN_CONDITION_QA_R136_20261208.json",
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    },
+    {
+      "item_id": "H03-16",
+      "csv_path": "data/analysis_items/H03-16.csv",
+      "source_qa": "PASS",
+      "coverage_qa": "PARTIAL_ACQUISITION",
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_qa": "NOT_AUTHORIZED",
+      "approved_source_scope": "Kyono et al. (2026) BMJ Paediatrics Open 10:e003832; 63,703 pediatrician-assessed children born 2014-04-01 to 2020-10-31 in Kobe City, exact original published developmental language and social-skill values with pre cohort n=41,521 and during COVID cohort n=5,039.",
+      "source_evidence": [
+        "data/audits/CHATGPT_H03_16_KYONO2026_KOBE_BOUNDED_SOURCE_S_PASS_20261215.json",
+        "data/raw/research/h03-16/kyono_2026_bmjpaedsopen_original.pdf",
+        "data/audits/CHATGPT_H03_16_KYONO2026_OFFICIAL_PDF_ARCHIVE_QA_20261215.json"
+      ],
+      "row_gate": "NOT_ASSESSED_PENDING_EXACT_COORDINATE_MATCH"
+    }
+  ]
+}
