@@ -2833,3 +2833,11 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T11:53:10.966+09:00／P03-6 原本索引検索完遂
 - [監査記録](../data/audits/CHATGPT_P03_6_SUGISHITA_INDEX_COMPLETE_20261215.json)：指定J-STAGE URLについて登録済み所有者原本421件を全ページ検索、該当0。別URL・未登録原本の不存在は未証明。Hayashi補足URLはWeb取得不能、内容未確認。再DL・復旧なし。正式104/109 PASS、P03-6 HOLD維持。次は別のHOLD項目の既存原本を優先し、同一検索を繰り返さない。
+
+
+### 2026-12-15T11:53:48.687+09:00／C03-13 厚労省FY2023原本候補の保存阻害（JPSRE v20）
+- [監査記録](../data/audits/CHATGPT_C03_13_MHLW_FY2023_JPSRE_ARCHIVE_EGRESS_GATE_20261215.json)。厚労省の2023年度支援状況PDF `https://www.mhlw.go.jp/content/001465170.pdf` はJPSRE v20でHTTP200・54,165Bを受信（候補SHA256 `7acad2025d42a190a6d0e7661885332161c7127c5a25ac583bf2d705b45b8ecc`）したが、**ORIGINAL_STORAGEで`ARCHIVE_EGRESS_DENIED`、originalSaved=null**。原本保存・独立読戻し・SHA照合は未完。保存済みと認定しない。
+- 復旧ID `dd2001326c3c6cafacf91bde43757ba9ecf2e6ac2834b3402d65ef7def08a5aa` に対し取得を伴わない`repair_official_acquisition`を1回試行、revision2でも同拒否・networkAttempted=false。保存境界の`EGRESS_RESERVATION`がHTTP200応答の`DENIED`。根本原因や利用枠は未確定、権限を迂回しない。既存JPSRE技術[Issue #66](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/66)と同類の障害候補。
+- e-Stat複合検索「生活困窮者自立支援制度 支援状況」「病床機能報告 病棟 職員数 稼働」「所得階級 医療機関 受診」は各API・カタログ0候補。e-Stat限定検索であり厚労省・民間・原著の不存在を証明しない。
+- [既存Dot監査](../data/audits/DOT-AUD-20261211-09_C03_13_RESULT.json)の2019～2023年度の相談件数／プラン件数を再利用。**未受給の適格者分子・適格者分母はどちらも確認されず**、件数差を未受給者率に使わない。今回C03-13 `S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED` 維持。正式新S-PASS104／S-HOLD5、旧20/89不変。統計分析・Codex実行なし。
+- 再開条件：既存復旧IDを権限付き保守経路で復旧し原本SHAと来歴を読戻し。別途、適格者と未受給者の同一定義・同母集団での直接測定資料を確認する。再DLによる保存拒否の反復をしない。
