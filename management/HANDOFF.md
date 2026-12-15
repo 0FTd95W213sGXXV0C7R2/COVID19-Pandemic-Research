@@ -3918,3 +3918,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 09:52:32 JST — P03-4 direct severe outcomes
 [Audit](../data/audits/P03-4_MOTIVATE_DIRECT_OUTCOME_20261215.json), commit 6c3023b408687030c0c0c60c7a3e03bd553c1f38. JPSRE v20 search 0, search completeness verified. MOTIVATE 24 hospitals, 2125 participants; six VE estimates, Delta 9 numeric fields cross-publication matched, Omicron 9 repository abstract only. Binary original and exact comparison-group counts pending. Individual vaccination effect is not policy population effect. S-HOLD, C partial, I not assessed, A not authorized. Next verify full original and table definitions; no new item PASS.
+
+
+### 2026-12-15 09:53:34 JST P03-4 MOTIVATE follow-up
+[Audit](../data/audits/P03-4_MOTIVATE_ABSTRACT_FIGURE_QA_20261215.json): eight point estimates matched across abstracts; figure extraction oxygen CI lower 68.6 vs abstract 68.8, death upper repository abstract 99.7 vs PubMed 99.97; unresolved extraction/version discrepancy. Table 4/5 Delta counts recorded. Archive probe 32 records only, no match, not complete. S-HOLD, analysis prohibited.
