@@ -3922,3 +3922,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 09:53:34 JST P03-4 MOTIVATE follow-up
 [Audit](../data/audits/P03-4_MOTIVATE_ABSTRACT_FIGURE_QA_20261215.json): eight point estimates matched across abstracts; figure extraction oxygen CI lower 68.6 vs abstract 68.8, death upper repository abstract 99.7 vs PubMed 99.97; unresolved extraction/version discrepancy. Table 4/5 Delta counts recorded. Archive probe 32 records only, no match, not complete. S-HOLD, analysis prohibited.
+
+
+### 2026-12-15 09:55:03 JST — P03-4 archive and progression QA
+[Archive scan](../data/audits/P03-4_MOTIVATE_ARCHIVE_SCAN_20261215.json): 414 registered originals scanned, exact URL matches 0, index complete but coverage false. [Table 9 audit](../data/audits/P03-4_MOTIVATE_PROGRESSION_TABLE9_20261215.json): progression among oxygen-requiring cases distinguished from overall severe outcome; Delta VE 90.5 (65.4–97.4), Omicron 65.5 (-73.3–93.1). Correct prior repository abstract fatal CI upper extraction 99.7 to 99.9; PubMed 99.97 remains unresolved. S-HOLD, no analysis authorization.
