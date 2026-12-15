@@ -1,0 +1,87 @@
+{
+  "audit_id": "DOT-AUD-20261215-196",
+  "recorded_jst": "2026-12-15T14:59:28.112+09:00",
+  "head_inspected": "cf3f0adae541fbf04e9a235592554350ace18758",
+  "head_before_write": "cf3f0adae541fbf04e9a235592554350ace18758",
+  "type": "新規候補表の用途ゲート全数監査。実データ照合・統計分析・無作為標本ではない。",
+  "inputs": {
+    "management/ASSOCIATION_OUTCOME_SELECTION_20261215.json": "70c43160c78f089c261a10f9d414455e4d3acdf1",
+    "data/metadata/POLICY_BENEFIT_HARM_109_MATRIX_20261215.json": "58da2f4f91e9f1805dafa505ea671355bdc33e12",
+    "data/metadata/ANALYSIS_READINESS_GATE_109_20261215.json": "7aa811b149a96459f68cba7abb19f2b9e8ae23c7"
+  },
+  "checks": {
+    "N": 81,
+    "checked": 81,
+    "percent": 100,
+    "unique_cumulative": 81,
+    "parent_pairs_and_S_C_matching": 81,
+    "unmatched": 0,
+    "indeterminate_for_referential_check": 0,
+    "paired_item_count": 69,
+    "full_research_ids_preserved": 109,
+    "duplicate_pairs": 0,
+    "analysis_ready": 0,
+    "estimates_filled": 0,
+    "source_hold": [
+      "TRIAGE/B03-9",
+      "TRIAGE/A05-13",
+      "SUPPORT/C03-13"
+    ],
+    "integration_summary": {
+      "NOT_ASSESSED": 77,
+      "HOLD_FOR_NAMED_USE": 4
+    }
+  },
+  "dual_role_flags": [
+    [
+      "SCHOOL",
+      "C01-9"
+    ],
+    [
+      "ISOLATION",
+      "B02-11"
+    ],
+    [
+      "VISIT",
+      "B02-1"
+    ],
+    [
+      "VISIT",
+      "B02-4"
+    ],
+    [
+      "VISIT",
+      "B02-12"
+    ],
+    [
+      "TRIAGE",
+      "B03-1"
+    ],
+    [
+      "TRIAGE",
+      "B03-10"
+    ],
+    [
+      "TRIAGE",
+      "A05-13"
+    ],
+    [
+      "SUPPORT",
+      "C03-1"
+    ],
+    [
+      "SUPPORT",
+      "C03-6"
+    ],
+    [
+      "SUPPORT",
+      "C03-13"
+    ]
+  ],
+  "interpretation": "11組は同一研究項目が政策定義側の出典候補にもある。実際の同一変数使用を確認したわけではない。例：休校日数を政策曝露に使う仕様で同じ休校日数を学習損失と扱わない。面会規程と実施結果、支援給付制度開始と実績件数は出典の別フィールド・時点と役割を先に固定する。HOLD 3組は候補から削除せず分析実行対象から除外。",
+  "scope_examples": [
+    "H01-12は全国年次のモデル推計。候補グループの『全国日次または元の月年単位』を、日次データの存在や2019年値の観測基準と解釈しない。DOT195参照。",
+    "C01-7は研究原著の推定値で、新規相関の観測列とは区別。DOT193参照。"
+  ],
+  "next": "I-QAでは曝露とアウトカムの別座標（同一項目参照なら変数・意味・出典を分離）、粒度、対象地域・母集団、期間を固定。109項目すべて保持。候補やQA判定を変更せず、効果・相関は未推定。"
+}
