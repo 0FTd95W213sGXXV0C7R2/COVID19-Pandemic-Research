@@ -1,0 +1,21 @@
+name: Methodology v1.2 primitive checks
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - scripts/methodology_v12_primitives.py
+      - .github/workflows/methodology-v12-check.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-figures.txt
+      - run: python scripts/methodology_v12_primitives.py
