@@ -1,0 +1,56 @@
+{
+  "recorded_at_jst": "2026-12-15 22:05 JST (conversation-local time; minute precision)",
+  "item_id": "NEW-SUPPLY-01",
+  "source_csv": "data/analysis_ready/schema16/NEW-SUPPLY-01.csv",
+  "source_csv_blob_sha1": "ca44d1ad08e0968674322f198c3b9cfdaea23811",
+  "source_audits": [
+    "data/audits/CHATGPT_NEW_SUPPLY_UPLOADED_PDF_QA_20261215.json",
+    "data/audits/CHATGPT_NEW_SUPPLY_GITHUB_BINARY_READBACK_20261215.json",
+    "data/audits/CHATGPT_NEW_SUPPLY_PRICE_ALTERNATE_SOURCE_20261215.json",
+    "data/audits/CHATGPT_NEW_SUPPLY_CAA_CSV_QA_20261215.json",
+    "docs/GITHUB_FIRST_STORAGE_POLICY_20261129.md",
+    "docs/DATA_ACQUISITION_COMPLETION_GATE_20261129.md",
+    "docs/ACQUISITION_QA_R142_20261208.md"
+  ],
+  "inspection_method": "Independent consistency check across saved GitHub CSV and prior saved audit JSON; not an independent reread of the original PDF cells.",
+  "counts": {
+    "csv_rows": 132,
+    "pass": 17,
+    "hold": 115,
+    "pdf_based_hold": 112,
+    "other_hold": 3,
+    "pdf_audit_checks": 112,
+    "pdf_audit_matches": 111,
+    "pdf_audit_mismatches": 1
+  },
+  "discrepancy": {
+    "indicator": "保健用消耗品年間支出",
+    "period": "2012",
+    "region_code": "NAT_TOTAL",
+    "scope": "二人以上世帯",
+    "csv_value": 7288,
+    "saved_audit_original_value": 7268,
+    "unit": "円",
+    "source_url": "https://www.stat.go.jp/info/kenkyu/skenkyu/pdf/20231120_01.pdf",
+    "source_location": "p7 図表1(1)",
+    "audit_record": "data/audits/CHATGPT_NEW_SUPPLY_UPLOADED_PDF_QA_20261215.json",
+    "severity": "BLOCKING_FOR_ROW_PASS",
+    "resolution": "HOLD; original image reread required; do not silently overwrite csv or treat either number as verified original."
+  },
+  "other_hold": [
+    {
+      "indicator": "マスク小売平均単価",
+      "rows": 2,
+      "blocker": "Original PDF unavailable; alternate official statement supports amounts but full original provenance and POS population not established."
+    },
+    {
+      "indicator": "保健衛生品その他のコロナ関連消費生活相談件数",
+      "rows": 1,
+      "blocker": "CSV archived but corresponding original HTML not archived; preserve HOLD."
+    }
+  ],
+  "qa_policy": "Original archive verification alone does not establish row-level QA PASS or analysis approval. Confirm definitions, units, scope, sampling, cell identity, completeness, original redistribution permission and GitHub readback per policy.",
+  "status": "HOLD_UNCHANGED",
+  "analysis_approved": false,
+  "recommended_next_action": "Resolve 2012 household spending original cell mismatch first; then verify row-level definition/scope and redistribution rights for all 112 PDF rows before any PASS upgrades."
+}
