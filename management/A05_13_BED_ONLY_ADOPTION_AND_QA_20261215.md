@@ -23,3 +23,12 @@
 未完了ゲート：(1) 9スキーマ各期の病床容量に該当する正確な原票列・脚注・原セル範囲の固定、(2) 病床容量の独立原値標本（リスクA、有限母集団なら所定式、必要なら全数）、(3) 数値0と「－」及び修正履歴の区別、(4) 2024-02-02の掲載日と本文日付の差の保持、(5) 本来の週次原本Sと時系列接続Iを分離して判定。特に早期`最終フェーズにおける即応病床（計画）数`は現時点の即応病床数と**同一指標にしてはならない**。
 出典：`docs/A04_WEEKLY_NINE_SCHEMA_SOURCE_NOTES_20261202.md`、`docs/audits/MHLW_HOSPITAL_STATUS_WEEKLY_SCHEMA_AUDIT_20261126.md`（研究ブランチ上）、厚生労働省 https://www.mhlw.go.jp/stf/seisakunitsuite/newpage_00023.html 。
 分岐注意：`main`の既存成果を改変せず追加記録。完全な管理規程・詳細監査は`research/acquisition-qa-r142`に存在し、`main`とは履歴が分岐しているため、無条件のブランチ全体マージを行わない。
+
+## 2026-12-15 JST追補：研究ブランチの後続全数S-PASSを正式参照
+記録日時（JST）：2026-12-15T16:17:34+09:00（作業時刻基準）。本ファイルの旧「2024-03-27版以外の170版は未認定」という表記は**当時の履歴**であり、現在の正式ソース判定ではない。
+
+- 新正式原本QA：[171原本×32,430病床セルの独立XML全数S-PASS](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/audits/A05_13_171_WEEKLY_BED_ORIGINAL_XML_QA_20261215.json)。GitHub Actions [成功実行](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49486103410)を確認。
+- 正式方針：[研究ブランチの管理ページ](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/management/A05_13_BED_ONLY_ADOPTION_AND_QA_20261215.md)。病床を先行採用し職員・時間は後日追加。
+- 後続範囲監査：[2020-2024の3時代・171版のC/定義QA](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/audits/CHATGPT_A05_13_BED_171_COVERAGE_DEFINITION_QA_V2_20261215.json)。判定は**S=限定PASS / C=PARTIAL_ACQUISITION / I=NOT_ASSESSED / A=NOT_AUTHORIZED**。旧109項目集計は維持。
+
+*mainとresearchブランチの全履歴を無条件マージしない。上記の最新証拠を優先する。*
