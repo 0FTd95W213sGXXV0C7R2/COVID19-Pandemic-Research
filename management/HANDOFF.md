@@ -4336,3 +4336,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 2015年2月版の既存取得リカバリID 04c0f06fefad4a8d508915256e4f0f88cf59036d30cceb84370a13e8de0188b3 を原本再ダウンロードなしで修復試行。ORIGINAL_STORAGE/READ_ORIGINALのEGRESS_RESERVATION DENIED、originalSaved=null、原因未確定でS認定不可。同一障害の再試行や追加ダウンロードは停止。
 - e-Statの2017年登録「拡大調査（年次調査）」は月次調査の年平均とは異なるため比較対象にしない。DB 0003085562も事業所・企業等別であり、事業活動別76飲食店と同一ではない。
 - 証拠：data/audits/CHATGPT_C04_9_2017_RELEASE_CATALOG_AND_STORAGE_REPAIR_20261215.json。GitHub作成・読み戻し確認。S-PASS追加0、C04-9 HOLD維持、分析未実施。2013年差+50.50百万円の初出版は未特定。
+
+
+### 2026-12-15T11:56:41.632+09:00／A05-13 原本索引完遂
+- [監査](../data/audits/CHATGPT_A05_13_INDEX_COMPLETE_20261215.json)：JPSRE登録原本421件全走査、指定PDF URL一致0。公式PDF注2～4・公表合計6値を再確認。保存実体の不存在は未証明、SHA読戻し未達。再取得なし、S-HOLD維持、新規昇格0。次はB03-9の既存原本を優先。
