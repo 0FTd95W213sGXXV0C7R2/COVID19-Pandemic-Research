@@ -4016,3 +4016,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - JPSRE v20で**新規PDF3件**を公式URLから1回ずつ取得。5月通知458,400B／SHA `81d9b443aea7843a2c167b3bbacc7ee327a2d097bdd32be8bfdfb17af431c6c0`、8月通知147,250B／SHA `711f15bef02a2b30aeeedccdfe5544fc7fbedf2d832b6ee9532f004875d54733`はowner原本+来歴を独立読戻しPASS。9月通知862,878B／SHA `2e59ba777ad02dd9d8912a6878996a39859c36a602473dc7d3a24d5c5a4351d2`は取得直後に `originalSaved=true` と戻ったが、その後独立照合で `FILE_VERIFICATION_UNAVAILABLE`、原本検査 `ARCHIVE_EGRESS_DENIED` のため**再読戻しHOLD**。再ダウンロードなし、数値セル抽出なし。
 - **2024-03-27まで欠勤者数の週次公表が継続した事実や同日原値は未確定**。さらに県単位欠勤者数は医療機関別実働人数・勤務人時ではない。原本の歴史的制度説明をA05-13の必須数値へ移植しない。
 - **A05-13 S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED**。109項目の直近既知S-PASS92/HOLD17を変更せず、新規項目昇格0。分析0、[#65](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/65)未解消。次回は厚労省の実際の週次欠勤者数公開履歴と2024-03-27観測日の存在を別調査し、同施設実働数/人時との乖離を維持する。
+
+
+### 2026-12-15 10:09:16 JST — A05-13 XLSX blocker
+[Receipt](../data/audits/A05-13_FY2023_FACILITY_RECEIPT_20261215.json): HTTP 200, 6606634 bytes, FILE_STRUCTURE_UNVERIFIED, no saved original. Codex verify archive first and authorized original ZIP structure/hash/readback. No bypass. S-HOLD.
