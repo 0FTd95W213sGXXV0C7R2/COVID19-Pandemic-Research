@@ -4484,3 +4484,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 成果：[設計文書](ANALYSIS_COMMON_BASE_20261215.md)、[論理スキーマ/用途別結合契約](../data/metadata/ANALYSIS_COMMON_BASE_SCHEMA_20261215.json)、[109項目のゲート一覧](../data/metadata/ANALYSIS_READINESS_GATE_109_20261215.json)。3ファイル独立GitHub読み戻し全文一致。109固有ID、14共通候補、10named-use統合契約。元台帳/SAPは改変しない。
 - 状態：S=PASS104/HOLD5、C=COMPLETE19/LIMITED5/PARTIAL79/HOLD_UNVERIFIED6、I=NOT_ASSESSED105/HOLD3/限定PASS1。過去台帳A=NOT_AUTHORIZED109は現行ユーザー分析移行許可未反映。新規I認定0・実際の結合0・統計分析0。政策の効果に関する結論なし。
 - 次回：設計から実装へ。P01-2とE00-1の実際の原本と版・対応期間を読み、同じ日・全国・定義が合致する範囲でnamed-use I-QAを実施する。全国指数を県別に複写せず、年次人口を日次補間しない。新規Codex禁止を遵守。
+
+### 2026-12-15T13:33:08.288+09:00／DOT-AUD-20261215-195・H01-12：2019年日本COVID-19 YLDの利用境界
+- [独立資料確認](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/4de46f1e1944c6b3cb8d4591ffac934505e0102a/data/audits/DOT-AUD-20261215-195_H01_12_WHO_2019_YLD_METHOD_SCOPE.json)。WHO GHE方法書と提供元GBD 2023補足1を直接確認。YLDは罹患による健康損失の推計で、急性期と感染後症状を含む。初報の時系列とは別（WHO詳細は2020年1月15日報告、厚労省公表年表は1月16日）。両資料とも2019年の観測症例を裏付けない。
+- 目的確認3/3（支持2、反証0、未確定1、固有累積3、数値原セル再照合0）。2019年日本の正値が生じた入力と年付けの規則は確認できない。文献の検索期間2020～2023はモデル対象期間ではない。原表値はそのまま保持し、観測された流行前ベースライン・患者数・発生年と扱わずゼロ補完もしない。既存限定S判定・I/A・採否は変更なし。次はWHO/IHMEの日本該当値について新規の方法・来歴が得られたときのみ。
