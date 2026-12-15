@@ -51,13 +51,34 @@ jobs:
         with:
           name: methodology-analysis-results
           path: data/analysis_results/methodology_v12_*/
-      - name: Persist analysis results
+      - name: Persist analysis results (conflict-safe)
         run: |
+          set -euo pipefail
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add data/analysis_results/methodology_v12_*/ 
-          if ! git diff --cached --quiet; then
-            git commit -m "Save analysis results [skip ci]"
-            git pull --rebase origin research/acquisition-qa-r142
-            git push origin HEAD:research/acquisition-qa-r142
-          fi
+          tmp=$(mktemp -d)
+          tar -cf "$tmp/results.tar" data/analysis_results/methodology_v12_*
+          find data/analysis_confirmed -maxdepth 1 -type f -name '*.csv' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1 > "$tmp/input.digest"
+          for attempt in 1 2 3 4 5; do
+            git fetch --no-tags origin research/acquisition-qa-r142
+            git reset --hard FETCH_HEAD
+            latest=$(find data/analysis_confirmed -maxdepth 1 -type f -name '*.csv' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+            if [ "$latest" != "$(cat "$tmp/input.digest")" ]; then
+              echo "::error::Confirmed inputs changed during calculation; never save stale results"
+              exit 1
+            fi
+            tar -xf "$tmp/results.tar"
+            git add data/analysis_results/methodology_v12_*/
+            if git diff --cached --quiet; then
+              echo "Analysis results are already current"
+              exit 0
+            fi
+            git commit -m "Save verified exploratory analysis results [skip ci]"
+            if git push origin HEAD:research/acquisition-qa-r142; then
+              echo "Analysis results persisted"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::Five optimistic push attempts failed"
+          exit 1
