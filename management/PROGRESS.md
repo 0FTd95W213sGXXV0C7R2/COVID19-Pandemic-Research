@@ -2702,3 +2702,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T11:00:38.348+09:00／C03-13 代替原本取得経路
 - [監査](../data/audits/CHATGPT_C03_13_MINIREN_20261215.json)：公式PDF公開テキスト再確認。実行環境からのバイナリ取得はDNS解決失敗。GitHub blob保存機能あり、入力原本バイトなし。Codexに正規取得・独立SHA・保存読戻しを引き継ぐ。S-HOLD維持。
+
+
+### 2026-12-15T10:59:52.271+09:00／B01-11 ICU医療従事者PPE使用・不足・再使用の限定S-PASS正式昇格
+- [監査証拠](../data/audits/CHATGPT_B01_11_UNOKI_PPE_DOMESTIC_460_BOUNDED_SOURCE_S_PASS_20261215.json)をcommit `0603c742049dbd6cf8d7d5cf200f481e044bd563`で保存・全文読み戻し一致。実行[GitHub Actions #49442825273](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49442825273)はsuccess。[原本](../data/raw/research/b01-11/unoki_2020_ams2_584_pmc7537292_original_bioc.xml)は正式Unoki et al.(2020) DOI `10.1002/ams2.584`/PMC7537292のNLM BioC XML 82,306バイト、SHA-256 `d0789f529fdb235c8d9afc19a6dc141d55ced10dba7e28f9509bb7cc75076b28`をGitHub全量base64独立再計算で確認。既存PDF `oda_et_al_2020_jaam_ams2_592_pmc7675700v1.pdf` は別研究（Oda et al. 10.1002/ams2.592）であり流用禁止と判定。
+- 原著表2国内列・表3で既存原値全列監査を再利用、今回8主要率の分子・分母・公表率を検算し8/8一致。国内日本ICUの有効回答460人、N95/FFP2使用353/460=76.7%、使用者の再使用185/353=52.4%、使用者の不足41/353=11.6%、有害事象430/460=93.5%。品目別不足/再使用の分母は使用者数であり460人一律ではない。調査回答976件からCOVID非対応345件、回答不完全170件、国外1件除外。自己申告を実際の院内安全水準やCOVID感染抑制の因果効果に拡張しない。
+- [正式109件QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) commit `6cd11f38a64313a426a8a3ddd74df5aac4da9290`を全文読み戻し、**B01-11 S=PASS（日本国内ICU回答者の直接PPE公表表に限定）／C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED、全体S-PASS97→98、HOLD12→11**、109母数固定、旧七条件20/89、正式採用NOT_ADOPTED、統計分析0。JPSRE v20は対象が非e-Stat原著のため新規取得0。次：他の11HOLDへ、原本再取得は不要。
