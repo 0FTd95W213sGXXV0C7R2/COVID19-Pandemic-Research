@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-15T10:34:28.665+09:00",
+  "recorded_at_jst": "2026-12-15T10:38:04.652+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -20431,27 +20431,30 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "reviewed_at_jst": "2026-12-15T10:38:04.652+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（単一自治体出生コホート）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "Kyono et al. (2026) BMJ Paediatrics Open 10:e003832; 63,703 pediatrician-assessed children born 2014-04-01 to 2020-10-31 in Kobe City, exact original published developmental language and social-skill values with pre cohort n=41,521 and during COVID cohort n=5,039.",
+          "reason": "Official PMC OA unmodified 7-page primary PDF 463,289 bytes originally archived and GitHub full-byte readback independently SHA-256 verified (8e8101dbdce80cff07288d83231a41aa348f72f8a5467324be31213cf081af92). Ten source counts/denominators/printed percentages matched, cohort sums 63,703, primary outcome scope directly confirmed. S-PASS is restricted to published cohort values, not all 109-item study scope or causal claim.",
+          "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12878251.1/PMC12878251.1.pdf",
+          "source_sha256": "8e8101dbdce80cff07288d83231a41aa348f72f8a5467324be31213cf081af92",
           "evidence_refs": [
-            "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
-            "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+            "data/audits/CHATGPT_H03_16_KYONO2026_KOBE_BOUNDED_SOURCE_S_PASS_20261215.json",
+            "data/raw/research/h03-16/kyono_2026_bmjpaedsopen_original.pdf",
+            "data/audits/CHATGPT_H03_16_KYONO2026_OFFICIAL_PDF_ARCHIVE_QA_20261215.json"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "部分取得（単一自治体出生コホート）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "幼稚園児の活動測定・児童調査は背景。社会性及び発達の直接測定と標本を要確認。"
+          "scope": "Kobe 18-month checkup birth cohorts 2014–2020 only; main pre 41,521, partial exposed 17,143 and pandemic born 5,039 with different exposure and followup definitions.",
+          "reason": "Publication observes neurodevelopment in one municipality with pediatrician checkups; no nationwide regional stratification, no identification of the policy-specific contribution, and no long-term development follow-up.",
+          "study_scope_gap": "National child social development and longitudinal progression, causes other than COVID/restrictions, municipal coverage and school-age population are not established by this single Kobe cohort."
         },
         "integration": {
           "status": "NOT_ASSESSED",
           "named_use": null,
-          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+          "reason": "No named join or comparable national denominator has been audited; respondent birth cohorts and pediatric checkup timing differ."
         },
         "analysis": {
           "status": "NOT_AUTHORIZED"
@@ -20463,7 +20466,22 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 2,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "research_scope_gap": "National child social development and longitudinal progression, causes other than COVID/restrictions, municipal coverage and school-age population are not established by this single Kobe cohort.",
+        "source_versions": [
+          {
+            "publisher": "BMJ Paediatrics Open, PMC OA official",
+            "article": "Kyono et al., 2026 10:e003832",
+            "doi": "10.1136/bmjpo-2025-003832",
+            "release": "2026-02-03",
+            "sha256": "8e8101dbdce80cff07288d83231a41aa348f72f8a5467324be31213cf081af92"
+          }
+        ],
+        "evidence_refs": [
+          "data/audits/CHATGPT_H03_16_KYONO2026_KOBE_BOUNDED_SOURCE_S_PASS_20261215.json",
+          "data/raw/research/h03-16/kyono_2026_bmjpaedsopen_original.pdf",
+          "data/audits/CHATGPT_H03_16_KYONO2026_OFFICIAL_PDF_ARCHIVE_QA_20261215.json"
+        ]
       }
     },
     {
@@ -23607,7 +23625,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 93,
+    "reviewed_source_PASS_count": 94,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -23615,9 +23633,9 @@
       "HOLD": 89
     },
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
-    "latest_review_at_jst": "2026-12-15T10:34:28.665+09:00",
+    "latest_review_at_jst": "2026-12-15T10:38:04.652+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 16,
+    "reviewed_source_HOLD_count": 15,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23632,7 +23650,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_B03_10_MORI2026_27_OF_50_BOUNDED_SOURCE_S_PASS_20261215.json",
+    "latest_decision_audit": "data/audits/CHATGPT_H03_16_KYONO2026_KOBE_BOUNDED_SOURCE_S_PASS_20261215.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -23658,18 +23676,19 @@
       "B02-1",
       "B02-6",
       "X01-1",
-      "B03-10"
+      "B03-10",
+      "H03-16"
     ],
-    "latest_decision_type": "B03_10_MORI2026_27_OF_50_BOUNDED_PRIMARY_SOURCE_PASS",
+    "latest_decision_type": "H03_16_KOBE_NEURODEVELOPMENT_63703_BOUNDED_SOURCE_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-15T10:34:28.665+09:00",
+      "at_jst": "2026-12-15T10:38:04.652+09:00",
       "items": [
-        "B03-10"
+        "H03-16"
       ],
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_B03_10_MORI2026_27_OF_50_BOUNDED_SOURCE_S_PASS_20261215.json",
-      "s_pass": 93,
-      "s_hold": 16
+      "audit": "data/audits/CHATGPT_H03_16_KYONO2026_KOBE_BOUNDED_SOURCE_S_PASS_20261215.json",
+      "s_pass": 94,
+      "s_hold": 15
     },
     "latest_bounded_source_acceptance": {
       "item": "C02-15",
@@ -23680,8 +23699,8 @@
       "legacy_unchanged": true
     },
     "source_status_counts": {
-      "PASS": 93,
-      "HOLD": 16
+      "PASS": 94,
+      "HOLD": 15
     },
     "codex_20261215_latest_batch": "data/audits/CODEX_QA_20261215_BATCH.json"
   },
@@ -23697,5 +23716,18 @@
     "legacy_item_qa": "HOLD",
     "global_s_pass": 93,
     "global_s_hold": 16
+  },
+  "h03_16_20261215_bounded_evidence": {
+    "at_jst": "2026-12-15T10:38:04.652+09:00",
+    "audit": "data/audits/CHATGPT_H03_16_KYONO2026_KOBE_BOUNDED_SOURCE_S_PASS_20261215.json",
+    "source_pdf": "data/raw/research/h03-16/kyono_2026_bmjpaedsopen_original.pdf",
+    "sha256": "8e8101dbdce80cff07288d83231a41aa348f72f8a5467324be31213cf081af92",
+    "source_status": "PASS",
+    "coverage_status": "PARTIAL_ACQUISITION",
+    "integration_status": "NOT_ASSESSED",
+    "analysis_status": "NOT_AUTHORIZED",
+    "legacy_item_qa": "HOLD",
+    "global_s_pass": 94,
+    "global_s_hold": 15
   }
 }
