@@ -1,0 +1,87 @@
+{
+  "id": "CHATGPT_H01_2_A05_13_OWNER_INDEX_FULL_SCAN_BLOCKER_SPLIT_20261215",
+  "recorded_at_jst": "2026-12-15T09:43:34.370+09:00",
+  "timestamp_note": "JPSRE service capability checkedAtJST is session reference, GitHub save happened later in same turn",
+  "research_branch": "research/acquisition-qa-r142",
+  "objective": "Resolve two owner-archive source availability blockers without duplicative downloads; classify registered-index exhaustion separately from missing outside index.",
+  "deployment": {
+    "version": "v20",
+    "deploymentId": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "commitSha": "9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c",
+    "checkedAtJST": "2026-12-15T09:43:34.370+09:00",
+    "maxDownloadBytes": 16000000
+  },
+  "search": {
+    "tool": "mcp__JPSRE_v20__search_saved_files",
+    "indexCoverage": "REGISTERED_OWNER_ORIGINALS_ONLY",
+    "limit": 4,
+    "offsets": [
+      0,
+      32,
+      64,
+      96,
+      128,
+      160,
+      192,
+      224,
+      256,
+      288,
+      320,
+      352,
+      384
+    ],
+    "registeredRecordsScanned": 412,
+    "indexedScanComplete": true,
+    "notes": "search scans 32 registered records per call despite limit=4; final chunk scanned 28; no conclusion for unregistered or external bytes"
+  },
+  "items": [
+    {
+      "id": "H01-2",
+      "file": "2020 Vital Statistics report 'Ⅴ 比率の解説' chapter 05.pdf",
+      "officialUrl": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/houkoku20/dl/05.pdf",
+      "originalSha256": "bdbf35900085164d8b84345c73945db200d5ffac5371125bd7978504d298a6d5",
+      "provenanceSha256": "fe5004daa13a1217c93c634d717db24e36da45c304f21443e3e4261f002d1a61",
+      "recoveryId": "54c2250a3da2ee10502fc03333d287362157c2989a845823babf4fc55d85dda1",
+      "registered_matches": 0,
+      "issueState": "OPEN",
+      "issue": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63",
+      "previousRepair": "ORIGINAL_MISSING/retryable=false",
+      "resolution": "Only Codex repair + successful owner-archive original/provenance readback or policy-approved independent original archive can close S gate.",
+      "unchanged": "previous H01-2 named I definition PASS, C PARTIAL, A NOT_AUTHORIZED"
+    },
+    {
+      "id": "A05-13",
+      "file": "G-MIS operational bed and personnel original under existing audit",
+      "officialUrl": null,
+      "originalSha256": "e060effe433db80cfd1d6ff3bf3910f1275fc5860fd4cebd93b9ec5f72abf9af",
+      "registered_matches": 0,
+      "source": "data/audits/CHATGPT_A05_13_RISK_A_BED_CELL_GATE_20261215.json",
+      "priorSamplingPlan": {
+        "risk": "A",
+        "candidateCoordinates": 282,
+        "independentSampleMinimum": 178,
+        "alreadyVerified": 0
+      },
+      "resolution": "Locate existing GitHub 2024-03-27 source original with exact SHA and bytes or another authorized saved original; independently verify 178 risk-A cells (or all 282) including definition and missing symbols before full S acceptance.",
+      "unchanged": "A05-13 S HOLD, C HOLD_UNVERIFIED, I NOT_ASSESSED, A NOT_AUTHORIZED"
+    }
+  ],
+  "checks": {
+    "registered_index_exhausted_for_both": true,
+    "matched": "0/412 for each",
+    "original_source_refetches": 0,
+    "repair_attempts": 0,
+    "independent_cell_checks": 0,
+    "new_source_pass": 0,
+    "unavailable_outside_owner_archive_unknown": true
+  },
+  "overall": {
+    "itemCount": 109,
+    "S_PASS": 92,
+    "S_HOLD": 17,
+    "I_H01_2": "PASS_FOR_NAMED_USE_DEFINITION_ONLY",
+    "A": "NOT_AUTHORIZED",
+    "no_changes_to_existing_qa": true
+  },
+  "next": "Avoid repeated index scans and downloads until concrete provenance or code repair changes. For A05-13, use GitHub original lookup at target SHA/path, validate raw bytes and independent risk-A cells; for 05.pdf await #63 acceptance and retrievable original."
+}
