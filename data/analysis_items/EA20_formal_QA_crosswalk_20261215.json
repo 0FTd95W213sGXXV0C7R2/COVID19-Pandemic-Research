@@ -1,0 +1,966 @@
+{
+  "recorded_at_jst": "2026-12-15T17:34:52.534+09:00",
+  "source_branch": "research/acquisition-qa-r142",
+  "source_path": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+  "source_blob": "32bad92f7be852bb2d1fbdb158f8680a7873cc15",
+  "items": [
+    {
+      "id": "E00-1",
+      "legacy": "PASS",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "source": {
+          "status": "PASS",
+          "scope": "対応データあり・指定7条件QA合格（全国日次公表系列1,209日）／正式研究採用HOLD",
+          "reason": "Legacy 7/7 QA PASS, adopted in formal register; existing historical original/source check reused without new download or rerun. Verified all registered audit evidence paths exist.",
+          "evidence_refs": [
+            "data/audits/ORIGINAL_SOURCE_BATCH_R144_20261208.json",
+            "data/audits/REGISTER_QA_R192_20261208.json"
+          ]
+        },
+        "coverage": {
+          "status": "COMPLETE",
+          "scope": "対応データあり・指定7条件QA合格（全国日次公表系列1,209日）／正式研究採用HOLD",
+          "reason": "COMPLETE only for prior formally adopted or independently verified fixed registered publisher panel, not all conceivable temporal, municipal or demographic expansions.",
+          "study_scope_gap": "No remaining gap recorded in prior adopted fixed series"
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "named_use": null,
+          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "PASS",
+        "evidenced_registered_paths": 1,
+        "evidence_paths_verified": true
+      },
+      "formal_adoption": "ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "E00-4",
+      "legacy": "HOLD",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T23:22:38.833+09:00",
+        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "source": {
+          "status": "PASS",
+          "scope": "厚労省000983452.pdf p33、東京都北区指定検査機関、2022-06-06～08-22週、公表陽性率12値",
+          "reason": "既存Dot独立画像全数照合12/12、修正版CSV全値一致、同一原本SHA・取得JST・保存来歴読戻し確認。分母定義・全国範囲・版間統合は対象外。",
+          "evidence_refs": [
+            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+            "data/audits/DOT-AUD-20261209-33.json",
+            "data/processed/E00_4_KITA_POSITIVITY_IMAGE_VERIFIED_20261209.csv",
+            "data/audits/CHATGPT_E00_4_BOUNDED_SOURCE_QA_20261214.json"
+          ]
+        },
+        "coverage": {
+          "status": "PARTIAL_ACQUISITION",
+          "scope": "部分取得（北区週別公表陽性率10値）",
+          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
+          "study_scope_gap": "Define observed subset, verify original and obtain only truly missing coordinates"
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "named_use": null,
+          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "HOLD",
+        "evidenced_registered_paths": 1,
+        "evidence_paths_verified": true
+      },
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "E00-7",
+      "legacy": "HOLD",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T21:56:21.102+09:00",
+        "audit_reference": "data/audits/CHATGPT_E00_7_NATIONAL_1095_GITHUB_ORIGINAL_REHASH_QAV2_20261214.json",
+        "source": {
+          "status": "PASS",
+          "scope": "厚生労働省固定公開CSV原本で2020-05-09～2023-05-08全国ALLの重症者数日次1,095原値および同日次から計算した7日単純移動平均1,089値に限定。地域別・前期補完・2023-05-09の全公表範囲は含まない。",
+          "reason": "GitHub既保存公式CSVを独立UTF-8バイト再計算して130,329B/SHA-256 9a3947cf…（2026-12-08公式200取得原本記録と一致）。GitHub正規化CSV1,095/1,095日次ALL原値と一致、MA1,089/1,089算式一致、日付欠損重複0。JPSRE v20は旧厚労省サブドメインcovid19.mhlw.go.jpをOFFICIAL_HOST_NOT_APPROVEDとしてHTTP通信前に拒否するためowner保存・来歴読戻し未成立（JPSRE issue #56）；GitHub上の認証可能な保存原本読戻しと過去の一次取得来歴で本限定S判定を実施。",
+          "evidence_refs": [
+            "data/audits/R284_E00_7_SEVERE_1095_ORIGINAL_AND_1089_MA_RECHECK_20261211.json",
+            "data/audits/R300_E00_7_REGIONAL_STRUCTURE_20261211.json",
+            "data/audits/ORIGINAL_SOURCE_BATCH_R143_20261208.json",
+            "data/audits/CHATGPT_E00_7_NATIONAL_1095_GITHUB_ORIGINAL_REHASH_QAV2_20261214.json"
+          ]
+        },
+        "coverage": {
+          "status": "PARTIAL_ACQUISITION",
+          "scope": "同一保存版の全国日次2020-05-09～2023-05-08の1,095日・7日移動平均1,089日を原値検証済み。原本には2023-05-09 1日追加（ALL=60）。地域別値は1,096日中103日で何らかの欠損記号が存在。",
+          "reason": "全国ALL原値検証は合格だが、2023-05-09の別日が正規化対象外であること、都道府県欠測/報告定義差、2020年5月9日以前の補完を評価していない。全47地域合算や対象期間完全性を認定しない。",
+          "study_scope_gap": "47都道府県の欠測記号103日・地域定義・重症者定義変更、2020年5月9日以前の人工呼吸器/ICU別補完の非同定義、2023年5月9日公表値の未収載、年度・発表版履歴、分析用母集団接続。"
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "named_use": null,
+          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "HOLD",
+        "evidenced_registered_paths": 2,
+        "evidence_paths_verified": true,
+        "research_scope_gap": "47都道府県の欠測記号103日・地域定義・重症者定義変更、2020年5月9日以前の人工呼吸器/ICU別補完の非同定義、2023年5月9日公表値の未収載、年度・発表版履歴、分析用母集団接続。",
+        "source_versions": [
+          {
+            "url": "https://covid19.mhlw.go.jp/public/opendata/severe_cases_daily.csv",
+            "original_sha256": "9a3947cf629c12461978b1d847e668ef33500c354dc1892bf7727d3d0a9d5a61",
+            "bytes": 130329,
+            "archive": "data/raw/research/r143/E00-7.csv",
+            "verified_scope": "2020-05-09–2023-05-08 national ALL",
+            "JPSRE_owner_archive": "UNAVAILABLE_HOST_NOT_APPROVED"
+          }
+        ],
+        "evidence_refs": [
+          "data/audits/R284_E00_7_SEVERE_1095_ORIGINAL_AND_1089_MA_RECHECK_20261211.json",
+          "data/audits/R300_E00_7_REGIONAL_STRUCTURE_20261211.json",
+          "data/audits/ORIGINAL_SOURCE_BATCH_R143_20261208.json",
+          "data/audits/CHATGPT_E00_7_NATIONAL_1095_GITHUB_ORIGINAL_REHASH_QAV2_20261214.json"
+        ]
+      },
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "E00-8",
+      "legacy": "HOLD",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T22:00:04.500+09:00",
+        "audit_reference": "data/audits/CHATGPT_E00_8_NATIONAL_1095_GITHUB_SOURCE_QAV2_20261214.json",
+        "source": {
+          "status": "PASS",
+          "scope": "厚生労働省2023年8月公開固定CSV版の全国ALL累積死亡報告2020-05-09～2023-05-08 1,095値、同系列の日次報告増分1,094値、後方7日単純移動平均1,088値に限定。",
+          "reason": "GitHub公式原本2保存パスの内容が一致し、過去2026-12-08の公式取得記録の200,118B/SHA-256 4dc69ea3…と同じ版を識別。GitHub研究用全国日次に対する独立原値全1,095件一致、増分1,094件と後方7日移動平均1,088件を全件再計算して一致、日付重複欠落ゼロ。SHA-256原本の現ターン独立バイト再計算は未実施で、以前の公式原本ハッシュ監査とGitHub読み戻しに依拠。JPSRE v20は旧MHLWホストを通信前に拒否し所有者原本保存未成立（Issue #56）。",
+          "evidence_refs": [
+            "data/audits/ORIGINAL_SOURCE_BATCH_R144_20261208.json",
+            "data/audits/SOURCE_REUSE_R145_20261208.json",
+            "data/audits/CODEX_P0_E00_8_DEATHS_SAMPLE_20261211.json",
+            "data/audits/CHATGPT_E00_8_NATIONAL_1095_GITHUB_SOURCE_QAV2_20261214.json"
+          ]
+        },
+        "coverage": {
+          "status": "PARTIAL_ACQUISITION",
+          "scope": "2020-05-09～2023-05-08全国報告日別累積値1,095件／派生日次増分1,094件／7日移動平均1,088件のみ確認。原本には2023-05-09の追加観測値あり。",
+          "reason": "研究CSVは全国固定報告日系列の部分版。末日追加行、県別観測・欠測と定義、死亡発生日との相違、遡及訂正履歴を未認定。",
+          "study_scope_gap": "2023-05-09追加行、都道府県別データ、死亡日と報告日の乖離、訂正版と地域不明、初日以前を基準とする増分／7日平均、研究分析上の母集団接続。"
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "named_use": null,
+          "reason": "実際の異系列結合・死亡率分母との整合性は検証していない。"
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "HOLD",
+        "evidenced_registered_paths": 2,
+        "evidence_paths_verified": true,
+        "research_scope_gap": "2023-05-09追加行、都道府県別データ、死亡日と報告日の乖離、訂正版と地域不明、初日以前を基準とする増分／7日平均、研究分析上の母集団接続。",
+        "source_versions": [
+          {
+            "url": "https://covid19.mhlw.go.jp/public/opendata/deaths_cumulative_daily.csv",
+            "original_sha256": "4dc69ea34da6bc6ba7874568b7f95560d06d63a4e012d8261f84bdaff00dc7f0",
+            "bytes": 200118,
+            "archive": "data/raw/research/r143/E00-8.csv",
+            "verified_scope": "2020-05-09–2023-05-08 national ALL",
+            "JPSRE_owner_archive": "UNAVAILABLE_HOST_NOT_APPROVED"
+          }
+        ],
+        "evidence_refs": [
+          "data/audits/ORIGINAL_SOURCE_BATCH_R144_20261208.json",
+          "data/audits/SOURCE_REUSE_R145_20261208.json",
+          "data/audits/CODEX_P0_E00_8_DEATHS_SAMPLE_20261211.json",
+          "data/audits/CHATGPT_E00_8_NATIONAL_1095_GITHUB_SOURCE_QAV2_20261214.json"
+        ]
+      },
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "E00-12",
+      "legacy": "HOLD",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T23:09:21.514+09:00",
+        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "source": {
+          "status": "PASS",
+          "scope": "2024 W14–17 private laboratory genomic surveillance, 140 specimens, 20 published leaf categories, PDF p1",
+          "reason": "Publisher PDF text all rows reconciled; independent SHA and CSV readback verified",
+          "evidence_refs": [
+            "data/audits/CHATGPT_E00_12_FINAL_QA_20261214.json",
+            "data/processed/E00_12_W14_17_PUBLISHED_LINEAGES_20261214.csv",
+            "data/audits/CHATGPT_E00_12_INDEPENDENT_SHA_20261214.json"
+          ],
+          "passed_at_jst": "2026-12-14T23:09:21.514+09:00"
+        },
+        "coverage": {
+          "status": "PARTIAL_ACQUISITION",
+          "scope": "部分取得（既存監査記録の3数値、原典再照合未実施）",
+          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
+          "study_scope_gap": "W26–29 unresolved; no full pandemic series; Others not disaggregated; not population prevalence"
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "named_use": null,
+          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "HOLD",
+        "evidenced_registered_paths": 1,
+        "evidence_paths_verified": true
+      },
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "E00-13",
+      "legacy": "HOLD",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T23:20:49+09:00",
+        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "source": {
+          "status": "PASS",
+          "scope": "厚労省001243482.csv、2024-09-24、47都道府県、接種回数14系列、816セル全数一致。接種率・他系列は対象外",
+          "reason": "公式原本保存・読戻し、独立SHA-256、全816セル独立照合完了。NDJSONとの系列間差異は統合未認定として維持。",
+          "evidence_refs": [
+            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+            "data/audits/CODEX_PRIORITY5_SCOPE_EVIDENCE.json",
+            "data/audits/CHATGPT_E00_13_PREFECTURE_658_CELL_CHECK_20261214.json",
+            "data/audits/CHATGPT_E00_13_TWO_MHLW_CSV_ACQUISITION_20261214.json"
+          ]
+        },
+        "coverage": {
+          "status": "PARTIAL_ACQUISITION",
+          "scope": "部分取得（公式接種回数22・接種率14数値）",
+          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
+          "study_scope_gap": "日別サマリーは3月31日まで。NDJSONとの単純照合は日別2,741/7,595・県別328/329で原値差。母集団・締め時点・訂正の相違が未解明。人口分母は2023年1月1日住基、死亡者除外は厚労省注記の適用範囲に限定。率は原表値のまま。"
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "named_use": null,
+          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "HOLD",
+        "evidenced_registered_paths": 2,
+        "evidence_paths_verified": true
+      },
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "A01-1",
+      "legacy": "HOLD",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T21:52:22.833+09:00",
+        "audit_reference": "data/audits/CHATGPT_A01_1_FDMA_44308_INDEPENDENT_FULL_XML_CSV_20261214.json",
+        "source": {
+          "status": "PASS",
+          "scope": "総務省消防庁公式原本固定版の52消防本部×4系列、計836週次列の44,308原表座標（数値44,307・空欄1）およびGitHub正規化CSVへのリテラル転記検証だけに限定。全消防本部・全国47県推計や期間比較まで認定しない。",
+          "reason": "消防庁の現行公式XLSXをJPSRE v20所有者保存へ1度登録し、GitHub既存公式原本とSHA-256が完全一致。JPSRE原本+来歴読戻し確認。GitHub保存XLSX原バイトを独立JSのZIP/DEFLATE/XMLで実解析し、GitHub正規化CSV全44,308セルを原Excel座標・値・欠測種別で独立完全照合（44,307数値＋空欄1一致、0差異・0重複）。835完全週で原表印字52本部合計も整合。旧監査の今回・全体の週次260列は元原本と正規化CSVでは261列、52数値セル追加分を確認し修正注記。内蔵JPSRE Excel parserはXLSX_XML_FORBIDDENで停止、直ったとは認定しない。",
+          "evidence_refs": [
+            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+            "data/audits/CODEX_ISSUE20_A01_1_FDMA_COHORT_COLUMN_CORRECTION.json",
+            "data/audits/CHATGPT_A01_1_FDMA_52HQ_WEEKLY_SOURCE_STORAGE_GATE_20261214.json",
+            "data/audits/CHATGPT_A01_1_GITHUB_ARCHIVED_XLSX_SHA256_INDEPENDENT_READBACK_20261214.json",
+            "data/audits/CHATGPT_A01_1_FDMA_44308_INDEPENDENT_FULL_XML_CSV_20261214.json"
+          ]
+        },
+        "coverage": {
+          "status": "PARTIAL_ACQUISITION",
+          "scope": "固定公式版で52選定消防本部・4週次系列・836週次列（1系列261、前年同期261、コロナ疑い157、非疑い157）、本部原数値43,471＋原表空欄1＋52本部印字合計836の44,308公表座標。固定原本原値QAは完了。",
+          "reason": "研究要求の全消防本部・全国都道府県、調査対象本部の時期別変化、原典公表時点と週ラベル261対既往260の不一致、2020年前後の集計定義・周辺系列接続は未確定。原本値一致だけでは公表対象母集団の推定・一般化は認めない。",
+          "study_scope_gap": "52本部の選定母集団・時期別参加変更、全消防本部や47都道府県全体の別原本、公表版と週次ヘッダの260対261差、秋田市消防本部2022年3月7～13日空欄の原典理由、全年度の定義差。空欄をゼロにしない。"
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "named_use": null,
+          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "HOLD",
+        "evidenced_registered_paths": 2,
+        "evidence_paths_verified": true,
+        "evidence_refs": [
+          "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+          "data/audits/CODEX_ISSUE20_A01_1_FDMA_COHORT_COLUMN_CORRECTION.json",
+          "data/audits/CHATGPT_A01_1_FDMA_52HQ_WEEKLY_SOURCE_STORAGE_GATE_20261214.json",
+          "data/audits/CHATGPT_A01_1_GITHUB_ARCHIVED_XLSX_SHA256_INDEPENDENT_READBACK_20261214.json",
+          "data/audits/CHATGPT_A01_1_FDMA_44308_INDEPENDENT_FULL_XML_CSV_20261214.json"
+        ],
+        "research_scope_gap": "52本部の選定母集団・時期別参加変更、全消防本部や47都道府県全体の別原本、公表版と週次ヘッダの260対261差、秋田市消防本部2022年3月7～13日空欄の原典理由、全年度の定義差。空欄をゼロにしない。",
+        "source_versions": [
+          {
+            "url": "https://www.fdma.go.jp/disaster/coronavirus/items/coronavirus_data.xlsx",
+            "sha256": "bc586c494b32dd83c8d79c1ffd736e828ca208c93a7932667c5a606e1a6a4101",
+            "archived_at_jst": "2026-12-14T21:48:41.917+09:00",
+            "last_modified": "2026-05-07T06:56:24Z",
+            "jpsre_provenance_sha256": "0bc67ce18576e557fcb5347b5d0a0321a2dcff3ab088940103d72e3e0722811e",
+            "fixed_scope": "52 HQ × four series, 44,308 published workbook cells"
+          }
+        ]
+      },
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "A01-3",
+      "legacy": "PASS",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "source": {
+          "status": "PASS",
+          "scope": "対応データあり・取得範囲確定（2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+          "reason": "Legacy 7/7 QA PASS, adopted in formal register; existing historical original/source check reused without new download or rerun. Verified all registered audit evidence paths exist.",
+          "evidence_refs": [
+            "data/audits/BATCH_ORIGINAL_R137_20261208.json",
+            "data/audits/REGISTER_QA_R192_20261208.json"
+          ]
+        },
+        "coverage": {
+          "status": "COMPLETE",
+          "scope": "対応データあり・取得範囲確定（2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+          "reason": "COMPLETE only for prior formally adopted or independently verified fixed registered publisher panel, not all conceivable temporal, municipal or demographic expansions.",
+          "study_scope_gap": "No remaining gap recorded in prior adopted fixed series"
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "named_use": null,
+          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "PASS",
+        "evidenced_registered_paths": 1,
+        "evidence_paths_verified": true
+      },
+      "formal_adoption": "ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "A01-6",
+      "legacy": "PASS",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "source": {
+          "status": "PASS",
+          "scope": "対応データあり・取得範囲確定（2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+          "reason": "Legacy 7/7 QA PASS, adopted in formal register; existing historical original/source check reused without new download or rerun. Verified all registered audit evidence paths exist.",
+          "evidence_refs": [
+            "data/audits/BATCH_ORIGINAL_R137_20261208.json",
+            "data/audits/ORIGINAL_SOURCE_BATCH_R144_20261208.json",
+            "data/audits/REGISTER_QA_R192_20261208.json"
+          ]
+        },
+        "coverage": {
+          "status": "COMPLETE",
+          "scope": "対応データあり・取得範囲確定（2017～2024年）／指定7条件QA合格／正式研究採用HOLD",
+          "reason": "COMPLETE only for prior formally adopted or independently verified fixed registered publisher panel, not all conceivable temporal, municipal or demographic expansions.",
+          "study_scope_gap": "No remaining gap recorded in prior adopted fixed series"
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "named_use": null,
+          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "PASS",
+        "evidenced_registered_paths": 1,
+        "evidence_paths_verified": true
+      },
+      "formal_adoption": "ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "A02-1",
+      "legacy": "HOLD",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-15T01:04:48.841+09:00",
+        "audit_reference": "data/audits/CHATGPT_A02_1_T04_2020_PROVENANCE_20261215.json",
+        "source": {
+          "status": "PASS",
+          "scope": "2020年病院報告年間都道府県編第4表、都市再掲81地域×4病院区分324座標のみ。",
+          "reason": "JPSRE公式原本5627 bytes SHA256 matches prior independent Dot original; durable readback verified; 324/324 city coordinates match independent source transcription within 640/640 two-year crosswalk. 2019 and other series not promoted.",
+          "evidence_refs": [
+            "data/audits/CHATGPT_A02_1_T04_2020_PROVENANCE_20261215.json",
+            "data/audits/CHATGPT_A02_1_CITY_640_CROSSWALK_20261215.json",
+            "data/audits/DOT-AUD-20261211-41_A02_1_G4_2019_2020_RESULT.json"
+          ]
+        },
+        "coverage": {
+          "status": "PARTIAL_ACQUISITION",
+          "scope": "部分取得・全国病院外来患者延数2017～2024年の月次・年計を保存／実患者数・地域全範囲・独立照合HOLD；R296全国外来2017～2020年150件（過年度月次・2018/2019年計）を非重複正規化／R297同4年・47都道府県別G4各4区分752件を非重複正規化（2017～2020年188地域年×4区分）／暫定統合累積53,361件、A02-1正式採用HOLD；R298：2017–2018年の指定都市・特別区・中核市再掲576件（569数値＋7原典記号）を追加、非加算・HOLD／R299：2019–2020年都市再掲640件追加（数値633、原典記号7）",
+          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
+          "study_scope_gap": "延数と実人数、都市コード、診療科・地域・年度の範囲が残る。再掲は加算しない。"
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "named_use": null,
+          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "HOLD",
+        "evidenced_registered_paths": 1,
+        "evidence_paths_verified": true
+      },
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "A02-2",
+      "legacy": "PASS",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "source": {
+          "status": "PASS",
+          "scope": "全国月次2017～2024年・年計8＋月次96・公式104/104値一致／指定7条件QA合格（全国総数系列）／研究正式採用HOLD",
+          "reason": "Legacy 7/7 QA PASS, adopted in formal register; existing historical original/source check reused without new download or rerun. Verified all registered audit evidence paths exist.",
+          "evidence_refs": [
+            "data/audits/A02_2_EIGHT_YEAR_OFFICIAL_FINAL_QA_R139_20261208.json",
+            "data/audits/REGISTER_QA_R192_20261208.json"
+          ]
+        },
+        "coverage": {
+          "status": "COMPLETE",
+          "scope": "全国月次2017～2024年・年計8＋月次96・公式104/104値一致／指定7条件QA合格（全国総数系列）／研究正式採用HOLD",
+          "reason": "COMPLETE only for prior formally adopted or independently verified fixed registered publisher panel, not all conceivable temporal, municipal or demographic expansions.",
+          "study_scope_gap": "No remaining gap recorded in prior adopted fixed series"
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "named_use": null,
+          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "PASS",
+        "evidenced_registered_paths": 1,
+        "evidence_paths_verified": true
+      },
+      "formal_adoption": "ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "A02-14",
+      "legacy": "HOLD",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T19:12:00+09:00",
+        "audit_reference": "data/audits/CHATGPT_QA_V2_A02_14_PUBLISHER_DIRECT_CITATION_20261214.json",
+        "source": {
+          "status": "PASS",
+          "scope": "Two fixed primary publisher HTML articles, direct-literal citation only: 21-country PRS (2023) and Vietnamese migrants in Japan (2023). Does not cover all Japan population.",
+          "reason": "Original source published HTML and publisher URL/JST/SHA256 provenance logged previously, GitHub original blobs read back, selected article methods and quoted values verified directly with limited-citation QA rule. Original survey data, entire national longitudinal coverage and equivalence of the two outcomes remain unverified.",
+          "evidence_refs": [
+            "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json",
+            "data/raw/research/issue20-scope/A02-14-survey-publisher.html",
+            "data/raw/research/issue20-scope/A02-14-migrant-article.html",
+            "data/audits/CHATGPT_QA_V2_A02_14_PUBLISHER_DIRECT_CITATION_20261214.json"
+          ]
+        },
+        "coverage": {
+          "status": "PARTIAL_ACQUISITION",
+          "scope": "部分取得（未充足医療ニーズ調査）",
+          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
+          "study_scope_gap": "日本の全住民、複数時点・地域別の対象を満たさない。二つの自己申告指標・標本の統合不可。"
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "named_use": null,
+          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "HOLD",
+        "evidenced_registered_paths": 4,
+        "evidence_paths_verified": true
+      },
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "A03-4",
+      "legacy": "HOLD",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T22:35:36.292+09:00",
+        "audit_reference": "data/audits/CHATGPT_A03_4_BOUNDED_SOURCE_ADOPTION_20261214.json",
+        "source": {
+          "status": "PASS",
+          "scope": "2019/2022 national survey 264 distinct coordinates and FY2021 administrative national 45 coordinates only",
+          "reason": "Six official CSV originals independently hashed and read back; fixed 309 extracted coordinates fully compared with official CSV. No inference to other coordinates.",
+          "evidence_refs": [
+            "data/audits/CHATGPT_A03_4_BOUNDED_SOURCE_ADOPTION_20261214.json",
+            "data/audits/CHATGPT_A03_4_FOUR_CSV_INDEPENDENT_SHA_20261214.json",
+            "data/audits/CHATGPT_A03_4_SURVEY_INDEPENDENT_SHA_20261214.json",
+            "data/audits/CHATGPT_A03_4_SURVEY_NATIONAL_CSV_API_20261214.json",
+            "data/audits/CHATGPT_A03_4_ELIGIBLE_AGE_CSV_API_FINAL_20261214.json",
+            "data/audits/CHATGPT_A03_4_TWO_CSV_HEADER_READBACK_20261214.json",
+            "data/audits/CHATGPT_A03_4_CSV_PARSE_HEADER_20261214.json",
+            "data/audits/CHATGPT_A03_4_CERVICAL_CSV_COMPARE_20261214.json"
+          ]
+        },
+        "coverage": {
+          "status": "PARTIAL_ACQUISITION",
+          "scope": "部分取得・全国公表値追加／定義・範囲HOLD",
+          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
+          "study_scope_gap": "2016 and other regional/age/sex coordinates outside fixed 309-cell scope remain unadmitted; full study coverage not certified."
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "named_use": null,
+          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "HOLD",
+        "evidenced_registered_paths": 2,
+        "evidence_paths_verified": true
+      },
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "A03-6",
+      "legacy": "HOLD",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-15T00:53:18.307079+09:00",
+        "audit_reference": "data/audits/CHATGPT_A03_6_2023_REPORT_FULL_BINARY_SHA_S_GATE_20261215.json",
+        "source": {
+          "status": "PASS",
+          "scope": "院内がん登録の2022年版表5-4、継続749施設の2018–22年255セル。2023年版は別版。",
+          "reason": "2023年版との施設構成・残差の解釈、および人口ベースの研究範囲は未認定。",
+          "evidence_refs": [
+            "data/audits/CODEX_QA_20261215_A03-6_SOURCE.json",
+            "data/raw/research/codex-qa-20261215/A03-6-NCC-2022.pdf",
+            "data/audits/CHATGPT_A03_6_2022_TABLE54_255_CELL_CHECK_20261215.json",
+            "data/audits/CHATGPT_A03_6_2022_SOURCE_ARCHIVE_AND_255_CANDIDATE_TRIAGE_20261215.json",
+            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+            "data/audits/CODEX_ORIGINAL_ACQUISITION_MANIFEST_20261213.json",
+            "data/audits/CHATGPT_A03_6_2023_TABLE54_REMAINING18_105_OFFICIAL_CELL_CROSSCHECK_20261215.json",
+            "data/audits/DOT-AUD-20261209-28.json",
+            "data/processed/A03_6_HBCR_STAGE_REBUILT_20261208.csv",
+            "data/audits/CHATGPT_A03_6_2023_REPORT_FULL_BINARY_SHA_S_GATE_20261215.json",
+            "data/audits/ORIGINAL_SOURCE_BATCH_R144_20261208.json",
+            "data/raw/research/r144/e5c14d371ae9ecc8a458b614178b860c691942ac8fd7fe9ffaf2e7a555380146.pdf"
+          ]
+        },
+        "coverage": {
+          "status": "PARTIAL_ACQUISITION",
+          "scope": "2023版6部位・36群210公表セルのS原本確認は閉じた。2022版255行は別版・別施設群のため未認定。",
+          "reason": "2023版表5-4の公表原本と全210原表値は照合済み。2022版独立原本・セルは別途必要、2018図のN相違、非掲出病期残差の分類、研究要求の全国外挿が未確定。 2022 source PDF exact saved binary and independent 255 publisher-value comparison still pending; candidate structural checks are not source validation.",
+          "study_scope_gap": "Verify original scope/unit/denominator and version; publish source-specific bounded subset only"
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "named_use": null,
+          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "HOLD",
+        "evidenced_registered_paths": 2,
+        "evidence_paths_verified": true
+      },
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "A03-14",
+      "legacy": "HOLD",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-15T11:02:00+09:00",
+        "audit_reference": "data/audits/CHATGPT_A03_14_TERASHIMA2022_BOUNDED_SOURCE_SHA256_S_PASS_20261215.json",
+        "source": {
+          "status": "PASS",
+          "scope": "Terashimaら2022、単施設・治療済み病理診断確定肺がん患者の公表診断経路区間（Table2全患者、Table7症状/紹介群）に限定。2020年3月–2021年3月対2018年3月–2019年3月。",
+          "reason": "PMC9128063.1配布の出版社原著431136バイトをGitHub全量読み戻し、独立実装SHA-256再計算が取得時SHAと一致。標準SHA検算2件PASS。Table2の17公表座標、Table7の34公表座標の既存独立原著照合51/51一致。未検証の全国・政策因果・患者除外分は範囲外。",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9128063/",
+          "source_sha256": "bc55b169985504285598919c877e9f87958700c18aa44d99b47a2591006e20f3",
+          "evidence_refs": [
+            "data/audits/CHATGPT_A03_14_TERASHIMA2022_BOUNDED_SOURCE_SHA256_S_PASS_20261215.json",
+            "data/audits/CODEX_BATCH_20261215_ADDENDUM_ORIGINAL_QA.json",
+            "data/audits/CHATGPT_A03_14_TERASHIMA_TABLE7_INDEPENDENT_REVIEW_20261215.json",
+            "data/raw/research/codex-batch-followup-20261215/A03-14_PMC9128063.1.pdf"
+          ]
+        },
+        "coverage": {
+          "status": "PARTIAL_ACQUISITION",
+          "scope": "日本国内の単施設で肺がん診断・治療が行われた対象患者の観測済み公表区間のみ",
+          "reason": "他施設、全国、診断非確定者、支持療法のみ患者等を含まない。初診前の受診遅延、初診から病理診断まで、診断から治療開始までを混同しない。因果効果の推定なし。",
+          "study_scope_gap": "全国・47県の直接測定、非受診・非確定診断、政策別遅延の因果推定、長期変化は未取得。"
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "named_use": null,
+          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "HOLD",
+        "evidenced_registered_paths": 2,
+        "evidence_paths_verified": true,
+        "research_scope_gap": "全国・47県の直接測定、非受診・非確定診断、政策別遅延の因果推定、長期変化は未取得。",
+        "source_versions": [
+          {
+            "format": "PMC OA publisher PDF",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9128063.1/PMC9128063.1.pdf",
+            "path": "data/raw/research/codex-batch-followup-20261215/A03-14_PMC9128063.1.pdf",
+            "sha256": "bc55b169985504285598919c877e9f87958700c18aa44d99b47a2591006e20f3",
+            "bytes": 431136,
+            "acquired_at_jst": "2026-12-15T10:06:21.549648+09:00"
+          }
+        ]
+      },
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "A04-1",
+      "legacy": "HOLD",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "source": {
+          "status": "PASS",
+          "scope": "43 original G-MIS dated CSV snapshots, 116214 facility rows and 348642 metric cells",
+          "reason": "R456: all 43 saved official G-MIS CSV originals independently rehashed; direct original-versus-candidate 348642/348642 metrics matched; source-only PASS for those exact published 43 snapshots, not all desired dates/facilities and not treating 未報告 as current.",
+          "evidence_refs": [
+            "data/audits/R456_GMIS_43_SNAPSHOT_348642_INDEPENDENT_DIRECT_COMPARE.json",
+            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+          ]
+        },
+        "coverage": {
+          "status": "LIMITED_PUBLISHED",
+          "scope": "GMIS保存候補43公表時点確認済・原典・定義HOLD",
+          "reason": "43 saved publication snapshots; Ibaraki absent from final five publication dates; 3165 facility-snapshot rows 未報告 and original coverage excludes other institutions; retain those as source limits.",
+          "study_scope_gap": "R456 technical source-vs-candidate 348642/348642 exact, blank facility IDs 50 rows retained. Research item scope remains HOLD: 43 irregular snapshots only, Ibaraki not reported in final five dates, unreported 3165 stale-value risk; requirements of full period/regions/meaning must be met."
+        },
+        "integration": {
+          "status": "HOLD_FOR_NAMED_USE",
+          "named_use": "All-47-prefecture complete contemporary hospital/patient data for each missing Ibaraki snapshot and unreported facility records",
+          "reason": "Not certified for the named invalid source coverage or sampling situation."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "HOLD",
+        "evidenced_registered_paths": 2,
+        "evidence_paths_verified": true
+      },
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "A04-3",
+      "legacy": "HOLD",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "source": {
+          "status": "PASS",
+          "scope": "43 original G-MIS dated CSV snapshots, 116214 facility rows and 348642 metric cells",
+          "reason": "R456: all 43 saved official G-MIS CSV originals independently rehashed; direct original-versus-candidate 348642/348642 metrics matched; source-only PASS for those exact published 43 snapshots, not all desired dates/facilities and not treating 未報告 as current.",
+          "evidence_refs": [
+            "data/audits/R456_GMIS_43_SNAPSHOT_348642_INDEPENDENT_DIRECT_COMPARE.json",
+            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json"
+          ]
+        },
+        "coverage": {
+          "status": "LIMITED_PUBLISHED",
+          "scope": "GMIS保存候補43公表時点確認済・原典・定義HOLD",
+          "reason": "43 saved publication snapshots; Ibaraki absent from final five publication dates; 3165 facility-snapshot rows 未報告 and original coverage excludes other institutions; retain those as source limits.",
+          "study_scope_gap": "R456 technical source-vs-candidate 348642/348642 exact, blank facility IDs 50 rows retained. Research item scope remains HOLD: 43 irregular snapshots only, Ibaraki not reported in final five dates, unreported 3165 stale-value risk; requirements of full period/regions/meaning must be met."
+        },
+        "integration": {
+          "status": "HOLD_FOR_NAMED_USE",
+          "named_use": "All-47-prefecture complete contemporary hospital/patient data for each missing Ibaraki snapshot and unreported facility records",
+          "reason": "Not certified for the named invalid source coverage or sampling situation."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "HOLD",
+        "evidenced_registered_paths": 2,
+        "evidence_paths_verified": true
+      },
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "A05-1",
+      "legacy": "PASS",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "source": {
+          "status": "PASS",
+          "scope": "対応データあり・指定7条件QA合格（全国及び47都道府県の総人口384値）／正式研究採用HOLD",
+          "reason": "Legacy 7/7 QA PASS, adopted in formal register; existing historical original/source check reused without new download or rerun. Verified all registered audit evidence paths exist.",
+          "evidence_refs": [
+            "data/metadata/a05/population_candidate.csv",
+            "data/metadata/a05/population_audit.json",
+            "data/audits/R145_API_POPULATION_SUBSET.json",
+            "data/audits/R145_API_POPULATION_2021_2024.json"
+          ]
+        },
+        "coverage": {
+          "status": "COMPLETE",
+          "scope": "対応データあり・指定7条件QA合格（全国及び47都道府県の総人口384値）／正式研究採用HOLD",
+          "reason": "COMPLETE only for prior formally adopted or independently verified fixed registered publisher panel, not all conceivable temporal, municipal or demographic expansions.",
+          "study_scope_gap": "No remaining gap recorded in prior adopted fixed series"
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "named_use": null,
+          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "PASS",
+        "evidenced_registered_paths": 1,
+        "evidence_paths_verified": true
+      },
+      "formal_adoption": "ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "A05-2",
+      "legacy": "HOLD",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "source": {
+          "status": "PASS",
+          "scope": "部分取得（R246～R259 北海道・青森・岩手・宮城・秋田・山形・福島・茨城・栃木・群馬・埼玉・千葉・東京・神奈川・大阪・兵庫・奈良・和歌山・鳥取・島根・岡山・広島・山口・徳島・香川・愛媛・高知・福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島・沖縄の2017～2020年総人口7,980数値を追加暫定統合／他地域・他年・独立監査HOLD）；R261：R147保存済み三重県（24000）2017～2020年総人口228件を再取得なしで正規化して統合。R237～259既存46府県＋三重＝全47都道府県の当該同表・期間を正規化（同表10,716座標、独立原典監査・版接続はHOLD）",
+          "evidence": [
+            "data/audits/R482_A05_2_ARCHIVED_VINTAGE_DENOMINATOR_COMPATIBILITY_GATES.json",
+            "data/audits/R480_A05_2_43776_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json",
+            "data/audits/R481_A05_2_13824_ORIGINAL_XLSX_INDEPENDENT_SAMPLE_QA.json"
+          ],
+          "reason": "Fixed published Table10/11 2017-2024 panel 57600/57600 archived, independent original cell samples 5320/5320 matched and source SHA/readback previously audited; does not certify other numerator joins.",
+          "evidence_refs": [
+            "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+            "data/audits/R264_A05_2_2021_2024_T10_T11_VERIFICATION.json",
+            "data/audits/DOT-AUD-20261210-34_A05_2_TABLE10_SERIES_BRIDGE.json",
+            "data/audits/R457_A05_2_21432_DIRECT_XLSX_SOURCE_BRIDGE.json"
+          ]
+        },
+        "coverage": {
+          "status": "COMPLETE",
+          "scope": "部分取得（R246～R259 北海道・青森・岩手・宮城・秋田・山形・福島・茨城・栃木・群馬・埼玉・千葉・東京・神奈川・大阪・兵庫・奈良・和歌山・鳥取・島根・岡山・広島・山口・徳島・香川・愛媛・高知・福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島・沖縄の2017～2020年総人口7,980数値を追加暫定統合／他地域・他年・独立監査HOLD）；R261：R147保存済み三重県（24000）2017～2020年総人口228件を再取得なしで正規化して統合。R237～259既存46府県＋三重＝全47都道府県の当該同表・期間を正規化（同表10,716座標、独立原典監査・版接続はHOLD）",
+          "caveats": [
+            "2017-2019 interpolated retrospective vintage, 2020 census, 2021-2024 annual estimate editions distinct",
+            "as-issued earlier-year age-sex regional differences not independently established",
+            "Published October 1 population estimates do not establish daily/monthly population exposure"
+          ],
+          "reason": "COMPLETE only for prior formally adopted or independently verified fixed registered publisher panel, not all conceivable temporal, municipal or demographic expansions.",
+          "study_scope_gap": "2020-10-01 population base pivot is newly verified 5472/5472 same-coordinate published values between 2015–20 interpolated revision and 2020 census-based 5-year age data. Remaining: as-issued annual editions versus 2017–19 revised population values at age×sex×prefecture coordinates; 2021–24 future revisions; denominator eligibility for each actual research numerator's population universe/date/age/sex; all formal conditions 2 and 3 remain partial until bounded-to-whole-scope semantic audit."
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "note": "Not certified for any other numerator/denominator use; eligibility requires actual use-specific comparison",
+          "named_use": null,
+          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED",
+          "note": "No new statistical/causal analysis authorized"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "HOLD",
+        "evidenced_registered_paths": 27,
+        "evidence_paths_verified": true
+      },
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_permission": false
+    },
+    {
+      "id": "A05-13",
+      "legacy": "HOLD",
+      "qa_v2": {
+        "framework": "management/QA_STANDARD_20261214.md",
+        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "source": {
+          "status": "HOLD",
+          "scope": "関連データあり・直接対応未確認",
+          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "evidence_refs": [
+            "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+            "data/audits/DOT-AUD-20261211-14_A04_GMIS_RESULT.json",
+            "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+          ]
+        },
+        "coverage": {
+          "status": "HOLD_UNVERIFIED",
+          "scope": "関連データあり・直接対応未確認",
+          "reason": "Historical register has an unresolved source-meaning, version, target-population, or time/geography coverage question; insufficient publisher metadata to classify missing scope as legitimately nonpublished.",
+          "study_scope_gap": "職員配置・勤務可能時間と当該ベッドを同一施設時点で結合できる実稼働台帳が残る。"
+        },
+        "integration": {
+          "status": "NOT_ASSESSED",
+          "named_use": null,
+          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+        },
+        "analysis": {
+          "status": "NOT_AUTHORIZED"
+        },
+        "risk": {
+          "tier": "A",
+          "classification": "PROVISIONAL",
+          "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
+        },
+        "legacy_qa_status": "HOLD",
+        "evidenced_registered_paths": 3,
+        "evidence_paths_verified": true
+      },
+      "formal_adoption": "NOT_ADOPTED",
+      "analysis_permission": false
+    }
+  ],
+  "warning": "Item-level evidence only; do not apply PASS to all CSV rows without matching scope."
+}
