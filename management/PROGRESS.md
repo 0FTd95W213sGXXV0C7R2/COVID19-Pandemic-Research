@@ -2950,3 +2950,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 ### 2026-12-15T12:51:15.410+09:00／C03-13 JILPT所有者原本索引完遂
 - [監査](../data/audits/C03-13_JILPT_OWNER_INDEX_FINAL_20261215.json)：offset320–420の101件を4ページ検索、該当0、indexedScanComplete=true、coverageComplete=false。過去320件と合わせ421件。指定URLの登録索引のみ、原本不存在は未証明。同一検索の反復停止。
 - [図1算術監査](../data/audits/C03-13_FIGURE1_HOUSING_SUPPORT_ARITHMETIC_GATE_20261215.json)：非加重丸め仮定下の不整合候補、正値未確定。表3の既存84セル照合とは別。Codex利用不可、Issue #24の実行を前提としない。原本バイト・SHA未達、S-HOLD、新規昇格0、分析なし。次は許可済み原本取得経路の実行または他HOLDの証拠確認。B03-9対象外。
+
+
+### 2026-12-15T12:52:49+09:00／C04-17：2024・2025年「76飲食店」既存XLSX原本2件を独立全バイトSHA再検証しe-Stat原値照合
+- [本監査](../data/audits/CHATGPT_C04_9_2024_2025_EXISTING_XLSX_ORIGINAL_INDEPENDENT_SHA_AND_ESTAT_CELLS_20261215.json)で既存Dotの[原本・座標QA](../data/audits/DOT-AUD-20261211-39_R293_2024_2025_XLSX_RESULT.json)を再利用。GitHub保存の元XLSX2件をbase64で全量読戻し、独立JS SHA-256実装で全バイト再計算。2024年19,955Bではなく**18,955B**、SHA `a9e888be2807dc7155bc98f5ac6345dcac42950026a6db0dd0d7960f81ad4ebd`、Git blob `386159d9cdbbeb3e9d4c059c3906a7adae43eece`；2025年15,237B、SHA `908552616e790e70a92a1b80b6c0c7a378e93ed97fac414d9449d1f724b1344f`、Git blob `fdbf902184f805a2e2b4ceb176aba6cc6e7b2f94`、各々既存監査SHA完全一致（2/2）。
+- JPSRE v20公式e-Stat年次表を条件固定で再読：事業活動・全国・76飲食店・2024年 `0004012604` =1,774,186百万円、2025年 `0004024069` =1,629,957百万円。両方1件/1ページで完走、過去Dot監査の実原本セル `A010meta!K36`／`m010!E46` と**2/2一致**。事業所・企業等別L36/F46は別軸なので誤接合しない。
+- **当該2版・2原値の限定Source QA=PASS**（元XLSX2件の実体SHA+GitHub原本読戻し、既存原セルの独立QA、今回の公式API値確認に限定）。原本セルを本ターンに再パースしたと主張しない。2013～2019年の改訂系列と研究要求全体は未完成。既知の2017版はJPSRE `ARCHIVE_EGRESS_DENIED` のため取得反復を停止。全項目C04-9は **S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED、正式109項目S-PASS104・S-HOLD5維持（新規昇格0）**。原本再DL0、Codex0、新規分析0。
