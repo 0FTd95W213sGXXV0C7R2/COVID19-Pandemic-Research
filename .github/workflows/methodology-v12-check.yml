@@ -5,6 +5,7 @@ on:
     paths:
       - scripts/methodology_v12_primitives.py
       - scripts/methodology_v12_input_audit.py
+      - scripts/methodology_v12_replay.py
       - data/analysis_items/ANALYSIS_MASTER_MANIFEST_850_20261216.csv
       - .github/workflows/methodology-v12-check.yml
   workflow_dispatch:
@@ -22,7 +23,10 @@ jobs:
       - run: pip install -r requirements-figures.txt
       - run: python scripts/methodology_v12_primitives.py
       - run: python scripts/methodology_v12_input_audit.py
+      - run: python scripts/methodology_v12_replay.py
       - uses: actions/upload-artifact@v4
         with:
           name: methodology-input-audit
-          path: data/analysis_results/methodology_v12_input_audit/
+          path: |
+            data/analysis_results/methodology_v12_input_audit/
+            data/analysis_results/methodology_v12_replay/
