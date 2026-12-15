@@ -67,7 +67,7 @@ res.loc[(res.q_hac<ALPHA)&(res.hac_standardized_beta.abs()>=MIN_ABS_BETA),"class
 # This is evidence against effects larger than the bound, not proof of exactly zero.
 res.loc[(res.ci90_low>-EQUIV_BOUND)&(res.ci90_high<EQUIV_BOUND),"classification"]="bounded_near_zero"
 res.to_csv(OUT/"all_tested_pairs.csv",index=False,encoding="utf-8-sig")
-selected=res[res.classification!="not_selected"]
+selected=res[res.classification.isin(["notable_association","statistically_significant_small_association","bounded_near_zero"])]
 for _,row in selected.iterrows():
     z=df[["month",row.x,row.y]].copy()
     z[row.x]=pd.to_numeric(z[row.x],errors="coerce"); z[row.y]=pd.to_numeric(z[row.y],errors="coerce")
@@ -89,7 +89,8 @@ meta={"input":str(INPUT.relative_to(ROOT)),"period":[str(df.month.min()),str(df.
  "tested_pairs":len(res),"selected_pairs":len(selected),"alpha":ALPHA,
  "inference":"OLS with Newey-West/HAC heteroskedasticity-and-autocorrelation-consistent standard errors; maxlags=3 months; BH-FDR across tested pairs",
  "selection":{"notable":"BH-adjusted HAC q<0.05 and absolute standardized beta>=0.50",
- "bounded_near_zero":"90% HAC CI wholly within (-0.30,+0.30); evidence against effects beyond the bound, not proof of zero"},
+ "statistically_significant_small_association":"BH-adjusted HAC q<0.05 and absolute standardized beta<0.50; report as small association, never as null",
+ "bounded_near_zero":"BH-adjusted HAC q>=0.05 and 90% HAC CI wholly within (-0.30,+0.30); evidence against effects beyond the bound, not proof of zero"},
  "limitations":["Only nine preselected pairs are screened; multiplicity family must be expanded if more tests are performed.",
  "HAC with 36 monthly observations and 3 lags is a sensitivity treatment, not a complete seasonal/trend model.",
  "No causal interpretation; policy endogeneity and omitted confounding remain.",
