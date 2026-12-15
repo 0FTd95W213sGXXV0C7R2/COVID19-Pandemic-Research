@@ -4159,3 +4159,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T10:56:19.404+09:00／C03-13 民医連独立資料
 - [監査](../data/audits/CHATGPT_C03_13_MINIREN_20261215.json)：公開PDFテキストp.2–5,19–20で既存6値一致、窓口対応22件・うち申請抑制疑い15件追加。原本バイト未検証、S-HOLD、分析なし。JPSRE保存検索続行結果は監査参照。
+
+
+### 2026-12-15T10:56:10.186+09:00／H02-3 抑うつ症状有症率：原著再利用の限定S-PASS
+- [一次原著・補足表の限定監査](../data/audits/CHATGPT_H02_3_NOMURA_PUBLISHED_PHQ9_THRESHOLD_BOUNDED_SOURCE_S_PASS_20261215.json)をcommit `352e4953b5b37e1fd27aeb6a62ccf472f64c29b4`で保存・全文読み戻し一致。[原著DOI](https://doi.org/10.3389/fpsyg.2022.863300)、[出版社補足表S1](https://public-pages-files-2025.frontiersin.org/articles/863300/file/data_sheet_1.pdf/863300_supplementary-materials_datasheets_1_pdf/1)。既存GitHub原著PDF1,743,182B（SHA-256 `33d9d9a49c9e748d0d29ff841b98edb2446ae42f85cd276e0ddedd1787ed9026`）と補足PDF104,657B（SHA-256 `754d9cf6a3700bdaf23c6188eaeeb5c904e989451bdabd352a955bf1423af699`）の**過去の全量独立SHA-256読戻しPASS**を再利用、新規原本DL0。S1と出版社Results双方の直接PHQ-9≥10公表数値を照合：秋田の単一大学両時点回答n=985、T1(2020年5–6月)11.5%[95%CI9.5–13.6]、T2(2021年3–5月)16.6%[95%CI14.4–19.1]。T2人数は非公表で逆算しない。
+- Figure1キャプションのT1/T2欠測80/83と本文83/80の不一致、新規発症分母872/928の転記逆転は未解決のまま**当該キャプション座標をS-PASS範囲から除外**。全国有症率、政策因果、T2実数、他大学、原資料未収録範囲はC=PARTIAL_ACQUISITION。実測症状スクリーニングであり臨床的うつ病の診断ではない。Web PDFスクリーンショット手段はInternal Errorのため新規視覚点検PASSとは記さず、既存の独立出版社ページ/オリジナル検証を採用。
+- [正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)をcommit `b136a9ca33d9db86bccd1c27b510375e1f9486f7`でH02-3限定S-PASSに更新、全文読戻しと台帳PASS数再集計一致。全体**S-PASS96→97／HOLD13→12、109固定**、旧七条件20/89、I=NOT_ASSESSED/A=NOT_AUTHORIZED/正式採用NOT_ADOPTEDは維持。JPSRE v20 publisher host OFFICIAL_HOST_NOT_APPROVED、無許可取得0。
