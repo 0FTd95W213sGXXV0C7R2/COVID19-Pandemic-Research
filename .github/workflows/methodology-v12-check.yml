@@ -3,6 +3,7 @@ on:
   push:
     branches: [research/acquisition-qa-r142]
     paths:
+      - scripts/methodology_v12_additional_descriptive.py
       - scripts/methodology_v12_primitives.py
       - scripts/methodology_v12_input_audit.py
       - scripts/methodology_v12_replay.py
@@ -18,7 +19,7 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,6 +31,7 @@ jobs:
             data/analysis_confirmed
             data/analysis_items
             data/analysis_ready
+            data/analysis_results
             requirements-figures.txt
             .github/workflows
       - uses: actions/setup-python@v5
@@ -40,27 +42,18 @@ jobs:
       - run: python scripts/methodology_v12_primitives.py
       - run: python scripts/methodology_v12_input_audit.py
       - run: python scripts/methodology_v12_replay.py
-      - run: python scripts/methodology_v12_figure_screen.py
-      - run: python scripts/methodology_v12_publish_figures.py
+      - run: python scripts/methodology_v12_additional_descriptive.py
       - uses: actions/upload-artifact@v4
         with:
-          name: methodology-input-audit
-          path: |
-            data/analysis_results/methodology_v12_input_audit/
-            data/analysis_results/methodology_v12_replay/
-            data/analysis_results/methodology_v12_confirmed/
-            figures/approved_generated/
-      - name: Save exploratory previews to selected_results
-        if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+          name: methodology-analysis-results
+          path: data/analysis_results/methodology_v12_*/
+      - name: Persist analysis results
         run: |
-          mkdir -p figures/selected_results/render_test
-          cp data/analysis_results/methodology_v12_confirmed/render_test/candidate_* figures/selected_results/render_test/
-          python -c 'from pathlib import Path; from datetime import datetime,timezone,timedelta; p=Path("figures/selected_results/render_test"); (p/"README.md").write_text("# 探索的試験描画（HOLD）\n\n更新日時（JST）: "+datetime.now(timezone(timedelta(hours=9))).isoformat()+"\n\n論文採用未承認。\n\n"+"\n\n".join("!["+f.stem+"]("+f.name+")" for f in sorted(p.glob("candidate_*.png"))),encoding="utf-8")'
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add figures/selected_results/render_test
+          git add data/analysis_results/methodology_v12_*/ 
           if ! git diff --cached --quiet; then
-            git commit -m "Save exploratory figure previews [skip ci]"
+            git commit -m "Save analysis results [skip ci]"
             git pull --rebase origin research/acquisition-qa-r142
             git push origin HEAD:research/acquisition-qa-r142
           fi
