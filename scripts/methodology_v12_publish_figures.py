@@ -6,6 +6,9 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
+import statsmodels.api as sm
+from matplotlib.ticker import MaxNLocator
 from methodology_v12_confirmed_batch import ROOT,SOURCE,OUTPUT
 
 def digest(p):
@@ -36,23 +39,46 @@ def main():
         if not cid.isdigit():
             raise ValueError("Invalid candidate ID")
         points=obs[obs.candidate_id==cid]
-        fig,ax=plt.subplots(figsize=(6,4),layout="constrained")
-        ax.scatter(points.x_value,points.y_value,s=18,alpha=.75)
-        ax.set(xlabel=row.x_id,ylabel=row.y_id,title=f"Candidate {cid} | {row.classification}")
-        for ext in ("png","pdf"):
-            fig.savefig(dest/f"candidate_{cid}.{ext}",dpi=400)
-        plt.close(fig)
+        # Require reviewed labels, units and source rather than guessing metadata.
+        labels=[a.get(k) for k in ("x_label","y_label","source_label")]
+        if not all(isinstance(v,str) and v.strip() for v in labels):
+            raise ValueError("Reviewed labels and source required")
+        x,y=points.x_value.to_numpy(float),points.y_value.to_numpy(float)
+        with plt.rc_context({"font.family":["Noto Sans CJK JP","DejaVu Sans"],"font.size":10,"axes.spines.top":False,"axes.spines.right":False,"pdf.fonttype":42,"svg.fonttype":"none"}):
+            fig,(ax,ef)=plt.subplots(1,2,figsize=(10,4.8),gridspec_kw={"width_ratios":[1.6,1]},layout="constrained")
+            xy=pd.DataFrame({"x":x,"y":y}).value_counts().reset_index(name="count")
+            ax.scatter(xy.x,xy.y,s=24+18*np.sqrt(xy["count"]),color="#245575",alpha=.72,edgecolors="white",linewidth=.5)
+            model=sm.OLS(y,sm.add_constant(x)).fit(cov_type="HAC",cov_kwds={"maxlags":3})
+            grid=np.linspace(x.min(),x.max(),150)
+            pred=model.get_prediction(sm.add_constant(grid)).summary_frame(alpha=.05)
+            ax.plot(grid,pred["mean"],color="#17354d",lw=1.6)
+            ax.fill_between(grid,pred["mean_ci_lower"].to_numpy(),pred["mean_ci_upper"].to_numpy(),color="#245575",alpha=.15)
+            ax.set(xlabel=labels[0],ylabel=labels[1],title="A  Observed association")
+            ax.xaxis.set_major_locator(MaxNLocator(6))
+            ax.grid(axis="y",alpha=.15)
+            ef.axvspan(-.30,.30,color="#dce5e9",alpha=.8)
+            ef.axvline(0,color="#66747d",lw=.8)
+            ef.hlines(0,row.lo95,row.hi95,color="#245575",lw=1.2)
+            ef.hlines(0,row.lo90,row.hi90,color="#245575",lw=3)
+            ef.scatter([row.beta],[0],color="#17354d",s=40,zorder=3)
+            ef.set(yticks=[],ylim=(-.7,.7),xlabel="Standardized coefficient",title="B  HAC confidence intervals")
+            ef.text(.02,.06,f"90% / 95% CI | BH q = {row.q_exploratory:.3g}",transform=ef.transAxes,fontsize=9)
+            fig.suptitle(f"{labels[0]} × {labels[1]}",fontsize=14,fontweight="bold")
+            fig.supxlabel(f"n = {len(points)} | {points.period.min()} – {points.period.max()} | {labels[2]}",fontsize=9)
+            for ext in ("png","pdf","svg"):
+                fig.savefig(dest/f"candidate_{cid}.{ext}",dpi=400,facecolor="white")
+            plt.close(fig)
         records.append(cid)
     # Remove stale generated figures only, not legacy figures.
     for p in dest.glob("candidate_*"):
-        if p.stem.removeprefix("candidate_") not in records and p.suffix in (".png",".pdf"):
+        if p.stem.removeprefix("candidate_") not in records and p.suffix in (".png",".pdf",".svg"):
             p.unlink()
     now=datetime.now(timezone(timedelta(hours=9))).isoformat()
     lines=["# 正式採用グラフ","",f"更新日時（JST）：{now}","",f"正式掲載図：{len(records)}件","", "[選定方針](../../management/FIGURE_SELECTION_POLICY_20261215.md)",""]
     if not records:
         lines.append("正式採用条件を満たす図は未登録です。探索結果は掲載しません。")
     for cid in records:
-        lines.extend([f"## 候補 {cid}",f"![候補 {cid}](candidate_{cid}.png)",f"[PDF](candidate_{cid}.pdf)",""])
+        lines.extend([f"## 候補 {cid}",f"![候補 {cid}](candidate_{cid}.png)",f"[PDF](candidate_{cid}.pdf) · [SVG](candidate_{cid}.svg)",""])
     (dest/"README.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     (dest/"manifest.json").write_text(json.dumps({"recorded_at_jst":now,"formal_figures":records,"screen_sha256":digest(screen)},indent=2),encoding="utf-8")
     print(json.dumps({"formal_figures":len(records),"recorded_at_jst":now}))
