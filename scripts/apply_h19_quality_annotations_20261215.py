@@ -1,4 +1,5 @@
 """Apply pinned H19 annotations; run from repository root. No automatic commit."""
+# Trigger GitHub Actions runner; updates only prevalidated quality annotation cells.
 import csv, json, hashlib, pathlib, datetime, re
 from collections import defaultdict
 base=pathlib.Path("data/analysis_items")
