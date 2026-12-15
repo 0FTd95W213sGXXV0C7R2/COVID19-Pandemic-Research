@@ -1662,3 +1662,8 @@
 - [固定監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/f3b6c7a25564c5ab8ae4439308791b515b156d75/data/audits/DOT-AUD-20261216-215_FIGURE_PUBLISH_AND_TWFE_READBACK.json)・[修正Workflow](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/e16cdffc7844b223c3453dc55dd194a52cc7481f/.github/workflows/generate-selected-figures.yml)。実行49566570292・49566552860は成功表示だが、ログは図を生成・コミットした後に `git reset --soft` で公開コミットを外し、pushが `Everything up-to-date`。固定参照では旧manifest/CSVのみで、係数図PNG/PDFと追加診断は未保存。
 - 公開処理をイベントSHA固定、研究ブランチ限定・通常pushに修正。ローカルGit回帰4/4合格（旧誤成功再現、固定SHAからの保存、差分なし、同時更新を非強制拒否し既存保持）。GitHubコード読み戻し済み。CI再実行・追加費用・データ変更なし。次の承認済み実行でmanifestと図2形式の実保存を固定SHAで確認するまで復旧完了としない。
 - パネル1,692/1,692キー×既存19列の転記一致（100%、固有1,692、不一致・判定不能0）。235空欄は2020年1～5月の月境界欠損フラグで、死亡ゼロ／公式未公表の認定ではない。同月の政策上下限差0、1か月ラグは2020年5月の政策→6月のアウトカム47行のみ。死亡は公開累積値の純増で、死亡日別確定数ではない。新規分析・採否・HOLD変更なし。
+
+### 2026-12-16T00:32:44.792+09:00／DOT-AUD-20261216-216・探索入力37組の独立転記監査
+- [固定証拠](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/3a8d5cd1506d2e3a1531e3657d5d26dcd1627d2b/data/audits/DOT-AUD-20261216-216_CONFIRMED_EXPLORATORY_INPUT_REPLAY.json)。固定6入力に照らし、5,017/5,017行の数値・キー・項目ID・HOLD・バッチ件数が一致（100%、固有5,017、不一致・判定不能・重複0）。うち政策の順序尺度108行は暦日数から別計算。新規原本取得・係数再推定なし。Actions 49576329894は成功、3入力blob一致、成果物ID・有効期限確認、成果物内の全係数は未監査。
+- E00-1を使う8組575行は旧方式のみ（週次420・月次155）。移行週／月を除外、月次の2020年1月の部分観測も含まない。全入力HOLD。#498は死亡報告純増と死因を問わない確定死亡数で、対象が一部重なる可能性と時点の違いがあるため、独立した裏付けにしない。
+- 次回は変更された入力や追加の記述用データのみ確認。37組の探索入力確定を正式採用や候補51組全完了とみなさない。図表公開の実保存確認はDOT215で別管理。
