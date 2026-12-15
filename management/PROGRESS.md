@@ -2975,3 +2975,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T13:24:54.269+09:00／P03-6 医療利用と政策効果の区別
 - [監査](../data/audits/P03-6_HOSPITAL_UTILIZATION_POLICY_SCOPE_20261215.json)：原著2件のICU・一般病床利用率と観察期間を確認。パンデミック前後比較・東京宣言期間表示を政策固有の因果効果としない。原本バイト未保存、S-HOLD、昇格0。JPSRE稼働情報確認のみ、Codexなし、B03-9対象外。
+
+
+### 2026-12-15T13:24:00+09:00／P03-6：Hayashi 2020 PDF・補足XLSXのGitHub原本SHA独立再検証・計算コード誤り訂正
+- [新規監査](../data/audits/CHATGPT_P03_6_HAYASHI_2020_INDEPENDENT_TWO_ORIGINAL_FULL_BYTE_REHASH_20261215.json) は先行 [Dot研究監査](../data/audits/DOT-AUD-20261215-194_P03_6_HAYASHI_PRIMARY_SUPPLEMENT.json) の公式公開原本2件を再利用。GitHub既存PDF 857,091B（SHA256 `0488274810d45f56e38f2beeb4b5e80af12c89748532e52a10d1d3a23f1eb4b4`）、補足XLSX 76,448B（SHA256 `2b8cd5b075eda7c258319ebf4e9cff08b4344a3b5d79a65043b9a4ddf1cc7a0a`）を全量base64読み戻し、独立純JS SHA256演算で各々一致2/2・Git blob一致2/2・バイト数一致2/2。NIST既知の `abc` 検査SHA256 `ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad` 一致。
+- **QA自己訂正**：最初の独立SHA256コードにラウンド定数K[12] `1925078388` が欠落し、XLSXに不正な計算値を出した。一時的な不一致は**原本改ざんやソース差ではなく検証コードの誤り**である。素数の立方根の小数部から64定数を生成する訂正版で再計算し一致を確定。誤計算値は監査JSONに残して追跡可能にした。
+- 先行の補足表数値2,592/2,592の同一ブック内整合と大阪1ラベル不一致の監査は再実施せず、証拠共有。原本2件の**限定S-PASS**のみ支持。モデル出力を実測病床・診療改善・政策因果効果と混同できないため、正式P03-6項目は **S-HOLD/C-PARTIAL_ACQUISITION/I-NOT_ASSESSED/A-NOT_AUTHORIZED**、109項目のS-PASS104・S-HOLD5、新規項目昇格0。JPSRE v20の原本保存制限は継続、Codex0、再ダウンロード0。
