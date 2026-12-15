@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-15T19:11:00+09:00",
+  "recorded_at_jst": "2026-12-15T19:12:00+09:00",
   "item_id": "H01-12",
   "title": "WHO GHE 2019 COVID-19 cause code 395: methodology and research-use eligibility assessment",
   "evidence_basis": {
@@ -42,7 +42,7 @@
     "formal_item_adoption": "NOT_ADOPTED",
     "analysis": "NOT_AUTHORIZED",
     "S_PASS": "NOT_GRANTED",
-    "recommended_status": "METHODOLOGY_REVIEW_RECORDED; 2019 COVID-19 YLD EXCLUDED FROM PANDEMIC POLICY-OUTCOME ANALYSIS; API LOWER-BOUND CONSISTENCY ANOMALY OPEN; MODEL INPUT TRACEABILITY PENDING",
+    "recommended_status": "METHODOLOGY_REVIEW_RECORDED; 2019 NONZERO YLD PROVENANCE ANOMALY OPEN; 2019 EXCLUDED FROM OBSERVED PANDEMIC OUTCOME ANALYSIS; LOWER UI ANOMALY OPEN",
     "scope_change": "NONE"
   },
   "notes": "This record assesses methodological interpretation only. It does not upgrade original-source quality, acquisition completeness, formal adoption, or analysis authorization.",
@@ -122,13 +122,32 @@
         "source": "GBD 2021 COVID-19 Level 3 cause factsheet",
         "url": "https://www.healthdata.org/sites/default/files/disease_and_injury/gbd_2021/topic_pdf/cause/1048.pdf",
         "finding": "The factsheet says the COVID-19 cause estimate is a fatal residual modelled as a shock event and a non-fatal residual modelled as long COVID, and describes its principal quantified health impact as occurring during 2020-2021. It lists 4,382 incidence sources, zero prevalence sources, zero remission sources, zero cause-of-death sources and 44 other sources. It does not identify 2019 Japan input observations. Historical global YLD ranks shown for 1990 and 2010 cannot be treated as evidence of pre-pandemic observed COVID-19 burden."
+      },
+      {
+        "source": "WHO GHE 2021 Methods, sections 1.2 and 1.4",
+        "url": "https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/ghe2021_daly_methods.pdf",
+        "finding": "WHO explicitly states COVID-19 and OPRM were added to cause-of-death categories to account for the emerging disease burden caused by the COVID-19 pandemic. The same GHE release provides estimates for 2000-2021, draws YLDs from GBD 2021 with selected revisions, calculates YLDs from prevalence rather than incidence, and states that the series is not directly comparable with earlier WHO estimates. The existence of a 2019 value in this retrospective series therefore cannot be treated as evidence of an observed pre-pandemic COVID-19 burden."
+      },
+      {
+        "source": "WHO GHE 2021 Methods, section 4.2",
+        "url": "https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/ghe2021_daly_methods.pdf",
+        "finding": "WHO defines average global relative YLD uncertainty as 0.5*(upper bound-lower bound)/median value and lists COVID-19 cause code 395 at 111.7%. This is a global cause-level summary statistic, not the Japan 2019 uncertainty percentage and not an explanation of the lower-bound discrepancy in the saved API records."
+      },
+      {
+        "source": "IHME GBD 2021 Data and Tools Overview, sections 1.1, 1.6, 1.8",
+        "url": "https://healthdata-d03.healthdata.org/sites/default/files/2024-06/IHME_GBD_2021_DATA_TOOLS_GUIDE_06262024.pdf",
+        "finding": "IHME separates primary data sources, adjusted model-input data, and final estimates. EpiViz can expose pre- and post-adjustment epidemiological inputs for selected DisMod-MR 2.1 models; GBD Sources Tool provides source citations and metadata. The guide also says model results estimated using other methods are available, so DisMod-MR must not be presumed to be the model for COVID-19 cause 1048."
       }
     ],
     "interpretation_update": {
       "historical_yld_series": "GBD factsheet reports non-zero ranking positions for YLDs in 1990 and 2010; this is evidence of historical-year model outputs, not evidence of COVID-19 infection before the pandemic.",
       "likely_mechanism_status": "The GBD/IHME documentation distinguishes raw sources, adjusted model inputs and final estimates; this provides a concrete next verification route through model-input downloads. No evidence yet links a 2019 Japan input observation to the reported 346.63 YLD. The exact historical estimate mechanism remains unverified.",
       "2019_value_status": "346.63 YLD years remains an archived API point estimate. It cannot be interpreted as observed 2019 COVID-19 morbidity.",
-      "research_decision": "Exclude the 2019 COVID-19 row from pandemic-period policy-outcome analyses. Retain only as a model-vintage diagnostic / pre-pandemic anomaly requiring clarification."
+      "research_decision": "Exclude the 2019 COVID-19 row from pandemic-period policy-outcome analyses. Retain only as a model-vintage diagnostic / pre-pandemic anomaly requiring clarification.",
+      "official_scope": "WHO confirms COVID-19 cause category was added to account for the pandemic burden; GHE 2021 uses GBD 2021 YLD prevalence estimates. It does not explain why the Japan 2019 COVID-19 YLD estimate is non-zero.",
+      "uncertainty": "111.7% is WHO's global average relative uncertainty for YLD cause 395, not a Japan-2019-specific uncertainty measure.",
+      "epi_model": "IHME guide describes EpiViz/DisMod-MR only for conditions modelled by that method and separately acknowledges other estimation methods. It is not established that COVID-19 cause 1048 uses DisMod-MR.",
+      "decision": "2019 Japan non-zero YLD remains a model/source-provenance anomaly. Exclude from observed pandemic outcome analysis pending primary model input and cause-specific estimation documentation."
     },
     "unresolved_checks": [
       "Obtain the underlying GBD 2021 non-fatal COVID-19 model appendix/source code or model output metadata to establish whether historical-year estimates reflect backcasting, temporal smoothing, model priors, or a classification artifact.",
@@ -138,7 +157,10 @@
       "Inspect GBD EpiViz / GBD Results input data and cause-specific model documentation for COVID-19 (cause 1048) to identify the Japan 2019 input observations, modelled estimates and adjustment status.",
       "Clarify whether the GBD 2021 COVID-19 cause factsheet's zero prevalence-source count means long-COVID prevalence was derived from incidence/sequela models rather than directly observed prevalence inputs; do not conflate source counts with estimated prevalence.",
       "Use the IHME GBD Sources Tool and EpiViz/model-input downloads to identify all source and adjusted input records supporting Japan COVID-19 cause 1048, with year, measure, source ID, and pre/post adjustment values; establish whether any 2019 observation exists.",
-      "Request/locate IHME/WHO clarification for the inconsistent lower uncertainty bounds in the API: YLD low 180.94 versus DALY low 109.62 despite YLL=0; verify whether these are distinct draw distributions, a transformation, or a field/data error."
+      "Request/locate IHME/WHO clarification for the inconsistent lower uncertainty bounds in the API: YLD low 180.94 versus DALY low 109.62 despite YLL=0; verify whether these are distinct draw distributions, a transformation, or a field/data error.",
+      "The IHME GBD Sources Tool and EpiViz must be queried for COVID-19 cause 1048 specifically; do not assume the generic DisMod-MR EpiViz workflow applies to this cause.",
+      "Determine whether the 2019 Japan non-zero YLD appears in GBD 2021 outputs themselves or is introduced by WHO GHE processing/revision.",
+      "Do not apply WHO's global 111.7% relative uncertainty statistic to Japan's 2019 point estimate; obtain the actual country/year/sex-specific draw distribution if available."
     ]
   },
   "api_field_audit": {
