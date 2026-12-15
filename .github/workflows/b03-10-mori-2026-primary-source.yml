@@ -1,0 +1,100 @@
+name: B03-10 Mori 2026 primary source archive
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - '.github/workflows/b03-10-mori-2026-primary-source.yml'
+permissions:
+  contents: write
+concurrency:
+  group: b03-10-mori-2026-source
+  cancel-in-progress: false
+jobs:
+  source:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - name: Archive exact publisher PDF and verify bounded primary-source coordinates
+        run: |
+          python -m pip install -q pypdf==6.4.1
+          python - <<'PY'
+          import datetime, hashlib, json, pathlib, urllib.request, urllib.parse, io
+          from pypdf import PdfReader
+          source = 'https://link.springer.com/content/pdf/10.1186/s12910-026-01442-2.pdf'
+          root = pathlib.Path('data/raw/research/b03-10')
+          audit_dir = pathlib.Path('data/audits')
+          root.mkdir(parents=True, exist_ok=True)
+          audit_dir.mkdir(parents=True, exist_ok=True)
+          dest = root / 'mori_2026_bmc_medical_ethics_27_93_original.pdf'
+          manifest = audit_dir / 'CODEX_B03_10_MORI2026_PUBLISHER_ORIGINAL_SOURCE_QA_20261215.json'
+          jst = datetime.timezone(datetime.timedelta(hours=9))
+          now = datetime.datetime.now(jst).isoformat()
+          result = {
+              'item': 'B03-10', 'recorded_at_jst': now,
+              'source_url': source, 'doi': '10.1186/s12910-026-01442-2',
+              'title': 'Decision-making and institutional support for ECMO and ventilator allocation during the COVID-19 pandemic',
+              'license': 'CC BY-NC-ND 4.0 (unmodified noncommercial sharing only)',
+              'original_path': str(dest), 'status': 'HOLD',
+              'scope': '2025 retrospective survey of 2020-2023 decision-making at 50 ACCEC; 27 respondents; no prefecture identifiers',
+              'analysis_authorized': False
+          }
+          try:
+              req = urllib.request.Request(source,headers={'User-Agent':'ResearchOriginalIntegrityChecker/1.0','Accept':'application/pdf'})
+              with urllib.request.urlopen(req, timeout=40) as resp:
+                  final = resp.geturl()
+                  host = urllib.parse.urlparse(final).hostname
+                  if urllib.parse.urlparse(final).scheme != 'https' or host not in ('link.springer.com','static-content.springer.com','media.springernature.com'):
+                      raise ValueError('publisher redirect host not authorized: ' + str(host))
+                  data = resp.read(16000001)
+                  result['http_status'] = resp.status
+                  result['content_type'] = resp.headers.get('Content-Type')
+                  result['final_url'] = final
+                  if resp.status != 200 or len(data) > 16000000 or len(data) < 200000: raise ValueError('HTTP or size rejection')
+                  if not data.startswith(b'%PDF-') or b'%%EOF' not in data[-2048:]: raise ValueError('PDF structure gate')
+              reader = PdfReader(io.BytesIO(data),strict=True)
+              pages = len(reader.pages)
+              if pages != 12: raise ValueError(f'unexpected PDF page count {pages}')
+              sample_text = '\n'.join((reader.pages[i].extract_text() or '') for i in (0,4,5,6))
+              for term in ('Mori et al.', 'ECMO', 'Ethics Consultation', 'Institutional Rules'):
+                  if term not in sample_text: raise ValueError(f'missing expected primary-source text: {term}')
+              # Independent arithmetic validation of the source's printed ratios;
+              # this is QA of printed claims, not a new statistical analysis.
+              ratios = [
+                  ('response_rate',27,50,54.0),('internal_rules',10,27,37.0),
+                  ('ethics_consultation',5,27,18.5),('rules_restriction',7,10,70.0),
+                  ('no_rules_restriction',3,17,17.6),('consultation_restriction',2,5,40.0),
+                  ('no_consultation_restriction',8,22,36.4),
+                  ('ecmo_restriction',10,26,38.5),
+                  ('efficiency_priority',13,23,56.5),('equality_priority',5,23,21.7)
+              ]
+              checks=[dict(key=k,numerator=n,denominator=d,printed_percent=p,computed_percent=round(n/d*100,1),match=abs(n/d*100-p)<0.06) for k,n,d,p in ratios]
+              if not all(c['match'] for c in checks): raise ValueError('source printed ratio disagreement')
+              digest=hashlib.sha256(data).hexdigest()
+              dest.write_bytes(data)
+              readback=dest.read_bytes()
+              if hashlib.sha256(readback).hexdigest()!=digest or readback!=data: raise ValueError('disk readback mismatch')
+              result.update(status='ORIGINAL_SAVED_AND_LOCAL_READBACK_PASS',source_bytes=len(data),original_sha256=digest,zip_or_pdf_structure='PDF_STRICT_12_PAGES_PASS',stored_bytes=len(readback),readback_sha256=hashlib.sha256(readback).hexdigest(),arithmetic_checks=checks,independent_text_scope='PDF pages 1, 5, 6, 7; exact published table claims, not underlying survey microdata',statistical_qa='BOUNDED_SOURCE_VALIDATION_ONLY; independent publisher-vs-archive readback by research reviewer still required',qa_v2={'S':'HOLD_PENDING_REMOTE_READBACK','C':'PARTIAL_ACQUISITION','I':'NOT_ASSESSED','A':'NOT_AUTHORIZED'})
+          except Exception as e:
+              if dest.exists(): dest.unlink()
+              result.update(status='ACQUISITION_FAILED',error=f'{type(e).__name__}: {e}',qa_v2={'S':'HOLD','C':'PARTIAL_ACQUISITION','I':'NOT_ASSESSED','A':'NOT_AUTHORIZED'})
+          manifest.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps({k:result.get(k) for k in ('status','source_bytes','original_sha256','error','recorded_at_jst')},ensure_ascii=False))
+          PY
+      - name: Persist exact source or explicit failure receipt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/raw/research/b03-10/ data/audits/CODEX_B03_10_MORI2026_PUBLISHER_ORIGINAL_SOURCE_QA_20261215.json
+          if git diff --cached --quiet; then
+            echo "No change"
+            exit 0
+          fi
+          git commit -m "archive(B03-10): exact Mori 2026 publisher source and bounded QA"
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
