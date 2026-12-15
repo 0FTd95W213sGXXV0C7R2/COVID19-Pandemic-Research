@@ -1,0 +1,100 @@
+{
+  "id": "CHATGPT_A05_13_FY2023_FACILITY_GITHUB_ORIGINAL_REUSE_AND_JPSRE_HOST_SCOPE_20261215",
+  "item": "A05-13",
+  "recorded_at_jst": "2026-12-15T10:19:33.212+09:00",
+  "timestamp_basis": "JPSRE get_service_capabilities checkedAtJST",
+  "objective": "Reuse FY2023 hospital facility workbook already on GitHub; check JPSRE source eligibility without re-downloading originals.",
+  "github": {
+    "repo": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+    "branch": "research/acquisition-qa-r142",
+    "head_before": "5da3e1de83e5181d0552df78b18228eb2b13aa66",
+    "original_path": "data/raw/research/codex-batch-followup-20261215/A05-13_001571863_FY2023_FACILITY.xlsx",
+    "blob_sha": "9a07e455467b8a1cc588492f2ae3080bdde56e85",
+    "retrievable_with_fetch_file_base64": true,
+    "returned_base64_characters_including_wrap": 8955663
+  },
+  "source": {
+    "publisher": "厚生労働省",
+    "url": "https://www.mhlw.go.jp/content/10800000/001571863.xlsx",
+    "official_index": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/open_data_00016.html",
+    "period": "FY2023",
+    "earlier_proof": "data/audits/CODEX_A05_13_FY2023_FACILITY_ORIGINAL_READBACK_20261215.json",
+    "earlier_original_bytes": 6606634,
+    "earlier_source_sha256": "091c791c5925df08b8b49553321c78877c1305c55999e973c733ab1abf154e59",
+    "earlier_zip_members": 20,
+    "earlier_crc_failures": 0,
+    "earlier_sheet": "報告様式１施設票",
+    "earlier_rows": 6980,
+    "earlier_columns": 296,
+    "staff_categories": [
+      "施設全体_医師_常勤",
+      "施設全体_医師_非常勤",
+      "施設全体_看護師_常勤",
+      "施設全体_看護師_非常勤",
+      "施設全体_准看護師_常勤",
+      "施設全体_准看護師_非常勤"
+    ],
+    "new_sha256_recomputed": false,
+    "new_cell_comparisons": 0
+  },
+  "jpsre": {
+    "version": "v20",
+    "deployment_id": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "checkedAtJST": "2026-12-15T10:19:33.212+09:00",
+    "official_hosts_for_mhlw": [
+      "www.mhlw.go.jp"
+    ],
+    "max_excel_parse_bytes": 2000000,
+    "batch_registration_test": {
+      "items": [
+        {
+          "url": "https://www.mhlw.go.jp/content/10800000/001299890.xlsx",
+          "format": "archive-only"
+        },
+        {
+          "url": "https://www.mhlw.go.jp/content/10800000/001571863.xlsx",
+          "format": "archive-only"
+        },
+        {
+          "url": "https://www.city.fujisawa.kanagawa.jp/documents/25851/g-mis.pdf",
+          "format": "pdf"
+        }
+      ],
+      "registered": false,
+      "code": "BATCH_INPUT_REJECTED",
+      "rejected_item_index_one_based": 3,
+      "reason": "OFFICIAL_HOST_NOT_APPROVED",
+      "scope": "INPUT_VALIDATION_ONLY",
+      "downloads": 0,
+      "archived": 0
+    },
+    "source_redownloads": 0
+  },
+  "remaining": {
+    "issue65": "https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/65",
+    "issue65_state": "OPEN",
+    "fy2024_workbook_original_saved_in_jpsre": false,
+    "issue65_reason": "INTEGRITY_MISMATCH / FILE_STRUCTURE_UNVERIFIED",
+    "fy2024_reference_date": "2024-07-01",
+    "target_reference_date": "2024-03-27",
+    "requirement": "same-facility same-day actually on-duty clinicians, person-hours and matching COVID operational beds",
+    "facility_staff_cells_audited_this_turn": 0,
+    "person_hours_cells_audited_this_turn": 0
+  },
+  "qa_v2": {
+    "S": "HOLD",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "global_source_pass_reference": 92,
+    "global_source_hold_reference": 17,
+    "new_source_pass": 0,
+    "legacy_pass_hold": "20/89 unchanged",
+    "new_statistical_analysis": 0
+  },
+  "next": [
+    "Reuse old GitHub FY2023 workbook as annual staffing source only; no re-download.",
+    "Investigate Issue #65 in protected Preview with format integrity intact. Accept original only after exact bytes and authenticated readback; large parser 2MB limit is separate.",
+    "Find March 27 2024 institution-level on-duty staff and person-hours or record genuine official scope limits; no substitution from annual staffing/absences."
+  ]
+}
