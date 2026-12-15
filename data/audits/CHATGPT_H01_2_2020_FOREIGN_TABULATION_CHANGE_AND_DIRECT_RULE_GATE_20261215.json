@@ -1,0 +1,100 @@
+{
+  "id": "CHATGPT_H01_2_2020_FOREIGN_TABULATION_CHANGE_AND_DIRECT_RULE_GATE_20261215",
+  "recorded_at_jst": "2026-12-15T09:24:37.223+09:00",
+  "timestamp_source": "JPSRE getDataCatalog latest observed timestamp, not artifact-commit time",
+  "item": "H01-2",
+  "target_table": "0003412007",
+  "scope": "2020 final year statutory infectious disease In603 prefectural COVID deaths; audit table-specific residence/nationality rule, no rates or analysis",
+  "new_official_source": {
+    "url": "https://www.mhlw.go.jp/content/10700000/000748945.pdf",
+    "title": "社会保障審議会統計分科会 2021-03-11 資料3 人口動態調査における外国人集計等について（報告）",
+    "pages": [
+      1,
+      2
+    ],
+    "verified": "Expansion of foreign-national vital statistics tabulations effective from survey year 2020, approved Jan 26 2021. Separately tabulates 'foreigners in Japan' for vital statistics, including residence geography; planned nationality response-form change was cancelled.",
+    "interpretation": "Proof of deliberate separate foreign-national tabulation categories in survey plan, NOT direct classification rule for target table 8 and NOT proof all nationality groups included or excluded in its In603 cause counts.",
+    "source_archive_verified": false
+  },
+  "official_catalog": {
+    "url": "https://data.e-gov.go.jp/data/dataset/mhlw_20211015_0035",
+    "observation_year": 2020,
+    "publication_metadata": "2021",
+    "target_table8_listed": true,
+    "verified": "Exact 2020 final retained mortality table 8 belongs to the main cause tables listing, distinct from the statutory survey 'foreigners in Japan' tabulation described in 2020 plan. Catalog listing itself lacks table-specific cohort/residence definitions."
+  },
+  "jpsre": {
+    "compare_statistical_tables": {
+      "leftId": "0003412007",
+      "rightId": "0003411562",
+      "comparedAtJST": "2026-12-15T09:24:28.697+09:00",
+      "result": {
+        "same": [
+          "survey",
+          "agency",
+          "surveyCode",
+          "period"
+        ],
+        "areaChangedCodes": 0,
+        "timeChangedCodes": 0,
+        "confidence": "unconfirmed",
+        "qualityState": "HOLD",
+        "unconfirmed": [
+          "target",
+          "method",
+          "notes",
+          "statisticalEquivalence",
+          "revisionHistory"
+        ]
+      },
+      "interpretation": "Shared area/time code sets do NOT prove same residence aggregation or Japanese nationality cohort."
+    },
+    "official_file_search": {
+      "operation": "resolve_official_files",
+      "parameters": {
+        "searchWord": "人口動態統計 確定数 保管統計表 死因",
+        "surveyYears": "2020",
+        "statsCode": "00450011",
+        "limit": "10"
+      },
+      "result": "ERROR_RESOURCE_EXTRACTION_LIMIT_OR_INVALID",
+      "complete": false
+    },
+    "second_catalog_search": {
+      "operation": "search_official_files",
+      "parameters": {
+        "searchWord": "人口動態調査 集計事項",
+        "surveyYears": "2020",
+        "statsCode": "00450011",
+        "limit": "3"
+      },
+      "retrievedAtJST": "2026-12-15T09:24:37.223+09:00",
+      "status": 1,
+      "total": 0,
+      "completeSearchOfAllSources": false
+    }
+  },
+  "findings": [
+    "2020 vintage official survey plan explicitly separates additional foreign-national tabulations, so no shortcut treating all vital-statistics death aggregates as including foreign residents.",
+    "Target 2020 final retained 8 belongs to cause table inventory; no direct source yet tying its population to all-Japanese and residence-based axis.",
+    "JPSRE compares axis codes and sees no code differences for area and time, but declines semantic equivalence."
+  ],
+  "qa": {
+    "previous_650_cells": "PASS inherited, not redone",
+    "previous_47_denominators": "PASS inherited, not redone",
+    "S_overall": "92/109 PASS unchanged",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "HOLD_FOR_NAMED_USE",
+    "A": "NOT_AUTHORIZED",
+    "new_S_PASS": 0,
+    "new_I_PASS": 0,
+    "new_original_downloads": 0,
+    "new_rates": 0,
+    "new_statistical_analyses": 0
+  },
+  "blocking": [
+    "A contemporaneous 2020 final table 8-specific tabulation manual or scope definition showing Japanese nationality and residence-based prefectural aggregation is still missing.",
+    "JPSRE original-byte archival Issue #63 remains open and is a separate S/archive technical gate."
+  ],
+  "next": "Find approved 2020 population vital statistics tabulation items change comparison appendix or 2020 table-specific methodological instructions; verify its direct applicability to retained death cause table 8. Do not use generic sibling table or foreign-tabulation policy as automatic I-PASS."
+}
