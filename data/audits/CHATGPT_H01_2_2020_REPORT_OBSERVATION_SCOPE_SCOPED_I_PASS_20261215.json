@@ -1,0 +1,92 @@
+{
+  "id": "CHATGPT_H01_2_2020_REPORT_OBSERVATION_SCOPE_SCOPED_I_PASS_20261215",
+  "recorded_at_jst": "2026-12-15T09:26:39.433+09:00",
+  "recorded_at_source": "JPSRE failed download diagnostic; this is evidence-check time, not commit time",
+  "item": "H01-2",
+  "named_use": "2020 Japan 47-prefecture calendar-year In603 statutory-infectious-disease COVID death count per 2020 Oct 1 Japanese population, per 100000; descriptive normalization only; separately preserve unknown address",
+  "primary_source": {
+    "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/houkoku20/dl/all.pdf",
+    "title": "令和２年人口動態統計 (2020 Vital Statistics), released October 2022",
+    "evidence": [
+      {
+        "printed_page": "frontmatter 3",
+        "claim": "2020 report explicitly covers both e-Stat included tables and retained report-unpublished tables, including former cause-of-death volume."
+      },
+      {
+        "printed_page": "frontmatter 3",
+        "claim": "In prefectural tables 'foreign' means events occurring in Japan whose residence is abroad."
+      },
+      {
+        "printed_page": "6",
+        "claim": "Main report population is Japanese vital events that occurred in Japan; foreign nationals in Japan and Japanese abroad listed separately in e-Stat finalized supplementary tables."
+      },
+      {
+        "printed_page": "6",
+        "claim": "2020 events from Jan 1-Dec 31, reports accepted through Jan 14 of following year."
+      },
+      {
+        "printed_page": "74",
+        "claim": "From 1979 onward prefectural/death geographic classification uses place of residence at death, boundaries at event occurrence date."
+      }
+    ],
+    "scope_chain": "2020 report explicit editorial correspondence to retained unpublished cause tables on e-Stat + main-report population and across-death-observation rule => supports named descriptive alignment for main finalized cause-table #8. It is a scope-level inference based on shared publication rules, not a target #8-specific note."
+  },
+  "estat": {
+    "id": "0003412007",
+    "title": "確定数 保管統計表（報告書非掲載表） 死因 第8表",
+    "JPSRE_retrieved_jst": "2026-12-15T09:26:23.932+09:00",
+    "apiResponseSha256": "3777a404f11d6d85565c89c8b10ca2a2b822f412e97239a65a3b50ebcfde70f6",
+    "direct_note": "Statutory infectious disease categories do not necessarily equal ICD causes."
+  },
+  "denominator": {
+    "source": "existing MHLW finalized Japanese prefecture population Oct 1, 2020",
+    "prior_qa": "47/47 verified in previous audit",
+    "rule": "cause-specific deaths / Japanese population times 100000",
+    "rate_calculated": false
+  },
+  "prior_count": {
+    "source": "existing 2020 confirmed original In603 counts",
+    "cells": "650/650 prior verified",
+    "geography": "47 prefecture totals 3465, nationwide total 3466, one unknown prefecture recorded separately",
+    "cells_reaudited": 0
+  },
+  "jpsre_archive_attempt": {
+    "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/houkoku20/dl/all.pdf",
+    "checkedAtJST": "2026-12-15T09:26:39.433+09:00",
+    "outcome": "RESPONSE_TOO_LARGE",
+    "httpStatus": 200,
+    "expectedBytes": 20072494,
+    "maxJPSREbytes": 16000000,
+    "acceptedBytes": 0,
+    "originalSaved": false,
+    "retryable": false,
+    "note": "No source PDF original was archived, and no SHA256 original readback accepted. 2020 01_cho.pdf separate issue63 remains unresolved."
+  },
+  "qa": {
+    "S_overall": "92/109 PASS unchanged",
+    "C": "PARTIAL_ACQUISITION unchanged",
+    "I_named_use": "PASS_FOR_NAMED_USE",
+    "I_only": "SCOPED_SOURCE_DEFINITION_ALIGNMENT_NOT_RATE_OUTPUT_VERIFICATION",
+    "A": "NOT_AUTHORIZED",
+    "new_S_pass": 0,
+    "new_I_named_use_pass": 1,
+    "new_109_pass": 0,
+    "rate_values_computed": 0,
+    "new_analysis": 0
+  },
+  "explicit_non_uses": [
+    "Cannot label calculated values as official ICD cause-specific mortality rates.",
+    "Do not use total Japanese population to calculate all-nationality COVID mortality.",
+    "Do not impute one unknown-prefecture death into known prefectures.",
+    "No claim of underlying risk-adjusted mortality, monthly exposure, age-adjusted mortality or causality.",
+    "Full 2020 study scope and all yearly records remain partial; only named 2020 descriptive combination can pass."
+  ],
+  "remaining": [
+    "2020 full report 20.1MB original-byte archive exceeds JPSRE 16MB ceiling; source visual evidence does not establish S original storage.",
+    "No target-table exclusive national/residence footnote exists in e-Stat metadata: applicability inferred through 2020 report general publication and observation rules.",
+    "For an actual rate series, independently verify constructed output, key join, denominator units and exception retention before analysis."
+  ],
+  "source_refetch_of_650_or_47": 0,
+  "code_changes": false,
+  "production_deploy": false
+}
