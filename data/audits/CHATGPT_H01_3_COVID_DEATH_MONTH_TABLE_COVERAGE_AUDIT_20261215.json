@@ -1,0 +1,94 @@
+{
+  "audit_id": "CHATGPT_H01_3_COVID_DEATH_MONTH_TABLE_COVERAGE_AUDIT_20261215",
+  "item_id": "H01-3",
+  "recorded_at_jst": "2026-12-15T23:51:30+09:00",
+  "source": {
+    "agency": "厚生労働省",
+    "dataset": "人口動態調査 人口動態統計 確定数 死亡",
+    "table_title": "下巻 死亡数，死因（死因簡単分類）・性・死亡月別",
+    "stats_data_id": "0003411700",
+    "official_url": "https://www.e-stat.go.jp/dbview?sid=0003411700",
+    "metadata_updated_date": "2026-11-30",
+    "metadata_retrieved_at_jst": "2026-12-15T23:49:39.798+09:00",
+    "metadata_response_sha256": "c47bbc6677cacbf4c68bd14729ec3b9adbad580e3828c735a6781e82f22eb074",
+    "unit": "人",
+    "dimensions": ["年", "月", "性別", "死因簡単分類"],
+    "covid_cause_code": "22201",
+    "covid_cause_label": "22201_新型コロナウイルス感染症",
+    "covid_cause_code_level": 4
+  },
+  "api_checks": {
+    "covid_code_unfiltered": {
+      "parameters": {
+        "statsDataId": "0003411700",
+        "lvCat03": "4",
+        "cdCat03": "22201",
+        "startPosition": "1",
+        "limit": "100"
+      },
+      "retrieved_at_jst": "2026-12-15T23:51:17.109+09:00",
+      "response_sha256": "a9e80abd0e6dd6e74a66f4c5561d35f3e931981016889f5e09dbcd6d150d7d2e",
+      "reported_total": 78,
+      "returned_rows": 78,
+      "observed_years": [2023, 2024],
+      "coordinate_pattern": "13 month categories (annual total plus January-December) x 2 sexes x 2 years = 52? Actual returned rows are 78 because the API also returns 3 sex categories including total, male, female.",
+      "observed_yearly_total_persons": {
+        "2023": 38086,
+        "2024": 35865
+      }
+    },
+    "requested_2020_2023_monthly_total_sex_total": {
+      "parameters": {
+        "statsDataId": "0003411700",
+        "lvTab": "1",
+        "cdTab": "10100",
+        "lvCat01": "2",
+        "cdCat01From": "00110",
+        "cdCat01To": "00220",
+        "lvCat02": "1",
+        "cdCat02": "00100",
+        "lvCat03": "4",
+        "cdCat03": "22201",
+        "lvTime": "1",
+        "cdTimeFrom": "2020000000",
+        "cdTimeTo": "2023000000"
+      },
+      "retrieved_at_jst": "2026-12-15T23:50:49.492+09:00",
+      "response_sha256": "9175dad4febda79d16bf787018d2def23859f665753ceac9c8b3c49695336b81",
+      "reported_total": 0,
+      "result": "NO_MATCHING_DATA"
+    },
+    "incorrect_initial_collection_query": {
+      "job_id": "f4a593563da09e21681ad78eda2b59b74f045376959c07d53726f4f0db132732",
+      "state": "PAUSED",
+      "reason": "save_failed",
+      "verified_pages": 0,
+      "verified_rows": 0
+    },
+    "corrected_collection_query": {
+      "job_id": "e5099535a6ff12cb24dc8fefb095cb696234ee7f7575ba650d0a8513f6185162",
+      "state": "PAUSED",
+      "reason": "save_failed",
+      "verified_pages": 0,
+      "verified_rows": 0
+    }
+  },
+  "findings": [
+    "The currently published table metadata exposes years 2014-2024, but the COVID-19 cause code 22201 returned only 78 observations covering 2023 and 2024.",
+    "The 2020-2023 monthly request restricted to sex total and COVID-19 cause code 22201 returned zero observations.",
+    "The 2023 and 2024 annual totals returned for cause code 22201 are 38,086 and 35,865 persons respectively.",
+    "This table therefore cannot supply a continuous monthly COVID-19 underlying-cause death series for the 2020-2022 TWFE study period using code 22201.",
+    "The table is national, not prefecture-level; metadata contains no area dimension. It cannot directly replace the prefecture-month outcome in the existing TWFE panel."
+  ],
+  "decision": {
+    "use_for_2020_2022_prefecture_twfe": false,
+    "use_as_2020_2022_monthly_covid_death_outcome": false,
+    "use_for_2023_2024_national_monthly_description": "POTENTIAL_AFTER_FULL_EXTRACTION_AND_VALIDATION",
+    "formal_quality_state": "HOLD",
+    "next_actions": [
+      "Investigate whether an earlier-vintage cause-of-death code or alternative official table provides monthly COVID-19 deaths for 2020-2022; do not equate parent category 22200 with COVID-19 without a validated code crosswalk.",
+      "Keep the 2020-2022 prefecture panel outcome labelled as reported cumulative-death accounting increments and exclude it from substantive mortality conclusions.",
+      "Continue the TWFE workflow completion check independently; its success does not validate the outcome."
+    ]
+  }
+}
