@@ -12,7 +12,12 @@
     "metadata_retrieved_at_jst": "2026-12-15T23:49:39.798+09:00",
     "metadata_response_sha256": "c47bbc6677cacbf4c68bd14729ec3b9adbad580e3828c735a6781e82f22eb074",
     "unit": "人",
-    "dimensions": ["年", "月", "性別", "死因簡単分類"],
+    "dimensions": [
+      "年",
+      "月",
+      "性別",
+      "死因簡単分類"
+    ],
     "covid_cause_code": "22201",
     "covid_cause_label": "22201_新型コロナウイルス感染症",
     "covid_cause_code_level": 4
@@ -30,7 +35,10 @@
       "response_sha256": "a9e80abd0e6dd6e74a66f4c5561d35f3e931981016889f5e09dbcd6d150d7d2e",
       "reported_total": 78,
       "returned_rows": 78,
-      "observed_years": [2023, 2024],
+      "observed_years": [
+        2023,
+        2024
+      ],
       "coordinate_pattern": "13 month categories (annual total plus January-December) x 3 sex categories (total, male, female) x 2 years = 78 observations.",
       "observed_yearly_total_persons": {
         "2023": 38086,
@@ -86,9 +94,50 @@
     "use_for_2023_2024_national_monthly_description": "POTENTIAL_AFTER_FULL_EXTRACTION_AND_VALIDATION",
     "formal_quality_state": "HOLD",
     "next_actions": [
-      "Investigate whether an earlier-vintage cause-of-death code or alternative official table provides monthly COVID-19 deaths for 2020-2022; do not equate parent category 22200 with COVID-19 without a validated code crosswalk.",
-      "Keep the 2020-2022 prefecture panel outcome labelled as reported cumulative-death accounting increments and exclude it from substantive mortality conclusions.",
-      "Continue the TWFE workflow completion check independently; its success does not validate the outcome."
+      "Preferred alternative identified: acquire and verify e-Stat table 0003412007, which contains prefecture-by-death-month infection-category deaths and year-specific COVID-19 classification codes. Candidate extraction and reconciliation are recorded in the follow-up audit.",
+      "Complete original-byte acquisition, authenticated readback, and formal quality review for the 0003412007 candidate before replacing the existing exploratory TWFE outcome.",
+      "Keep the 2020-2022 prefecture panel outcome from cumulative reported deaths excluded from substantive mortality conclusions until the replacement passes QA."
     ]
+  },
+  "follow_up_recorded_at_jst": "2026-12-16T00:00:30+09:00",
+  "follow_up": {
+    "alternative_table": {
+      "stats_data_id": "0003412007",
+      "title": "感染症による死亡数，死因（感染症分類）・都道府県（特別区－指定都市再掲）・死亡月別",
+      "official_url": "https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003412007",
+      "category_codes_by_year": {
+        "2020": "In60300009990000",
+        "2021": "In60300009992021",
+        "2022": "In60300009992021"
+      },
+      "candidate_csv": "data/analysis_ready/H01_3_PREFECTURE_MONTH_COVID_DEATHS_CANDIDATE_20261215.csv",
+      "qa_json": "data/audits/CHATGPT_H01_3_PREFECTURE_MONTH_COVID_DEATHS_API_CANDIDATE_QA_20261215.json",
+      "rows": 1692,
+      "coverage": "47 prefectures x 12 death-months x 3 years",
+      "monthly_vs_annual_prefecture_mismatches": 0,
+      "annual_reconciliation": {
+        "2020": {
+          "prefecture_sum": 3465,
+          "foreign": 0,
+          "unknown": 1,
+          "national": 3466
+        },
+        "2021": {
+          "prefecture_sum": 16744,
+          "foreign": 2,
+          "unknown": 20,
+          "national": 16766
+        },
+        "2022": {
+          "prefecture_sum": 47608,
+          "foreign": 2,
+          "unknown": 28,
+          "national": 47638
+        }
+      }
+    },
+    "quality_state": "HOLD",
+    "reason": "Live API pages were complete, but JPSRE durable collection jobs returned save_failed; original-byte archive and independent readback remain incomplete. Infection-law classification also differs from ICD underlying-cause classification.",
+    "action": "Use this table as the preferred prefecture-month COVID death candidate after original acquisition and formal QA; do not use the 0003411700 national-only series for the 2020-2022 prefecture TWFE."
   }
 }
