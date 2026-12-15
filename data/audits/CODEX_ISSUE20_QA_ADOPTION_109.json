@@ -9175,10 +9175,12 @@
       ],
       "evidence": [
         "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
-        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json",
+        "data/audits/CHATGPT_H02_3_NOMURA_PUBLISHED_PHQ9_THRESHOLD_BOUNDED_SOURCE_S_PASS_20261215.json"
       ],
       "source_urls": [
-        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9454255/"
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9454255/",
+        "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.863300/full"
       ],
       "current_official_probes": [],
       "remaining": "A-CHILD行動尺度は背景資料。抑うつ尺度、カットオフ、標本分母の候補原著照合が残る。",
@@ -9253,22 +9255,27 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-15T10:56:10.186+09:00",
+        "audit_reference": "data/audits/CHATGPT_H02_3_NOMURA_PUBLISHED_PHQ9_THRESHOLD_BOUNDED_SOURCE_S_PASS_20261215.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（単一大学PHQ-9縦断研究）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "限定原本QA：Nomura et al. (2022) 秋田県内単一大学で両回回答985人のPHQ-9≥10有症割合。T1（2020年5～6月）11.5%（95%CI 9.5–13.6%）、T2（2021年3～5月）16.6%（95%CI 14.4–19.1%）の出版原値だけ。",
+          "reason": "2022年Frontiers in Psychology 原著PDF1,743,182B/SHA-256=33d9d9a49c9e748d0d29ff841b98edb2446ae42f85cd276e0ddedd1787ed9026、PMCOA補足S1 PDF104,657B/SHA-256=754d9cf6a3700bdaf23c6188eaeeb5c904e989451bdabd352a955bf1423af699を既存保存原本のGitHub全量独立SHA読み戻しPASS記録から再利用。出版社本文と補足S1のPHQ9≥10直接公表割合・CI・n=985を独立所在照合。図1キャプションのT1/T2欠測83/80逆転、PHQ9新規発症分母872と別指標928の逆転は未訂正のため今回のS-PASS対象座標から除外。T2実数の逆算・擬似推定・全国外挿を行わない。",
+          "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.863300/full",
+          "source_sha256": "33d9d9a49c9e748d0d29ff841b98edb2446ae42f85cd276e0ddedd1787ed9026",
           "evidence_refs": [
-            "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
-            "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+            "data/audits/CHATGPT_H02_3_NOMURA_PUBLISHED_PHQ9_THRESHOLD_BOUNDED_SOURCE_S_PASS_20261215.json",
+            "data/raw/research/h02-3/nomura_et_al_2022_frontiers_863300.pdf",
+            "data/raw/research/h02-3/nomura_et_al_2022_supplement_s1_pmc9454255v1.pdf",
+            "data/audits/CHATGPT_H02_3_NOMURA_FIGURE_CAPTION_AND_SUPPLEMENT_LOCATOR_20261215.json",
+            "data/audits/DOT-AUD-20261215-190_H02_3_PMC_SUPPLEMENT_S1.json"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "部分取得（単一大学PHQ-9縦断研究）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "A-CHILD行動尺度は背景資料。抑うつ尺度、カットオフ、標本分母の候補原著照合が残る。"
+          "scope": "PHQ-9≥10の同一大学の縦断調査・ペア985人のT1/T2原著公表割合と95%CIに限定。",
+          "reason": "大学1校の任意回答者を日本全体や県内の有症率へ外挿不可。図1キャプションに数値の逆転疑義があり該当座標を除外、T2厳密人数は非公表、原著の政策効果は因果的に識別されない。",
+          "study_scope_gap": "全国・地域・年齢/所得別など研究要求全範囲、非回答・選択バイアス、図1キャプション訂正状況、T2厳密分子、他年度の同定義統計は未確認。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
@@ -9284,8 +9291,23 @@
           "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
         },
         "legacy_qa_status": "HOLD",
-        "evidenced_registered_paths": 2,
-        "evidence_paths_verified": true
+        "evidenced_registered_paths": 5,
+        "evidence_paths_verified": true,
+        "research_scope_gap": "全国・地域・年齢/所得別など研究要求全範囲、非回答・選択バイアス、図1キャプション訂正状況、T2厳密分子、他年度の同定義統計は未確認。",
+        "source_versions": [
+          {
+            "format": "publisher PDF",
+            "path": "data/raw/research/h02-3/nomura_et_al_2022_frontiers_863300.pdf",
+            "sha256": "33d9d9a49c9e748d0d29ff841b98edb2446ae42f85cd276e0ddedd1787ed9026",
+            "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.863300/pdf"
+          },
+          {
+            "format": "PMC OA supplementary PDF",
+            "path": "data/raw/research/h02-3/nomura_et_al_2022_supplement_s1_pmc9454255v1.pdf",
+            "sha256": "754d9cf6a3700bdaf23c6188eaeeb5c904e989451bdabd352a955bf1423af699",
+            "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9454255.1/Data_Sheet_1.PDF"
+          }
+        ]
       }
     },
     {
@@ -23659,7 +23681,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 96,
+    "reviewed_source_PASS_count": 97,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -23669,7 +23691,7 @@
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
     "latest_review_at_jst": "2026-12-15T10:47:07.098+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 13,
+    "reviewed_source_HOLD_count": 12,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23684,7 +23706,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_H04_1_SHINOHARA2022_TAKASAKI_FRAILTY_BOUNDED_SOURCE_S_PASS_20261215.json",
+    "latest_decision_audit": "data/audits/CHATGPT_H02_3_NOMURA_PUBLISHED_PHQ9_THRESHOLD_BOUNDED_SOURCE_S_PASS_20261215.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -23715,16 +23737,16 @@
       "P03-9",
       "H04-1"
     ],
-    "latest_decision_type": "H04_1_TAKASAKI_48_OF_492_PROSPECTIVE_FRAILTY_BOUNDED_SOURCE_PASS",
+    "latest_decision_type": "H02_3_NOMURA_DIRECT_PUBLISHED_11_5_16_6_PCT_BOUNDED_SOURCE_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-15T10:47:07.098+09:00",
+      "at_jst": "2026-12-15T10:56:10.186+09:00",
       "items": [
-        "H04-1"
+        "H02-3"
       ],
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_H04_1_SHINOHARA2022_TAKASAKI_FRAILTY_BOUNDED_SOURCE_S_PASS_20261215.json",
-      "s_pass": 96,
-      "s_hold": 13
+      "audit": "data/audits/CHATGPT_H02_3_NOMURA_PUBLISHED_PHQ9_THRESHOLD_BOUNDED_SOURCE_S_PASS_20261215.json",
+      "s_pass": 97,
+      "s_hold": 12
     },
     "latest_bounded_source_acceptance": {
       "item": "C02-15",
@@ -23735,8 +23757,8 @@
       "legacy_unchanged": true
     },
     "source_status_counts": {
-      "PASS": 96,
-      "HOLD": 13
+      "PASS": 97,
+      "HOLD": 12
     },
     "codex_20261215_latest_batch": "data/audits/CODEX_QA_20261215_BATCH.json",
     "last_bounded_source_acceptance": {
