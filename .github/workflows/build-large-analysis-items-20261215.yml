@@ -1,0 +1,21 @@
+name: Build remaining analysis CSVs
+on:
+  push:
+    paths:
+      - '.github/workflows/build-large-analysis-items-20261215.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build_large_analysis_items_20261215.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/analysis_items/A01-1.csv data/analysis_items/A04-1.csv data/analysis_items/A04-3.csv data/analysis_items/migration_large_items_audit.json
+          git commit -m "Migrate remaining three analysis CSVs"
+          git pull --rebase origin main
+          git push origin HEAD:main
