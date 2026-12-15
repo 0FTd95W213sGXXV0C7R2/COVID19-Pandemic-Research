@@ -1,0 +1,316 @@
+{
+  "recorded_at_jst": "2026-12-15T19:01:18.088+09:00",
+  "branch": "research/acquisition-qa-r142",
+  "formal_register_path": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+  "formal_register_blob": "32bad92f7be852bb2d1fbdb158f8680a7873cc15",
+  "qa_standard_path": "management/QA_STANDARD_20261214.md",
+  "qa_standard_blob": "4871b8cc36b45d3400e7666206c5ae9cee085a1f",
+  "legacy_counts": {
+    "PASS": 20,
+    "HOLD": 89
+  },
+  "qa_v2_status_counts": {
+    "source": {
+      "PASS": 104,
+      "HOLD": 5
+    },
+    "coverage": {
+      "COMPLETE": 19,
+      "HOLD_UNVERIFIED": 6,
+      "PARTIAL_ACQUISITION": 79,
+      "LIMITED_PUBLISHED": 5
+    },
+    "integration": {
+      "NOT_ASSESSED": 105,
+      "HOLD_FOR_NAMED_USE": 3,
+      "PASS_BOUNDED_NAMED_USE": 1
+    },
+    "analysis": {
+      "NOT_AUTHORIZED": 109
+    }
+  },
+  "master_files": [
+    {
+      "file": "CROSS_DOMAIN_NATIONAL_MONTH_MASTER_CANDIDATE_20261215.csv",
+      "blob": "89fc6bca2da6dc3499756212fa210ddcbf7b189d",
+      "rows": 36,
+      "columns": 24,
+      "badWidth": 0,
+      "duplicateKeys": 0,
+      "uniqueKeys": 36,
+      "missingKeyRows": 0
+    },
+    {
+      "file": "CROSS_DOMAIN_PREFECTURE_MONTH_MASTER_CANDIDATE_20261215.csv",
+      "blob": "01a816219c305f3450c00e27f41c8d87153e1219",
+      "rows": 1692,
+      "columns": 22,
+      "badWidth": 0,
+      "duplicateKeys": 0,
+      "uniqueKeys": 1692,
+      "missingKeyRows": 0
+    },
+    {
+      "file": "CROSS_DOMAIN_PREFECTURE_MONTH_BED_DETAIL_20261215.csv",
+      "blob": "1251a14fa49ad563e94acb55c8fdd1b664995c14",
+      "rows": 4700,
+      "columns": 25,
+      "badWidth": 0,
+      "duplicateKeys": 0,
+      "uniqueKeys": 4700,
+      "missingKeyRows": 0
+    },
+    {
+      "file": "CROSS_DOMAIN_PREFECTURE_YEAR_MASTER_CANDIDATE_20261215.csv",
+      "blob": "fca9336ed6b3e4b4f40afc429760dcb388733df9",
+      "rows": 141,
+      "columns": 23,
+      "badWidth": 0,
+      "duplicateKeys": 0,
+      "uniqueKeys": 141,
+      "missingKeyRows": 0
+    },
+    {
+      "file": "CROSS_DOMAIN_SURVEY_WAVE_MASTER_CANDIDATE_20261215.csv",
+      "blob": "490831e16d1379c9da694c499cebe0fc26675efb",
+      "rows": 248,
+      "columns": 18,
+      "badWidth": 0,
+      "duplicateKeys": 0,
+      "uniqueKeys": 248,
+      "missingKeyRows": 0
+    }
+  ],
+  "master_total_rows": 6817,
+  "formal_item_crosswalk": [
+    {
+      "id": "P01-2",
+      "title": "Stringency Index",
+      "legacy_item_qa": "PASS",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "integration": "NOT_ASSESSED",
+      "analysis": "NOT_AUTHORIZED",
+      "evidence": [
+        "data/audits/P01_SEVEN_CONDITION_QA_20261208.json",
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "P01-8",
+      "title": "学校閉鎖政策",
+      "legacy_item_qa": "PASS",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "integration": "NOT_ASSESSED",
+      "analysis": "NOT_AUTHORIZED",
+      "evidence": [
+        "data/audits/P01_SEVEN_CONDITION_QA_20261208.json",
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "E00-1",
+      "title": "新規陽性者数",
+      "legacy_item_qa": "PASS",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "integration": "NOT_ASSESSED",
+      "analysis": "NOT_AUTHORIZED",
+      "evidence": [
+        "data/audits/ORIGINAL_SOURCE_BATCH_R144_20261208.json",
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "E00-8",
+      "title": "死亡者数及び死亡報告増分",
+      "legacy_item_qa": "HOLD",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "integration": "NOT_ASSESSED",
+      "analysis": "NOT_AUTHORIZED",
+      "evidence": [
+        "data/audits/ORIGINAL_SOURCE_BATCH_R144_20261208.json",
+        "data/audits/SOURCE_REUSE_R145_20261208.json",
+        "data/audits/CODEX_P0_E00_8_DEATHS_SAMPLE_20261211.json",
+        "data/audits/CHATGPT_E00_8_NATIONAL_1095_GITHUB_SOURCE_QAV2_20261214.json"
+      ]
+    },
+    {
+      "id": "A02-1",
+      "title": "外来患者数及び延数",
+      "legacy_item_qa": "HOLD",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "integration": "NOT_ASSESSED",
+      "analysis": "NOT_AUTHORIZED",
+      "evidence": [
+        "data/audits/CHATGPT_A02_1_T04_2020_PROVENANCE_20261215.json",
+        "data/audits/CHATGPT_A02_1_CITY_640_CROSSWALK_20261215.json",
+        "data/audits/DOT-AUD-20261211-41_A02_1_G4_2019_2020_RESULT.json"
+      ]
+    },
+    {
+      "id": "A02-2",
+      "title": "新入院患者数",
+      "legacy_item_qa": "PASS",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "integration": "NOT_ASSESSED",
+      "analysis": "NOT_AUTHORIZED",
+      "evidence": [
+        "data/audits/A02_2_EIGHT_YEAR_OFFICIAL_FINAL_QA_R139_20261208.json",
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "A05-1",
+      "title": "全国及び都道府県別人口",
+      "legacy_item_qa": "PASS",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "integration": "NOT_ASSESSED",
+      "analysis": "NOT_AUTHORIZED",
+      "evidence": [
+        "data/metadata/a05/population_candidate.csv",
+        "data/metadata/a05/population_audit.json",
+        "data/audits/R145_API_POPULATION_SUBSET.json",
+        "data/audits/R145_API_POPULATION_2021_2024.json"
+      ]
+    },
+    {
+      "id": "A05-2",
+      "title": "年齢階級別人口",
+      "legacy_item_qa": "HOLD",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "integration": "NOT_ASSESSED",
+      "analysis": "NOT_AUTHORIZED",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/R264_A05_2_2021_2024_T10_T11_VERIFICATION.json",
+        "data/audits/DOT-AUD-20261210-34_A05_2_TABLE10_SERIES_BRIDGE.json",
+        "data/audits/R457_A05_2_21432_DIRECT_XLSX_SOURCE_BRIDGE.json"
+      ]
+    },
+    {
+      "id": "A05-13",
+      "title": "実際に稼働可能な医療資源",
+      "legacy_item_qa": "HOLD",
+      "source": "HOLD",
+      "coverage": "HOLD_UNVERIFIED",
+      "integration": "NOT_ASSESSED",
+      "analysis": "NOT_AUTHORIZED",
+      "evidence": [
+        "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
+        "data/audits/DOT-AUD-20261211-14_A04_GMIS_RESULT.json",
+        "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+      ]
+    },
+    {
+      "id": "H01-1",
+      "title": "全死因死亡者数",
+      "legacy_item_qa": "PASS",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "integration": "NOT_ASSESSED",
+      "analysis": "NOT_AUTHORIZED",
+      "evidence": [
+        "data/audits/BATCH_SCOPE_AND_OFFICIAL_R138_20261208.json",
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "H02-3",
+      "title": "抑うつ症状の有症率",
+      "legacy_item_qa": "HOLD",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "integration": "NOT_ASSESSED",
+      "analysis": "NOT_AUTHORIZED",
+      "evidence": [
+        "data/audits/CHATGPT_H02_3_NOMURA_PUBLISHED_PHQ9_THRESHOLD_BOUNDED_SOURCE_S_PASS_20261215.json",
+        "data/raw/research/h02-3/nomura_et_al_2022_frontiers_863300.pdf",
+        "data/raw/research/h02-3/nomura_et_al_2022_supplement_s1_pmc9454255v1.pdf",
+        "data/audits/CHATGPT_H02_3_NOMURA_FIGURE_CAPTION_AND_SUPPLEMENT_LOCATOR_20261215.json",
+        "data/audits/DOT-AUD-20261215-190_H02_3_PMC_SUPPLEMENT_S1.json"
+      ]
+    },
+    {
+      "id": "H02-11",
+      "title": "自殺死亡数及び死亡率の公的集計",
+      "legacy_item_qa": "HOLD",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "integration": "NOT_ASSESSED",
+      "analysis": "NOT_AUTHORIZED",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CHATGPT_H02_11_2024_1080_XLSX_API_FULL_S_PASS_20261215.json",
+        "data/provisional/H02_11_2024_1080_XLSX_API_SOURCE_CROSSWALK.jsonl",
+        "data/raw/research/h02_11_vital_2024_table515/mc150000.xlsx",
+        "data/audits/CHATGPT_H02_11_OCCUPATION_INDUSTRY_BOUNDED_S_PASS_20261215.json",
+        "data/audits/CHATGPT_H02_11_REGION_ARCHIVE_READBACK_20261215.json",
+        "data/audits/CHATGPT_H02_11_CALENDAR_AUTOMATED_DIGEST_GATE_20261215.json"
+      ]
+    },
+    {
+      "id": "H03-7",
+      "title": "身体活動量",
+      "legacy_item_qa": "HOLD",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION",
+      "integration": "NOT_ASSESSED",
+      "analysis": "NOT_AUTHORIZED",
+      "evidence": [
+        "data/audits/CODEX_ISSUE20_PHASE1_3_CHECKPOINT.json",
+        "data/audits/CHATGPT_H03_7_NATIONAL_ADULT_STEPS_2017_2019_297_BOUND_S_PASS_20261214.json",
+        "data/audits/R147_API_steps_2017.json",
+        "data/audits/R147_API_steps_2018.json",
+        "data/audits/R147_API_steps_2019.json",
+        "data/audits/H03_7_STEPS_API_20261208.json",
+        "data/audits/SOURCE_BATCH_R147_20261208.json"
+      ]
+    },
+    {
+      "id": "C02-2",
+      "title": "完全失業率",
+      "legacy_item_qa": "PASS",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "integration": "NOT_ASSESSED",
+      "analysis": "NOT_AUTHORIZED",
+      "evidence": [
+        "data/audits/C02_2_SEVEN_CONDITION_QA_R136_20261208.json",
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    },
+    {
+      "id": "P01-12",
+      "title": "外出自粛要請",
+      "legacy_item_qa": "PASS",
+      "source": "PASS",
+      "coverage": "COMPLETE",
+      "integration": "NOT_ASSESSED",
+      "analysis": "NOT_AUTHORIZED",
+      "evidence": [
+        "data/audits/P01_SEVEN_CONDITION_QA_20261208.json",
+        "data/audits/REGISTER_QA_R192_20261208.json"
+      ]
+    }
+  ],
+  "decisions": {
+    "do_not_promote_formal_item_qa_from_master_structure": true,
+    "do_not_authorize_analysis": true,
+    "master_files_are_candidates": true
+  },
+  "findings": [
+    "The master CSVs pass only structural key/width checks; this is not source-cell QA or integration approval.",
+    "Prefecture-month main table includes missing death observations; annual master has 47 missing inpatient observations.",
+    "Survey-wave rows mix survey_wave/calendar/fiscal grains and must not be collapsed into a single continuous monthly panel.",
+    "Policy context fields are not individual exposure measurements.",
+    "A05-13 remains source HOLD and cannot be treated as bed staffing/operational capacity approval."
+  ],
+  "quality": "HOLD"
+}
