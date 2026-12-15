@@ -1,0 +1,187 @@
+{
+  "audit_id": "CHATGPT_P03_6_A05_13_MODEL_DEMAND_VS_OBSERVED_BEDS_NAMED_I_GATE_20261215",
+  "recorded_at_jst": "2026-12-15T14:36:28+09:00",
+  "items": [
+    "P03-6",
+    "A05-13"
+  ],
+  "rule": "management/QA_STANDARD_20261214.md",
+  "named_use": "J11_P03_6_HAYASHI_2020_MODELLED_SECOND_WAVE_PEAK_VS_A05_13_2024_REPORTED_BED_SNAPSHOTS",
+  "question": "Can 47-prefecture model-projected peak hospital/ICU demand under hypothetical declaration scenarios be directly joined to 2024 reported hospital bed snapshot to certify pandemic policy-specific relief of actual healthcare capacity?",
+  "answer": "NO_DIRECT_JOIN; HOLD_FOR_NAMED_USE; not a measurement of actual policy causal effect or staffed-bed surplus.",
+  "official_references": [
+    {
+      "type": "peer_reviewed_model_publisher",
+      "title": "Hayashi et al. (2020) Hospital Caseload Demand in the Presence of Interventions during the COVID-19 Pandemic",
+      "doi": "10.3390/jcm9103065",
+      "url": "https://doi.org/10.3390/jcm9103065",
+      "publisher_pdf": "https://www.mdpi.com/2077-0383/9/10/3065/pdf?version=1600859085",
+      "source_summary": "2020 first-wave case-onset data for age-specific model of possible second-wave scenarios: onset imputation where missing, assumptions of intervention effects, 14-day hospital stay; age>=60 hospitalization 100% and other ages 30%."
+    },
+    {
+      "type": "peer_reviewed_observational_secondary",
+      "title": "Changes in Healthcare Utilization in Japan in the Aftermath of the COVID-19 Pandemic",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11593873/",
+      "publication_date": "2024-11-19",
+      "scope": "MHLW monthly nationwide general/psychiatric hospital utilisation Jan 2012 to Nov 2023, model-based expected vs actual; not COVID-only staffed capacity or prefecture-specific policy causal estimates."
+    },
+    {
+      "type": "government_report",
+      "title": "MHLW 2024 prefecture reported beds, as previously audited",
+      "url": "https://www.mhlw.go.jp/content/001238243.pdf",
+      "archive_audit": "data/audits/CHATGPT_A05_13_SIX_BED_COLUMNS_INDEPENDENT_CHECK_20261215.json",
+      "source_pdf_binaries_sha_independent_confirmed": false
+    },
+    {
+      "type": "government_method",
+      "title": "MHLW Hospital Report, list of standard data tables",
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/byouin/m26/08.html",
+      "publication_date": "2026-11-06",
+      "scope": "Describes daily-average inpatients/outpatients, month-end bed utilization, bed counts; not direct evidence for 2020 COVID-19 staffed bed capacity."
+    }
+  ],
+  "existing_audits": [
+    "data/audits/DOT-AUD-20261215-194_P03_6_HAYASHI_PRIMARY_SUPPLEMENT.json",
+    "data/audits/CHATGPT_P03_6_HAYASHI_2020_INDEPENDENT_TWO_ORIGINAL_FULL_BYTE_REHASH_20261215.json",
+    "data/audits/CHATGPT_A05_13_SIX_BED_COLUMNS_INDEPENDENT_CHECK_20261215.json",
+    "data/audits/P03-6_HOSPITAL_UTILIZATION_POLICY_SCOPE_20261215.json",
+    "data/audits/DOT-JPSRE-66_PRODUCTION_EGRESS_BUDGET_CAUSE_20261215.json"
+  ],
+  "sources_in_hand": {
+    "hayashi": {
+      "model_year": 2020,
+      "simulation_target": "hypothetical second wave",
+      "geo": "47 prefectures",
+      "scenarios": 18,
+      "scenario_dimensions": {
+        "age_templates": [
+          "Osaka young-adult centred",
+          "Hokkaido older-adult centred"
+        ],
+        "assumed_R": [
+          1.4,
+          1.7,
+          2
+        ],
+        "assumed_declaration_delays_days": [
+          1,
+          3,
+          7
+        ]
+      },
+      "metrics": [
+        "projected_peak_case_caseload",
+        "projected_peak_hospital_admissions_or_bed_demand",
+        "projected_ICU_need"
+      ],
+      "matched_model_cells_from_previous_audit": {
+        "prefecture_metric_scenario": 2538,
+        "published_total_metric_scenario": 54,
+        "total": 2592
+      },
+      "source_originals_verified": {
+        "pdf_bytes": 857091,
+        "supplement_xlsx_bytes": 76448,
+        "pdf_sha256": "0488274810d45f56e38f2beeb4b5e80af12c89748532e52a10d1d3a23f1eb4b4",
+        "supplement_sha256": "2b8cd5b075eda7c258319ebf4e9cff08b4344a3b5d79a65043b9a4ddf1cc7a0a"
+      },
+      "anomaly": {
+        "sheet": "Total",
+        "cell": "A31",
+        "literal": "OsakaA31:G31",
+        "other_sheet": "ThreeAgeGroups",
+        "other_literal": "Osaka",
+        "action": "Do not join raw unnormalized first-sheet label; verify 47 prefecture code crosswalk and keep source literal."
+      }
+    },
+    "mhlw_bed_snapshot": {
+      "date_or_release": "2024-03-27 (prior audit recorded as dataset snapshot)",
+      "geo": "47 prefectures",
+      "data_cells": 282,
+      "numeric_literals": 108,
+      "dash_literals": 174,
+      "column_count": 6,
+      "interpretation_of_dashes": "UNKNOWN; do not turn '-' into zero or measured no capacity",
+      "source_original_binary_sha_verified": false
+    },
+    "observational_healthcare_utilisation_2024_paper": {
+      "time": "2012-01 to 2023-11",
+      "geo": "nationwide",
+      "bed_types": [
+        "general",
+        "psychiatric"
+      ],
+      "effect_definition": "observed minus expected under pre-pandemic baseline time-series model",
+      "not_policy_specific": true
+    }
+  },
+  "gate_tests": [
+    {
+      "id": "time_version",
+      "result": "FAIL",
+      "reason": "2020 projected hypothetical peak under candidate thresholds versus 2024 snapshot, no date-matched observed capacity series."
+    },
+    {
+      "id": "measure_numerator",
+      "result": "FAIL",
+      "reason": "Modelled future maximum admission/ICU demand is not actual observed admissions or contemporaneous COVID-bed occupancy."
+    },
+    {
+      "id": "denominator_operational",
+      "result": "FAIL",
+      "reason": "No same-period, same-prefecture confirmed staffed/available COVID or ICU bed capacities; 2024 reported six columns lack independent binary audit for this named use."
+    },
+    {
+      "id": "exposure",
+      "result": "FAIL",
+      "reason": "Hypothetical declaration delay and R reductions are not verified real local policy adoption/exposure, compliance or counterfactual."
+    },
+    {
+      "id": "geography_mapping",
+      "result": "HOLD",
+      "reason": "47 prefecture rows exist both sides, but Hayashi Total!A31 malformed text label and original government region code semantics need verified key crosswalk before any join."
+    },
+    {
+      "id": "missing_semantics",
+      "result": "HOLD",
+      "reason": "2024 source has 174 dash literals of 282 cells; their exact definition must be obtained from official notes, not treated as zero."
+    },
+    {
+      "id": "identification_causal",
+      "result": "FAIL",
+      "reason": "Neither simulation scenario difference nor before/after observational utilisation alone identifies policy-specific healthcare-pressure reduction; care avoidance could also lower utilisation."
+    }
+  ],
+  "requirements_for_future_use": [
+    "Select actual same-period prefecture-by-date COVID and ICU reported occupancy, waitlisting/admission-delay or staffed-and-usable bed denominator with source-original QA.",
+    "Fix pre-registered estimand: observed pressure difference under real intervention vs suitable counterfactual; explicit age, bed type, time granularity.",
+    "Preserve Hayashi results as published modeled scenario units only and separate from actual hospital utilization.",
+    "Verify prefecture code mapping and original note semantics; exclude unsupported/missing data without zero-imputation.",
+    "Apply named-use I-QA and then approved study-specific A-QA with confounders/sensitivity; avoid claiming causal effect based on a simulation."
+  ],
+  "jpsre_v20": {
+    "checked_at_jst": "2026-12-15T14:34:11.506+09:00",
+    "owner_capability_indicates_prior_success_not_live_availability": true,
+    "owner_readback_egress_budget_status": "65 B headroom as of official 2026-12-15 14:01/14:31 JST read-only diagnostic, not independently retested in this turn",
+    "estat_search_statistics_error": "HTTP 403 observed this turn",
+    "estat_get_metadata_errors": [
+      "0004019978",
+      "0004024166",
+      "0004029026"
+    ],
+    "new_source_pages_or_originals_saved": 0,
+    "new_official_table_values_acquired": 0,
+    "local_source_retries": 0
+  },
+  "status": {
+    "named_I": "HOLD_FOR_NAMED_USE",
+    "P03_6_item_S": "HOLD",
+    "A05_13_item_S": "HOLD",
+    "new_formal_S_PASS": 0,
+    "global_109_S_PASS_last_read": 104,
+    "global_109_S_HOLD_last_read": 5,
+    "new_I_PASS": 0,
+    "analysis_executed": false
+  },
+  "verification_method": "Reused existing independent archived-original SHA and prior 2592 model cell QA plus newly reviewed publisher method and MHLW observational definitions; cross-source semantic compatibility logic only, no pseudo-data joining or empirical causal estimates."
+}
