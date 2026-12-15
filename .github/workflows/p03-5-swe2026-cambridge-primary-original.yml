@@ -1,0 +1,83 @@
+name: P03-5 Swe2026 Cambridge original source acquisition
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - '.github/workflows/p03-5-swe2026-cambridge-primary-original.yml'
+permissions:
+  contents: write
+concurrency:
+  group: p03-5-swe2026-cambridge-original
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - name: Acquire publisher PDF, record original-byte and table checks
+        run: |
+          python -m pip install -q pypdf==6.4.1
+          python - <<'PY'
+          import datetime,hashlib,html,io,json,pathlib,re,urllib.parse,urllib.request
+          from pypdf import PdfReader
+          tz=datetime.timezone(datetime.timedelta(hours=9))
+          now=lambda:datetime.datetime.now(tz).isoformat()
+          root=pathlib.Path('data/raw/research/p03-5');root.mkdir(parents=True,exist_ok=True)
+          audit=pathlib.Path('data/audits/CODEX_P03_5_SWE2026_CAMBRIDGE_PUBLISHER_PDF_ORIGINAL_QA_20261215.json')
+          original=root/'swe_2026_cambridge_epidemiology_infection_original.pdf'
+          code='F4FD8E79E3A40A7A7443AE6123BEFFA3'
+          slug='effectiveness-of-public-health-and-social-measures-during-the-early-covid19-waves-in-japan'
+          prefix=f'https://www.cambridge.org/core/services/aop-cambridge-core/content/view/{code}/S0950268826102234a.pdf'
+          candidates=[prefix+'/'+slug+'.pdf',prefix+'/div-class-title-'+slug+'-div.pdf',prefix]
+          expected={'osaka_wave1':71525,'osaka_wave2':13589,'osaka_wave3':18814,'tokyo_wave1':57018,'tokyo_wave2':4361,'tokyo_wave3':17100}
+          record={'item':'P03-5','recorded_at_jst':now(),'doi':'10.1017/S0950268826102234','publication':'2026-10-26','publisher':'Cambridge University Press','source_candidates':[],'status':'HOLD_PUBLISHER_PDF_NOT_ACQUIRED','source_scope':'Authors original modeled counterfactual COVID-19 deaths in Osaka/Tokyo first three waves 2020-2021; not observed deaths prevented or individual policy causal contribution','qa_v2':{'S':'HOLD','C':'PARTIAL_ACQUISITION','I':'NOT_ASSESSED','A':'NOT_AUTHORIZED'},'reference_method':'2019 nighttime mobility substituted for 2020 observed mobility, each wave simulated for 52 weeks'}
+          for url in candidates:
+            try:
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 Research-Source-QA/1.0','Accept':'application/pdf'})
+              with urllib.request.urlopen(req,timeout=35) as resp:
+                final=urllib.parse.urlparse(resp.geturl())
+                if final.scheme!='https' or final.hostname not in ('www.cambridge.org','assets.cambridge.org'):raise ValueError('publisher redirect host not approved: '+str(final.hostname))
+                data=resp.read(12000001)
+                if resp.status!=200 or len(data)<25000 or len(data)>12000000 or not data.startswith(b'%PDF-') or b'%%EOF' not in data[-2048:]:raise ValueError('not a complete publisher PDF')
+              reader=PdfReader(io.BytesIO(data),strict=False)
+              if not 4<=len(reader.pages)<=100:raise ValueError('unexpected page count')
+              page_text=[p.extract_text() or '' for p in reader.pages]
+              text=' '.join(page_text)
+              norm=re.sub(r'[\s,]','',text)
+              if '0950268826102234' not in norm:raise ValueError('DOI identity absent from PDF text')
+              if not ('Swe' in text and 'Nagata' in text):raise ValueError('author identity absent from PDF')
+              checks={label:(str(val) in norm) for label,val in expected.items()}
+              if not all(checks.values()):raise ValueError('at least one fixed Table1 original coordinate absent: '+str(checks))
+              sha=hashlib.sha256(data).hexdigest()
+              original.write_bytes(data)
+              copy=original.read_bytes()
+              if copy!=data or hashlib.sha256(copy).hexdigest()!=sha:raise ValueError('local original byte readback differs')
+              record.update(status='PDF_SAVED_LOCAL_SHA_VERIFIED_PENDING_INDEPENDENT_GITHUB_READBACK',source_url=url,final_url=resp.geturl(),bytes=len(data),pages=len(reader.pages),original_sha256=sha,local_readback_sha256=sha,pdf_path=str(original),value_presence_checks=checks,all_six_counterfactual_values_found=True,scope_warning='Only presence of six values and DOI/author verified; manuscript Table 1 observed counts and confidence bounds require independent page audit; no source S-PASS from this workflow alone')
+              record['source_candidates'].append({'url':url,'result':'PUBLISHER_PDF_OK'})
+              break
+            except Exception as e:
+              record['source_candidates'].append({'url':url,'result':type(e).__name__+': '+str(e)[:240]})
+          if record['status']!='PDF_SAVED_LOCAL_SHA_VERIFIED_PENDING_INDEPENDENT_GITHUB_READBACK' and original.exists():original.unlink()
+          record['recorded_at_jst']=now()
+          audit.parent.mkdir(parents=True,exist_ok=True)
+          audit.write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps({'status':record['status'],'bytes':record.get('bytes'),'sha256':record.get('original_sha256'),'candidates':record['source_candidates'],'recorded_at_jst':record['recorded_at_jst']},ensure_ascii=False))
+          PY
+      - name: Commit verified original or exact failure receipt
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/audits/CODEX_P03_5_SWE2026_CAMBRIDGE_PUBLISHER_PDF_ORIGINAL_QA_20261215.json
+          if [ -f data/raw/research/p03-5/swe_2026_cambridge_epidemiology_infection_original.pdf ]; then
+            git add -f data/raw/research/p03-5/swe_2026_cambridge_epidemiology_infection_original.pdf
+          fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'archive(P03-5): original Cambridge paper with source bounds or acquisition failure receipt'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
