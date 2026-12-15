@@ -4518,3 +4518,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T14:38:37.371+09:00／P03-6 2ターン認定ゲート固定
 - [監査](../data/audits/P03-6_TWO_TURN_SOURCE_GATE_20261215.json)：Hayashi原本2件の既存SHA・数値監査を共有。実取得JSTと直接引用座標を確認し限定S認定を審査。Sugishita原本は別候補として未取得を明示。DOIアクセス失敗、JPSRE転送再試行なし。正式昇格0。
+
+
+### 2026-12-15T14:43:29.851+09:00／P03-6 Hayashi原著のUndermind全文検証
+- [新規監査](../data/audits/P03-6_HAYASHI_FULLTEXT_FORMAL_SOURCE_REVIEW_20261215.json)：全文Methods §2.3/2.4、Table1、Fig2/3を確認。予測ピーク入院2088/2650/4272、遅延1/3/7日、入院仮定のFig2図注と本文/補足表の不一致を記録。原本2件SHA、2592組数値一致は既存GitHub証拠を再利用。原本取得HTTPの正確なJSTは未確認（GitHub初回コミットは13:02:26 JST）。Sugishita全文はUndermindでも取得不可。限定原本忠実度PASS、正式P03-6 S-HOLD、新規昇格0。I/A移行なし。Undermind記録：https://app.undermind.ai/projects/8c0e3d60-1a7d-4dae-a7cf-0bf1c6599e47?path=/P03-6_Hayashi2020_fulltext_source_QA_20261215.md
