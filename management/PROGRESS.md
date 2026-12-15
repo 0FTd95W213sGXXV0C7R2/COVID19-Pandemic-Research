@@ -2541,3 +2541,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 同通知：2022-02-14からG-MISで医療従事者の欠勤状況を報告。2022-11-30から各県重点医療機関の水曜時点看護職員欠勤者数を公表。2022-12-15に日次調査項目変更。**欠勤者数と2024-03-27の施設別実働人数・勤務人時は別指標**。制度存在の原典であって当該値を提供しない。
 - JPSRE e-Stat統計表・ファイル検索で3検索語×2経路は0件。検索語一致0であり非公表・不存在の証明ではない。[#65](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/65)はOPEN。6.6MB施設票の保存失敗を再試行・成功扱いしない。
 - **新規2024-03-27スタッフ/勤務人時S-PASS0、A05-13 S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED。109件S-PASS92/HOLD17維持。** 新規統計分析なし。
+
+
+### 2026-12-15 10:04:30 JST — A05-13 operational capacity
+[Audit](../data/audits/A05-13_OPERATIONAL_CAPACITY_SCOPE_20261215.json): reuse G-MIS 43 snapshots and existing workforce/weekly evidence; no duplicate acquisition. Targeted e-Stat searches recorded, broad search incomplete. Same-facility/time staff availability and hours not established. S-HOLD/C-HOLD_UNVERIFIED/I-not assessed/A-not authorized.
