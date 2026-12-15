@@ -1,0 +1,136 @@
+{
+  "item": "H01-3",
+  "study_scope": "The archived original is the national monthly all-cause *observed* deaths input, not itself estimated excess deaths",
+  "recorded_at_jst": "2026-12-15T09:54:21.707+09:00",
+  "actor": "ChatGPT",
+  "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000040316497",
+  "table": "2024 vital statistics final, deaths table 5-4, years 2017-2024",
+  "statsDataId": "0003411651",
+  "original": {
+    "path": "data/raw/research/h01_3_2017_2024_monthly_observed_deaths/estat_2024_final_table5_4_2017_2024_mc040000.csv",
+    "sha256": "f05e4b8f7780e77fd085de0ebdd8cd1bd3029638caf8560fad31a33aded09394",
+    "bytes": 5889,
+    "retrieved_at_jst": "2026-12-15T09:51:38.977+09:00",
+    "provenance_sha256": "926611a8500d668ba51d9f9a62de94400255a83f33533c766337a1dfbad641d8",
+    "owner_verified": "ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED",
+    "transfer_chunks": 1,
+    "complete": true,
+    "encoding": "cp932",
+    "delimiter": ",",
+    "format": "csv",
+    "official_http_status": 200
+  },
+  "parse": {
+    "manifest_sha256": "56c1e1374bc5707d51d5c9c5d99cd5d9815aa119815e3e7dcec375599c457689",
+    "attestation_sha256": "c3d1545afc6af7273affce6085338aea4c152ab79f0876846ec31de32ccdfbcc",
+    "rows": 70,
+    "cells": 1048,
+    "stored_at_jst": "2026-12-15T09:52:16.182+09:00",
+    "status": "VERIFIED_PARSE_COMPLETE"
+  },
+  "independent_comparison": {
+    "reference": "data/curated/public_source_transcriptions/h01_mhlw_eStat_table5_4_2017_2024_monthly_final_96_cells_transcribed_20261203.csv",
+    "reference_provenance": "2026-12-03 separate third-party e-Stat rendering transcription, not a fresh independent upstream HTTP mirror",
+    "coordinate_rule": "year col2 rows31-38; annual col3; monthly cols4-15",
+    "normalized_path": "data/provisional/H01_3_2017_2024_OFFICIAL_96_MONTHLY_OBSERVED_DEATHS_SOURCE_CELLS_20261215.csv",
+    "expected_months": 96,
+    "extracted_months": 96,
+    "matched": 96,
+    "mismatched": 0,
+    "unmatched": 0,
+    "all_year_total_checks": [
+      {
+        "year": 2017,
+        "reported": 1340567,
+        "computed": 1340567,
+        "difference": 0,
+        "unknown_original": "-",
+        "row": 31
+      },
+      {
+        "year": 2018,
+        "reported": 1362470,
+        "computed": 1362470,
+        "difference": 0,
+        "unknown_original": "-",
+        "row": 32
+      },
+      {
+        "year": 2019,
+        "reported": 1381093,
+        "computed": 1381093,
+        "difference": 0,
+        "unknown_original": "-",
+        "row": 33
+      },
+      {
+        "year": 2020,
+        "reported": 1372755,
+        "computed": 1372755,
+        "difference": 0,
+        "unknown_original": "-",
+        "row": 34
+      },
+      {
+        "year": 2021,
+        "reported": 1439856,
+        "computed": 1439856,
+        "difference": 0,
+        "unknown_original": "-",
+        "row": 35
+      },
+      {
+        "year": 2022,
+        "reported": 1569050,
+        "computed": 1569050,
+        "difference": 0,
+        "unknown_original": "-",
+        "row": 36
+      },
+      {
+        "year": 2023,
+        "reported": 1576016,
+        "computed": 1576016,
+        "difference": 0,
+        "unknown_original": "-",
+        "row": 37
+      },
+      {
+        "year": 2024,
+        "reported": 1605378,
+        "computed": 1605378,
+        "difference": 0,
+        "unknown_original": "-",
+        "row": 38
+      }
+    ],
+    "all_unknown_literal": "-",
+    "unexplained_mismatches": [],
+    "year_month_unique": true,
+    "measurement": "persons, nationwide total, monthly death count",
+    "vintage": "2024 final published 2026 edition, prior 2017 revision noted in original row5"
+  },
+  "qa_v2": {
+    "source": "PASS_FOR_BOUNDED_OBSERVED_ALL_CAUSE_MONTHLY_96_SOURCE_ONLY",
+    "item_source": "HOLD",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "legacy": "HOLD"
+  },
+  "reason_item_hold": "The H01-3 research variable is excess mortality, a model-derived observed-minus-expected series. It requires model baseline, uncertainty, geographic/monthly resolution and compatible death rate definitions. The verified 96 observed death counts alone do not establish those.",
+  "risk_tier": "A",
+  "research_scope_gap": [
+    "same-model expected deaths/benchmark and uncertainty",
+    "weekly/monthly regional excess mortality",
+    "models' pre-COVID baseline and revision conventions",
+    "source-to-model numerator/denominator alignment"
+  ],
+  "additional_checks_not_claimed": [
+    "no excess mortality model computed",
+    "no independent source-origin HTTP-byte checksum beyond owner-scope JPSRE readback and GitHub byte comparison",
+    "no regional or age-sex deaths checked"
+  ],
+  "deployment_or_analysis": "none",
+  "candidate_record_count": 96
+}
