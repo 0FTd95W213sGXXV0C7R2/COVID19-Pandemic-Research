@@ -2945,3 +2945,8 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 2013年の年平均は2019-02-28版1,553,367→2019-04-01版1,527,510（-25,857）、2019-05-31版1,527,510→2019-06-28版1,669,577（+142,067）。2020-02-28版および2021-02-26版でも1,669,577。全6年の変更量を原値付きJSONで保存。2019年1月標本交替の公表注記はあるが、この2段階変化の具体的機構・係数は未解明。
 - JPSRE v20で未取得だった2017-05-31公表XLS（resourceId 000007953436）の原本候補128,000B・SHA256 44ebdc46822ccc87ca833b45f8421c25cf4192a0d7567338fe6bda9e37c707caを受信するも、originalSaved=null。READBACK_ORIGINAL→EGRESS_RESERVATION DENIED（HTTP200・writeAcknowledged=true）により読戻し未完。復旧ID ac3f7831a144c8e9a9c65d586aa91c696e3021e25847841003d7fe12e86478be の非再取得repair1回もREAD_ORIGINAL同拒否、revision2、再DLなし。以後再試行停止。
 - 新規監査：data/audits/CHATGPT_C04_9_2019_TWO_RETROSPECTIVE_ANNUAL_BREAKS_AND_2017_XLS_EGRESS_20261215.json（GitHub保存・読み戻し済み）。2013年当時月次12値は未取得、2024更新e-Stat DBとの差も完全説明できず、S-HOLD/C-PARTIAL_ACQUISITION/I-NOT_ASSESSED/A-NOT_AUTHORIZED維持。新規S-PASS0、Codex・分析なし。
+
+
+### 2026-12-15T12:51:15.410+09:00／C03-13 JILPT所有者原本索引完遂
+- [監査](../data/audits/C03-13_JILPT_OWNER_INDEX_FINAL_20261215.json)：offset320–420の101件を4ページ検索、該当0、indexedScanComplete=true、coverageComplete=false。過去320件と合わせ421件。指定URLの登録索引のみ、原本不存在は未証明。同一検索の反復停止。
+- [図1算術監査](../data/audits/C03-13_FIGURE1_HOUSING_SUPPORT_ARITHMETIC_GATE_20261215.json)：非加重丸め仮定下の不整合候補、正値未確定。表3の既存84セル照合とは別。Codex利用不可、Issue #24の実行を前提としない。原本バイト・SHA未達、S-HOLD、新規昇格0、分析なし。次は許可済み原本取得経路の実行または他HOLDの証拠確認。B03-9対象外。
