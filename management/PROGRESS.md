@@ -2558,3 +2558,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - [原本・照合・再開記録](../data/audits/CODEX_BATCH_20261215_ADDENDUM_ORIGINAL_QA.json)。P03-4はLSHTM保存のElsevier PDFを取得。表9の対象20値が既報と一致。表6Bの早期オミクロン死亡アウトカムの上限は99.97%（14日〜6か月、3回目接種、VE 99.6%、95% CI 95.2–99.97）。旧抽出値99.7と別表示99.9をこの固定版の引用に使わない。
 - A03-14はNLM PMC OAの出版社PDFを取得。表2の全患者3区間の15値と群別2件数が既報と一致。診断前区間は初診から病理診断まで。両資料のS合格は明記した版・直接引用範囲に限る。109項目全体の認定には加算せず、研究範囲の不足を保持する。
 - P03-3は所有者認証付きの逐次読戻しを試行。残り先頭のoffset 1048576で縮小要求も `ARCHIVE_EGRESS_DENIED`。版違いの再取得や制限回避は行わず、独立全文SHA未確定につきS-HOLD。分析なし。
+
+### 2026-12-15 10:07 JST／A05-13：G-MIS看護職員欠勤報告の2023年継続根拠と2024年範囲HOLD
+- [監査JSON](../data/audits/CHATGPT_A05_13_NURSE_ABSENCE_2023_POLICY_CONTINUITY_20261215.json)。厚労省2023-05-16改正[医療提供体制移行通知](https://www.mhlw.go.jp/content/001097047.pdf) p.19で都道府県重点医療機関の看護職員欠勤者数のG-MIS週次公表継続を確認。2023-08-09[注意喚起通知](https://www.mhlw.go.jp/content/001133038.pdf) p.4でも公表済み欠勤看護職員数を医療負荷参考指標として明示。2023-09-28改正[移行通知](https://www.mhlw.go.jp/content/10900000/001168706.pdf) pp.19–20は医療機関別の看護職員欠勤入力を継続する旨を記載。
+- JPSRE v20で**新規PDF3件**を公式URLから1回ずつ取得。5月通知458,400B／SHA `81d9b443aea7843a2c167b3bbacc7ee327a2d097bdd32be8bfdfb17af431c6c0`、8月通知147,250B／SHA `711f15bef02a2b30aeeedccdfe5544fc7fbedf2d832b6ee9532f004875d54733`はowner原本+来歴を独立読戻しPASS。9月通知862,878B／SHA `2e59ba777ad02dd9d8912a6878996a39859c36a602473dc7d3a24d5c5a4351d2`は取得直後に `originalSaved=true` と戻ったが、その後独立照合で `FILE_VERIFICATION_UNAVAILABLE`、原本検査 `ARCHIVE_EGRESS_DENIED` のため**再読戻しHOLD**。再ダウンロードなし、数値セル抽出なし。
+- **2024-03-27まで欠勤者数の週次公表が継続した事実や同日原値は未確定**。さらに県単位欠勤者数は医療機関別実働人数・勤務人時ではない。原本の歴史的制度説明をA05-13の必須数値へ移植しない。
+- **A05-13 S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED**。109項目の直近既知S-PASS92/HOLD17を変更せず、新規項目昇格0。分析0、[#65](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/65)未解消。次回は厚労省の実際の週次欠勤者数公開履歴と2024-03-27観測日の存在を別調査し、同施設実働数/人時との乖離を維持する。
