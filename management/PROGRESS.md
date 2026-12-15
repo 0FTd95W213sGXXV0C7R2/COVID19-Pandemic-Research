@@ -2403,3 +2403,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - JPSRE `search_saved_files(sourceUrl='01_cho.pdf')` を登録済み所有者原本の末尾まで13区間・407レコード走査し、合致0・索引走査完了。これは**登録済み索引内一致0**であり、未登録原本不存在の証明ではない。
 - 同PDFの既知回復ID `cddde57ccf2e96736c060dae669b674303a76435dc38d37378b867222b53f938` は `list_official_acquisition_recoveries` から実在を再確認。137,370バイト取得の記録はあるが、状態 `REPAIR_REQUIRED`／最終成功段階 `RECOVERY_PREPARED`／失敗 `ORIGINAL_STORAGE`／`originalSaved=null`。JPSRE本体[Issue #63](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63) は未解決。本回は再取得・再修復をせず。
 - **H01-2 I=HOLD_FOR_NAMED_USE、C=PARTIAL_ACQUISITION、A=NOT_AUTHORIZED、全109項目S-PASS92/HOLD17を維持。** 既存死亡650セル・日本人人口47セルは再取得不要、新規原値照合0・死亡率計算0・分析0・本番変更0。次回は2020年確定第8表の公的集計規則を直接示すマニュアル等に限定して探索。方法論PDFの保存問題はIssue #63で継続管理。
+
+
+### 2026-12-15 09:22:32 JST A05-13 第8節適用
+[監査](../data/audits/CHATGPT_A05_13_RISK_A_BED_CELL_GATE_20261215.json)：既存SHA一致再利用、候補282座標、リスクA最小標本178。JPSRE ORIGINAL_UNAVAILABLE、独立照合0件、S-HOLD。次はGitHub原本の別解析経路。再取得・分析なし。
