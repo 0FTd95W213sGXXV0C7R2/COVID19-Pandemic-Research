@@ -11,3 +11,15 @@
 - [独立全数監査](../data/audits/CODEX_A05_13_OPENPYXL_ALL_282_CELL_QA_20261215.json)
 - [職員範囲監査](../data/audits/CHATGPT_A05_13_2024_WORKFORCE_SOURCE_SCOPE_AND_INTEGRITY_GATE_20261215.json)
 本記録は既存監査証拠の再評価であり、新規バイナリ取得・再計算・統計分析ではない。
+
+## 2026-12-15 JST 追加監査：週次171原本の保存証拠三者照合
+確認日（JST）：2026-12-15（本ターン。正確な時分秒は未取得）
+監査対象：研究ブランチ `research/acquisition-qa-r142` の保存済み3ファイル。
+- `data/metadata/mhlw/weekly_inpatient_survey_manifest.json`
+- `data/audits/mhlw/weekly_inpatient_survey_audit.json`
+- `data/metadata/a04/source_cell_verification_audit.json`
+照合方法：3ファイル全171レコードを`snapshot_date`/`date`で一対一対応させ、出典SHA-256、原本保存パス、47都道府県数を項目別比較。3ファイルの記録は各171件・日付重複0件、**全171原本の記録上のSHA・保存パス・都道府県数の不一致0件**。9スキーマ別件数は2/10/1/10/29/40/32/21/26（計171）。範囲2020-12-23～2024-03-27。構造記録の照合であり、本ターンに全171原本バイナリを再取得・再ハッシュ・独立原値監査したわけではない。
+過去の原本監査`source_cell_verification_audit.json`の状態は`raw_sources_sha256_verified_cells_extracted_not_adopted`、週次系列`acceptance.weekly=hold`。同監査で抽出済みの入院患者セル8,037等は**病床容量セルの新基準S-PASSを意味しない**。したがって既存の2024-03-27病床6列282/282の**限定S-PASSは維持**し、それ以外の170時点については病床列ごとのS=NOT_ASSESSED（独立原値監査未確認）を継続し、推定で件数加算しない。
+未完了ゲート：(1) 9スキーマ各期の病床容量に該当する正確な原票列・脚注・原セル範囲の固定、(2) 病床容量の独立原値標本（リスクA、有限母集団なら所定式、必要なら全数）、(3) 数値0と「－」及び修正履歴の区別、(4) 2024-02-02の掲載日と本文日付の差の保持、(5) 本来の週次原本Sと時系列接続Iを分離して判定。特に早期`最終フェーズにおける即応病床（計画）数`は現時点の即応病床数と**同一指標にしてはならない**。
+出典：`docs/A04_WEEKLY_NINE_SCHEMA_SOURCE_NOTES_20261202.md`、`docs/audits/MHLW_HOSPITAL_STATUS_WEEKLY_SCHEMA_AUDIT_20261126.md`（研究ブランチ上）、厚生労働省 https://www.mhlw.go.jp/stf/seisakunitsuite/newpage_00023.html 。
+分岐注意：`main`の既存成果を改変せず追加記録。完全な管理規程・詳細監査は`research/acquisition-qa-r142`に存在し、`main`とは履歴が分岐しているため、無条件のブランチ全体マージを行わない。
