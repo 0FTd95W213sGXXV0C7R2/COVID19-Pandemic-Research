@@ -4001,3 +4001,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 10:04:30 JST — A05-13 operational capacity
 [Audit](../data/audits/A05-13_OPERATIONAL_CAPACITY_SCOPE_20261215.json): reuse G-MIS 43 snapshots and existing workforce/weekly evidence; no duplicate acquisition. Targeted e-Stat searches recorded, broad search incomplete. Same-facility/time staff availability and hours not established. S-HOLD/C-HOLD_UNVERIFIED/I-not assessed/A-not authorized.
+
+
+### 2026-12-15 10:06:42 JST — A05-13 bed function report
+[Audit](../data/audits/A05-13_BED_FUNCTION_REPORT_SCOPE_20261215.json): official annual 2017–2024 pages and staffing/operating-bed fields identified. 2024 July 1 reference date. Daily staff availability and hours not verified; annual originals not yet acquired. S-HOLD; no analysis authorization.
