@@ -65,7 +65,7 @@ def run():
         keys=d.merge(m[["region_code","month","death_net_change_per100k","death_status","quality",lo,up]],
                      left_on=["region_code","period"],right_on=["region_code","month"],
                      how="left",validate="one_to_one",indicator=True)
-        if not keys._merge.eq("both").all() or not keys.quality.eq("HOLD").all() or not keys.death_status.eq("net_cumulative_change").all():
+        if not keys._merge.eq("both").all() or (not keys.quality_x.eq("HOLD").all() or not keys.quality_y.eq("HOLD").all()) or not keys.death_status.eq("net_cumulative_change").all():
             raise ValueError("Panel source lineage changed")
         for a,b in ((keys.x_value,keys[lo]),(keys.y_value,keys.death_net_change_per100k)):
             if not np.allclose(a,b,rtol=1e-10,atol=1e-10):raise ValueError("Panel value mismatch")
