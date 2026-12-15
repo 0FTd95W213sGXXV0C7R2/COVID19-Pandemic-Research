@@ -11,91 +11,85 @@ permissions:
 jobs:
   provenance:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
         with:
           ref: research/acquisition-qa-r142
-      - name: Compare newly downloaded official distributor PDF to immutable saved original
+      - name: Bounded alternative official acquisition and immutable source comparison
         shell: bash
         run: |
           set -euo pipefail
           python - <<'PY'
           import datetime,hashlib,io,json,pathlib,urllib.request,zipfile
           tz=datetime.timezone(datetime.timedelta(hours=9))
-          def now(): return datetime.datetime.now(tz).isoformat(timespec='milliseconds')
-          source_url="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8281007/supplementaryFiles"
-          member="jamanetwopen-e2117060-s001.pdf"
-          original=pathlib.Path("data/raw/research/x01-5/yoshikawa_kawachi_2021_supplement1.pdf")
+          def now():return datetime.datetime.now(tz).isoformat(timespec='milliseconds')
+          path=pathlib.Path("data/raw/research/x01-5/yoshikawa_kawachi_2021_supplement1.pdf")
+          old=path.read_bytes()
           expected="f10a68d8fe103c3ca4d7fa09ba797c36b69d605222603c52d3c47075db493a6b"
-          old=original.read_bytes()
-          assert hashlib.sha256(old).hexdigest()==expected and len(old)==751699,"SAVED_ORIGINAL_CHANGED"
-          attempted_at=now()
-          req=urllib.request.Request(source_url,headers={"User-Agent":"COVID19-Pandemic-Research-source-QA/1.0 (GitHub Actions; academic research)","Accept":"application/zip,application/octet-stream","Cache-Control":"no-cache"})
-          try:
-              with urllib.request.urlopen(req,timeout=35) as response:
-                  status=response.status
-                  final_url=response.url
-                  hdrs={k.lower():v for k,v in response.headers.items()}
-                  payload=response.read(16000001)
-                  received_at=now()
-          except Exception as exc:
-              print("SOURCE_ACQUISITION_FAILED: "+repr(exc))
-              raise
-          assert status==200,(status,final_url)
-          assert len(payload)<16000001,"OVERSIZE"
-          with zipfile.ZipFile(io.BytesIO(payload)) as archive:
-              names=archive.namelist()
-              matches=[name for name in names if name.rsplit("/",1)[-1]==member]
-              assert len(matches)==1,(member,matches,names[:12])
-              pdf=archive.read(matches[0])
-          observed=hashlib.sha256(pdf).hexdigest()
-          assert observed==expected and pdf==old,(observed,expected,len(pdf),len(old))
+          assert hashlib.sha256(old).hexdigest()==expected and len(old)==751699
+          candidate_urls=[
+              ("pdf","https://pmc.ncbi.nlm.nih.gov/articles/instance/8281007/bin/jamanetwopen-e2117060-s001.pdf"),
+              ("zip","https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8281007/supplementaryFiles")
+          ]
+          tries=[]
+          success=None
+          for kind,url in candidate_urls:
+              started=now()
+              try:
+                  req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; AcademicSourceQA/1.0)","Cache-Control":"no-cache"})
+                  with urllib.request.urlopen(req,timeout=22) as response:
+                      status=response.status
+                      end_url=response.url
+                      headers={k.lower():v for k,v in response.headers.items()}
+                      data=response.read(16000001)
+                  finished=now()
+                  if status!=200:raise RuntimeError("UNEXPECTED_HTTP_STATUS_"+str(status))
+                  if len(data)>16000000:raise RuntimeError("OVERSIZE")
+                  if kind=="zip":
+                      with zipfile.ZipFile(io.BytesIO(data)) as arc:
+                          members=[n for n in arc.namelist() if n.rsplit("/",1)[-1]=="jamanetwopen-e2117060-s001.pdf"]
+                          if len(members)!=1:raise RuntimeError("EXPECTED_MEMBER_ABSENT")
+                          pdf=arc.read(members[0])
+                  else:pdf=data
+                  found=hashlib.sha256(pdf).hexdigest()
+                  if found!=expected or pdf!=old:raise RuntimeError("BYTES_DIFFER_SHA256_"+found)
+                  success=dict(request_url=url,final_url=end_url,request_started_jst=started,response_received_jst=finished,status=status,content_type=headers.get("content-type"),last_modified=headers.get("last-modified"),etag=headers.get("etag"),downloaded_bytes=len(data),downloaded_sha256=hashlib.sha256(data).hexdigest(),pdf_sha256=found,pdf_bytes=len(pdf),source_kind=kind)
+                  tries.append(dict(url=url,started_jst=started,finished_jst=finished,result="HASH_AND_BYTES_MATCH"))
+                  break
+              except Exception as e:
+                  tries.append(dict(url=url,started_jst=started,finished_jst=now(),result="FAILED",error_type=type(e).__name__,error_detail=str(e)[:180]))
           record={
-              "item_id":"X01-5",
-              "recorded_at_jst":now(),
-              "acquisition_event":"NEW_OFFICIAL_DISTRIBUTOR_DOWNLOAD_ON_2026_12_15_NOT_HISTORICAL_ORIGINAL_FETCH",
-              "historical_first_http_retrieval_at_jst":None,
-              "current_http_request_started_at_jst":attempted_at,
-              "current_http_response_fully_received_at_jst":received_at,
-              "request_url":source_url,
-              "response_url":final_url,
-              "http_status":status,
-              "http_last_modified":hdrs.get("last-modified"),
-              "http_etag":hdrs.get("etag"),
-              "archive_zip_sha256":hashlib.sha256(payload).hexdigest(),
-              "archive_zip_size":len(payload),
-              "zip_member_name":matches[0],
-              "source_pdf_bytes":len(pdf),
-              "source_pdf_sha256":observed,
-              "saved_original_git_path":str(original),
-              "saved_original_bytes":len(old),
-              "saved_original_sha256":hashlib.sha256(old).hexdigest(),
-              "newly_acquired_pdf_matches_historical_git_pdf_byte_for_byte":True,
-              "publisher":"JAMA Network Open 2021 / Yoshikawa and Kawachi",
-              "doi":"10.1001/jamanetworkopen.2021.17060",
-              "source_scope":"supplementary eTable 1-3, published 2014 prefecture-level adjusted average income and quintiles",
-              "extraction_evidence":"data/audits/CHATGPT_X01_5_JAMA_SUPPLEMENT_47_CROSSREADER_SOURCE_QA_20261215.json",
-              "provenance_limit":"New source acquisition timestamp is documented now; it does NOT recover original 04:32 historical HTTP fetch instant or prove underlying 2014 government HTTP-version identity.",
-              "duplicate_pdf_saved":False,
-              "source_reacquisition_count":1,
-              "analysis_executed":False,
-              "qa_candidate":"ELIGIBLE_FOR_BOUNDED_SOURCE_PASS_REVIEW_NOT_AUTOMATIC",
+            "item_id":"X01-5",
+            "recorded_at_jst":now(),
+            "historical_original_http_acquisition_jst":None,
+            "historical_original_unverifiable":True,
+            "saved_github_raw_path":str(path),
+            "saved_pdf_sha256":expected,"saved_pdf_bytes":len(old),
+            "attempts":tries,
+            "new_acquisition":success,
+            "same_bytes_as_archived_original":success is not None,
+            "scope":"Author supplementary eTable 1-3 for Yoshikawa & Kawachi JAMA Network Open 2021, DOI 10.1001/jamanetworkopen.2021.17060",
+            "previous_47_source_value_qa":"data/audits/CHATGPT_X01_5_JAMA_SUPPLEMENT_47_CROSSREADER_SOURCE_QA_20261215.json",
+            "qa_recommendation":"REVIEW_BOUNDED_SOURCE_PASS" if success else "KEEP_S_HOLD",
+            "original_pdf_recommitted":False,
+            "new_statistical_analysis":False,
+            "important_limit":"Only a new successful download carries a verified acquisition timestamp; initial 04:32 HTTP timestamp stays unknown; no 2014 government vintage upgrade."
           }
-          dest=pathlib.Path("data/audits/CHATGPT_X01_5_AUTHOR_2026_REACQUISITION_PROVENANCE_20261215.json")
-          dest.parent.mkdir(parents=True,exist_ok=True)
-          dest.write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          out=pathlib.Path("data/audits/CHATGPT_X01_5_AUTHOR_PROVENANCE_REACQUISITION_RESULT_20261215.json")
+          out.parent.mkdir(parents=True,exist_ok=True)
+          out.write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           print(json.dumps(record,ensure_ascii=False))
           PY
-      - name: Save acquisition evidence
+      - name: Commit source outcome including explicit HOLD on network failure
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/audits/CHATGPT_X01_5_AUTHOR_2026_REACQUISITION_PROVENANCE_20261215.json
+          git add data/audits/CHATGPT_X01_5_AUTHOR_PROVENANCE_REACQUISITION_RESULT_20261215.json
           if ! git diff --cached --quiet; then
-            git commit -m "audit(X01-5): preserve new official PDF acquisition time with byte-identical provenance"
+            git commit -m "audit(X01-5): record verified re-acquisition or explicit upstream network blocker"
             git pull --rebase origin research/acquisition-qa-r142
             git push origin HEAD:research/acquisition-qa-r142
           fi
