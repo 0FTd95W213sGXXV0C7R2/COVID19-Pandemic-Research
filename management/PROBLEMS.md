@@ -1430,3 +1430,7 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 ### 2026-12-15 14:31 JST／JPSRE #66：転送予約枠の消費集中を確認
 - [読取専用集計](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/4a54fef91d2a0f9e42af6bec90ce285ddc0d595a/data/audits/DOT-JPSRE-66_EGRESS_CONCENTRATION_AND_ATTRIBUTION_20261215.json)：12/6 16時・17時台（JST）だけで約20.60億B、32日窓の予約量の51.50%。1 MB以上の553予約が77.24%を占める一方、1 KiB以下の1,913予約は0.034%。残り65 Bは前回と同じ。
 - 台帳は時刻・サイズのみで、用途・所有者・GET結果からの原因特定は不可。回復前の再試行なし。将来の検証は大きい読戻しを優先し、予約と実転送を区別する。独立SHA・アクセス保護・研究HOLDは維持。
+
+### 2026-12-15T16:00:11.541+09:00／DOT-AUD-20261215-198・Q02：109項目QA要約の更新漏れを修正（READY_FOR_VALIDATION）
+- [固定監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/9ee5d590913be9d1b83bb1302b3de3b72b1e8324/data/audits/DOT-AUD-20261215-198_QA_SUMMARY_COUNTER_RECONCILIATION.json)。109項目×4段階を全数集計（436状態、100%、原値監査ではない）。要約の不一致4欄：Cの部分取得74→79、範囲未確認11→6、I未評価106→105、用途限定I-PASS未記載→1（X01-19の既存判定）。S-PASS104／HOLD5、旧七条件20／89、A区分は変更なし。
+- 台帳は集計欄のみ修正、各研究項目・研究採否は完全不変。固定コミット `6d8b2fb0b70f57a78618f03aceab16bf41420cf8` の全ファイルを読み戻して一致。次回も個別109行から各段階を再集計し、要約と一致を検証する。研究側確認待ち。
