@@ -4245,3 +4245,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - [監査原本](../data/audits/CHATGPT_S_PASS_FINAL_RESEARCH_RISK_REVIEW_20261215.json) commit `6582f84e92c16f8e99846af89682d20bd6d28df8`、読戻し・12対象ID/9リスク群・103/6再集計一致。PROGRESS反映 commit `85cfa06699daf7262136c4893565bbcbb17b3e16`。使用規程は[QA四段階](QA_STANDARD_20261214.md)。
 - 主要研究リスク：P03-5反実仮想モデル点推定の過剰因果解釈、P03-3/4の調整ORと症例条件付け、H02-3原著図注83/80および872/928分母齟齬、C01-7公刊版・working版差と学年記述、H03-16社会性指標の非有意、A04-1/3未報告3,165施設行、C05-8公表除外県、X01-19 GDP年度・暦年・版およびWLD CPI中央値、P02-1/P03-9の行動指標・解除後18日の誤解。すべて研究利用上の独立した注意点として記録、S判定変更せず。
 - 現行S=PASS103/HOLD6、C=COMPLETE19/LIMITED5/PARTIAL74/HOLD_UNVERIFIED5（S-PASS内）、I=NOT_ASSESSED99/HOLD_FOR_NAMED_USE3/PASS_BOUNDED_NAMED_USE1、A=NOT_AUTHORIZED103。旧七条件20 PASS/89 HOLD、分析は未許可。既存証拠レビューのみで新規原本再取得・独立原値検算なし。残り91 S-PASS項目の研究リスク個別照合、本文使用前の各用途I検証を継続。
+
+
+### 2026-12-15T11:20:43+09:00／X01-5 原著補足eTable2/3独立クロスリーダー47/47・S-HOLDの来歴ゲート
+- [今回の追加監査](../data/audits/CHATGPT_X01_5_20261215_CROSSREADER_PROVENANCE_GATE.json)／[2方式47原値QA](../data/audits/CHATGPT_X01_5_JAMA_SUPPLEMENT_47_CROSSREADER_SOURCE_QA_20261215.json)を保存。GitHub既存Yoshikawa・Kawachi(2021)著者補足PDF17頁・751699バイト・SHA256 `f10a68d8fe103c3ca4d7fa09ba797c36b69d605222603c52d3c47075db493a6b` のGitHub全量独立バイトSHA一致。pypdfとPoppler pdftotextの2方式でeTable2の都道府県47/47原値、eTable3の所得五分位5区間（10端点）が完全一致、区分件数9/9/9/10/10、未分類0。既存Dot原本57/57・2014年政府入力47値再現の証拠を再利用。JPSRE v20は所得公表系列検索まで、新規公的統計原本のダウンロード0、著者PDF再取得0、Codex利用0。
+- [通常GitHub Actions成功](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49445776643)。初回クロスリーダー検証は実行環境のPoppler未導入で失敗、導入後再実行で検証・コミットPASS。抽出出力は[こちら](../data/provisional/X01_5_2021_JAMA_SUPPLEMENT_EXTRACTED_TEXT_20261215.txt)。
+- **厳密な初回HTTP取得JSTが記録上不明**（2026-12-15T04:33:21+09:00はGitHub初回保存コミット時刻であり通信取得時刻ではない）。今回の11:20:43は監査実行日時であって取得日時ではない。原著に使用した政府資料の履歴版・世帯区分の対応も全ては独立認定していない。したがってX01-5は**S-HOLD維持、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED**、正式研究採用なし。並行作業のP03-5昇格後の正式S件数**103 PASS／6 HOLD**、旧七条件20/89は変更なし。
+- 次回は初回原本取得時刻の不変HTTPログだけを捜索し、存在しない時刻を推測補完しない。同一既存原本の再取得・再監査は不要。必要な場合のみ別版新規取得の独立イベントとして来歴確保しS限定再判定。新規統計分析なし。
