@@ -2344,3 +2344,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 08:59:43 JST／C01-7 版差・尼崎市公式資料照合
 [監査](../data/audits/CHATGPT_C01_7_PUBLISHED_VERSION_CITY_CROSSCHECK_20261215.json)：出版社公表版と旧版の推定値差、6.1節9/19か月表記、結論の旧版相当値を記録。市公式資料Fig.3で公表版の主推定値を確認。原本SHA未検証、S-HOLD維持。新規分析なし。
+
+
+### 2026-12-15 09:07 JST／H01-3 Devanathan 2025公式補足資料S9の分層集計整合性
+- 既存の[H01-3超過死亡モデル推定6期間CSV](../data/metadata/h01/h01_original_excess_mortality_papers_model_estimate_6_periods_20261203.csv)と出版社の[補足PDF表S9](https://bmjpublichealth.bmj.com/content/bmjph/3/1/e002357/DC1/embed/inline-supplementary-material-1.pdf)公開テキストを照合。対象2020-01-14～2023-12-31、観測死亡5,927,372、全体モデル超過死亡219,516（95% eCI 138,142～301,590）を再確認。数値は既存値と一致、新規モデル推定値の創作なし。
+- 表S9で男性3,030,372／女性2,897,000の観測死亡和は5,927,372で一致する一方、性別超過死亡推定121,862＋97,840＝**219,702（全体との差+186）**。年齢5区分の観測死亡合計も5,927,372一致だが、超過死亡推定の5区分合計は173,413（全体との差-46,103）。推定値はモデル・集約方法未確認のまま全体値に強制一致させない。表S7は都道府県×年の最終モデル感度分析であり、週次/月次推定系列の完全取得ではない。
+- JPSRE v20で出版社補足PDFを取得試行したが`OFFICIAL_HOST_NOT_APPROVED`（検証段階、通信0、保存0）。PDFページ画像取得も失敗したため公開テキストの確認にとどまり、原本PDFバイト・SHA・画像による表S7/S9の独立照合は未達。旧[月次観測死亡96/96照合](../data/audits/CHATGPT_H01_3_ESTAT_MONTHLY_MORTALITY_BASELINE_INDEPENDENT_API_CROSSCHECK_20261215.json)は再試行していない。
+- [今回の監査](../data/audits/CHATGPT_H01_3_DEVANATHAN_2025_SUPPLEMENT_S9_STRATA_AGGREGATION_GATE_20261215.json) commit `ed09e0297c9f7ac0645a1c4faee4d8013f222e7b` 保存・全文読み戻し一致。H01-3 **S-HOLD継続**、新規S-PASS0、S-PASS92/S-HOLD17、C部分、I未評価、分析未許可。次は補足資料正式原本のバイト保存・モデル集約仕様の説明確認・モデル同一版の週/月系列取得を要する。JPSREコード修正なし。
