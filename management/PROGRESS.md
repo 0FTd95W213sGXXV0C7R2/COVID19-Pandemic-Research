@@ -2774,3 +2774,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - [91件個別リスク監査](../data/audits/CHATGPT_S_PASS_REMAINING_91_RESEARCH_RISK_REVIEW_20261215.json)を保存し読み戻し検証。前回12件と合わせて正式S-PASS103件すべての研究使用リスクを個別スクリーニング。今回の分類は重大18・重要71・中程度2（判定は潜在的な誤用影響度であり原本の既知不一致件数ではない）。先行監査・正式台帳を再利用した二次解釈レビューで、新規原本の全セル監査ではない。
 - 優先確認：B01-11のUnoki原著(n=460)とOda原著(180施設)は別資料、Odaの35/95と35%不整合はUnokiのS-PASS原値誤りではない。H01-12のWHO 2019年COVID YLD推計の解釈は未解決。H04-9の7全国サービス総数と7期間内訳残差、A03-6の継続施設群と病期分母を分離。
 - S-PASS103/S-HOLD6、旧七条件20/89を維持。既存I・A許可も変更なし。次工程は各用途に必要な具体的I審査と、原著の一次記載矛盾への限定追跡。分析実施なし、Codex使用なし。
+
+### 2026-12-15T11:25:25.437+09:00／H04-9 公式公表5原本・丸め差・JPSRE保存読戻し障害の独立QA
+- [今回の正式監査](../data/audits/CHATGPT_H04_9_2024_PUBLISHED_ROUNDING_RECONCILIATION_20261215.json)にて、JPSRE v20で令和6年社会福祉施設等調査・H32-01〜04とH43の5公式CSVを現在の掲載先から候補プレビューし、**全5件SHA-256が既存所有者保存の原本SHAと一致**。H32/H43の全国7サービス実人員も全7件一致を再確認。候補プレビューは原本保存・現在のowner認証済読戻しを意味しない。
+- H32の14事業・再掲行のうち**7行**で公表総数と利用期間小計の算術差（最大2人）、H43は全国と47都道府県+「国」の数字欄の和で**7サービス中5系列**に差（最大7人）。「-」は原記号を保持して数値化せず。厚生労働省[令和6年調査の概要p2](https://www.mhlw.go.jp/toukei/saikin/hw/fukushi/24/dl/tyosa.pdf)には詳細票からの推計値を単位未満四捨五入したため四則演算が一致しない場合があると**公式に明記**。本差は丸めと整合し、直ちに転記エラーとはみなさない。丸め前値からの差の厳密再現は未検証。地域標本・回収率・サービス横断重複・利用期間不詳除外には別の研究リスクあり。
+- 保存済み4 H32原本の read_official_csv_page は全4件 ARCHIVE_EGRESS_DENIED、read_official_file_verification は全4件 VERIFICATION_UNAVAILABLE。verify_official_file 1件は FILE_VERIFICATION_UNAVAILABLE。現在のアーカイブの読み戻しは**HOLD**、保存原本の不存在と断定せず。[JPSRE Issue #66](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/66#issuecomment-7721100553)へ再現追加。新規owner原本取得0、権限緩和0、Codex0。
+- H04-9正式判定は限定S=PASS／C=PARTIAL_ACQUISITION／I=NOT_ASSESSED／A=NOT_AUTHORIZED、旧HOLD変更なし。全109項目S 103/6据置、I・A許可増加0。次は既存保存原本のowner読戻し復旧と2024年前後の統合利用条件を個別検証。
