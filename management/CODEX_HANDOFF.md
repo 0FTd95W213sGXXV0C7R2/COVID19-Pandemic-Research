@@ -24,3 +24,12 @@ Codexは変更ファイル、コミット、試験結果、配備ID、残課題�
 
 ### 2026-12-15 08:57:42 JST／研究原本取得経路の障害（Codex検討用）
 - NCCHD公式PDF、SAGE、PMCはJPSRE許可ホスト外。監査： [NCCHD](../data/audits/CHATGPT_H02_3_NCCHD_REPORT_VERSION_HOST_GATE_20261215.json)、[SAGE/PMC](../data/audits/CHATGPT_A03_14_TABLE2_ALL_PATIENTS_ORIGINAL_GATE_20261215.json)。安全な公式原本取得・所有者認証読戻し経路の検討を依頼候補とする。無条件の許可リスト解除は禁止。実装・配備・Codex実行依頼は未実施。
+
+### 2026-12-15 09:00:47 JST／X01-5 原本読戻しの分離と実機検証状況
+
+- [Draft PR #62](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/pull/62) の head は `776679f20b1164c5720ee380e84b96ac0371cfbb5203f6e2d37477b4605be82f`。ベースは `d6a9e428fb70efc9c12c1ee7ecda42ed0e2705df6f25939ec89bb445ff415508`。今回の変更は `api/mcp-v20.mjs` と `test/v20-stat-oauth.test.mjs`。
+- `JPSRE_V20_STAT_ORIGINAL_ONLY=1` で、所有者認証付き原本メタデータとチャンクの2ツールに公開と呼び出しを制限。統計ジョブの起動と汎用e-Stat取得を遮断する。原本転送フラグがなければ読戻しも拒否する。
+- Node 22.24.0で対象回帰36/36合格。署名済みテスト用OAuthと分離ストレージで、他所有者・未認証の拒否、公開スキーマ、取得なし、チャンクと復元全文の独立SHA-256を確認。実OAuthの原本検証とは別の結果。GitHub Actionsの当該実行はステップ開始前に終了。
+- 最終コミットのPreview `dpl_2JJJG2o7sPrWZ5TpGRFhiapEaRVE` は2026-12-15 08:57:25 JSTにREADY。未認証のアクセスはVercelで401。本番は既存配備 `dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ`。
+- 本番の所有者認証付き既存ジョブ照会は `COMPLETE`、rev. 2、1ページ、47行（対象47/47）。page 1の報告SHA-256は引き継ぎ記載値と一致。保存原本のバイト長、独立SHA-256、取得時点のURLと日時はUNKNOWN。e-Stat再取得は0件。
+- 実OAuthでのリリース判定は保留。公開済み本番コネクタに原本読戻しツールがなく、Previewには所有者ジョブ用ストレージおよび原本転送の設定がない。分離環境で実認証、取得禁止、保存原本全チャンクの照合が必要。X01-5の研究判定はHOLD。
