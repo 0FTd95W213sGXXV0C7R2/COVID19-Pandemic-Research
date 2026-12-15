@@ -4566,3 +4566,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T16:12:00.503+09:00／93候補の台帳範囲スクリーニング
 - [範囲照合](ASSOCIATION_SCOPE_SCREEN_93_20261215.json)：{"PAIR_QA_REQUIRED":12,"PUBLISHED_REVIEW":9,"DESCRIPTIVE_ONLY":41,"SCOPE_HOLD":23,"SUPPLEMENTARY":8}。全109項目維持。台帳上の粒度・期間の確認のみ、I認定・統計実行なし。次は個別原本結合QA。
+
+### 2026-12-15T16:14:47.965+09:00／全国政策・疫学週次結合構造検証
+- [実CSV構造監査](../data/audits/CHATGPT_POLICY_EPI_WEEKLY_JOIN_STRUCTURE_20261215.json)：E00-1 153完全週、E00-7/E00-8各137完全週。全国ALLのみ、境界週除外。集約数値・相関未計算、正式I/A変更なし。
+- [社会月次範囲](SOCIAL_MONTHLY_EXISTING_SCOPE_20261215.md)：既存台帳8項目確認。新規取得なし。次は残9候補の実結合と週次集約値QA。109項目維持。
