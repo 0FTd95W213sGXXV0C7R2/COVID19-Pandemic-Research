@@ -1,0 +1,54 @@
+{
+  "audit_id": "DOT-AUD-20261215-208",
+  "recorded_at_jst": "2026-12-15T20:30:31.902+09:00",
+  "start_head": "3d4668ce3f2cb23d2a9c1cfff95247d58edd5a94",
+  "head_before_record": "3c6009b8b3b9c92c1fbb0a0237704c575fde1c5e",
+  "now": "2026-12-15T20:30:31.902+09:00",
+  "results": [
+    {
+      "id": "C01-1",
+      "input": "data/analysis_ready/items/C01-1.csv",
+      "input_blob": "ba75752c2b5ff12a9a6ecd9191b8e1b173e0f370",
+      "path": "data/analysis_ready/schema16/C01-1.csv",
+      "commit": "dd51902e437f1c119a42eb5cc564ec225ad871bf",
+      "output_blob": "fb1eda21d92ce3db36af10ac90d352ed9c5c58b4",
+      "input_rows": 8,
+      "output_rows": 24,
+      "matched_values": 24,
+      "duplicate_coordinates": 0,
+      "unique_years": [
+        "2021",
+        "2019"
+      ]
+    },
+    {
+      "id": "C01-16",
+      "input": "data/analysis_ready/items/C01-16.csv",
+      "input_blob": "192c362461f10e1534123c87bb80bbf1ff78f281",
+      "path": "data/analysis_ready/schema16/C01-16.csv",
+      "commit": "3c6009b8b3b9c92c1fbb0a0237704c575fde1c5e",
+      "output_blob": "e3cc05f72a4d65e109187b4bcca9911bbdb97386",
+      "input_rows": 24,
+      "output_rows": 24,
+      "matched_values": 24,
+      "duplicate_coordinates": 0,
+      "unique_years": [
+        "2013",
+        "2017",
+        "2021"
+      ]
+    }
+  ],
+  "scope": "2新規候補、計48観測行のCSV変換・保存読戻し全件検査。無作為標本ではない。原値48/48（100%）、重複・欠落・不一致・判定不能0。当該変換の累積48。公式根拠・公式原本は既存の固定監査を再利用し、原典値の再監査は0。",
+  "semantics": [
+    "C01-1: 平均正答数・出題数・公表平均正答率を別行とし、率の問題数を保持。2020は調査未実施。年度間の尺度同一視不可。",
+    "C01-16: 観測期間は各行の年度。3年度を一観測として結合しない。SESは所得だけではない。"
+  ],
+  "preexisting_evidence": [
+    "ea6ed70f01f4e5c943b3546c12f43364b2fec017:data/audits/DOT-AUD-20261215-207_C01_1_OFFICIAL_COORDINATE_RECOVERY.json",
+    "data/audits/CHATGPT_C01_16_FIG33_24_VALUES_PDF_SHA_SOURCE_PASS_20261215.json"
+  ],
+  "status": "READY_FOR_VALIDATION",
+  "formal_status": "両CSV全48行HOLD。正式台帳S/C/I/A・採否・他領域に変更なし。",
+  "next": "研究側は新しいschema16の各1ファイルを使い、旧itemsと足し合わせない。研究側の確認待ち。新規／変更分だけを次回照合。"
+}
