@@ -3977,3 +3977,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - **3つの時点を分離**：(1)2024-03-06が施設別COVID病床**一般公開43CSVの最新掲載実績日**、(2)2024-03-27が都道府県別COVID療養・病床**調査公表終了日**（171週次表、47県6病床列282/282限定S-PASS）、(3)2024-12-06が旧COVID G-MIS**日次/週次入力画面の非表示開始**。画面非表示は過去の収集済み原本削除や全都道府県追跡停止の証明ではない。またシステム収集は一般公表と異なるため、2024-03-27の**同施設・同日実働スタッフ/人時**が公表されているとは断定できない。
 - [新監査JSON](../data/audits/CHATGPT_A05_13_GMIS_20241206_LEGACY_SURVEY_UI_WITHDRAWAL_GATE_20261215.json)は数値セルのS監査ではなく、公式管理運用・公表範囲の追加C根拠。JPSRE v20本番稼働2026-12-15T09:59:44.660+09:00、版/配備不変。既存[本体Issue #65](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/65)はOPENで再取得なし。
 - **A05-13全体S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED**、109件のS-PASS92/HOLD17、新規項目PASS0。職員・勤務時間の直接観測原値0件、分析・実装・本番配備0。次回は該当時点・施設単位の医療スタッフ実働人数・人時を正しく公表した一次原本が存在するかを同日・同施設・対象病床定義で探索し、資料未発見と公式非公表を区別する。後継G-MISの12月データは3月に遡及充填しない。
+
+
+### 2026-12-15 10:01:05 JST — A03-14 section 8 QA
+[Audit](../data/audits/A03-14_DIRECT_CITATION_GATE_20261215.json): direct citation scope only; no unused table extraction. PMC CAPTCHA and JPSRE acquisition result recorded; no new independent numeric matches or S-PASS. S-HOLD; C partial; I not assessed; A not authorized.
