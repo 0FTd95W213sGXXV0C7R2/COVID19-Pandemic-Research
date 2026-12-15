@@ -1,0 +1,22 @@
+name: Archive H06 official calendars
+on:
+  push:
+    paths: ['.github/workflows/archive-h06-calendar-20261215.yml']
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: python scripts/archive_h06_calendar_20261215.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/raw/h06/calendar
+          git commit -m "Archive official reporting calendar originals"
+          git pull --rebase origin main
+          git push origin HEAD:main
