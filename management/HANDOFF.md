@@ -3875,3 +3875,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - `05.pdf`（Ⅴ 比率の解説）1,570,689BはHTTP200後、`RECOVERY_STATE_WRITE_FAILED / RECOVERY_PREPARATION_FAILED`。復旧ID `54c2250a3da2ee10502fc03333d287362157c2989a845823babf4fc55d85dda1`、無再取得修復1回で`ORIGINAL_MISSING`、保存0・S-HOLD。既存[JPSRE本体#63](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63#issuecomment-7718815871)へ新再現と対照成功例を記録。
 - [全原本SHA/来歴/保存・修復経緯監査](../data/audits/CHATGPT_H01_2_2020_SPLIT_REPORT_OWNER_ORIGINAL_ARCHIVE_QA_20261215.json)をGitHub作成・読戻しPASS。公式の編集内容3頁・調査対象6頁・観察対象74頁のウェブPDF画面を直接確認。**Sとして方法論原本3ファイル限定の保存QAを通過**したが、H01-2統計表全体のS加点はせず、従前I=`PASS_FOR_NAMED_USE`（2020年・In603・47県・日本人人口10万人対の定義適合のみ）、C=`PARTIAL_ACQUISITION`、A=`NOT_AUTHORIZED`、109項目S-PASS92/HOLD17を維持。死亡650/650と人口47/47は再取得・再監査せず。死亡率計算0・研究分析0・実装/配備0。
 - 再開点：`05.pdf`の本番復旧/保存をCodex側が完了した後に同一SHAで原本・来歴読戻しを確認。必要なら章別PDF4件を別版として管理（全体版バイトSHAと混同しない）。率の実生成時は県・期間・分母単位・住所不詳1件を保持し結果を別I監査。#63の隔離回帰・保護Preview受入後以外の再取得や配備はしない。
+
+
+### 2026-12-15 09:39 JST／H01-2：保存済み分割PDFの無再取得再検証、05.pdf HOLD固定
+- [独立再検証監査](../data/audits/CHATGPT_H01_2_2020_SPLIT_PDF_NONREFETCH_RECOVERY_GATE_20261215.json)をGitHub保存・読戻しPASS。JPSRE v20の`verify_official_file`で既保存2020年人口動態統計`maegaki.pdf`、`01.pdf`、`07.pdf`の**原本・来歴実バイト読戻し3/3再PASS**。各SHAは前回監査の`a4956dae...`、`c16f754f...`、`03f5181a...`と一致。新規取得・元データ再取得は0。
+- 失敗済み`05.pdf`（比率の解説）のSHA `bdbf3590...`に対する`inspect_official_file`は**`ORIGINAL_UNAVAILABLE`**、保存完了を証明できず引き続きS-HOLD。既存復旧ID`54c2250a3da2ee10502fc03333d287362157c2989a845823babf4fc55d85dda1`の修復再実行・原本再DLなし。[本体Issue #63](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63)で実装修正を待つ。
+- `07.pdf`に対するPDF転送準備では1,271,423B・SHA一致・5チャンクを確認。ただしチャット添付未確認、OCR未実行。`read_official_file_chunk`一試行は`FILE_TRANSFER_CHUNK_RANGE`となり、**追加チャンク読込の成功を主張しない**。保存原本自体の既存認証PASSは別の`verify_official_file`結果による。
+- 進捗指標：2020年の用途限定I=`PASS_FOR_NAMED_USE`（定義適合のみ）を継承、C=`PARTIAL_ACQUISITION`、A=`NOT_AUTHORIZED`、109件S-PASS92/HOLD17のまま。新規原本0、新規全体PASS0、率計算0・分析0・配備0。次回は#63の隔離修正・Preview受入証拠が出た場合に限り05保存復旧と原本/来歴SHA照合を行う。同一失敗の反復探索は禁止。
