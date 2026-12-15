@@ -1,0 +1,180 @@
+{
+  "audit_id": "CHATGPT_A05_13_BED_171_COVERAGE_DEFINITION_QA_V2_20261215",
+  "item": "A05-13",
+  "recorded_at_jst": "2026-12-15T16:17:34+09:00",
+  "timestamp_note": "JST timestamp from real-time source immediately before GitHub write; compare with GitHub commit timestamp for exact commit time.",
+  "rule": "management/QA_STANDARD_20261214.md sections 2, 6, 8",
+  "official_source_index": "https://www.mhlw.go.jp/stf/seisakunitsuite/newpage_00023.html",
+  "official_sources_examined": "Only preserved Excel release sequence and cited preexisting official PDF/footnote audits; no new public source discovery was conducted.",
+  "source_reference": {
+    "risk_a_source_qa": "data/audits/A05_13_171_WEEKLY_BED_ORIGINAL_XML_QA_20261215.json",
+    "risk_a_source_sha1": "3ca0582d559feeda13cc3bce88b9c9f68ee15a8e",
+    "coordinate_frame": "data/audits/A05_13_171_WEEKLY_BED_COORDINATE_FRAME_QA_20261215.json",
+    "coordinate_frame_sha1": "dd7022182c000215146d343f6f8751998d428d73",
+    "previous_preliminary": "data/audits/CHATGPT_A05_13_171_WEEKLY_BED_COLUMN_RISK_A_PREAUDIT_20261215.json",
+    "previous_preliminary_sha1": "9b5873eae369e0e448ae2e3e4fe3c6f08ea7ab9e"
+  },
+  "source_qa": {
+    "current": "PASS_FOR_EXACT_171_SOURCE_BED_COLUMNS_ONLY",
+    "source_originals": 171,
+    "independent_compared_original_cells": 32430,
+    "error_count": 0,
+    "binary_sha256_171_verified": true,
+    "method": "Two XML readers, checked against historic parsed profiles; verified by successful GitHub Actions run 49486103410."
+  },
+  "coverage_reassessment": {
+    "status": "PARTIAL_ACQUISITION",
+    "observed_range": [
+      "2020-12-23",
+      "2024-03-27"
+    ],
+    "observed_granularity": "prefecture by observed report date (not facility or day-by-day continuous)",
+    "regions": 47,
+    "reported_versions": 171,
+    "fully_verified_source_cells": 32430,
+    "subperiod_definitions": [
+      {
+        "id": "2020-12_to_2021-05",
+        "range": [
+          "2020-12-23",
+          "2021-05-26"
+        ],
+        "versions": 23,
+        "schemas": [
+          "6745ac0f25",
+          "5ff08f9bbd",
+          "f3472b74b1",
+          "9bf2552d51"
+        ],
+        "groups": [
+          "overall",
+          "severe"
+        ],
+        "observables": [
+          "secured_beds"
+        ],
+        "beds_per_region": 2,
+        "distinct_nonaccepted": [
+          "final_phase_planned_immediate_beds"
+        ],
+        "capacity_cells": 2162,
+        "comparison_gate": "Planned final-phase immediate beds are NOT actual immediately-ready beds."
+      },
+      {
+        "id": "2021-06_to_2023-09",
+        "range": [
+          "2021-06-02",
+          "2023-09-27"
+        ],
+        "versions": 122,
+        "schemas": [
+          "72624e14af",
+          "534cb4f6b8",
+          "ac15de1f12",
+          "910a6b6ca1"
+        ],
+        "groups": [
+          "overall",
+          "severe"
+        ],
+        "observables": [
+          "immediate_beds",
+          "secured_beds"
+        ],
+        "beds_per_region": 4,
+        "distinct_nonaccepted": [],
+        "capacity_cells": 22936,
+        "comparison_gate": "Schema and disease classification and numerator/denominator footnotes differ, must pass named I gate before concatenation."
+      },
+      {
+        "id": "2023-10_to_2024-03",
+        "range": [
+          "2023-10-04",
+          "2024-03-27"
+        ],
+        "versions": 26,
+        "schemas": [
+          "5cf78895c1"
+        ],
+        "groups": [
+          "overall",
+          "moderate_II",
+          "severe"
+        ],
+        "observables": [
+          "immediate_beds",
+          "secured_beds"
+        ],
+        "beds_per_region": 6,
+        "distinct_nonaccepted": [],
+        "capacity_cells": 7332,
+        "comparison_gate": "Overall, moderate-II, severe categories cannot be naively added; extensive source dash symbols remain missing/unknown until publisher notes resolved."
+      }
+    ],
+    "publishers_data_continuity_note": "171 downloaded dated weekly XLSX versions are not a guarantee of continuous or definition-homogeneous observations for every date."
+  },
+  "research_scope_gap": [
+    {
+      "kind": "EARLIER_STUDY_YEARS",
+      "interval": "2017-01-01 through 2020-12-22",
+      "description": "Outside verified 171-weekly-Excel source archive. No claim that all official data in these years are absent; publication/acquisition scope must be assessed separately.",
+      "affects": "C"
+    },
+    {
+      "kind": "INDICATOR_NOT_PUBLISHED_IN_SELECTED_EARLY_SOURCE",
+      "interval": "2020-12-23 through 2021-05-26",
+      "description": "No contemporaneous immediate-response bed count among accepted early columns; final-phase planned immediate bed count is a different concept.",
+      "affects": "C/I"
+    },
+    {
+      "kind": "PUBLIC_SYMBOL_MEANING",
+      "interval": "2023-10-04 through 2024-03-27",
+      "description": "4,503 literal dash cells in late six-column block; retain raw mark and verify source-specific disclosure/coordination meanings before deriving coverage claims.",
+      "affects": "C/I"
+    },
+    {
+      "kind": "ANNOTATED_SOURCE_LITERALS",
+      "dates": [
+        "2021-01-13",
+        "2021-01-20",
+        "2021-01-27",
+        "2021-02-03",
+        "2021-02-10"
+      ],
+      "coordinate": "Tokyo L20, severe secured beds",
+      "description": "Five original strings containing 注8 and 500 retained verbatim; do not silently coerce to 500. Footnote resolution pending.",
+      "affects": "C/I"
+    },
+    {
+      "kind": "PUBLICATION_DATE_AMBIGUITY",
+      "report_reference": "2024-02-02 archive vs 2024-02-07 PDF text",
+      "description": "Maintain two distinct dates until verified against official correction history; no inferred date replacement.",
+      "affects": "C/I"
+    },
+    {
+      "kind": "PUBLISHER_REVISIONS",
+      "dates": [
+        "2023-10-04",
+        "2023-10-11",
+        "2023-12-20"
+      ],
+      "description": "Corrections noted in publisher-linked PDFs; source edition/vintage difference and any relevant bed cells require tracking before I.",
+      "affects": "C/I"
+    },
+    {
+      "kind": "FACILITY_AND_WORKFORCE",
+      "description": "Facility-level granularity not supplied by 171 prefecture aggregates; working staff and hours intentionally deferred under researcher-approved bed-first strategy. Not an S failure for verified bed sources.",
+      "affects": "research_scope_gap"
+    }
+  ],
+  "qa_v2": {
+    "source": "PASS_FOR_EXACT_171_SOURCE_BED_COLUMNS_ONLY",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED"
+  },
+  "no_analysis_or_imputation": true,
+  "formal_109_legacy_status_unchanged": true,
+  "precedence_note": "The earlier in-turn preliminary file's statement about 170 pending independent cell audits is superseded by the separately verified 171-source full-XML audit; it must not be used as the current S status.",
+  "next_step": "For C: determine officially published bed source and definition in pre-2020-12 period, source-specific meanings of 5 annotated strings and late dash, and source revision/date flags. For I: only on named policy/epidemiology analysis, validate same geography/time/definition; no automatic cross-era longitudinal concatenation."
+}
