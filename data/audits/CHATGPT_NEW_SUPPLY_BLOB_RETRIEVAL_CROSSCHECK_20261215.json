@@ -1,0 +1,33 @@
+{
+  "recorded_at_jst": "2026-12-15T22:13:00+09:00",
+  "item": "NEW-SUPPLY-01",
+  "audit_type": "github_remote_retrieval_crosscheck",
+  "repository": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+  "branch": "research/acquisition-qa-r142",
+  "observed_head_commit": "80fba6de06bdb113a855fb8d9c6fc3fa24cce534",
+  "zip_path": "NEW-SUPPLY-01-originals.zip",
+  "github_blob_sha1": "47c35eab9fb722691e084c6cbbf9c027796c97d5",
+  "github_fetch_file_encoding": "base64",
+  "github_fetch_file_content_characters": 19666360,
+  "directory_audit_file": "data/audits/CHATGPT_NEW_SUPPLY_REMOTE_ZIP_DIRECTORY_20261215.json",
+  "directory_audit_blob_sha1": "ada78e606ce9c3df0e6b60b43974d81221b27f4b",
+  "directory_audit_reported_decoded_bytes": 14507970,
+  "directory_audit_reported_member_count": 9,
+  "directory_audit_reported_member_types": {"pdf":3,"csv":5,"json":1},
+  "verified_this_run": [
+    "The GitHub branch head commit matched the recorded 80fba6de SHA at retrieval.",
+    "The GitHub contents connector returned the ZIP as base64, character count 19666360.",
+    "The connector returned the expected ZIP Git blob SHA1.",
+    "The existing directory audit record was fetched and its fields matched the user report."
+  ],
+  "not_verified_this_run": [
+    "No independent full ZIP binary SHA256 was computed.",
+    "No decompression of the nine ZIP members was performed.",
+    "No recomputation of member CRC32 or SHA256 was performed.",
+    "No independent re-distribution rights review was completed."
+  ],
+  "observations": "The connector returned a 19.7M-character base64 string, but the code tool cannot transfer this binary payload into the local Python execution environment. Consequently ZIP/member hashing has not been represented as PASS.",
+  "quality_gate": "HOLD",
+  "formal_quality_counts_unchanged": {"pass":17,"hold":115},
+  "follows": "CHATGPT_NEW_SUPPLY_REMOTE_ZIP_DIRECTORY_20261215.json"
+}
