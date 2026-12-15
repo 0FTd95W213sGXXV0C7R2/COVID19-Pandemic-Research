@@ -4028,3 +4028,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - [公式2020年原本バイナリ](../data/raw/research/h01_3_2020_vintage_death_months/estat_2020_final_table5_4_mc040000.csv)、[48月次の年/月原座標付き比較CSV](../data/provisional/H01_3_2020_VS_2024_FINAL_2017_2020_48_MONTHS_VINTAGE_COMPARISON_20261215.csv)、[原本・来歴固定監査](../data/audits/CHATGPT_H01_3_2020_VS_2024_FINAL_48_MONTHLY_4_ANNUAL_SOURCE_VINTAGE_QA_20261215.json) を単一コミット `8deb0ea004edd3beb03cc227f9c4c991e5fbe8c7`に保存。JPSRE認証転送原5,085バイトから**Git blob SHA-1を独立計算**した `337534b8596a380c8171ff30c958e94ead1c6cc1` とGit保存blob完全一致。比較CSV全文・監査JSON全文もGitHub読み戻し一致。これにより**全国2017～20の確定月次死亡入力の版間限定S-PASS**、モデル研究の超過死亡推定値はS-HOLD。
 - **重要な適用禁止**：Onozuka論文の2020年入力は当時の**速報版日次死亡**であり、今回の2020年確定表は2021年公表・2022年更新の月次確定値。速報版と確定版の同一性・日次・都道府県別・基準線/信頼区間は検証できていない。2020年確定表と2024年確定表が一致しても、論文モデルの入力変更や超過死亡再計算・政策因果帰属は禁止。
 - **H01-3全体S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED**、全109件S-PASS92/S-HOLD17、新規項目PASS0、正式分析許可なし。次は2020年速報版日次資料の原本・版・47県分・Onozuka原著の掲載起点との直接照合、または同一モデルの期待死亡・推定区間公表原本の取得可否判定。無意味な既存確定版の再取得禁止。
+
+
+### 2026-12-15 10:11:02 JST — H01-3 Farrington source
+[Audit](../data/audits/H01-3_FARRINGTON_SOURCE_GATE_20261215.json): primary research dashboard weekly Japan/47 prefectures, 2017–2025 Dec all cause. CSV acquisition gate recorded; original coordinates not verified. S-HOLD, C partial, no analysis.
