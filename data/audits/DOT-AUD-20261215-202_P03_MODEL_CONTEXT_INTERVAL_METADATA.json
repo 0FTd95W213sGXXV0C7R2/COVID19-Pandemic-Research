@@ -1,0 +1,130 @@
+{
+  "id": "DOT-AUD-20261215-202",
+  "jst": "2026-12-15T17:32:20.460+09:00",
+  "starting_head": "56bad8047ae7aae6b80924d32934fba3040b5277",
+  "head_before_write": "49c0d81f272e81fa11a0b36ecb08401d3f01a979",
+  "scope": "新規P群正規化からP03-1/6/12/13の4ファイルを目的選定、各ファイルの全レコードを確認。公表原値の再照合・効果量再計算なし。",
+  "check": "外側の value が空欄で lower, upper, interval_type が残る孤立区間メタデータ。原値の欠測とは区別する。",
+  "rows": 36,
+  "matched": 28,
+  "misleading_metadata": 8,
+  "indeterminate": 0,
+  "authorized_rows": 0,
+  "per_file": {
+    "P03-13": {
+      "path": "data/analysis_ready/normalized/P03-13.csv",
+      "sha": "04f956cdd6b3138783c2e54b7ce431b055f39e09",
+      "count": 11,
+      "orphan": [
+        [
+          "control_R",
+          "",
+          "",
+          "95% CI",
+          "0.36",
+          "0.34",
+          "0.39",
+          "SEIR"
+        ],
+        [
+          "effective_R",
+          "",
+          "",
+          "95% CrI",
+          "1.78",
+          "1.73",
+          "1.82",
+          "next-generation matrix"
+        ],
+        [
+          "effective_R",
+          "",
+          "",
+          "95% CrI",
+          "0.74",
+          "0.71",
+          "0.78",
+          "next-generation matrix"
+        ],
+        [
+          "effective_R",
+          "",
+          "",
+          "95% CrI",
+          "0.63",
+          "0.61",
+          "0.65",
+          "next-generation matrix"
+        ],
+        [
+          "effective_R",
+          "",
+          "",
+          "95% CrI",
+          "1.58",
+          "1.51",
+          "1.64",
+          "next-generation matrix"
+        ],
+        [
+          "effective_R",
+          "",
+          "",
+          "95% CrI",
+          "1.2",
+          "1.15",
+          "1.25",
+          "next-generation matrix"
+        ],
+        [
+          "effective_R",
+          "",
+          "",
+          "95% CrI",
+          "0.48",
+          "0.44",
+          "0.51",
+          "next-generation matrix"
+        ],
+        [
+          "basic_R",
+          "",
+          "",
+          "95% CI",
+          "2.86",
+          "2.73",
+          "2.97",
+          "age-stratified SIR"
+        ]
+      ],
+      "notAuthorized": 11
+    },
+    "P03-1": {
+      "path": "data/analysis_ready/normalized/P03-1.csv",
+      "sha": "97152336d57de2f8cfa0734806100c32a6714dbf",
+      "count": 11,
+      "orphan": [],
+      "notAuthorized": 11
+    },
+    "P03-6": {
+      "path": "data/analysis_ready/normalized/P03-6.csv",
+      "sha": "77fbe2ad66f833878f34ea12cc3e86620dfc57a5",
+      "count": 2,
+      "orphan": [],
+      "notAuthorized": 2
+    },
+    "P03-12": {
+      "path": "data/analysis_ready/normalized/P03-12.csv",
+      "sha": "0599ab9e0d080935f12106e045ebe1a262c4e1d1",
+      "count": 12,
+      "orphan": [],
+      "notAuthorized": 12
+    }
+  },
+  "generator": {
+    "path": "data/analysis_ready/normalize_p_group.py",
+    "blob": "9cada29cf152729460a969028763248071d184b3",
+    "cause": "model_contextでvalueは意図的に空欄、保存変換後もinterval_typeは元レコードから無条件転記。P03-13の値・区間はoriginal_record_jsonに残る。"
+  },
+  "repair_candidate": "正規化担当側で model_context・missing_evidence の非数値フラット行は value/lower/upper/interval_type を一体で空欄とし、original_record_json の往復一致と非認可を維持。P03-1/6/12の公開推定レコードは変更しない。最新の担当作業が継続中のため、独立監査では生成物を直接上書きしない。"
+}
