@@ -1348,3 +1348,9 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 - 復旧ID `cddde57ccf2e96736c060dae669b674303a76435dc38d37378b867222b53f938`。元応答予定SHA `ee3b4d7e6a827b372eebd372e76c9efdc0fdcba4d8d251008d19c25356df8673`。JPSRE `repair_official_acquisition` を**再ダウンロードなしで1回実行**し `REPAIR_REQUIRED / ORIGINAL_MISSING`、`currentOriginalReadbackVerified=false`、`writeAcknowledged=false`、`repairRequired=true`、`retryable=false`。誤って保存済み原本として採用しない。
 - 対照：同日の[2020年公式日本人人口分母原本](../data/raw/research/x01_1_2020_denominator/mhlw_kakutei20_13_jin.pdf) 82,939Bは同一プラグインで取得・SHA/所有者保存検証・GitHub全バイト読戻し一致。したがって同ホスト全域障害とは断定しない。資料の定義は公表ページで確認できるが、失敗した01_choの保存原本バイト・SHA読み戻しは未実施。
 - [JPSRE本体Issue #63](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63)登録済み。再開：owner認証付き回復台帳障害原因調査、真に残存する原本がある場合のみ認証読戻しと独立SHA照合、欠落時はHOLD、保存・認証・障害模擬の隔離回帰試験、Preview保護環境受入。根拠[統合監査](../data/audits/CHATGPT_X01_1_H01_2_2020_JAPANESE_DENOMINATOR_AND_UNKNOWN_AREA_FINAL_GATE_20261215.json)。**原本再取得・認証緩和・配備は実施していない。**
+
+
+### 2026-12-15 09:31 JST／JPSRE #63に追加再現：2020年報告書05.pdfの保存障害
+- 対象：厚労省公式[分割版 V 比率の解説](https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/houkoku20/dl/05.pdf)（1,570,689B）。HTTP200受信後 `RECOVERY_STATE_WRITE_FAILED`、理由 `RECOVERY_PREPARATION_FAILED`。復旧ID `54c2250a3da2ee10502fc03333d287362157c2989a845823babf4fc55d85dda1`。JST 09:31:05→09:31:40、`repair_official_acquisition`を再取得なし1回実行、`ORIGINAL_MISSING`・`originalSaved=null`、保存原本・SHA読戻し**HOLD**。
+- 対照：同一厚労省・同一報告書の`maegaki.pdf`、`01.pdf`、`07.pdf`は実バイト・来歴読戻し3/3 PASS。既存#63の断続的復旧台帳/オブジェクト保存障害系列として、[Issueコメント](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63#issuecomment-7718815871)に再現条件・Codex向け受入条件を追記済み。原本実在をSHA文字列だけから推定しない。研究監査： [H01-2章別PDF監査](../data/audits/CHATGPT_H01_2_2020_SPLIT_REPORT_OWNER_ORIGINAL_ARCHIVE_QA_20261215.json)。
+- 課題解消条件：Codex側で`RECOVERY_PREPARATION_FAILED`を隔離再現→競合/永続書込の修正→owner認証/原本存在と独立SHA照合→欠落時非成功→Preview試験・無料枠・ロールバック→承認済み統合本番配備。研究側では再DL・修正・配備未実施。#63および05.pdf保存HOLD継続。
