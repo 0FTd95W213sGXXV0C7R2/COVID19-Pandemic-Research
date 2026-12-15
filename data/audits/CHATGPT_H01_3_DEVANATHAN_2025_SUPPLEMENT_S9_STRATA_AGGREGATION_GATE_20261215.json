@@ -120,5 +120,62 @@
     "Audit Table S7 original page image and the model's aggregation rules; do not invent correction to 186-person discrepancy",
     "Seek original author data/source code for modelled weekly/monthly excess and expected deaths; keep government monthly observed deaths independent",
     "If unavailable, move to another S-HOLD rather than repeat forbidden-host requests"
-  ]
+  ],
+  "followup_weekly_model_source_triage": {
+    "recorded_at_jst": "2026-12-15T09:09:55+09:00",
+    "target": "H01-3 monthly/weekly original excess death estimates",
+    "new_candidate": {
+      "source": "Excess and Exiguous Deaths Dashboard in Japan",
+      "official_page": "https://exdeaths-japan.org/en/",
+      "published_update_seen": "2026-07-07",
+      "published_coverage_claim": "all-cause to December 2025, major cause groups to October 2025",
+      "published_links": {
+        "code": "https://exdeaths-japan.org/data/R_code.R",
+        "all_cause_observed": "https://exdeaths-japan.org/data/Observed.csv",
+        "all_cause_estimates": "https://exdeaths-japan.org/data/Estimates.csv",
+        "all_cause_weighted_estimates": "https://exdeaths-japan.org/data/Estimates_weighted.csv",
+        "supplementary_bundle": "https://exdeaths-japan.org/data/Supplementary_data.zip"
+      },
+      "analysis_method": "Farrington algorithm using prior years, with threshold 1 point estimate and threshold 2 one-sided 95% prediction intervals",
+      "publisher": "research dashboard by Japanese mortality research team including some authors shared with Devanathan et al.",
+      "file_content_downloaded": false,
+      "bytes_verified": false,
+      "linked_csv_version_fixed": false,
+      "status": "PUBLISHED_LOCATORS_ONLY_NOT_SOURCE_PASS"
+    },
+    "original_bmj_study": {
+      "citation": "Devanathan et al BMJ Public Health 2025;3:e002357",
+      "model": "two-stage interrupted time-series, 2015-2019 baseline, temperature/influenza/seasonality/trend adjusted",
+      "period": "2020-01-14 to 2023-12-31",
+      "raw_data_availability": "available upon reasonable request",
+      "weekly_model_series_found": false
+    },
+    "non_substitution": "Farrington dashboard estimates MUST NOT be substituted into Devanathan publication's daily/weekly expected mortality or 95% empirical CI, and dashboard threshold ranges are not equivalent to BMJ 95% empirical intervals.",
+    "attempted_acquisition": {
+      "jpsre_url": "https://exdeaths-japan.org/data/Estimates_weighted.csv",
+      "result": "OFFICIAL_HOST_NOT_APPROVED",
+      "network_attempted": false,
+      "bytes_received": 0,
+      "original_saved": false,
+      "checked_at_jst": "2026-12-15T09:09:55.821+09:00",
+      "web_csv_download": "inaccessible",
+      "saved_index_scan": {
+        "query": "Estimates_weighted.csv",
+        "scanned_count": 32,
+        "indexed_scan_complete": false,
+        "next_offset": 32
+      },
+      "no_source_host_bypass": true
+    },
+    "qa": {
+      "h01_3": "S-HOLD",
+      "scope": "PARTIAL_ACQUISITION",
+      "integration": "NOT_ASSESSED",
+      "analysis": "NOT_AUTHORIZED",
+      "new_source_pass": 0,
+      "source_pass_total": 92,
+      "source_hold_total": 17
+    },
+    "next_gate": "Access publisher's published dashboard CSV via an authorized route, archive exact bytes with SHA/JST and readback, validate axes/definitions; keep as separately named Farrington model source, not as Devanathan 2025 excess-death series."
+  }
 }
