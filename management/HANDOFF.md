@@ -3852,3 +3852,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - **2020年都道府県別・感染症法分類COVID In603の日本人人口10万人対・年次記述指標という定義上の限定結合に限り、I=`PASS_FOR_NAMED_USE`を認定。** 前提は元の死亡数650セルと日本人人口47セルの既存全件照合を継承し、住所不詳1人を県に按分しないこと。生成した率47件の原値・変換QAを実施したという意味ではなく、**統合仕様の適合判定のみ**。ICD原死因率、全外国籍、月次リスク、年齢調整・因果推論への転用禁止。全研究範囲C=PARTIAL_ACQUISITION、A=NOT_AUTHORIZED、全109項目S-PASS92/HOLD17と旧QA履歴は不変。正式109項目新規PASS0、用途限定I判定1件。
 - JPSRE v20の同年報全文の原本取得を1回試行したが20,072,494バイトで16MB上限超過、HTTP 200／`RESPONSE_TOO_LARGE`／保存0B・`originalSaved=false`。公式PDF可視内容の照合と公式原本バイト保存を混同しない。別の2020概況PDFの[Issue #63](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/63)も未解決。死亡数650・分母47の再取得0、死亡率計算0、統計分析0、JPSRE修正・配備0。
 - 次回：必要なら20MB原本をJPSRE上限外の許可済み公式経路で保存・SHA・GitHub読戻ししてSを別検証する。実際の死亡率47値を生成する際はキー結合・未知地域保持・算出式・出力版・独立再計算を別途I結果監査する。研究分析はユーザー明示許可まで開始しない。
+
+
+### 2026-12-15 09:27 JST A05-13 独立照合残件
+[監査](../data/audits/CHATGPT_A05_13_EXISTING_DEBUG_CELL_CROSSCHECK_20261215.json)：20/20重点一致、無作為標本0/178。Codex作業候補：既存XLSXをopenpyxl data_onlyで読み、F/G/L/M/R/S×9:55を直接XML抽出JSONと全282照合、ふりがな除外、取得JST確認。再取得不要。S判定は限定範囲のみ、研究要求の人員勤務時間不足を保持。実行未依頼・未確認。
