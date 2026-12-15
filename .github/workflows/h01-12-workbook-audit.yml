@@ -19,25 +19,7 @@ jobs:
       - run: git fetch --no-tags --depth=1 origin research/acquisition-qa-r142
       - name: Locate acquisition manifests
         run: |
-          git ls-tree -r --name-only FETCH_HEAD | grep -Ei 'manifest|acquisition|H01.12' | grep -Ei '\.(json|csv|md|jsonl) openpyxl==3.1.5
-      - run: python scripts/audit_h01_12_workbooks_20261215.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: h01-12-workbook-audit
-          path: h01_12_workbook_audit_result.json
-          if-no-files-found: error
-      - name: Preserve detailed audit on dedicated branch
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c audit/h01-12-workbook-${{ github.run_id }}
-          mkdir -p data/audits
-          cp h01_12_workbook_audit_result.json data/audits/H01_12_WORKBOOK_FULL_20261215.json
-          git add data/audits/H01_12_WORKBOOK_FULL_20261215.json
-          git commit -m "Preserve full workbook audit"
-          git push origin HEAD
- > acquisition_candidates.txt || true
-          cat acquisition_candidates.txt
+          git ls-tree -r --name-only FETCH_HEAD | grep -Ei 'manifest|acquisition|H01.12' | grep -Ei '\.(json|csv|md|jsonl)$' || true
           git grep -l -F 'H01-12-WHO-daly-2020.xlsx' FETCH_HEAD -- '*.json' '*.csv' '*.md' '*.jsonl' || true
       - run: python -m pip install openpyxl==3.1.5
       - run: python scripts/audit_h01_12_workbooks_20261215.py
