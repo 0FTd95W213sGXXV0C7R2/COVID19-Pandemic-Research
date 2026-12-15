@@ -1,0 +1,123 @@
+{
+  "recorded_at_jst": "2026-12-15T22:34:00+09:00",
+  "recorded_at_precision": "minute-level contextual timestamp; exact execution time not available",
+  "scope": "Recheck six remaining initial candidate pairs using stored GitHub data. Key overlap and source structural restrictions only; not correlation or analysis authorization.",
+  "source_branch": "research/acquisition-qa-r142",
+  "source_commit_for_large_items": "43106932f708eb2d9c7973b707a7ffb36633a6e5",
+  "source_files": [
+    "data/analysis_ready/schema16/P01-2.csv",
+    "data/analysis_ready/schema16/P01-6.csv",
+    "data/analysis_ready/schema16/P01-7.csv",
+    "data/analysis_ready/schema16/P01-20.csv",
+    "data/analysis_ready/schema16/P02-1.csv",
+    "data/analysis_items/C02-15.csv",
+    "data/analysis_items/A02-1.csv"
+  ],
+  "results": [
+    {
+      "policy": "P01-2",
+      "outcome": "C02-15",
+      "grain": "month",
+      "policy_months": 36,
+      "selected_industry_series": 84,
+      "selected_rows": 3024,
+      "matched_rows": 3024,
+      "matched_months_per_industry": 36,
+      "selected_series_duplicate_keys": 0,
+      "non_numeric_selected": 0,
+      "status": "KEY_MATCH_ONLY",
+      "analysis_permission": "STOPPED",
+      "note": "84 industry categories are overlapping hierarchies; no cross-industry sum. All are a single national panel. Unit, original measurement/industry definitions, revision and official source verification pending; do not equate stock workers with employment change."
+    },
+    {
+      "policy": "P01-2",
+      "outcome": "A02-1",
+      "grain": "month",
+      "policy_months": 36,
+      "selected_national_monthly_2020_2022": 0,
+      "available_national_monthly_2024": 12,
+      "overlap": 0,
+      "status": "NO_OVERLAP_ON_AVAILABLE_MONTHLY_SERIES",
+      "analysis_permission": "NOT_VERIFIED",
+      "note": "The available 2024-01 through 2024-12 national monthly values do not overlap 2020-2022 policy days. Annual and city reprint values must not be reinterpreted as monthly data; separate re-acquisition needed for 2020-2022 monthly measurements."
+    },
+    {
+      "policy": "P01-6",
+      "outcome": "P02-1",
+      "grain": "prefecture_day",
+      "mobility_rows": 8225,
+      "mobility_days": 175,
+      "mobility_prefectures": 47,
+      "policy_intervals": 88,
+      "policy_intervals_in_mobility_window": 47,
+      "matched_prefecture_day_keys": 1502,
+      "many_to_many_extra_rows": 0,
+      "first": "2020-04-07",
+      "last": "2020-05-25",
+      "status": "KEY_MATCH_ONLY",
+      "analysis_permission": "STOPPED",
+      "note": "Mobility coverage is 2020-01-06 to 2020-06-28; positive stayhome means outing reduction vs January baseline, not compliance. Release-decision-boundary end semantics for 2020 intervals cannot be assumed inclusive without semantic verification. Join count is provisional before resolving boundaries."
+    },
+    {
+      "policy": "P01-7",
+      "outcome": "P02-1",
+      "grain": "prefecture_day",
+      "mobility_rows": 8225,
+      "mobility_days": 175,
+      "mobility_prefectures": 47,
+      "policy_intervals": 89,
+      "matched_prefecture_day_keys": 0,
+      "status": "NO_TEMPORAL_OVERLAP",
+      "analysis_permission": "STOPPED",
+      "note": "P01-7 priority measures start 2021-04-05; available mobility ends 2020-06-28. No within-period exposure-response join; do not manufacture zeros."
+    },
+    {
+      "policy": "P01-6",
+      "outcome": "P01-20",
+      "grain": "interval_id_prefecture",
+      "policy_intervals": 88,
+      "population_rows_matched": 88,
+      "duplicate_keys": 0,
+      "interval_period_mismatches": 0,
+      "region_code_mismatches": 0,
+      "reference_year_vs_start_year_mismatches": 0,
+      "missing_population": 0,
+      "status": "KEY_MATCH_ONLY",
+      "analysis_permission": "STOPPED",
+      "note": "Population is October 1 annual proxy assigned by interval starting year; not unique affected persons, daily exposure, or cumulative population."
+    },
+    {
+      "policy": "P01-7",
+      "outcome": "P01-20",
+      "grain": "interval_id_prefecture",
+      "policy_intervals": 89,
+      "population_rows_matched": 89,
+      "duplicate_keys": 0,
+      "interval_period_mismatches": 0,
+      "region_code_mismatches": 0,
+      "reference_year_vs_start_year_mismatches": 0,
+      "missing_population": 0,
+      "status": "KEY_MATCH_ONLY",
+      "analysis_permission": "STOPPED",
+      "note": "Population is October 1 annual proxy assigned by interval starting year; not unique affected persons, daily exposure, or cumulative population."
+    }
+  ],
+  "summary": {
+    "initial_pairs_screened": 21,
+    "previously_screened": 15,
+    "now_screened_additional": 6,
+    "all_initial_pairs_screened": 21,
+    "positive_overlap_pairs_current_batch": 4,
+    "no_overlap_pairs_current_batch": 2,
+    "formal_analysis_approved": 0,
+    "correlation_computed": false
+  },
+  "limitations": [
+    "Existing prior batch results not independently repeated in this audit.",
+    "All four positive overlaps are structural; quality and analysis permission are not upgraded.",
+    "Monthly index complete daily policy coverage 2020-2022 checked, with 36 full months.",
+    "Policy interval endpoint boundary requires separate official-date interpretation.",
+    "The source policy CSV does not contain standalone numeric incidence for interval-based policies.",
+    "Large item rows obtained from the earlier commit by GitHub fetch_file; no modifications to originals."
+  ]
+}
