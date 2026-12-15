@@ -12065,11 +12065,13 @@
       ],
       "evidence": [
         "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
-        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+        "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json",
+        "data/audits/CHATGPT_B01_11_UNOKI_PPE_DOMESTIC_460_BOUNDED_SOURCE_S_PASS_20261215.json"
       ],
       "source_urls": [
         "https://doi.org/10.1002/ams2.584",
-        "https://doi.org/10.1002/jja2.12603"
+        "https://doi.org/10.1002/jja2.12603",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7537292/"
       ],
       "current_official_probes": [],
       "remaining": "医療者の倫理的負担・心理支援は背景資料。安全確保の定義、対象施設・装備・分母を要確認。",
@@ -12144,22 +12146,26 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-15T10:59:52.271+09:00",
+        "audit_reference": "data/audits/CHATGPT_B01_11_UNOKI_PPE_DOMESTIC_460_BOUNDED_SOURCE_S_PASS_20261215.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（PPE使用・不足・再使用の直接調査）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "限定原本QA：Unoki et al. (2020) 日本のICU医療従事者PPE-SAFE調査の国内有効回答460人。原著表2 PPE使用・不足・再利用の公表値、表3健康影響の公表値に限定。",
+          "reason": "誤った既存Oda DOI10.1002/ams2.592とは区別し、正しいUnoki DOI10.1002/ams2.584/PMC7537292の公式NLM BioC XML全本文を初回保存（82306B, SHA256 d0789f529fdb235c8d9afc19a6dc141d55ced10dba7e28f9509bb7cc75076b28）。GitHub全量base64読戻しの別実装SHA256と一致。既存原表国内列監査全数＋今回8主要件数/割合検算8/8一致。施設・全国網羅や感染予防有効性ではない。",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7537292/",
+          "source_sha256": "d0789f529fdb235c8d9afc19a6dc141d55ced10dba7e28f9509bb7cc75076b28",
           "evidence_refs": [
-            "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
-            "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+            "data/audits/CHATGPT_B01_11_UNOKI_PPE_DOMESTIC_460_BOUNDED_SOURCE_S_PASS_20261215.json",
+            "data/raw/research/b01-11/unoki_2020_ams2_584_pmc7537292_original_bioc.xml",
+            "data/audits/CODEX_B01_11_UNOKI2020_PMC_ORIGINAL_PPE_QA_20261215.json",
+            "data/audits/CHATGPT_B01_11_PPE_TABLE2_TABLE3_FULL_DOMESTIC_20261215.json"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "部分取得（PPE使用・不足・再使用の直接調査）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "医療者の倫理的負担・心理支援は背景資料。安全確保の定義、対象施設・装備・分母を要確認。"
+          "scope": "2020年日本ICUに従事したCOVID-19対応者460人の自己報告PPE使用、品目別不足・再使用、着用に伴う有害事象の原著公表座標のみ。",
+          "reason": "無作為な全国医療機関抽出ではなくWeb任意回答。全職種/病院、地域別・時系列の実物在庫、感染・安全対策の真の有効性は未観測。",
+          "study_scope_gap": "他施設・地域・職種、非回答者、2020年以外、実際の安全事故/感染、PPE備蓄・適切運用、長期影響はこの原著の保証範囲外。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
@@ -12175,8 +12181,18 @@
           "rationale": "Unknown final use; classify A until documented bounded supplementary/background use"
         },
         "legacy_qa_status": "HOLD",
-        "evidenced_registered_paths": 2,
-        "evidence_paths_verified": true
+        "evidenced_registered_paths": 4,
+        "evidence_paths_verified": true,
+        "research_scope_gap": "他施設・地域・職種、非回答者、2020年以外、実際の安全事故/感染、PPE備蓄・適切運用、長期影響はこの原著の保証範囲外。",
+        "source_versions": [
+          {
+            "format": "NLM BioC XML",
+            "path": "data/raw/research/b01-11/unoki_2020_ams2_584_pmc7537292_original_bioc.xml",
+            "sha256": "d0789f529fdb235c8d9afc19a6dc141d55ced10dba7e28f9509bb7cc75076b28",
+            "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC7537292/unicode",
+            "first_acquired_jst": "2026-12-15T10:59:21.339911+09:00"
+          }
+        ]
       }
     },
     {
@@ -23681,7 +23697,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 97,
+    "reviewed_source_PASS_count": 98,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -23691,7 +23707,7 @@
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
     "latest_review_at_jst": "2026-12-15T10:47:07.098+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 12,
+    "reviewed_source_HOLD_count": 11,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23706,7 +23722,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_H02_3_NOMURA_PUBLISHED_PHQ9_THRESHOLD_BOUNDED_SOURCE_S_PASS_20261215.json",
+    "latest_decision_audit": "data/audits/CHATGPT_B01_11_UNOKI_PPE_DOMESTIC_460_BOUNDED_SOURCE_S_PASS_20261215.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -23737,16 +23753,16 @@
       "P03-9",
       "H04-1"
     ],
-    "latest_decision_type": "H02_3_NOMURA_DIRECT_PUBLISHED_11_5_16_6_PCT_BOUNDED_SOURCE_PASS",
+    "latest_decision_type": "B01_11_UNOKI2020_PPE_DOMESTIC_BOUNDED_SOURCE_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-15T10:56:10.186+09:00",
+      "at_jst": "2026-12-15T10:59:52.271+09:00",
       "items": [
-        "H02-3"
+        "B01-11"
       ],
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_H02_3_NOMURA_PUBLISHED_PHQ9_THRESHOLD_BOUNDED_SOURCE_S_PASS_20261215.json",
-      "s_pass": 97,
-      "s_hold": 12
+      "audit": "data/audits/CHATGPT_B01_11_UNOKI_PPE_DOMESTIC_460_BOUNDED_SOURCE_S_PASS_20261215.json",
+      "s_pass": 98,
+      "s_hold": 11
     },
     "latest_bounded_source_acceptance": {
       "item": "C02-15",
@@ -23757,8 +23773,8 @@
       "legacy_unchanged": true
     },
     "source_status_counts": {
-      "PASS": 97,
-      "HOLD": 12
+      "PASS": 98,
+      "HOLD": 11
     },
     "codex_20261215_latest_batch": "data/audits/CODEX_QA_20261215_BATCH.json",
     "last_bounded_source_acceptance": {
