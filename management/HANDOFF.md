@@ -4302,3 +4302,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - JPSRE v20で2015年公表データカタログ47/47件を全ページ確認。関連XLS 2原本HTTP200/候補バイト受信後ORIGINAL_STORAGEでARCHIVE_EGRESS_DENIED・originalSaved=null。再DLなし、復旧IDは新監査JSONと[技術Issue #66](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/66#issuecomment-7721554672)に記録。所有者保存原本検証はHOLD、当時版PDFの当該ページの目視照合とは区別。
 - **次作業**：2017/19/21/23/25年のリンク調整のうち原典版切替の候補を1つ選び、同一日付の月次/年次/リンク係数・2026登録版を突合し後年不整合の発生時点を検証する。闇雲な過去原本の再取得や分析はしない。C04-9 S=PASSは現行改訂165月次の限定値、C=PARTIAL、I=NOT_ASSESSED、A=NOT_AUTHORIZED。正式109件のS=PASS103/HOLD6は不変。Codex使用なし。
 
+
+
+### 2026-12-15T11:51:47.077+09:00／P03-6 Hayashi 2020介入遅延シナリオ
+- [原著本文監査](../data/audits/CHATGPT_P03_6_HAYASHI2020_SCENARIO_SCOPE_20261215.json)：介入遅延1/3/7日、最大入院2088/2650/4272、緊急事態85/90/101日。Figure 2図注とMethods・補足の入院仮定差に注意。47都道府県補足原本未確認、PDF保存・SHA未達。JPSRE既存Sugishita原本検索offset32で32件追加、該当0、次64、未完遂。再取得なし。P03-6 S-HOLD、開始時104/109 PASS、今回昇格0。次は補足原本の取得可能性と図別定義確認。
