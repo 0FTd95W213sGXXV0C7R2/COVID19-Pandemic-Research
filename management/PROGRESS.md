@@ -2626,3 +2626,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T10:26:51.726+09:00／H02-3 原著PDF取得制約
 - [監査](../data/audits/CHATGPT_H02_3_FRONTIERS_HOST_GATE_20261215.json)：JPSRE v20出版社PDFはOFFICIAL_HOST_NOT_APPROVED、通信なし・保存0B。Codexの正規原本取得経路へ引き継ぐ。S-HOLD維持、新規PASS・分析0。
+
+
+### 2026-12-15T10:28:18.016+09:00／PASS優先・P03-9原著2報の終了後持続期間直接監査
+- 正式109件S-HOLD17を直接列挙し、既存原本のないH01-3のowner storage egress障害反復を停止。保存済み一次原著2 HTML `data/raw/research/issue20-scope/P03-9-pmc7429510.html`（git SHA `6d8d72def940c3fcd3d97869916082ce91276102`、[DOI 10.1016/j.idm.2020.08.004](https://doi.org/10.1016/j.idm.2020.08.004)）と`P03-9-pmc8101538.html`（git SHA `779e14136e1b850e567a354dfe897d0949486b34`、[DOI 10.1098/rsos.202169](https://doi.org/10.1098/rsos.202169)）の出版社書誌／本文結果を再利用して、**「効果持続期間」研究項目に直接対応する日数や減衰時間定数の公表値がない**ことを確認。前者は2020-05-25解除後の2020-06-30時点の`Re=1.17(95%CI 1.08–1.26)`であり、政策効果が36日持続したという意味ではない。モデル内部検算`R0=2.6`×`k2=0.45`=`1.17`。後者は東京/大阪における**高リスク伝播を50%抑制する仮定**の予測`R=0.98/0.87`であり実測された政策解除後持続期間ではない。
+- [原著2報・数値座標/直接性の監査](../data/audits/CHATGPT_P03_9_EXISTING_TWO_PRIMARY_PAPERS_POST_RELEASE_EFFECT_DURATION_QUANTITY_GATE_20261215.json)をJST 2026-12-15T10:27:59.780+09:00 commit `cdd8992c26394e0bad40098e2ff93b3711ef8eef` で保存、GitHub**全文読み戻し一致**。JPSRE v20稼働識別子は`dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ`、新規取得0。研究の要求アウトカムに該当しない既存R値・予測条件を無理にS-PASSにしない。原稿/統計的再分析0。
+- **P03-9 S-HOLD／C-PARTIAL_ACQUISITION／I-NOT_ASSESSED／A-NOT_AUTHORIZED**、正式109件S-PASS92/S-HOLD17のまま。次の高価値タスクは「政策解除日と推定された効果消失までの明示的フォローアップ、同一アウトカム、区間、地域」の一次原著を正規原本＋元データ座標＋独立原値監査で取得すること。どの一次論文でも推定した再生産数は解除政策の持続日数そのものではない。P03-9候補2報の再読込は新根拠なければ繰り返さない。
