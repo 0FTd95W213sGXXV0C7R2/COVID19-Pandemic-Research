@@ -44,3 +44,6 @@
 
 ## 救急搬送困難（候補74・142）の修正候補
 2026-12-16T01:30:49.195+09:00（JST）。[固定CSV](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/b7369b52dd6e87cb82216c8630f122b9cdf29644/data/analysis_ready/DOT_A01_1_FDMA_POLICY_WEEKLY_CORRECTED_20261216.csv)は秋田市の3月7日週の原表空欄・3月14日週の1件を修正済み。[照合証拠](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/864e4fac46fa89305b4d9cf43e34a636f0841276/data/audits/DOT-AUD-20261216-218_FDMA_CORRECTED_PANEL_READBACK.json)。既存要約は両週を除外した旧入力版で、修正候補と混用しない。自動実行には未接続、HOLD維持。
+
+### 訂正入力の適用
+DOT219：修正後CSVとQA、週フラグの検証処理を同じコミットで適用。入力CSV SHA-256 `43ae0adbfa897db7dfc38952d0e14d3fdb5d3f032af1b9811d316fbf2d8cd064`。3月7日週は原表空欄のため除外、3月14日週は照合済み。既存のFDMA要約は旧入力から保存されたため、修正後の集計とは区別する。CI再実行なし。HOLD維持。

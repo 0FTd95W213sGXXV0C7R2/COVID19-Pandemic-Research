@@ -1,8 +1,8 @@
 {
-  "recorded_jst": "2026-12-16T00:57:45.448+09:00",
+  "recorded_jst": "2026-12-16T02:00:28.498+09:00",
   "classification": "DESCRIPTIVE_PANEL_HOLD",
   "formal_adoption": "HOLD",
-  "note": "Fire-department sample, not complete prefecture incidence. Weekly policy exposure measures day overlap, not causal effects.",
+  "note": "Fire-department sample, not complete prefecture incidence. Weekly policy exposure measures day overlap, not causal effects. DOT217–218 corrected the derived DA10 and DB10 alignment; scope and adoption remain HOLD.",
   "source": {
     "path": "data/raw/fdma/emergency_transport/coronavirus_data.xlsx",
     "blob": "6082563b37d2cde972b5e1f5a1f9094d476157a7",
@@ -19,47 +19,38 @@
     "weeks": 104,
     "numerical_total_cases": 5407,
     "numerical_component_case_pairs": 2704,
-    "source_mismatch_weeks": [
+    "source_mismatch_weeks": [],
+    "component_mismatches": [],
+    "missing_total_cells": [
+      {
+        "week": "2022-03-07",
+        "prefecture": "秋田県",
+        "fire_department": "秋田市消防本部",
+        "row": 10,
+        "col": "DA"
+      }
+    ],
+    "source_header_date_errors": [],
+    "source_incomplete_weeks": [
       {
         "week": "2022-03-07",
         "source_column": "DA",
-        "source_sum": 4210,
+        "source_sum": 4209,
         "published_sum": 4209,
-        "missing_cells": 0,
-        "component_mismatch_cells": 1,
+        "missing_cells": 1,
         "reconciles": false
-      },
+      }
+    ],
+    "corrected_complete_weeks": [
       {
         "week": "2022-03-14",
         "source_column": "DB",
-        "source_sum": 3763,
+        "source_sum": 3764,
         "published_sum": 3764,
-        "missing_cells": 1,
-        "component_mismatch_cells": 0,
-        "reconciles": false
+        "missing_cells": 0,
+        "reconciles": true
       }
-    ],
-    "component_mismatches": [
-      {
-        "week": "2022-03-07",
-        "prefecture": "秋田県",
-        "fire_department": "秋田市消防本部",
-        "row": 10,
-        "total": 1,
-        "covid": 0,
-        "noncovid": 0
-      }
-    ],
-    "missing_total_cells": [
-      {
-        "week": "2022-03-14",
-        "prefecture": "秋田県",
-        "fire_department": "秋田市消防本部",
-        "row": 10,
-        "col": "DB"
-      }
-    ],
-    "source_header_date_errors": []
+    ]
   },
   "policies": {
     "P01-6": {
@@ -106,7 +97,7 @@
       "emergency": 696,
       "priority": 619
     },
-    "exposure_method": "Daily union across intervals per prefecture; boundary-day lower excludes release_decision_boundary end date, upper includes it. Inclusive end dates counted in both.",
+    "exposure_method": "Daily union across intervals per prefecture; boundary-day lower excludes release_decision_boundary end date, upper includes it. Inclusive end dates counted in both. Prefecture designation does not establish local fire-department exposure.",
     "case_missing": "Blank is missing, not zero",
     "component_missing": "Blank before 2021-03-29 means subset was not published",
     "source_original_national_totals": "Not substituted for sum of 52 headquarters; discrepancies retained and flagged",

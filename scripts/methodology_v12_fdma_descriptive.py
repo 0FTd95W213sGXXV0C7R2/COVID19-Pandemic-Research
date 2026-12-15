@@ -21,7 +21,7 @@ def run():
     qa=json.loads(QA.read_text(encoding="utf-8"))
     required={"week_start","week_end","prefecture","fire_department","source_row",
               "emergency_days_lower","emergency_days_upper","priority_days_lower",
-              "priority_days_upper","transport_difficulty_total","adoption"}
+              "priority_days_upper","transport_difficulty_total","weekly_original_total_reconciles","adoption"}
     if not required.issubset(source.columns):
         raise ValueError("FDMA source schema changed")
     if not qa.get("join",{}).get("candidate_pairs"):
@@ -60,13 +60,26 @@ def run():
         raise ValueError("Unrecognized or negative outcome")
     if source.total.notna().sum()!=int(qa["source"]["numerical_total_cases"]):
         raise ValueError("Nonmissing totals disagree with QA")
-    bad_weeks={item["week"] for item in qa["source"]["source_mismatch_weeks"]}
-    # Only the two documented source-vs-published discrepancies are excluded from main summaries.
-    bad_count=int(source.week_start.isin(bad_weeks).sum())
-    if not bad_weeks or not bad_count:
-        raise ValueError("QA discrepancy list unavailable")
-    if any(source.loc[source.week_start==w].empty for w in bad_weeks):
-        raise ValueError("QA discrepancy week absent from input")
+    discrepancies=qa["source"]["source_mismatch_weeks"]
+    incomplete=qa["source"].get("source_incomplete_weeks",[])
+    corrected=qa["source"].get("corrected_complete_weeks",[])
+    mismatch_weeks={r["week"] for r in discrepancies}
+    incomplete_weeks={r["week"] for r in incomplete}
+    if mismatch_weeks & incomplete_weeks:
+        raise ValueError("Conflicting weekly QA classifications")
+    bad_weeks=mismatch_weeks | incomplete_weeks
+    if not bad_weeks:
+        raise ValueError("QA exclusion list unavailable")
+    for item,flag in ([(r,"SOURCE_MISMATCH") for r in discrepancies]
+                     +[(r,"SOURCE_INCOMPLETE") for r in incomplete]
+                     +[(r,"PASS") for r in corrected]):
+        z=source.loc[source.week_start==item["week"]]
+        if (len(z)!=int(qa["source"]["fire_departments"])
+            or not z.weekly_original_total_reconciles.eq(flag).all()
+            or int(z.total.isna().sum())!=item["missing_cells"]
+            or z.total.sum()!=item["source_sum"]):
+            raise ValueError("Weekly source QA does not match the panel: "+item["week"])
+    bad_count=int(source.week_start.isin(mismatch_weeks).sum())
     outcomes=source.copy()
     outcomes["source_discrepancy_week"]=outcomes.week_start.isin(bad_weeks)
     outcomes["eligible"]=~outcomes.source_discrepancy_week & outcomes.total.notna()
@@ -119,7 +132,8 @@ def run():
             first_week=subset.week_start.min(),last_week=subset.week_start.max(),
             source_headquarters=source.fire_department.nunique(),source_weeks=source.week_start.nunique(),
             candidate_rows=len(subset),candidate_clean_rows=len(clean),
-            source_discrepancy_rows=int(subset.source_discrepancy_week.sum()),
+            source_discrepancy_rows=int(subset.week_start.isin(mismatch_weeks).sum()),
+            source_incomplete_rows=int(subset.week_start.isin(incomplete_weeks).sum()),
             outcome_missing_rows=int(subset.total.isna().sum()),
             unknown_boundary_exposure_rows=int(((subset[lo]==0)&(subset[hi]>0)).sum()),
             definite_policy_rows=int((clean[lo]>0).sum()),
@@ -138,7 +152,9 @@ def run():
         observed_rows=len(source),observed_weeks=len(weeks),
         fire_departments=source.fire_department.nunique(),prefectures=source.prefecture.nunique(),
         missing_total_cases=int(source.total.isna().sum()),
-        published_sum_discrepancy_weeks=sorted(bad_weeks),
+        published_sum_discrepancy_weeks=sorted(mismatch_weeks),
+        incomplete_source_weeks=sorted(incomplete_weeks),
+        excluded_rows_in_incomplete_weeks=int(source.week_start.isin(incomplete_weeks).sum()),
         excluded_rows_in_discrepancy_weeks=bad_count,
         candidate_ids=[x["candidate_id"] for x in diagnostics],
         policy_group_summary_rows=len(group_rows),weekly_summary_rows=len(week_rows),
@@ -148,8 +164,8 @@ def run():
         methodological_notes=[
             "52消防本部の標本であり、都道府県全体・全国の搬送困難発生率ではない。",
             "曝露日数は週内の政策日数、上下限は境界日の解釈差を示す。",
-            "QAで公表値と不一致の2022-03-07、2022-03-14の週は分析要約から除外。",
-            "公表・原表の不一致は修正せず、原本照合とQA解消まで保留。",
+            "公表値との不一致週および原表に空欄がある不完全週を区別し、どちらも集計比較から除外。",
+            "都道府県指定を各消防本部の直接的な曝露や自治体単位の要請とみなさない。",
             "出動件数などの分母未取得につき回帰・仮説検定・因果評価を実施しない。",
             "政策対象週と非対象週の記述比較は交絡・時間変化を調整しない。"
         ])
