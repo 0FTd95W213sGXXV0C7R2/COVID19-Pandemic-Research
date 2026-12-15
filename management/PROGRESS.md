@@ -2715,3 +2715,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 既存独立原著座標監査を再利用：Table2の17座標、Table7の34座標、計51/51一致。両表に掲載された2020年3月～2021年3月対2018年3月～2019年3月の単施設・治療済み病理確定肺がん患者の診断前／受診前／治療前区間に限定。全国一般化・政策因果・非受診者の遅延は対象外。
 - [正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) をcommit `e245f369bb3ca547bfe9cdeafc23e65fbbe235d2` で更新・全文読み戻し一致。並行担当がB01-11を先に昇格していたため、**98 PASS/11 HOLD→99 PASS/10 HOLD**、今回新規S-PASS A03-14 1件。C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。旧七条件PASS20/HOLD89、109項目・正式採用・新規分析不変。
 - JPSRE v20状態2026-12-15T11:00:02.200+09:00でPDF parser=DISABLED、その他原本取得=AVAILABLE。既存原本を再取得せずGitHub本体から原文検証。次は残る10 S-HOLDから既存原本の直接監査で閉じる項目を優先し、共有QA台帳の同時更新競合を回避する。
+
+
+### 2026-12-15T11:05:00+09:00／P03-4 MOTIVATE重症化抑制・限定S-PASS昇格
+- [正式監査](../data/audits/CHATGPT_P03_4_MOTIVATE2023_BOUNDED_SOURCE_SHA256_S_PASS_20261215.json) commit `508051c990987692981b3f4118dedd9f6148b864`、GitHub保存・読戻し一致。出版社原著PDF保存済み `data/raw/research/codex-batch-followup-20261215/P03-4_MOTIVATE_LSHTM.pdf` 706,729バイト、独立JS SHA256 `485b12091b76df9ae0c64603c91a20e9b3b3cdb525f8e85afc8e107913c950d3` が取得時ハッシュと一致、標準テスト2/2 PASS。原本再取得0件。
+- 原著Table9A/Bの重症化（酸素投与が必要な入院症例が気管挿管または死亡へ進展）固定座標、デルタ優勢期2回接種と初期オミクロン3回接種など既存原著照合20/20一致。デルタ2回接種VE90.5% (95%CI65.4–97.4)、オミクロン3回接種VE65.5% (95%CI−73.3–93.1)。表6Bの死亡単独アウトカムとは混用しない。
+- [正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) commit `878f483570c35a46ac839021ca9155ae9a34a04f`、全量読戻し一致、S-PASS99→100／S-HOLD10→9。P03-4限定S-PASS、C=PARTIAL_ACQUISITION／I=NOT_ASSESSED／A=NOT_AUTHORIZED。旧7条件PASS20/HOLD89、研究全範囲未認定・分析未許可は維持。
+- JPSRE v20稼働確認2026-12-15T11:03:33.770+09:00、原本取得AVAILABLE、PDF parser DISABLED。既存GitHub原本を用い、PDFの重複取得・制限回避はしない。
