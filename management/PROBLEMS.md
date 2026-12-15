@@ -1416,3 +1416,6 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 ### 2026-12-15T12:31:33.290+09:00／JPSRE #66：稼働表示は原本転送の復旧を意味しない
 - [本番の読み取り確認＋固定ソース照合](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/4add3737e87e45b3d1fcd449308f276d06947cbe/data/audits/DOT-JPSRE-66_CAPABILITY_STATUS_NOT_LIVE_READBACK_20261215.json)：転送・保存は `AVAILABLE/FRESH` だが、最終成功は09:21～09:52 JST。11:22以降の既報 `ARCHIVE_EGRESS_DENIED` より前。呼び出しは過去24時間の記録を読み、原本は読まない。統計ページ経路はこの成功記録を更新せず、チャンクの成功記録も転送準備完了後だけ。
 - `AVAILABLE` や最大チャンクサイズを、現在の転送許可や無料枠残量の証拠としない。状態表示を理由に再試行せず、認可済み保守経路で新しい転送許可の証拠が出た場合のみ既存オブジェクトで再開。研究HOLD、配備・権限は変更なし。
+
+### 2026-12-15T13:02:23.038+09:00／D04・P03-6：補足表の大阪府行ラベル（P1・TESTING）
+- [固定監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/d102d5438683bc20f64189ffd6f191d8d02b83b2/data/audits/DOT-AUD-20261215-194_P03_6_HAYASHI_PRIMARY_SUPPLEMENT.json)。Total!A31の原文 `OsakaA31:G31` は同じ行の年齢別表 `Osaka` と不一致。両行の54数値は一致、原本改変なし。将来の地域結合では別表のラベルを根拠に明示的マッピングし、取り違え・行脱落を検査する。正式訂正または検証済み変換の提示で再開。採否変更なし。
