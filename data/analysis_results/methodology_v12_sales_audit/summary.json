@@ -1,0 +1,78 @@
+{
+  "recorded_at_jst": "2026-12-16T01:09:50.409035+09:00",
+  "candidate_ids": [
+    "49",
+    "253",
+    "430"
+  ],
+  "joined_rows": 107,
+  "model_rows": 8,
+  "audit": [
+    {
+      "candidate_id": "49",
+      "x_id": "P01-2",
+      "y_id": "C04-9",
+      "new_n": 36,
+      "prior_n": 36,
+      "common_n": 36,
+      "missing_prior_n": 0,
+      "x_matched_n": 36,
+      "y_matched_n": 36,
+      "x_mismatch_n": 0,
+      "y_mismatch_n": 0,
+      "period_min": "2020-01",
+      "period_max": "2022-12",
+      "status": "EXPLORATORY_HOLD",
+      "definition_review": "MATCHED_ON_OVERLAP"
+    },
+    {
+      "candidate_id": "253",
+      "x_id": "P01-12",
+      "y_id": "C04-9",
+      "new_n": 36,
+      "prior_n": 36,
+      "common_n": 36,
+      "missing_prior_n": 0,
+      "x_matched_n": 36,
+      "y_matched_n": 36,
+      "x_mismatch_n": 0,
+      "y_mismatch_n": 0,
+      "period_min": "2020-01",
+      "period_max": "2022-12",
+      "status": "EXPLORATORY_HOLD",
+      "definition_review": "MATCHED_ON_OVERLAP"
+    },
+    {
+      "candidate_id": "430",
+      "x_id": "E00-1",
+      "y_id": "C04-9",
+      "new_n": 35,
+      "prior_n": 31,
+      "common_n": 31,
+      "missing_prior_n": 4,
+      "x_matched_n": 31,
+      "y_matched_n": 31,
+      "x_mismatch_n": 0,
+      "y_mismatch_n": 0,
+      "period_min": "2020-02",
+      "period_max": "2022-12",
+      "status": "EXPLORATORY_HOLD",
+      "definition_review": "MATCHED_ON_OVERLAP"
+    }
+  ],
+  "input_sha256": {
+    "data/analysis_confirmed/national_month_sales_pair_join_20261216.csv": "b7f500f39fdffc6de7b9dd9426ae276aa509256355bd78d55a05f0b66e534afb",
+    "data/analysis_confirmed/national_month_sales_pair_join_20261216_qa.json": "5515f907dc50167c5347861eed37222f406bcecbdb49f52388bc20e089781206",
+    "data/analysis_confirmed/observations.csv": "dc4f1dfd7a9c7969e1991e735d1f482dcbad0a3067e2187c16328bf23bf89b70"
+  },
+  "quality": "EXPLORATORY_HOLD",
+  "formal_adoption": "NONE",
+  "warnings": [
+    "Sales are nominal, not inflation-adjusted or per-store normalized.",
+    "Candidate 430 includes months after 2022-09-26 in the full window; use pre-break as primary sensitivity.",
+    "Post-hoc BH-FDR families are exploratory and are not preregistered.",
+    "Trend and month adjustment does not address policy endogeneity, confounding, or source definition changes.",
+    "If source and prior joined values disagree, do not silently replace either source.",
+    "No causal interpretation or formal paper figure authorization."
+  ]
+}
