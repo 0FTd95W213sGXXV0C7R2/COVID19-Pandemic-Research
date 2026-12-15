@@ -3959,3 +3959,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 09:58:38 JST — P03-6 official endpoint reuse
 [Audit](../data/audits/P03-6_OFFICIAL_ENDPOINT_REUSE_20261215.json): reuse A01-1 fixed 52-HQ 44,308 cells and A04-3 43 G-MIS snapshots 348,642 matched cells. No duplicate acquisition. G-MIS missing Ibaraki final five dates, 3165 unreported rows, 50 blank facility IDs; no all-prefecture daily inference. P03-6 policy causal effect remains S-HOLD; no new PASS or analysis authorization.
+
+
+### 2026-12-15 09:59:45 JST — A03-14 direct diagnostic interval
+[Audit](../data/audits/A03-14_TERASHIMA_DIRECT_INTERVAL_20261215.json): existing DOI Terashima et al table 2 directly measures first hospital visit to pathology, 21.5±31.1 vs 17.9±14.5 days, p=.91, n82/75. Pre-visit separate. Single center, exclusions, no causal inference. Original binary and independent table comparison pending. S-HOLD.
