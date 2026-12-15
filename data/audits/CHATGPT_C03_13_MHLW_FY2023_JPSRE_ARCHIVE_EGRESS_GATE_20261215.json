@@ -1,0 +1,85 @@
+{
+  "item": "C03-13",
+  "audit_id": "CHATGPT_C03_13_MHLW_FY2023_JPSRE_ARCHIVE_EGRESS_GATE_20261215",
+  "recorded_at_jst": "2026-12-15T11:53:48.687+09:00",
+  "actor": "research_chat",
+  "source": "https://www.mhlw.go.jp/content/001465170.pdf",
+  "source_scope": "FY2023 national support consultation/plan count report; NOT the eligible unserved numerator or eligible denominator",
+  "baseline": {
+    "total_items": 109,
+    "source_PASS": 104,
+    "source_HOLD": 5,
+    "legacy_PASS": 20,
+    "legacy_HOLD": 89
+  },
+  "jpsre": {
+    "deployment_id": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+    "service_checked_jst": "2026-12-15T11:51:36.068+09:00",
+    "first_attempt": {
+      "started_jst": "2026-12-15T11:52:28.171+09:00",
+      "received_jst": "2026-12-15T11:52:35.050+09:00",
+      "http_status": 200,
+      "received_bytes": 54165,
+      "expected_bytes": 54165,
+      "original_sha256_candidate": "7acad2025d42a190a6d0e7661885332161c7127c5a25ac583bf2d705b45b8ecc",
+      "provenance_sha256_candidate": "d2c556ffa4d9358073b22aaf2d4390e15b8337a3865ee1af0dfc5ebe11f2f572",
+      "recovery_id": "dd2001326c3c6cafacf91bde43757ba9ecf2e6ac2834b3402d65ef7def08a5aa",
+      "error_code": "ARCHIVE_EGRESS_DENIED",
+      "failed_stage": "ORIGINAL_STORAGE",
+      "original_saved": null,
+      "last_successful_stage": "RECOVERY_PREPARED",
+      "reservation": {
+        "state": "DENIED",
+        "http_status": 200,
+        "operation": "EGRESS_RESERVATION"
+      }
+    },
+    "repair_attempt": {
+      "checked_jst": "2026-12-15T11:53:48.687+09:00",
+      "revision": 2,
+      "network_attempted": false,
+      "original_saved": null,
+      "error_code": "ARCHIVE_EGRESS_DENIED",
+      "last_successful_stage": "RECOVERY_PREPARED"
+    },
+    "note": "HTTP200 received candidate bytes but no durable original, no SHA after readback. Error indicates denial on storage boundary; root cause not established."
+  },
+  "source_searches": [
+    {
+      "term": "生活困窮者自立支援制度 支援状況",
+      "e_stat_api_rows": 0,
+      "official_file_catalog_rows": 0,
+      "scope": "e-Stat only; ministry sources not searched by tool",
+      "retrieved_jst": "2026-12-15T11:52:03.829+09:00"
+    },
+    {
+      "term": "病床機能報告 病棟 職員数 稼働",
+      "e_stat_api_rows": 0,
+      "official_file_catalog_rows": 0,
+      "retrieved_jst": "2026-12-15T11:52:14.127+09:00"
+    },
+    {
+      "term": "所得階級 医療機関 受診",
+      "e_stat_api_rows": 0,
+      "official_file_catalog_rows": 0,
+      "retrieved_jst": "2026-12-15T11:51:53.941+09:00"
+    }
+  ],
+  "prior_evidence": "data/audits/DOT-AUD-20261211-09_C03_13_RESULT.json",
+  "qa_decision": {
+    "source": "HOLD",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED",
+    "promotion": false,
+    "reason": "Original archive and readback unverified; published consultation/plan counts are not unserved eligible persons."
+  },
+  "next_steps": [
+    "Restore owner-authorized archive reservation using existing recoveryId without fresh download or relaxing controls.",
+    "Verify original and provenance SHA from persisted bytes, then verify published cells and version.",
+    "Find an original directly reporting eligible nonrecipients and eligible denominator; do not subtract consultations and plans.",
+    "Do not change formal 109-item status without full source criteria and appropriate source scope."
+  ],
+  "codex_used": false,
+  "new_statistical_analysis": false
+}
