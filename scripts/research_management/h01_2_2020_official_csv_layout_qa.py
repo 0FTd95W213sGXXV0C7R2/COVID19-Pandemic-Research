@@ -48,7 +48,7 @@ def main():
     header_actual=[norm(v) for v in rows[4][1:14]] if len(rows)>4 else []
     source_title_pass=(rows[0][0]=="令和２年" and
       "保管統計表" in rows[1][0] and "第８表" in rows[1][0] and
-      "感染症分類" in rows[3][0] and header_actual==header_expected)
+      "感染症分類" in rows[1][0] and "ICD分類名" in rows[3][0] and header_actual==header_expected)
     section=rows[headings[0]+1:] if len(headings)==1 else []
     codes={};duplicate=[];pref=[]
     for index,r in enumerate(section,headings[0]+2):
