@@ -1,0 +1,116 @@
+{
+  "recorded_at_jst": "2026-12-15T19:02:04.883+09:00",
+  "source_blobs": [
+    {
+      "path": "data/analysis_items/P01_X01_19_CPI_month_join_candidate_20261215.csv",
+      "sha": "79d1cc4259d8cce587563044c932b6ca5b68de77"
+    },
+    {
+      "path": "data/analysis_items/E00_1_X_population_annual_join_candidate_20261215.csv",
+      "sha": "7f25f15c58b8e5e00275fccd2042ec18d836f682"
+    },
+    {
+      "path": "data/analysis_items/E_deaths_X_population_annual_join_candidate_20261215.csv",
+      "sha": "8cb3b428621688362c8a9f6c60f49bb7c574a5cb"
+    },
+    {
+      "path": "data/analysis_items/P_X01_20_unemployment_annual_join_candidate_20261215.csv",
+      "sha": "7bbbd8fd8ebe8aa7f520ed9a84eb7dfb6fe1e78a"
+    },
+    {
+      "path": "data/analysis_items/P_X_income_gdp_derived_panel_2019_2021_20261215.csv",
+      "sha": "4b9c87ebab0e05340d91cbf324a1f4a292237d00"
+    },
+    {
+      "path": "data/analysis_items/X01_16_weather_prefecture_year_candidate_20261215.csv",
+      "sha": "8357dc5125ad43e445abde42deb595812d0c532b"
+    }
+  ],
+  "panels": [
+    {
+      "name": "national_monthly",
+      "path": "data/analysis_items/INTEGRATED_NATIONAL_MONTHLY_2020_2022_20261215.csv",
+      "rows": 36,
+      "grain": "month × national",
+      "variables": [
+        "Stringency Index",
+        "school closure days by level",
+        "stay-home policy days by level",
+        "five CPI series"
+      ],
+      "key": [
+        "month",
+        "region_code"
+      ],
+      "status": "HOLD"
+    },
+    {
+      "name": "national_annual",
+      "path": "data/analysis_items/INTEGRATED_NATIONAL_ANNUAL_2020_2023_20261215.csv",
+      "rows": 4,
+      "grain": "calendar year × national",
+      "variables": [
+        "reported cases",
+        "reported death increments",
+        "population",
+        "unemployment by sex"
+      ],
+      "key": [
+        "year",
+        "region_code"
+      ],
+      "status": "HOLD",
+      "caveat": "2020 and 2023 incomplete case/death reporting windows; rate fields retained only when full-year flag exists."
+    },
+    {
+      "name": "prefecture_fiscal_economic",
+      "path": "data/analysis_items/P_X_income_gdp_derived_panel_2019_2021_20261215.csv",
+      "rows": 141,
+      "grain": "fiscal year × prefecture",
+      "status": "HOLD"
+    },
+    {
+      "name": "prefecture_calendar_weather",
+      "path": "data/analysis_items/X01_16_weather_prefecture_year_candidate_20261215.csv",
+      "rows": 141,
+      "grain": "calendar year × prefecture",
+      "status": "HOLD"
+    }
+  ],
+  "nonjoins": [
+    {
+      "left": "prefecture_fiscal_economic",
+      "right": "prefecture_calendar_weather",
+      "reason": "fiscal-year versus calendar-year mismatch; no implicit one-to-one join"
+    },
+    {
+      "left": "national_monthly",
+      "right": "national_annual",
+      "reason": "month/year grain; aggregate only under explicitly defined rules"
+    }
+  ],
+  "readback": [
+    {
+      "path": "data/analysis_items/INTEGRATED_NATIONAL_MONTHLY_2020_2022_20261215.csv",
+      "commit": "5196ae8da7d2f21a6ad19983c0b304e39badccbb",
+      "readback": true,
+      "rows": 36,
+      "sha": "8b7db9861f49b33ddba59ae6f6dfacf0b0f2c627"
+    },
+    {
+      "path": "data/analysis_items/INTEGRATED_NATIONAL_ANNUAL_2020_2023_20261215.csv",
+      "commit": "b8fb429316d61d4b891ef37d9e6008e546df3e9d",
+      "readback": true,
+      "rows": 4,
+      "sha": "9d16a840aadfbfd82c55ac7919d574c6e5609de5"
+    }
+  ],
+  "limitations": [
+    "No causal inference or formal analysis authorization",
+    "Calendar and fiscal time dimensions remain separate",
+    "Partial reporting years must not be compared as full-year totals",
+    "Five CPI series per month are variables, not independent observations",
+    "Regional weather data are annual representative-station measures, not population-weighted exposure"
+  ],
+  "official_conventions": "e-Stat time and region code distinctions preserved; do not conflate CY and FY."
+}
