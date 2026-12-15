@@ -1,0 +1,3059 @@
+{
+  "recorded_at_jst": "2026-12-15T15:00:00.296+09:00",
+  "status": "DRAFT_SIMPLE_ASSOCIATION_PROTOCOL_NO_EXECUTION",
+  "sources": [
+    {
+      "path": "management/ASSOCIATION_OUTCOME_SELECTION_20261215.json",
+      "blob": "70c43160c78f089c261a10f9d414455e4d3acdf1"
+    },
+    {
+      "path": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+      "blob": "b2abb2becf6d92edecdaddad8675e1273f4a630a"
+    },
+    {
+      "path": "data/metadata/POLICY_BENEFIT_HARM_109_MATRIX_20261215.json",
+      "blob": "58da2f4f91e9f1805dafa505ea671355bdc33e12"
+    }
+  ],
+  "rules": [
+    "記述統計、前後差、散布図、Pearson/Spearmanを優先。必要な場合だけ単回帰・少数の事前指定交絡を用いた重回帰。",
+    "時系列の相関は独立観測を仮定した通常p値を無条件に使わない。週/月差分、季節比較、自己相関確認。推論が難しい場合は記述に留める。",
+    "年次少数点を月次へ補間しない。相関の符号で選別しない。複数検定は探索的と明記し、推論する場合はBH補正を検討。",
+    "原本の取得完遂・指定用途I-QA・分析QAを維持。因果効果を独自に断定しない。",
+    "政策前2017～2019年、流行期2020～2023年5月7日、回復期以降は元粒度に従う。年度境界を混同しない。"
+  ],
+  "counts": {
+    "CORRELATION_CANDIDATE": 9,
+    "PUBLISHED_REVIEW": 9,
+    "DESCRIPTIVE": 37,
+    "SCOPE_HOLD": 21,
+    "EXPOSURE": 3,
+    "DOCUMENT": 2
+  },
+  "rows": [
+    {
+      "policy": "COMPOSITE",
+      "item": "E00-1",
+      "title": "新規陽性者数",
+      "method_class": "CORRELATION_CANDIDATE",
+      "grain": "全国週次",
+      "candidate_period": "2020-01-16～2022-12-31内の完全週",
+      "x": "週平均指数",
+      "y": "週合計報告数",
+      "restriction": "同週・1～3週後を事前固定候補。週差分も比較。",
+      "confounders": "感染波、検査変更、変異株、接種、季節",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "COMPOSITE",
+      "item": "E00-7",
+      "title": "重症者数",
+      "method_class": "CORRELATION_CANDIDATE",
+      "grain": "全国週次",
+      "candidate_period": "2020-05-09～2022-12-31内の完全週",
+      "x": "週平均指数",
+      "y": "週平均重症者数（在院ストック）",
+      "restriction": "同週・1～3週後。週合計にしない。",
+      "confounders": "感染波、検査変更、変異株、接種、季節",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "COMPOSITE",
+      "item": "E00-8",
+      "title": "死亡者数及び死亡報告増分",
+      "method_class": "CORRELATION_CANDIDATE",
+      "grain": "全国週次",
+      "candidate_period": "2020-05-10～2022-12-31内の完全週",
+      "x": "週平均指数",
+      "y": "週合計死亡報告増分",
+      "restriction": "同週・2～4週後。負の訂正値は原典確認。",
+      "confounders": "感染波、検査変更、変異株、接種、季節",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "COMPOSITE",
+      "item": "H01-1",
+      "title": "全死因死亡者数",
+      "method_class": "CORRELATION_CANDIDATE",
+      "grain": "全国月次",
+      "candidate_period": "2020-01～2022-12",
+      "x": "月平均指数",
+      "y": "月死亡数（前年同月比または同月基準差）",
+      "restriction": "2017～2019年同月平均を基準に候補化。",
+      "confounders": "感染波、検査変更、変異株、接種、季節",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "COMPOSITE",
+      "item": "H01-3",
+      "title": "超過死亡",
+      "method_class": "PUBLISHED_REVIEW",
+      "grain": "全国・研究設定期間別のモデル推定値（6期間）",
+      "candidate_period": "不明",
+      "x": "OxCGRT全国・日次総合指数と個別政策変数",
+      "y": "超過死亡",
+      "restriction": "原著の比較・推定をそのまま整理。独自相関を計算しない。",
+      "confounders": "感染波、検査変更、変異株、接種、季節",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "COMPOSITE",
+      "item": "H01-12",
+      "title": "疾病負担",
+      "method_class": "DESCRIPTIVE",
+      "grain": "日本全国・年次・22年齢コード・男女別及び合計・全疾病/COVID-19・DALY/YLL/YLD総量/人口10万人当たり/上下限/人口",
+      "candidate_period": "2019–2023",
+      "x": "OxCGRT全国・日次総合指数と個別政策変数",
+      "y": "疾病負担",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "感染波、検査変更、変異株、接種、季節",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "COMPOSITE",
+      "item": "H06-1",
+      "title": "インフルエンザ患者報告数",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・暦年・インフルエンザ定点の報告数・定点当たり・定点数",
+      "candidate_period": "2017～2024年8年（対象年次・報告数8、定点当たり8、定点数8）",
+      "x": "OxCGRT全国・日次総合指数と個別政策変数",
+      "y": "インフルエンザ患者報告数",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "感染波、検査変更、変異株、接種、季節",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "COMPOSITE",
+      "item": "H06-2",
+      "title": "RSウイルス感染症",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・暦年・RSウイルス小児科定点報告数（2017～2024年）・定点当たり（2018～2024年）・定点数",
+      "candidate_period": "2017～2024年8年（報告数8、定点数8、定点当たり7。2017年は公式原表で非掲載）",
+      "x": "OxCGRT全国・日次総合指数と個別政策変数",
+      "y": "RSウイルス感染症",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "感染波、検査変更、変異株、接種、季節",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "P02-1",
+      "title": "人流",
+      "method_class": "CORRELATION_CANDIDATE",
+      "grain": "都道府県日次",
+      "candidate_period": "2020年の確認済み共通日",
+      "x": "宣言適用0/1",
+      "y": "人流の元指標",
+      "restriction": "県ごと実施/非実施の平均差。地域をプールしない。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "P02-13",
+      "title": "自発的な行動変容",
+      "method_class": "PUBLISHED_REVIEW",
+      "grain": "47都道府県モデル・東京都寄与割合",
+      "candidate_period": "2020年初期",
+      "x": "宣言の適用開始/解除、地域・適用日・例外・法的効果",
+      "y": "自発的な行動変容",
+      "restriction": "原著の比較・推定をそのまま整理。独自相関を計算しない。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A01-1",
+      "title": "救急搬送困難事案件数",
+      "method_class": "CORRELATION_CANDIDATE",
+      "grain": "地域週次",
+      "candidate_period": "2020-03-30～2021-09-30内の確認済み共通週",
+      "x": "週の適用日割合",
+      "y": "週搬送困難件数",
+      "restriction": "消防本部と県の範囲一致が必要。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A01-3",
+      "title": "救急搬送人員",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・暦年・救急自動車搬送人員（人）／出動件数（件）",
+      "candidate_period": "2017～2024年8年",
+      "x": "宣言の適用開始/解除、地域・適用日・例外・法的効果",
+      "y": "救急搬送人員",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A01-6",
+      "title": "病院収容所要時間",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・暦年・119番通報から現場到着/医師引継ぎまでの平均所要時間（分）",
+      "candidate_period": "2017～2024年8年",
+      "x": "宣言の適用開始/解除、地域・適用日・例外・法的効果",
+      "y": "病院収容所要時間",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A02-1",
+      "title": "外来患者数及び延数",
+      "method_class": "CORRELATION_CANDIDATE",
+      "grain": "全国月次",
+      "candidate_period": "2020-04～2021-09",
+      "x": "人口加重の宣言適用日割合（要構築）",
+      "y": "外来延数の同月基準差",
+      "restriction": "全国宣言0/1への単純変換禁止。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A02-2",
+      "title": "新入院患者数",
+      "method_class": "CORRELATION_CANDIDATE",
+      "grain": "全国月次",
+      "candidate_period": "2020-04～2021-09",
+      "x": "人口加重の宣言適用日割合（要構築）",
+      "y": "新入院数の同月基準差",
+      "restriction": "全国宣言0/1への単純変換禁止。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A02-14",
+      "title": "医療を受けられなかった患者の割合",
+      "method_class": "PUBLISHED_REVIEW",
+      "grain": "日本オンライン調査・在日ベトナム人別標本",
+      "candidate_period": "2023年・別標本調査時期未確認",
+      "x": "宣言の適用開始/解除、地域・適用日・例外・法的効果",
+      "y": "医療を受けられなかった患者の割合",
+      "restriction": "原著の比較・推定をそのまま整理。独自相関を計算しない。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A03-4",
+      "title": "がん検診受診者数及び受診率",
+      "method_class": "DESCRIPTIVE",
+      "grain": "調査年・地域コード・がん種・年齢・性別・受診区分別（コード意味未確定）",
+      "candidate_period": "2019・2022年（国民生活基礎調査）；2021年度（地域保健・健康増進事業報告）",
+      "x": "宣言の適用開始/解除、地域・適用日・例外・法的効果",
+      "y": "がん検診受診者数及び受診率",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A03-6",
+      "title": "がん診断時の進行度",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・継続参加施設別集計・がん種別・病期別",
+      "candidate_period": "2018～2022年（749施設）、2018～2023年（738施設）",
+      "x": "宣言の適用開始/解除、地域・適用日・例外・法的効果",
+      "y": "がん診断時の進行度",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A03-14",
+      "title": "診断遅延",
+      "method_class": "PUBLISHED_REVIEW",
+      "grain": "単一病院・82人対75人",
+      "candidate_period": "2018年3月～2019年3月・2020年3月～2021年3月",
+      "x": "宣言の適用開始/解除、地域・適用日・例外・法的効果",
+      "y": "診断遅延",
+      "restriction": "原著の比較・推定をそのまま整理。独自相関を計算しない。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A04-1",
+      "title": "COVID-19実入院患者数",
+      "method_class": "SCOPE_HOLD",
+      "grain": "医療機関別・都道府県別・公表スナップショット（COVID-19入院候補）",
+      "candidate_period": "2021-12-01～2024-03-06（43公表時点の候補セル）",
+      "x": "宣言の適用開始/解除、地域・適用日・例外・法的効果",
+      "y": "COVID-19実入院患者数",
+      "restriction": "政策とアウトカムの時期・地域・対象又は定義の一致未確認。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "LIMITED_PUBLISHED",
+      "integration_status": "HOLD_FOR_NAMED_USE",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "A04-3",
+      "title": "即応病床数",
+      "method_class": "SCOPE_HOLD",
+      "grain": "医療機関別・都道府県別・公表スナップショット（即応病床候補）",
+      "candidate_period": "2021-12-01～2024-03-06（43公表時点の候補セル）",
+      "x": "宣言の適用開始/解除、地域・適用日・例外・法的効果",
+      "y": "即応病床数",
+      "restriction": "政策とアウトカムの時期・地域・対象又は定義の一致未確認。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "LIMITED_PUBLISHED",
+      "integration_status": "HOLD_FOR_NAMED_USE",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "H02-3",
+      "title": "抑うつ症状の有症率",
+      "method_class": "PUBLISHED_REVIEW",
+      "grain": "秋田県内単一大学・追跡985人",
+      "candidate_period": "2020年5～6月・2021年3～5月",
+      "x": "宣言の適用開始/解除、地域・適用日・例外・法的効果",
+      "y": "抑うつ症状の有症率",
+      "restriction": "原著の比較・推定をそのまま整理。独自相関を計算しない。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "H02-8",
+      "title": "孤独感",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・年次・年齢8階級",
+      "candidate_period": "2021～2025年",
+      "x": "宣言の適用開始/解除、地域・適用日・例外・法的効果",
+      "y": "孤独感",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "H02-11",
+      "title": "自殺死亡数及び死亡率の公的集計",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国年齢・性別死亡数・死亡率、2020年度職業・産業・地域別",
+      "candidate_period": "暦年2017～2024（既存警察庁資料）、e-Stat暦年取得範囲はR225参照、2020年度",
+      "x": "宣言の適用開始/解除、地域・適用日・例外・法的効果",
+      "y": "自殺死亡数及び死亡率の公的集計",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "C02-2",
+      "title": "完全失業率",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・暦年・性別（総数・男性・女性）・完全失業率（％）",
+      "candidate_period": "2017～2024年（取得済み対象範囲8年、年次24値。公式原典の全提供期間とは区別）",
+      "x": "宣言の適用開始/解除、地域・適用日・例外・法的効果",
+      "y": "完全失業率",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "C02-4",
+      "title": "休業者数",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国四半期",
+      "candidate_period": "2020～2021年の四半期",
+      "x": "人口加重適用日割合候補",
+      "y": "理由別休業者数",
+      "restriction": "8四半期程度のため主相関にしない。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "C02-6",
+      "title": "非正規雇用者数",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・年次・男女別",
+      "candidate_period": "2020～2024年",
+      "x": "宣言の適用開始/解除、地域・適用日・例外・法的効果",
+      "y": "非正規雇用者数",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "C05-4",
+      "title": "世帯所得",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・年次・9指標",
+      "candidate_period": "2017～2024所得対象年",
+      "x": "宣言の適用開始/解除、地域・適用日・例外・法的効果",
+      "y": "世帯所得",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "C05-8",
+      "title": "貧困率",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・所得年・世帯類型別",
+      "candidate_period": "1985～2024年（3年間隔、2018年新旧基準）",
+      "x": "宣言の適用開始/解除、地域・適用日・例外・法的効果",
+      "y": "貧困率",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "LIMITED_PUBLISHED",
+      "integration_status": "HOLD_FOR_NAMED_USE",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "EMERGENCY",
+      "item": "C05-9",
+      "title": "所得格差",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・世帯単位及び等価所得世帯員単位・4所得定義",
+      "candidate_period": "2017・2021・2023調査年",
+      "x": "宣言の適用開始/解除、地域・適用日・例外・法的効果",
+      "y": "所得格差",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "流行、地域差、事前傾向、支援",
+      "source_status": "PASS",
+      "coverage_status": "LIMITED_PUBLISHED",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "QUASI",
+      "item": "P02-1",
+      "title": "人流",
+      "method_class": "SCOPE_HOLD",
+      "grain": "日次・都道府県別",
+      "candidate_period": "2020年（全期間未確認）",
+      "x": "指定自治体別の発出/解除と適用範囲",
+      "y": "人流",
+      "restriction": "政策とアウトカムの時期・地域・対象又は定義の一致未確認。",
+      "confounders": "流行、同時政策、産業構成",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "QUASI",
+      "item": "A01-1",
+      "title": "救急搬送困難事案件数",
+      "method_class": "CORRELATION_CANDIDATE",
+      "grain": "地域週次",
+      "candidate_period": "2021-04-05～2022-03-21内の共通週",
+      "x": "指定地域適用日割合",
+      "y": "週搬送困難件数",
+      "restriction": "市町村対象と消防本部管轄を確認。",
+      "confounders": "流行、同時政策、産業構成",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "QUASI",
+      "item": "A04-1",
+      "title": "COVID-19実入院患者数",
+      "method_class": "SCOPE_HOLD",
+      "grain": "医療機関別・都道府県別・公表スナップショット（COVID-19入院候補）",
+      "candidate_period": "2021-12-01～2024-03-06（43公表時点の候補セル）",
+      "x": "指定自治体別の発出/解除と適用範囲",
+      "y": "COVID-19実入院患者数",
+      "restriction": "政策とアウトカムの時期・地域・対象又は定義の一致未確認。",
+      "confounders": "流行、同時政策、産業構成",
+      "source_status": "PASS",
+      "coverage_status": "LIMITED_PUBLISHED",
+      "integration_status": "HOLD_FOR_NAMED_USE",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "QUASI",
+      "item": "C04-4",
+      "title": "業種別倒産件数",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国月次",
+      "candidate_period": "2021-04～2022-03",
+      "x": "対象人口加重適用割合候補",
+      "y": "産業別倒産件数",
+      "restriction": "指定市町村人口が未確定。",
+      "confounders": "流行、同時政策、産業構成",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "C01-1",
+      "title": "全国学力・学習状況調査得点",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・小中学校・国語数学等の平均正答数/率",
+      "candidate_period": "2019・2021年度",
+      "x": "全国指数と学校・設置者別休校日数を別に定義",
+      "y": "全国学力・学習状況調査得点",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "C01-7",
+      "title": "学習損失に関する効果推定値",
+      "method_class": "PUBLISHED_REVIEW",
+      "grain": "SD",
+      "candidate_period": "2018–2021",
+      "x": "全国指数と学校・設置者別休校日数を別に定義",
+      "y": "学習損失に関する効果推定値",
+      "restriction": "原著の比較・推定をそのまま整理。独自相関を計算しない。",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "C01-9",
+      "title": "休校日数",
+      "method_class": "EXPOSURE",
+      "grain": "学校設置者別",
+      "candidate_period": "2020・2022年の原本期間",
+      "x": "休校日数",
+      "y": "なし",
+      "restriction": "説明変数の定義。自己相関を計算しない。",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "C01-12",
+      "title": "不登校児童生徒数",
+      "method_class": "DESCRIPTIVE",
+      "grain": "2017・2018年度：全国・47都道府県・小中合計；2024年度：全国・小中別；高校全国・年度・人数/千人当たり/新規/継続",
+      "candidate_period": "高校2017～2024年度；小中2017・2018・2024年度（不登校）",
+      "x": "全国指数と学校・設置者別休校日数を別に定義",
+      "y": "不登校児童生徒数",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "C01-16",
+      "title": "家庭環境及び所得別学力格差",
+      "method_class": "DESCRIPTIVE",
+      "grain": "2013・2017・2021年、中学校・国語/数学・SES4階層",
+      "candidate_period": "2013・2017・2021年度",
+      "x": "全国指数と学校・設置者別休校日数を別に定義",
+      "y": "家庭環境及び所得別学力格差",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "H03-1",
+      "title": "小学生の裸眼視力",
+      "method_class": "DESCRIPTIVE",
+      "grain": "年度別・小学校・性別・視力区分別、原表数値単位はpercentage_points",
+      "candidate_period": "2017～2024年度（小学生312公表候補セル、共通4校種1,248セル）",
+      "x": "全国指数と学校・設置者別休校日数を別に定義",
+      "y": "小学生の裸眼視力",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source_status": "PASS",
+      "coverage_status": "HOLD_UNVERIFIED",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "H03-7",
+      "title": "身体活動量",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・小学5年／中学2年・男女別・週総運動時間4区分；成人歩数別系列",
+      "candidate_period": "児童生徒2017～2024年度（2020中止）；成人歩数既存期間維持",
+      "x": "全国指数と学校・設置者別休校日数を別に定義",
+      "y": "身体活動量",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "H03-16",
+      "title": "社会性及び発達への影響",
+      "method_class": "PUBLISHED_REVIEW",
+      "grain": "神戸市・18か月健診・出生群",
+      "candidate_period": "2014～2020年出生",
+      "x": "全国指数と学校・設置者別休校日数を別に定義",
+      "y": "社会性及び発達への影響",
+      "restriction": "原著の比較・推定をそのまま整理。独自相関を計算しない。",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "H06-1",
+      "title": "インフルエンザ患者報告数",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・暦年・インフルエンザ定点の報告数・定点当たり・定点数",
+      "candidate_period": "2017～2024年8年（対象年次・報告数8、定点当たり8、定点数8）",
+      "x": "全国指数と学校・設置者別休校日数を別に定義",
+      "y": "インフルエンザ患者報告数",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "H06-2",
+      "title": "RSウイルス感染症",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・暦年・RSウイルス小児科定点報告数（2017～2024年）・定点当たり（2018～2024年）・定点数",
+      "candidate_period": "2017～2024年8年（報告数8、定点数8、定点当たり7。2017年は公式原表で非掲載）",
+      "x": "全国指数と学校・設置者別休校日数を別に定義",
+      "y": "RSウイルス感染症",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "SCHOOL",
+      "item": "C06-2",
+      "title": "児童虐待相談対応件数",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・年度・児童相談所虐待相談対応件数、虐待4類型、学校/警察経路",
+      "candidate_period": "2017～2024年度8年",
+      "x": "全国指数と学校・設置者別休校日数を別に定義",
+      "y": "児童虐待相談対応件数",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "学年、SES、試験尺度、報告経路",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "HOURS",
+      "item": "C02-15",
+      "title": "業種別雇用変化",
+      "method_class": "SCOPE_HOLD",
+      "grain": "東京都対全国等",
+      "candidate_period": "2021～2022年一部",
+      "x": "東京都時短要請",
+      "y": "産業別雇用",
+      "restriction": "地域・対象業種の一致未確認。",
+      "confounders": "需要、支援、産業構成、季節",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "HOURS",
+      "item": "C04-1",
+      "title": "全国企業倒産件数",
+      "method_class": "SCOPE_HOLD",
+      "grain": "全国×暦年×企業倒産件数・負債総額1000万円以上（件）",
+      "candidate_period": "2017～2024暦年（年次8値）",
+      "x": "自治体・対象業種・適用時間・日付・適用/罰則区分",
+      "y": "全国企業倒産件数",
+      "restriction": "政策とアウトカムの時期・地域・対象又は定義の一致未確認。",
+      "confounders": "需要、支援、産業構成、季節",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "HOURS",
+      "item": "C04-4",
+      "title": "業種別倒産件数",
+      "method_class": "SCOPE_HOLD",
+      "grain": "全国・10産業・暦年／月次",
+      "candidate_period": "年間・月次2017～2024",
+      "x": "自治体・対象業種・適用時間・日付・適用/罰則区分",
+      "y": "業種別倒産件数",
+      "restriction": "政策とアウトカムの時期・地域・対象又は定義の一致未確認。",
+      "confounders": "需要、支援、産業構成、季節",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "HOURS",
+      "item": "C04-9",
+      "title": "飲食店売上高",
+      "method_class": "SCOPE_HOLD",
+      "grain": "東京都対全国",
+      "candidate_period": "2021～2022年一部",
+      "x": "東京都時短要請",
+      "y": "全国76店売上",
+      "restriction": "地理不一致。東京別売上なしでは相関不可。",
+      "confounders": "需要、支援、産業構成、季節",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "HOURS",
+      "item": "C07-9",
+      "title": "文化活動及びスポーツ活動への参加機会",
+      "method_class": "SCOPE_HOLD",
+      "grain": "全国成人文化鑑賞・参加制約、全国及び都道府県・男女・年齢スポーツ行動者率、全国成人スポーツ阻害理由；2021年度Q16/Q30・2022年度Q29総数/男女の暫定転記40割合",
+      "candidate_period": "文化2019～2024年度；スポーツ2016・2021年；阻害要因2020・2021年度；暫定候補2021・2022年度",
+      "x": "自治体・対象業種・適用時間・日付・適用/罰則区分",
+      "y": "文化活動及びスポーツ活動への参加機会",
+      "restriction": "政策とアウトカムの時期・地域・対象又は定義の一致未確認。",
+      "confounders": "需要、支援、産業構成、季節",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "STAYHOME",
+      "item": "H04-1",
+      "title": "フレイルの発生及び進行",
+      "method_class": "PUBLISHED_REVIEW",
+      "grain": "percent",
+      "candidate_period": "2020 May–2021 January",
+      "x": "全国要請・地域別要請、推奨/義務区分、対象日",
+      "y": "フレイルの発生及び進行",
+      "restriction": "原著の比較・推定をそのまま整理。独自相関を計算しない。",
+      "confounders": "高齢化、感染不安、供給、相談経路",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "STAYHOME",
+      "item": "H04-5",
+      "title": "介護サービス利用者数",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・年度別、一部月次・介護区分別",
+      "candidate_period": "2021～2024年度",
+      "x": "全国要請・地域別要請、推奨/義務区分、対象日",
+      "y": "介護サービス利用者数",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "高齢化、感染不安、供給、相談経路",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "STAYHOME",
+      "item": "H04-9",
+      "title": "障害福祉サービス利用状況",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・サービス別、2018～2024年都道府県別",
+      "candidate_period": "2011～2024年各9月",
+      "x": "全国要請・地域別要請、推奨/義務区分、対象日",
+      "y": "障害福祉サービス利用状況",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "高齢化、感染不安、供給、相談経路",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "STAYHOME",
+      "item": "H05-5",
+      "title": "乳幼児健診受診率",
+      "method_class": "DESCRIPTIVE",
+      "grain": "年度・全国公表率（7年齢群／年）、全国47県・8年齢群別対象/受診実人員、47県・7年齢群の原典基準派生受診率。不詳自治体除外は別属性。",
+      "candidate_period": "2017–2024年度（公表受診率56件、全国47県×8年齢区分×対象/受診者2系列6144元座標、47県×7公表率年齢群×8年の2632派生率）",
+      "x": "全国要請・地域別要請、推奨/義務区分、対象日",
+      "y": "乳幼児健診受診率",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "高齢化、感染不安、供給、相談経路",
+      "source_status": "PASS",
+      "coverage_status": "LIMITED_PUBLISHED",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "STAYHOME",
+      "item": "H05-6",
+      "title": "小児定期予防接種率",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・疾病2・接種期2",
+      "candidate_period": "2020～2025年度",
+      "x": "全国要請・地域別要請、推奨/義務区分、対象日",
+      "y": "小児定期予防接種率",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "高齢化、感染不安、供給、相談経路",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "STAYHOME",
+      "item": "H02-8",
+      "title": "孤独感",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・年次・年齢8階級",
+      "candidate_period": "2021～2025年",
+      "x": "全国要請・地域別要請、推奨/義務区分、対象日",
+      "y": "孤独感",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "高齢化、感染不安、供給、相談経路",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "STAYHOME",
+      "item": "C06-1",
+      "title": "DV相談件数",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・年度・配偶者暴力相談支援センターの相談件数、来所/電話/その他",
+      "candidate_period": "2017～2024年度8年",
+      "x": "全国要請・地域別要請、推奨/義務区分、対象日",
+      "y": "DV相談件数",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "高齢化、感染不安、供給、相談経路",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "STAYHOME",
+      "item": "C07-9",
+      "title": "文化活動及びスポーツ活動への参加機会",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国成人文化鑑賞・参加制約、全国及び都道府県・男女・年齢スポーツ行動者率、全国成人スポーツ阻害理由；2021年度Q16/Q30・2022年度Q29総数/男女の暫定転記40割合",
+      "candidate_period": "文化2019～2024年度；スポーツ2016・2021年；阻害要因2020・2021年度；暫定候補2021・2022年度",
+      "x": "全国要請・地域別要請、推奨/義務区分、対象日",
+      "y": "文化活動及びスポーツ活動への参加機会",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "高齢化、感染不安、供給、相談経路",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "ISOLATION",
+      "item": "B01-5",
+      "title": "時間外労働",
+      "method_class": "SCOPE_HOLD",
+      "grain": "全国・回答病院常勤医・上位10%境界の年換算",
+      "candidate_period": "2019年9月（調査週）",
+      "x": "法規・対象集団・期間・自宅/宿泊/医療療養の区分",
+      "y": "時間外労働",
+      "restriction": "政策とアウトカムの時期・地域・対象又は定義の一致未確認。",
+      "confounders": "施設機能、感染規模、回答選択",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "ISOLATION",
+      "item": "B01-7",
+      "title": "心理的負担",
+      "method_class": "SCOPE_HOLD",
+      "grain": "回答者・回答病院別集計",
+      "candidate_period": "2020～2021年（保存調査対象期間）",
+      "x": "法規・対象集団・期間・自宅/宿泊/医療療養の区分",
+      "y": "心理的負担",
+      "restriction": "政策とアウトカムの時期・地域・対象又は定義の一致未確認。",
+      "confounders": "施設機能、感染規模、回答選択",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "ISOLATION",
+      "item": "B01-11",
+      "title": "医療従事者の安全確保状況",
+      "method_class": "SCOPE_HOLD",
+      "grain": "ICU医療従事者460人・施設調査",
+      "candidate_period": "2020年4～5月",
+      "x": "法規・対象集団・期間・自宅/宿泊/医療療養の区分",
+      "y": "医療従事者の安全確保状況",
+      "restriction": "政策とアウトカムの時期・地域・対象又は定義の一致未確認。",
+      "confounders": "施設機能、感染規模、回答選択",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "ISOLATION",
+      "item": "B02-9",
+      "title": "感染者及び関係者への差別",
+      "method_class": "SCOPE_HOLD",
+      "grain": "看護職調査回答者集計",
+      "candidate_period": "2020年3月～2021年9月",
+      "x": "法規・対象集団・期間・自宅/宿泊/医療療養の区分",
+      "y": "感染者及び関係者への差別",
+      "restriction": "政策とアウトカムの時期・地域・対象又は定義の一致未確認。",
+      "confounders": "施設機能、感染規模、回答選択",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "ISOLATION",
+      "item": "B02-11",
+      "title": "隔離等による権利制限",
+      "method_class": "SCOPE_HOLD",
+      "grain": "全国・感染労働者に対する制度上の措置",
+      "candidate_period": "歴史的適用期間未確定",
+      "x": "法規・対象集団・期間・自宅/宿泊/医療療養の区分",
+      "y": "隔離等による権利制限",
+      "restriction": "政策とアウトカムの時期・地域・対象又は定義の一致未確認。",
+      "confounders": "施設機能、感染規模、回答選択",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "VISIT",
+      "item": "B02-1",
+      "title": "面会制限実施率",
+      "method_class": "EXPOSURE",
+      "grain": "緩和ケア病棟",
+      "candidate_period": "2021年3・11月",
+      "x": "面会制限実施率",
+      "y": "なし",
+      "restriction": "政策実施状況の記述。",
+      "confounders": "施設規程、患者構成、回答選択",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "VISIT",
+      "item": "B02-4",
+      "title": "終末期患者への面会例外",
+      "method_class": "DESCRIPTIVE",
+      "grain": "救急・集中治療領域の回答施設集計",
+      "candidate_period": "2021年6～7月",
+      "x": "施設・時点別規程、終末期等の例外、実際の運用",
+      "y": "終末期患者への面会例外",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "施設規程、患者構成、回答選択",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "VISIT",
+      "item": "B02-6",
+      "title": "インフォームド・コンセントへの影響",
+      "method_class": "DESCRIPTIVE",
+      "grain": "単施設・患者/家族・項目別",
+      "candidate_period": "2020年12月～2021年3月、2021年12月～2022年8月（調査記録）",
+      "x": "施設・時点別規程、終末期等の例外、実際の運用",
+      "y": "インフォームド・コンセントへの影響",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "施設規程、患者構成、回答選択",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "VISIT",
+      "item": "B02-12",
+      "title": "人権保障のための例外措置",
+      "method_class": "DESCRIPTIVE",
+      "grain": "終末期面会・施設別調査",
+      "candidate_period": "不明",
+      "x": "施設・時点別規程、終末期等の例外、実際の運用",
+      "y": "人権保障のための例外措置",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "施設規程、患者構成、回答選択",
+      "source_status": "PASS",
+      "coverage_status": "HOLD_UNVERIFIED",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "TRIAGE",
+      "item": "B03-1",
+      "title": "トリアージ指針",
+      "method_class": "DOCUMENT",
+      "grain": "文書",
+      "candidate_period": "2020年3～4月",
+      "x": "指針",
+      "y": "なし",
+      "restriction": "配分基準の内容比較。",
+      "confounders": "供給、重症度、施設選択",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "TRIAGE",
+      "item": "B03-9",
+      "title": "年齢・地域・所得・障害等による医療アクセスの差",
+      "method_class": "PUBLISHED_REVIEW",
+      "grain": "全国インターネット標本・都道府県感染規模四分位",
+      "candidate_period": "2020年4～5月",
+      "x": "指針公表日・対象施設・資源・実施実績",
+      "y": "年齢・地域・所得・障害等による医療アクセスの差",
+      "restriction": "原著の比較・推定をそのまま整理。独自相関を計算しない。",
+      "confounders": "供給、重症度、施設選択",
+      "source_status": "HOLD",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "TRIAGE",
+      "item": "B03-10",
+      "title": "配分指針の実際の運用状況",
+      "method_class": "DOCUMENT",
+      "grain": "施設調査",
+      "candidate_period": "2020～2023年回顧",
+      "x": "指針",
+      "y": "運用状況",
+      "restriction": "指針と運用を記述比較。",
+      "confounders": "供給、重症度、施設選択",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "TRIAGE",
+      "item": "A05-13",
+      "title": "実際に稼働可能な医療資源",
+      "method_class": "SCOPE_HOLD",
+      "grain": "都道府県別・即応病床/確保病床",
+      "candidate_period": "2024-03-27（ファイル名記載）",
+      "x": "指針公表日・対象施設・資源・実施実績",
+      "y": "実際に稼働可能な医療資源",
+      "restriction": "政策とアウトカムの時期・地域・対象又は定義の一致未確認。",
+      "confounders": "供給、重症度、施設選択",
+      "source_status": "HOLD",
+      "coverage_status": "HOLD_UNVERIFIED",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "TRIAGE",
+      "item": "NEW-SUPPLY-01",
+      "title": "一般感染対策用品の需給バランス及び配分格差",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・四半期・物資別・施設群別",
+      "candidate_period": "2019Q1～2020Q3；2020年6～12月の配布",
+      "x": "指針公表日・対象施設・資源・実施実績",
+      "y": "一般感染対策用品の需給バランス及び配分格差",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "供給、重症度、施設選択",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "SUPPORT",
+      "item": "C03-1",
+      "title": "雇用調整助成金支給件数及び支給額",
+      "method_class": "EXPOSURE",
+      "grain": "全国累計",
+      "candidate_period": "2023-09-22公表",
+      "x": "支給件数・額",
+      "y": "なし",
+      "restriction": "支給実績の記述。",
+      "confounders": "資格、給付定義、景気",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "SUPPORT",
+      "item": "C03-6",
+      "title": "生活保護申請件数",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・年度・月平均及び年度累計",
+      "candidate_period": "1956～2023年度（申請1956欠測、1957部分年度）",
+      "x": "制度別 eligibility、受付・給付日、支給件数/支給額、対象母集団",
+      "y": "生活保護申請件数",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "資格、給付定義、景気",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "SUPPORT",
+      "item": "C03-13",
+      "title": "支援を受けられなかった人の割合",
+      "method_class": "SCOPE_HOLD",
+      "grain": "全国年度",
+      "candidate_period": "2019～2023年度",
+      "x": "支援制度",
+      "y": "未受給率",
+      "restriction": "分子分母なし。相談数で代用禁止。",
+      "confounders": "資格、給付定義、景気",
+      "source_status": "HOLD",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "SUPPORT",
+      "item": "C02-4",
+      "title": "休業者数",
+      "method_class": "DESCRIPTIVE",
+      "grain": "全国・四半期・男女計・理由別",
+      "candidate_period": "2017Q1～2024Q4（現行API）；2021Q2～2023Q2（旧参考表）",
+      "x": "制度別 eligibility、受付・給付日、支給件数/支給額、対象母集団",
+      "y": "休業者数",
+      "restriction": "公表粒度で件数・割合・前後差を整理。独立した対応観測不足のため相関を保留。",
+      "confounders": "資格、給付定義、景気",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "VACCINE",
+      "item": "E00-7",
+      "title": "重症者数",
+      "method_class": "SCOPE_HOLD",
+      "grain": "全国・日次",
+      "candidate_period": "全国公表CSV照合済み2020-05-09～2023-05-08（1,095日）；補助系列・公表末日はHOLD",
+      "x": "接種回数・対象年齢・期間・接種方針を区別",
+      "y": "重症者数",
+      "restriction": "政策とアウトカムの時期・地域・対象又は定義の一致未確認。",
+      "confounders": "年齢、変異株、感染歴、接種対象",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "VACCINE",
+      "item": "E00-8",
+      "title": "死亡者数及び死亡報告増分",
+      "method_class": "SCOPE_HOLD",
+      "grain": "全国・報告日別・累積死亡報告／日次増分／7日移動平均",
+      "candidate_period": "2020-05-09～2023-05-08（保存1,095日。初日増分は計算対象外）",
+      "x": "接種回数・対象年齢・期間・接種方針を区別",
+      "y": "死亡者数及び死亡報告増分",
+      "restriction": "政策とアウトカムの時期・地域・対象又は定義の一致未確認。",
+      "confounders": "年齢、変異株、感染歴、接種対象",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "VACCINE",
+      "item": "H01-8",
+      "title": "年齢別・性別死亡率",
+      "method_class": "SCOPE_HOLD",
+      "grain": "全国・暦年・全死因・男女別・公表年齢21区分及び総数・人口10万対",
+      "candidate_period": "2017～2024年（各年・男女別22公表区分、352値）",
+      "x": "接種回数・対象年齢・期間・接種方針を区別",
+      "y": "年齢別・性別死亡率",
+      "restriction": "政策とアウトカムの時期・地域・対象又は定義の一致未確認。",
+      "confounders": "年齢、変異株、感染歴、接種対象",
+      "source_status": "PASS",
+      "coverage_status": "COMPLETE",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "VACCINE",
+      "item": "H01-11",
+      "title": "COVID-19後遺症",
+      "method_class": "SCOPE_HOLD",
+      "grain": "八尾市・札幌市、成人・小児別、感染後3・12・24か月、自己申告罹患後症状割合（%）",
+      "candidate_period": "令和6年度調査、12公表値（暦年系列ではない）",
+      "x": "接種回数・対象年齢・期間・接種方針を区別",
+      "y": "COVID-19後遺症",
+      "restriction": "政策とアウトカムの時期・地域・対象又は定義の一致未確認。",
+      "confounders": "年齢、変異株、感染歴、接種対象",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    },
+    {
+      "policy": "VACCINE",
+      "item": "H01-12",
+      "title": "疾病負担",
+      "method_class": "SCOPE_HOLD",
+      "grain": "日本全国・年次・22年齢コード・男女別及び合計・全疾病/COVID-19・DALY/YLL/YLD総量/人口10万人当たり/上下限/人口",
+      "candidate_period": "2019–2023",
+      "x": "接種回数・対象年齢・期間・接種方針を区別",
+      "y": "疾病負担",
+      "restriction": "政策とアウトカムの時期・地域・対象又は定義の一致未確認。",
+      "confounders": "年齢、変異株、感染歴、接種対象",
+      "source_status": "PASS",
+      "coverage_status": "PARTIAL_ACQUISITION",
+      "integration_status": "NOT_ASSESSED",
+      "analysis_status": "NOT_RUN",
+      "comparison": "比較可能な同一地域・定義・期間のみ。相関候補は散布図・Pearson/Spearman、時系列は差分と遅延の感度確認。記述は基準期間との差・割合。",
+      "actual_n": null,
+      "estimate": null
+    }
+  ],
+  "all_items": [
+    {
+      "id": "P01-2",
+      "title": "Stringency Index",
+      "period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）",
+      "grain": "日本全国（NAT_TOTAL）・日次",
+      "selected": [],
+      "role": "POLICY_EXPOSURE",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "P01-6",
+      "title": "緊急事態宣言の発出・適用・解除",
+      "period": "2020-04-07～2021-09-30（88区間、2020年終端は解除決定日）",
+      "grain": "都道府県別・指定期間",
+      "selected": [],
+      "role": "POLICY_EXPOSURE",
+      "source": "PASS",
+      "coverage": "HOLD_UNVERIFIED"
+    },
+    {
+      "id": "P01-7",
+      "title": "まん延防止等重点措置の発出・適用・解除",
+      "period": "2021-04-05～2022-03-21（89区間、既存監査範囲）",
+      "grain": "都道府県別・指定期間",
+      "selected": [],
+      "role": "POLICY_EXPOSURE",
+      "source": "PASS",
+      "coverage": "HOLD_UNVERIFIED"
+    },
+    {
+      "id": "P01-8",
+      "title": "学校閉鎖政策",
+      "period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）",
+      "grain": "日本全国（NAT_TOTAL）・日次",
+      "selected": [],
+      "role": "POLICY_EXPOSURE",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "P01-10",
+      "title": "営業時間短縮要請",
+      "period": "2021～2022年の一部措置期間",
+      "grain": "東京都・政策条件及び行政記録",
+      "selected": [],
+      "role": "POLICY_EXPOSURE",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "P01-20",
+      "title": "政策対象地域及び対象人口",
+      "period": "2020～2022年；人口母数2020～2022年",
+      "grain": "都道府県別・指定期間；人口母数候補：全国・47都道府県、毎年10月1日",
+      "selected": [],
+      "role": "POLICY_EXPOSURE_POPULATION",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "P01-22",
+      "title": "政策の法的拘束力",
+      "period": "2021～2022年の一部措置期間",
+      "grain": "東京都・政策条件及び行政記録",
+      "selected": [],
+      "role": "POLICY_EXPOSURE",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "P01-23",
+      "title": "政策の例外規定",
+      "period": "2022-01-21～02-13",
+      "grain": "東京都・政策条件及び行政記録",
+      "selected": [],
+      "role": "POLICY_EXPOSURE",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "P02-1",
+      "title": "人流",
+      "period": "2020年（全期間未確認）",
+      "grain": "日次・都道府県別",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "CORRELATION_CANDIDATE"
+        },
+        {
+          "policy": "QUASI",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "MEDIATOR",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "P02-13",
+      "title": "自発的な行動変容",
+      "period": "2020年初期",
+      "grain": "47都道府県モデル・東京都寄与割合",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "PUBLISHED_REVIEW"
+        }
+      ],
+      "role": "MEDIATOR",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "P03-1",
+      "title": "政策別感染抑制効果",
+      "period": "2020～2021年（研究別、連続系列ではない）",
+      "grain": "研究別・地域別の公表推定値またはモデル概要",
+      "selected": [],
+      "role": "PUBLISHED_EFFECT_ESTIMATE",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "P03-3",
+      "title": "入院抑制効果",
+      "period": "未確定",
+      "grain": "死亡モデルのみ・対象アウトカム未確認",
+      "selected": [],
+      "role": "PUBLISHED_EFFECT_ESTIMATE_NOT_VERIFIED_FOR_NAMED_OUTCOME",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "P03-4",
+      "title": "重症化抑制効果",
+      "period": "未確定",
+      "grain": "死亡モデルのみ・対象アウトカム未確認",
+      "selected": [],
+      "role": "PUBLISHED_EFFECT_ESTIMATE_NOT_VERIFIED_FOR_NAMED_OUTCOME",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "P03-5",
+      "title": "死亡抑制効果",
+      "period": "first three waves 2020–2021",
+      "grain": "modeled counterfactual deaths",
+      "selected": [],
+      "role": "MODELED_EFFECT_NOT_OBSERVED",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "P03-6",
+      "title": "医療逼迫軽減効果",
+      "period": "2020～2021年（研究別、連続系列ではない）",
+      "grain": "研究別・地域別の公表推定値またはモデル概要",
+      "selected": [],
+      "role": "PUBLISHED_EFFECT_ESTIMATE_SOURCE_HOLD",
+      "source": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "P03-12",
+      "title": "政策別の効果量及び信頼区間",
+      "period": "2021年3月1日前後21日",
+      "grain": "都道府県ペア別・研究推定値",
+      "selected": [],
+      "role": "PUBLISHED_EFFECT_ESTIMATE",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "P03-13",
+      "title": "政策効果を推定した先行研究のモデル及び仮定",
+      "period": "2020～2021年（研究別、連続系列ではない）",
+      "grain": "研究別・地域別の公表推定値またはモデル概要",
+      "selected": [],
+      "role": "PUBLISHED_EFFECT_ESTIMATE",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "E00-1",
+      "title": "新規陽性者数",
+      "period": "2020-01-16～2023-05-08（保存データ1,209日・日付欠落0）",
+      "grain": "全国・報告日別・新規陽性者報告数",
+      "selected": [
+        {
+          "policy": "COMPOSITE",
+          "method": "CORRELATION_CANDIDATE"
+        }
+      ],
+      "role": "MIXED_INFECTION_ENDPOINT",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "E00-4",
+      "title": "検査陽性率",
+      "period": "2022-06-06～2022-08-22週（2週判読保留）",
+      "grain": "東京都北区・週別・指定検査機関",
+      "selected": [],
+      "role": "MIXED_INFECTION_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "E00-7",
+      "title": "重症者数",
+      "period": "全国公表CSV照合済み2020-05-09～2023-05-08（1,095日）；補助系列・公表末日はHOLD",
+      "grain": "全国・日次",
+      "selected": [
+        {
+          "policy": "COMPOSITE",
+          "method": "CORRELATION_CANDIDATE"
+        },
+        {
+          "policy": "VACCINE",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "MIXED_INFECTION_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "E00-8",
+      "title": "死亡者数及び死亡報告増分",
+      "period": "2020-05-09～2023-05-08（保存1,095日。初日増分は計算対象外）",
+      "grain": "全国・報告日別・累積死亡報告／日次増分／7日移動平均",
+      "selected": [
+        {
+          "policy": "COMPOSITE",
+          "method": "CORRELATION_CANDIDATE"
+        },
+        {
+          "policy": "VACCINE",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "MIXED_INFECTION_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "E00-12",
+      "title": "変異株構成比",
+      "period": "2024年第26～29週",
+      "grain": "民間検査機関ゲノム解析標本・3系統",
+      "selected": [],
+      "role": "MIXED_INFECTION_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "E00-13",
+      "title": "ワクチン接種回数及び接種率",
+      "period": "2024-03-31累積",
+      "grain": "全国・年齢4区分・接種回数別",
+      "selected": [],
+      "role": "MIXED_INFECTION_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "A01-1",
+      "title": "救急搬送困難事案件数",
+      "period": "先頭2020-03-30、最後に確認した非コロナ疑い系列2024-03-31（全指標の最終観測日未確定）",
+      "grain": "週次・消防本部／都道府県別、コロナ疑い区分を含む候補",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "CORRELATION_CANDIDATE"
+        },
+        {
+          "policy": "QUASI",
+          "method": "CORRELATION_CANDIDATE"
+        }
+      ],
+      "role": "HEALTHCARE_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "A01-3",
+      "title": "救急搬送人員",
+      "period": "2017～2024年8年",
+      "grain": "全国・暦年・救急自動車搬送人員（人）／出動件数（件）",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "HEALTHCARE_ENDPOINT",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "A01-6",
+      "title": "病院収容所要時間",
+      "period": "2017～2024年8年",
+      "grain": "全国・暦年・119番通報から現場到着/医師引継ぎまでの平均所要時間（分）",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "HEALTHCARE_ENDPOINT",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "A02-1",
+      "title": "外来患者数及び延数",
+      "period": "2021～2024年地域別年次、2024年月次、1984～2024年非連続年次15時点；全国月次2017～2024年（96か月＋8年計、病院総数）；2017～2020年47都道府県年次（既存G4監査統合）",
+      "grain": "病院外来患者延数・全国及び47都道府県年次、全国月次；R296全国・年次/月次3病院区分、R297 47都道府県別・各年・総数/精神科/一般/地域医療支援（再掲、非加算）；R298：2017/2018年G4の指定都市・東京都区部・中核市144地域年、各4病院区分（地域の再掲・医療支援病院の再掲は非加算）；R299：2019/2020年G4の都市再掲160地域年×4病院区分、非加算",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "CORRELATION_CANDIDATE"
+        }
+      ],
+      "role": "HEALTHCARE_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "A02-2",
+      "title": "新入院患者数",
+      "period": "2017～2024年の全国総数（各年12か月＋年計、8年104値）。2017～2020年原本CSV・2021～2024年公式e-Stat API",
+      "grain": "全国・暦年／月次・病院報告の新入院患者総数（人）・病院／病床別原資料は保持（横断比較は別途HOLD）",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "CORRELATION_CANDIDATE"
+        }
+      ],
+      "role": "HEALTHCARE_ENDPOINT",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "A02-14",
+      "title": "医療を受けられなかった患者の割合",
+      "period": "2023年・別標本調査時期未確認",
+      "grain": "日本オンライン調査・在日ベトナム人別標本",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "PUBLISHED_REVIEW"
+        }
+      ],
+      "role": "HEALTHCARE_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "A03-4",
+      "title": "がん検診受診者数及び受診率",
+      "period": "2019・2022年（国民生活基礎調査）；2021年度（地域保健・健康増進事業報告）",
+      "grain": "調査年・地域コード・がん種・年齢・性別・受診区分別（コード意味未確定）",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "HEALTHCARE_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "A03-6",
+      "title": "がん診断時の進行度",
+      "period": "2018～2022年（749施設）、2018～2023年（738施設）",
+      "grain": "全国・継続参加施設別集計・がん種別・病期別",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "HEALTHCARE_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "A03-14",
+      "title": "診断遅延",
+      "period": "2018年3月～2019年3月・2020年3月～2021年3月",
+      "grain": "単一病院・82人対75人",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "PUBLISHED_REVIEW"
+        }
+      ],
+      "role": "HEALTHCARE_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "A04-1",
+      "title": "COVID-19実入院患者数",
+      "period": "2021-12-01～2024-03-06（43公表時点の候補セル）",
+      "grain": "医療機関別・都道府県別・公表スナップショット（COVID-19入院候補）",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "SCOPE_HOLD"
+        },
+        {
+          "policy": "QUASI",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "HEALTHCARE_CAPACITY",
+      "source": "PASS",
+      "coverage": "LIMITED_PUBLISHED"
+    },
+    {
+      "id": "A04-3",
+      "title": "即応病床数",
+      "period": "2021-12-01～2024-03-06（43公表時点の候補セル）",
+      "grain": "医療機関別・都道府県別・公表スナップショット（即応病床候補）",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "HEALTHCARE_CAPACITY",
+      "source": "PASS",
+      "coverage": "LIMITED_PUBLISHED"
+    },
+    {
+      "id": "A05-1",
+      "title": "全国及び都道府県別人口",
+      "period": "2017～2024年各年10月1日（全国＋47都道府県、384セル）",
+      "grain": "年次・全国及び都道府県・男女計総人口・千人",
+      "selected": [],
+      "role": "DENOMINATOR",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "A05-2",
+      "title": "年齢階級別人口",
+      "period": "2017～2024年",
+      "grain": "全国・男女2区分・19年齢階級・年次（日本人人口、直接確認範囲）；R246～R249追加は北海道・青森・岩手・宮城・秋田・山形・福島・茨城×2017～2020年各10月1日×男女3区分×年齢19公表区分・千人・総人口（既存日本人人口とは別系列）；R250追加：栃木・群馬×2017～2020年各10月1日×男女3×年齢19公表区分、総人口・千人（日本人人口とは別系列）；R251追加：埼玉・千葉・東京・神奈川×2017～2020年10月1日×男女3×年齢19公表区分、総人口・千人。2021以降の別版・別統計と合算しない；R252追加：大阪・兵庫×2017～2020年各10月1日×男女3×年齢19公表区分、総人口・千人。既存日本人人口と別系列；R253追加：奈良・和歌山2017～2020年10月1日・総人口、性3×年齢19・千人；R254追加：鳥取・島根2017～2020年10月1日・総人口、男女3×年齢19・千人；R255追加：岡山・広島2017～2020年10月1日・総人口、男女3×年齢19・千人；R256追加：山口・徳島・香川・愛媛各2017～2020年10月1日・総人口、男女3×年齢19・千人（日本人人口は別系列）；R257追加：高知・福岡・佐賀・長崎の2017～2020年10月1日、総人口・男女3×年齢19、千人（別年・日本人人口は含まない）；R258追加：熊本・大分・宮崎・鹿児島の2017～2020年10月1日、総人口・男女3×年齢19、千人（別年・日本人人口は含まない）；R259追加：沖縄2017～2020年10月1日総人口、男女3×年齢19、千人。三重など既存他系列との意味重複を調査まで取得対象外；R261保存済みR147表0004021109三重県228座標、総人口・千人・2017～2020年、二重取得せず正規化。2017～2019年補間補正及び2020年接続点は別年と区別",
+      "selected": [],
+      "role": "DENOMINATOR",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "A05-13",
+      "title": "実際に稼働可能な医療資源",
+      "period": "2024-03-27（ファイル名記載）",
+      "grain": "都道府県別・即応病床/確保病床",
+      "selected": [
+        {
+          "policy": "TRIAGE",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "HEALTHCARE_CAPACITY",
+      "source": "HOLD",
+      "coverage": "HOLD_UNVERIFIED"
+    },
+    {
+      "id": "H01-1",
+      "title": "全死因死亡者数",
+      "period": "2017年1月～2024年12月（連続96カ月、欠損0）",
+      "grain": "全国・暦年月次・男女総数・全死因死亡数（人）",
+      "selected": [
+        {
+          "policy": "COMPOSITE",
+          "method": "CORRELATION_CANDIDATE"
+        }
+      ],
+      "role": "MIXED_HEALTH_ENDPOINT",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "H01-2",
+      "title": "死因別死亡者数",
+      "period": "2017～2024暦年（年次8観測×男女計・男性・女性、死因ごと）",
+      "grain": "全国、男女計・男性・女性、死因簡単分類139コード、暦年別死亡数・公表粗死亡率（10万人対）",
+      "selected": [],
+      "role": "MIXED_HEALTH_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "H01-3",
+      "title": "超過死亡",
+      "period": "不明",
+      "grain": "全国・研究設定期間別のモデル推定値（6期間）",
+      "selected": [
+        {
+          "policy": "COMPOSITE",
+          "method": "PUBLISHED_REVIEW"
+        }
+      ],
+      "role": "MIXED_HEALTH_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "H01-8",
+      "title": "年齢別・性別死亡率",
+      "period": "2017～2024年（各年・男女別22公表区分、352値）",
+      "grain": "全国・暦年・全死因・男女別・公表年齢21区分及び総数・人口10万対",
+      "selected": [
+        {
+          "policy": "VACCINE",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "MIXED_HEALTH_ENDPOINT",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "H01-11",
+      "title": "COVID-19後遺症",
+      "period": "令和6年度調査、12公表値（暦年系列ではない）",
+      "grain": "八尾市・札幌市、成人・小児別、感染後3・12・24か月、自己申告罹患後症状割合（%）",
+      "selected": [
+        {
+          "policy": "VACCINE",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "MIXED_HEALTH_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "H01-12",
+      "title": "疾病負担",
+      "period": "2019–2023",
+      "grain": "日本全国・年次・22年齢コード・男女別及び合計・全疾病/COVID-19・DALY/YLL/YLD総量/人口10万人当たり/上下限/人口",
+      "selected": [
+        {
+          "policy": "COMPOSITE",
+          "method": "DESCRIPTIVE"
+        },
+        {
+          "policy": "VACCINE",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "MIXED_HEALTH_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "H02-3",
+      "title": "抑うつ症状の有症率",
+      "period": "2020年5～6月・2021年3～5月",
+      "grain": "秋田県内単一大学・追跡985人",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "PUBLISHED_REVIEW"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "H02-8",
+      "title": "孤独感",
+      "period": "2021～2025年",
+      "grain": "全国・年次・年齢8階級",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "DESCRIPTIVE"
+        },
+        {
+          "policy": "STAYHOME",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "H02-11",
+      "title": "自殺死亡数及び死亡率の公的集計",
+      "period": "暦年2017～2024（既存警察庁資料）、e-Stat暦年取得範囲はR225参照、2020年度",
+      "grain": "全国年齢・性別死亡数・死亡率、2020年度職業・産業・地域別",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "H03-1",
+      "title": "小学生の裸眼視力",
+      "period": "2017～2024年度（小学生312公表候補セル、共通4校種1,248セル）",
+      "grain": "年度別・小学校・性別・視力区分別、原表数値単位はpercentage_points",
+      "selected": [
+        {
+          "policy": "SCHOOL",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "HOLD_UNVERIFIED"
+    },
+    {
+      "id": "H03-7",
+      "title": "身体活動量",
+      "period": "児童生徒2017～2024年度（2020中止）；成人歩数既存期間維持",
+      "grain": "全国・小学5年／中学2年・男女別・週総運動時間4区分；成人歩数別系列",
+      "selected": [
+        {
+          "policy": "SCHOOL",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "H04-1",
+      "title": "フレイルの発生及び進行",
+      "period": "2020 May–2021 January",
+      "grain": "percent",
+      "selected": [
+        {
+          "policy": "STAYHOME",
+          "method": "PUBLISHED_REVIEW"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "H04-5",
+      "title": "介護サービス利用者数",
+      "period": "2021～2024年度",
+      "grain": "全国・年度別、一部月次・介護区分別",
+      "selected": [
+        {
+          "policy": "STAYHOME",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "H04-9",
+      "title": "障害福祉サービス利用状況",
+      "period": "2011～2024年各9月",
+      "grain": "全国・サービス別、2018～2024年都道府県別",
+      "selected": [
+        {
+          "policy": "STAYHOME",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "H05-5",
+      "title": "乳幼児健診受診率",
+      "period": "2017–2024年度（公表受診率56件、全国47県×8年齢区分×対象/受診者2系列6144元座標、47県×7公表率年齢群×8年の2632派生率）",
+      "grain": "年度・全国公表率（7年齢群／年）、全国47県・8年齢群別対象/受診実人員、47県・7年齢群の原典基準派生受診率。不詳自治体除外は別属性。",
+      "selected": [
+        {
+          "policy": "STAYHOME",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "LIMITED_PUBLISHED"
+    },
+    {
+      "id": "H05-6",
+      "title": "小児定期予防接種率",
+      "period": "2020～2025年度",
+      "grain": "全国・疾病2・接種期2",
+      "selected": [
+        {
+          "policy": "STAYHOME",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "H06-1",
+      "title": "インフルエンザ患者報告数",
+      "period": "2017～2024年8年（対象年次・報告数8、定点当たり8、定点数8）",
+      "grain": "全国・暦年・インフルエンザ定点の報告数・定点当たり・定点数",
+      "selected": [
+        {
+          "policy": "COMPOSITE",
+          "method": "DESCRIPTIVE"
+        },
+        {
+          "policy": "SCHOOL",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_BENEFIT_ENDPOINT",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "H06-2",
+      "title": "RSウイルス感染症",
+      "period": "2017～2024年8年（報告数8、定点数8、定点当たり7。2017年は公式原表で非掲載）",
+      "grain": "全国・暦年・RSウイルス小児科定点報告数（2017～2024年）・定点当たり（2018～2024年）・定点数",
+      "selected": [
+        {
+          "policy": "COMPOSITE",
+          "method": "DESCRIPTIVE"
+        },
+        {
+          "policy": "SCHOOL",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_BENEFIT_ENDPOINT",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "B01-5",
+      "title": "時間外労働",
+      "period": "2019年9月（調査週）",
+      "grain": "全国・回答病院常勤医・上位10%境界の年換算",
+      "selected": [
+        {
+          "policy": "ISOLATION",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "B01-7",
+      "title": "心理的負担",
+      "period": "2020～2021年（保存調査対象期間）",
+      "grain": "回答者・回答病院別集計",
+      "selected": [
+        {
+          "policy": "ISOLATION",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "B01-11",
+      "title": "医療従事者の安全確保状況",
+      "period": "2020年4～5月",
+      "grain": "ICU医療従事者460人・施設調査",
+      "selected": [
+        {
+          "policy": "ISOLATION",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "B02-1",
+      "title": "面会制限実施率",
+      "period": "2021年3月・11月",
+      "grain": "回答緩和ケア病棟別集計",
+      "selected": [
+        {
+          "policy": "VISIT",
+          "method": "EXPOSURE"
+        }
+      ],
+      "role": "ETHICS_HARM_OR_SAFEGUARD",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "B02-4",
+      "title": "終末期患者への面会例外",
+      "period": "2021年6～7月",
+      "grain": "救急・集中治療領域の回答施設集計",
+      "selected": [
+        {
+          "policy": "VISIT",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "ETHICS_HARM_OR_SAFEGUARD",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "B02-6",
+      "title": "インフォームド・コンセントへの影響",
+      "period": "2020年12月～2021年3月、2021年12月～2022年8月（調査記録）",
+      "grain": "単施設・患者/家族・項目別",
+      "selected": [
+        {
+          "policy": "VISIT",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "ETHICS_HARM_OR_SAFEGUARD",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "B02-11",
+      "title": "隔離等による権利制限",
+      "period": "歴史的適用期間未確定",
+      "grain": "全国・感染労働者に対する制度上の措置",
+      "selected": [
+        {
+          "policy": "ISOLATION",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "ETHICS_HARM_OR_SAFEGUARD",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "B02-12",
+      "title": "人権保障のための例外措置",
+      "period": "不明",
+      "grain": "終末期面会・施設別調査",
+      "selected": [
+        {
+          "policy": "VISIT",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "ETHICS_HARM_OR_SAFEGUARD",
+      "source": "PASS",
+      "coverage": "HOLD_UNVERIFIED"
+    },
+    {
+      "id": "B03-1",
+      "title": "トリアージ指針",
+      "period": "2020年3～4月（保存版）",
+      "grain": "提言文書単位",
+      "selected": [
+        {
+          "policy": "TRIAGE",
+          "method": "DOCUMENT"
+        }
+      ],
+      "role": "ETHICS_RESOURCE_ALLOCATION",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "B03-9",
+      "title": "年齢・地域・所得・障害等による医療アクセスの差",
+      "period": "2020年4～5月",
+      "grain": "全国インターネット標本・都道府県感染規模四分位",
+      "selected": [
+        {
+          "policy": "TRIAGE",
+          "method": "PUBLISHED_REVIEW"
+        }
+      ],
+      "role": "ETHICS_RESOURCE_ALLOCATION",
+      "source": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "B03-10",
+      "title": "配分指針の実際の運用状況",
+      "period": "2020～2023年（2025年回顧調査）",
+      "grain": "回答高度救命救急センター集計",
+      "selected": [
+        {
+          "policy": "TRIAGE",
+          "method": "DOCUMENT"
+        }
+      ],
+      "role": "ETHICS_RESOURCE_ALLOCATION",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "C01-1",
+      "title": "全国学力・学習状況調査得点",
+      "period": "2019・2021年度",
+      "grain": "全国・小中学校・国語数学等の平均正答数/率",
+      "selected": [
+        {
+          "policy": "SCHOOL",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "C01-7",
+      "title": "学習損失に関する効果推定値",
+      "period": "2018–2021",
+      "grain": "SD",
+      "selected": [
+        {
+          "policy": "SCHOOL",
+          "method": "PUBLISHED_REVIEW"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "C01-9",
+      "title": "休校日数",
+      "period": "2020-04-01～06-23、2022-01-01～01-31",
+      "grain": "学校設置者別休業日数分布・休業事象別平均日数",
+      "selected": [
+        {
+          "policy": "SCHOOL",
+          "method": "EXPOSURE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "C01-12",
+      "title": "不登校児童生徒数",
+      "period": "高校2017～2024年度；小中2017・2018・2024年度（不登校）",
+      "grain": "2017・2018年度：全国・47都道府県・小中合計；2024年度：全国・小中別；高校全国・年度・人数/千人当たり/新規/継続",
+      "selected": [
+        {
+          "policy": "SCHOOL",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "C01-16",
+      "title": "家庭環境及び所得別学力格差",
+      "period": "2013・2017・2021年度",
+      "grain": "2013・2017・2021年、中学校・国語/数学・SES4階層",
+      "selected": [
+        {
+          "policy": "SCHOOL",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "C02-2",
+      "title": "完全失業率",
+      "period": "2017～2024年（取得済み対象範囲8年、年次24値。公式原典の全提供期間とは区別）",
+      "grain": "全国・暦年・性別（総数・男性・女性）・完全失業率（％）",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "C02-4",
+      "title": "休業者数",
+      "period": "2017Q1～2024Q4（現行API）；2021Q2～2023Q2（旧参考表）",
+      "grain": "全国・四半期・男女計・理由別",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "DESCRIPTIVE"
+        },
+        {
+          "policy": "SUPPORT",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "C02-6",
+      "title": "非正規雇用者数",
+      "period": "2020～2024年",
+      "grain": "全国・年次・男女別",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "C02-15",
+      "title": "業種別雇用変化",
+      "period": "2017～2024年（既存監査による候補55,279行・数値751,425・空欄22,481）",
+      "grain": "産業分類×暦年/月次×規模×就業形態候補。採用時の系列分類は未確定",
+      "selected": [
+        {
+          "policy": "HOURS",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "C03-1",
+      "title": "雇用調整助成金支給件数及び支給額",
+      "period": "2023-09-22公表（累計終期不明）",
+      "grain": "全国・公表時点累計",
+      "selected": [
+        {
+          "policy": "SUPPORT",
+          "method": "EXPOSURE"
+        }
+      ],
+      "role": "SUPPORT_EFFECT_OR_ACCESS",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "C03-6",
+      "title": "生活保護申請件数",
+      "period": "1956～2023年度（申請1956欠測、1957部分年度）",
+      "grain": "全国・年度・月平均及び年度累計",
+      "selected": [
+        {
+          "policy": "SUPPORT",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "SUPPORT_EFFECT_OR_ACCESS",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "C03-13",
+      "title": "支援を受けられなかった人の割合",
+      "period": "2019～2023年度",
+      "grain": "全国・年度別新規相談件数（未受給率の分子・分母なし）",
+      "selected": [
+        {
+          "policy": "SUPPORT",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "POTENTIAL_SUPPORT_ACCESS_GAP",
+      "source": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "C04-1",
+      "title": "全国企業倒産件数",
+      "period": "2017～2024暦年（年次8値）",
+      "grain": "全国×暦年×企業倒産件数・負債総額1000万円以上（件）",
+      "selected": [
+        {
+          "policy": "HOURS",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "C04-4",
+      "title": "業種別倒産件数",
+      "period": "年間・月次2017～2024",
+      "grain": "全国・10産業・暦年／月次",
+      "selected": [
+        {
+          "policy": "QUASI",
+          "method": "DESCRIPTIVE"
+        },
+        {
+          "policy": "HOURS",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "C04-9",
+      "title": "飲食店売上高",
+      "period": "2013～2026年9月（月次）；2013～2025年（年平均）",
+      "grain": "全国・76飲食店・月次／年次・百万円",
+      "selected": [
+        {
+          "policy": "HOURS",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "C05-4",
+      "title": "世帯所得",
+      "period": "2017～2024所得対象年",
+      "grain": "全国・年次・9指標",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "C05-8",
+      "title": "貧困率",
+      "period": "1985～2024年（3年間隔、2018年新旧基準）",
+      "grain": "全国・所得年・世帯類型別",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT_WITH_COVERAGE_EXCLUSIONS",
+      "source": "PASS",
+      "coverage": "LIMITED_PUBLISHED"
+    },
+    {
+      "id": "C06-1",
+      "title": "DV相談件数",
+      "period": "2017～2024年度8年",
+      "grain": "全国・年度・配偶者暴力相談支援センターの相談件数、来所/電話/その他",
+      "selected": [
+        {
+          "policy": "STAYHOME",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "MIXED_SOCIAL_ENDPOINT",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "C06-2",
+      "title": "児童虐待相談対応件数",
+      "period": "2017～2024年度8年",
+      "grain": "全国・年度・児童相談所虐待相談対応件数、虐待4類型、学校/警察経路",
+      "selected": [
+        {
+          "policy": "SCHOOL",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "MIXED_SOCIAL_ENDPOINT",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "C07-9",
+      "title": "文化活動及びスポーツ活動への参加機会",
+      "period": "文化2019～2024年度；スポーツ2016・2021年；阻害要因2020・2021年度；暫定候補2021・2022年度",
+      "grain": "全国成人文化鑑賞・参加制約、全国及び都道府県・男女・年齢スポーツ行動者率、全国成人スポーツ阻害理由；2021年度Q16/Q30・2022年度Q29総数/男女の暫定転記40割合",
+      "selected": [
+        {
+          "policy": "HOURS",
+          "method": "SCOPE_HOLD"
+        },
+        {
+          "policy": "STAYHOME",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "G01-4",
+      "title": "政策決定の科学的根拠",
+      "period": "2020～2023年（資料群）",
+      "grain": "政策関連専門家提言・政府決定資料、個別政策対応未照合",
+      "selected": [],
+      "role": "GOVERNANCE_ETHICS",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "G01-5",
+      "title": "政策発出基準",
+      "period": "2021-04-15",
+      "grain": "全国・分科会提言の判断指標",
+      "selected": [],
+      "role": "GOVERNANCE_ETHICS",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "G01-6",
+      "title": "政策解除基準",
+      "period": "2020～2022年",
+      "grain": "政策イベント別・決定日",
+      "selected": [],
+      "role": "GOVERNANCE_ETHICS",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "G01-8",
+      "title": "政策の事後検証資料",
+      "period": "2020～2024年（監査対象時点）",
+      "grain": "監査報告・事業・指標別",
+      "selected": [],
+      "role": "GOVERNANCE_ETHICS",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "G01-15",
+      "title": "政策の透明性",
+      "period": "2020年以降（資料群）",
+      "grain": "会議資料・議事概要・公文書管理に関する政府説明",
+      "selected": [],
+      "role": "GOVERNANCE_ETHICS",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "P03-10",
+      "title": "政策強度別の効果",
+      "period": "2020～2021年（研究別、連続系列ではない）",
+      "grain": "研究別・地域別の公表推定値またはモデル概要",
+      "selected": [],
+      "role": "PUBLISHED_EFFECT_ESTIMATE",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "G01-16",
+      "title": "政策決定過程における倫理的検討",
+      "period": "2023年1月11日",
+      "grain": "2023-01-11アドバイザリーボードELSI専門家提言・7提案",
+      "selected": [],
+      "role": "GOVERNANCE_ETHICS",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "P01-12",
+      "title": "外出自粛要請",
+      "period": "2020-01-01～2022-12-31（取得済み系列の全期間、1096日）",
+      "grain": "日本全国（NAT_TOTAL）・日次",
+      "selected": [],
+      "role": "POLICY_EXPOSURE",
+      "source": "PASS",
+      "coverage": "COMPLETE"
+    },
+    {
+      "id": "P01-18",
+      "title": "隔離政策",
+      "period": "2023-05-08前後（旧制度開始日未確定）",
+      "grain": "全国・対象者別政策条件",
+      "selected": [],
+      "role": "POLICY_EXPOSURE",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "B02-9",
+      "title": "感染者及び関係者への差別",
+      "period": "2020年3月～2021年9月",
+      "grain": "看護職調査回答者集計",
+      "selected": [
+        {
+          "policy": "ISOLATION",
+          "method": "SCOPE_HOLD"
+        }
+      ],
+      "role": "ETHICS_HARM_OR_SAFEGUARD",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "H03-16",
+      "title": "社会性及び発達への影響",
+      "period": "2014～2020年出生",
+      "grain": "神戸市・18か月健診・出生群",
+      "selected": [
+        {
+          "policy": "SCHOOL",
+          "method": "PUBLISHED_REVIEW"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "P03-9",
+      "title": "政策解除後の効果持続期間",
+      "period": "2020～2021年（研究別、連続系列ではない）",
+      "grain": "研究別・地域別の公表推定値またはモデル概要",
+      "selected": [],
+      "role": "PUBLISHED_EFFECT_ESTIMATE",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "C05-9",
+      "title": "所得格差",
+      "period": "2017・2021・2023調査年",
+      "grain": "全国・世帯単位及び等価所得世帯員単位・4所得定義",
+      "selected": [
+        {
+          "policy": "EMERGENCY",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "POTENTIAL_HARM_ENDPOINT_WITH_COVERAGE_EXCLUSIONS",
+      "source": "PASS",
+      "coverage": "LIMITED_PUBLISHED"
+    },
+    {
+      "id": "NEW-SUPPLY-01",
+      "title": "一般感染対策用品の需給バランス及び配分格差",
+      "period": "2019Q1～2020Q3；2020年6～12月の配布",
+      "grain": "全国・四半期・物資別・施設群別",
+      "selected": [
+        {
+          "policy": "TRIAGE",
+          "method": "DESCRIPTIVE"
+        }
+      ],
+      "role": "MATERIAL_SUPPLY_OR_ALLOCATION",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "X01-1",
+      "title": "全国・都道府県・市区町村",
+      "period": "2020-01-06～2020-06-28（定義台帳記載）",
+      "grain": "都道府県別・日次（市区町村未確認）",
+      "selected": [],
+      "role": "CONFOUNDER_OR_EFFECT_MODIFIER",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "X01-3",
+      "title": "年齢",
+      "period": "2017～2024年",
+      "grain": "全国・年次・性別・19年齢階級（日本人人口）",
+      "selected": [],
+      "role": "CONFOUNDER_OR_EFFECT_MODIFIER",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "X01-4",
+      "title": "性別",
+      "period": "2017～2024年",
+      "grain": "全国・年次・性別・19年齢階級（日本人人口）",
+      "selected": [],
+      "role": "CONFOUNDER_OR_EFFECT_MODIFIER",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "X01-5",
+      "title": "所得",
+      "period": "2021-02-13まで（研究対象終期）",
+      "grain": "47都道府県を対象とした所得群別研究推定値（個票なし）",
+      "selected": [],
+      "role": "CONFOUNDER_OR_EFFECT_MODIFIER_WITH_MEASUREMENT_HOLD",
+      "source": "HOLD",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "X01-12",
+      "title": "障害の有無",
+      "period": "2019年",
+      "grain": "2019年WG・ES・制度利用有無別サンプルクロス集計",
+      "selected": [],
+      "role": "CONFOUNDER_OR_EFFECT_MODIFIER",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "X01-13",
+      "title": "基礎疾患",
+      "period": "2020年4～5月",
+      "grain": "全国インターネット標本・疾患別推定",
+      "selected": [],
+      "role": "CONFOUNDER_OR_EFFECT_MODIFIER",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "X01-16",
+      "title": "季節性",
+      "period": "2020年基準",
+      "grain": "CPI季節品目の重み規則",
+      "selected": [],
+      "role": "CONFOUNDER_OR_EFFECT_MODIFIER",
+      "source": "PASS",
+      "coverage": "HOLD_UNVERIFIED"
+    },
+    {
+      "id": "X01-19",
+      "title": "国内外の経済情勢",
+      "period": "GDP 2017～2024年度；CPI 2010年1月～2026年10月",
+      "grain": "全国・年度GDP（名目・実質）、月次季節調整済CPI",
+      "selected": [],
+      "role": "CONFOUNDER_OR_EFFECT_MODIFIER",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    },
+    {
+      "id": "X01-20",
+      "title": "パンデミック以前からの長期的傾向",
+      "period": "2017～2024年",
+      "grain": "全国・年次・失業率",
+      "selected": [],
+      "role": "CONFOUNDER_OR_EFFECT_MODIFIER",
+      "source": "PASS",
+      "coverage": "PARTIAL_ACQUISITION"
+    }
+  ]
+}
