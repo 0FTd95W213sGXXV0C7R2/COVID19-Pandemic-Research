@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-15T10:38:04.652+09:00",
+  "recorded_at_jst": "2026-12-15T10:47:07.098+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -10327,30 +10327,34 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
+        "reviewed_at_jst": "2026-12-15T10:47:07.098+09:00",
         "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（公表研究の推定値・観測値）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "Shinohara et al., Arch Gerontol Geriatr 2022 98:104562, prospective 2020-2021 Takasaki City six-month frailty incidence in 492 baseline non-frail older study respondents; published counts/FSI definition only.",
+          "reason": "Official open access unmodified 9-page PDF 560,510 bytes saved and readback; GitHub remote full-byte base64 readback and independent SHA-256 matched original archive 10e1c616717f5f4711ef161bf2899ed80394c0aff8c992aa9787576a26ce6030. Original printed 48/492 incident frailty (9.8%) plus 10 other exact denominator/percentage checks 11/11 matched and publication sample flow reconciled. Bounded primary-source evidence only.",
+          "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8524810.1/PMC8524810.1.pdf",
+          "source_sha256": "10e1c616717f5f4711ef161bf2899ed80394c0aff8c992aa9787576a26ce6030",
           "evidence_refs": [
-            "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
-            "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+            "data/audits/CHATGPT_H04_1_SHINOHARA2022_TAKASAKI_FRAILTY_BOUNDED_SOURCE_S_PASS_20261215.json",
+            "data/raw/research/h04-1/shinohara_2022_arch_gerontol_geriatr_104562_pmc8524810.pdf",
+            "data/audits/CHATGPT_H04_1_SHINOHARA2022_PRIMARY_ORIGINAL_QA_20261215.json"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "部分取得（公表研究の推定値・観測値）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "横断的な高齢者の身体活動は背景資料。フレイル新規発生・進行の縦断観測が未確認。"
+          "scope": "Takasaki residents >=65 with prospective 6-month FSI nonfrailty-to-frailty transition (492 selected baseline nonfrail and 48 incident cases), one city, two survey waves 2020-2021.",
+          "reason": "This source is a directly observed bounded prospective frailty transition but does not measure nationwide representative incidence, progression over subsequent stages, or policy-specific causal exposure effects; 706 survey responders and 537 complete questionnaires are not the 492 at-risk denominator.",
+          "study_scope_gap": "Japan-wide frailty incidence/progression, broader care-institution population and age/geographic splits; independent policy exposure inference and full 2017-2024 period remain unfilled."
         },
         "integration": {
           "status": "NOT_ASSESSED",
           "named_use": null,
-          "reason": "No distinct concrete numerator, denominator and source-vintage join specified or approved for assessment."
+          "reason": "No cross-source join of FSI group and pandemic policy exposure has been vetted or authorized."
         },
         "analysis": {
-          "status": "NOT_AUTHORIZED"
+          "status": "NOT_AUTHORIZED",
+          "reason": "No authorization for new inferential or causal analysis; source verification only."
         },
         "risk": {
           "tier": "A",
@@ -10359,7 +10363,22 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 2,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "evidence_refs": [
+          "data/audits/CHATGPT_H04_1_SHINOHARA2022_TAKASAKI_FRAILTY_BOUNDED_SOURCE_S_PASS_20261215.json",
+          "data/raw/research/h04-1/shinohara_2022_arch_gerontol_geriatr_104562_pmc8524810.pdf",
+          "data/audits/CHATGPT_H04_1_SHINOHARA2022_PRIMARY_ORIGINAL_QA_20261215.json"
+        ],
+        "source_versions": [
+          {
+            "publisher": "Elsevier / PMC OA original",
+            "article": "Shinohara et al. 2022 98:104562",
+            "doi": "10.1016/j.archger.2021.104562",
+            "version": "PMC8524810.1",
+            "sha256": "10e1c616717f5f4711ef161bf2899ed80394c0aff8c992aa9787576a26ce6030"
+          }
+        ],
+        "research_scope_gap": "Japan-wide frailty incidence/progression, broader care-institution population and age/geographic splits; independent policy exposure inference and full 2017-2024 period remain unfilled."
       }
     },
     {
@@ -23640,7 +23659,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 95,
+    "reviewed_source_PASS_count": 96,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -23648,9 +23667,9 @@
       "HOLD": 89
     },
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
-    "latest_review_at_jst": "2026-12-15T10:38:04.652+09:00",
+    "latest_review_at_jst": "2026-12-15T10:47:07.098+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 14,
+    "reviewed_source_HOLD_count": 13,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23665,7 +23684,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_P03_9_18_DAY_POST_LIFT_BOUNDED_S_PASS_20261215.json",
+    "latest_decision_audit": "data/audits/CHATGPT_H04_1_SHINOHARA2022_TAKASAKI_FRAILTY_BOUNDED_SOURCE_S_PASS_20261215.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -23693,18 +23712,19 @@
       "X01-1",
       "B03-10",
       "H03-16",
-      "P03-9"
+      "P03-9",
+      "H04-1"
     ],
-    "latest_decision_type": "P03_9_POST_LIFT_2020_06_12_RETAINED_BEHAVIOR_BOUNDED_SOURCE_PASS",
+    "latest_decision_type": "H04_1_TAKASAKI_48_OF_492_PROSPECTIVE_FRAILTY_BOUNDED_SOURCE_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-15T10:40:10.050+09:00",
+      "at_jst": "2026-12-15T10:47:07.098+09:00",
       "items": [
-        "P03-9"
+        "H04-1"
       ],
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_P03_9_18_DAY_POST_LIFT_BOUNDED_S_PASS_20261215.json",
-      "s_pass": 95,
-      "s_hold": 14
+      "audit": "data/audits/CHATGPT_H04_1_SHINOHARA2022_TAKASAKI_FRAILTY_BOUNDED_SOURCE_S_PASS_20261215.json",
+      "s_pass": 96,
+      "s_hold": 13
     },
     "latest_bounded_source_acceptance": {
       "item": "C02-15",
@@ -23715,8 +23735,8 @@
       "legacy_unchanged": true
     },
     "source_status_counts": {
-      "PASS": 95,
-      "HOLD": 14
+      "PASS": 96,
+      "HOLD": 13
     },
     "codex_20261215_latest_batch": "data/audits/CODEX_QA_20261215_BATCH.json",
     "last_bounded_source_acceptance": {
@@ -23752,5 +23772,18 @@
     "legacy_item_qa": "HOLD",
     "global_s_pass": 94,
     "global_s_hold": 15
+  },
+  "h04_1_20261215_bounded_evidence": {
+    "at_jst": "2026-12-15T10:47:07.098+09:00",
+    "audit": "data/audits/CHATGPT_H04_1_SHINOHARA2022_TAKASAKI_FRAILTY_BOUNDED_SOURCE_S_PASS_20261215.json",
+    "original_pdf": "data/raw/research/h04-1/shinohara_2022_arch_gerontol_geriatr_104562_pmc8524810.pdf",
+    "sha256": "10e1c616717f5f4711ef161bf2899ed80394c0aff8c992aa9787576a26ce6030",
+    "source_status": "PASS",
+    "coverage_status": "PARTIAL_ACQUISITION",
+    "integration_status": "NOT_ASSESSED",
+    "analysis_status": "NOT_AUTHORIZED",
+    "legacy_item_qa": "HOLD",
+    "global_s_pass": 96,
+    "global_s_hold": 13
   }
 }
