@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-15T11:02:00+09:00",
+  "recorded_at_jst": "2026-12-15T11:05:00+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -2862,23 +2862,25 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-15T11:05:00+09:00",
+        "audit_reference": "data/audits/CHATGPT_P03_4_MOTIVATE2023_BOUNDED_SOURCE_SHA256_S_PASS_20261215.json",
         "source": {
-          "status": "HOLD",
-          "scope": "関連データあり・直接対応未確認",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "2023 ArashiroらMOTIVATE研究・酸素投与を要する入院COVID-19患者、Delta優勢期/オミクロン初期のワクチン接種群と非接種群における気管挿管または死亡への進展について、原著Table9A/B公表値に限定。",
+          "reason": "LSHTM保管の出版社OA PDF全706729BをGitHubから全量読み戻して純JS SHA-256独立計算、取得時ハッシュと完全一致。SHA256標準テスト2件合格。原著Table9A/Bの既存独立原値20/20照合を再利用。全感染者、行政政策の因果効果、死亡単独アウトカムは対象外。",
+          "source_url": "https://researchonline.lshtm.ac.uk/id/eprint/4671639/1/Arashiro-etal-2023-COVID-19-vaccine-effectiveness-against-severe-COVID-19.pdf",
+          "source_sha256": "485b12091b76df9ae0c64603c91a20e9b3b3cdb525f8e85afc8e107913c950d3",
           "evidence_refs": [
-            "data/audits/R266_PRIORITY_11_DENOMINATOR_GATES_20261211.json",
-            "data/raw/research/issue20-scope/P03-publisher-preview.pdf",
-            "data/audits/CODEX_ISSUE20_SCOPE_CONTENT_RECONCILIATION.json"
+            "data/audits/CHATGPT_P03_4_MOTIVATE2023_BOUNDED_SOURCE_SHA256_S_PASS_20261215.json",
+            "data/audits/CODEX_BATCH_20261215_ADDENDUM_ORIGINAL_QA.json",
+            "data/raw/research/codex-batch-followup-20261215/P03-4_MOTIVATE_LSHTM.pdf"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "関連データあり・直接対応未確認",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "重症化の分母・イベント定義・比較群を備えた直接推定が必要。死亡モデルの転用は保留。"
+          "scope": "原著で定義された酸素投与を要するCOVID-19入院症例のDelta/オミクロン各時期・接種回数・重症化エンドポイント",
+          "reason": "一般感染者や全国の重症化リスク・行政措置の因果抑制効果を直接測定したものではない。表6Bの死亡アウトカムは表9の挿管/死亡への進展と混合禁止。",
+          "study_scope_gap": "政策ごとの重症化抑制効果、日本全国の感染者を分母にした重症化発生率、各時期・接種回数の代表性、母集団選択バイアス。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
@@ -2895,7 +2897,17 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 3,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "research_scope_gap": "政策ごとの重症化抑制効果、日本全国の感染者を分母にした重症化発生率、各時期・接種回数の代表性、母集団選択バイアス。",
+        "source_versions": [
+          {
+            "format": "publisher OA PDF archived at LSHTM",
+            "path": "data/raw/research/codex-batch-followup-20261215/P03-4_MOTIVATE_LSHTM.pdf",
+            "sha256": "485b12091b76df9ae0c64603c91a20e9b3b3cdb525f8e85afc8e107913c950d3",
+            "bytes": 706729,
+            "acquired_at_jst": "2026-12-15T10:04:52.121899+09:00"
+          }
+        ]
       }
     },
     {
@@ -23712,7 +23724,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 99,
+    "reviewed_source_PASS_count": 100,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -23720,9 +23732,9 @@
       "HOLD": 89
     },
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
-    "latest_review_at_jst": "2026-12-15T11:02:00+09:00",
+    "latest_review_at_jst": "2026-12-15T11:05:00+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 10,
+    "reviewed_source_HOLD_count": 9,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23737,7 +23749,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_A03_14_TERASHIMA2022_BOUNDED_SOURCE_SHA256_S_PASS_20261215.json",
+    "latest_decision_audit": "data/audits/CHATGPT_P03_4_MOTIVATE2023_BOUNDED_SOURCE_SHA256_S_PASS_20261215.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -23767,18 +23779,19 @@
       "H03-16",
       "P03-9",
       "H04-1",
-      "A03-14"
+      "A03-14",
+      "P03-4"
     ],
-    "latest_decision_type": "A03_14_TERASHIMA2022_BOUNDED_PDF_SOURCE_SHA256_PASS",
+    "latest_decision_type": "P03_4_MOTIVATE2023_BOUNDED_SOURCE_SHA256_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-15T11:02:00+09:00",
+      "at_jst": "2026-12-15T11:05:00+09:00",
       "items": [
-        "A03-14"
+        "P03-4"
       ],
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_A03_14_TERASHIMA2022_BOUNDED_SOURCE_SHA256_S_PASS_20261215.json",
-      "s_pass": 99,
-      "s_hold": 10
+      "audit": "data/audits/CHATGPT_P03_4_MOTIVATE2023_BOUNDED_SOURCE_SHA256_S_PASS_20261215.json",
+      "s_pass": 100,
+      "s_hold": 9
     },
     "latest_bounded_source_acceptance": {
       "item": "C02-15",
@@ -23789,8 +23802,8 @@
       "legacy_unchanged": true
     },
     "source_status_counts": {
-      "PASS": 99,
-      "HOLD": 10
+      "PASS": 100,
+      "HOLD": 9
     },
     "codex_20261215_latest_batch": "data/audits/CODEX_QA_20261215_BATCH.json",
     "last_bounded_source_acceptance": {
