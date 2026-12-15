@@ -26,6 +26,32 @@ def main():
     if not isinstance(approved,list):
         raise ValueError("Approval register must be a list")
     records=[]
+    # Rendering test uses actual screened data, but never grants formal approval.
+    preview=OUTPUT/"render_test"
+    preview.mkdir(parents=True,exist_ok=True)
+    for row in f[f.classification.isin(["STRONG","BOUNDED_NEAR_ZERO"])].itertuples():
+        points=obs[obs.candidate_id==row.candidate_id].sort_values("period")
+        x,y=points.x_value.to_numpy(float),points.y_value.to_numpy(float)
+        with plt.rc_context({"font.family":"DejaVu Sans","font.size":11,"axes.spines.top":False,"axes.spines.right":False}):
+            fig,(ax,ef)=plt.subplots(1,2,figsize=(10,4.5),layout="constrained")
+            model=sm.OLS(y,sm.add_constant(x)).fit(cov_type="HAC",cov_kwds={"maxlags":3})
+            grid=np.linspace(x.min(),x.max(),150)
+            pred=model.get_prediction(sm.add_constant(grid)).summary_frame()
+            ax.scatter(x,y,s=30,alpha=.55,color="#245575")
+            ax.plot(grid,pred["mean"],color="#17354d")
+            ax.fill_between(grid,pred["mean_ci_lower"].to_numpy(),pred["mean_ci_upper"].to_numpy(),alpha=.15,color="#245575")
+            ax.set(xlabel=row.x_id,ylabel=row.y_id,title="A  Observed association")
+            ef.axvspan(-.3,.3,color="#dce5e9")
+            ef.axvline(0,color="#66747d",lw=.8)
+            ef.hlines(0,row.lo95,row.hi95,color="#245575",lw=1.5)
+            ef.hlines(0,row.lo90,row.hi90,color="#245575",lw=4)
+            ef.scatter(row.beta,0,color="#17354d",zorder=3)
+            ef.set(yticks=[],ylim=(-.5,.5),xlabel="Standardized coefficient",title="B  HAC intervals (90% / 95%)")
+            fig.suptitle(f"Candidate {row.candidate_id} | EXPLORATORY HOLD",fontweight="bold")
+            fig.supxlabel(f"n={len(points)} | {points.period.min()} – {points.period.max()} | BH q={row.q_exploratory:.3g} | Not approved for publication",fontsize=9)
+            for ext in ("png","pdf","svg"):
+                fig.savefig(preview/f"candidate_{row.candidate_id}.{ext}",dpi=400)
+            plt.close(fig)
     for a in approved:
         cid=str(a["candidate_id"])
         d=f[f.candidate_id==cid]
