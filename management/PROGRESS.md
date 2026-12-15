@@ -2981,3 +2981,8 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - [新規監査](../data/audits/CHATGPT_P03_6_HAYASHI_2020_INDEPENDENT_TWO_ORIGINAL_FULL_BYTE_REHASH_20261215.json) は先行 [Dot研究監査](../data/audits/DOT-AUD-20261215-194_P03_6_HAYASHI_PRIMARY_SUPPLEMENT.json) の公式公開原本2件を再利用。GitHub既存PDF 857,091B（SHA256 `0488274810d45f56e38f2beeb4b5e80af12c89748532e52a10d1d3a23f1eb4b4`）、補足XLSX 76,448B（SHA256 `2b8cd5b075eda7c258319ebf4e9cff08b4344a3b5d79a65043b9a4ddf1cc7a0a`）を全量base64読み戻し、独立純JS SHA256演算で各々一致2/2・Git blob一致2/2・バイト数一致2/2。NIST既知の `abc` 検査SHA256 `ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad` 一致。
 - **QA自己訂正**：最初の独立SHA256コードにラウンド定数K[12] `1925078388` が欠落し、XLSXに不正な計算値を出した。一時的な不一致は**原本改ざんやソース差ではなく検証コードの誤り**である。素数の立方根の小数部から64定数を生成する訂正版で再計算し一致を確定。誤計算値は監査JSONに残して追跡可能にした。
 - 先行の補足表数値2,592/2,592の同一ブック内整合と大阪1ラベル不一致の監査は再実施せず、証拠共有。原本2件の**限定S-PASS**のみ支持。モデル出力を実測病床・診療改善・政策因果効果と混同できないため、正式P03-6項目は **S-HOLD/C-PARTIAL_ACQUISITION/I-NOT_ASSESSED/A-NOT_AUTHORIZED**、109項目のS-PASS104・S-HOLD5、新規項目昇格0。JPSRE v20の原本保存制限は継続、Codex0、再ダウンロード0。
+
+### 2026-12-15 JST／SAP後続：共通分析データ基盤の論理設計・109項目ゲート
+- ユーザーの分析段階移行承認に基づき、[共通データ基盤の設計](ANALYSIS_COMMON_BASE_20261215.md)・[5ファミリー/14中核候補/10用途別I-QA契約](../data/metadata/ANALYSIS_COMMON_BASE_SCHEMA_20261215.json)・[109項目全件の分析可能性ゲート](../data/metadata/ANALYSIS_READINESS_GATE_109_20261215.json)を保存し、各ファイル保存後読み戻し全文一致。記録日2026-12-15 JST、正確な書込時刻は独立検証していない。
+- 固定ソース台帳時点2026-12-15T11:45:06+09:00：S-PASS104/HOLD5、C COMPLETE19/LIMITED5/PARTIAL79/HOLD_UNVERIFIED6、I NOT_ASSESSED105/HOLD3/既存限定PASS1、旧七条件PASS20/HOLD89。A NOT_AUTHORIZED109はユーザー新許可前の台帳値。今回新しいI/A-PASS昇格0、実データ統合0、統計モデル0、原本再取得0。Codex新規呼出なし。
+- 次：既存原本の版・座標を確認した後、全国日次のP01-2/E00-1のnamed-use I-QAを行う。条件適合時のみ再現可能な分析実施へ進む。未合格の結合をモデルへ使用しない。
