@@ -4123,3 +4123,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T10:37:54.983+09:00／C03-13 原本画像照合
 - [監査](../data/audits/CHATGPT_C03_13_MHLW_HOUSEHOLD_SUPPORT_20261215.json)：公開PDF第50ページ画像で既存28値一致、総合支援金7値追加。調査概要706件に対し図715/712/710件、総合支援金n不明。適格者分母なし、原本保存読戻し未達。S-HOLD維持、分析なし。
+
+### 2026-12-15T10:38:04.652+09:00／H03-16 神戸市出生コホート原著・独立SHA確認と限定S-PASS
+- [正式H03-16限定S-PASS監査](../data/audits/CHATGPT_H03_16_KYONO2026_KOBE_BOUNDED_SOURCE_S_PASS_20261215.json)、[取得・構造監査](../data/audits/CHATGPT_H03_16_KYONO2026_OFFICIAL_PDF_ARCHIVE_QA_20261215.json)、[無改変OA原本PDF](../data/raw/research/h03-16/kyono_2026_bmjpaedsopen_original.pdf)、[GitHub Actions](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49439703170)。DOI https://doi.org/10.1136/bmjpo-2025-003832。出版社直接PDFはHTTP403のため公式PMC OA配布版から取得し、JPSRE v20は禁止ホストを迂回せず取得0件。
+- 2026年出版の神戸市18か月児健診後方視的出生コホート：63,703例、主比較の出生期前41,521例、流行期5,039例、中間出生期17,143例は定義を分離。原本463,289B、7ページ、公式OA取得時SHA-256 8e8101dbdce80cff07288d83231a41aa348f72f8a5467324be31213cf081af92、GitHub遠隔PDF全バイトを独立JavaScript SHA-256再計算し一致。報告分子・分母の割合10/10一致、元原著表3・定義を監査。感染流行期の神経発達異常・言語発達は公表増加だが社会的スキル（0.63%対0.58%）の有意差は示されず、個別政策の因果効果ではない。
+- [正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)：H03-16 S=PASS（神戸市出生コホート・原著に掲載された発達・言語・社会的スキルの記述値に限定）、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。S-PASS93→94、S-HOLD16→15（総109）、旧七条件PASS20/HOLD89不変、新規独自分析0。先行B03-10の昇格と合計本ターン新規2件。
+- 残件：神戸以外の地域・学童期や長期追跡、個人レベルの要因、COVID感染・感染対策の効果分離。既存原本は再取得しない。研究対象縮小・無断補完・C/I/A自動認定は禁止。
