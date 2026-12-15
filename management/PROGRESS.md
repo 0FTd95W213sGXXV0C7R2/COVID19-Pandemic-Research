@@ -2528,3 +2528,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 10:01:05 JST — A03-14 section 8 QA
 [Audit](../data/audits/A03-14_DIRECT_CITATION_GATE_20261215.json): direct citation scope only; no unused table extraction. PMC CAPTCHA and JPSRE acquisition result recorded; no new independent numeric matches or S-PASS. S-HOLD; C partial; I not assessed; A not authorized.
+
+
+### 2026-12-15T10:02:10.261+09:00／H01-3：日本の超過死亡公開CSVとFarrington法の第三モデルを同定、原本取得は許可経路外
+- [固定監査JSON](../data/audits/CHATGPT_H01_3_EXDEATHS_FARRINGTON_PUBLISHED_DATA_ASSET_SCOPE_AND_VERSION_GATE_20261215.json)を2026-12-15T10:01:51.567+09:00保存（commit `bfa109f71aa530c0ea8a4db3aa84913947c812e5`）、GitHub全文読み戻し一致。[研究班公表ページ](https://exdeaths-japan.org/en/)の実際の公開リンクから全死因系列 `Observed.csv`、`Estimates.csv`、`Estimates_weighted.csv`、`R_code.R` の4資料URLを同定。死因別ZIP4種とは対象・公表形式が違う。ホームページは2026-07-07更新告知で全死因2025年12月、主な死因2025年10月まで公表と記載。実CSVの列・行・版は今回未取得につき**検証0件**。
+- 研究班の公表定義では**Farringtonアルゴリズム**、観測死亡数とモデルの点推定・**95%片側予測閾値**による超過/過少死亡の範囲を表示。閾値を跨がないと0に切る表示規則があり、Onozuka 2022／Devanathan 2025の**2段階中断時系列モデルの超過死亡数・両側empirical CI**とは計算モデルと不確実性の定義が異なる。2022-06-09/2022-10-20に全国算出方法の変更告知も存在。変更前後の説明本文は今回アクセス不能で、詳細/適用ヴィンテージを推測しない。
+- JPSRE v20で公式CSV `https://exdeaths-japan.org/data/Observed.csv`を1回登録済み許可ホストとして試行したが、2026-12-15T10:01:19.826+09:00 **`OFFICIAL_HOST_NOT_APPROVED`**、validation段階・通信0・受信0B・原本保存false、再試行不要。ウェブ配布リンクもクリック直接取得不能、container downloaderも失敗。許可回避・別ドメイン偽装・ソース/数値推定は禁止。
+- **H01-3 S=HOLD、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED**継続。既存JPSREから公式全死因月次96セル原本の限定S-PASSと別の追加資料であり、新規原本S-PASS0、109件S-PASS92/HOLD17、旧20/89維持。実CSVのダウンロード・解析0、独立統計分析・モデル推定0、開発・配備0。再開点：正規にサポートされた外部配布経路を確保後に原本SHA-256/JST/読み戻し・CSV座標・更新ヴィンテージと閾値の定義を監査。公式公表値とモデル推定を混同しない。
