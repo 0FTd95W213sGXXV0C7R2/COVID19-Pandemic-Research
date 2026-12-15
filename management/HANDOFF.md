@@ -4087,3 +4087,8 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T10:26:51.726+09:00／H02-3 原著PDF取得制約
 - [監査](../data/audits/CHATGPT_H02_3_FRONTIERS_HOST_GATE_20261215.json)：JPSRE v20出版社PDFはOFFICIAL_HOST_NOT_APPROVED、通信なし・保存0B。Codexの正規原本取得経路へ引き継ぐ。S-HOLD維持、新規PASS・分析0。
+
+### 2026-12-15 10:28 JST／X01-5 所得：国民生活基礎調査公表表の同定とJPSRE永続保存停止
+- [証拠JSON](../data/audits/CHATGPT_X01_5_2022_INCOME_QUINTILE_ESTat_SOURCE_AND_COLLECTION_SAVE_GATE_20261215.json)。JPSRE v20でe-Stat国民生活基礎調査2022年の所得五分位境界・中央値・年次推移表 `0002042789`（185座標、単位万円）を公式検索・メタデータ直接確認。検索は2022年調査で対象1表・全1表、メタ取得2026-12-15T10:27:35.422+09:00。初回API値は10/185座標で全件原値検証ではない。2020年調査中止（2019所得）、一部年の除外地域を注記として維持。
+- owner永続ジョブ `4e1ba6405e60f943ee0ccbe3de338d3d4590174c6bdc9bdc17f75d69f6f13146` は `PAUSED/save_failed`、検証済みページ0・行0、revision2固定。計5回のresumeでは進展せず、以後の再試行は中止。GitHubの監査のみ保存・読み戻しPASS、**統計原本のownerアーカイブ保存PASSではない**。技術障害はCodex側の保護Preview検証に委譲。
+- この表は**全国世帯の所得五分位境界**であり既存X01-5の47県研究・個人等の同一標本所得共変量とは定義が異なるため代用不可。**X01-5 S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED**、新規項目S-PASS0、直近109項目S-PASS92/HOLD17、旧20/89維持。次：当該研究原著で所得区分・所得年・対象・地域の直接根拠を確定し、必要なら別原典だけ取得。
