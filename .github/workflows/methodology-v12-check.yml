@@ -3,6 +3,7 @@ on:
   push:
     branches: [research/acquisition-qa-r142]
     paths:
+      - scripts/methodology_v12_fdma_descriptive.py
       - scripts/methodology_v12_additional_descriptive.py
       - scripts/methodology_v12_primitives.py
       - scripts/methodology_v12_input_audit.py
@@ -47,6 +48,7 @@ jobs:
       - run: python scripts/methodology_v12_confirmed_batch.py
       - run: python scripts/methodology_v12_figure_screen.py
       - run: python scripts/methodology_v12_additional_descriptive.py
+      - run: python scripts/methodology_v12_fdma_descriptive.py
       - uses: actions/upload-artifact@v4
         with:
           name: methodology-analysis-results
