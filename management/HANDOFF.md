@@ -4514,3 +4514,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 共通基盤の[機械可読スキーマ](../data/metadata/ANALYSIS_COMMON_BASE_SCHEMA_20261215.json)にJ11の結合禁止条件とP03-6のF5マッピングを追記。元14→15候補、元10→11 named-use契約。[109項目ゲート](../data/metadata/ANALYSIS_READINESS_GATE_109_20261215.json)にP03-6のJ11=HOLDを追記しているが**元109件のI総数や原本S判定は上書きしていない**。正式S=PASS104/HOLD5、P03-6 S=HOLD、A05-13 S=HOLD、新規S-PASS/I-PASS=0、実データ結合・モデル分析=0。
 - JPSRE v20の `get_service_capabilities` 14:34:11 JST（成功時刻09:21～09:52と古い）のみ取得成功。e-Stat `search_statistics` 1件、`get_metadata` 3件はHTTP403、公式新規数値0。JPSRE転送予約残65Bの先行正規診断あり、原本再取得・ストレージ読戻しの再試行なし。Codex0。
 - 次のP03-6昇格ゲートは2020の同時点・県別COVID占有病床と実稼働職員対応病床、宣言実適用、共変量・比較設計、観測アウトカムの証拠が揃うこと。Hayashi補足を臨床実績・対策の因果効果として登録しない。
+
+
+### 2026-12-15T14:38:37.371+09:00／P03-6 2ターン認定ゲート固定
+- [監査](../data/audits/P03-6_TWO_TURN_SOURCE_GATE_20261215.json)：Hayashi原本2件の既存SHA・数値監査を共有。実取得JSTと直接引用座標を確認し限定S認定を審査。Sugishita原本は別候補として未取得を明示。DOIアクセス失敗、JPSRE転送再試行なし。正式昇格0。
