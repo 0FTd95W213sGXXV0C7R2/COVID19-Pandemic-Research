@@ -1,0 +1,15 @@
+name: Locate current QA register
+on:
+  push:
+    paths:
+      - '.github/workflows/h01-12-register-locate.yml'
+  workflow_dispatch:
+jobs:
+  locate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git ls-tree -r --name-only HEAD | grep -Ei 'register|ledger|台帳|qa_v2|s_pass|s-pass' || true
+          git fetch --no-tags --depth=1 origin research/acquisition-qa-r142
+          git ls-tree -r --name-only FETCH_HEAD | grep -Ei 'register|ledger|台帳|qa_v2|s_pass|s-pass' || true
