@@ -2694,3 +2694,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T10:57:59.790+09:00／C03-13 保存原本検索続行
 - [監査](../data/audits/CHATGPT_C03_13_MINIREN_20261215.json)：offset 64以降の検索結果を保存。最終ページ結果：{"offset":416,"items":[],"nextOffset":null,"scannedCount":5,"matchedCount":0,"returnedCount":0,"indexedScanComplete":true,"coverageComplete":false,"indexCoverage":"REGISTERED_OWNER_ORIGINALS_ONLY","unavailableCount":0,"qualityState":"HOLD"}。原本再取得なし、S-HOLD維持。
+
+
+### 2026-12-15T10:59:07.098+09:00／C03-13 民医連原本取得障害
+- [監査](../data/audits/CHATGPT_C03_13_MINIREN_20261215.json)：登録421件検索完遂後、公式PDF取得を試行。OFFICIAL_HOST_NOT_APPROVED、通信なし、0バイト。Codexへ正規取得経路の対応を引き継ぐ。S-HOLD維持。
