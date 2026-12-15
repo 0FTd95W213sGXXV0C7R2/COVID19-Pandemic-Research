@@ -4102,3 +4102,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 ### 2026-12-15T10:31:43.496+09:00／DOT-AUD-20261215-192・H04-1：訂正文の標題と出版社の登録先が不一致
 - [訂正文の出版社登録（Crossref）](https://api.crossref.org/works/10.1016/j.archger.2022.104655)では標題にフレイル研究の論文番号104562を示す一方、出版社提供の `update-to` は社会参加と生活機能障害の別研究104632を指す。[PubMed](https://pubmed.ncbi.nlm.nih.gov/35358790/)だけの差ではない。目的確認1/1、不一致1（書誌照合固有1、無作為検査ではない）、原著数値の新規照合0。出版社の訂正本文はHTTP 403で、どの記述を訂正したか、数値への影響は未確認。
 - 高崎市の両原著PDFをNLMの公開配布版から取得（455,625 B／560,510 B）、配布元MD5一致・独立SHA-256算出。公開再配布許可は確認できなかったため、公開GitHubにPDFを転載せず[版・ハッシュ・書誌監査](../data/audits/DOT-AUD-20261215-192_H04_1_FRAILTY_CORRIGENDUM_AND_SOURCE_BYTES.json)のみ保存。先行の分母・原値照合は再集計せず、訂正の確証が出るまで引用上の留保とS-HOLDを維持。今後は訂正本文または正式な登録更新が得られた場合のみ再確認。
+
+### 2026-12-15T10:34:28.665+09:00／B03-10 原著保存・独立QA：限定S-PASS正式昇格
+- [限定S-PASS監査](../data/audits/CHATGPT_B03_10_MORI2026_27_OF_50_BOUNDED_SOURCE_S_PASS_20261215.json)、[原著表・範囲の監査](../data/audits/CHATGPT_B03_10_MORI2026_PUBLISHER_2020_2023_DECISION_SUPPORT_SCOPE_GATE_20261215.json)、[取得監査](../data/audits/CODEX_B03_10_MORI2026_PUBLISHER_ORIGINAL_SOURCE_QA_20261215.json)を保存・読戻し。出版社[DOI](https://doi.org/10.1186/s12910-026-01442-2)、[無改変原本PDF](../data/raw/research/b03-10/mori_2026_bmc_medical_ethics_27_93_original.pdf)、[取得Actionsログ](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49439143962)。
+- 2026年刊行論文、2025年2～3月に高度救命救急センター50施設を対象とする2020～2023年の回顧調査、回答27施設。出版社PDF 1,538,885 B／12ページ、SHA-256 a29d669c27cb655ac8a1c240fee27783b1c505f607031e0f7bfe0a44ebfb8727。GitHub原バイト全量をbase64読み戻し、研究側の独立JavaScript SHA-256と一致、PDFマジック・EOF確認。出版社本文・PDF表2～5の分母を区別し、公表割合14/14算術照合一致。生調査個票の独立監査は未実施。
+- 正式[109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json)を更新：B03-10 S=PASS（公開原著の回答27施設に関する公表件数・割合に限定）／C=PARTIAL_ACQUISITION／I=NOT_ASSESSED／A=NOT_AUTHORIZED。全体S-PASS92→93、S-HOLD17→16、109不変。旧七条件20/89不変、分析0。新規原本1件、既存原本の重複取得0。
+- 限界：非回答23施設、対象外病院、都道府県別（原著識別子なし）、同時点の現場原記録や院内ルールの内容・遵守実績は未検証。ルールあり7/10対なし3/17の記述割合を因果効果とみなさない。JPSRE v20は出版社ドメインをOFFICIAL_HOST_NOT_APPROVEDで登録前拒否（通信0B）。許可制限を迂回せず、GitHub Actionsで出版社公式URLから取得・保存。
+- 次：残16件の他項目へ。同一PDFの再取得・重複監査はしない。研究要求上の未観測施設・時点別実運用は独立一次出典が得られたときに別監査。
