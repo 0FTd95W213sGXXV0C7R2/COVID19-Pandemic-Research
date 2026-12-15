@@ -2911,3 +2911,8 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - `m1704.pdf` 印刷p10（PDF index 9）の公式注記が「平成28年以前の実数は、平成29年１月の標本交替により生じた変動を調整した値である」と明記。よって隣接公表時点での年次系列変更と標本交替に伴う遡及調整との対応を一次資料で確認。ただし2024年更新DBと各月12数値の差異がいつ発生したか、調整係数は未検証。S-PASS根拠の原本バイト保存・SHA-256独立読み戻しは未実施。
 - JPSRE v20で2017年5月／6月公表の公式カタログ計17件を完全走査し、版固定XLS `statInfId=000031583791`（2017-05-31）、`000031596574`（2017-06-30）を確定。原本追加DLは行わずアーカイブ権限障害を反復しない。
 - 監査証拠：[2017年6月30日遡及調整・4年比較](../data/audits/CHATGPT_C04_9_2017_06_30_OFFICIAL_RETROSPECTIVE_ADJUSTMENT_BREAK_20261215.json)（GitHub保存・再読確認）。C04-9 S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED、新規正式S-PASS0。Codexと未許可統計分析なし。
+
+
+### 2026-12-15T12:08:00.312+09:00 / C03-13 公式原値全数照合
+- JILPT表3の公式ページ再取得・独立転記比較84/84一致、不一致0。 [監査](../data/audits/C03-13_OFFICIAL_WEB_84_CELL_QA_20261215.json) (04799413a92593f092c82ab6e0c5c12dc691f946)。
+- 原本HTTPバイト保存・SHA未検証のためS-HOLD維持、新規昇格0。Firecrawl残高不足、JPSRE保存検索結果: {"text":"{\"items\":[],\"nextOffset\":128,\"scannedCount\":32,\"matchedCount\":0,\"returnedCount\":0,\"indexedScanComplete\":false,\"coverageComplete\":false,\"indexCoverage\":\"REGISTERED_OWNER_ORIGINALS_ONLY\",\"unavailableCount\":0,\"qualityState\":\"HOLD\"}"}。受給資格・受給実績はCの不足として別管理。B03-9対象外。次回は原本バイト取得経路を優先。
