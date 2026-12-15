@@ -358,6 +358,25 @@
       "note": "Must match numerator and denominator",
       "data_materialized": false,
       "stage": "MAPPING_ONLY_NOT_JOINED"
+    },
+    {
+      "item_id": "P03-6",
+      "logical_table": "published_effect_estimate",
+      "entity": "model_scenario_prefecture",
+      "time_grain": "hypothetical_scenario_not_observation_date",
+      "semantic_measure": "model_projected_peak_hospital_bed_and_ICU_demand",
+      "qa": {
+        "S": "HOLD",
+        "C": "PARTIAL_ACQUISITION",
+        "I": "HOLD_FOR_NAMED_USE"
+      },
+      "note": "Hayashi 2020 47-prefecture 18-scenario model is peer-reviewed and existing PDF/XLSX originals have bounded byte-integrity PASS; this does not grant source PASS to full P03-6 effect indicator or actual staffed capacity.",
+      "data_materialized": false,
+      "stage": "MAPPING_ONLY_NAMED_JOIN_BLOCKED",
+      "evidence": [
+        "data/audits/DOT-AUD-20261215-194_P03_6_HAYASHI_PRIMARY_SUPPLEMENT.json",
+        "data/audits/CHATGPT_P03_6_A05_13_MODEL_DEMAND_VS_OBSERVED_BEDS_NAMED_I_GATE_20261215.json"
+      ]
     }
   ],
   "named_join_contracts": [
@@ -500,6 +519,25 @@
         "release vintages flagged"
       ],
       "forbidden": "No causal join, FY/CY join or generalized GDP integration; only prior bounded descriptive use."
+    },
+    {
+      "id": "J11",
+      "left": "P03-6",
+      "right": "A05-13",
+      "use": "compare Hayashi 2020 hypothetical second-wave peak hospital and ICU demand with actual contemporaneous staffed COVID-19 bed supply ONLY after the observed denominator and intervention estimand are verified",
+      "status": "HOLD_FOR_NAMED_USE",
+      "checks": [
+        "same calendar period and publication vintage",
+        "hypothetical model scenarios must not be relabeled observed policy outcomes",
+        "same-prefecture valid keyed code crosswalk, account for Total!A31 malformed label",
+        "same COVID/ICU patient definition and bed capacity staff availability",
+        "original 2024 hospital report 174 literal dash symbols require publisher note semantics; never zero-fill",
+        "real local policy exposure and comparison counterfactual need identification; no automatic policy effectiveness inference",
+        "separate external observed hospital utilization from authored model projection"
+      ],
+      "forbidden": "Do not divide hypothetical 2020 hospitalization peak by 2024 reported beds, call projected surplus observed relief, or infer causal effects from the scenario or before/after utilization.",
+      "audit": "data/audits/CHATGPT_P03_6_A05_13_MODEL_DEMAND_VS_OBSERVED_BEDS_NAMED_I_GATE_20261215.json",
+      "reviewed_at_jst": "2026-12-15T14:36:28+09:00"
     }
   ],
   "remaining_requirements": [
