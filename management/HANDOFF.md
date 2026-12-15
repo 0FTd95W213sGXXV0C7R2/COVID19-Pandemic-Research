@@ -4083,3 +4083,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - [新規一次資料探索監査](../data/audits/CHATGPT_A05_13_20240327_OFFICIAL_SNAPSHOT_VS_STAFF_GMIS_SCOPE_20261215.json)：厚労省[療養状況・病床数調査](https://www.mhlw.go.jp/stf/seisakunitsuite/newpage_00023.html)に**2024年3月27日0時時点**の結果が掲載されていることを確認。厚労省[G-MIS公式案内](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00130.html)には病床・医療スタッフ状況の把握目的が明示されている。ただし当該日・施設別の実働人員・人時を掲載した同定義の公表原本は**未確認**。病床スナップショットと勤務人時を同一視せず、公開不存在も断定しない。
 - [病床機能報告の制度説明](https://www.mhlw.go.jp/content/12404000/000933890.pdf)では構造・人員配置の7月1日時点と年間指標を分離。既存令和5年度施設票のSHA・構造監査を再利用、原本再ダウンロード0、追加数値セル照合0。JPSRE本体[Issue #65](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/65)はCodexの隔離Previewで安全検証を要し、本作業で修正・本番検証を実施したものではない。
 - **A05-13：S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED**。109項目の直近既知集計S-PASS92/HOLD17維持、新規昇格0、分析0。再開：2024-03-27の厚労省公表データの施設粒度を原表確認し、G-MIS等から同日・同施設の実働人数/人時一次資料を特定。見つからない場合は公表範囲の公式資料を記録し、推測で補完しない。
+
+
+### 2026-12-15T10:26:51.726+09:00／H02-3 原著PDF取得制約
+- [監査](../data/audits/CHATGPT_H02_3_FRONTIERS_HOST_GATE_20261215.json)：JPSRE v20出版社PDFはOFFICIAL_HOST_NOT_APPROVED、通信なし・保存0B。Codexの正規原本取得経路へ引き継ぐ。S-HOLD維持、新規PASS・分析0。
