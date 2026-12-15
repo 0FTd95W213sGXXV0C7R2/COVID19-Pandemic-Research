@@ -1,0 +1,90 @@
+name: B03-9 Yoshida JACSIS source original QA
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: [.github/workflows/b03-9-yoshida2022-primary-source-qa.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+      - name: Retrieve NLM source with explicit provenance and verify bounded published metrics
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import datetime,hashlib,json,pathlib,re,urllib.request,xml.etree.ElementTree as ET
+          tz=datetime.timezone(datetime.timedelta(hours=9))
+          def now(): return datetime.datetime.now(tz).isoformat(timespec="milliseconds")
+          doi="10.1093/fampra/cmac016"
+          url="https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC9037356/unicode"
+          record={"item_id":"B03-9","recorded_at_jst":now(),"source_url":url,"doi":doi,"pmcid":"PMC9037356",
+           "title":"Impact of state of emergency for coronavirus disease 2019 on hospital visits and disease exacerbation: the Japan COVID-19 and Society Internet Survey",
+           "initial_fetch_started_jst":now(),"license":"UNVERIFIED","original_saved":False,"new_statistical_analysis":False}
+          try:
+            req=urllib.request.Request(url,headers={"User-Agent":"COVID19-Pandemic-Research-QA/1.0 (academic source checking)","Accept":"application/xml,text/xml"})
+            with urllib.request.urlopen(req,timeout=28) as f:
+              record["http_status"]=f.status;record["response_url"]=f.url
+              record["content_type"]=f.headers.get("Content-Type")
+              body=f.read(2000001)
+              record["http_received_jst"]=now()
+            assert record["http_status"]==200 and len(body)<2000001
+            assert body.lstrip().startswith(b"<?xml") or b"<collection" in body[:1000]
+            root=ET.fromstring(body)
+            entries=[e.text or "" for e in root.iter("text")]
+            fulltext="\n".join(entries)
+            assert "7747" in fulltext.replace(",",""),"N_MISSING"
+            assert "17.7" in fulltext and "2.1" in fulltext and "4.9" in fulltext and "5.3" in fulltext,"PERCENT_MISSING"
+            assert "3.33" in fulltext and "2.83" in fulltext and "1.53" in fulltext,"OR_MISSING"
+            assert "2020" in fulltext,"YEAR_MISSING"
+            record["source_bytes"]=len(body);record["source_sha256"]=hashlib.sha256(body).hexdigest()
+            record["extracted_text_chars"]=len(fulltext)
+            record["metrics"]={"study_participants":7747,"avoidance_percent":17.7,"postponed_hospitalization_or_surgery_percent":2.1,"ran_out_of_drugs_percent":4.9,"exacerbation_percent":5.3,"exacerbation_OR_mental_disease":3.33,"exacerbation_OR_chronic_pain_headache":2.83,"exacerbation_OR_diabetes":1.53}
+            record["metric_presence_in_primary_xml"]="PASS_8_PUBLISHED_FIELDS"
+            license_passages=[e.text or "" for e in root.iter("text") if "creative commons" in (e.text or "").lower() or "creativecommons.org/licenses" in (e.text or "").lower()]
+            record["license_extracts"]=license_passages[:2]
+            license_ok=any(("creativecommons.org/licenses/by" in t.lower() or "creative commons attribution" in t.lower()) for t in license_passages)
+            record["license"]="CC_LICENSE_TEXT_PRESENT" if license_ok else "UNVERIFIED"
+            if license_ok:
+              out=pathlib.Path("data/raw/research/b03-9/yoshida2022_jacsis_pmc9037356_original_bioc.xml")
+              out.parent.mkdir(parents=True,exist_ok=True)
+              out.write_bytes(body)
+              assert hashlib.sha256(out.read_bytes()).hexdigest()==record["source_sha256"]
+              record["original_saved"]=True
+              record["raw_path"]=str(out)
+              record["source_qa_candidate"]="REVIEW_BOUNDED_ACCESS_RATES_WITH_FULL_INDEPENDENT_READBACK"
+            else:
+              record["source_qa_candidate"]="HOLD_LICENSE_UNVERIFIED_PRIVATE_RETRIEVAL_ONLY"
+            record["bounds"]=["Self-reported cross-sectional internet survey during Apr-May 2020, not national population-wide administrative counts","Observational associations among people reporting diseases; not causal policy effect","Disease subgroup values do not establish geographic, age, disability or income multidimensional access gaps","Raw JACSIS participant data unavailable; no individual-level inference"]
+          except Exception as e:
+            record["failure_type"]=type(e).__name__;record["failure_detail"]=str(e)[:360]
+            record["source_qa_candidate"]="HOLD_SOURCE_FETCH_OR_CONTENT_ERROR"
+          audit=pathlib.Path("data/audits/CHATGPT_B03_9_YOSHIDA2022_PRIMARY_SOURCE_GATE_20261215.json")
+          audit.parent.mkdir(parents=True,exist_ok=True)
+          audit.write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({k:v for k,v in record.items() if k!="license_extracts"},ensure_ascii=False))
+          PY
+      - name: Commit rights-gated result with bounded push retries
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/audits/CHATGPT_B03_9_YOSHIDA2022_PRIMARY_SOURCE_GATE_20261215.json
+          if [ -f data/raw/research/b03-9/yoshida2022_jacsis_pmc9037356_original_bioc.xml ]; then
+            git add data/raw/research/b03-9/yoshida2022_jacsis_pmc9037356_original_bioc.xml
+          fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "audit(B03-9): retain rights-aware NLM source receipt and bounded observed evidence"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin research/acquisition-qa-r142
+            if git push origin HEAD:research/acquisition-qa-r142; then exit 0; fi
+            sleep 2
+          done
+          exit 1
