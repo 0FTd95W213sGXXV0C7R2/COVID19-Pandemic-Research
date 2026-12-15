@@ -32,3 +32,7 @@ After each packet commit actual artifacts and update the existing results JSON a
 
 ### 2026-12-15 09:56:15 JST — P03-4
 [Host blocker](../data/audits/P03-4_MOTIVATE_HOST_BLOCK_20261215.json): LSHTM PDF host not approved; no network attempted. Codex to obtain authorized original, verify SHA256 and resolve CI discrepancies against publisher tables; do not bypass policy. S-HOLD.
+
+
+### 2026-12-15 10:02:47 JST — A03-14 Codex handoff
+[Acquisition gate](../data/audits/A03-14_DIRECT_CITATION_GATE_20261215.json). Obtain authorized publisher original for DOI 10.1177/03000605221097375; JPSRE host not approved. Verify original bytes, SHA256 and readback; section 8 direct citation scope (table 2 diagnostic interval and relevant definitions), no unused full-table extraction. Prior numeric claims require original confirmation. S-HOLD; no analysis authorization.
