@@ -1,0 +1,53 @@
+{
+  "recorded_at_jst": "2026-12-15T18:56:00+09:00",
+  "recorded_at_precision": "minute; approximate session timestamp",
+  "scope": "H01-12 row-level applicability preflight; source QA is not equivalent to CSV-row QA",
+  "source_repository": "0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research",
+  "references": {
+    "current_manager": "data/analysis_items/H19_formal_row_scope_current_20261215.json",
+    "formal_crosswalk": "data/analysis_items/H19_formal_QA_crosswalk_20261215.json",
+    "register_diff": "data/analysis_items/H19_latest_register_diff_20261215.json",
+    "data_csv": "data/analysis_items/H01-12.csv",
+    "historic_api_audits": [
+      "data/audits/H01_WHO_GHE_660_AUDIT_20261207.json",
+      "data/audits/H01_WHO_GHE_INTEGRATED_AUDIT_20261207.json"
+    ]
+  },
+  "findings": {
+    "items_in_manager": 19,
+    "manager_total_rows": 61596,
+    "manager_confirmed_numeric": 990,
+    "manager_quality_annotations_applied": 953,
+    "manager_quality_annotations_pending": 47,
+    "h01_12_csv_rows": 8580,
+    "h01_12_csv_blob": "7b339534f6429f311ea98f9fb73e794e3059e37e",
+    "formal_item_adoption": "NOT_ADOPTED",
+    "source_qa": "PASS",
+    "source_qa_scope": "WHO 2019 Japan, disease code 395; YLD/YLL/DALY published point estimates, 8 age tables × 3 sex categories × 3 indicators",
+    "coverage": "PARTIAL_ACQUISITION",
+    "analysis": "NOT_AUTHORIZED",
+    "confirmed_h01_12_numeric_csv_lines": 0,
+    "remaining_h01_12_unconfirmed": 8580,
+    "historic_2019_2023_api_rows": 660,
+    "historic_2019_2023_api_rows_unique": 660,
+    "historic_api_limitation": "API transcription only; independent XLSX comparison unresolved in 2026-12-07 record; 2019 COVID YLD interpretation unresolved",
+    "source_evidence_paths_unavailable_on_default_branch": [
+      "data/audits/CODEX_QA_20261215_H01-12_SOURCE.json",
+      "data/audits/CHATGPT_H01_12_2019_COVID_YLD_AGE_SEX_PRIMARY_API_STRUCTURE_20261214.json"
+    ]
+  },
+  "row_gate": {
+    "status": "HOLD_MAPPING",
+    "reason": "2019, cause-code 395 and published point-estimate scope must be matched to each exact CSV field, year, sex, age, cause code, source vintage, and original cell coordinate. CSV also contains rate/uncertainty fields and 2019-2023 observations beyond bounded source recognition.",
+    "eligible_lines": [],
+    "prohibited_auto_promotion": "Do not mark all 8580 CSV rows as source QA PASS or authorize analysis based only on item-level source QA.",
+    "next_checks": [
+      "Read full H01-12.csv with streamed/paginated approach and count rows by year, age, sex, cause and value type",
+      "Retrieve formally referenced workbook QA artifacts from their recorded branch and verify original-cell coordinates",
+      "Develop exact row-level scope masks for 2019 code 395 three point-estimate indicators, separately document exclusions",
+      "Retain NOT_AUTHORIZED until formal adoption and named integration review"
+    ]
+  },
+  "changes_to_source_csv": false,
+  "changes_to_formal_qa": false
+}
