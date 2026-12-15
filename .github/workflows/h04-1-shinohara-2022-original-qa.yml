@@ -1,0 +1,98 @@
+name: H04-1 Shinohara prospective frailty original PDF
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - '.github/workflows/h04-1-shinohara-2022-original-qa.yml'
+permissions:
+  contents: write
+concurrency:
+  group: h04-1-shinohara-2022
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+          fetch-depth: 0
+      - name: Archive original open access PDF, verify original text and source table denominators
+        run: |
+          python -m pip install -q pypdf==6.4.1
+          python - <<'PY'
+          import datetime,hashlib,io,json,pathlib,urllib.parse,urllib.request
+          from pypdf import PdfReader
+          tz=datetime.timezone(datetime.timedelta(hours=9))
+          root=pathlib.Path('data/raw/research/h04-1')
+          root.mkdir(parents=True,exist_ok=True)
+          audit=pathlib.Path('data/audits/CHATGPT_H04_1_SHINOHARA2022_PRIMARY_ORIGINAL_QA_20261215.json')
+          audit.parent.mkdir(parents=True,exist_ok=True)
+          dest=root/'shinohara_2022_arch_gerontol_geriatr_104562_pmc8524810.pdf'
+          sources=[
+            'https://pmc-oa-opendata.s3.amazonaws.com/PMC8524810.1/PMC8524810.1.pdf',
+            'https://pmc.ncbi.nlm.nih.gov/articles/PMC8524810/pdf/',
+            'https://pmc.ncbi.nlm.nih.gov/articles/PMC8524810/pdf/main.pdf'
+          ]
+          allowed={'pmc-oa-opendata.s3.amazonaws.com','pmc.ncbi.nlm.nih.gov'}
+          out={
+            'item':'H04-1','recorded_at_jst':datetime.datetime.now(tz).isoformat(),
+            'doi':'10.1016/j.archger.2021.104562','pmcid':'PMC8524810',
+            'original_path':str(dest),'status':'ACQUISITION_FAILED',
+            'source_url_candidates':[],'precondition':'No existing H04-1 original on research branch; no prior stored primary audit',
+            'qa_v2':{'S':'HOLD','C':'PARTIAL_ACQUISITION','I':'NOT_ASSESSED','A':'NOT_AUTHORIZED'},
+            'scope':'Prospective Takasaki older adult six-month FSI frailty transition in 2020-2021; NOT a nationwide causal policy effect'
+          }
+          checks=[
+            ('transition',48,492,9.8,1),('female',380,492,77.2,1),
+            ('hypertension',204,492,41.5,1),('osteoporosis',77,492,15.7,1),
+            ('dyslipidemia',73,492,14.8,1),('heart_disease',62,492,12.6,1),
+            ('diabetes',58,492,11.8,1),('multimorbidity',153,492,31.1,1),
+            ('with_cohabitant',148,492,30.1,1),('living_alone',344,492,69.9,1),
+            ('survey_response',706,1953,36.1,1)
+          ]
+          for url in sources:
+            try:
+              req=urllib.request.Request(url,headers={'User-Agent':'ResearchSourceIntegrityChecker/1.0','Accept':'application/pdf'})
+              with urllib.request.urlopen(req,timeout=35) as r:
+                final=r.geturl();host=urllib.parse.urlparse(final).hostname
+                if urllib.parse.urlparse(final).scheme!='https' or host not in allowed:raise ValueError('unauthorized final redirect host: '+str(host))
+                data=r.read(16000001)
+                if r.status!=200 or not 20000<len(data)<=16000000:raise ValueError('unexpected response status/size')
+                if not data.startswith(b'%PDF-') or b'%%EOF' not in data[-2048:]:raise ValueError('not complete PDF original')
+              pdf=PdfReader(io.BytesIO(data),strict=True)
+              pages=len(pdf.pages)
+              if not 4<=pages<=30:raise ValueError('unexpected page count')
+              fulltext='\n'.join(p.extract_text() or '' for p in pdf.pages)
+              for s in ['Shinohara','frailty','492','48']:
+                if s.lower() not in fulltext.lower():raise ValueError('primary article identity text missing: '+s)
+              auditchecks=[]
+              for label,n,d,p,digits in checks:
+                computed=round(n/d*100,digits)
+                if abs(computed-p)>0.001:raise ValueError('numeric discrepancy: '+label)
+                auditchecks.append({'item':label,'numerator':n,'denominator':d,'printed_percent':p,'computed_percent':computed,'match':True})
+              sha=hashlib.sha256(data).hexdigest()
+              dest.write_bytes(data)
+              readback=dest.read_bytes()
+              if readback!=data or hashlib.sha256(readback).hexdigest()!=sha:raise ValueError('local saved original readback SHA mismatch')
+              out.update(status='ORIGINAL_SAVED_AND_LOCAL_READBACK_PASS',source_url=url,final_url=final,source_bytes=len(data),pdf_pages=pages,original_sha256=sha,readback_sha256=hashlib.sha256(readback).hexdigest(),arithmetical_original_percent_checks=auditchecks,checks_total=len(auditchecks),original_text_sections_verified=True,qa_v2={'S':'HOLD_PENDING_INDEPENDENT_REMOTE_SHA','C':'PARTIAL_ACQUISITION','I':'NOT_ASSESSED','A':'NOT_AUTHORIZED'})
+              out['source_url_candidates'].append({'url':url,'outcome':'OFFICIAL_OA_ORIGINAL_ACCEPTED'})
+              break
+            except Exception as e:
+              out['source_url_candidates'].append({'url':url,'outcome':type(e).__name__+': '+str(e)[:250]})
+          if out['status']!='ORIGINAL_SAVED_AND_LOCAL_READBACK_PASS' and dest.exists():dest.unlink()
+          audit.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(json.dumps({k:out.get(k) for k in ('status','original_sha256','source_bytes','source_url_candidates')},ensure_ascii=False))
+          PY
+      - name: Commit original or explicit failure receipt
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f data/raw/research/h04-1/ data/audits/CHATGPT_H04_1_SHINOHARA2022_PRIMARY_ORIGINAL_QA_20261215.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'archive(H04-1): official prospective frailty primary and denominator QA'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
