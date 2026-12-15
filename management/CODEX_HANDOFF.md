@@ -45,3 +45,7 @@ Codexは変更ファイル、コミット、試験結果、配備ID、残課題�
 - `parse_official_csv({originalSha256:"3088e828ee8162e5ae399a2f09b3e911e2cb54c55a51f7396e7615bb59f813b1",encoding:"utf-8",delimiter:","})` は `PARTITION_PARSER_REJECTED/INVALID_ENCODING`（正常な拒否）。同じ原本を`encoding:"cp932"`とした解析は`ARCHIVE_DEADLINE_EXCEEDED`で拒否（原因未確認、タイムアウト/制限か不具合かは未分類）。復旧・再取得の繰り返しはしていない。
 - 研究側は保存済みオリジナルを認証チャンク2件で組み立てGitHubへ移し、Python stdlib `csv.reader(... encoding="cp932")`で独立検証した。原本SHA一致、[611原文セル](../data/audits/CHATGPT_H01_2_2020_OFFICIAL_CSV_611_CELL_ORIGINAL_QA_20261215.json)＋[39原文セル・13地域集計](../data/audits/CHATGPT_H01_2_2020_OFFICIAL_CSV_39_NONPREF_MONTHLY_GEO_QA_20261215.json)が合格。**研究上の取得・独立照合は完了しているため、同一原本の再取得は不要**。
 - 実装修正はCodex担当。隔離テストで正常なCP932 307KB/8213レコードで完遂するか、時間上限の適切な分割/再開/失敗分類を確認し、所有者分離・原本バイトSHA・無料枠と回帰を維持する。本番配備・JPSRE修正・正式109項目認定は今回実施していない。
+
+
+### 2026-12-15 09:27 JST A05-13 独立照合残件
+[監査](../data/audits/CHATGPT_A05_13_EXISTING_DEBUG_CELL_CROSSCHECK_20261215.json)：20/20重点一致、無作為標本0/178。Codex作業候補：既存XLSXをopenpyxl data_onlyで読み、F/G/L/M/R/S×9:55を直接XML抽出JSONと全282照合、ふりがな除外、取得JST確認。再取得不要。S判定は限定範囲のみ、研究要求の人員勤務時間不足を保持。実行未依頼・未確認。
