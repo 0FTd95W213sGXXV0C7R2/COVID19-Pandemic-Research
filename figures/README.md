@@ -22,35 +22,12 @@
 
 [旧選定マニフェスト](selected_results/figure_selection_manifest.json) · [全検定表](selected_results/all_tested_pairs.csv) · [感度分析](selected_results/trend_seasonality_sensitivity.csv)
 
-<details>
-<summary>既存探索図を表示（HOLD）</summary>
-
-### 学校閉鎖日数 × 実質賃金指数
-![探索図](selected_results/school_code3_days__real_wage_index.png)
-
-[PDF](selected_results/school_code3_days__real_wage_index.pdf)
-
-### 学校閉鎖日数 × 失業率
-![探索図](selected_results/school_code3_days__unemployment_rate_pct.png)
-
-[PDF](selected_results/school_code3_days__unemployment_rate_pct.pdf)
-
-### 外出制限日数 × 実質賃金指数
-![探索図](selected_results/stayhome_code1_days__real_wage_index.png)
-
-[PDF](selected_results/stayhome_code1_days__real_wage_index.pdf)
-
-### 政策厳格度 × 実質賃金指数
-![探索図](selected_results/stringency_mean__real_wage_index.png)
-
-[PDF](selected_results/stringency_mean__real_wage_index.pdf)
-
-</details>
+旧図は品質改訂前のため、このページでの画像表示を停止しました。監査用の原ファイルは [旧図保存先](selected_results/) に保持しています。
 
 ## 最新確定入力37組
 
 [実行監査](../data/analysis_results/methodology_v12_confirmed/EXECUTION_AUDIT_20261216.md) · [確定入力](../data/analysis_confirmed/README.md)
 
-全37組は探索分析専用HOLD。既存の回帰結果には正式選定に必要な標準化HAC 90% CI・事前定義検定群等の不足があるため、正式図を新規生成しない。
+全37組は探索分析専用HOLD。月次26組の数値スクリーニングでは7組が候補となりましたが、正式採用・事前定義検定群等の確認が残るため、正式図を新規生成しない。
 
 今後、正式採用判定と図表選定を同じ記録で管理し、採用済み図のみ正式掲載欄へ追加する。
