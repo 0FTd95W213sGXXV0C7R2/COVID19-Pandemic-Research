@@ -1,19 +1,20 @@
 {
-  "recorded_at_jst": "2026-12-16T01:12:29.371286+09:00",
+  "recorded_at_jst": "2026-12-16T02:30:51.987750+09:00",
   "input_csv": "data/analysis_confirmed/d_group_fdma_policy_weekly_20261216.csv",
   "input_qa": "data/analysis_confirmed/d_group_fdma_policy_weekly_qa_20261216.json",
-  "input_csv_sha256": "6b3fec8f762eca5921cbd314d2d9a98e305511757505cea3068f5732d1f70972",
-  "input_qa_sha256": "64f6158fffc5852285f60f93aa17cd522e93fe8dfea30f6d849d2860d7ffe566",
+  "input_csv_sha256": "43ae0adbfa897db7dfc38952d0e14d3fdb5d3f032af1b9811d316fbf2d8cd064",
+  "input_qa_sha256": "b6688dacf5bceaca314dc5ebb66f18a8579503c3ed53189e5f27804e332b47b2",
   "observed_rows": 5408,
   "observed_weeks": 104,
   "fire_departments": 52,
   "prefectures": 47,
   "missing_total_cases": 1,
-  "published_sum_discrepancy_weeks": [
-    "2022-03-07",
-    "2022-03-14"
+  "published_sum_discrepancy_weeks": [],
+  "incomplete_source_weeks": [
+    "2022-03-07"
   ],
-  "excluded_rows_in_discrepancy_weeks": 104,
+  "excluded_rows_in_incomplete_weeks": 52,
+  "excluded_rows_in_discrepancy_weeks": 0,
   "candidate_ids": [
     "74",
     "142"
@@ -32,6 +33,7 @@
       "candidate_rows": 4108,
       "candidate_clean_rows": 4108,
       "source_discrepancy_rows": 0,
+      "source_incomplete_rows": 0,
       "outcome_missing_rows": 0,
       "unknown_boundary_exposure_rows": 7,
       "definite_policy_rows": 689,
@@ -46,12 +48,13 @@
       "source_headquarters": 52,
       "source_weeks": 104,
       "candidate_rows": 2704,
-      "candidate_clean_rows": 2600,
-      "source_discrepancy_rows": 104,
+      "candidate_clean_rows": 2652,
+      "source_discrepancy_rows": 0,
+      "source_incomplete_rows": 52,
       "outcome_missing_rows": 1,
       "unknown_boundary_exposure_rows": 0,
-      "definite_policy_rows": 575,
-      "definitely_unexposed_rows": 2025,
+      "definite_policy_rows": 597,
+      "definitely_unexposed_rows": 2055,
       "eligible_for_inference": false
     }
   ],
@@ -60,8 +63,8 @@
   "methodological_notes": [
     "52消防本部の標本であり、都道府県全体・全国の搬送困難発生率ではない。",
     "曝露日数は週内の政策日数、上下限は境界日の解釈差を示す。",
-    "QAで公表値と不一致の2022-03-07、2022-03-14の週は分析要約から除外。",
-    "公表・原表の不一致は修正せず、原本照合とQA解消まで保留。",
+    "公表値との不一致週および原表に空欄がある不完全週を区別し、どちらも集計比較から除外。",
+    "都道府県指定を各消防本部の直接的な曝露や自治体単位の要請とみなさない。",
     "出動件数などの分母未取得につき回帰・仮説検定・因果評価を実施しない。",
     "政策対象週と非対象週の記述比較は交絡・時間変化を調整しない。"
   ]
