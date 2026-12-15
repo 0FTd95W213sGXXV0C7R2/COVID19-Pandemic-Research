@@ -4151,3 +4151,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - PMC OA配布版原著9ページ560,510バイトをGitHub Actionsで初回保存。取得時・ローカル読み戻しSHA-256=10e1c616717f5f4711ef161bf2899ed80394c0aff8c992aa9787576a26ce6030、GitHub base64全量読み戻しの独立JavaScript SHA-256再計算も完全一致。公表数値・割合11/11一致。新規論文研究・推定や因果分析0。
 - [正式109項目QA台帳](../data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json) H04-1=S-PASS（高崎市・原著掲載FSIでの6か月新規移行に限定）、C=PARTIAL_ACQUISITION／I=NOT_ASSESSED／A=NOT_AUTHORIZED。全体S-PASS95→96、S-HOLD14→13、旧七条件PASS20/HOLD89不変。対象範囲外の施設入居・全国高齢者・長期追跡・政策原因推定は依然未取得・未認定。
 - JPSRE v20はPMC公式OAホストの登録前検証OFFICIAL_HOST_NOT_APPROVED（ネットワーク取得0）。制限を変更せずGitHub Actionsの公式OA URL取得で対応。既存H02-3のPublisher原著PDFとPMC補足S1は既にGitHub保存済み（既存[Dot監査](../data/audits/DOT-AUD-20261215-190_H02_3_PMC_SUPPLEMENT_S1.json)）と確認し、重複取得を避けた。H02-3は出版社図キャプション不一致やS1でのT2正確な陽性者数非掲載が残り、この時点ではS-HOLD。
+
+
+### 2026-12-15T10:49:33.395+09:00 C03-13 direct readback
+- [監査](../data/audits/CHATGPT_C03_13_MHLW_HOUSEHOLD_SUPPORT_20261215.json)：復旧台帳ページング障害後、既存SHA指定で16バイト読戻しを試行。結果は監査JSON参照。全量独立SHA未検証、S-HOLD維持、再取得なし。
