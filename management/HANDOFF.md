@@ -4478,3 +4478,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - [新規監査](../data/audits/CHATGPT_P03_6_HAYASHI_2020_INDEPENDENT_TWO_ORIGINAL_FULL_BYTE_REHASH_20261215.json) は先行 [Dot研究監査](../data/audits/DOT-AUD-20261215-194_P03_6_HAYASHI_PRIMARY_SUPPLEMENT.json) の公式公開原本2件を再利用。GitHub既存PDF 857,091B（SHA256 `0488274810d45f56e38f2beeb4b5e80af12c89748532e52a10d1d3a23f1eb4b4`）、補足XLSX 76,448B（SHA256 `2b8cd5b075eda7c258319ebf4e9cff08b4344a3b5d79a65043b9a4ddf1cc7a0a`）を全量base64読み戻し、独立純JS SHA256演算で各々一致2/2・Git blob一致2/2・バイト数一致2/2。NIST既知の `abc` 検査SHA256 `ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad` 一致。
 - **QA自己訂正**：最初の独立SHA256コードにラウンド定数K[12] `1925078388` が欠落し、XLSXに不正な計算値を出した。一時的な不一致は**原本改ざんやソース差ではなく検証コードの誤り**である。素数の立方根の小数部から64定数を生成する訂正版で再計算し一致を確定。誤計算値は監査JSONに残して追跡可能にした。
 - 先行の補足表数値2,592/2,592の同一ブック内整合と大阪1ラベル不一致の監査は再実施せず、証拠共有。原本2件の**限定S-PASS**のみ支持。モデル出力を実測病床・診療改善・政策因果効果と混同できないため、正式P03-6項目は **S-HOLD/C-PARTIAL_ACQUISITION/I-NOT_ASSESSED/A-NOT_AUTHORIZED**、109項目のS-PASS104・S-HOLD5、新規項目昇格0。JPSRE v20の原本保存制限は継続、Codex0、再ダウンロード0。
+
+## 2026-12-15 JST／共通分析基盤の設計引き継ぎ
+- 依頼：109項目SAPに続く共通分析基盤の構築。GitHub branch `research/acquisition-qa-r142`。日時JSTは2026-12-15（正確な実行時刻の独立取得なし）。
+- 成果：[設計文書](ANALYSIS_COMMON_BASE_20261215.md)、[論理スキーマ/用途別結合契約](../data/metadata/ANALYSIS_COMMON_BASE_SCHEMA_20261215.json)、[109項目のゲート一覧](../data/metadata/ANALYSIS_READINESS_GATE_109_20261215.json)。3ファイル独立GitHub読み戻し全文一致。109固有ID、14共通候補、10named-use統合契約。元台帳/SAPは改変しない。
+- 状態：S=PASS104/HOLD5、C=COMPLETE19/LIMITED5/PARTIAL79/HOLD_UNVERIFIED6、I=NOT_ASSESSED105/HOLD3/限定PASS1。過去台帳A=NOT_AUTHORIZED109は現行ユーザー分析移行許可未反映。新規I認定0・実際の結合0・統計分析0。政策の効果に関する結論なし。
+- 次回：設計から実装へ。P01-2とE00-1の実際の原本と版・対応期間を読み、同じ日・全国・定義が合致する範囲でnamed-use I-QAを実施する。全国指数を県別に複写せず、年次人口を日次補間しない。新規Codex禁止を遵守。
