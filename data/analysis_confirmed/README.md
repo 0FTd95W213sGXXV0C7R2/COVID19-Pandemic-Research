@@ -25,3 +25,13 @@
 - [data/analysis_items/ANALYSIS_AB_RUN_MANIFEST_51_V3_20261216.csv](../../data/analysis_items/ANALYSIS_AB_RUN_MANIFEST_51_V3_20261216.csv)
 
 追加入力：data/analysis_ready/NATIONAL_MONTH_EXTENDED_V2_20261216.csv
+
+## 追加記述データ（2026-12-16T00:32:13.159+09:00）
+
+- [倒産](bankruptcy_descriptive.csv)：3組320行
+- [感染症年次](respiratory_annual_descriptive.csv)：6組18行
+- [外来年次](outpatient_annual_descriptive.csv)：4組8行、月次未確定、全国値は47県合計の代替値
+- [宣言期間内人流](mobility_emergency_interval_descriptive.csv)：1組1455行、対照群なし
+- [判定一覧](quality_status.csv)
+
+全51候補に数値資料あり。探索統計37組、記述9組、限定資料5組。後者5組は当初設計の分析準備HOLD。合計6818行（異なる粒度を含む）。
