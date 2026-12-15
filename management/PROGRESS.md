@@ -2535,3 +2535,9 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 研究班の公表定義では**Farringtonアルゴリズム**、観測死亡数とモデルの点推定・**95%片側予測閾値**による超過/過少死亡の範囲を表示。閾値を跨がないと0に切る表示規則があり、Onozuka 2022／Devanathan 2025の**2段階中断時系列モデルの超過死亡数・両側empirical CI**とは計算モデルと不確実性の定義が異なる。2022-06-09/2022-10-20に全国算出方法の変更告知も存在。変更前後の説明本文は今回アクセス不能で、詳細/適用ヴィンテージを推測しない。
 - JPSRE v20で公式CSV `https://exdeaths-japan.org/data/Observed.csv`を1回登録済み許可ホストとして試行したが、2026-12-15T10:01:19.826+09:00 **`OFFICIAL_HOST_NOT_APPROVED`**、validation段階・通信0・受信0B・原本保存false、再試行不要。ウェブ配布リンクもクリック直接取得不能、container downloaderも失敗。許可回避・別ドメイン偽装・ソース/数値推定は禁止。
 - **H01-3 S=HOLD、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED**継続。既存JPSREから公式全死因月次96セル原本の限定S-PASSと別の追加資料であり、新規原本S-PASS0、109件S-PASS92/HOLD17、旧20/89維持。実CSVのダウンロード・解析0、独立統計分析・モデル推定0、開発・配備0。再開点：正規にサポートされた外部配布経路を確保後に原本SHA-256/JST/読み戻し・CSV座標・更新ヴィンテージと閾値の定義を監査。公式公表値とモデル推定を混同しない。
+
+### 2026-12-15 10:03 JST／A05-13：2022年G-MIS看護職員欠勤報告の公式原本保存と2024年職員人時との範囲分離
+- [監査JSON](../data/audits/CHATGPT_A05_13_GMIS_NURSE_ABSENCE_2022_OFFICIAL_PDF_SCOPE_GATE_20261215.json)。厚労省[2022-12-14事務連絡](https://www.mhlw.go.jp/content/001024100.pdf)をJPSRE v20で1回取得。HTTP200、100,896バイト、2ページ、原本SHA-256 `ec5ec4d193b9cc81edd9818e75988616f649d84f10549cded043fc4dc59f8c79`、来歴SHA-256 `274681ab9fd765f07aff483ef4d14489e016d83dfb064e7fe8af440c56fb041d`。保存後 `ORIGINAL_AND_PROVENANCE_READBACK_VERIFIED`。取得2026-12-15T10:03:25.985+09:00、記録基準2026-12-15T10:03:43.576+09:00。
+- 同通知：2022-02-14からG-MISで医療従事者の欠勤状況を報告。2022-11-30から各県重点医療機関の水曜時点看護職員欠勤者数を公表。2022-12-15に日次調査項目変更。**欠勤者数と2024-03-27の施設別実働人数・勤務人時は別指標**。制度存在の原典であって当該値を提供しない。
+- JPSRE e-Stat統計表・ファイル検索で3検索語×2経路は0件。検索語一致0であり非公表・不存在の証明ではない。[#65](https://github.com/0FTd95W213sGXXV0C7R2/japan-public-statistics-engine/issues/65)はOPEN。6.6MB施設票の保存失敗を再試行・成功扱いしない。
+- **新規2024-03-27スタッフ/勤務人時S-PASS0、A05-13 S=HOLD/C=PARTIAL_ACQUISITION/I=NOT_ASSESSED/A=NOT_AUTHORIZED。109件S-PASS92/HOLD17維持。** 新規統計分析なし。
