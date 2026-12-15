@@ -7,6 +7,9 @@ import json
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/"data/analysis_ready/CROSS_DOMAIN_PREFECTURE_MONTH_MASTER_CANDIDATE_20261215.csv"
 OUT=ROOT/"data/analysis_results/prefecture_twfe"
@@ -18,6 +21,14 @@ for c in ["emergency_lower_share","emergency_upper_share","priority_lower_share"
     df[c]=pd.to_numeric(df[c],errors="coerce")
 df=df.sort_values(["region_code","month"])
 rows=[]
+# Check whether lower/upper policy-duration uncertainty is represented among rows
+# with an observed outcome. This prevents reporting artificial sensitivity tests.
+complete=df.dropna(subset=["y"])
+boundary_all=(df["emergency_lower_share"]-df["emergency_upper_share"]).abs()>1e-12
+boundary_complete=(complete["emergency_lower_share"]-complete["emergency_upper_share"]).abs()>1e-12
+boundary_audit={"all_rows_with_lower_upper_difference":int(boundary_all.sum()),
+ "outcome_observed_rows_with_lower_upper_difference":int(boundary_complete.sum()),
+ "outcome_missing_rows_with_lower_upper_difference":int(boundary_all.sum()-boundary_complete.sum())}
 for lag in [0,1]:
     d=df.copy()
     if lag:
@@ -49,7 +60,7 @@ res.to_csv(OUT/"twfe_results.csv",index=False,encoding="utf-8-sig")
 meta={"source":str(SRC.relative_to(ROOT)),"source_quality":"HOLD",
  "period":["2020-01","2022-12"],"source_rows":len(df),
  "complete_outcome_rows":int(df.y.notna().sum()),"prefectures":int(df.region_code.nunique()),
- "models":len(res),"recorded_outcome":"monthly net change in cumulative death count per 100,000 as supplied in source; not independently validated as monthly incident deaths",
+ "models":len(res),"policy_bound_overlap_audit":boundary_audit,"recorded_outcome":"monthly net change in cumulative death count per 100,000 as supplied in source; not independently validated as monthly incident deaths",
  "method":"Two-way fixed-effects OLS with prefecture and month indicators; standard errors clustered by prefecture; contemporaneous and one-month lagged emergency-declaration share; lower/upper policy-duration bounds reported separately.",
  "limitations":["Source master marked HOLD; results exploratory only.",
  "235 region-month outcome cells are missing; balanced complete-case panel has 31 months per prefecture.",
@@ -58,5 +69,19 @@ meta={"source":str(SRC.relative_to(ROOT)),"source_quality":"HOLD",
  "Time-varying confounders and policy endogeneity are not controlled; association is not causation.",
  "Only 47 prefecture clusters; cluster-robust inference should be treated cautiously.",
  "The 2022-09-26 change concerns case notification scope; no case-count series is used here."]}
+# Coefficient plot: show estimates and 95% cluster-robust confidence intervals.
+fig,ax=plt.subplots(figsize=(8,4.8))
+labels=[f'{r["bound"]}, lag {r["lag_months"]} month(s)' for _,r in res.iterrows()]
+yy=np.arange(len(res))
+ax.errorbar(res["standardized_beta"],yy,
+ xerr=[res["standardized_beta"]-res["ci95_low"],res["ci95_high"]-res["standardized_beta"]],
+ fmt="o",capsize=3)
+ax.axvline(0,linewidth=1,linestyle="--")
+ax.set_yticks(yy,labels); ax.set_xlabel("Standardized coefficient (95% cluster-robust CI)")
+ax.set_title("Emergency declaration share and recorded death-related outcome\nExploratory two-way fixed-effects estimates")
+ax.grid(axis="x",alpha=.25); fig.tight_layout()
+fig.savefig(OUT/"twfe_coefficient_plot.png",dpi=400,bbox_inches="tight")
+fig.savefig(OUT/"twfe_coefficient_plot.pdf",bbox_inches="tight")
+plt.close(fig)
 (OUT/"manifest.json").write_text(json.dumps(meta,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print(json.dumps({"metadata":meta,"results":rows},ensure_ascii=False,indent=2))
