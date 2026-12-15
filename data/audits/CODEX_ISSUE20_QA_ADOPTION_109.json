@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-15T10:47:07.098+09:00",
+  "recorded_at_jst": "2026-12-15T11:02:00+09:00",
   "source_head": "a8175a66be15a0fd2462cf14850c0573c5597821",
   "inputs": [
     {
@@ -6570,22 +6570,26 @@
       },
       "qa_v2": {
         "framework": "management/QA_STANDARD_20261214.md",
-        "reviewed_at_jst": "2026-12-14T18:39:33+09:00",
-        "audit_reference": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
+        "reviewed_at_jst": "2026-12-15T11:02:00+09:00",
+        "audit_reference": "data/audits/CHATGPT_A03_14_TERASHIMA2022_BOUNDED_SOURCE_SHA256_S_PASS_20261215.json",
         "source": {
-          "status": "HOLD",
-          "scope": "部分取得（肺がん診断期間の直接測定）",
-          "reason": "Registered original/QA evidence paths exist, but documented full source/version/independent-value/readback checks for the item-specific fixed published scope are not all proven by the current 109-item ledger; do not infer source PASS merely from partial data or a saved audit file.",
+          "status": "PASS",
+          "scope": "Terashimaら2022、単施設・治療済み病理診断確定肺がん患者の公表診断経路区間（Table2全患者、Table7症状/紹介群）に限定。2020年3月–2021年3月対2018年3月–2019年3月。",
+          "reason": "PMC9128063.1配布の出版社原著431136バイトをGitHub全量読み戻し、独立実装SHA-256再計算が取得時SHAと一致。標準SHA検算2件PASS。Table2の17公表座標、Table7の34公表座標の既存独立原著照合51/51一致。未検証の全国・政策因果・患者除外分は範囲外。",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9128063/",
+          "source_sha256": "bc55b169985504285598919c877e9f87958700c18aa44d99b47a2591006e20f3",
           "evidence_refs": [
-            "data/audits/RESEARCH_LITERATURE_FREEZE_20261211.json",
-            "data/audits/RESEARCH_INTEGRATED_CLAIM_ETHICS_20261211.json"
+            "data/audits/CHATGPT_A03_14_TERASHIMA2022_BOUNDED_SOURCE_SHA256_S_PASS_20261215.json",
+            "data/audits/CODEX_BATCH_20261215_ADDENDUM_ORIGINAL_QA.json",
+            "data/audits/CHATGPT_A03_14_TERASHIMA_TABLE7_INDEPENDENT_REVIEW_20261215.json",
+            "data/raw/research/codex-batch-followup-20261215/A03-14_PMC9128063.1.pdf"
           ]
         },
         "coverage": {
           "status": "PARTIAL_ACQUISITION",
-          "scope": "部分取得（肺がん診断期間の直接測定）",
-          "reason": "Historical register and remaining-work note report bounded observation/acquisition, but required full study scope or official source-version coverage is not yet documented; whether missing scope is actually published must be checked before further fetching.",
-          "study_scope_gap": "大阪66施設の診断から手術までの日数は別区間。受診・発症から診断までの直接測定が未確認。"
+          "scope": "日本国内の単施設で肺がん診断・治療が行われた対象患者の観測済み公表区間のみ",
+          "reason": "他施設、全国、診断非確定者、支持療法のみ患者等を含まない。初診前の受診遅延、初診から病理診断まで、診断から治療開始までを混同しない。因果効果の推定なし。",
+          "study_scope_gap": "全国・47県の直接測定、非受診・非確定診断、政策別遅延の因果推定、長期変化は未取得。"
         },
         "integration": {
           "status": "NOT_ASSESSED",
@@ -6602,7 +6606,18 @@
         },
         "legacy_qa_status": "HOLD",
         "evidenced_registered_paths": 2,
-        "evidence_paths_verified": true
+        "evidence_paths_verified": true,
+        "research_scope_gap": "全国・47県の直接測定、非受診・非確定診断、政策別遅延の因果推定、長期変化は未取得。",
+        "source_versions": [
+          {
+            "format": "PMC OA publisher PDF",
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9128063.1/PMC9128063.1.pdf",
+            "path": "data/raw/research/codex-batch-followup-20261215/A03-14_PMC9128063.1.pdf",
+            "sha256": "bc55b169985504285598919c877e9f87958700c18aa44d99b47a2591006e20f3",
+            "bytes": 431136,
+            "acquired_at_jst": "2026-12-15T10:06:21.549648+09:00"
+          }
+        ]
       }
     },
     {
@@ -23697,7 +23712,7 @@
     "total_item_count": 109,
     "reviewed_count": 109,
     "unreviewed_count": 0,
-    "reviewed_source_PASS_count": 98,
+    "reviewed_source_PASS_count": 99,
     "reviewed_coverage_COMPLETE_count": 19,
     "reviewed_coverage_LIMITED_PUBLISHED_count": 5,
     "legacy_item_qa_counts_unmodified": {
@@ -23705,9 +23720,9 @@
       "HOLD": 89
     },
     "note": "E00-7 1095/1095 national MHLW ALL source original values and 1089/1089 saved MA independently rechecked; GitHub archived source SHA+byte count reverified, JPSRE owner host rejected pre-network (#56). S PASS37/HOLD72. C PARTIAL (103 days incomplete regional source, extra 2023-05-09 original date, definitions), I NOT_ASSESSED/A NOT_AUTHORIZED; legacy 20 PASS/89 HOLD unchanged.",
-    "latest_review_at_jst": "2026-12-15T10:47:07.098+09:00",
+    "latest_review_at_jst": "2026-12-15T11:02:00+09:00",
     "evidence_review": "data/audits/CHATGPT_QA_V2_FULL_109_REVIEW_20261214.json",
-    "reviewed_source_HOLD_count": 11,
+    "reviewed_source_HOLD_count": 10,
     "reviewed_coverage_PARTIAL_ACQUISITION_count": 74,
     "reviewed_coverage_HOLD_UNVERIFIED_count": 11,
     "integration_status_counts": {
@@ -23722,7 +23737,7 @@
     },
     "all109_registered_audit_paths_present": true,
     "review_method": "Historical evidence and current repository tree paths; bounded full original rehash only documented by pre-existing audit, no new independent raw-byte validation.",
-    "latest_decision_audit": "data/audits/CHATGPT_B01_11_UNOKI_PPE_DOMESTIC_460_BOUNDED_SOURCE_S_PASS_20261215.json",
+    "latest_decision_audit": "data/audits/CHATGPT_A03_14_TERASHIMA2022_BOUNDED_SOURCE_SHA256_S_PASS_20261215.json",
     "source_scope_pass_only_promotions": [
       "X01-3",
       "X01-4",
@@ -23751,18 +23766,19 @@
       "B03-10",
       "H03-16",
       "P03-9",
-      "H04-1"
+      "H04-1",
+      "A03-14"
     ],
-    "latest_decision_type": "B01_11_UNOKI2020_PPE_DOMESTIC_BOUNDED_SOURCE_PASS",
+    "latest_decision_type": "A03_14_TERASHIMA2022_BOUNDED_PDF_SOURCE_SHA256_PASS",
     "last_bounded_update": {
-      "at_jst": "2026-12-15T10:59:52.271+09:00",
+      "at_jst": "2026-12-15T11:02:00+09:00",
       "items": [
-        "B01-11"
+        "A03-14"
       ],
       "source_status": "PASS",
-      "audit": "data/audits/CHATGPT_B01_11_UNOKI_PPE_DOMESTIC_460_BOUNDED_SOURCE_S_PASS_20261215.json",
-      "s_pass": 98,
-      "s_hold": 11
+      "audit": "data/audits/CHATGPT_A03_14_TERASHIMA2022_BOUNDED_SOURCE_SHA256_S_PASS_20261215.json",
+      "s_pass": 99,
+      "s_hold": 10
     },
     "latest_bounded_source_acceptance": {
       "item": "C02-15",
@@ -23773,15 +23789,15 @@
       "legacy_unchanged": true
     },
     "source_status_counts": {
-      "PASS": 98,
-      "HOLD": 11
+      "PASS": 99,
+      "HOLD": 10
     },
     "codex_20261215_latest_batch": "data/audits/CODEX_QA_20261215_BATCH.json",
     "last_bounded_source_acceptance": {
-      "item": "P03-9",
-      "path": "data/audits/CHATGPT_P03_9_18_DAY_POST_LIFT_BOUNDED_S_PASS_20261215.json",
-      "scope": "2020 May25 state-of-emergency lift; June12 fifth-wave published significant retained behavior and early-vs-late declaration effect, not true time to effect disappearance",
-      "count_after": 95,
+      "item": "A03-14",
+      "path": "data/audits/CHATGPT_A03_14_TERASHIMA2022_BOUNDED_SOURCE_SHA256_S_PASS_20261215.json",
+      "scope": "Single-center treatment-confirmed lung cancer diagnostic pathway timing Tables 2 and 7; 51 already audited values; independent full 431136-byte GitHub SHA-256",
+      "count_after": 99,
       "legacy_unchanged": true
     }
   },
