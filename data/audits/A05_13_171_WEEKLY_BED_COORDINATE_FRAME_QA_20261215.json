@@ -1,0 +1,292 @@
+{
+  "audit_id": "A05_13_171_WEEKLY_BED_COORDINATE_FRAME_QA_20261215",
+  "reviewed_at_jst": "2026-12-15T16:11:06+09:00",
+  "timestamp_note": "JST clock obtained before GitHub write; exact commit timestamp is GitHub's",
+  "item": "A05-13",
+  "decision": "Bed-capacity indicators only; staffing and staff work-hours deferred under user-approved policy",
+  "rule": "management/QA_STANDARD_20261214.md §§2,6,8 (research/acquisition-qa-r142)",
+  "qa_risk": "A: major explanatory/medical capacity variable; independent 1%/95% detection design, finite-population correction permitted, full sample preferred",
+  "method": "Source manifest + openpyxl-derived historic column-crosswalk candidate metadata + separate workbook structural audit cross-checked by exact observation date, schema id, source path/hash, and prefecture count. Each date/column was checked to match exactly one pre-existing source-profile. This is a crosswalk/inventory audit, not a fresh independent original cell audit.",
+  "source_branch": "research/acquisition-qa-r142",
+  "source_files": [
+    "data/metadata/mhlw/weekly_inpatient_survey_manifest.json",
+    "data/audits/mhlw/weekly_inpatient_survey_audit.json",
+    "data/audits/mhlw/weekly_inpatient_survey_variable_crosswalk_candidates.json",
+    "data/metadata/a04/source_cell_verification_audit.json",
+    "docs/A04_WEEKLY_NINE_SCHEMA_SOURCE_NOTES_20261202.md"
+  ],
+  "publisher_index": "https://www.mhlw.go.jp/stf/seisakunitsuite/newpage_00023.html",
+  "summary": {
+    "originals": 171,
+    "regions": 8037,
+    "bed_slots": 32430,
+    "numeric": 27922,
+    "dash": 4503,
+    "blank": 0,
+    "other_non_numeric": 5
+  },
+  "schema_groups": [
+    {
+      "schema_id": "534cb4f6b8",
+      "dates": 40,
+      "first_date": "2021-12-22",
+      "last_date": "2022-09-21",
+      "column_map": [
+        {
+          "column_1based": 7,
+          "variable": "all_immediate"
+        },
+        {
+          "column_1based": 8,
+          "variable": "all_secured"
+        },
+        {
+          "column_1based": 16,
+          "variable": "severe_immediate"
+        },
+        {
+          "column_1based": 17,
+          "variable": "severe_secured"
+        }
+      ],
+      "cells": 7520,
+      "numeric": 7520,
+      "dash": 0,
+      "blank": 0,
+      "other_non_numeric": 0
+    },
+    {
+      "schema_id": "5cf78895c1",
+      "dates": 26,
+      "first_date": "2023-10-04",
+      "last_date": "2024-03-27",
+      "column_map": [
+        {
+          "column_1based": 6,
+          "variable": "all_immediate"
+        },
+        {
+          "column_1based": 7,
+          "variable": "all_secured"
+        },
+        {
+          "column_1based": 12,
+          "variable": "moderate_II_immediate"
+        },
+        {
+          "column_1based": 13,
+          "variable": "moderate_II_secured"
+        },
+        {
+          "column_1based": 18,
+          "variable": "severe_immediate"
+        },
+        {
+          "column_1based": 19,
+          "variable": "severe_secured"
+        }
+      ],
+      "cells": 7332,
+      "numeric": 2829,
+      "dash": 4503,
+      "blank": 0,
+      "other_non_numeric": 0
+    },
+    {
+      "schema_id": "5ff08f9bbd",
+      "dates": 10,
+      "first_date": "2021-01-06",
+      "last_date": "2021-03-17",
+      "column_map": [
+        {
+          "column_1based": 7,
+          "variable": "all_secured"
+        },
+        {
+          "column_1based": 12,
+          "variable": "severe_secured"
+        }
+      ],
+      "cells": 940,
+      "numeric": 936,
+      "dash": 0,
+      "blank": 0,
+      "other_non_numeric": 4
+    },
+    {
+      "schema_id": "6745ac0f25",
+      "dates": 2,
+      "first_date": "2020-12-23",
+      "last_date": "2020-12-30",
+      "column_map": [
+        {
+          "column_1based": 7,
+          "variable": "all_secured"
+        },
+        {
+          "column_1based": 12,
+          "variable": "severe_secured"
+        }
+      ],
+      "cells": 188,
+      "numeric": 188,
+      "dash": 0,
+      "blank": 0,
+      "other_non_numeric": 0
+    },
+    {
+      "schema_id": "72624e14af",
+      "dates": 29,
+      "first_date": "2021-06-02",
+      "last_date": "2021-12-15",
+      "column_map": [
+        {
+          "column_1based": 8,
+          "variable": "all_immediate"
+        },
+        {
+          "column_1based": 9,
+          "variable": "all_secured"
+        },
+        {
+          "column_1based": 15,
+          "variable": "severe_immediate"
+        },
+        {
+          "column_1based": 16,
+          "variable": "severe_secured"
+        }
+      ],
+      "cells": 5452,
+      "numeric": 5452,
+      "dash": 0,
+      "blank": 0,
+      "other_non_numeric": 0
+    },
+    {
+      "schema_id": "910a6b6ca1",
+      "dates": 21,
+      "first_date": "2023-05-10",
+      "last_date": "2023-09-27",
+      "column_map": [
+        {
+          "column_1based": 6,
+          "variable": "all_immediate"
+        },
+        {
+          "column_1based": 7,
+          "variable": "all_secured"
+        },
+        {
+          "column_1based": 13,
+          "variable": "severe_immediate"
+        },
+        {
+          "column_1based": 14,
+          "variable": "severe_secured"
+        }
+      ],
+      "cells": 3948,
+      "numeric": 3948,
+      "dash": 0,
+      "blank": 0,
+      "other_non_numeric": 0
+    },
+    {
+      "schema_id": "9bf2552d51",
+      "dates": 10,
+      "first_date": "2021-03-24",
+      "last_date": "2021-05-26",
+      "column_map": [
+        {
+          "column_1based": 7,
+          "variable": "all_secured"
+        },
+        {
+          "column_1based": 12,
+          "variable": "severe_secured"
+        }
+      ],
+      "cells": 940,
+      "numeric": 940,
+      "dash": 0,
+      "blank": 0,
+      "other_non_numeric": 0
+    },
+    {
+      "schema_id": "ac15de1f12",
+      "dates": 32,
+      "first_date": "2022-09-28",
+      "last_date": "2023-05-03",
+      "column_map": [
+        {
+          "column_1based": 7,
+          "variable": "all_immediate"
+        },
+        {
+          "column_1based": 8,
+          "variable": "all_secured"
+        },
+        {
+          "column_1based": 16,
+          "variable": "severe_immediate"
+        },
+        {
+          "column_1based": 17,
+          "variable": "severe_secured"
+        }
+      ],
+      "cells": 6016,
+      "numeric": 6016,
+      "dash": 0,
+      "blank": 0,
+      "other_non_numeric": 0
+    },
+    {
+      "schema_id": "f3472b74b1",
+      "dates": 1,
+      "first_date": "2021-01-13",
+      "last_date": "2021-01-13",
+      "column_map": [
+        {
+          "column_1based": 7,
+          "variable": "all_secured"
+        },
+        {
+          "column_1based": 12,
+          "variable": "severe_secured"
+        }
+      ],
+      "cells": 94,
+      "numeric": 93,
+      "dash": 0,
+      "blank": 0,
+      "other_non_numeric": 1
+    }
+  ],
+  "crosscheck_errors": [],
+  "interpretation": [
+    "One bed cell means a specifically dated prefecture-by-column source value, including literal dash and unresolved symbols; 32430 is a coordinate-frame count, not numeric observations or independent matches.",
+    "Five early severe-bed values are nonnumeric other than dash/blank in historic profiles and require exact original-cell/footnote inspection before numeric use.",
+    "2023-10 onward 4503 dash cells must never be recoded as 0.",
+    "2020-12 to 2021-05 original planned final-phase immediate-response beds are explicitly outside this current-immediate bed frame; only secured beds included for those dates.",
+    "2023-10 onwards all/moderate-II/severe groups stay distinct, never sum without checking nesting and definitions.",
+    "2024-02-02 index vs PDF body date inconsistency, known corrections and revision vintages require I/C stage treatment; source metadata date is not silently normalized.",
+    "Risk-A 299 independent values (or finite-population-adjusted sample per selected verified frame) is a MINIMUM statistical design, not a license to ignore systematic mistakes. Preserved 2024-03-27 full 282/282 accepted evidence is independently scoped.",
+    "No new source S-PASS for 170 other dates; no overall 171-date PASS; no formal 109-item count increment."
+  ],
+  "qa_v2": {
+    "source_2024_03_27_six_columns": "PASS_EXISTING_SCOPED_EVIDENCE",
+    "source_other_170_dates": "NOT_ASSESSED_INDEPENDENT_ORIGINAL_VALUES",
+    "coverage": "PARTIAL_ACQUISITION",
+    "integration": "NOT_ASSESSED",
+    "analysis": "NOT_AUTHORIZED"
+  },
+  "required_next": [
+    "Verify original binary SHA-256 reading existing 171 archived XLSX only if existing saved audit does not already cover; do not re-download matched hashes.",
+    "Independently compare risk-A sampled original bed-capacity cells with parsed outputs for each separate schema/version and all six columns in 2023-10+; include raw literal and missing symbols.",
+    "Investigate five unresolved nonnumeric severe-bed cells from 2021-01/02; preserve exact source strings.",
+    "Verify header label and source footnote per schema; do not equate planned immediate-response beds with current immediate-response beds.",
+    "Store reproducible sample coordinates, seed, reference SHA, sample size, matches/mismatches and JST; update qa_v2 only within certified scope."
+  ]
+}
