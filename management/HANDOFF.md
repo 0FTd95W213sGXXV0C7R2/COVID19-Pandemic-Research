@@ -3914,3 +3914,7 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15 09:51:52 JST — P03-3 archive egress blocker
 [Audit](../data/audits/P03-3_CHUNK_EGRESS_BLOCK_20261215.json). MHLW PDF 7,382,526 bytes, SHA256 1e3b85e0bba9c8f973b62eae50f73f5def7f09ccb6cbf859c936430dfb042d9a; durable archive receipt verified, independent full-byte hash pending. Four of 29 chunk receipts confirmed. Later batch returned ARCHIVE_EGRESS_DENIED; runtime call limit also encountered. Codex: diagnose authorized egress policy/quota, reproduce with bounded sequential calls, preserve owner authentication, do not bypass limits or redownload unchanged source. Independently hash full original and record evidence; no PASS until gate met. P03-3 S-HOLD; analysis prohibited. Codex execution not yet confirmed.
+
+
+### 2026-12-15 09:52:32 JST — P03-4 direct severe outcomes
+[Audit](../data/audits/P03-4_MOTIVATE_DIRECT_OUTCOME_20261215.json), commit 6c3023b408687030c0c0c60c7a3e03bd553c1f38. JPSRE v20 search 0, search completeness verified. MOTIVATE 24 hospitals, 2125 participants; six VE estimates, Delta 9 numeric fields cross-publication matched, Omicron 9 repository abstract only. Binary original and exact comparison-group counts pending. Individual vaccination effect is not policy population effect. S-HOLD, C partial, I not assessed, A not authorized. Next verify full original and table definitions; no new item PASS.
