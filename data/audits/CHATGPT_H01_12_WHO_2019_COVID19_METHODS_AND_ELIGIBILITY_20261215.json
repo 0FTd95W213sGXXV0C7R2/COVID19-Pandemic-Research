@@ -1,5 +1,5 @@
 {
-  "recorded_at_jst": "2026-12-15T19:12:00+09:00",
+  "recorded_at_jst": "2026-12-15T19:13:00+09:00",
   "item_id": "H01-12",
   "title": "WHO GHE 2019 COVID-19 cause code 395: methodology and research-use eligibility assessment",
   "evidence_basis": {
@@ -42,7 +42,7 @@
     "formal_item_adoption": "NOT_ADOPTED",
     "analysis": "NOT_AUTHORIZED",
     "S_PASS": "NOT_GRANTED",
-    "recommended_status": "METHODOLOGY_REVIEW_RECORDED; 2019 NONZERO YLD PROVENANCE ANOMALY OPEN; 2019 EXCLUDED FROM OBSERVED PANDEMIC OUTCOME ANALYSIS; LOWER UI ANOMALY OPEN",
+    "recommended_status": "HOLD: 2019 POSITIVE YLD CONFLICTS WITH DOCUMENTED PANDEMIC-ERA LONG-COVID DEFINITION; UPSTREAM GBD/WHO DRAW PROVENANCE AND API LOWER-BOUND ANOMALY UNRESOLVED",
     "scope_change": "NONE"
   },
   "notes": "This record assesses methodological interpretation only. It does not upgrade original-source quality, acquisition completeness, formal adoption, or analysis authorization.",
@@ -137,6 +137,26 @@
         "source": "IHME GBD 2021 Data and Tools Overview, sections 1.1, 1.6, 1.8",
         "url": "https://healthdata-d03.healthdata.org/sites/default/files/2024-06/IHME_GBD_2021_DATA_TOOLS_GUIDE_06262024.pdf",
         "finding": "IHME separates primary data sources, adjusted model-input data, and final estimates. EpiViz can expose pre- and post-adjustment epidemiological inputs for selected DisMod-MR 2.1 models; GBD Sources Tool provides source citations and metadata. The guide also says model results estimated using other methods are available, so DisMod-MR must not be presumed to be the model for COVID-19 cause 1048."
+      },
+      {
+        "source": "GBD 2021 Diseases and Injuries Collaborators, Lancet 2024; Methods",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122111/",
+        "finding": "The general GBD 2021 database provides annual estimates from 1990 to 2021. For most causes prevalence/incidence are modelled with DisMod-MR 2.1, which can estimate missing location-years using a geographical cascade, higher-level data as priors and location covariates; some causes instead use ST-GPR with temporal smoothing, and other causes use custom models. The paper identifies COVID-19 as a new Level 3 cause in GBD 2021 and includes long COVID as a sequela. The generic 1990-2021 output span does not establish that a 2019 COVID-19 estimate is epidemiologically valid; the cause-specific method and input years must be checked."
+      },
+      {
+        "source": "IHME GBD 2021 COVID-19 Level 3 cause factsheet",
+        "url": "https://www.healthdata.org/sites/default/files/disease_and_injury/gbd_2021/topic_pdf/cause/1048.pdf",
+        "finding": "The COVID-19 factsheet describes the fatal component as a shock-event residual and the non-fatal component as long COVID after initial SARS-CoV-2 infection has cleared; it describes quantification during the pandemic and reports long COVID in 2020-2021. Its source inventory lists 4,382 incidence sources, zero prevalence sources, zero remission sources, zero causes-of-death sources and 44 other sources. No cited source explains Japan 2019 YLD. This sharpens the contradiction between the positive 2019 WHO API value and the documented pandemic-period definition, but does not prove which upstream processing step generated it."
+      },
+      {
+        "source": "GBD 2021 general methods, Lancet 2024",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122111/",
+        "finding": "GBD YLDs are derived from sequela prevalence and disability weights; DALYs are defined as YLD + YLL. GBD 2021 final uncertainty intervals are the 2.5th and 97.5th percentiles of 500 draws, with uncertainty propagated through the process. If underlying draw-level YLLs are all zero and YLD and DALY use the same draw set, their draw distributions and UI bounds should coincide. WHO API's different lower bounds therefore require draw-level or WHO transformation evidence; point estimates alone cannot reconcile the difference."
+      },
+      {
+        "source": "GBD 2021 long-COVID modelling study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9164454/",
+        "finding": "The underlying global long-COVID estimation study estimates long-COVID incidence/prevalence from SARS-CoV-2 infections during 2020 and 2021 and estimates persistent symptom clusters at three months after infection. This is consistent with the cause factsheet's pandemic-period description and does not provide an empirical basis for Japan COVID-19 YLD in 2019."
       }
     ],
     "interpretation_update": {
@@ -147,7 +167,11 @@
       "official_scope": "WHO confirms COVID-19 cause category was added to account for the pandemic burden; GHE 2021 uses GBD 2021 YLD prevalence estimates. It does not explain why the Japan 2019 COVID-19 YLD estimate is non-zero.",
       "uncertainty": "111.7% is WHO's global average relative uncertainty for YLD cause 395, not a Japan-2019-specific uncertainty measure.",
       "epi_model": "IHME guide describes EpiViz/DisMod-MR only for conditions modelled by that method and separately acknowledges other estimation methods. It is not established that COVID-19 cause 1048 uses DisMod-MR.",
-      "decision": "2019 Japan non-zero YLD remains a model/source-provenance anomaly. Exclude from observed pandemic outcome analysis pending primary model input and cause-specific estimation documentation."
+      "decision": "2019 Japan non-zero YLD remains a model/source-provenance anomaly. Exclude from observed pandemic outcome analysis pending primary model input and cause-specific estimation documentation.",
+      "model_scope": "GBD 2021's all-cause database spans 1990-2021, and generic GBD methods can fill missing location-years using hierarchical priors or temporal smoothing. This general feature is NOT proof that COVID-19 cause 1048 was modelled backwards to 2019. Cause 1048 is specifically described as pandemic-related fatal shock and non-fatal long-COVID sequelae, with long-COVID estimation based on infections in 2020-2021.",
+      "year_2019_assessment": "The positive 2019 Japan WHO API YLD (346.63) conflicts with the cause-specific description of long-COVID as post-infection disability and the cited estimation period of 2020-2021. It remains an upstream provenance/temporal-validity anomaly, not an established historical COVID burden.",
+      "ui_assessment": "GBD's published method defines DALY=YLD+YLL and derives 95% UIs from draw percentiles. If YLL draws are all zero, YLD and DALY draw-level UIs should match if the same draws and transformation are used. WHO API lower bounds do not match, so draw-level outputs or WHO-specific transformation must be obtained. API fields alone cannot explain the difference.",
+      "research_use": "Do not use 2019 value as observed COVID-19 morbidity or as pandemic-period policy outcome. Treat it as a flagged model-output anomaly pending original GBD/WHO draw-level and workbook validation."
     },
     "unresolved_checks": [
       "Obtain the underlying GBD 2021 non-fatal COVID-19 model appendix/source code or model output metadata to establish whether historical-year estimates reflect backcasting, temporal smoothing, model priors, or a classification artifact.",
@@ -160,7 +184,11 @@
       "Request/locate IHME/WHO clarification for the inconsistent lower uncertainty bounds in the API: YLD low 180.94 versus DALY low 109.62 despite YLL=0; verify whether these are distinct draw distributions, a transformation, or a field/data error.",
       "The IHME GBD Sources Tool and EpiViz must be queried for COVID-19 cause 1048 specifically; do not assume the generic DisMod-MR EpiViz workflow applies to this cause.",
       "Determine whether the 2019 Japan non-zero YLD appears in GBD 2021 outputs themselves or is introduced by WHO GHE processing/revision.",
-      "Do not apply WHO's global 111.7% relative uncertainty statistic to Japan's 2019 point estimate; obtain the actual country/year/sex-specific draw distribution if available."
+      "Do not apply WHO's global 111.7% relative uncertainty statistic to Japan's 2019 point estimate; obtain the actual country/year/sex-specific draw distribution if available.",
+      "Obtain the 500 GBD draws for Japan 2019 COVID-19 YLD, YLL and DALY (or equivalent draw-level exports) and verify whether the 2019 point estimate exists in GBD Results before WHO GHE processing.",
+      "Inspect the cause-specific COVID-19 methods appendix section 8 and associated model code/input data to determine the actual estimation period and whether any 2019 output is generated, carried forward, or populated as a non-zero artifact.",
+      "Confirm whether WHO GHE API low bound for DALY is a data-field error or a result of a different draw transformation; under standard GBD arithmetic, zero YLL draws imply matching YLD/DALY draws and interval bounds.",
+      "Locate and inspect the original WHO GHE workbook and exact sheet/cell coordinates for Japan 2019 sex-specific values, including YLD and DALY lower bounds."
     ]
   },
   "api_field_audit": {
