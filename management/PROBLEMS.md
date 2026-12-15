@@ -1419,3 +1419,6 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 
 ### 2026-12-15T13:02:23.038+09:00／D04・P03-6：補足表の大阪府行ラベル（P1・TESTING）
 - [固定監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/d102d5438683bc20f64189ffd6f191d8d02b83b2/data/audits/DOT-AUD-20261215-194_P03_6_HAYASHI_PRIMARY_SUPPLEMENT.json)。Total!A31の原文 `OsakaA31:G31` は同じ行の年齢別表 `Osaka` と不一致。両行の54数値は一致、原本改変なし。将来の地域結合では別表のラベルを根拠に明示的マッピングし、取り違え・行脱落を検査する。正式訂正または検証済み変換の提示で再開。採否変更なし。
+
+### 2026-12-15T13:33:08.288+09:00／D04・H01-12：2019年日本COVID-19 YLDの用途制限（P1・BLOCKED）
+- [直接証拠](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/4de46f1e1944c6b3cb8d4591ffac934505e0102a/data/audits/DOT-AUD-20261215-195_H01_12_WHO_2019_YLD_METHOD_SCOPE.json)。WHOの公表点推計は既存原表照合済みだが、2019年に割り当てられた日本の正値の基礎入力・年付けは不明。現行WHO/GBD方法書は推計と観測の区別を支持。背景として出す場合は推計値と未解決を明記し、実測流行前基準への使用は保留。日本の当該値の公式来歴または訂正が得られた場合のみ再開。原値・既存限定S判定は変更しない。
