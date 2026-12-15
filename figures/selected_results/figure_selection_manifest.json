@@ -5,12 +5,18 @@
     "2022-12"
   ],
   "tested_pairs": 9,
-  "selected_pairs": 0,
+  "selected_pairs": 4,
   "alpha": 0.05,
-  "fdr": "Benjamini-Hochberg separately for Pearson and Spearman families",
+  "inference": "OLS with Newey-West/HAC heteroskedasticity-and-autocorrelation-consistent standard errors; maxlags=3 months; BH-FDR across tested pairs",
   "selection": {
-    "notable": "BH-adjusted Pearson q<0.05 and |r|>=0.50",
-    "near_zero": "Pearson 95% CI entirely within (-0.30,0.30); descriptive bounded-near-zero, not proof of no effect"
+    "notable": "BH-adjusted HAC q<0.05 and absolute standardized beta>=0.50",
+    "bounded_near_zero": "90% HAC CI wholly within (-0.30,+0.30); evidence against effects beyond the bound, not proof of zero"
   },
-  "caution": "Input source master is marked HOLD. These results are exploratory and must not be presented as confirmatory paper findings until source QA, time-series autocorrelation/seasonality, pre-specified hypotheses, and robustness checks are completed."
+  "limitations": [
+    "Only nine preselected pairs are screened; multiplicity family must be expanded if more tests are performed.",
+    "HAC with 36 monthly observations and 3 lags is a sensitivity treatment, not a complete seasonal/trend model.",
+    "No causal interpretation; policy endogeneity and omitted confounding remain.",
+    "Spearman coefficient is descriptive; its conventional p-value is intentionally not used.",
+    "Input source master remains HOLD; no confirmatory/paper-ready claim is permitted."
+  ]
 }
