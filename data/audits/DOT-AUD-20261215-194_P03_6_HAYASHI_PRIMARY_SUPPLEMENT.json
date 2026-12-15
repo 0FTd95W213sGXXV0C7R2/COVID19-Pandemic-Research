@@ -1,0 +1,66 @@
+{
+  "id": "DOT-AUD-20261215-194",
+  "item": "P03-6",
+  "recorded_at_jst": "2026-12-15T13:02:23.038+09:00",
+  "start_head": "cc0a8730835341f095502187240d216f354b0f87",
+  "citation": "Hayashi K, Kayano T, Sorano S, Nishiura H. Hospital Caseload Demand in the Presence of Interventions during the COVID-19 Pandemic: A Modeling Study. J Clin Med. 2020;9:3065.",
+  "doi": "10.3390/jcm9103065",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "none",
+  "official_manifest": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7598167.1/PMC7598167.1.json",
+  "originals": [
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7598167.1/PMC7598167.1.pdf",
+      "path": "data/raw/research/p03-6/hayashi_et_al_2020_pmc7598167v1.pdf",
+      "bytes": 857091,
+      "md5": "517118a0858e82ab4ae4030833c93d05",
+      "sha256": "0488274810d45f56e38f2beeb4b5e80af12c89748532e52a10d1d3a23f1eb4b4",
+      "blob": "36c0249269ebf1300f4f702cb89c441bfb550549"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7598167.1/jcm-09-03065-s001.xlsx",
+      "path": "data/raw/research/p03-6/hayashi_et_al_2020_pmc7598167v1_supplement.xlsx",
+      "bytes": 76448,
+      "md5": "8c022086c738a440f834ec0e3f6a3d54",
+      "sha256": "2b8cd5b075eda7c258319ebf4e9cff08b4344a3b5d79a65043b9a4ddf1cc7a0a",
+      "blob": "f209cc4954ab052544f1681b52429a60ac91f0f4"
+    }
+  ],
+  "all_manifest_md5_match": true,
+  "qa": {
+    "method": "Full matched coordinate consistency check between the two sheets of the same source, not external validation of the model and not a random sample. openpyxl cached values; raw OOXML/sharedStrings independently confirms the suspect label.",
+    "workbook_scope": "rows 5–51 all 47 prefectures, row 52 published Total separate; modeled scenario settings; not observed admissions, occupied beds, or staffed capacity",
+    "scenarios": "2 age-profile templates (Osaka/Hokkaido parameters) × 3 assumed R (1.4/1.7/2.0) × 3 declaration delays (1/3/7 days from threshold) × 3 common fields (caseload/admission/ICU); keep ICU unrounded",
+    "column_mapping": "k=0..17, m=0..2, 1-based column 3+3*k+m on Total and 2+6*k+m on ThreeAgeGroups, same row order; each scenario header verified.",
+    "numeric": {
+      "N": 2592,
+      "k": 2592,
+      "rate": 1,
+      "matched": 2592,
+      "mismatch": 0,
+      "indeterminate": 0,
+      "prefecture_pairs": 2538,
+      "published_total_pairs": 54
+    },
+    "label": {
+      "N": 48,
+      "k": 48,
+      "rate": 1,
+      "matched": 47,
+      "mismatch": 1,
+      "indeterminate": 0,
+      "coordinates": [
+        "Total!A31",
+        "ThreeAgeGroups!A31"
+      ],
+      "originals": [
+        "OsakaA31:G31",
+        "Osaka"
+      ],
+      "action": "Original preserved unmodified; do not key joins on the raw first-sheet string. Bounded mapping to Osaka confirmed by paired sheet and 54 same-row model fields, not an original author correction."
+    },
+    "cumulative": "2640 unique comparisons counted here; no duplicate counting of earlier Figure 3 values. 2639 matched, 1 mismatch, 0 indeterminate."
+  },
+  "interpretation": "Figure 2 reconstruction assumes all confirmed hospitalized for 14 days per caption; supplement explicitly uses 100% of elderly and 30% of other cases admitted. Model outputs are not actual utilization, causal estimates or comparable quantities without checking assumptions.",
+  "next": "Research-side bounded source review only. Use original sheet/coordinate, preserve typo and crosswalk; confirm intended observation unit and denominator before any future capacity linkage. No new analysis, category promotion, or production repair."
+}
