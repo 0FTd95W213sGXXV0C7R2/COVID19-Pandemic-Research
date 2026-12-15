@@ -59,7 +59,7 @@ jobs:
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           tmp=$(mktemp -d)
-          tar -cf "$tmp/results.tar" data/analysis_results/methodology_v12_*
+          tar -cf "$tmp/results.tar" data/analysis_results/methodology_v12_confirmed data/analysis_results/methodology_v12_additional data/analysis_results/methodology_v12_input_audit data/analysis_results/methodology_v12_replay
           find data/analysis_confirmed -maxdepth 1 -type f -name '*.csv' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1 > "$tmp/input.digest"
           for attempt in 1 2 3 4 5; do
             git fetch --no-tags origin research/acquisition-qa-r142
@@ -70,7 +70,7 @@ jobs:
               exit 1
             fi
             tar -xf "$tmp/results.tar"
-            git add data/analysis_results/methodology_v12_*/
+            git add data/analysis_results/methodology_v12_confirmed/ data/analysis_results/methodology_v12_additional/ data/analysis_results/methodology_v12_input_audit/ data/analysis_results/methodology_v12_replay/
             if git diff --cached --quiet; then
               echo "Analysis results are already current"
               exit 0
