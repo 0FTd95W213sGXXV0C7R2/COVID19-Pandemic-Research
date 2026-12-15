@@ -4684,3 +4684,8 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - [固定実行監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/cb9b23df0a144bc7f1d35133f24b141049f3297a/data/audits/DOT-AUD-20261216-220_FDMA_CORRECTED_DESCRIPTIVE_OUTPUTS.json)／[訂正後要約](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/00140eca43414e231347f96b7e1c6012140cb9ea/data/analysis_results/methodology_v12_fdma/summary.json)。既存記述集計を訂正済み入力からローカルで再生し、コード・案内・5出力を同じ非強制コミットで保存。7/7ファイルの内容一致、週次131行、消防本部別104行、出力の入力SHA2件も一致。新規原典照合0（DOT217の10,816セルを継承）。
 - 3月7日週は空欄1で比較不可、3月14日週は52本部・3,764件。候補142のみ記述集計対象2,600→2,652行、候補74不変。週次表はこの2週以外の既存値不変。不完全週と原表不一致を別フラグに分離。旧版はGit履歴に保持。
 - Actions再実行、推論・因果評価、HOLD解除、採否変更なし。研究側の利用確認を待つ。同じ入力の再実行・再照合は不要。次の自然実行では出力の入力SHAを確認。
+
+
+### 2026-12-16T04:02:15+09:00／DOT-AUD-20261216-221：H01-3 全国年計の対照（候補HOLD維持）
+- [監査証拠](../data/audits/DOT-AUD-20261216-221_H01_3_NATIONAL_CONTROL_TOTALS.json)・[固定候補CSV](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/b17cd92f74a752b513e5e389b6e2408b4b6b5e4a/data/analysis_ready/H01_3_PREFECTURE_MONTH_COVID_DEATHS_CANDIDATE_20261215.csv)・[厚労省公表値](https://www.mhlw.go.jp/content/10900000/001770730.pdf#page=13)。2020–2022年の目的検査は全国年計3/3（100%、一致3・不一致0・判定不能0、累積3年）。候補47県月計に既存QAの外国・不詳を加えると3,466／16,766／47,638人。候補1,692キーの構造一致、原文記号「-」400件保持は確認したが、県月の原典照合は0件で、外国・不詳は独立未照合。上流原応答バイト・SHA未検証。
+- [e-Stat保管表8](https://www.e-stat.go.jp/stat-search/database?statdisp_id=0003412007)の死亡月・感染症法分類はICD区分や報告日別件数と区別。次回は同版の公式県月別ファイル、又は保存済み原応答を読み戻せた時に47×36を照合。上限回避・実取得再試行・HOLD解除・分析なし。
