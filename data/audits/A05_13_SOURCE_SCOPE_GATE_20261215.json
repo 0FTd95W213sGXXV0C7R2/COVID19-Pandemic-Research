@@ -1,0 +1,49 @@
+{
+  "item_id": "A05-13",
+  "checked_at_jst": "2026-12-15T15:50:00+09:00",
+  "result": "HOLD",
+  "original_indicator": "実際に稼働可能な医療資源",
+  "source": {
+    "name": "厚生労働省 新型コロナウイルス感染症患者の療養状況、病床数等に関する調査結果（2024年3月27日0時時点）",
+    "url": "https://www.mhlw.go.jp/content/001238243.pdf",
+    "source_page_count": 1,
+    "publication_date": "2024-03-29",
+    "binary_sha256": null,
+    "binary_saved": false
+  },
+  "existing_transcription": {
+    "path": "data/processed/rebuild_2026/scarce_resource/mhlw_hospital_status_20240327_pdf_transcription.csv",
+    "blob_sha": "c0f1e8b967a16327454ee7eeccdd075cf064580d",
+    "prefecture_rows": 47,
+    "columns_including_prefecture_code_and_name": 22
+  },
+  "verification": {
+    "public_pdf_rendered_and_text_checked": true,
+    "representative_rows_checked": [
+      "北海道",
+      "岩手県",
+      "埼玉県",
+      "神奈川県",
+      "大阪府",
+      "沖縄県"
+    ],
+    "all_prefecture_cells_independently_compared": false,
+    "official_note_2": "即応病床は現在の段階で準備病床から切替済み、要請時に即時患者受入可能または既に受入中",
+    "official_note_3": "確保病床は段階を問わず患者受入について医療機関と調整済み",
+    "official_note_4": "確保病床使用率の分母は確保病床数",
+    "missing_symbol": "－は原表記のまま保存しゼロ扱いしない"
+  },
+  "critical_limitations": [
+    "即応病床は人員・設備の整備状況をすべて捕捉した実稼働能力ではない",
+    "2024年3月27日の単一時点で2017〜2024の変動を代表できない",
+    "原PDFの独立バイナリ取得、SHA-256照合、CSV全47行×20データ列の独立原本照合が未完了",
+    "週次データと施設別G-MISを無検証で結合しない"
+  ],
+  "pass_decision": "HOLD: formal PASS forbidden until indicator validity, full source QA, temporal coverage and saved readback are verified",
+  "prior_audits": [
+    "docs/audits/MHLW_HOSPITAL_STATUS_SCHEMA_CROSSWALK_20261126.md",
+    "docs/audits/MHLW_HOSPITAL_STATUS_WEEKLY_SCHEMA_AUDIT_20261126.md",
+    "data/audits/PRIORITY_REPOSITORY_DISCOVERY_CONTENT_RECHECK_20261207.json"
+  ],
+  "analysis_permission": false
+}
