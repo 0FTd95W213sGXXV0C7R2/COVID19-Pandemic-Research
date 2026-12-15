@@ -66,6 +66,31 @@ res.loc[(res.q_hac<ALPHA)&(res.hac_standardized_beta.abs()>=MIN_ABS_BETA),"class
 # Equivalence-style screen: 90% HAC CI must lie wholly within predeclared +/-0.30.
 # This is evidence against effects larger than the bound, not proof of exactly zero.
 res.loc[(res.ci90_low>-EQUIV_BOUND)&(res.ci90_high<EQUIV_BOUND),"classification"]="bounded_near_zero"
+# Sensitivity model: predictor + linear time trend + calendar-month fixed effects.
+# With only 36 months and 12 seasonal indicators, this is exploratory and low-powered.
+sens=[]
+for x,y,xlab,ylab in PAIRS:
+    z=df[["month",x,y]].copy()
+    z[x]=pd.to_numeric(z[x],errors="coerce"); z[y]=pd.to_numeric(z[y],errors="coerce")
+    z=z.dropna().sort_values("month").copy()
+    n=len(z)
+    if n<24 or z[x].nunique()<2 or z[y].nunique()<2: continue
+    z["time_index"]=np.arange(n,dtype=float)
+    z["calendar_month"]=pd.to_datetime(z["month"]+"-01").dt.month.astype(str)
+    zx=(z[x]-z[x].mean())/z[x].std(ddof=1)
+    zy=(z[y]-z[y].mean())/z[y].std(ddof=1)
+    season=pd.get_dummies(z["calendar_month"],drop_first=True,dtype=float)
+    design=pd.concat([pd.Series(1.0,index=z.index,name="const"),zx.rename("predictor"),z["time_index"],season.set_index(z.index)],axis=1)
+    fit=sm.OLS(zy,design).fit(cov_type="HAC",cov_kwds={"maxlags":min(HAC_LAGS,n-2)})
+    ci=fit.conf_int(alpha=.05).loc["predictor"].tolist()
+    sens.append(dict(x=x,y=y,n=n,standardized_beta=float(fit.params["predictor"]),
+      p_hac=float(fit.pvalues["predictor"]),ci95_low=float(ci[0]),ci95_high=float(ci[1]),
+      controls="linear_time_trend+calendar_month_fixed_effects"))
+if sens:
+    s=pd.DataFrame(sens)
+    s["q_hac_bh"]=multipletests(s.p_hac,method="fdr_bh")[1]
+    s.to_csv(OUT/"trend_seasonality_sensitivity.csv",index=False,encoding="utf-8-sig")
+
 res.to_csv(OUT/"all_tested_pairs.csv",index=False,encoding="utf-8-sig")
 selected=res[res.classification.isin(["notable_association","statistically_significant_small_association","bounded_near_zero"])]
 for _,row in selected.iterrows():
@@ -86,13 +111,13 @@ for _,row in selected.iterrows():
     fig.savefig(OUT/f"{name}.png",bbox_inches="tight"); fig.savefig(OUT/f"{name}.pdf",bbox_inches="tight")
     plt.close(fig)
 meta={"input":str(INPUT.relative_to(ROOT)),"period":[str(df.month.min()),str(df.month.max())],
- "tested_pairs":len(res),"selected_pairs":len(selected),"alpha":ALPHA,
+ "tested_pairs":len(res),"selected_pairs":len(selected),"trend_seasonality_sensitivity_models":len(sens),"alpha":ALPHA,
  "inference":"OLS with Newey-West/HAC heteroskedasticity-and-autocorrelation-consistent standard errors; maxlags=3 months; BH-FDR across tested pairs",
  "selection":{"notable":"BH-adjusted HAC q<0.05 and absolute standardized beta>=0.50",
  "statistically_significant_small_association":"BH-adjusted HAC q<0.05 and absolute standardized beta<0.50; report as small association, never as null",
  "bounded_near_zero":"BH-adjusted HAC q>=0.05 and 90% HAC CI wholly within (-0.30,+0.30); evidence against effects beyond the bound, not proof of zero"},
  "limitations":["Only nine preselected pairs are screened; multiplicity family must be expanded if more tests are performed.",
- "HAC with 36 monthly observations and 3 lags is a sensitivity treatment, not a complete seasonal/trend model.",
+ "The separate trend+calendar-month fixed-effects sensitivity model is exploratory; with 36 observations it has limited degrees of freedom and low power. HAC with 36 monthly observations and 3 lags does not remove policy endogeneity or omitted confounding.",
  "No causal interpretation; policy endogeneity and omitted confounding remain.",
  "Spearman coefficient is descriptive; its conventional p-value is intentionally not used.",
  "Input source master remains HOLD; no confirmatory/paper-ready claim is permitted."]}
