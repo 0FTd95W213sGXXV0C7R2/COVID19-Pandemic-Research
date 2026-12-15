@@ -1,0 +1,188 @@
+{
+  "id": "CHATGPT_H03_16_KYONO2026_KOBE_BOUNDED_SOURCE_S_PASS_20261215",
+  "item": "H03-16",
+  "recorded_at_jst": "2026-12-15T10:38:04.652+09:00",
+  "decision": "BOUNDED_S_PASS",
+  "scope": "Kyono et al., BMJ Paediatrics Open 2026 10:e003832: Kobe 18-month pediatric neurodevelopment checkup observed cohort born 2014-04-01 through 2020-10-31, 63,703 assessed; fixed pre-pandemic group 41,521, during-pandemic 5,039, partial exposure 17,143; only published values and study-defined neurodevelopment, language, social skills indicators.",
+  "source": {
+    "publisher": "BMJ Paediatrics Open; PMC OA official distribution",
+    "doi": "10.1136/bmjpo-2025-003832",
+    "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12878251.1/PMC12878251.1.pdf",
+    "archive_original": "data/raw/research/h03-16/kyono_2026_bmjpaedsopen_original.pdf",
+    "archive_manifest": "data/audits/CHATGPT_H03_16_KYONO2026_OFFICIAL_PDF_ARCHIVE_QA_20261215.json",
+    "acquired_at_jst": "2026-12-15T10:37:13.201069+09:00",
+    "source_sha256": "8e8101dbdce80cff07288d83231a41aa348f72f8a5467324be31213cf081af92",
+    "source_bytes": 463289,
+    "pdf_pages": 7,
+    "source_http_path_attempts": [
+      {
+        "url": "https://bmjpaedsopen.bmj.com/content/bmjpo/10/1/e003832.full.pdf",
+        "error": "HTTPError: HTTP Error 403: Forbidden"
+      },
+      {
+        "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC12878251.1/PMC12878251.1.pdf",
+        "status": "SOURCE_ACCEPTED"
+      }
+    ],
+    "git_blob": "244d5c69413154b02406eb9e68b0c90f145f0fb3",
+    "all_bytes_remote_readback": true,
+    "remote_bytes": 463289,
+    "remote_recomputed_sha256": "8e8101dbdce80cff07288d83231a41aa348f72f8a5467324be31213cf081af92",
+    "remote_sha_match": true,
+    "pdf_magic_and_eof_verified": true,
+    "workflow_url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/49439703170",
+    "workflow_status": "success",
+    "license": "CC BY-NC, original unmodified"
+  },
+  "quality": {
+    "cohort_groups_sum": 63703,
+    "cohort_total": 63703,
+    "groups_complete": true,
+    "published_percentage_checks": [
+      {
+        "variable": "abnormal_pre",
+        "count": 4220,
+        "denominator": 41521,
+        "printed_percent": 10.2,
+        "recomputed": 10.2,
+        "match": true
+      },
+      {
+        "variable": "abnormal_during",
+        "count": 645,
+        "denominator": 5039,
+        "printed_percent": 12.8,
+        "recomputed": 12.8,
+        "match": true
+      },
+      {
+        "variable": "no_words_pre",
+        "count": 1996,
+        "denominator": 41521,
+        "printed_percent": 4.8,
+        "recomputed": 4.8,
+        "match": true
+      },
+      {
+        "variable": "no_words_during",
+        "count": 360,
+        "denominator": 5039,
+        "printed_percent": 7.1,
+        "recomputed": 7.1,
+        "match": true
+      },
+      {
+        "variable": "social_pre",
+        "count": 260,
+        "denominator": 41521,
+        "printed_percent": 0.63,
+        "recomputed": 0.63,
+        "match": true
+      },
+      {
+        "variable": "social_during",
+        "count": 29,
+        "denominator": 5039,
+        "printed_percent": 0.58,
+        "recomputed": 0.58,
+        "match": true
+      },
+      {
+        "variable": "independent_pre",
+        "count": 233,
+        "denominator": 41521,
+        "printed_percent": 0.56,
+        "recomputed": 0.56,
+        "match": true
+      },
+      {
+        "variable": "independent_during",
+        "count": 29,
+        "denominator": 5039,
+        "printed_percent": 0.58,
+        "recomputed": 0.58,
+        "match": true
+      },
+      {
+        "variable": "walk_during",
+        "count": 31,
+        "denominator": 5039,
+        "printed_percent": 0.62,
+        "recomputed": 0.62,
+        "match": true
+      },
+      {
+        "variable": "walk_pre",
+        "count": 453,
+        "denominator": 41521,
+        "printed_percent": 1.1,
+        "recomputed": 1.1,
+        "match": true
+      }
+    ],
+    "verified_checks": 10,
+    "checks_total": 10,
+    "source_table": "Main paper Table 3: 9 assessed neurodevelopment indicators; main result and social skills included",
+    "direct_published_odds_ratios": [
+      {
+        "outcome": "Abnormal neurodevelopment",
+        "OR": 1.3,
+        "CI99": [
+          1.16,
+          1.46
+        ]
+      },
+      {
+        "outcome": "No meaningful words",
+        "OR": 1.52,
+        "CI99": [
+          1.31,
+          1.78
+        ]
+      },
+      {
+        "outcome": "No social skills",
+        "OR": 0.92,
+        "CI99": [
+          0.56,
+          1.52
+        ],
+        "p": 0.775
+      }
+    ],
+    "no_new_inferential_analysis": true
+  },
+  "limits": [
+    "Kobe City only; no nationwide child sample inference",
+    "2014–2020 birth cohorts and 18-month health checks; neither longitudinal tracking of every child nor an isolated school closure experiment",
+    "Pre and during groups differ in birth and checkup timing; timing and selection confounding; no policy causal attribution",
+    "Partial exposure group is excluded from principal pre-versus-during comparison; never silently pool",
+    "No social skills difference established at paper's significance threshold; 0.63% vs 0.58%, OR CI includes 1",
+    "Underlying Kobe City participant-level original data were not inspected and are not to be assumed publicly available"
+  ],
+  "jpsre": {
+    "deployment": {
+      "deploymentId": "dpl_FjoLTMZtxh82TV51Gc3LLbvSe2MQ",
+      "commitSha": "9a954f138ffdf2baee9719728ccc4f84658337b6c06f79e3b9db38440651eb1c",
+      "version": "v20"
+    },
+    "publisher_url_registration": "OFFICIAL_HOST_NOT_APPROVED",
+    "downloaded_by_jpsre": 0
+  },
+  "qa_v2": {
+    "S": "PASS",
+    "C": "PARTIAL_ACQUISITION",
+    "I": "NOT_ASSESSED",
+    "A": "NOT_AUTHORIZED",
+    "source_pass_count_before": 93,
+    "source_hold_count_before": 16,
+    "planned_source_pass_count_after": 94,
+    "planned_source_hold_count_after": 15,
+    "legacy_item_qa": "HOLD"
+  },
+  "evidence_refs": [
+    "data/raw/research/h03-16/kyono_2026_bmjpaedsopen_original.pdf",
+    "data/audits/CHATGPT_H03_16_KYONO2026_OFFICIAL_PDF_ARCHIVE_QA_20261215.json",
+    "management/QA_STANDARD_20261214.md"
+  ]
+}
