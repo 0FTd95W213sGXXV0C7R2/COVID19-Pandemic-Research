@@ -1,0 +1,101 @@
+name: X01-5 author supplement new acquisition provenance QA
+on:
+  push:
+    branches:
+      - research/acquisition-qa-r142
+    paths:
+      - .github/workflows/x01-5-author-supplement-provenance-reacquisition.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  provenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+      - name: Compare newly downloaded official distributor PDF to immutable saved original
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import datetime,hashlib,io,json,pathlib,urllib.request,zipfile
+          tz=datetime.timezone(datetime.timedelta(hours=9))
+          def now(): return datetime.datetime.now(tz).isoformat(timespec='milliseconds')
+          source_url="https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8281007/supplementaryFiles"
+          member="jamanetwopen-e2117060-s001.pdf"
+          original=pathlib.Path("data/raw/research/x01-5/yoshikawa_kawachi_2021_supplement1.pdf")
+          expected="f10a68d8fe103c3ca4d7fa09ba797c36b69d605222603c52d3c47075db493a6b"
+          old=original.read_bytes()
+          assert hashlib.sha256(old).hexdigest()==expected and len(old)==751699,"SAVED_ORIGINAL_CHANGED"
+          attempted_at=now()
+          req=urllib.request.Request(source_url,headers={"User-Agent":"COVID19-Pandemic-Research-source-QA/1.0 (GitHub Actions; academic research)","Accept":"application/zip,application/octet-stream","Cache-Control":"no-cache"})
+          try:
+              with urllib.request.urlopen(req,timeout=35) as response:
+                  status=response.status
+                  final_url=response.url
+                  hdrs={k.lower():v for k,v in response.headers.items()}
+                  payload=response.read(16000001)
+                  received_at=now()
+          except Exception as exc:
+              print("SOURCE_ACQUISITION_FAILED: "+repr(exc))
+              raise
+          assert status==200,(status,final_url)
+          assert len(payload)<16000001,"OVERSIZE"
+          with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+              names=archive.namelist()
+              matches=[name for name in names if name.rsplit("/",1)[-1]==member]
+              assert len(matches)==1,(member,matches,names[:12])
+              pdf=archive.read(matches[0])
+          observed=hashlib.sha256(pdf).hexdigest()
+          assert observed==expected and pdf==old,(observed,expected,len(pdf),len(old))
+          record={
+              "item_id":"X01-5",
+              "recorded_at_jst":now(),
+              "acquisition_event":"NEW_OFFICIAL_DISTRIBUTOR_DOWNLOAD_ON_2026_12_15_NOT_HISTORICAL_ORIGINAL_FETCH",
+              "historical_first_http_retrieval_at_jst":None,
+              "current_http_request_started_at_jst":attempted_at,
+              "current_http_response_fully_received_at_jst":received_at,
+              "request_url":source_url,
+              "response_url":final_url,
+              "http_status":status,
+              "http_last_modified":hdrs.get("last-modified"),
+              "http_etag":hdrs.get("etag"),
+              "archive_zip_sha256":hashlib.sha256(payload).hexdigest(),
+              "archive_zip_size":len(payload),
+              "zip_member_name":matches[0],
+              "source_pdf_bytes":len(pdf),
+              "source_pdf_sha256":observed,
+              "saved_original_git_path":str(original),
+              "saved_original_bytes":len(old),
+              "saved_original_sha256":hashlib.sha256(old).hexdigest(),
+              "newly_acquired_pdf_matches_historical_git_pdf_byte_for_byte":True,
+              "publisher":"JAMA Network Open 2021 / Yoshikawa and Kawachi",
+              "doi":"10.1001/jamanetworkopen.2021.17060",
+              "source_scope":"supplementary eTable 1-3, published 2014 prefecture-level adjusted average income and quintiles",
+              "extraction_evidence":"data/audits/CHATGPT_X01_5_JAMA_SUPPLEMENT_47_CROSSREADER_SOURCE_QA_20261215.json",
+              "provenance_limit":"New source acquisition timestamp is documented now; it does NOT recover original 04:32 historical HTTP fetch instant or prove underlying 2014 government HTTP-version identity.",
+              "duplicate_pdf_saved":False,
+              "source_reacquisition_count":1,
+              "analysis_executed":False,
+              "qa_candidate":"ELIGIBLE_FOR_BOUNDED_SOURCE_PASS_REVIEW_NOT_AUTOMATIC",
+          }
+          dest=pathlib.Path("data/audits/CHATGPT_X01_5_AUTHOR_2026_REACQUISITION_PROVENANCE_20261215.json")
+          dest.parent.mkdir(parents=True,exist_ok=True)
+          dest.write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps(record,ensure_ascii=False))
+          PY
+      - name: Save acquisition evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/audits/CHATGPT_X01_5_AUTHOR_2026_REACQUISITION_PROVENANCE_20261215.json
+          if ! git diff --cached --quiet; then
+            git commit -m "audit(X01-5): preserve new official PDF acquisition time with byte-identical provenance"
+            git pull --rebase origin research/acquisition-qa-r142
+            git push origin HEAD:research/acquisition-qa-r142
+          fi
