@@ -6,7 +6,7 @@ on:
       - 'scripts/audit_h01_12_workbooks_20261215.py'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -24,3 +24,13 @@ jobs:
           name: h01-12-workbook-audit
           path: h01_12_workbook_audit_result.json
           if-no-files-found: error
+      - name: Preserve detailed audit on dedicated branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c audit/h01-12-workbook-${{ github.run_id }}
+          mkdir -p data/audits
+          cp h01_12_workbook_audit_result.json data/audits/H01_12_WORKBOOK_FULL_20261215.json
+          git add data/audits/H01_12_WORKBOOK_FULL_20261215.json
+          git commit -m "Preserve full workbook audit"
+          git push origin HEAD
