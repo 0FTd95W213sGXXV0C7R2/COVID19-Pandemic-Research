@@ -1,0 +1,24 @@
+name: P A05 bed value join
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: [.github/workflows/p-a05-bed-join.yml]
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/research_management/export_p_a05_bed_join.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/analysis_ready/P_A05_13_BED_SOURCE_CELLS_20261215.csv data/analysis_ready/P_A05_13_BED_MONTH_VALUES_CANDIDATE_20261215.csv data/analysis_ready/P_A05_13_BED_VALUE_JOIN_AUDIT_20261215.json
+          git commit -m "Export bed source cells and monthly policy join"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
