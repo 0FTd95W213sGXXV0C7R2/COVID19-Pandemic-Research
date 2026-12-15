@@ -4437,3 +4437,8 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 ### 2026-12-15T12:31:33.290+09:00／JPSRE #66：稼働表示は原本転送の復旧を意味しない
 - [本番の読み取り確認＋固定ソース照合](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/4add3737e87e45b3d1fcd449308f276d06947cbe/data/audits/DOT-JPSRE-66_CAPABILITY_STATUS_NOT_LIVE_READBACK_20261215.json)：転送・保存は `AVAILABLE/FRESH` だが、最終成功は09:21～09:52 JST。11:22以降の既報 `ARCHIVE_EGRESS_DENIED` より前。呼び出しは過去24時間の記録を読み、原本は読まない。統計ページ経路はこの成功記録を更新せず、チャンクの成功記録も転送準備完了後だけ。
 - `AVAILABLE` や最大チャンクサイズを、現在の転送許可や無料枠残量の証拠としない。状態表示を理由に再試行せず、認可済み保守経路で新しい転送許可の証拠が出た場合のみ既存オブジェクトで再開。研究HOLD、配備・権限は変更なし。
+
+
+### 2026-12-15T12:51:22.504+09:00／C03-13 JILPT所有者原本索引完遂
+- [監査](../data/audits/C03-13_JILPT_OWNER_INDEX_FINAL_20261215.json)：offset320–420の101件を4ページ検索、該当0、indexedScanComplete=true、coverageComplete=false。過去320件と合わせ421件。指定URLの登録索引のみ、原本不存在は未証明。同一検索の反復停止。
+- [図1算術監査](../data/audits/C03-13_FIGURE1_HOUSING_SUPPORT_ARITHMETIC_GATE_20261215.json)：非加重丸め仮定下の不整合候補、正値未確定。表3の既存84セル照合とは別。Codex利用不可、Issue #24の実行を前提としない。原本バイト・SHA未達、S-HOLD、新規昇格0、分析なし。次は許可済み原本取得経路の実行または他HOLDの証拠確認。B03-9対象外。
