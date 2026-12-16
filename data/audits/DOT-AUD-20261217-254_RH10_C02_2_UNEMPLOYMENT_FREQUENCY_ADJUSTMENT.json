@@ -1,0 +1,1048 @@
+{
+  "id": "DOT-AUD-20261217-254",
+  "recorded_jst": "2026-12-17T04:31:47.383+09:00",
+  "input_commit": "93fff89564f76b07bfb4b2d0927da17a638e0d50",
+  "inputs": [
+    {
+      "path": "data/analysis_unified/rh10/collection_v1/C02-2.csv",
+      "blob": "7b82ed6fc245f7132a5cb8163e435403df759373"
+    },
+    {
+      "path": "data/audits/C02_2_SEVEN_CONDITION_QA_R136_20261208.json",
+      "blob": "0884a5ed20481240cd8845adf32dd49ee719443d"
+    },
+    {
+      "path": "data/analysis_ready/CROSS_DOMAIN_NATIONAL_MONTH_MASTER_CANDIDATE_20261215.csv",
+      "blob": "89fc6bca2da6dc3499756212fa210ddcbf7b189d"
+    },
+    {
+      "path": "data/analysis_confirmed/P02-1_unemployment_severe_deaths_join_20261216.csv",
+      "blob": "cd537c3ca4fb4b36069795440ea7cc2841c27b3c"
+    },
+    {
+      "path": "data/analysis_results/methodology_v12_labour_m01/official_baseline_audit_20261216.json",
+      "blob": "903c91ccaba7321052d1124b41d2ff100c2bbdd7"
+    },
+    {
+      "path": "data/provisional/employment/labor_adjusted_monthly.csv",
+      "blob": "42bca475d7ec991299c8c6134457a3469ca5709f"
+    },
+    {
+      "path": "data/provisional/employment/labor_original_monthly.csv",
+      "blob": "7f538cf479a5264ee5baf91fac9835216fdf5ce4"
+    },
+    {
+      "path": "data/provisional/employment/labor_monthly.metadata.md",
+      "blob": "bc0e58471f8e0938059b5fa5359be32c8563073d"
+    }
+  ],
+  "scope": "Complete enumeration by artifact: 24 annual keys, 36 monthly keys (2020–2022), 4 subset candidate 571 keys. No new raw acquisition or independent validation of API raw-byte SHA; use earlier fixed original-source extracts and cross-check adjusted vs original workbook renditions to identify the adjustment applied by the master.",
+  "counts": {
+    "annual": {
+      "N": 24,
+      "k": 24,
+      "match": 24,
+      "mismatch": 0,
+      "indeterminate": 0
+    },
+    "monthly_rate": {
+      "N": 36,
+      "k": 36,
+      "official_unadjusted_match": 36,
+      "mismatch": 0,
+      "indeterminate": 0
+    },
+    "monthly_workbook_four_fields": {
+      "N": 144,
+      "k": 144,
+      "original_match": 144
+    },
+    "candidate_571": {
+      "N": 4,
+      "k": 4,
+      "match": 4,
+      "subset_not_counted_again": true
+    }
+  },
+  "comparison_order": [
+    "monthly_master",
+    "seasonally_adjusted_workbook_sheet_00",
+    "original_workbook_sheet_01"
+  ],
+  "series_match_by_field": {
+    "unemployment_rate_pct": [
+      12,
+      36
+    ],
+    "labour_force_10000": [
+      0,
+      36
+    ],
+    "employment_10000": [
+      0,
+      36
+    ],
+    "unemployed_10000": [
+      1,
+      36
+    ]
+  },
+  "official": {
+    "annual": "https://www.e-stat.go.jp/dbview?sid=0003008332",
+    "monthly_original": "https://www.e-stat.go.jp/dbview?sid=0003005865",
+    "source_workbook": "https://www.e-stat.go.jp/stat-search/files?stat_infid=000031831358"
+  },
+  "finding": {
+    "annual": "National calendar year and sex breakdown, never monthly input",
+    "monthly": "Master and candidate 571 use original unadjusted; the same calendar months in adjusted comparator often differ, not transcription errors. Monthly master header lacks the adjustment flag. Counts are in 10,000 persons; rates are percentage points on the published scale, denominator is labour force.",
+    "guard": {
+      "series_id": "C02-2/NATIONAL/TOTAL/MONTHLY/UNADJUSTED",
+      "seasonal_adjustment": "UNADJUSTED",
+      "frequency": "MONTHLY",
+      "calendar_basis": "CALENDAR",
+      "official_table": "0003005865",
+      "compatible_with_annual": false,
+      "analysis_permission": "NOT_AUTHORIZED"
+    }
+  },
+  "new_original_coordinates": 0,
+  "remaining": "Label only; no re-estimation, new analysis or results interpretation, no canonical overwrite. No sign of wrong values in verified candidate. Reopen only if joined data, series/revision/source or adjustment metadata change.",
+  "rows": [
+    {
+      "month": "2020-01",
+      "official_e_stat_unadjusted_rate": 2.3,
+      "values": {
+        "unemployment_rate_pct": [
+          2.3,
+          2.4,
+          2.3
+        ],
+        "labour_force_10000": [
+          6875,
+          6932,
+          6875
+        ],
+        "employment_10000": [
+          6716,
+          6768,
+          6716
+        ],
+        "unemployed_10000": [
+          160,
+          165,
+          160
+        ]
+      }
+    },
+    {
+      "month": "2020-02",
+      "official_e_stat_unadjusted_rate": 2.3,
+      "values": {
+        "unemployment_rate_pct": [
+          2.3,
+          2.4,
+          2.3
+        ],
+        "labour_force_10000": [
+          6880,
+          6935,
+          6880
+        ],
+        "employment_10000": [
+          6720,
+          6767,
+          6720
+        ],
+        "unemployed_10000": [
+          160,
+          167,
+          160
+        ]
+      }
+    },
+    {
+      "month": "2020-03",
+      "official_e_stat_unadjusted_rate": 2.6,
+      "values": {
+        "unemployment_rate_pct": [
+          2.6,
+          2.5,
+          2.6
+        ],
+        "labour_force_10000": [
+          6907,
+          6936,
+          6907
+        ],
+        "employment_10000": [
+          6730,
+          6761,
+          6730
+        ],
+        "unemployed_10000": [
+          177,
+          175,
+          177
+        ]
+      }
+    },
+    {
+      "month": "2020-04",
+      "official_e_stat_unadjusted_rate": 2.8,
+      "values": {
+        "unemployment_rate_pct": [
+          2.8,
+          2.6,
+          2.8
+        ],
+        "labour_force_10000": [
+          6848,
+          6843,
+          6848
+        ],
+        "employment_10000": [
+          6658,
+          6661,
+          6658
+        ],
+        "unemployed_10000": [
+          190,
+          179,
+          190
+        ]
+      }
+    },
+    {
+      "month": "2020-05",
+      "official_e_stat_unadjusted_rate": 2.9,
+      "values": {
+        "unemployment_rate_pct": [
+          2.9,
+          2.8,
+          2.9
+        ],
+        "labour_force_10000": [
+          6886,
+          6865,
+          6886
+        ],
+        "employment_10000": [
+          6687,
+          6674,
+          6687
+        ],
+        "unemployed_10000": [
+          199,
+          190,
+          199
+        ]
+      }
+    },
+    {
+      "month": "2020-06",
+      "official_e_stat_unadjusted_rate": 2.8,
+      "values": {
+        "unemployment_rate_pct": [
+          2.8,
+          2.8,
+          2.8
+        ],
+        "labour_force_10000": [
+          6897,
+          6865,
+          6897
+        ],
+        "employment_10000": [
+          6701,
+          6673,
+          6701
+        ],
+        "unemployed_10000": [
+          196,
+          191,
+          196
+        ]
+      }
+    },
+    {
+      "month": "2020-07",
+      "official_e_stat_unadjusted_rate": 2.9,
+      "values": {
+        "unemployment_rate_pct": [
+          2.9,
+          2.9,
+          2.9
+        ],
+        "labour_force_10000": [
+          6885,
+          6869,
+          6885
+        ],
+        "employment_10000": [
+          6687,
+          6671,
+          6687
+        ],
+        "unemployed_10000": [
+          198,
+          197,
+          198
+        ]
+      }
+    },
+    {
+      "month": "2020-08",
+      "official_e_stat_unadjusted_rate": 3,
+      "values": {
+        "unemployment_rate_pct": [
+          3,
+          3,
+          3
+        ],
+        "labour_force_10000": [
+          6915,
+          6891,
+          6915
+        ],
+        "employment_10000": [
+          6708,
+          6687,
+          6708
+        ],
+        "unemployed_10000": [
+          207,
+          205,
+          207
+        ]
+      }
+    },
+    {
+      "month": "2020-09",
+      "official_e_stat_unadjusted_rate": 3,
+      "values": {
+        "unemployment_rate_pct": [
+          3,
+          3,
+          3
+        ],
+        "labour_force_10000": [
+          6933,
+          6898,
+          6933
+        ],
+        "employment_10000": [
+          6722,
+          6692,
+          6722
+        ],
+        "unemployed_10000": [
+          211,
+          206,
+          211
+        ]
+      }
+    },
+    {
+      "month": "2020-10",
+      "official_e_stat_unadjusted_rate": 3.1,
+      "values": {
+        "unemployment_rate_pct": [
+          3.1,
+          3.1,
+          3.1
+        ],
+        "labour_force_10000": [
+          6952,
+          6923,
+          6952
+        ],
+        "employment_10000": [
+          6736,
+          6709,
+          6736
+        ],
+        "unemployed_10000": [
+          217,
+          217,
+          217
+        ]
+      }
+    },
+    {
+      "month": "2020-11",
+      "official_e_stat_unadjusted_rate": 2.8,
+      "values": {
+        "unemployment_rate_pct": [
+          2.8,
+          3,
+          2.8
+        ],
+        "labour_force_10000": [
+          6946,
+          6941,
+          6946
+        ],
+        "employment_10000": [
+          6750,
+          6738,
+          6750
+        ],
+        "unemployed_10000": [
+          196,
+          205,
+          196
+        ]
+      }
+    },
+    {
+      "month": "2020-12",
+      "official_e_stat_unadjusted_rate": 2.8,
+      "values": {
+        "unemployment_rate_pct": [
+          2.8,
+          3.1,
+          2.8
+        ],
+        "labour_force_10000": [
+          6903,
+          6929,
+          6903
+        ],
+        "employment_10000": [
+          6708,
+          6721,
+          6708
+        ],
+        "unemployed_10000": [
+          195,
+          212,
+          195
+        ]
+      }
+    },
+    {
+      "month": "2021-01",
+      "official_e_stat_unadjusted_rate": 2.9,
+      "values": {
+        "unemployment_rate_pct": [
+          2.9,
+          3,
+          2.9
+        ],
+        "labour_force_10000": [
+          6877,
+          6936,
+          6877
+        ],
+        "employment_10000": [
+          6678,
+          6730,
+          6678
+        ],
+        "unemployed_10000": [
+          199,
+          207,
+          199
+        ]
+      }
+    },
+    {
+      "month": "2021-02",
+      "official_e_stat_unadjusted_rate": 2.8,
+      "values": {
+        "unemployment_rate_pct": [
+          2.8,
+          2.9,
+          2.8
+        ],
+        "labour_force_10000": [
+          6889,
+          6942,
+          6889
+        ],
+        "employment_10000": [
+          6693,
+          6739,
+          6693
+        ],
+        "unemployed_10000": [
+          195,
+          202,
+          195
+        ]
+      }
+    },
+    {
+      "month": "2021-03",
+      "official_e_stat_unadjusted_rate": 2.7,
+      "values": {
+        "unemployment_rate_pct": [
+          2.7,
+          2.7,
+          2.7
+        ],
+        "labour_force_10000": [
+          6885,
+          6913,
+          6885
+        ],
+        "employment_10000": [
+          6695,
+          6725,
+          6695
+        ],
+        "unemployed_10000": [
+          189,
+          186,
+          189
+        ]
+      }
+    },
+    {
+      "month": "2021-04",
+      "official_e_stat_unadjusted_rate": 3,
+      "values": {
+        "unemployment_rate_pct": [
+          3,
+          2.9,
+          3
+        ],
+        "labour_force_10000": [
+          6914,
+          6910,
+          6914
+        ],
+        "employment_10000": [
+          6703,
+          6707,
+          6703
+        ],
+        "unemployed_10000": [
+          211,
+          198,
+          211
+        ]
+      }
+    },
+    {
+      "month": "2021-05",
+      "official_e_stat_unadjusted_rate": 3.1,
+      "values": {
+        "unemployment_rate_pct": [
+          3.1,
+          2.9,
+          3.1
+        ],
+        "labour_force_10000": [
+          6926,
+          6909,
+          6926
+        ],
+        "employment_10000": [
+          6713,
+          6705,
+          6713
+        ],
+        "unemployed_10000": [
+          213,
+          202,
+          213
+        ]
+      }
+    },
+    {
+      "month": "2021-06",
+      "official_e_stat_unadjusted_rate": 3,
+      "values": {
+        "unemployment_rate_pct": [
+          3,
+          2.9,
+          3
+        ],
+        "labour_force_10000": [
+          6945,
+          6911,
+          6945
+        ],
+        "employment_10000": [
+          6738,
+          6709,
+          6738
+        ],
+        "unemployed_10000": [
+          207,
+          201,
+          207
+        ]
+      }
+    },
+    {
+      "month": "2021-07",
+      "official_e_stat_unadjusted_rate": 2.8,
+      "values": {
+        "unemployment_rate_pct": [
+          2.8,
+          2.8,
+          2.8
+        ],
+        "labour_force_10000": [
+          6950,
+          6930,
+          6950
+        ],
+        "employment_10000": [
+          6757,
+          6738,
+          6757
+        ],
+        "unemployed_10000": [
+          193,
+          192,
+          193
+        ]
+      }
+    },
+    {
+      "month": "2021-08",
+      "official_e_stat_unadjusted_rate": 2.8,
+      "values": {
+        "unemployment_rate_pct": [
+          2.8,
+          2.8,
+          2.8
+        ],
+        "labour_force_10000": [
+          6934,
+          6909,
+          6934
+        ],
+        "employment_10000": [
+          6739,
+          6717,
+          6739
+        ],
+        "unemployed_10000": [
+          194,
+          192,
+          194
+        ]
+      }
+    },
+    {
+      "month": "2021-09",
+      "official_e_stat_unadjusted_rate": 2.8,
+      "values": {
+        "unemployment_rate_pct": [
+          2.8,
+          2.7,
+          2.8
+        ],
+        "labour_force_10000": [
+          6920,
+          6886,
+          6920
+        ],
+        "employment_10000": [
+          6726,
+          6698,
+          6726
+        ],
+        "unemployed_10000": [
+          194,
+          189,
+          194
+        ]
+      }
+    },
+    {
+      "month": "2021-10",
+      "official_e_stat_unadjusted_rate": 2.7,
+      "values": {
+        "unemployment_rate_pct": [
+          2.7,
+          2.7,
+          2.7
+        ],
+        "labour_force_10000": [
+          6889,
+          6864,
+          6889
+        ],
+        "employment_10000": [
+          6705,
+          6682,
+          6705
+        ],
+        "unemployed_10000": [
+          184,
+          185,
+          184
+        ]
+      }
+    },
+    {
+      "month": "2021-11",
+      "official_e_stat_unadjusted_rate": 2.7,
+      "values": {
+        "unemployment_rate_pct": [
+          2.7,
+          2.8,
+          2.7
+        ],
+        "labour_force_10000": [
+          6879,
+          6874,
+          6879
+        ],
+        "employment_10000": [
+          6696,
+          6683,
+          6696
+        ],
+        "unemployed_10000": [
+          183,
+          193,
+          183
+        ]
+      }
+    },
+    {
+      "month": "2021-12",
+      "official_e_stat_unadjusted_rate": 2.5,
+      "values": {
+        "unemployment_rate_pct": [
+          2.5,
+          2.7,
+          2.5
+        ],
+        "labour_force_10000": [
+          6879,
+          6902,
+          6879
+        ],
+        "employment_10000": [
+          6706,
+          6714,
+          6706
+        ],
+        "unemployed_10000": [
+          173,
+          190,
+          173
+        ]
+      }
+    },
+    {
+      "month": "2022-01",
+      "official_e_stat_unadjusted_rate": 2.7,
+      "values": {
+        "unemployment_rate_pct": [
+          2.7,
+          2.8,
+          2.7
+        ],
+        "labour_force_10000": [
+          6830,
+          6887,
+          6830
+        ],
+        "employment_10000": [
+          6646,
+          6695,
+          6646
+        ],
+        "unemployed_10000": [
+          185,
+          193,
+          185
+        ]
+      }
+    },
+    {
+      "month": "2022-02",
+      "official_e_stat_unadjusted_rate": 2.6,
+      "values": {
+        "unemployment_rate_pct": [
+          2.6,
+          2.7,
+          2.6
+        ],
+        "labour_force_10000": [
+          6838,
+          6891,
+          6838
+        ],
+        "employment_10000": [
+          6658,
+          6705,
+          6658
+        ],
+        "unemployed_10000": [
+          180,
+          186,
+          180
+        ]
+      }
+    },
+    {
+      "month": "2022-03",
+      "official_e_stat_unadjusted_rate": 2.6,
+      "values": {
+        "unemployment_rate_pct": [
+          2.6,
+          2.6,
+          2.6
+        ],
+        "labour_force_10000": [
+          6864,
+          6895,
+          6864
+        ],
+        "employment_10000": [
+          6684,
+          6717,
+          6684
+        ],
+        "unemployed_10000": [
+          180,
+          177,
+          180
+        ]
+      }
+    },
+    {
+      "month": "2022-04",
+      "official_e_stat_unadjusted_rate": 2.7,
+      "values": {
+        "unemployment_rate_pct": [
+          2.7,
+          2.6,
+          2.7
+        ],
+        "labour_force_10000": [
+          6915,
+          6913,
+          6915
+        ],
+        "employment_10000": [
+          6727,
+          6734,
+          6727
+        ],
+        "unemployed_10000": [
+          188,
+          177,
+          188
+        ]
+      }
+    },
+    {
+      "month": "2022-05",
+      "official_e_stat_unadjusted_rate": 2.8,
+      "values": {
+        "unemployment_rate_pct": [
+          2.8,
+          2.6,
+          2.8
+        ],
+        "labour_force_10000": [
+          6921,
+          6906,
+          6921
+        ],
+        "employment_10000": [
+          6730,
+          6726,
+          6730
+        ],
+        "unemployed_10000": [
+          191,
+          179,
+          191
+        ]
+      }
+    },
+    {
+      "month": "2022-06",
+      "official_e_stat_unadjusted_rate": 2.7,
+      "values": {
+        "unemployment_rate_pct": [
+          2.7,
+          2.6,
+          2.7
+        ],
+        "labour_force_10000": [
+          6945,
+          6907,
+          6945
+        ],
+        "employment_10000": [
+          6759,
+          6726,
+          6759
+        ],
+        "unemployed_10000": [
+          186,
+          181,
+          186
+        ]
+      }
+    },
+    {
+      "month": "2022-07",
+      "official_e_stat_unadjusted_rate": 2.5,
+      "values": {
+        "unemployment_rate_pct": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "labour_force_10000": [
+          6931,
+          6907,
+          6931
+        ],
+        "employment_10000": [
+          6755,
+          6732,
+          6755
+        ],
+        "unemployed_10000": [
+          176,
+          175,
+          176
+        ]
+      }
+    },
+    {
+      "month": "2022-08",
+      "official_e_stat_unadjusted_rate": 2.6,
+      "values": {
+        "unemployment_rate_pct": [
+          2.6,
+          2.5,
+          2.6
+        ],
+        "labour_force_10000": [
+          6929,
+          6903,
+          6929
+        ],
+        "employment_10000": [
+          6751,
+          6729,
+          6751
+        ],
+        "unemployed_10000": [
+          177,
+          175,
+          177
+        ]
+      }
+    },
+    {
+      "month": "2022-09",
+      "official_e_stat_unadjusted_rate": 2.7,
+      "values": {
+        "unemployment_rate_pct": [
+          2.7,
+          2.6,
+          2.7
+        ],
+        "labour_force_10000": [
+          6953,
+          6920,
+          6953
+        ],
+        "employment_10000": [
+          6766,
+          6738,
+          6766
+        ],
+        "unemployed_10000": [
+          187,
+          182,
+          187
+        ]
+      }
+    },
+    {
+      "month": "2022-10",
+      "official_e_stat_unadjusted_rate": 2.6,
+      "values": {
+        "unemployment_rate_pct": [
+          2.6,
+          2.6,
+          2.6
+        ],
+        "labour_force_10000": [
+          6933,
+          6913,
+          6933
+        ],
+        "employment_10000": [
+          6755,
+          6735,
+          6755
+        ],
+        "unemployed_10000": [
+          178,
+          179,
+          178
+        ]
+      }
+    },
+    {
+      "month": "2022-11",
+      "official_e_stat_unadjusted_rate": 2.4,
+      "values": {
+        "unemployment_rate_pct": [
+          2.4,
+          2.5,
+          2.4
+        ],
+        "labour_force_10000": [
+          6889,
+          6886,
+          6889
+        ],
+        "employment_10000": [
+          6724,
+          6712,
+          6724
+        ],
+        "unemployed_10000": [
+          165,
+          174,
+          165
+        ]
+      }
+    },
+    {
+      "month": "2022-12",
+      "official_e_stat_unadjusted_rate": 2.3,
+      "values": {
+        "unemployment_rate_pct": [
+          2.3,
+          2.5,
+          2.3
+        ],
+        "labour_force_10000": [
+          6875,
+          6896,
+          6875
+        ],
+        "employment_10000": [
+          6716,
+          6721,
+          6716
+        ],
+        "unemployed_10000": [
+          158,
+          175,
+          158
+        ]
+      }
+    }
+  ]
+}
