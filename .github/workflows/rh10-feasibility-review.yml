@@ -1,0 +1,95 @@
+name: RH10 feasibility review and gap routing
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/rh10-feasibility-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read verified preliminary report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/rh10review
+          gh api repos/${{ github.repository }}/actions/artifacts/16975261680/zip > /tmp/rh10review/input.zip
+          echo '79e8d0f8ad080e2ee000bd0c30921ab2bc7a88655ace7fb9e368901db79619be  /tmp/rh10review/input.zip' | sha256sum -c -
+          unzip -q /tmp/rh10review/input.zip -d /tmp/rh10review
+      - name: Profile native coverage and route existing-data repair before acquisition
+        run: |
+          python - <<'PY'
+          import csv,gzip,json,pathlib,collections,hashlib,io
+          from datetime import datetime,timezone,timedelta,date
+          from decimal import Decimal,InvalidOperation
+          root=pathlib.Path('data/analysis_unified/rh10/collection_v1')
+          manifest=json.loads((root/'manifest.json').read_text())
+          report=json.loads(pathlib.Path('/tmp/rh10review/report.json').read_text())
+          files={x['id']:x for x in manifest['items']}
+          files['DERIVED-BED-OCCUPANCY']={'path':'data/analysis_unified/rh10/derived/DERIVED-BED-OCCUPANCY.csv'}
+          profiles={}
+          for item,x in files.items():
+              p=pathlib.Path(x['path'])
+              raw=gzip.open(p,'rb').read() if p.suffix=='.gz' else p.read_bytes()
+              if 'csv_sha256' in x: assert hashlib.sha256(raw).hexdigest()==x['csv_sha256']
+              groups=collections.Counter(); months=collections.defaultdict(set); flags=collections.Counter()
+              for row in csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))):
+                  try:
+                      v=Decimal(row['value'])
+                      if not v.is_finite(): raise InvalidOperation()
+                  except (InvalidOperation,KeyError): flags['nonnumeric']+=1; continue
+                  g=(row['time_grain'],row['calendar_basis'],row['region_level'])
+                  groups[g]+=1
+                  try:
+                      a=date.fromisoformat(row['period_start']); b=date.fromisoformat(row['period_end'])
+                      if a>b: raise ValueError()
+                  except (ValueError,KeyError): flags['unknown_bounds']+=1; continue
+                  if g[0] in ('day','week','month','snapshot') and g[1]=='calendar' and g[2] in ('national','prefecture') and a.year==b.year and a.month==b.month:
+                      months[g].add((a.year,a.month,row['region_code']))
+              profiles[item]=dict(groups=[dict(grain=k[0],calendar=k[1],region=k[2],rows=v) for k,v in groups.items()],flags=dict(flags),month_keys=months)
+          routes=[]
+          interval_ids={'P01-6','P01-7','P01-10','P01-18'}
+          for p in report['pairs']:
+              x,y=p['x'],p['y']; route='REVIEW_NATIVE_DEFINITIONS'; overlap=0
+              if x not in profiles or y not in profiles: route='MISSING_VARIABLE_VERIFY_EXISTING_SOURCES'
+              elif p['status']=='EXACT_KEYS_FOUND_SEMANTICS_PENDING': route='REVIEW_EXACT_SERIES_AND_METHOD_GATES'
+              elif x in interval_ids or y in interval_ids: route='POLICY_INTERVAL_SEMANTICS_AND_COVERAGE_REVIEW'
+              else:
+                  a,b=profiles[x],profiles[y]
+                  for gx,kx in a['month_keys'].items():
+                      for gy,ky in b['month_keys'].items():
+                          if gx[1:]==gy[1:]: overlap=max(overlap,len(kx&ky))
+                  if overlap: route='MONTHLY_ALIGNMENT_CANDIDATE_REVIEW_AGGREGATION_RULE'
+                  elif a['flags'].get('unknown_bounds',0) or b['flags'].get('unknown_bounds',0): route='REPAIR_EXISTING_PERIOD_METADATA_FIRST'
+                  else: route='REVIEW_EXISTING_REGION_GRAIN_AND_PERIOD_COVERAGE'
+              routes.append(dict(proposal_no=p['proposal_no'],x=x,y=y,route=route,possible_month_keys_upper_bound=overlap,acquisition_authorized=False))
+          for v in profiles.values(): v.pop('month_keys')
+          stamp=datetime.now(timezone(timedelta(hours=9))).isoformat()
+          result=dict(recorded_jst=stamp,source_run=49748444194,source_artifact=16975261680,status='ROUTING_ONLY_NOT_ANALYSIS_AUTHORIZATION',summary=dict(collection_items=len(profiles),pairs=len(routes),routes=dict(collections.Counter(x['route'] for x in routes))),profiles=profiles,routes=routes,limitations=['Month key overlap ignores series distinctions and is only an upper bound; no aggregation performed.','No missing variable or method-specific acquisition approved automatically.'])
+          dest=pathlib.Path('management/V12_RH10_FEASIBILITY_REVIEW_20261216.json')
+          assert not dest.exists()
+          dest.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+          dest2=pathlib.Path('management/V12_RH10_EXACT_KEY_SCREEN_RESULT_20261216.json')
+          assert not dest2.exists()
+          dest2.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+          print(json.dumps(dict(recorded_jst=stamp,summary=result['summary']),ensure_ascii=False))
+          PY
+      - name: Save audit without overwriting concurrent work
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- management/V12_RH10_FEASIBILITY_REVIEW_20261216.json management/V12_RH10_EXACT_KEY_SCREEN_RESULT_20261216.json
+          git commit -m 'Persist 114-pair exact-key audit and route data gaps'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin research/acquisition-qa-r142
+            git rebase FETCH_HEAD || { git rebase --abort; exit 1; }
+            if git push origin HEAD:research/acquisition-qa-r142; then break; fi
+            if [ "$attempt" = 5 ]; then exit 1; fi
+            sleep 3
+          done
+          git fetch origin research/acquisition-qa-r142
+          git diff --exit-code HEAD FETCH_HEAD -- management/V12_RH10_FEASIBILITY_REVIEW_20261216.json management/V12_RH10_EXACT_KEY_SCREEN_RESULT_20261216.json
