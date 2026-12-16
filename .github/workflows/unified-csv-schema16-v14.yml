@@ -1,0 +1,52 @@
+name: Unified CSV schema16 v1.4
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/unified-csv-schema16-v14.yml', 'scripts/normalize_research_csv_v1_4.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Convert and verify
+        run: |
+          mkdir -p /tmp/unified
+          python - <<'PY'
+          import csv, pathlib, hashlib, json, subprocess, sys
+          from datetime import datetime, timezone, timedelta
+          root=pathlib.Path('/tmp/unified')
+          reports=[]
+          for item in ['E00-1','E00-7','E00-8','H02-11','C01-1','C01-12','C01-16','P01-2','P01-20','P01-8','P01-12','P02-1','NEW-SUPPLY-01']:
+              src=pathlib.Path('data/analysis_items' if item.startswith(('E','H')) else 'data/analysis_ready/schema16')/(item+'.csv')
+              dst=root/src.name
+              subprocess.run([sys.executable,'scripts/normalize_research_csv_v1_4.py',str(src),str(dst)],check=True)
+              def read(p):
+                  with p.open(encoding='utf-8-sig',newline='') as f: return list(csv.DictReader(f))
+              a,b=read(src),read(dst)
+              q=[json.loads(x) for x in dst.with_suffix('.quarantine.jsonl').read_text().splitlines()]
+              rejected={x['record'] for x in q}
+              assert len(a)==len(b)+len(q)
+              pairs=zip([x for i,x in enumerate(a,1) if i not in rejected],b)
+              h=hashlib.sha256(src.read_bytes()).hexdigest()
+              for x,y in pairs:
+                  assert x['実測値'].strip()==y['value']
+                  assert x['属性']==y['category_code'] or '; original attributes: '+x['属性'] in y['notes']
+                  assert y['source_id']==h and y['analysis_permission']=='NOT_AUTHORIZED'
+              reports.append(dict(item=item,source=str(src),total=len(a),converted=len(b),quarantined=len(q),source_sha256=h,output_sha256=hashlib.sha256(dst.read_bytes()).hexdigest()))
+          report=dict(recorded_jst=datetime.now(timezone(timedelta(hours=9))).isoformat(),reports=reports)
+          (root/'audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False))
+          assert all(x['quarantined']==(2 if x['item']=='NEW-SUPPLY-01' else 0) for x in reports), 'Unexpected quarantine count'
+          assert all(json.loads(x)['reason']=='exact four-week bounds unknown' for x in (root/'NEW-SUPPLY-01.quarantine.jsonl').read_text().splitlines())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unified-schema16-v14
+          path: /tmp/unified/
