@@ -1,0 +1,106 @@
+{
+  "recorded_at_jst": "2026-12-16T09:43:14.940252+09:00",
+  "candidate_count": 22,
+  "source_rows": 659,
+  "reanalysed_candidates": [
+    "215",
+    "392",
+    "442",
+    "448",
+    "492",
+    "498"
+  ],
+  "reanalysis_models": 24,
+  "status_counts": {
+    "RECONCILED_NO_NEW_INFERENCE": 16,
+    "NEW_MONTHLY_OUTPATIENT_REANALYSE": 4,
+    "CORRECTED_ALLCAUSE_REANALYSE": 2
+  },
+  "initial_allcause_mismatch_cells": 54,
+  "input_sha256": {
+    "data/analysis_confirmed/national_month_admissions_pair_join_20261216.csv": "3cd06426464d8c0eed994313bc2192a7597d4047859724a0a8954cfc5d22caa8",
+    "data/analysis_confirmed/national_month_admissions_pair_join_20261216_qa.json": "8f999d5fbca5175cf1b8205d4b7183a3dafee9bb9414f0b275fa52241168923c",
+    "data/analysis_confirmed/national_month_epi_outcome_join_20261216.csv": "0d207181a5db074b7db6035004c9e86bb50d4d583e12da06b36a17a7daad5c9f",
+    "data/analysis_confirmed/national_month_epi_outcome_join_20261216_qa.json": "479e0a14ff7dfbcdf9da2cd72914a69482e597816ea969d6a911f0ebc834e2de",
+    "data/analysis_confirmed/national_month_outpatient_pair_join_20261216.csv": "d860f223d5d84d5b7f6ba90237607f4aa33c067752ac747cdc875cdda314bbc4",
+    "data/analysis_confirmed/national_month_outpatient_pair_join_20261216_qa.json": "732fcc45ff062acbd72aeae428951e27690a024720e06b1e546fe25118971f76",
+    "data/analysis_confirmed/national_month_remaining_five_pair_join_20261216.csv": "674a5b88a98841ac571b56b2f89a784c66904f55affa776d5614216f282c3099",
+    "data/analysis_confirmed/national_month_remaining_five_pair_join_20261216_qa.json": "f58496e9ad2e97d9f4c3b7787f80e50530f9c36f4ba3679174f7595e4d4fc2d3",
+    "data/analysis_confirmed/observations.csv": "dc4f1dfd7a9c7969e1991e735d1f482dcbad0a3067e2187c16328bf23bf89b70"
+  },
+  "model_status_counts": {
+    "EXPLORATORY_HOLD": 24
+  },
+  "classification_counts": [
+    {
+      "model": "MONTHLY_DIFFERENCE",
+      "controls": "linear_trend_month_fe",
+      "classification": "BOUNDED_NEAR_ZERO_EXPLORATORY",
+      "count": 3
+    },
+    {
+      "model": "MONTHLY_DIFFERENCE",
+      "controls": "linear_trend_month_fe",
+      "classification": "SIGNIFICANT_SMALL_EXPLORATORY",
+      "count": 3
+    },
+    {
+      "model": "MONTHLY_DIFFERENCE",
+      "controls": "unadjusted",
+      "classification": "INCONCLUSIVE",
+      "count": 5
+    },
+    {
+      "model": "MONTHLY_DIFFERENCE",
+      "controls": "unadjusted",
+      "classification": "SIGNIFICANT_SMALL_EXPLORATORY",
+      "count": 1
+    },
+    {
+      "model": "MONTHLY_LEVEL",
+      "controls": "linear_trend_month_fe",
+      "classification": "BOUNDED_NEAR_ZERO_EXPLORATORY",
+      "count": 4
+    },
+    {
+      "model": "MONTHLY_LEVEL",
+      "controls": "linear_trend_month_fe",
+      "classification": "INCONCLUSIVE",
+      "count": 1
+    },
+    {
+      "model": "MONTHLY_LEVEL",
+      "controls": "linear_trend_month_fe",
+      "classification": "SIGNIFICANT_SMALL_EXPLORATORY",
+      "count": 1
+    },
+    {
+      "model": "MONTHLY_LEVEL",
+      "controls": "unadjusted",
+      "classification": "BOUNDED_NEAR_ZERO_EXPLORATORY",
+      "count": 1
+    },
+    {
+      "model": "MONTHLY_LEVEL",
+      "controls": "unadjusted",
+      "classification": "INCONCLUSIVE",
+      "count": 4
+    },
+    {
+      "model": "MONTHLY_LEVEL",
+      "controls": "unadjusted",
+      "classification": "STRONG_EXPLORATORY",
+      "count": 1
+    }
+  ],
+  "formal_adoption": "NONE",
+  "warnings": [
+    "Existing 448 and 498 all-cause results used erroneous outcome values. Superseded, not formally valid.",
+    "New monthly outpatient data from national transcription has source QA HOLD.",
+    "All-cause mortality in corrected epi source uses a separate mortality join; original source still needs independent QA.",
+    "Reported COVID deaths may be component of all-cause deaths; never interpret as independent effect.",
+    "Nominal sales and policy endogeneity remain unadjusted where relevant.",
+    "Monthly trend/seasonal controls and post-hoc BH are exploratory; no preregistered tests.",
+    "No causal interpretation or formal publication approval."
+  ]
+}
