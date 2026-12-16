@@ -1,0 +1,70 @@
+{
+  "id": "DOT-AUD-20261216-245",
+  "jst": "2026-12-16T22:00:47.797+09:00",
+  "head": "328e962bae9623d61ba72cdaf26a5f24ccaf74c0",
+  "problem": "DOT-H05-5-RH10-PARTIAL-MUNICIPALITY-01",
+  "status": "READY_FOR_VALIDATION_CANDIDATE_ONLY",
+  "priority": "P1",
+  "target": {
+    "path": "data/analysis_unified/rh10/revisions/pair_032_current_boundary_v1.csv",
+    "blob": "450c4506f93fa83f78b6d5fbd6d6f0f9a8df8c91",
+    "sha256": "5289c1a067f6567acac6b272b4ed9eec0f891834a0b38ba908be4f96f90351bd"
+  },
+  "originals": [
+    {
+      "year": 2020,
+      "id": "000032184539",
+      "blob": "fcf05e4129f6710bbfc0f8691bf995fb80a1ace9",
+      "sha256": "93c4f440fc286962051962616d3c64bcebf2c9bbe8385b0505b1a1f05e24ad8e",
+      "path": "data/raw/research/issue20-denominators/H05-municipal-2020.csv",
+      "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032184539&fileKind=1",
+      "table": "市区町村編第6表、一般健康診査"
+    },
+    {
+      "year": 2021,
+      "id": "000040038015",
+      "blob": "e449e88a6e7bbe3652f095b306d453b1eb221991",
+      "sha256": "f1345b738f7d8edf73132e182b5e9a66bd388f451438d34610bcd0ca25bb1211",
+      "path": "data/raw/research/issue20-denominators/H05-municipal-2021.csv",
+      "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040038015&fileKind=1",
+      "table": "市区町村編第6表、一般健康診査"
+    }
+  ],
+  "method": "Full set of existing candidate keys fixed by pinned Git blob, not random. Independently decode CP932, check 1737 distinct municipalities each year, avoid duplicate prefecture aggregates, sum matching target and actual attendees from the seven general-checkup age classes, retain dash as no count and exclude unknown/non-applicable pairs, compare reshaped values using decimal half-up rounding. Compare fully reported strata numerator and denominator directly with their original prefecture aggregate rows. No prior derived data used as answer.",
+  "audit": {
+    "N": 631,
+    "k": 631,
+    "coverage": 1,
+    "numeric_match": 631,
+    "numeric_mismatch": 0,
+    "undetermined_transcription": 0,
+    "whole_prefecture_pairs_matched": 598,
+    "partial_known_municipalities_only": 33,
+    "partial_by_year": {
+      "2020": 16,
+      "2021": 17
+    },
+    "original_cells_added_to_global_cumulative": 0
+  },
+  "outlier_guards": [
+    {
+      "fiscal_year": 2021,
+      "prefecture_code": "47000",
+      "age_group": "6_8_months",
+      "percent": 110.7
+    },
+    {
+      "fiscal_year": 2021,
+      "prefecture_code": "07000",
+      "age_group": "4_6_years",
+      "percent": 101.1
+    }
+  ],
+  "fix": {
+    "path": "data/audits/dot_20261216_245/pair_032_partial_municipality_guard.csv",
+    "sha256": "2881bf43e78cb3b12f009d4a27701b74c114b0fb8f4938b3565cbe9486a7f5ab",
+    "rows": 33
+  },
+  "meaning": "FY, not calendar year. Rates are derived from official general-checkup rows for known municipalities, not publisher-printed prefectural rates. Values above 100% reproduce inputs and are not capped or interpretable as a probability. Reason for exceeding 100% not verified; no inference or adoption changes.",
+  "restart": "Add coverage labels/exclusion metadata before reusing pair 32. If a full-prefecture denominator is required, exclude the 33 known-only rows (do not replace unknowns with zeros). Keep two above-100 rates flagged pending definition review."
+}
