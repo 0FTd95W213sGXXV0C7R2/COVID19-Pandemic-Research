@@ -1,0 +1,45 @@
+name: Recover audited policy schema16 files
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/recover-policy-schema16.yml']
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          python - <<'PY'
+          import subprocess as s,pathlib,json,datetime
+          def git(*a):return s.check_output(['git',*a])
+          records=[]
+          for ref,batch in [('9f18aeb5d606f4b8a352ed580987f6a3fa073c62','01'),('708e6c4cb0ac3fecfcbdbd01c5454b4ac648948c','02')]:
+              a=json.loads(git('show',ref+':data/analysis_items/P_SCHEMA16_EXISTING_BATCH'+batch+'_20261215.json'))
+              for r in a['results']:
+                  p=pathlib.Path(r['path'])
+                  try:
+                      raw=git('cat-file','blob',r['sha'])
+                      if p.exists():status='EXISTS_SAME' if p.read_bytes()==raw else 'EXISTS_DIFFERENT_KEEP'
+                      else:
+                          p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(raw)
+                          assert git('hash-object',str(p)).decode().strip()==r['sha']
+                          status='RECOVERED'
+                  except Exception as e:status='FAILED:'+str(e)
+                  records.append(dict(id=r['id'],path=str(p),blob=r['sha'],status=status))
+          pathlib.Path('management/P_SCHEMA16_RECOVERY_20261216.json').write_text(json.dumps(dict(recorded_jst=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),records=records),indent=2))
+          PY
+      - run: |
+          git config user.name research-actions
+          git config user.email research-actions@users.noreply.github.com
+          git add data/analysis_ready/schema16 management/P_SCHEMA16_RECOVERY_20261216.json
+          git commit -m "Recover audited policy schema16 originals"
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull --rebase origin research/acquisition-qa-r142 || exit 1
+            if git push; then exit 0; fi
+            sleep $((i*3))
+          done
+          exit 1
