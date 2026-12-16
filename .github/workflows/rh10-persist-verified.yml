@@ -87,7 +87,7 @@ jobs:
               assert sha(p)==expected_sha
               target=dest/(item+'.csv')
               # GitHub rejects individual files larger than 100 MiB; use deterministic gzip only when needed.
-              if p.stat().st_size>90*1024*1024:
+              if p.stat().st_size>45*1024*1024:
                   target=target.with_suffix('.csv.gz')
                   with p.open('rb') as a,target.open('wb') as f:
                       with gzip.GzipFile(filename='',fileobj=f,mode='wb',mtime=0) as b: shutil.copyfileobj(a,b)
@@ -107,8 +107,13 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- data/analysis_unified/rh10/collection_v1
           git commit -m 'Persist 69 verified provisional RH10 CSV outputs'
-          git pull --rebase origin research/acquisition-qa-r142
-          git push origin HEAD:research/acquisition-qa-r142
+          for attempt in 1 2 3 4 5; do
+            git fetch origin research/acquisition-qa-r142
+            git rebase FETCH_HEAD || { git rebase --abort; exit 1; }
+            if git push origin HEAD:research/acquisition-qa-r142; then break; fi
+            if [ "$attempt" = 5 ]; then exit 1; fi
+            sleep 3
+          done
           git fetch origin research/acquisition-qa-r142
           git diff --exit-code HEAD FETCH_HEAD -- data/analysis_unified/rh10/collection_v1
           git rev-parse HEAD
