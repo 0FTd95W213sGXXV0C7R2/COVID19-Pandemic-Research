@@ -1,0 +1,114 @@
+name: RH10 persist verified CSV collection
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/rh10-persist-verified.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: rh10-persist-verified
+  cancel-in-progress: false
+jobs:
+  persist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch immutable run artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/rh10-persist
+          python - <<'PY'
+          import subprocess,hashlib,pathlib,zipfile
+          artifacts={
+              'scoped':(16974121292,'ae0f66abb728b5cf3772411ba27b5f6b1c41abaab00e1f141237d2581e9fba1e'),
+              'five':(16973599902,'cbc2f99c43a23b9a5483f07f9bbe35a5094287f03a8188813bfe2b1dd5a57c58'),
+              'v2':(16973884993,'10ecb448160558d98eb4b823fcfebaf14046db9c021422b7af4d75537de761ed'),
+              'v3':(16973718392,'593599f8708e813573c7c0c9390627baaed04a1977fefdaf09321af743325801'),
+              'other1':(16974238870,'cc3fe8fd4f512e708f049a300036f2b9e6ffd5a05af9f544bd1d89cbe7975b0b'),
+              'other2':(16974103222,'b1f17b48b6b35c76ade9b586e1ad88e3b6e2118d9d04423bf2da93b1059e4c11'),
+              'other3':(16975186778,'37f3e9dc632cca276a7d26f1075a0c7abd9e0ed4b0f8ee6bc09bf8588ba43208')}
+          root=pathlib.Path('/tmp/rh10-persist')
+          for name,(aid,expected) in artifacts.items():
+              raw=subprocess.check_output(['gh','api',f'repos/${{ github.repository }}/actions/artifacts/{aid}/zip'])
+              assert hashlib.sha256(raw).hexdigest()==expected,(name,'artifact digest mismatch')
+              p=root/(name+'.zip'); p.write_bytes(raw)
+              with zipfile.ZipFile(p) as z:
+                  assert all(not pathlib.PurePosixPath(n).is_absolute() and '..' not in pathlib.PurePosixPath(n).parts for n in z.namelist())
+                  z.extractall(root/name)
+          PY
+      - name: Assemble and verify 69 scoped outputs
+        run: |
+          python - <<'PY'
+          import csv,json,pathlib,hashlib,gzip,shutil
+          from datetime import datetime,timezone,timedelta
+          root=pathlib.Path('/tmp/rh10-persist')
+          dest=pathlib.Path('data/analysis_unified/rh10/collection_v1')
+          assert not dest.exists(),'Refuse overwrite existing collection'
+          dest.mkdir(parents=True)
+          scope=json.loads(pathlib.Path('management/V12_UNIFIED_CSV_SCOPE_RH10_20261216.json').read_text())
+          expected={e['id'] for e in scope['entries'] if e['source']}
+          assert len(expected)==69
+          outputs={}
+          def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+          for name in ('scoped','five','v2','v3','other1','other2','other3'):
+              base=root/name
+              audit_path=next(base.rglob('audit.json'))
+              audit=json.loads(audit_path.read_text())
+              for x in audit.get('reports',audit.get('results',[])):
+                  item=x.get('id',x.get('item'))
+                  if x.get('quarantined')!=0 or 'output_sha256' not in x: continue
+                  p=next(base.rglob(item+'.csv'))
+                  assert sha(p)==x['output_sha256'],(item,'csv digest')
+                  source=x.get('source')
+                  if source and x.get('source_sha256'):
+                      assert sha(pathlib.Path(source))==x['source_sha256'],(item,'source changed')
+                  assert item not in outputs,(item,'unexpected duplicate')
+                  outputs[item]=(p,name,x.get('converted'),x['output_sha256'])
+              shutil.copyfile(audit_path,dest/('audit_'+name+'.json'))
+          ethics=json.loads(pathlib.Path('management/V12_RH10_ETHICS_MIGRATION_20261216.json').read_text())
+          for x in ethics['reports']:
+              p=pathlib.Path(x['output']); item=x['id']
+              assert item not in outputs
+              outputs[item]=(p,'ethics',x['rows'],sha(p))
+          assert set(outputs)==expected,(sorted(expected-set(outputs)),sorted(set(outputs)-expected))
+          manifest=[]
+          for item,(p,origin,n,expected_sha) in sorted(outputs.items()):
+              with p.open(encoding='utf-8-sig',newline='') as f:
+                  reader=csv.DictReader(f)
+                  assert 'analysis_permission' in reader.fieldnames
+                  count=0
+                  for row in reader:
+                      assert row['analysis_permission']=='NOT_AUTHORIZED',(item,'permission')
+                      count+=1
+              assert count==n,(item,count,n)
+              assert sha(p)==expected_sha
+              target=dest/(item+'.csv')
+              # GitHub rejects individual files larger than 100 MiB; use deterministic gzip only when needed.
+              if p.stat().st_size>90*1024*1024:
+                  target=target.with_suffix('.csv.gz')
+                  with p.open('rb') as a,target.open('wb') as f:
+                      with gzip.GzipFile(filename='',fileobj=f,mode='wb',mtime=0) as b: shutil.copyfileobj(a,b)
+                  with gzip.open(target,'rb') as f: assert hashlib.sha256(f.read()).hexdigest()==expected_sha
+              else:
+                  shutil.copyfile(p,target)
+                  assert sha(target)==expected_sha
+              assert target.stat().st_size<100*1024*1024
+              manifest.append(dict(id=item,path=str(target),rows=count,origin=origin,csv_sha256=expected_sha,stored_sha256=sha(target),bytes=target.stat().st_size))
+          record=dict(recorded_jst=datetime.now(timezone(timedelta(hours=9))).isoformat(),status='PROVISIONAL_STRUCTURAL_NOT_ANALYSIS_AUTHORIZED',items=manifest,rows=sum(x['rows'] for x in manifest),unresolved=['C01-8','DERIVED-BED-OCCUPANCY'])
+          (dest/'manifest.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
+          print(json.dumps(dict(items=len(manifest),rows=record['rows'],compressed=[x['id'] for x in manifest if x['path'].endswith('.gz')],recorded_jst=record['recorded_jst'])))
+          PY
+      - name: Commit only new collection, no force push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/analysis_unified/rh10/collection_v1
+          git commit -m 'Persist 69 verified provisional RH10 CSV outputs'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
+          git fetch origin research/acquisition-qa-r142
+          git diff --exit-code HEAD FETCH_HEAD -- data/analysis_unified/rh10/collection_v1
+          git rev-parse HEAD
