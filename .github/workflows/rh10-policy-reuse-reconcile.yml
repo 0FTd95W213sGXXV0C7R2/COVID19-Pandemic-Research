@@ -1,0 +1,105 @@
+name: RH10 policy reuse numerical reconciliation
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/rh10-policy-reuse-reconcile.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile five policy pairs without treating unknown days as confirmed zero
+        run: |
+          python - <<'PY'
+          import csv,json,pathlib,hashlib,collections,math
+          from datetime import datetime,timezone,timedelta
+          base=pathlib.Path('data/analysis_unified/rh10')
+          root=base/'collection_v1'
+          dest=base/'policy_reuse_v1'
+          assert not dest.exists()
+          dest.mkdir()
+          stamp=datetime.now(timezone(timedelta(hours=9))).isoformat()
+          hashes={}
+          def load(p):
+              p=pathlib.Path(p)
+              hashes[str(p)]=hashlib.sha256(p.read_bytes()).hexdigest()
+              with p.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
+          bounds={}
+          nat={}
+          for item in ('P01-6','P01-7'):
+              m={}; n=collections.defaultdict(lambda:[0,0])
+              for row in load(base/'policy_bounds_v1'/(item+'_observed_days.csv')):
+                  key=(row['region_code'],row['date'])
+                  assert key not in m
+                  lo,hi=int(row['designation_lower']),int(row['designation_upper'])
+                  m[key]=(lo,hi)
+                  v=n[row['date']];v[0]=max(v[0],lo);v[1]=max(v[1],hi)
+              bounds[item]=m;nat[item]=n
+          outcomes={}
+          for item in ('E00-1','E00-7','P02-1'):
+              m={}
+              for row in load(root/(item+'.csv')):
+                  if row['time_grain']!='day' or not row['value']:continue
+                  if item=='E00-7' and row['category_code']!='重症者報告数':continue
+                  if item=='P02-1' and row['category_code']!='stayhome':continue
+                  if row['region_level']!=('prefecture' if item=='P02-1' else 'national'):continue
+                  key=(row['region_code'],row['period_start'])
+                  assert key not in m
+                  m[key]=float(row['value'])
+              outcomes[item]=m
+          case=load('data/analysis_confirmed/policy_designation_cases_daily_bounds_20261216.csv')
+          severe=load('data/analysis_confirmed/priority_policy_severe_daily_bounds_20261216.csv')
+          mobility=load('data/analysis_confirmed/prefecture_daily_emergency_mobility_exposed_20261216.csv')
+          reports=[]
+          for no,x,y,rows in [(4,'P01-6','E00-1',case),(7,'P01-7','E00-1',case),(5,'P01-6','E00-7',severe),(8,'P01-7','E00-7',severe),(66,'P01-6','P02-1',mobility)]:
+              old=rows if no==66 else [r for r in rows if r['x_id']==x and r['y_id']==y]
+              counts=collections.Counter(); diffs=[]; keys=set(); output=[]
+              for r in old:
+                  d=r['date'] if no==66 else r['period']
+                  region=r['region_code'] if no==66 else '00000'
+                  key=(region,d)
+                  assert key not in keys;keys.add(key)
+                  counts['rows']+=1
+                  b=bounds[x].get(key) if no==66 else nat[x].get(d)
+                  v=outcomes[y].get(key)
+                  ym=v is not None and math.isclose(v,float(r['y_value']),rel_tol=1e-8,abs_tol=1e-8)
+                  counts['y_match']+=ym
+                  if v is None:counts['y_missing']+=1
+                  if b is None:
+                      state='NO_MATCH_NOT_VERIFIED_ZERO';counts['policy_unknown']+=1
+                      if float(r['x_lower'])==0 and float(r['x_upper'])==0:counts['historical_zero_unverified']+=1
+                  else:
+                      state='RECORDED_INTERVAL_UNVERIFIED' if b[0]==b[1] else 'TRANSITION_UNCERTAIN'
+                      counts['policy_comparable']+=1
+                      xm=(float(r['x_lower']),float(r['x_upper']))==tuple(b)
+                      counts['policy_match']+=xm
+                      counts['both_match']+=xm and ym
+                      if not xm:diffs.append(dict(key=key,old=[r['x_lower'],r['x_upper']],new=b))
+                  if not ym:diffs.append(dict(key=key,old_y=r['y_value'],new_y=v))
+                  output.append(dict(proposal_no=no,region_code=region,date=d,x_id=x,y_id=y,x_lower='' if b is None else b[0],x_upper='' if b is None else b[1],y_value='' if v is None else v,policy_state=state,analysis_permission='NOT_AUTHORIZED',recorded_jst=stamp))
+              p=dest/f'pair_{no:03}.csv'
+              with p.open('w',encoding='utf-8',newline='') as f:
+                  w=csv.DictWriter(f,fieldnames=list(output[0]));w.writeheader();w.writerows(output)
+              reports.append(dict(no=no,x=x,y=y,counts=dict(counts),differences=diffs,output_sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
+          report=dict(recorded_jst=stamp,status='NUMERIC_REPLAY_WITH_UNKNOWN_POLICY_DAYS_PRESERVED',sources=hashes,reports=reports,limitations=['National policy is any recorded prefectural designation, not population exposure.','Unmatched policy days remain blank, even if old input coded them zero.','Recorded bounds are not legal applicability verification. No analysis authorization.'])
+          (dest/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+          print(json.dumps(report,ensure_ascii=False))
+          PY
+      - name: Persist diagnostic outputs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/analysis_unified/rh10/policy_reuse_v1
+          git commit -m 'Reconcile five policy joins and preserve unknown designation days'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin research/acquisition-qa-r142
+            git rebase FETCH_HEAD || { git rebase --abort; exit 1; }
+            if git push origin HEAD:research/acquisition-qa-r142; then break; fi
+            if [ "$attempt" = 5 ]; then exit 1; fi
+            sleep 3
+          done
+          git fetch origin research/acquisition-qa-r142
+          git diff --exit-code HEAD FETCH_HEAD -- data/analysis_unified/rh10/policy_reuse_v1
