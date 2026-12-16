@@ -1,0 +1,108 @@
+{
+  "id": "DOT-AUD-20261216-235",
+  "recorded_jst": "2026-12-16T17:00:04.371+09:00",
+  "pins": [
+    {
+      "path": "data/analysis_unified/rh10/derived/DERIVED-BED-OCCUPANCY.csv",
+      "blob": "80d70942da146d4cc67e7a0bb504e250ba1fbe3a",
+      "commit": "56bf670bfdb8bc13e90491eb1b387100c94585e5"
+    },
+    {
+      "path": "data/analysis_ready/RH10_GMIS_REPORTED_BED_OCCUPANCY_BATCH07_20261216.csv",
+      "blob": "c9b017ebc133b7773f9613dbdbc0c7a9d95afbcb",
+      "commit": "56bf670bfdb8bc13e90491eb1b387100c94585e5"
+    },
+    {
+      "path": "data/audits/DOT-AUD-20261216-230_GMIS_REPORTED_BED_RATIO_ORIGINALS.json",
+      "blob": "e36c3f8e8e6d2576a32e3d4940ec6c4de6f355dd",
+      "commit": "56bf670bfdb8bc13e90491eb1b387100c94585e5"
+    },
+    {
+      "path": "data/analysis_unified/rh10/collection_v1/E00-1.csv",
+      "blob": "cae5702e9cb6d46b3cad9b01b9ee7582b3683da9",
+      "commit": "56bf670bfdb8bc13e90491eb1b387100c94585e5"
+    },
+    {
+      "path": "data/raw/mhlw/covid19/newly_confirmed_cases_daily.csv",
+      "blob": "0c5cc6b9c407230a5a2530bb784ddaaeda8e3de6",
+      "commit": "56bf670bfdb8bc13e90491eb1b387100c94585e5"
+    },
+    {
+      "path": "data/analysis_unified/rh10/collection_v1/B01-7.csv",
+      "blob": "75ce07954da5c9a4880ec41bca64dd80715fe859",
+      "commit": "56bf670bfdb8bc13e90491eb1b387100c94585e5"
+    },
+    {
+      "path": "data/analysis_unified/rh10/collection_v1/B02-9.csv",
+      "blob": "bdb6180d159e2549387079cba329607042ad9155",
+      "commit": "56bf670bfdb8bc13e90491eb1b387100c94585e5"
+    },
+    {
+      "path": ".github/workflows/rh10-pair-feasibility.yml",
+      "blob": "b7f94452315b3c82101f9dcd53ea6376926a632a",
+      "commit": "56bf670bfdb8bc13e90491eb1b387100c94585e5"
+    }
+  ],
+  "results": {
+    "audit": {
+      "n": 329,
+      "mismatches": [],
+      "zero": 15,
+      "partial": 115,
+      "above100": 0,
+      "fieldChecks": 1974,
+      "maxRatio": 97.68583450210379,
+      "unique": 329
+    },
+    "cc": {
+      "n": 1209,
+      "imbalances": [],
+      "periodCounts": {
+        "pre20220926": 984,
+        "transition20220926": 1,
+        "post20220926": 224
+      },
+      "transition": [
+        "43682",
+        "UNVERIFIED:04209d69101595b64802:transition20220926"
+      ]
+    },
+    "jna": {
+      "B01-7": {
+        "rows": 7,
+        "verified": 2,
+        "filterOut": true
+      },
+      "B02-9": {
+        "rows": 2,
+        "verified": 2,
+        "filterOut": true
+      }
+    },
+    "pairs": [
+      [
+        100,
+        "DERIVED-BED-OCCUPANCY",
+        "A01-1"
+      ]
+    ]
+  },
+  "method": "Full keyed comparison of newly persisted artifacts; no re-acquisition. G-MIS uses previously independently verified 7 Ministry input snapshots through exact intermediate blob DOT230. E00-1 compares directly with archived Ministry daily ALL. Nursing checks metadata and static key eligibility only.",
+  "coverage": {
+    "gmis_N": 1316,
+    "gmis_k": 1316,
+    "gmis_match": 1316,
+    "gmis_mismatch": 0,
+    "gmis_indeterminate": 0,
+    "gmis_cumulative_original_unique": 1316,
+    "cases_N": 1209,
+    "cases_k": 1209,
+    "cases_match": 1209,
+    "cases_mismatch": 0,
+    "cases_indeterminate": 0,
+    "nursing_new_original_count": 0
+  },
+  "raw_byte_note": "Content comparison from pinned Git blobs; no independent new SHA256 recalculation of binaries.",
+  "limits": "Only stored transfer verification; no analytical results or acceptance. G-MIS is seven irregular snapshot dates and ratio of reported patients over ready beds, not occupied beds. Pair 100 needs comparability of FDMA catchment and period; no interpolation or aggregation. JNA survey aggregate cannot enter exact national/prefecture calendar keys. No CI rerun.",
+  "status": "VERIFIED_TRANSFER_ONLY"
+}
