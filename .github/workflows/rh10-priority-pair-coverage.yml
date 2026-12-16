@@ -22,13 +22,20 @@ jobs:
           pairs=json.load(open('management/V12_PRIORITY_78_METHOD_GAP_MATRIX_20261216.json'))['rows']
           ids={r[k] for r in pairs for k in ('x','y')}
           profiles={}
+          schema_errors={}
           for item in m['items']:
               if item['id'] not in ids: continue
               p=item['path']
               groups=collections.defaultdict(lambda:collections.defaultdict(list))
               total=missing=0
               with (gzip.open(p,'rt',encoding='utf-8-sig',newline='') if p.endswith('.gz') else open(p,encoding='utf-8-sig',newline='')) as f:
-                  for r in csv.DictReader(f):
+                  reader=csv.DictReader(f)
+                  required={'value','series_id','time_grain','calendar_basis','region_level','age_group','sex','population_group','category_code','definition_version','unit','period_start','period_end','region_code'}
+                  if not required.issubset(reader.fieldnames or []):
+                      schema_errors[item['id']]=dict(path=p,fields=reader.fieldnames,missing=sorted(required-set(reader.fieldnames or [])))
+                      profiles[item['id']]=(0,0,{})
+                      continue
+                  for r in reader:
                       total+=1
                       try:
                           v=float(r['value'])
@@ -54,8 +61,10 @@ jobs:
                       matches.append(dict(x_group=a,y_group=b,n=len(keys),start=min(k[0] for k in keys),end=max(k[1] for k in keys),regions=len({k[2] for k in keys}),pre2020=sum(k[1]<'2020-01-01' for k in keys),x_distinct=len({ak[k][0] for k in keys}),y_distinct=len({bk[k][0] for k in keys})))
               matches.sort(key=lambda q:q['n'],reverse=True)
               results.append(dict(priority_no=r['priority_no'],x=x,y=y,x_rows=xt,y_rows=yt,x_missing=xm,y_missing=ym,compatible_group_count=len(matches),best=matches[:3],authorization='UNCHANGED'))
-          out=dict(stage=55,recorded_jst=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),scope='Exact native keys only; no aggregation, no semantic compatibility or method authorization inferred; top three groups by count, not selected analysis series',pairs=results)
+          out=dict(stage=55,recorded_jst=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),scope='Exact native keys only; no aggregation, no semantic compatibility or method authorization inferred; top three groups by count, not selected analysis series',pairs=results,schema_errors=schema_errors)
           pathlib.Path('rh10-pair-coverage.json').write_text(json.dumps(out,ensure_ascii=False,indent=2))
+          print(json.dumps(schema_errors,ensure_ascii=False))
+          for row in results: print('PAIR_RESULT '+json.dumps(row,ensure_ascii=False))
           print(json.dumps(dict(pairs=len(results),with_exact_keys=sum(bool(r['best']) for r in results),without_exact_keys=sum(not r['best'] for r in results),profiles=len(profiles)),ensure_ascii=False))
           PY
       - uses: actions/upload-artifact@v4
