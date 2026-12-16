@@ -1,0 +1,80 @@
+name: RH10 policy share reconciliation
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/rh10-policy-share-reconcile.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile recorded prefectural shares
+        run: |
+          python - <<'PY'
+          import csv,json,pathlib,collections,hashlib,math
+          from datetime import datetime,timezone,timedelta
+          base=pathlib.Path('data/analysis_unified/rh10')
+          dest=base/'policy_share_v1'
+          assert not dest.exists()
+          dest.mkdir()
+          stamp=datetime.now(timezone(timedelta(hours=9))).isoformat()
+          hashes={}
+          def load(p):
+              p=pathlib.Path(p);hashes[str(p)]=hashlib.sha256(p.read_bytes()).hexdigest()
+              with p.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
+          shares={}
+          for item in ('P01-6','P01-7'):
+              d=collections.defaultdict(lambda:[0,0]);seen=set()
+              for row in load(base/'policy_bounds_v1'/(item+'_observed_days.csv')):
+                  key=(row['region_code'],row['date'])
+                  assert key not in seen;seen.add(key)
+                  assert row['region_code'] in {f'{i:02}000' for i in range(1,48)}
+                  d[row['date']][0]+=int(row['designation_lower'])
+                  d[row['date']][1]+=int(row['designation_upper'])
+              shares[item]=d
+          oldcase=load('data/analysis_confirmed/policy_designation_cases_daily_bounds_20261216.csv')
+          oldsevere=load('data/analysis_confirmed/priority_policy_severe_daily_bounds_20261216.csv')
+          reports=[]
+          for no,x,y,source in [(4,'P01-6','E00-1',oldcase),(5,'P01-6','E00-7',oldsevere),(7,'P01-7','E00-1',oldcase),(8,'P01-7','E00-7',oldsevere)]:
+              old=[r for r in source if r['x_id']==x and r['y_id']==y]
+              prior={r['date']:r for r in load(base/'policy_reuse_v1'/f'pair_{no:03}.csv')}
+              assert len(prior)==len(old)
+              counts=collections.Counter();out=[];diff=[]
+              for r in old:
+                  d=r['period'];p=prior[d];b=shares[x].get(d);counts['rows']+=1
+                  if b is None:
+                      lo=hi='';state='NO_MATCH_NOT_VERIFIED_ZERO';counts['unknown']+=1
+                  else:
+                      assert 0<=b[0]<=b[1]<=47
+                      lo=b[0]/47;hi=b[1]/47;state='RECORDED_SHARE_COVERAGE_UNVERIFIED'
+                      counts['comparable']+=1
+                      same=math.isclose(lo,float(r['x_lower']),abs_tol=1e-12) and math.isclose(hi,float(r['x_upper']),abs_tol=1e-12)
+                      counts['share_match']+=same
+                      if not same:diff.append(dict(date=d,old=[r['x_lower'],r['x_upper']],new=[lo,hi]))
+                  out.append(dict(proposal_no=no,date=d,region_code='00000',x_id=x,y_id=y,recorded_share_lower=lo,recorded_share_upper=hi,y_value=p['y_value'],policy_state=state,analysis_permission='NOT_AUTHORIZED',recorded_jst=stamp))
+              target=dest/f'pair_{no:03}.csv'
+              with target.open('w',encoding='utf-8',newline='') as f:
+                  w=csv.DictWriter(f,fieldnames=list(out[0]));w.writeheader();w.writerows(out)
+              reports.append(dict(no=no,counts=dict(counts),differences=diff,sha256=hashlib.sha256(target.read_bytes()).hexdigest()))
+          report=dict(recorded_jst=stamp,status='RECORDED_SHARE_REPLAY_ONLY',reports=reports,sources=hashes,limitations=['Equal prefectural weights, not population weights.','Bounds describe recorded intervals only; completeness not established.','No imputation of unknown non-designation days.','No analysis authorization.'])
+          (dest/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+          print(json.dumps(report,ensure_ascii=False))
+          PY
+      - name: Persist diagnostic shares
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/analysis_unified/rh10/policy_share_v1
+          git commit -m 'Reconcile recorded prefecture shares with historical policy joins'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin research/acquisition-qa-r142
+            git rebase FETCH_HEAD || { git rebase --abort; exit 1; }
+            if git push origin HEAD:research/acquisition-qa-r142; then break; fi
+            if [ "$attempt" = 5 ]; then exit 1; fi
+            sleep 3
+          done
+          git fetch origin research/acquisition-qa-r142
+          git diff --exit-code HEAD FETCH_HEAD -- data/analysis_unified/rh10/policy_share_v1
