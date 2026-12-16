@@ -1,0 +1,99 @@
+name: RH10 social monthly reconciliation
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/rh10-social-monthly-reconcile.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconcile nine social pairs and preserve alternate monthly inputs
+        run: |
+          python - <<'PY'
+          import csv,json,pathlib,hashlib,collections,calendar,math
+          from datetime import datetime,timezone,timedelta,date
+          root=pathlib.Path('data/analysis_unified/rh10/collection_v1')
+          dst=pathlib.Path('data/analysis_unified/rh10/social_monthly_v1')
+          assert not dst.exists()
+          dst.mkdir()
+          stamp=datetime.now(timezone(timedelta(hours=9))).isoformat()
+          hashes={}
+          def load(p):
+              p=pathlib.Path(p); hashes[str(p)]=hashlib.sha256(p.read_bytes()).hexdigest()
+              with p.open(encoding='utf-8-sig',newline='') as f: return list(csv.DictReader(f))
+          social=load('data/curated/research_candidates/SOCIAL_MONTHLY_96_20261215.csv')
+          extra=load('data/curated/research_candidates/SOCIAL_MONTHLY_ABSENCE_BANKRUPTCY_WELFARE_20261215.csv')
+          spec={'C02-2':(social,'C02_2_pct','percent','monthly_unemployment'), 'C02-6':(social,'C02_6_10000_persons','10000_persons','monthly_nonregular_proxy'), 'C02-4':(extra,'C02_4_10000_persons','10000_persons','monthly_absence_count'), 'C04-1':(extra,'C04_1_cases','companies','monthly_bankruptcies'), 'C03-6':(extra,'C03_6_preliminary_cases','cases','monthly_preliminary_welfare')}
+          ys={}
+          for item,(rows,col,unit,definition) in spec.items():
+              m={}
+              for row in rows:
+                  k=row['month']; v=row[col]
+                  if not v: continue
+                  assert k not in m and math.isfinite(float(v))
+                  m[k]=v
+              ys[item]=m
+              p=dst/(item+'.csv')
+              fields='item_id series_id indicator variable_class period_start period_end time_grain calendar_basis region_level region_code age_group sex population_group category_code value unit numerator denominator missing_reason definition_version source_id source_url source_locator quality_status analysis_permission notes recorded_jst'.split()
+              source='data/curated/research_candidates/'+('SOCIAL_MONTHLY_96_20261215.csv' if rows is social else 'SOCIAL_MONTHLY_ABSENCE_BANKRUPTCY_WELFARE_20261215.csv')
+              with p.open('w',encoding='utf-8',newline='') as f:
+                  w=csv.DictWriter(f,fieldnames=fields);w.writeheader()
+                  for k,v in sorted(m.items()):
+                      y,mo=map(int,k.split('-'))
+                      w.writerow(dict(item_id=item,series_id=item+':'+definition,indicator=definition,variable_class='social',period_start=k+'-01',period_end=k+'-'+str(calendar.monthrange(y,mo)[1]),time_grain='month',calendar_basis='calendar',region_level='national',region_code='00000',age_group='unknown',sex='unknown',population_group='unknown',category_code=definition,value=v,unit=unit,definition_version='UNVERIFIED:'+definition,source_id=hashes[source],source_locator=source+'; month='+k,quality_status='HOLD',analysis_permission='NOT_AUTHORIZED',notes='Existing alternate monthly candidate; not annual/quarterly interpolation; independent original QA pending',recorded_jst=stamp))
+          xs={}
+          for item in ('P01-2','P01-8','P01-12','E00-1'):
+              g=collections.defaultdict(list)
+              for row in load(root/(item+'.csv')):
+                  if row['time_grain']!='day' or row['region_level']!='national' or not row['value']:continue
+                  g[row['period_start'][:7]].append(row)
+              m={}
+              for k,rows in g.items():
+                  y,mo=map(int,k.split('-')); n=calendar.monthrange(y,mo)[1]
+                  if len(rows)!=n or len({r['period_start'] for r in rows})!=n:continue
+                  if item=='E00-1' and len({r['definition_version'] for r in rows})!=1:continue
+                  v=sum(float(r['value']) for r in rows)
+                  m[k]=v if item=='E00-1' else v/n
+              xs[item]=m
+          master=load('data/analysis_ready/CROSS_DOMAIN_NATIONAL_MONTH_MASTER_CANDIDATE_20261215.csv')
+          oldfiles={k:load('data/analysis_confirmed/'+k+'_20261216.csv') for k in ('national_month_remaining_five_pair_join','national_month_policy_absence_bankruptcy','national_month_nonregular_welfare_join','national_month_epi_absence_bankruptcy_welfare')}
+          pairs=[(34,'P01-2','C02-2',None),(35,'P01-12','C02-2',None),(36,'P01-12','C02-4','national_month_policy_absence_bankruptcy'),(37,'P01-8','C02-4','national_month_policy_absence_bankruptcy'),(38,'P01-2','C02-6','national_month_nonregular_welfare_join'),(42,'P01-2','C04-1','national_month_policy_absence_bankruptcy'),(43,'P01-2','C03-6','national_month_nonregular_welfare_join'),(71,'E00-1','C02-2','national_month_remaining_five_pair_join'),(72,'E00-1','C02-4','national_month_epi_absence_bankruptcy_welfare')]
+          reports=[]
+          for no,x,y,src in pairs:
+              if src: old=[r for r in oldfiles[src] if r['x_id']==x and r['y_id']==y]
+              else:
+                  old=[dict(month=r['month'],x_value=r['stringency_mean'] if x=='P01-2' else sum(i*int(r['stayhome_code'+str(i)+'_days']) for i in range(4))/int(r['calendar_days']),y_value=r['unemployment_rate_pct']) for r in master]
+              assert old and len({r['month'] for r in old})==len(old)
+              counts=collections.Counter(); differences=[]
+              for r in old:
+                  k=r['month']; counts['rows']+=1
+                  if k not in xs[x] or k not in ys[y] or not r['y_value']:
+                      counts['unavailable']+=1; differences.append(dict(month=k,reason='missing comparable value'));continue
+                  a,b=xs[x][k],float(ys[y][k])
+                  xm=math.isclose(a,float(r['x_value']),rel_tol=1e-8,abs_tol=1e-8);ym=math.isclose(b,float(r['y_value']),rel_tol=1e-8,abs_tol=1e-8)
+                  counts['x_match']+=xm;counts['y_match']+=ym;counts['both_match']+=xm and ym
+                  if not (xm and ym):differences.append(dict(month=k,new_x=a,old_x=r['x_value'],new_y=b,old_y=r['y_value']))
+              reports.append(dict(no=no,x=x,y=y,counts=dict(counts),differences=differences))
+          report=dict(recorded_jst=stamp,status='REPLAY_FROM_SAVED_MONTHLY_ALTERNATIVES_ONLY',sources=hashes,alternate_rows={k:len(v) for k,v in ys.items()},reports=reports,limitations=['Saved monthly candidate sources, not fresh original-source validation.','Ordinal policy average used only for historical numerical replay.','Do not conflate monthly proxy, annual and quarterly definitions. No analysis authorization.'])
+          (dst/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+          print(json.dumps(report,ensure_ascii=False))
+          PY
+      - name: Save without overwriting existing collection
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/analysis_unified/rh10/social_monthly_v1
+          git commit -m 'Preserve five monthly social alternatives and reconcile nine joins'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin research/acquisition-qa-r142
+            git rebase FETCH_HEAD || { git rebase --abort; exit 1; }
+            if git push origin HEAD:research/acquisition-qa-r142; then break; fi
+            if [ "$attempt" = 5 ]; then exit 1; fi
+            sleep 3
+          done
+          git fetch origin research/acquisition-qa-r142
+          git diff --exit-code HEAD FETCH_HEAD -- data/analysis_unified/rh10/social_monthly_v1
