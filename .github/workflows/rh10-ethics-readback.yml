@@ -1,0 +1,48 @@
+name: RH10 ethics independent readback
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/rh10-ethics-readback.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare all original and migrated records
+        run: |
+          mkdir -p /tmp/ethics
+          python - <<'PY'
+          import csv, json, hashlib, pathlib
+          from datetime import datetime, timezone, timedelta
+          def load(p):
+              with p.open(encoding='utf-8-sig',newline='') as f:
+                  return list(csv.reader(f))
+          audit=json.loads(pathlib.Path('management/V12_RH10_ETHICS_MIGRATION_20261216.json').read_text())
+          results=[]
+          for r in audit['reports']:
+              s,t=map(pathlib.Path,(r['source'],r['output']))
+              a,b=load(s),load(t)
+              assert len(a)==len(b)==r['rows']+1
+              for i,(x,y) in enumerate(zip(a[1:],b[1:]),1):
+                  if r['kind']=='evidence':
+                      assert x==y[:16]
+                      assert y[18]=='NOT_AUTHORIZED'
+                  else:
+                      assert len(y)==27
+                      for p,q in [(0,0),(1,2),(2,3),(7,13),(8,14),(9,15),(10,17),(11,21),(13,23)]:
+                          assert x[p]==y[q],(r['id'],i,p,q)
+                      assert y[24]=='NOT_AUTHORIZED'
+                      assert x[12] in y[22] and x[14] in y[25] and x[15] in y[25]
+                      assert x[3] in y[25]
+              results.append(dict(id=r['id'],rows=r['rows'],source_sha256=hashlib.sha256(s.read_bytes()).hexdigest(),output_sha256=hashlib.sha256(t.read_bytes()).hexdigest(),status='READBACK_PASS'))
+          report=dict(recorded_jst=datetime.now(timezone(timedelta(hours=9))).isoformat(),results=results)
+          pathlib.Path('/tmp/ethics/audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ethics-readback
+          path: /tmp/ethics/
