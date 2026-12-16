@@ -1,0 +1,101 @@
+{
+  "id": "DOT-AUD-20261217-252",
+  "recorded_jst": "2026-12-17T02:00:44.676+09:00",
+  "input_commit": "c4e2068e21803eae7d6657c4ef739a10e03be0db",
+  "input": {
+    "path": "data/analysis_unified/rh10/collection_v1/B01-7.csv",
+    "blob": "75ce07954da5c9a4880ec41bca64dd80715fe859"
+  },
+  "method": "Full enumeration of the previously unchecked JAAM and JILPT rows; publisher original abstract/Methods/Table 1 and figure 1-13 on PDF page 10, worker survey separately confirmed from JILPT method. JNA 2 rows already audited DOT234; not repeated.",
+  "N": 5,
+  "k": 5,
+  "rate": 1,
+  "matches": 5,
+  "mismatches": 0,
+  "indeterminate_published_values": 0,
+  "distinct_new_coordinates": 5,
+  "series_total_coordinates_covered_across_runs": 7,
+  "unknown_exact_item_base": 1,
+  "metadata_corrections_requested": 5,
+  "source_links": {
+    "jaam_primary": "https://onlinelibrary.wiley.com/doi/10.1002/ams2.614",
+    "jaam_secondary_same_study": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/jja2.12599",
+    "jilpt_table": "https://www.jil.go.jp/press/documents/20210709.pdf#page=10",
+    "jilpt_method": "https://www.jil.go.jp/institute/research/2022/221.html"
+  },
+  "sources_version": "Official publisher rendered HTML/PDF read; live original bytes not downloaded or rehashed in this run.",
+  "rows": [
+    {
+      "input_record": 3,
+      "indicator": "infection_risk_concern",
+      "group": "JAAM;hospital",
+      "matched_published_value": "80",
+      "published_unit": "%",
+      "published_sample_n": null,
+      "published_sample_n_type": null,
+      "period_as_published": "05月末時点（2020-05）",
+      "survey_response_start": "2020-06-08",
+      "survey_response_end": "2020-06-27",
+      "calendar_join_allowed": false,
+      "note": "回答施設単位。全体180施設、当該割合の設問分子・分母の復元は行わない。"
+    },
+    {
+      "input_record": 4,
+      "indicator": "recognized_physician_mental_health_problem",
+      "group": "JAAM;hospital_with_support",
+      "matched_published_value": "26",
+      "published_unit": "hospital_count",
+      "published_sample_n": 143,
+      "published_sample_n_type": "hospital",
+      "period_as_published": "05月末時点（2020-05）",
+      "survey_response_start": "2020-06-08",
+      "survey_response_end": "2020-06-27",
+      "calendar_join_allowed": false,
+      "note": "相談等体制のある施設で、不調を訴える医師の存在を認識した施設数。医師の人数ではない。"
+    },
+    {
+      "input_record": 5,
+      "indicator": "recognized_physician_mental_health_problem",
+      "group": "JAAM;hospital_without_support",
+      "matched_published_value": "1",
+      "published_unit": "hospital_count",
+      "published_sample_n": 37,
+      "published_sample_n_type": "hospital",
+      "period_as_published": "05月末時点（2020-05）",
+      "survey_response_start": "2020-06-08",
+      "survey_response_end": "2020-06-27",
+      "calendar_join_allowed": false,
+      "note": "相談等体制のない施設で、不調を訴える医師の存在を認識した施設数。医師の人数ではない。"
+    },
+    {
+      "input_record": 6,
+      "indicator": "high_mental_burden",
+      "group": "JILPT;medical_industry_respondent",
+      "matched_published_value": "67.7",
+      "published_unit": "%",
+      "published_sample_n": 2501,
+      "published_sample_n_type": "published_table_n",
+      "period_as_published": "2020-04～2020-05の回顧",
+      "survey_response_start": "2021-02-05",
+      "survey_response_end": "2021-03-12",
+      "calendar_join_allowed": false,
+      "note": "医療業。就業構造基本調査の分布に合わせた復元集計。表記nで分子を逆算しない。"
+    },
+    {
+      "input_record": 7,
+      "indicator": "high_mental_burden",
+      "group": "JILPT;medical_industry_nurse_respondent",
+      "matched_published_value": "81.2",
+      "published_unit": "%",
+      "published_sample_n": 787,
+      "published_sample_n_type": "published_table_n",
+      "period_as_published": "2020-04～2020-05の回顧",
+      "survey_response_start": "2021-02-05",
+      "survey_response_end": "2021-03-12",
+      "calendar_join_allowed": false,
+      "note": "医療業の看護師（准看護師を含む）。医療業全体に内包される比較群。"
+    }
+  ],
+  "guard": "No pooling of facilities and individual survey respondents; not a monthly regional panel, clinical diagnosis, causal estimate or national prevalence. JNA recall period is different. H08 is a draft only. HOLD, canonical file and approval unchanged. Allow no calendar join without a separate approved, source-supported design.",
+  "restart": "Check once on metadata integration or arrival of verified item-level denominator; no repeat of same records."
+}
