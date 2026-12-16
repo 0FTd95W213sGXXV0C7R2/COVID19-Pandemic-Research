@@ -1,0 +1,80 @@
+name: RH10 policy interval bounds
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/rh10-policy-interval-bounds.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct observed designation days without imputing zero
+        run: |
+          python - <<'PY'
+          import csv,json,pathlib,hashlib,collections
+          from datetime import date,datetime,timedelta,timezone
+          root=pathlib.Path('data/analysis_unified/rh10/collection_v1')
+          dest=pathlib.Path('data/analysis_unified/rh10/policy_bounds_v1')
+          assert not dest.exists()
+          dest.mkdir()
+          manifest={x['id']:x for x in json.loads((root/'manifest.json').read_text())['items']}
+          stamp=datetime.now(timezone(timedelta(hours=9))).isoformat()
+          source=pathlib.Path('data/processed/P01_POLICY_EVENT_EVIDENCE_INTEGRATED_V7_20261208.csv')
+          with source.open(encoding='utf-8-sig') as f: evidence={r['interval_id']:r for r in csv.DictReader(f)}
+          assert len(evidence)==177
+          reports=[]
+          for item in ('P01-6','P01-7'):
+              p=root/(item+'.csv')
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==manifest[item]['csv_sha256']
+              days={}; intervals=set(); semantics=collections.Counter()
+              with p.open(encoding='utf-8-sig') as f:
+                  for r in csv.DictReader(f):
+                      original=json.loads(r['notes']); iid=original['interval_id']; e=evidence[iid]
+                      assert iid not in intervals
+                      intervals.add(iid)
+                      assert all(original[k]==e[k] for k in ('series','prefecture','start_date','end_date','end_semantics'))
+                      a=date.fromisoformat(r['period_start']); b=date.fromisoformat(r['period_end'])
+                      assert str(a)==e['start_date'] and str(b)==e['end_date'] and a<=b
+                      s=e['end_semantics']; assert s in ('inclusive','release_decision_boundary')
+                      if s=='inclusive': assert e['date_of_first_non_designation']==str(b+timedelta(days=1))
+                      semantics[s]+=1
+                      for i in range((b-a).days+1):
+                          d=a+timedelta(days=i); key=(r['region_code'],d)
+                          assert key not in days,(item,key)
+                          lo=int(s=='inclusive' or d<b)
+                          days[key]=(lo,1,iid,s)
+              target=dest/(item+'_observed_days.csv')
+              with target.open('w',encoding='utf-8',newline='') as f:
+                  w=csv.writer(f);w.writerow(['item_id','region_code','date','designation_lower','designation_upper','interval_id','end_semantics','analysis_permission','recorded_jst'])
+                  for (region,d),(lo,hi,iid,s) in sorted(days.items()): w.writerow([item,region,d,lo,hi,iid,s,'NOT_AUTHORIZED',stamp])
+              groups=collections.defaultdict(lambda:[0,0,0])
+              for (region,d),(lo,hi,iid,s) in days.items():
+                  x=groups[(region,d.strftime('%Y-%m'))];x[0]+=lo;x[1]+=hi;x[2]+=1
+              target2=dest/(item+'_observed_month_bounds.csv')
+              with target2.open('w',encoding='utf-8',newline='') as f:
+                  w=csv.writer(f);w.writerow(['item_id','region_code','month','recorded_designation_days_lower','recorded_designation_days_upper','days_in_recorded_intervals','coverage_status','analysis_permission','recorded_jst'])
+                  for (region,m),(lo,hi,n) in sorted(groups.items()): w.writerow([item,region,m,lo,hi,n,'COMPLETE_MONTH_COVERAGE_NOT_ESTABLISHED','NOT_AUTHORIZED',stamp])
+              reports.append(dict(id=item,intervals=len(intervals),semantics=dict(semantics),recorded_days=len(days),lower_days=sum(v[0] for v in days.values()),upper_days=sum(v[1] for v in days.values()),region_months=len(groups),daily_sha256=hashlib.sha256(target.read_bytes()).hexdigest(),monthly_sha256=hashlib.sha256(target2.read_bytes()).hexdigest()))
+          assert sum(x['intervals'] for x in reports)==177
+          report=dict(recorded_jst=stamp,reports=reports,status='RECORDED_INTERVAL_BOUNDS_ONLY',source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),limitations=['No zero assigned outside recorded intervals.','Bounds describe recorded designation dates, not compliance or complete coverage.','National exposure requires separate population and coverage verification.','No inference or QA upgrade.'])
+          (dest/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False))
+          PY
+      - name: Save interval bounds
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/analysis_unified/rh10/policy_bounds_v1
+          git commit -m 'Reconstruct recorded policy designation bounds without imputing zeros'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin research/acquisition-qa-r142
+            git rebase FETCH_HEAD || { git rebase --abort; exit 1; }
+            if git push origin HEAD:research/acquisition-qa-r142; then break; fi
+            if [ "$attempt" = 5 ]; then exit 1; fi
+            sleep 3
+          done
+          git fetch origin research/acquisition-qa-r142
+          git diff --exit-code HEAD FETCH_HEAD -- data/analysis_unified/rh10/policy_bounds_v1
