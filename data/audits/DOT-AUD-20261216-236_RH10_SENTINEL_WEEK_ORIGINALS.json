@@ -1,0 +1,75 @@
+{
+  "id": "DOT-AUD-20261216-236",
+  "recorded_jst": "2026-12-16T17:31:13.955+09:00",
+  "pinned_head": "4489353294891f631a32b04fc0375fee214e80bf",
+  "official": {
+    "url": "https://id-info.jihs.go.jp/surveillance/idwr/annual/2024/syulist/Syu_22_3.xlsx",
+    "archive": "data/raw/jihs/h06/Syu_22_3_2024.xlsx",
+    "bytes": 1759135,
+    "git_blob": "2b201743a4c4df69642e74c48c391759ff174654",
+    "sha256": "d14f08565c37e81a436ec1de6091c1ba3ee7304fe28c044413a07d9d6957df81",
+    "sheets": [
+      "インフルエンザ",
+      "ＲＳウイルス感染症"
+    ]
+  },
+  "policy": {
+    "path": "data/policy/verified/oxcgrt_jpn_compact_national_v1.csv",
+    "git_blob": "2d73e4610c9e1533ad95dfeedbe3265b0df312da",
+    "sha256": "ab51ad23d951dbbba4af03080973918abd4a89ec773f8835f38cd36ff2b5aab0",
+    "column": "StringencyIndex_Average",
+    "jurisdiction": "NAT_TOTAL",
+    "policy_coverage": "155 distinct complete weeks × 7 published daily values=1085"
+  },
+  "inputs": [
+    {
+      "path": "data/analysis_unified/rh10/weekly_sentinel_v1/pair_015.csv",
+      "git_blob": "5c78de4ab2b98db8e6c04a643d92bf0dc74c353f",
+      "sha256": "2a2af800fa814935430e6e5c3bdee0261abfc53f5d278f2a1ac2c5f5305adacd"
+    },
+    {
+      "path": "data/analysis_unified/rh10/weekly_sentinel_v1/pair_016.csv",
+      "git_blob": "818c3650f9e5dda59b4938284e0859b4204dcfdc",
+      "sha256": "c7c6316a2d5d1a197c6706c149e6ca0a7a564e4ca850c3612b858701a689f096"
+    }
+  ],
+  "N": 1860,
+  "k": 1860,
+  "coverage_pct": 100,
+  "match": 1860,
+  "mismatch": 0,
+  "indeterminate": 0,
+  "cumulative_unique_original_cells_in_scope": 1860,
+  "methods": "Read official XLSX coordinates independently with OpenPyXL; matched worksheet year, row week/DOW, metric, sex, unit separately; no value imputation; compared decimal values and recomputed exact 7-day arithmetic mean. Policy compares existing provider file only, not independent republication.",
+  "results": {
+    "p15.csv": {
+      "rows": 930,
+      "n_weeks": 155,
+      "min_week": "2020-01-06",
+      "max_week": "2022-12-19",
+      "unique_cells": 930,
+      "dimension_errors": [],
+      "dimension_error_count": 0,
+      "numeric_error_count": 0,
+      "numeric_errors": [],
+      "max_y_delta": "0",
+      "date_gaps": 0,
+      "zero_count": 40
+    },
+    "p16.csv": {
+      "rows": 930,
+      "n_weeks": 155,
+      "min_week": "2020-01-06",
+      "max_week": "2022-12-19",
+      "unique_cells": 930,
+      "dimension_errors": [],
+      "dimension_error_count": 0,
+      "numeric_error_count": 0,
+      "numeric_errors": [],
+      "max_y_delta": "0",
+      "date_gaps": 0,
+      "zero_count": 0
+    }
+  },
+  "limitations": "Influenza sentinel and pediatric RSV sentinel are different surveillance populations. Reports and per-sentinel values are separate, not population incidences; sex rows are parallel strata not extra weeks. Annual counts and 2020-W01 with incomplete policy week not included; no statistics, approval or QA promotion."
+}
