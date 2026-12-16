@@ -1,0 +1,76 @@
+name: RH10 scoped CSV migration
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/unified-csv-rh10-scoped.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Profile scoped sources and convert registered mappings
+        run: |
+          mkdir -p /tmp/rh10
+          python - <<'PY'
+          import csv,json,pathlib,hashlib,collections,subprocess,sys
+          from datetime import datetime,timezone,timedelta
+          scope=json.loads(pathlib.Path('management/V12_UNIFIED_CSV_SCOPE_RH10_20261216.json').read_text())
+          approved={'E00-1','E00-7','E00-8','H02-11','C01-1','C01-12','C01-16','P01-2','P01-8','P01-12','P02-1'}
+          root=pathlib.Path('/tmp/rh10')
+          reports=[]
+          for e in scope['entries']:
+              item=e['id']
+              r={'id':item,'status':e['status']}
+              reports.append(r)
+              if not e['source']: continue
+              p=pathlib.Path(e['source']['path'])
+              alt=pathlib.Path('data/analysis_ready/schema16')/(item+'.csv')
+              if item in approved and not item.startswith(('E','H')) and alt.exists(): p=alt
+              r['source']=str(p)
+              try:
+                  r['source_sha256']=hashlib.sha256(p.read_bytes()).hexdigest()
+                  with p.open(encoding='utf-8-sig',newline='') as f:
+                      reader=csv.DictReader(f)
+                      r['columns']=reader.fieldnames
+                      counts=collections.Counter()
+                      grains=collections.Counter()
+                      regions=collections.Counter()
+                      for row in reader:
+                          counts['rows']+=1
+                          if None in row or any(v is None for v in row.values()): counts['bad_width']+=1
+                          grains[row.get('時間粒度',row.get('temporal_granularity',''))]+=1
+                          regions[row.get('地域粒度',row.get('geographic_granularity',''))]+=1
+                          if not row.get('実測値',row.get('value','')): counts['empty_or_unmapped_value']+=1
+                      r.update(counts=dict(counts),grains=dict(grains),regions=dict(regions))
+                  r['status']='PROFILED_MAPPING_REQUIRED'
+                  if item not in approved: continue
+                  dst=root/(item+'.csv')
+                  subprocess.run([sys.executable,'scripts/normalize_research_csv_v1_3.py',str(p),str(dst)],check=True)
+                  with p.open(encoding='utf-8-sig',newline='') as f: a=list(csv.DictReader(f))
+                  with dst.open(encoding='utf-8-sig',newline='') as f: b=list(csv.DictReader(f))
+                  q=[json.loads(x) for x in dst.with_suffix('.quarantine.jsonl').read_text().splitlines()]
+                  rejected={x['record'] for x in q}
+                  assert len(a)==len(b)+len(q)
+                  for x,y in zip([x for i,x in enumerate(a,1) if i not in rejected],b):
+                      assert x['実測値'].strip()==y['value']
+                      assert x['属性']==y['category_code'] or '; original attributes: '+x['属性'] in y['notes']
+                      assert y['source_id']==r['source_sha256'] and y['analysis_permission']=='NOT_AUTHORIZED'
+                  r.update(status='PROVISIONAL_CONVERSION_PASS' if not q else 'QUARANTINE_REVIEW',converted=len(b),quarantined=len(q),output_sha256=hashlib.sha256(dst.read_bytes()).hexdigest())
+              except Exception as ex:
+                  r.update(status='ERROR',error=str(ex))
+          report=dict(recorded_jst=datetime.now(timezone(timedelta(hours=9))).isoformat(),scope_variables=len(reports),reports=reports)
+          (root/'audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(dict(statuses=collections.Counter(x['status'] for x in reports),reports=[{k:v for k,v in x.items() if k in ('id','status','counts','converted','quarantined','error')} for x in reports]),ensure_ascii=False))
+          assert not any(x['status']=='ERROR' for x in reports)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rh10-scoped-migration
+          path: /tmp/rh10/
