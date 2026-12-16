@@ -1,0 +1,57 @@
+name: C02-15 direct acquisition
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/c02-15-direct-acquisition.yml']
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install xlrd==2.0.1 openpyxl==3.1.5
+      - name: Acquire and inventory official workbooks
+        run: |
+          python - <<'PY'
+          import urllib.request, hashlib, json, pathlib, datetime, csv, xlrd, openpyxl
+          out=pathlib.Path('c02-15-output')
+          out.mkdir()
+          records=[]
+          for id in ['000032189714','000032189716','000032189718']:
+              url=f'https://www.e-stat.go.jp/stat-search/file-download?&statInfId={id}&fileKind=4'
+              with urllib.request.urlopen(url,timeout=90) as response:
+                  raw=response.read()
+              assert len(raw)>1000
+              ext='xls' if raw.startswith(bytes.fromhex('d0cf11e0a1b11ae1')) else 'xlsx' if raw.startswith(b'PK') else None
+              assert ext, 'Unexpected file format'
+              p=out/f'{id}.{ext}'
+              p.write_bytes(raw)
+              assert p.read_bytes()==raw
+              sheets=[]
+              if ext=='xls':
+                  book=xlrd.open_workbook(file_contents=raw)
+                  for s in book.sheets():
+                      sheets.append((s.name,[s.row_values(i) for i in range(s.nrows)]))
+              else:
+                  book=openpyxl.load_workbook(p,read_only=True,data_only=True)
+                  for s in book:
+                      sheets.append((s.title,list(s.values)))
+              inventory=[]
+              for i,(name,rows) in enumerate(sheets):
+                  with (out/f'{id}_sheet{i}.csv').open('w',encoding='utf-8',newline='') as f:
+                      csv.writer(f).writerows(rows)
+                  inventory.append({'name':name,'rows':len(rows),'file':f'{id}_sheet{i}.csv'})
+              records.append({'statInfId':id,'url':url,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'recorded_jst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'sheets':inventory,'quality':'HOLD','analysis_permission':'STOPPED'})
+              (out/'manifest.json').write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding='utf-8')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c02-15-official-originals-and-sheet-csv
+          path: c02-15-output/
+          if-no-files-found: error
