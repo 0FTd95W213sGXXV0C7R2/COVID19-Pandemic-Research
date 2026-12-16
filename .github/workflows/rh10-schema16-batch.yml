@@ -1,0 +1,112 @@
+name: RH10 remaining schema16 batch
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/rh10-schema16-batch.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conservative batch normalization
+        run: |
+          mkdir -p /tmp/rh10batch
+          python - <<'PY'
+          import csv,json,pathlib,hashlib,re,calendar,collections
+          from datetime import date,datetime,timezone,timedelta
+          from decimal import Decimal,InvalidOperation
+          root=pathlib.Path('/tmp/rh10batch')
+          scope=json.loads(pathlib.Path('management/V12_UNIFIED_CSV_SCOPE_RH10_20261216.json').read_text())
+          cols="item_id series_id indicator variable_class period_start period_end time_grain calendar_basis region_level region_code age_group sex population_group category_code value unit numerator denominator missing_reason definition_version source_id source_url source_locator quality_status analysis_permission notes recorded_jst".split()
+          jp="項目ID 指標名 変数分類 観測期間 時間粒度 地域粒度 地域コード 属性 実測値 単位 分母 出典 原本内位置 品質判定 研究上の注意点 記録日時".split()
+          done=set("E00-1 E00-7 E00-8 H02-11 C01-1 C01-12 C01-16 P01-2 P01-8 P01-12 P02-1 E00-12 E00-13 H01-1 H01-3 A02-2".split())
+          done.update(e['id'] for e in scope['entries'] if e['id'].startswith('B'))
+          stamp=datetime.now(timezone(timedelta(hours=9))).isoformat()
+          def h(s): return hashlib.sha256(s.encode()).hexdigest()
+          def number(s):
+              try: return bool(s) and Decimal(s).is_finite()
+              except InvalidOperation: return False
+          def dates(p,g):
+              if g not in ('日次','月次','年次','年度','指定期間','週次','四半期','累積時点','時点累積'): raise ValueError('unregistered time grain')
+              grain={'日次':'day','月次':'month','年次':'year','年度':'year','指定期間':'interval','週次':'week','四半期':'quarter','累積時点':'snapshot','時点累積':'snapshot'}[g]
+              basis='fiscal' if g=='年度' else 'calendar'
+              if re.fullmatch(r'\d{4}-\d{2}-\d{2}/\d{4}-\d{2}-\d{2}',p):
+                  a,b=map(date.fromisoformat,p.split('/'))
+              elif re.fullmatch(r'\d{4}-\d{2}-\d{2}',p) and grain in ('day','snapshot'):
+                  a=b=date.fromisoformat(p)
+              elif re.fullmatch(r'\d{4}-\d{2}',p) and grain=='month':
+                  y,m=map(int,p.split('-')); a=date(y,m,1); b=date(y,m,calendar.monthrange(y,m)[1])
+              elif re.fullmatch(r'\d{4}',p) and grain=='year':
+                  y=int(p); a=date(y,4,1) if basis=='fiscal' else date(y,1,1); b=date(y+1,3,31) if basis=='fiscal' else date(y,12,31)
+              else: raise ValueError('unregistered period notation')
+              if a>b: raise ValueError('reversed period')
+              if grain in ('day','snapshot') and a!=b: raise ValueError('invalid day')
+              if grain=='month' and (a.day!=1 or b!=date(a.year,a.month,calendar.monthrange(a.year,a.month)[1])): raise ValueError('invalid month')
+              if grain=='year' and ((a,b)!=(date(a.year,4,1),date(a.year+1,3,31)) if basis=='fiscal' else (a,b)!=(date(a.year,1,1),date(a.year,12,31))): raise ValueError('invalid year')
+              if grain=='week' and (b-a).days!=6: raise ValueError('invalid week')
+              if grain=='quarter': raise ValueError('quarter basis requires registration')
+              return str(a),str(b),grain,basis
+          reports=[]
+          for e in scope['entries']:
+              item=e['id']
+              if item in done or not e['source']: continue
+              p=pathlib.Path(e['source']['path'])
+              sha=hashlib.sha256(p.read_bytes()).hexdigest()
+              r=dict(id=item,source=str(p),source_sha256=sha)
+              reports.append(r)
+              with p.open(encoding='utf-8-sig',newline='') as f:
+                  reader=csv.DictReader(f)
+                  if not set(jp).issubset(reader.fieldnames or []):
+                      r.update(status='OTHER_SCHEMA',columns=reader.fieldnames,rows=sum(1 for _ in reader)); continue
+                  dst=root/(item+'.csv'); q=root/(item+'.quarantine.jsonl')
+                  seen=set(); reasons=collections.Counter(); total=good=0
+                  with dst.open('w',encoding='utf-8',newline='') as o,q.open('w',encoding='utf-8') as z:
+                      w=csv.DictWriter(o,fieldnames=cols); w.writeheader()
+                      for i,x in enumerate(reader,1):
+                          total+=1
+                          try:
+                              if None in x or any(v is None for v in x.values()) or x['項目ID']!=item: raise ValueError('invalid row')
+                              a,b,g,basis=dates(x['観測期間'],x['時間粒度'])
+                              reg,code=x['地域粒度'],x['地域コード']
+                              if reg=='全国' and code in ('','JPN','00000','NAT_TOTAL'): reg,code='national','00000'
+                              elif reg=='都道府県' and re.fullmatch(r'(0[1-9]|[1-3][0-9]|4[0-7])000',code): reg='prefecture'
+                              else: raise ValueError('unregistered region')
+                              val=x['実測値']
+                              if not number(val): raise ValueError('missing or nonnumeric value requires mapping')
+                              if x['分母'] and not number(x['分母']): raise ValueError('unregistered denominator')
+                              if not x['出典'] or not x['単位']: raise ValueError('missing source or unit')
+                              version='UNVERIFIED:'+h(json.dumps([x['出典'],x['時間粒度'],x['地域粒度'],x['指標名'],x['属性']],ensure_ascii=False))
+                              sid=h(json.dumps([item,x['指標名'],x['属性'],x['単位'],version,g],ensure_ascii=False))
+                              key=(sid,a,b,code)
+                              if key in seen: raise ValueError('duplicate key')
+                              seen.add(key)
+                              y=dict(zip(cols,[item,sid,x['指標名'],x['変数分類'],a,b,g,basis,reg,code,'unknown','unknown','unknown',x['属性'],val,x['単位'],'',x['分母'],'',version,sha,x['出典'],x['原本内位置']+'; input CSV record '+str(i),x['品質判定'],'NOT_AUTHORIZED',json.dumps(x,ensure_ascii=False,sort_keys=True),stamp]))
+                              w.writerow(y); good+=1
+                          except (ValueError,KeyError,TypeError) as ex:
+                              reasons[str(ex)]+=1; z.write(json.dumps(dict(record=i,reason=str(ex),raw=x),ensure_ascii=False)+'\n')
+                  # Independently reconcile every row with preserved raw source record.
+                  with p.open(encoding='utf-8-sig',newline='') as f,dst.open(encoding='utf-8',newline='') as o,q.open(encoding='utf-8') as z:
+                      accepted=iter(csv.DictReader(o)); rejected=iter(map(json.loads,z)); nextq=next(rejected,None)
+                      for i,x in enumerate(csv.DictReader(f),1):
+                          if nextq and nextq['record']==i:
+                              assert nextq['raw']==x; nextq=next(rejected,None)
+                          else:
+                              y=next(accepted)
+                              assert json.loads(y['notes'])==x
+                              assert y['value']==x['実測値'] and y['unit']==x['単位'] and y['denominator']==x['分母'] and y['quality_status']==x['品質判定']
+                              assert y['analysis_permission']=='NOT_AUTHORIZED'
+                      assert next(accepted,None) is None and nextq is None
+                  assert total==good+sum(reasons.values())
+                  r.update(status='STRUCTURAL_PASS' if not reasons else 'PARTIAL_QUARANTINE',total=total,converted=good,quarantined=total-good,reasons=dict(reasons),output_sha256=hashlib.sha256(dst.read_bytes()).hexdigest())
+          report=dict(recorded_jst=stamp,scope='RH10 only',reports=reports)
+          (root/'audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rh10-schema16-batch
+          path: /tmp/rh10batch/
