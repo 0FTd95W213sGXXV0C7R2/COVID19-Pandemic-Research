@@ -1,0 +1,104 @@
+name: RH10 other schema first batch
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/rh10-other-schema-first.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Normalize seven registered source schemas
+        run: |
+          mkdir -p /tmp/rh10other
+          python - <<'PY'
+          import csv,json,pathlib,hashlib,re,calendar,collections
+          from datetime import date,datetime,timezone,timedelta
+          from decimal import Decimal
+          root=pathlib.Path('/tmp/rh10other')
+          scope=json.loads(pathlib.Path('management/V12_UNIFIED_CSV_SCOPE_RH10_20261216.json').read_text())
+          cols="item_id series_id indicator variable_class period_start period_end time_grain calendar_basis region_level region_code age_group sex population_group category_code value unit numerator denominator missing_reason definition_version source_id source_url source_locator quality_status analysis_permission notes recorded_jst".split()
+          pref="北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県".split()
+          codes={p:f'{i:02}000' for i,p in enumerate(pref,1)}
+          stamp=datetime.now(timezone(timedelta(hours=9))).isoformat()
+          def h(s): return hashlib.sha256(s.encode()).hexdigest()
+          def dump(x): return json.dumps(x,ensure_ascii=False,sort_keys=True)
+          def bounds(p):
+              if re.fullmatch(r'\d{4}',p): return p+'-01-01',p+'-12-31','year'
+              if re.fullmatch(r'\d{4}-\d{2}',p):
+                  y,m=map(int,p.split('-')); return str(date(y,m,1)),str(date(y,m,calendar.monthrange(y,m)[1])),'month'
+              m=re.fullmatch(r'(\d{4})-Q([1-4])',p)
+              if m:
+                  y,q=map(int,m.groups()); a=3*q-2; b=3*q; return str(date(y,a,1)),str(date(y,b,calendar.monthrange(y,b)[1])),'quarter'
+              raise ValueError('unknown period')
+          def normalize(item,x,sha,i):
+              source=x.get('source_url',''); locator=x.get('source_locator',x.get('source_csv',''))
+              sex=x.get('sex','unknown'); pop='unknown'; region='national'; code='00000'; basis='calendar'; den=x.get('denominator',''); miss=''
+              quality=x.get('quality','UNVERIFIED')
+              if item in ('P01-6','P01-7'):
+                  a,b=x['start_date'],x['end_date']; g='interval'; region='prefecture'; code=codes[x['prefecture']]
+                  ind='緊急事態宣言' if item=='P01-6' else 'まん延防止等重点措置'
+                  vc='policy'; cat=dump({k:x[k] for k in ('series','end_semantics','geographic_scope')})
+                  val=''; unit='policy_interval'; miss='interval_record_not_numeric_observation'; quality='UNVERIFIED'
+                  locator=x['source_path']+'; '+x['source_id']+'; '+x['locator']; source=''
+              else:
+                  ind=x.get('indicator',x.get('metric','')); vc=x['variable_class']; val=x['value']; unit=x['unit']
+                  if item=='C01-9':
+                      a,b=x['start'],x['end']; g='interval'; pop=x['unit_of_observation']; cat=dump({k:x[k] for k in ('group','days_band')})
+                  elif item=='C04-9':
+                      a,b,g=bounds(x['period']); assert x['periodType']=={'month':'monthly','year':'annual'}[g]
+                      cat=dump({k:x[k] for k in ('code','metric','statInfId')}); source='https://www.e-stat.go.jp/stat-search/files?statInfId='+x['statInfId']
+                  else:
+                      a,b,g=bounds(x.get('year',x.get('period','')))
+                      cat=dump({k:x[k] for k in ('metric','series','tab_code','industry_code','employment_status_code','stats_data_id') if k in x})
+                  if x.get('geography',x.get('geographic_granularity')) not in ('全国','national'): raise ValueError('unknown geography')
+                  if x.get('region_code',x.get('areaCode','')) not in ('','00000','JPN'): raise ValueError('unknown region code')
+                  if not val: miss='unspecified_source_blank'
+                  elif not Decimal(val).is_finite(): raise ValueError('nonfinite value')
+              assert date.fromisoformat(a)<=date.fromisoformat(b)
+              version='UNVERIFIED:'+h(dump([item,source,cat,g]))
+              sid=h(dump([item,ind,cat,unit,version,sex,pop]))
+              return dict(zip(cols,[item,sid,ind,vc,a,b,g,basis,region,code,'unknown',sex,pop,cat,val,unit,'',den,miss,version,sha,source,locator+'; input CSV record '+str(i),quality,'NOT_AUTHORIZED',dump(x),stamp]))
+          results=[]
+          for e in scope['entries']:
+              item=e['id']
+              if item not in ('C01-9','C02-2','C02-4','C02-6','C04-9','P01-6','P01-7'): continue
+              p=pathlib.Path(e['source']['path']); sha=hashlib.sha256(p.read_bytes()).hexdigest()
+              dst=root/(item+'.csv'); q=root/(item+'.quarantine.jsonl')
+              total=good=0; seen=set(); errors=collections.Counter()
+              with p.open(encoding='utf-8-sig',newline='') as f,dst.open('w',encoding='utf-8',newline='') as o,q.open('w',encoding='utf-8') as z:
+                  w=csv.DictWriter(o,fieldnames=cols); w.writeheader()
+                  for i,x in enumerate(csv.DictReader(f),1):
+                      total+=1
+                      try:
+                          assert x['item_id']==item
+                          y=normalize(item,x,sha,i)
+                          key=tuple(y[k] for k in ('series_id','period_start','period_end','region_code'))
+                          if key in seen: raise ValueError('duplicate key')
+                          seen.add(key); w.writerow(y); good+=1
+                      except Exception as ex:
+                          reason=type(ex).__name__+': '+str(ex); errors[reason]+=1
+                          z.write(dump(dict(record=i,reason=reason,raw=x))+'\n')
+              with p.open(encoding='utf-8-sig',newline='') as f,dst.open(encoding='utf-8',newline='') as o,q.open(encoding='utf-8') as z:
+                  accepted=iter(csv.DictReader(o)); rejected=iter(map(json.loads,z)); nextq=next(rejected,None)
+                  for i,x in enumerate(csv.DictReader(f),1):
+                      if nextq and nextq['record']==i:
+                          assert nextq['raw']==x; nextq=next(rejected,None)
+                      else:
+                          y=next(accepted); assert json.loads(y['notes'])==x
+                          assert y['value']==x.get('value','') and y['analysis_permission']=='NOT_AUTHORIZED'
+                  assert next(accepted,None) is None and nextq is None
+              assert total==good+sum(errors.values())
+              results.append(dict(id=item,total=total,converted=good,quarantined=total-good,reasons=dict(errors),source_sha256=sha,output_sha256=hashlib.sha256(dst.read_bytes()).hexdigest(),status='STRUCTURAL_ONLY' if not errors else 'PARTIAL'))
+          report=dict(recorded_jst=stamp,results=results)
+          (root/'audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rh10-other-schema-first
+          path: /tmp/rh10other/
