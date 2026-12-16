@@ -8,7 +8,7 @@
 
 | ファイル | 内容 |
 |---|---|
-| [observations.csv](observations.csv) | 結合済み数値 5017行 |
+| [observations.csv](observations.csv) | 結合済み数値 5009行（全死因死亡数54セル訂正、比較不適格8行除外） |
 | [batch.csv](batch.csv) | 実行対象 37組 |
 | [manifest.csv](manifest.csv) | A/B候補51組、未確定14組を含む |
 
@@ -34,7 +34,7 @@
 - [宣言期間内人流](mobility_emergency_interval_descriptive.csv)：1組1455行、対照群なし
 - [判定一覧](quality_status.csv)
 
-全51候補に数値資料あり。探索統計37組、記述9組、限定資料5組。後者5組は当初設計の分析準備HOLD。合計6818行（異なる粒度を含む）。
+全51候補に数値資料あり。探索統計37組、記述9組、限定資料5組。後者5組は当初設計の分析準備HOLD。合計6810行（異なる粒度を含む）。
 
 ## D群 A01-1（消防庁・週次消防本部サンプル）追加 2026-12-16T00:58:22.408+09:00
 
@@ -50,3 +50,11 @@ DOT219：修正後CSVとQA、週フラグの検証処理を同じコミットで
 
 ### FDMA訂正後の記述成果物
 2026-12-16 02:30 JSTに既存の集計処理のみ再生し、[訂正後の成果物](../analysis_results/methodology_v12_fdma/summary.json)を保存。3月7日週は不完全で比較不可、3月14日週は52本部の有値で3,764。旧版はGit履歴に保持。回帰・統計的推論や正式採用への移行はしていない。
+
+## 全死因死亡者数（H01-1）の結合訂正と新規外来分析（2026-12-16T09:48:25+09:00）
+- [訂正・再計算監査](../../management/ALLCAUSE_CORRECTION_AND_OUTPATIENT_ANALYSIS_20261216.md)。
+- 候補448・498は旧統合表に誤った全死因死亡者数が格納されていたため、27か月×2候補＝54セルを別の死亡数結合表で訂正した。2022年9〜12月の計8観測は訂正裏付けがなく、報告制度移行期でもあるため除外。
+- `observations.csv` は **5009行／37候補**。候補448・498は各27行、2020-06〜2022-08、`batch.csv` と入力数整合PASS。
+- [全国月次22候補の照合](../analysis_results/methodology_v12_new_monthly_reconciliation/source_reconciliation_22.csv)：計659行。既存16候補は一致、全死因死亡数の誤結合2候補は修正済み、外来患者数4候補は37組とは独立に探索分析。
+- [訂正2候補＋外来4候補の24モデル](../analysis_results/methodology_v12_new_monthly_reconciliation/corrected_and_new_6_sensitivity.csv)。
+- 誤結合に基づく候補448・498の旧統計結果・旧描画は論文で使用しない。新しいスクリーニングは探索用のままHOLD。正式採用0。
