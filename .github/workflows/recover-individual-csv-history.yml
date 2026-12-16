@@ -1,0 +1,50 @@
+name: Recover individual CSV history
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/recover-individual-csv-history.yml']
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          python - <<'PY'
+          import subprocess as s, pathlib,json,datetime
+          def git(*a):return s.check_output(['git',*a])
+          ref='2474b6e989a447ccc50c7d405d9132c5ec7ead59'
+          audit=json.loads(git('show',ref+':data/analysis_items/ALL109_CSV_EXISTENCE_AUDIT_20261215_212307.json'))
+          ids={r['id'] for r in audit['rows']}
+          tree=git('ls-tree','-r','--name-only',ref).decode().splitlines()
+          records=[]
+          for id in sorted(ids):
+              paths=[p for p in tree if pathlib.PurePosixPath(p).name==id+'.csv' and p.startswith('data/analysis_items/')]
+              if len(paths)!=1:
+                  records.append(dict(id=id,status='AMBIGUOUS_OR_MISSING',paths=paths));continue
+              p=paths[0];dest=pathlib.Path(p);raw=git('show',ref+':'+p)
+              blob=git('rev-parse',ref+':'+p).decode().strip()
+              if dest.exists():
+                  status='EXISTS_SAME' if dest.read_bytes()==raw else 'EXISTS_DIFFERENT_KEEP'
+              else:
+                  dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw);assert git('hash-object',p).decode().strip()==blob;status='RECOVERED_HISTORICAL'
+              records.append(dict(id=id,path=p,blob=blob,status=status))
+          stamp=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat()
+          pathlib.Path('management/INDIVIDUAL_CSV_HISTORY_RECOVERY_20261216.json').write_text(json.dumps(dict(recorded_jst=stamp,source_commit=ref,records=records),indent=2))
+          from collections import Counter
+          print(Counter(r['status'] for r in records))
+          PY
+      - run: |
+          git config user.name research-actions
+          git config user.email research-actions@users.noreply.github.com
+          git add data/analysis_items management/INDIVIDUAL_CSV_HISTORY_RECOVERY_20261216.json
+          git commit -m "Recover historical individual CSVs without overwriting current files"
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull --rebase origin research/acquisition-qa-r142 || exit 1
+            if git push; then exit 0; fi
+            sleep $((i*3))
+          done
+          exit 1
