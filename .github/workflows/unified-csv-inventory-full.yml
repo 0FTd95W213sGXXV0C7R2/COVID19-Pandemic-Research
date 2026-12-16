@@ -1,0 +1,57 @@
+name: Unified CSV full inventory
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/unified-csv-inventory-full.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Profile all CSVs
+        run: |
+          mkdir -p /tmp/inventory
+          python - <<'PY'
+          import csv,json,pathlib,hashlib,collections
+          from datetime import datetime,timezone,timedelta
+          result=[]
+          for folder in ['data/analysis_items','data/analysis_ready/schema16']:
+              for p in sorted(pathlib.Path(folder).glob('*.csv')):
+                  r=dict(path=str(p),sha256=hashlib.sha256(p.read_bytes()).hexdigest())
+                  try:
+                      with p.open(encoding='utf-8-sig',newline='') as f:
+                          reader=csv.DictReader(f)
+                          r['columns']=reader.fieldnames
+                          counts=collections.Counter()
+                          grains=collections.Counter()
+                          regions=collections.Counter()
+                          attrs=collections.Counter()
+                          keys=collections.Counter()
+                          for row in reader:
+                              counts['rows']+=1
+                              if None in row or any(v is None for v in row.values()): counts['bad_width']+=1
+                              grains[row.get('時間粒度',row.get('time_grain','')) or '']+=1
+                              regions[row.get('地域粒度',row.get('region_level','')) or '']+=1
+                              if not row.get('実測値',row.get('value','')): counts['empty_value']+=1
+                              a=row.get('属性',row.get('category_code','')) or ''
+                              try:
+                                  obj=json.loads(a)
+                                  if isinstance(obj,dict):
+                                      attrs['json_object']+=1
+                                      keys.update(obj.keys())
+                                  else: attrs['other_json']+=1
+                              except ValueError: attrs['plain_or_empty']+=1
+                          r.update(counts=dict(counts),grains=dict(grains),regions=dict(regions),attribute_types=dict(attrs),attribute_keys=dict(keys))
+                  except Exception as e: r['error']=str(e)
+                  result.append(r)
+          report=dict(recorded_jst=datetime.now(timezone(timedelta(hours=9))).isoformat(),files=result)
+          pathlib.Path('/tmp/inventory/report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(dict(files=len(result),unique_items=len({pathlib.Path(x['path']).stem for x in result}),errors=sum('error' in x for x in result),schemas=collections.Counter(tuple(x.get('columns') or []) for x in result).most_common()),ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unified-csv-inventory
+          path: /tmp/inventory/
