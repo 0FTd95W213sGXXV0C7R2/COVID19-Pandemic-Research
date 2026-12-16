@@ -1,0 +1,118 @@
+name: RH10 other schema second batch
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/rh10-other-schema-second.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reshape registered economic and social statistics
+        run: |
+          mkdir -p /tmp/rh10other2
+          python - <<'PY'
+          import csv,json,pathlib,hashlib,re,calendar,collections
+          from datetime import date,datetime,timezone,timedelta
+          from decimal import Decimal,InvalidOperation
+          root=pathlib.Path('/tmp/rh10other2')
+          scope=json.loads(pathlib.Path('management/V12_UNIFIED_CSV_SCOPE_RH10_20261216.json').read_text())
+          cols="item_id series_id indicator variable_class period_start period_end time_grain calendar_basis region_level region_code age_group sex population_group category_code value unit numerator denominator missing_reason definition_version source_id source_url source_locator quality_status analysis_permission notes recorded_jst".split()
+          stamp=datetime.now(timezone(timedelta(hours=9))).isoformat()
+          def dump(x): return json.dumps(x,ensure_ascii=False,sort_keys=True)
+          def h(s): return hashlib.sha256(s.encode()).hexdigest()
+          wide={
+              'C03-6':{k:('世帯' if 'households' in k else '人' if 'people' in k else '件') for k in ('applications_monthly_mean','starts_households_monthly_mean','starts_people_monthly_mean','ends_households_monthly_mean','ends_people_monthly_mean','applications_annual','starts_households_annual','starts_people_annual','ends_households_annual','ends_people_annual')},
+              'C05-9':{k:'Gini coefficient' for k in ('initial','after_cash_benefits_social_insurance','disposable','redistributed')},
+              'C06-1':{k:('人' if k=='unique_people' else '施設' if k=='reporting_centers' else '件') for k in ('consultation_events_total','consultation_events_in_person','consultation_events_phone','consultation_events_other','unique_people','reporting_centers')},
+              'C06-2':{k:'件' for k in ('child_guidance_centers_handled_abuse_cases','physical_abuse_cases','neglect_cases','sexual_abuse_cases','psychological_abuse_cases','school_report_channel_cases','police_report_channel_cases')}
+          }
+          single={'C02-15':'end_of_month_workers','C03-1':'value','C04-1':'count','C04-4':'count','C05-4':'value','C05-8':'value_raw'}
+          def interval(y,fiscal=False):
+              y=int(y)
+              return (str(date(y,4,1)),str(date(y+1,3,31))) if fiscal else (str(date(y,1,1)),str(date(y,12,31)))
+          def normalize(item,x,sha,i,field,unit):
+              cat={k:x[k] for k in ('industry_code','size_code','employment_type_code','concept','industry','indicator_code','survey_code','year_code','program','metric','precision','source_scope','unit') if k in x}
+              cat['measurement_field']=field
+              a=b=''; grain='other'; basis='other'; pop=x.get('unit','unknown') if item=='C05-9' else 'unknown'
+              if item in ('C03-6','C06-1','C06-2'):
+                  a,b=interval(x['fiscal_year'],True); grain='year'; basis='fiscal'
+              elif item in ('C04-1','C04-4','C05-4'):
+                  a,b=interval(x.get('income_year',x.get('year'))); grain='year'; basis='calendar'
+              elif item=='C02-15':
+                  if x['month']=='CY':
+                      a,b=interval(x['year']); grain='year'; basis='calendar'
+                  elif re.fullmatch(r'\d{1,2}',x['month']) and 1<=int(x['month'])<=12:
+                      y,m=int(x['year']),int(x['month']); a=str(date(y,m,1)); b=str(date(y,m,calendar.monthrange(y,m)[1])); grain='month'; basis='calendar'
+                  else: cat['unresolved_period']=x['year']+'/'+x['month']
+              elif item in ('C05-8','C05-9'):
+                  # Survey/reference year is not necessarily the income observation interval.
+                  cat['survey_year_label']=x.get('year_label',x.get('survey_year','')); grain='year'; basis='survey'
+              elif item=='C03-1':
+                  cat['meeting_date']=x['meeting_date']; grain='snapshot'
+              val=x[field]; missing=''
+              if not val: missing=x.get('missing_reason') or 'source_blank'
+              else:
+                  try:
+                      if not Decimal(val).is_finite(): raise InvalidOperation()
+                  except InvalidOperation:
+                      missing='source_token_unresolved'; val=''
+              source=x.get('source_url',x.get('source',x.get('original_source_pdf','')))
+              locator=x.get('source_path',x.get('source_location',x.get('source_cell',x.get('source_row',x.get('source_id','')))))
+              ind=x.get('indicator',x.get('indicator_name',x.get('concept',field)))
+              c=dump(cat); version='UNVERIFIED:'+h(dump([item,c,source,grain,basis,unit]))
+              sid=h(dump([item,ind,c,unit,version,pop]))
+              return dict(zip(cols,[item,sid,ind,x['variable_class'],a,b,grain,basis,'national','00000','unknown','unknown',pop,c,val,unit,'','',missing,version,sha,source,locator+'; input CSV record '+str(i)+'; field '+field,x.get('quality','UNVERIFIED'),'NOT_AUTHORIZED',dump(x),stamp]))
+          results=[]
+          for e in scope['entries']:
+              item=e['id']
+              if item not in wide and item not in single: continue
+              p=pathlib.Path(e['source']['path']); sha=hashlib.sha256(p.read_bytes()).hexdigest()
+              dst=root/(item+'.csv'); q=root/(item+'.quarantine.jsonl')
+              total=expected=good=0; seen=set(); errors=collections.Counter(); flags=collections.Counter()
+              with p.open(encoding='utf-8-sig',newline='') as f,dst.open('w',encoding='utf-8',newline='') as o,q.open('w',encoding='utf-8') as z:
+                  w=csv.DictWriter(o,fieldnames=cols); w.writeheader()
+                  for i,x in enumerate(csv.DictReader(f),1):
+                      total+=1
+                      fields=wide.get(item,{single.get(item,''):x.get('unit','unverified')})
+                      for field,unit in fields.items():
+                          expected+=1
+                          try:
+                              assert x['item_id']==item and None not in x
+                              assert x.get('geographic_granularity','national')=='national'
+                              y=normalize(item,x,sha,i,field,unit)
+                              key=(y['series_id'],y['period_start'],y['period_end'],y['category_code'])
+                              if key in seen: raise ValueError('duplicate key')
+                              seen.add(key); w.writerow(y); good+=1
+                              if y['missing_reason']: flags[y['missing_reason']]+=1
+                              if not y['period_start']: flags['unresolved_bounds']+=1
+                          except Exception as ex:
+                              reason=type(ex).__name__+': '+str(ex); errors[reason]+=1
+                              z.write(dump(dict(record=i,field=field,reason=reason,raw=x))+'\n')
+              with p.open(encoding='utf-8-sig',newline='') as f,dst.open(encoding='utf-8',newline='') as o,q.open(encoding='utf-8') as z:
+                  accepted=iter(csv.DictReader(o)); rejected=iter(map(json.loads,z)); nextq=next(rejected,None)
+                  for i,x in enumerate(csv.DictReader(f),1):
+                      fields=wide.get(item,{single.get(item,''):x.get('unit','unverified')})
+                      for field,unit in fields.items():
+                          if nextq and nextq['record']==i and nextq['field']==field:
+                              assert nextq['raw']==x; nextq=next(rejected,None)
+                          else:
+                              y=next(accepted); assert json.loads(y['notes'])==x
+                              assert json.loads(y['category_code'])['measurement_field']==field
+                              assert y['value']==x[field] or (not y['value'] and y['missing_reason'])
+                              assert y['unit']==unit and y['analysis_permission']=='NOT_AUTHORIZED'
+                  assert next(accepted,None) is None and nextq is None
+              assert expected==good+sum(errors.values())
+              results.append(dict(id=item,input_rows=total,expected_cells=expected,converted=good,quarantined=expected-good,reasons=dict(errors),flags=dict(flags),source_sha256=sha,output_sha256=hashlib.sha256(dst.read_bytes()).hexdigest(),status='PROVISIONAL_STRUCTURAL' if not errors else 'PARTIAL'))
+          report=dict(recorded_jst=stamp,results=results)
+          (root/'audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rh10-other-schema-second
+          path: /tmp/rh10other2/
