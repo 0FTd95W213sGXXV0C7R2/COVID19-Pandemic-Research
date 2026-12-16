@@ -1,0 +1,53 @@
+name: RH10 compressed independent audit
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/rh10-compressed-independent-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 199ce21cb9de24a4420ee541920a19f66d3dd3f0
+          persist-credentials: false
+      - name: Verify persisted gzip and CSV independently
+        run: |
+          python - <<'PY'
+          import csv, gzip, hashlib, io, json, pathlib, subprocess
+          from datetime import datetime, timezone, timedelta
+          base=json.loads(pathlib.Path('management/V12_RH10_COMPRESSED_INTEGRITY_20261216.json').read_text())
+          results=[]
+          for e in base['integrity']:
+              r={'id':e['id'],'path':e['path']}
+              try:
+                  p=pathlib.Path(e['path'])
+                  raw=p.read_bytes()
+                  data=gzip.decompress(raw)
+                  reader=csv.DictReader(io.StringIO(data.decode('utf-8-sig'),newline=''),strict=True)
+                  fields=reader.fieldnames
+                  n=bad=unauthorized=0
+                  for row in reader:
+                      n+=1
+                      bad+=int(None in row or any(v is None for v in row.values()))
+                      unauthorized+=int(row.get('analysis_permission')!='NOT_AUTHORIZED')
+                  r.update(bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),csv_sha256=hashlib.sha256(data).hexdigest(),blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest(),rows=n,fields=fields,malformed_rows=bad,permission_violations=unauthorized)
+                  r['checks']={'size':r['bytes']==e['manifest_bytes'],'gzip_sha256':r['sha256']==e['expected_sha256'],'csv_sha256':r['csv_sha256']==e['expected_csv_sha256'],'git_blob':r['blob']==e['blob'],'rows':n==e['expected_rows'],'structure':bad==0 and len(fields)==len(set(fields)),'permission':unauthorized==0}
+                  r['pass']=all(r['checks'].values())
+              except Exception as exc:
+                  r.update(pass_=False,error=repr(exc))
+              results.append(r)
+          report={'stage':48,'recorded_jst':datetime.now(timezone(timedelta(hours=9))).isoformat(),'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'results':results,'analysis_authorization_changed':False}
+          pathlib.Path('rh10-integrity-result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          assert len(results)==2 and all(r.get('pass') for r in results)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rh10-compressed-independent-audit
+          path: rh10-integrity-result.json
