@@ -1,0 +1,75 @@
+{
+  "id": "DOT-AUD-20261216-247",
+  "jst": "2026-12-16T23:03:21.070+09:00",
+  "head": "d97d68c621aa53e5469f9f47fbdd40763e37db1d",
+  "problem": "DOT-E00-1-CANONICAL-TRANSITION-01",
+  "status": "READY_FOR_VALIDATION_CANDIDATE_ONLY",
+  "target": {
+    "path": "data/analysis_unified/rh10/derived/E00-1_policy_population_week_panel_v3.csv",
+    "blob": "277b67a9bb3d70ce0f7ec930bf1b27e07a8d3404",
+    "sha256": "aa175d0ebb50db23dd5f94f0a65daa245a4e6d5220128f6b1ea4db157c2c52ad"
+  },
+  "sources": [
+    {
+      "path": "data/raw/mhlw/covid19/newly_confirmed_cases_daily.csv",
+      "blob": "0c5cc6b9c407230a5a2530bb784ddaaeda8e3de6",
+      "sha256": "6493df56c3b46ee15bae36e69de1c176562e8535efd95b0aa15452d61e6ad9d7",
+      "unique_prefecture_day_cells": 56823
+    },
+    {
+      "path": "data/analysis_ready/priority_population_denominator_20261216.csv",
+      "blob": "59fc6ec3f3ae639167f8e8b523b701aad54f80c1",
+      "scope": "2020–2022, reused 10/1 values"
+    },
+    {
+      "path": "data/processed/demography/prefecture_population_2021_2024.csv",
+      "blob": "b32a35557eb9c4427d89637957a0f2ffda35e2f5",
+      "scope": "2023 rounded thousand values only"
+    },
+    {
+      "path": "data/policy/verified/policy_daily_2020_2024.csv",
+      "blob": "5c26e3b4a469b41b56d4076fcb75ae9688e1828e",
+      "scope": "include/exclude boundary convention distinct from recorded designation dates"
+    }
+  ],
+  "audit": {
+    "method": "Exhaustive saved weekly panel, fixed archived source versions. Verify explicit English prefecture header crosswalk; calendar-day coverage; Monday-Sunday tally; independently reproduce denominator by observed-day-weighted annual proxies and rate; compare both policy bounds to saved daily alternate convention.",
+    "N": 8178,
+    "k": 8178,
+    "rate": 1,
+    "numeric_case_matches": 8178,
+    "case_mismatch": 0,
+    "denominator_and_rate_matches": 8178,
+    "denominator_and_rate_mismatch": 0,
+    "total_cases": 33738398,
+    "partial_rows": 94,
+    "existing_cross_year": 141,
+    "case_reporting_metadata_mismatch": 47,
+    "new_raw_original_coordinates_added_to_cumulative": 0
+  },
+  "transition": {
+    "dated": "2022-09-26",
+    "affected_regions": 47,
+    "old": "POST full-week mislabeled: transition day combined with the next six days",
+    "preserved_transition_cases": 43682,
+    "following_six_day_cases": 234644,
+    "fix": {
+      "path": "data/audits/dot_20261216_247/first_post_week_split_candidate.csv",
+      "rows": 94,
+      "sha256": "548716bdada2189c7ec4cd95124c55a0214bee41fdc644cf0f5bbbb81949a947"
+    },
+    "handling": "Use neither split fragment as a complete comparable post-regime week. First clean post week starts 2022-10-03. No doubling the transition count."
+  },
+  "policy": {
+    "existing_disagreement_replay": 47,
+    "same_as_prior_research_record": true,
+    "path": "management/V12_RH10_POLICY_ZERO_DISCREPANCIES_20261216.json",
+    "blob": "1a2cc350ad8985cf9a2b3a63d7f9ffed3ebe8ece",
+    "explanation": "All 47 differences are the 2020-04-07 or 2020-04-16 start in lower bound only. Existing candidate measures listed dates; verified daily exclude-boundaries counts only whole days with start time unverified. Preserve both definitions without overwrite. Zero designation is not no local measures."
+  },
+  "limitations": [
+    "Annual population proxies are not observed weekly denominators; 2023 remains thousand-rounded. No user analysis results or authorizations touched.",
+    "No new estimate; current panel retained unchanged and not treated as a homogeneous post-transition series for the affected week."
+  ],
+  "restart": "When candidate is consumed, exclude 2022-09-26–10-02 from complete post weeks or preserve both noninterchangeable partial fragments; select policy start-day convention by measure beforehand."
+}
