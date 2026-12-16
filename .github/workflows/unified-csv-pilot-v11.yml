@@ -1,0 +1,49 @@
+name: Unified CSV pilot v1.1
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/unified-csv-pilot-v11.yml', 'scripts/normalize_research_csv_v1_1.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Convert and compare
+        run: |
+          mkdir -p /tmp/unified
+          for id in E00-1 E00-7 E00-8 H02-11; do
+            python scripts/normalize_research_csv_v1_1.py "data/analysis_items/$id.csv" "/tmp/unified/$id.csv"
+          done
+          python - <<'PY'
+          import csv, pathlib, hashlib, json
+          from datetime import datetime, timezone, timedelta
+          root=pathlib.Path('/tmp/unified')
+          reports=[]
+          for item,n in [('E00-1',1209),('E00-7',1097),('E00-8',2190),('H02-11',144)]:
+              p=root/(item+'.csv')
+              src=pathlib.Path('data/analysis_items')/p.name
+              old=pathlib.Path('data/analysis_unified/pilot')/p.name
+              def read(p):
+                  with p.open(encoding='utf-8-sig',newline='') as f:
+                      return list(csv.DictReader(f))
+              a,b=read(p),read(old)
+              assert len(a)==len(b)==n
+              assert not p.with_suffix('.quarantine.jsonl').read_text()
+              fields=['item_id','indicator','variable_class','period_start','period_end','time_grain','calendar_basis','region_level','region_code','age_group','sex','population_group','category_code','value','unit','numerator','denominator','missing_reason','source_url','quality_status','analysis_permission']
+              assert all(all(x[k]==y[k] for k in fields) for x,y in zip(a,b)),item
+              h=hashlib.sha256(src.read_bytes()).hexdigest()
+              assert all(x['source_id']==h for x in a)
+              reports.append(dict(item=item,rows=n,source_sha256=h,output_sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
+          (root/'audit.json').write_text(json.dumps(dict(recorded_jst=datetime.now(timezone(timedelta(hours=9))).isoformat(),reports=reports),indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unified-pilot-v11
+          path: /tmp/unified/
