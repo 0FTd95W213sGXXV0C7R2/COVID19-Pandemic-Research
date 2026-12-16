@@ -1,0 +1,115 @@
+{
+  "recorded_jst": "2026-12-16T14:36:14.168+09:00",
+  "status": "USER_DIRECTED_POLICY_SCHEMA_V1_DRAFT_IMPLEMENTATION",
+  "methodology": {
+    "path": "management/METHODOLOGY_V1_2_FINAL_20261215.md",
+    "sha": "fdbc7ec6d8490a3b37d8f3a2e8ed77d47e9b9538"
+  },
+  "scope": "109 existing item files and additional data; 114 candidate pairs not approved as final",
+  "schema": {
+    "version": "1.0",
+    "columns": [
+      "item_id",
+      "series_id",
+      "indicator",
+      "variable_class",
+      "period_start",
+      "period_end",
+      "time_grain",
+      "calendar_basis",
+      "region_level",
+      "region_code",
+      "age_group",
+      "sex",
+      "population_group",
+      "category_code",
+      "value",
+      "unit",
+      "numerator",
+      "denominator",
+      "missing_reason",
+      "definition_version",
+      "source_id",
+      "source_url",
+      "source_locator",
+      "quality_status",
+      "analysis_permission",
+      "notes",
+      "recorded_jst"
+    ],
+    "encoding": "UTF-8",
+    "format": "RFC4180 CSV",
+    "date": "ISO 8601 inclusive dates",
+    "calendar_basis": [
+      "calendar",
+      "fiscal",
+      "survey",
+      "cohort",
+      "other"
+    ],
+    "grain": [
+      "day",
+      "week",
+      "month",
+      "quarter",
+      "year",
+      "snapshot",
+      "interval",
+      "other"
+    ],
+    "key": [
+      "series_id",
+      "period_start",
+      "period_end",
+      "region_code",
+      "age_group",
+      "sex",
+      "population_group",
+      "category_code",
+      "definition_version"
+    ],
+    "numeric": [
+      "value",
+      "numerator",
+      "denominator"
+    ],
+    "null": "empty; missing_reason required for missing value; unknown dimensions distinct from all; no invented denominators",
+    "series_id": "stable identifier of comparable indicator, unit, population and source methodology; registry maps original dimensions",
+    "region": "JIS codes as strings preserving leading zeros; national 00000; other geographies explicit registry",
+    "provenance": "source registry includes original file hash, row locator, transformation version; retain original files; no QA upgrade",
+    "documents": "separate evidence table, no arbitrary numeric encoding"
+  },
+  "acquisition": {
+    "rule": "Acquire only to address an identified failure or inadequate precision for an applicable prespecified method, not because observed p-value or correlation is undesirable.",
+    "statuses": [
+      "READY",
+      "DESCRIPTIVE_ONLY",
+      "ACQUIRE",
+      "NOT_APPLICABLE",
+      "DESIGN_REVIEW"
+    ],
+    "methods": {
+      "M01": "coverage, definition, denominator, missingness",
+      "M02": "comparable baseline 2017–19 same month where appropriate",
+      "M03": "paired variation, effective n and precision",
+      "M04": "paired variation, ties, effective n and precision",
+      "M05": "prespecified lag, contiguous comparable observations, autocorrelation",
+      "M06": "prespecified confounders, effective n, residual degrees of freedom",
+      "M07": "rank, residual degrees of freedom, precision, dependence",
+      "M08": "valid comparison group, pre/post, parallel trend assessment, no impossible design",
+      "M09": "within-region variation, sufficient clusters/time, no collinearity with time effects"
+    },
+    "thresholds": "No universal n threshold; specify target precision or power based on meaningful effect before outcome review, account for dependence and missingness. Mathematical minimum is not sufficient.",
+    "priority": "Applicable primary method failure first; shared missing series next; auxiliary methods only if justified."
+  },
+  "workflow": [
+    "inventory original schemas",
+    "implement reusable adapters and canonical validator",
+    "verify source-to-target values and dimensions, row counts and missingness",
+    "generate method eligibility matrix per pair and method",
+    "acquire only justified missing series",
+    "rerun validation and eligibility",
+    "execute common analysis engine after gates"
+  ],
+  "implementation": "Specification only; migration, validator, acquisition and analysis not yet executed"
+}
