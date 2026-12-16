@@ -1,0 +1,95 @@
+{
+  "id": "DOT-AUD-20261216-242",
+  "jst": "2026-12-16T20:30:47.371+09:00",
+  "head": "5f0ce6d29d7c4c319971b092104937efbd63941d",
+  "problem": "DOT-H06-DIAGNOSIS-YEAR-01",
+  "status": "READY_FOR_VALIDATION_CANDIDATE_ONLY",
+  "priority": "P1",
+  "official_annual": {
+    "url": "https://id-info.jihs.go.jp/surveillance/idwr/idwr/2024/year-data/teiten/index.html",
+    "published": "2026-03-02",
+    "locators": [
+      "定点数 20–22年",
+      "インフルエンザの報告数・定点当たり",
+      "小児科定点・RSウイルス感染症の報告数・定点当たり"
+    ],
+    "raw_web_hash": "not available in this public viewing check"
+  },
+  "sources": [
+    {
+      "path": "data/analysis_unified/rh10/collection_v1/H06-1.csv",
+      "blob": "6eefc970af5edaa529ffb84d45dc8c86c9179e3e"
+    },
+    {
+      "path": "data/analysis_unified/rh10/collection_v1/H06-2.csv",
+      "blob": "1361a58a870bd7c021abe517e415fabec18220a6"
+    }
+  ],
+  "older_pair": {
+    "path": "data/analysis_confirmed/respiratory_annual_descriptive.csv",
+    "blob": "0eb8ca1ee123bdfa630bbecb60c3c7e66656c090",
+    "affected_rows": 18,
+    "affected_ids": [
+      "7",
+      "8",
+      "211",
+      "212",
+      "279",
+      "280"
+    ]
+  },
+  "rh10": {
+    "path": "management/V12_RH10_RESPIRATORY_ANNUAL_REUSE_20261216.json",
+    "blob": "12dbb53ba374a9d79653782a0ce72a8a97369437",
+    "affected_rows": 6,
+    "ids": [
+      15,
+      16
+    ]
+  },
+  "audit": {
+    "method": "Purposeful complete comparison for the two series and three RH10 years, 3 measures each; no random draw",
+    "N": 18,
+    "k": 18,
+    "rate": 1,
+    "numeric_matches": 18,
+    "numeric_mismatches": 0,
+    "period_metadata_mismatches": 18,
+    "undetermined": 0,
+    "distinct_official_windows": 3,
+    "new_official_value_cells_added_to_cumulative": 0
+  },
+  "bounds": [
+    {
+      "year": "2020",
+      "start": "2019-12-30",
+      "end": "2021-01-03",
+      "weeks": 53,
+      "days": 371,
+      "source": "https://id-info.jihs.go.jp/surveillance/idwr/idwr/2020/index.html"
+    },
+    {
+      "year": "2021",
+      "start": "2021-01-04",
+      "end": "2022-01-02",
+      "weeks": 52,
+      "days": 364,
+      "source": "https://id-info.jihs.go.jp/surveillance/idwr/idwr/2021/index.html"
+    },
+    {
+      "year": "2022",
+      "start": "2022-01-03",
+      "end": "2023-01-01",
+      "weeks": 52,
+      "days": 364,
+      "source": "https://id-info.jihs.go.jp/surveillance/idwr/idwr/2022/index.html"
+    }
+  ],
+  "fix": "data/audits/dot_20261216_242/H06-1_H06-2.diagnosis-year-candidate.csv",
+  "limitations": [
+    "No policy mean or research inference computed; strictly align predictor coverage to the diagnosis-week window before any re-use.",
+    "2020 and 2022 require outside days of the 2020–2022 calendar-only candidate input; use null, not zero, if not covered.",
+    "Official reported indicators per sentinel are not known population incidence. The annual rows are not reconstructed from the complete-week subset. Do not apply the six outcome values in the older files as exact calendar comparisons.",
+    "2017–2019, 2023–2024 and unrelated indicators not audited in this run. No changes to S/C/I/A or HOLD."
+  ]
+}
