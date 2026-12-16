@@ -1,0 +1,95 @@
+name: RH10 pair feasibility screen
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/rh10-pair-feasibility.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Screen exact observed keys without interpolation
+        run: |
+          mkdir -p /tmp/rh10screen
+          python - <<'PY'
+          import csv,json,pathlib,gzip,hashlib,collections
+          from decimal import Decimal,InvalidOperation
+          from datetime import datetime,timezone,timedelta,date
+          root=pathlib.Path('data/analysis_unified/rh10/collection_v1')
+          manifest=json.loads((root/'manifest.json').read_text())
+          scope=json.loads(pathlib.Path('management/V12_RESEARCH_HYPOTHESES_10_PAIR_SCOPE_114_DRAFT_20261216.json').read_text())
+          files={x['id']:x for x in manifest['items']}
+          files['DERIVED-BED-OCCUPANCY']={'path':'data/analysis_unified/rh10/derived/DERIVED-BED-OCCUPANCY.csv'}
+          assert len(files)==70 and len(scope['rows'])==114
+          data={}; profiles={}
+          for item,x in files.items():
+              p=pathlib.Path(x['path'])
+              raw=gzip.open(p,'rb').read() if p.suffix=='.gz' else p.read_bytes()
+              digest=hashlib.sha256(raw).hexdigest()
+              if 'csv_sha256' in x: assert digest==x['csv_sha256']
+              groups=collections.defaultdict(dict); duplicate=collections.defaultdict(set); stats=collections.Counter()
+              import io
+              for row in csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))):
+                  stats['rows']+=1
+                  if row.get('analysis_permission')!='NOT_AUTHORIZED': stats['unexpected_permission']+=1
+                  try:
+                      value=Decimal(row['value'])
+                      if not value.is_finite(): raise InvalidOperation()
+                  except (InvalidOperation,KeyError): stats['no_numeric_value']+=1; continue
+                  try:
+                      a=date.fromisoformat(row['period_start']); b=date.fromisoformat(row['period_end'])
+                      if a>b: raise ValueError()
+                  except (ValueError,KeyError): stats['unknown_period']+=1; continue
+                  if row['region_level'] not in ('national','prefecture'): stats['native_region']+=1; continue
+                  if row['calendar_basis'] not in ('calendar','fiscal'): stats['other_calendar']+=1; continue
+                  if row['time_grain'] not in ('day','week','month','quarter','year','snapshot'): stats['interval_or_other']+=1; continue
+                  region=row['region_code']
+                  if not region: stats['unknown_region_code']+=1; continue
+                  g=tuple(row.get(k,'') for k in ('series_id','time_grain','calendar_basis','region_level','unit','age_group','sex','population_group','category_code','definition_version'))
+                  key=(a,b,region)
+                  if key in groups[g]: duplicate[g].add(key)
+                  else: groups[g][key]=value
+              for g,keys in duplicate.items():
+                  for k in keys: groups[g].pop(k,None)
+                  stats['duplicate_keys_excluded']+=len(keys)
+              data[item]=groups
+              profiles[item]=dict(stats,series=len(groups),csv_sha256=digest,usable_key_rows=sum(map(len,groups.values())))
+          results=[]
+          for p in scope['rows']:
+              x,y=p['x'],p['y']; best=None; candidates=0
+              if x not in data or y not in data: status='MISSING_INPUT'
+              else:
+                  # Bucket by native grain, calendar and geographic level; no cross-grain aggregation.
+                  buckets=collections.defaultdict(list)
+                  for gy,vy in data[y].items(): buckets[gy[1:4]].append((gy,vy))
+                  for gx,vx in data[x].items():
+                      for gy,vy in buckets[gx[1:4]]:
+                          shared=vx.keys()&vy.keys()
+                          if not shared: continue
+                          candidates+=1
+                          n=len(shared)
+                          if best is None or n>best['n']:
+                              best=dict(n=n,grain=gx[1],calendar=gx[2],region_level=gx[3],x_series=list(gx),y_series=list(gy),regions=len({k[2] for k in shared}),periods=len({k[:2] for k in shared}),start=str(min(k[0] for k in shared)),end=str(max(k[1] for k in shared)),x_distinct=len({vx[k] for k in shared}),y_distinct=len({vy[k] for k in shared}))
+                  status='EXACT_KEYS_FOUND_SEMANTICS_PENDING' if best else 'NO_NATIVE_EXACT_KEYS'
+              # Screening only: maximum overlap is not an approved series selection or a statistical result.
+              methods={}
+              for i in range(1,10):
+                  mid=f'M{i:02}'
+                  if not best: reason=status
+                  elif i in (3,4,5,6,7) and (best['x_distinct']<2 or best['y_distinct']<2): reason='CONSTANT_SERIES_IN_MAX_OVERLAP'
+                  elif i==9 and best['regions']<2: reason='NO_MULTI_REGION_PANEL_IN_MAX_OVERLAP'
+                  else: reason='SEMANTICS_AND_METHOD_CONDITIONS_PENDING'
+                  methods[mid]=reason
+              results.append(dict(proposal_no=p['proposal_no'],hypothesis=p['primary_hypothesis'],x=x,y=y,status=status,matching_series_pairs=candidates,max_overlap=best,methods=methods))
+          assert len(results)==114 and sum(len(x['methods']) for x in results)==1026
+          report=dict(recorded_jst=datetime.now(timezone(timedelta(hours=9))).isoformat(),status='PRELIMINARY_EXACT_KEY_SCREEN_ONLY',profiles=profiles,pairs=results,summary=dict(collection_items=len(files),pairs=len(results),method_entries=1026,pair_statuses=dict(collections.Counter(x['status'] for x in results)),method_statuses=dict(collections.Counter(v for x in results for v in x['methods'].values()))),limitations=['No selection based on significance; maximum overlap is an upper bound for an unreviewed series pair, not an approved input.','No aggregation, imputation or policy interval expansion.','No analytical authorization or inference; baseline, lags, confounders, parallel trends, fixed effects and precision need separate checks.'])
+          pathlib.Path('/tmp/rh10screen/report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(dict(recorded_jst=report['recorded_jst'],summary=report['summary']),ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rh10-pair-feasibility
+          path: /tmp/rh10screen/
