@@ -1,0 +1,71 @@
+name: Join recovered national monthly candidates
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/research-join-after-recovery.yml']
+permissions:
+  contents: write
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import csv,json,math,pathlib,collections,datetime
+          def read(p):
+              with open(p,encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
+          queue=read('management/RESEARCH_JOIN_PENDING_612_20261216.csv')
+          # Only exact national monthly series; do not aggregate finer or mixed strata.
+          ids={r['x'] for r in queue}|{r['y'] for r in queue}
+          series={}; rejected={}
+          for id in sorted(ids):
+              paths=list(pathlib.Path('data/analysis_items').rglob(id+'.csv'))
+              if len(paths)!=1:
+                  rejected[id]='path_count:'+str(len(paths));continue
+              p=paths[0]
+              try:
+                  a=read(p)
+                  if not a or not {'period_start','temporal_granularity','geographic_granularity','value','attributes','analysis_permission'}.issubset(a[0]):continue
+                  groups=collections.defaultdict(list)
+                  for r in a:
+                      if r['temporal_granularity'] not in ('month','monthly','月次') or r['geographic_granularity'] not in ('national','全国'):continue
+                      if r['analysis_permission'].upper() not in ('EXPLORATORY','APPROVED','ALLOWED','PASS'):continue
+                      try:
+                          v=float(r['value'])
+                          if not math.isfinite(v):continue
+                      except (ValueError,TypeError):continue
+                      m=r['period_start'][:7]
+                      if id=='E00-1' and not '2020-02'<=m<='2022-08':continue
+                      groups[(r['attributes'],r.get('indicator',''),r.get('unit',''))].append((m,v))
+                  valid=[]
+                  for k,g in groups.items():
+                      if len(g)>=12 and len(dict(g))==len(g):valid.append((k,dict(g)))
+                  if len(valid)==1:series[id]=(str(p),*valid[0])
+                  else:rejected[id]=len(valid)
+              except Exception as e:rejected[id]=str(e)
+          stamp=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat()
+          out=[]; counts={}
+          for r in queue:
+              if r['mapping_status']!='NOT_YET_MAPPED' or r['candidate_id'] in {'43','247','424','474','524','74','142'}:continue
+              if r['x'] not in series or r['y'] not in series:continue
+              xp,xk,x=series[r['x']];yp,yk,y=series[r['y']]
+              months=sorted(set(x)&set(y)&{f'{yr}-{m:02}' for yr in range(2020,2023) for m in range(1,13)})
+              if len(months)<12:continue
+              counts[r['candidate_id']]=len(months)
+              for m in months:out.append([r['candidate_id'],r['x'],r['y'],m,x[m],y[m],xp,yp,str(xk),str(yk),'HOLD',stamp])
+          with open('data/analysis_confirmed/observed_month_recovered_join_20261216.csv','w',newline='') as f:
+              w=csv.writer(f);w.writerow(['candidate_id','x_id','y_id','month','x_value','y_value','x_source','y_source','x_stratum','y_stratum','quality','recorded_jst']);w.writerows(out)
+          pathlib.Path('management/OBSERVED_MONTH_RECOVERED_JOIN_20261216.json').write_text(json.dumps(dict(recorded_jst=stamp,series=list(series),rejected=rejected,counts=counts,rows=len(out)),ensure_ascii=False,indent=2))
+          PY
+      - run: |
+          git config user.name research-actions
+          git config user.email research-actions@users.noreply.github.com
+          git add data/analysis_confirmed/observed_month_recovered_join_20261216.csv management/OBSERVED_MONTH_RECOVERED_JOIN_20261216.json
+          git commit -m "Join eligible unambiguous monthly observed series"
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull --rebase origin research/acquisition-qa-r142 || exit 1
+            if git push; then exit 0; fi
+            sleep $((i*3))
+          done
+          exit 1
