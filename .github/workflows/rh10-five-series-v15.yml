@@ -1,0 +1,48 @@
+name: RH10 five series v1.5
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/rh10-five-series-v15.yml', 'scripts/normalize_research_csv_rh10_v1_5.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Convert and verify
+        run: |
+          mkdir -p /tmp/rh10v15
+          python - <<'PY'
+          import csv,json,pathlib,hashlib,subprocess,sys
+          from datetime import datetime,timezone,timedelta
+          root=pathlib.Path('/tmp/rh10v15')
+          reports=[]
+          for item,expected in {'E00-12':43,'E00-13':694,'H01-1':96,'H01-3':38,'A02-2':104}.items():
+              src=pathlib.Path('data/analysis_items')/(item+'.csv')
+              dst=root/src.name
+              subprocess.run([sys.executable,'scripts/normalize_research_csv_rh10_v1_5.py',str(src),str(dst)],check=True)
+              def read(p):
+                  with p.open(encoding='utf-8-sig',newline='') as f: return list(csv.DictReader(f))
+              a,b=read(src),read(dst)
+              q=[json.loads(x) for x in dst.with_suffix('.quarantine.jsonl').read_text().splitlines()]
+              assert len(a)==expected==len(b)+len(q)
+              rejected={x['record'] for x in q}
+              sha=hashlib.sha256(src.read_bytes()).hexdigest()
+              for x,y in zip([x for i,x in enumerate(a,1) if i not in rejected],b):
+                  for k,v in [('実測値','value'),('単位','unit'),('分母','denominator'),('品質判定','quality_status'),('出典','source_url')]:
+                      assert x[k].strip()==y[v],(item,k)
+                  assert x['属性']==y['category_code'] or '; original attributes: '+x['属性'] in y['notes']
+                  assert y['source_id']==sha and y['analysis_permission']=='NOT_AUTHORIZED'
+              reports.append(dict(item=item,total=len(a),converted=len(b),quarantined=len(q),unknown_bounds=sum(not x['period_start'] or not x['period_end'] for x in b),source_sha256=sha,output_sha256=hashlib.sha256(dst.read_bytes()).hexdigest(),reasons=dict(__import__('collections').Counter(x['reason'] for x in q))))
+          report=dict(recorded_jst=datetime.now(timezone(timedelta(hours=9))).isoformat(),reports=reports)
+          (root/'audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False))
+          assert all(x['quarantined']==0 for x in reports)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rh10-five-series-v15
+          path: /tmp/rh10v15/
