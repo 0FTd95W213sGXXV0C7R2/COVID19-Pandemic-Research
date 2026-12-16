@@ -84,7 +84,7 @@ def run():
     if data.industry.nunique()!=10:
         raise ValueError("Missing industry category")
     exposures=data.groupby(["candidate_id","month"]).x_value.agg(["nunique","first"])
-    if exposures.nunique.ne(1).any():
+    if exposures["nunique"].ne(1).any():
         raise ValueError("National x is not identical across industries by month")
     totals=[]
     for cid,(xid,yid,nmonths) in IDS.items():
