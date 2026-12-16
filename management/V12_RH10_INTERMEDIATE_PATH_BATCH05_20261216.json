@@ -1,0 +1,146 @@
+{
+  "recorded_jst": "2026-12-16T13:57:11.039+09:00",
+  "status": "DRAFT_NOT_APPROVED",
+  "sources": [
+    {
+      "path": "data/analysis_items/E00-1.csv",
+      "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+    },
+    {
+      "path": "data/analysis_items/E00-7.csv",
+      "sha": "7f32b7e0d07c367229aeb112ad0dbbf541910f1e"
+    },
+    {
+      "path": "data/analysis_items/E00-8.csv",
+      "sha": "28175a0df8abab701babb9efd495ffcb38fbd782"
+    },
+    {
+      "path": "data/analysis_items/E00-13.csv",
+      "sha": "e88ac7e8f711b3593ff00a56844d9601e809f13e"
+    },
+    {
+      "path": "data/analysis_items/E00-12.csv",
+      "sha": "7d8940332d20bc623dcb8cea36d7304639713b5b"
+    },
+    {
+      "path": "data/analysis_items/C02-2.csv",
+      "sha": "a0069da276795311d21e5828f9c4a0e2eafe7ac2"
+    },
+    {
+      "path": "data/analysis_items/H02-11.csv",
+      "sha": "76d6ac1d1cbdec84b3de9daf3ee7442fbd3f3280"
+    },
+    {
+      "path": "data/analysis_items/C05-4.csv",
+      "sha": "11ca788b8f787f8f3b7fdb1e7914a8f1d3d05c6d"
+    }
+  ],
+  "join": {
+    "path": "data/analysis_ready/RH10_INTERMEDIATE_PATH_JOIN_BATCH05_20261216.csv",
+    "commit": "bde37b8d0ba7920d951652bd461d1f1a49e42edf",
+    "sha": "d55a0cc1575f15106d7c44585d4a2fa3a28e991f",
+    "verified": true,
+    "rows": 1753
+  },
+  "death_increment_check": {
+    "comparisons": 1094,
+    "mismatches": 0
+  },
+  "reports": [
+    {
+      "no": 98,
+      "x": "E00-1",
+      "y": "E00-7",
+      "common": 870,
+      "numeric": 870,
+      "missing": 0,
+      "duplicate_keys": 0,
+      "start": "2020-05-09",
+      "end": "2022-09-25",
+      "negative_y": 0,
+      "x_metric": "reported_cases",
+      "y_metric": "reported_severe_stock",
+      "status": "NEW_JOIN_STRUCTURE_CHECK",
+      "note": "National reports, no individual progression or causal inference; cutoff excludes reporting transition."
+    },
+    {
+      "no": 99,
+      "x": "E00-1",
+      "y": "E00-8",
+      "common": 870,
+      "numeric": 869,
+      "missing": 1,
+      "duplicate_keys": 0,
+      "start": "2020-05-10",
+      "end": "2022-09-25",
+      "negative_y": 0,
+      "x_metric": "reported_cases",
+      "y_metric": "death_report_net_increment",
+      "status": "NEW_JOIN_STRUCTURE_CHECK",
+      "note": "National reports, no individual progression or causal inference; cutoff excludes reporting transition."
+    },
+    {
+      "no": 103,
+      "x": "C02-2",
+      "y": "C05-4",
+      "common": 7,
+      "numeric": 6,
+      "missing": 1,
+      "duplicate_keys": 0,
+      "start": "2017",
+      "end": "2023",
+      "negative_y": 0,
+      "x_metric": "unemployment_pct",
+      "y_metric": "nominal_household_income_10000yen",
+      "status": "NEW_JOIN_STRUCTURE_CHECK",
+      "note": "Nominal household income, annual n small; not causal."
+    },
+    {
+      "no": 104,
+      "x": "C02-2",
+      "y": "H02-11",
+      "common": 8,
+      "numeric": 8,
+      "missing": 0,
+      "duplicate_keys": 0,
+      "start": "2017",
+      "end": "2024",
+      "negative_y": 0,
+      "x_metric": "unemployment_pct",
+      "y_metric": "suicide_death_count_not_rate",
+      "status": "PROXY_COUNT_ONLY",
+      "note": "Original target is suicide rate; count is descriptive proxy, not final target."
+    }
+  ],
+  "holds": [
+    {
+      "no": 17,
+      "x": "E00-13",
+      "y": "E00-7",
+      "status": "DATA_HOLD",
+      "reason": "Vaccination 694 rows all 2024-03-31 or 2024-09-24 snapshots; severe series ends 2023-05-08."
+    },
+    {
+      "no": 18,
+      "x": "E00-13",
+      "y": "E00-8",
+      "status": "DATA_HOLD",
+      "reason": "Vaccination snapshot dates after death reporting series ends."
+    },
+    {
+      "no": 80,
+      "x": "E00-13",
+      "y": "A04-1",
+      "status": "DATA_HOLD",
+      "reason": "No historical vaccination trajectory in inspected file; inpatient coverage not independently checked."
+    },
+    {
+      "no": 76,
+      "x": "E00-12",
+      "y": "E00-7",
+      "status": "DATA_HOLD",
+      "reason": "Variant file 43 rows from 2024, severe series ends 2023-05-08; no common dates."
+    }
+  ],
+  "notes": "No new hypothesis tests. 4 new joins including 1 descriptive count proxy; 4 compatibility holds. Formal scope unchanged. Prior structural checks 48, compatibility 18; now 51 full-target structure checks, 1 proxy, 22 compatibility holds, total reviewed 74, remaining 40. Counts of prior reviews use previously saved batches."
+}
