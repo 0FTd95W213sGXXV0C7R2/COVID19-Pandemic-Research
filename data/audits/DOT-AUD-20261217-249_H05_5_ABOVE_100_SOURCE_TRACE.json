@@ -1,0 +1,124 @@
+{
+  "id": "DOT-AUD-20261217-249",
+  "jst": "2026-12-17T00:02:49.524+09:00",
+  "head": "5a46a9e3e6c4a7b095d6ff923ef02604eece3389",
+  "problem": "DOT-H05-5-RH10-PARTIAL-MUNICIPALITY-01",
+  "status": "SOURCE_TRACE_CONFIRMED_LOCAL_CAUSE_UNDETERMINED",
+  "prior": "data/audits/DOT-AUD-20261216-245_RH10_CHILD_CHECKUP_COVERAGE.json",
+  "source": {
+    "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040038015&fileKind=1",
+    "path": "data/raw/research/issue20-denominators/H05-municipal-2021.csv",
+    "blob": "e449e88a6e7bbe3652f095b306d453b1eb221991",
+    "sha256": "f1345b738f7d8edf73132e182b5e9a66bd388f451438d34610bcd0ca25bb1211",
+    "scope": "FY2021 municipal Table 6; general examination actual attendees divided by target persons"
+  },
+  "scope": {
+    "method": "Purposeful total enumeration of two already identified anomalous strata from pair 32; compare municipal sums with independent aggregate cells in the same preserved official CSV.",
+    "N": 2,
+    "k": 2,
+    "rate": 1,
+    "matched": 2,
+    "numeric_mismatch": 0,
+    "numeric_undetermined": 0,
+    "municipal_rows_read": 100,
+    "municipal_cells_read": 200,
+    "municipal_rows_with_excess": 4,
+    "municipal_pairs_unknown": 0,
+    "local_reporting_cause_undetermined": 2,
+    "no_double_count_of_prior_631": true
+  },
+  "traces": [
+    {
+      "prefecture": 47,
+      "col1": 13,
+      "col2": 14,
+      "aggregate": [
+        1751,
+        "沖縄県",
+        "666",
+        "737"
+      ],
+      "both_counts": {
+        "d": 666,
+        "n": 737,
+        "pairs": 41
+      },
+      "positive_delta_rows": [
+        [
+          1779,
+          "47350",
+          "南風原町",
+          "56",
+          "121",
+          65
+        ],
+        [
+          1758,
+          "47211",
+          "沖縄市",
+          "242",
+          "271",
+          29
+        ],
+        [
+          1772,
+          "47324",
+          "読谷村",
+          "10",
+          "35",
+          25
+        ]
+      ],
+      "unknown": [],
+      "net_delta": 71,
+      "age_group": "6_8_months",
+      "ratio_percent": 110.7
+    },
+    {
+      "prefecture": 7,
+      "col1": 25,
+      "col2": 26,
+      "aggregate": [
+        362,
+        "福島県",
+        "88",
+        "89"
+      ],
+      "both_counts": {
+        "d": 88,
+        "n": 89,
+        "pairs": 59
+      },
+      "positive_delta_rows": [
+        [
+          392,
+          "07423",
+          "柳津町",
+          "26",
+          "27",
+          1
+        ]
+      ],
+      "unknown": [],
+      "net_delta": 1,
+      "age_group": "4_6_years",
+      "ratio_percent": 101.1
+    }
+  ],
+  "official_guidance": [
+    {
+      "url": "https://www.mhlw.go.jp/content/11920000/000717123.pdf#page=9",
+      "document": "MHLW COVID-era child health Q&A, Q6",
+      "source_pdf_sha256": "7cfdd819887e8889c0a1e1723eac388c3b0a9c5dbc8109be945a0819040a27fa",
+      "source_pdf_bytes": 486726,
+      "meaning": "Delayed checkups may still count after target age; enter deferred targets and actual attendances in the year of implementation. This does not prove that either local excess was caused by delayed checkups."
+    },
+    {
+      "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11900000-Koyoukintoujidoukateikyoku/tebiki.pdf#page=112",
+      "document": "MHLW infant health checkup guide",
+      "meaning": "Municipal treatment of population changes such as moves can differ. Not confirmed as the cause for any of the four observed municipal data rows."
+    }
+  ],
+  "guard": "Values are published-count ratios, not a closed-cohort probability. Do not cap, drop silently, or subtract from 100% to infer the missed-checkup share. Exact municipality reason remains unknown until publisher documentation identifies the population accounting for the affected fields; no external contact made.",
+  "next": "Retain these two flags separately from the 33 known-municipality-only rows; research-side review only if interpreting as closed cohort or calculating missed fractions."
+}
