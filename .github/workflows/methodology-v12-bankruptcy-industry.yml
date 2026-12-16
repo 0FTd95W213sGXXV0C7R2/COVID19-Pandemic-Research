@@ -1,0 +1,66 @@
+name: Source-verified industry bankruptcy exploratory analysis
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - scripts/methodology_v12_bankruptcy_industry.py
+      - data/analysis_confirmed/national_month_industry_bankruptcy_join_20261216.csv
+      - data/analysis_confirmed/national_month_industry_bankruptcy_join_20261216_qa.json
+      - data/curated/research_candidates/CODEX_C04_TSR_CALENDAR_BRIDGE_HOLD_20261211.csv
+      - .github/workflows/methodology-v12-bankruptcy-industry.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: methodology-v12-bankruptcy-industry-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            scripts/methodology_v12_bankruptcy_industry.py
+            data/analysis_confirmed/national_month_industry_bankruptcy_join_20261216.csv
+            data/analysis_confirmed/national_month_industry_bankruptcy_join_20261216_qa.json
+            data/curated/research_candidates/CODEX_C04_TSR_CALENDAR_BRIDGE_HOLD_20261211.csv
+            data/analysis_results/methodology_v12_bankruptcy_industry
+            .github/workflows/methodology-v12-bankruptcy-industry.yml
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'numpy>=1.26' 'pandas>=2.2' 'statsmodels>=0.14'
+      - run: python scripts/methodology_v12_bankruptcy_industry.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bankruptcy-industry-source-audit-and-exploratory-results
+          path: data/analysis_results/methodology_v12_bankruptcy_industry/
+      - name: Persist isolated version-verified results
+        run: |
+          set -euo pipefail
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          tmp=$(mktemp -d)
+          tar -cf "$tmp/results.tar" data/analysis_results/methodology_v12_bankruptcy_industry
+          sha256sum data/analysis_confirmed/national_month_industry_bankruptcy_join_20261216.csv data/analysis_confirmed/national_month_industry_bankruptcy_join_20261216_qa.json data/curated/research_candidates/CODEX_C04_TSR_CALENDAR_BRIDGE_HOLD_20261211.csv > "$tmp/input.sha256"
+          for attempt in 1 2 3 4 5; do
+            git fetch --no-tags origin research/acquisition-qa-r142
+            git reset --hard FETCH_HEAD
+            sha256sum -c "$tmp/input.sha256"
+            tar -xf "$tmp/results.tar"
+            git add data/analysis_results/methodology_v12_bankruptcy_industry/
+            if git diff --cached --quiet; then
+              echo "Results current"
+              exit 0
+            fi
+            git commit -m "Save industry bankruptcy exploratory results [skip ci]"
+            if git push origin HEAD:research/acquisition-qa-r142; then
+              echo "Bankruptcy analysis saved"
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
