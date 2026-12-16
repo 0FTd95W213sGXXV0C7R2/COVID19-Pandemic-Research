@@ -1,0 +1,55 @@
+name: C02-15 stayhome sensitivity
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/c02-15-stayhome-sensitivity.yml']
+permissions:
+  contents: write
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas numpy scipy statsmodels
+      - run: |
+          python - <<'PY'
+          import pandas as pd, numpy as np, statsmodels.api as sm, datetime
+          from scipy.stats import pearsonr,spearmanr
+          from statsmodels.stats.multitest import multipletests
+          p=pd.read_csv('data/analysis_ready/CROSS_DOMAIN_NATIONAL_MONTH_MASTER_CANDIDATE_20261215.csv')
+          cols=['stayhome_code%d_days'%i for i in range(4)]
+          assert p[cols].notna().all().all() and (p[cols].sum(axis=1)==p.calendar_days).all()
+          p['x']=p[cols[1:]].sum(axis=1)/p.calendar_days
+          d=pd.read_csv('data/analysis_confirmed/C02-15_official_index_monthly_20261216.csv',dtype={'statInfId':str}).merge(p[['month','x']],on='month',validate='many_to_one')
+          out=[]
+          for key,g in d.groupby(['industry_code','statInfId']):
+              g=g.sort_values('month'); t=np.arange(len(g)); x=g.x.to_numpy(); y=g.index_2020_100.to_numpy()
+              assert len(g)==36 and np.std(x)>0 and np.std(y)>0
+              z=sm.add_constant(np.column_stack([(x-x.mean())/x.std(),t,np.sin(2*np.pi*t/12),np.cos(2*np.pi*t/12)]))
+              assert np.linalg.matrix_rank(z)==5
+              fit=sm.OLS((y-y.mean())/y.std(),z).fit(cov_type='HAC',cov_kwds={'maxlags':3,'use_correction':True},use_t=True)
+              out.append([*key,len(g),pearsonr(x,y).statistic,spearmanr(x,y).statistic,fit.params[1],fit.bse[1],fit.pvalues[1],*fit.conf_int()[1],*fit.conf_int(alpha=.1)[1]])
+          r=pd.DataFrame(out,columns=['industry_code','statInfId','n','pearson','spearman','beta','hac_se','p','ci95_low','ci95_high','ci90_low','ci90_high'])
+          assert len(r)==51
+          r['q_sensitivity_family']=multipletests(r.p,method='fdr_bh')[1]
+          old=pd.read_csv('data/analysis_confirmed/C02-15_306_hac_20261216.csv',dtype={'statInfId':str})
+          r['predictor']='stayhome_any_code_fraction'
+          allr=pd.concat([old,r],ignore_index=True)
+          allr['q_combined_306']=multipletests(allr.p,method='fdr_bh')[1]
+          stamp=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat()
+          allr['quality']='HOLD'; allr['combined_recorded_jst']=stamp
+          allr.to_csv('data/analysis_confirmed/C02-15_306_hac_sensitivity_20261216.csv',index=False)
+          print('models',len(allr),'significant',sum(allr.q_combined_306<.05))
+          PY
+      - run: |
+          git config user.name research-actions
+          git config user.email research-actions@users.noreply.github.com
+          git add data/analysis_confirmed/C02-15_306_hac_sensitivity_20261216.csv
+          git commit -m "Save stayhome sensitivity and combined FDR"
+          git pull --rebase origin research/acquisition-qa-r142
+          git push
