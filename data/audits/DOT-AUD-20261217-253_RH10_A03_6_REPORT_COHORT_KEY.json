@@ -1,0 +1,950 @@
+{
+  "id": "DOT-AUD-20261217-253",
+  "recorded_jst": "2026-12-17T03:02:03.508+09:00",
+  "input_commit": "dca477099823a4516ef602dd5d5c20d565207cf4",
+  "inputs": [
+    {
+      "path": "data/analysis_unified/rh10/collection_v1/A03-6.csv",
+      "blob": "2b78138868d034191b38825eacbbaae044417f7e"
+    },
+    {
+      "path": "data/analysis_items/A03-6.csv",
+      "blob": "42c61e52c90ebd4d73befd96425e8fecf67e5b9f"
+    },
+    {
+      "path": "data/processed/A03_6_HBCR_STAGE_REBUILT_20261208.csv",
+      "blob": "fd94e90a9faffd7a6b2df1a340a40ca5a6f1697b"
+    },
+    {
+      "path": "data/audits/DOT-AUD-20261209-28.json",
+      "blob": "0b391e1983eeb674598735a761d39a21de436659"
+    },
+    {
+      "path": "management/V12_MULTIVARIABLE_PATH_HYPOTHESES_DRAFT_20261216.json",
+      "blob": "2cd680abff7064003c6d4afc75046d8e6cf8dfcb"
+    },
+    {
+      "path": "data/audits/CHATGPT_A03_6_2023_REPORT_FULL_BINARY_SHA_S_GATE_20261215.json",
+      "blob": "facceabbdc0258e59909418876ef8deffb552c00"
+    },
+    {
+      "path": "data/audits/CHATGPT_A03_6_2023_TABLE54_REMAINING18_105_OFFICIAL_CELL_CROSSCHECK_20261215.json",
+      "blob": "1eee44b21b6fa34c86451ca84d02e6cb71121dd9"
+    }
+  ],
+  "scope": "Full enumeration of the new normalized rendition, preserving source URL, PDF page, diagnosis year, report year, participating facility count, site/stage, unit, and numeric value. The archived table extraction was read separately; this is transformation QA and the original was not re-downloaded. The 105 coordinates previously independently audited by Dot from the official PDF were checked against the archived candidate, not recounted as newly verified.",
+  "counts": {
+    "N": 465,
+    "k": 465,
+    "fraction": 1,
+    "transformation_match": 465,
+    "mismatch": 0,
+    "indeterminate": 0,
+    "unique_keys_without_report": 290,
+    "keys_colliding_without_report": 175,
+    "collisions_with_different_counts": 167,
+    "collisions_with_same_counts": 8,
+    "new_original_coords": 0
+  },
+  "report_sha256_as_recorded": [
+    "2022:adb7bb894af9f077053d4335f3a5c3080e5b8cdc3220db5b8577f7b890faf349",
+    "2023:e5c14d371ae9ecc8a458b614178b860c691942ac8fd7fe9ffaf2e7a555380146"
+  ],
+  "official_report_2022": "https://ganjoho.jp/public/qa_links/report/hosp_c/pdf/2022_report.pdf",
+  "official_report_2023": "https://ganjoho.jp/public/qa_links/report/hosp_c/pdf/2023_report.pdf#page=125",
+  "validation_guard": {
+    "minimum_key": [
+      "registry_system",
+      "report_year",
+      "source_revision",
+      "facility_cohort",
+      "diagnosis_year",
+      "cancer_site",
+      "stage"
+    ],
+    "cohorts": [
+      "2022: 749 participating facilities, 2018–2022",
+      "2023: 738 participating facilities, 2018–2023"
+    ],
+    "do_not_pool_or_substitute": true,
+    "coverage": "Hospital-based registry of reporting facilities, not all national incident cancers, and stage count is not a direct measure of delayed access. Study H05 remains a draft. No conversion of stage incidence rate, impact estimate, or new adoption."
+  },
+  "known_open": "2018 figure denominators, published-versus-recalculated share differences, and 2023 residual-stage semantics remain existing D04 issues. Resume only when version/key annotation changes or original clarification arrives.",
+  "collisions": [
+    {
+      "key": "2018/乳がん/0期",
+      "count_2022": 10099,
+      "count_2023": 10084
+    },
+    {
+      "key": "2018/乳がん/III期",
+      "count_2022": 7345,
+      "count_2023": 7324
+    },
+    {
+      "key": "2018/乳がん/II期",
+      "count_2022": 22192,
+      "count_2023": 22127
+    },
+    {
+      "key": "2018/乳がん/IV期",
+      "count_2022": 4035,
+      "count_2023": 4022
+    },
+    {
+      "key": "2018/乳がん/I期",
+      "count_2022": 30899,
+      "count_2023": 30815
+    },
+    {
+      "key": "2018/乳がん/総数",
+      "count_2022": 74906,
+      "count_2023": 74706
+    },
+    {
+      "key": "2019/乳がん/0期",
+      "count_2022": 10620,
+      "count_2023": 10606
+    },
+    {
+      "key": "2019/乳がん/III期",
+      "count_2022": 7855,
+      "count_2023": 7827
+    },
+    {
+      "key": "2019/乳がん/II期",
+      "count_2022": 23856,
+      "count_2023": 23799
+    },
+    {
+      "key": "2019/乳がん/IV期",
+      "count_2022": 4209,
+      "count_2023": 4193
+    },
+    {
+      "key": "2019/乳がん/I期",
+      "count_2022": 32779,
+      "count_2023": 32700
+    },
+    {
+      "key": "2019/乳がん/総数",
+      "count_2022": 79682,
+      "count_2023": 79485
+    },
+    {
+      "key": "2020/乳がん/0期",
+      "count_2022": 9987,
+      "count_2023": 9971
+    },
+    {
+      "key": "2020/乳がん/III期",
+      "count_2022": 7560,
+      "count_2023": 7548
+    },
+    {
+      "key": "2020/乳がん/II期",
+      "count_2022": 22356,
+      "count_2023": 22302
+    },
+    {
+      "key": "2020/乳がん/IV期",
+      "count_2022": 4363,
+      "count_2023": 4357
+    },
+    {
+      "key": "2020/乳がん/I期",
+      "count_2022": 30626,
+      "count_2023": 30565
+    },
+    {
+      "key": "2020/乳がん/総数",
+      "count_2022": 75239,
+      "count_2023": 75090
+    },
+    {
+      "key": "2021/乳がん/0期",
+      "count_2022": 11138,
+      "count_2023": 11113
+    },
+    {
+      "key": "2021/乳がん/III期",
+      "count_2022": 8095,
+      "count_2023": 8073
+    },
+    {
+      "key": "2021/乳がん/II期",
+      "count_2022": 24886,
+      "count_2023": 24819
+    },
+    {
+      "key": "2021/乳がん/IV期",
+      "count_2022": 4565,
+      "count_2023": 4555
+    },
+    {
+      "key": "2021/乳がん/I期",
+      "count_2022": 33459,
+      "count_2023": 33383
+    },
+    {
+      "key": "2021/乳がん/総数",
+      "count_2022": 82460,
+      "count_2023": 82259
+    },
+    {
+      "key": "2022/乳がん/0期",
+      "count_2022": 11480,
+      "count_2023": 11462
+    },
+    {
+      "key": "2022/乳がん/III期",
+      "count_2022": 8142,
+      "count_2023": 8124
+    },
+    {
+      "key": "2022/乳がん/II期",
+      "count_2022": 25543,
+      "count_2023": 25495
+    },
+    {
+      "key": "2022/乳がん/IV期",
+      "count_2022": 4711,
+      "count_2023": 4697
+    },
+    {
+      "key": "2022/乳がん/I期",
+      "count_2022": 34048,
+      "count_2023": 33963
+    },
+    {
+      "key": "2022/乳がん/総数",
+      "count_2022": 84275,
+      "count_2023": 84090
+    },
+    {
+      "key": "2018/大腸がん/0期",
+      "count_2022": 33670,
+      "count_2023": 33358
+    },
+    {
+      "key": "2018/大腸がん/III期",
+      "count_2022": 23034,
+      "count_2023": 22884
+    },
+    {
+      "key": "2018/大腸がん/II期",
+      "count_2022": 23442,
+      "count_2023": 23270
+    },
+    {
+      "key": "2018/大腸がん/IV期",
+      "count_2022": 17892,
+      "count_2023": 17767
+    },
+    {
+      "key": "2018/大腸がん/I期",
+      "count_2022": 23997,
+      "count_2023": 23816
+    },
+    {
+      "key": "2018/大腸がん/総数",
+      "count_2022": 123592,
+      "count_2023": 122634
+    },
+    {
+      "key": "2019/大腸がん/0期",
+      "count_2022": 35373,
+      "count_2023": 35061
+    },
+    {
+      "key": "2019/大腸がん/III期",
+      "count_2022": 23600,
+      "count_2023": 23445
+    },
+    {
+      "key": "2019/大腸がん/II期",
+      "count_2022": 24066,
+      "count_2023": 23864
+    },
+    {
+      "key": "2019/大腸がん/IV期",
+      "count_2022": 18411,
+      "count_2023": 18288
+    },
+    {
+      "key": "2019/大腸がん/I期",
+      "count_2022": 24898,
+      "count_2023": 24704
+    },
+    {
+      "key": "2019/大腸がん/総数",
+      "count_2022": 127906,
+      "count_2023": 126895
+    },
+    {
+      "key": "2020/大腸がん/0期",
+      "count_2022": 31604,
+      "count_2023": 31325
+    },
+    {
+      "key": "2020/大腸がん/III期",
+      "count_2022": 22391,
+      "count_2023": 22203
+    },
+    {
+      "key": "2020/大腸がん/II期",
+      "count_2022": 22620,
+      "count_2023": 22471
+    },
+    {
+      "key": "2020/大腸がん/IV期",
+      "count_2022": 18028,
+      "count_2023": 17905
+    },
+    {
+      "key": "2020/大腸がん/I期",
+      "count_2022": 22943,
+      "count_2023": 22792
+    },
+    {
+      "key": "2020/大腸がん/総数",
+      "count_2022": 118981,
+      "count_2023": 118071
+    },
+    {
+      "key": "2021/大腸がん/0期",
+      "count_2022": 33621,
+      "count_2023": 33338
+    },
+    {
+      "key": "2021/大腸がん/III期",
+      "count_2022": 23976,
+      "count_2023": 23818
+    },
+    {
+      "key": "2021/大腸がん/II期",
+      "count_2022": 23638,
+      "count_2023": 23478
+    },
+    {
+      "key": "2021/大腸がん/IV期",
+      "count_2022": 18841,
+      "count_2023": 18734
+    },
+    {
+      "key": "2021/大腸がん/I期",
+      "count_2022": 24407,
+      "count_2023": 24244
+    },
+    {
+      "key": "2021/大腸がん/総数",
+      "count_2022": 126030,
+      "count_2023": 125140
+    },
+    {
+      "key": "2022/大腸がん/0期",
+      "count_2022": 33686,
+      "count_2023": 33446
+    },
+    {
+      "key": "2022/大腸がん/III期",
+      "count_2022": 23782,
+      "count_2023": 23655
+    },
+    {
+      "key": "2022/大腸がん/II期",
+      "count_2022": 23955,
+      "count_2023": 23798
+    },
+    {
+      "key": "2022/大腸がん/IV期",
+      "count_2022": 18581,
+      "count_2023": 18450
+    },
+    {
+      "key": "2022/大腸がん/I期",
+      "count_2022": 24093,
+      "count_2023": 23950
+    },
+    {
+      "key": "2022/大腸がん/総数",
+      "count_2022": 125662,
+      "count_2023": 124846
+    },
+    {
+      "key": "2018/子宮頸がん/0期",
+      "count_2022": 19326,
+      "count_2023": 19237
+    },
+    {
+      "key": "2018/子宮頸がん/III期",
+      "count_2022": 2424,
+      "count_2023": 2424
+    },
+    {
+      "key": "2018/子宮頸がん/II期",
+      "count_2022": 1486,
+      "count_2023": 1484
+    },
+    {
+      "key": "2018/子宮頸がん/IV期",
+      "count_2022": 1264,
+      "count_2023": 1263
+    },
+    {
+      "key": "2018/子宮頸がん/I期",
+      "count_2022": 3896,
+      "count_2023": 3893
+    },
+    {
+      "key": "2018/子宮頸がん/総数",
+      "count_2022": 28492,
+      "count_2023": 28396
+    },
+    {
+      "key": "2019/子宮頸がん/0期",
+      "count_2022": 19685,
+      "count_2023": 19597
+    },
+    {
+      "key": "2019/子宮頸がん/III期",
+      "count_2022": 2379,
+      "count_2023": 2379
+    },
+    {
+      "key": "2019/子宮頸がん/II期",
+      "count_2022": 1476,
+      "count_2023": 1475
+    },
+    {
+      "key": "2019/子宮頸がん/IV期",
+      "count_2022": 1302,
+      "count_2023": 1298
+    },
+    {
+      "key": "2019/子宮頸がん/I期",
+      "count_2022": 3913,
+      "count_2023": 3907
+    },
+    {
+      "key": "2019/子宮頸がん/総数",
+      "count_2022": 28851,
+      "count_2023": 28750
+    },
+    {
+      "key": "2020/子宮頸がん/0期",
+      "count_2022": 18169,
+      "count_2023": 18090
+    },
+    {
+      "key": "2020/子宮頸がん/III期",
+      "count_2022": 2363,
+      "count_2023": 2362
+    },
+    {
+      "key": "2020/子宮頸がん/II期",
+      "count_2022": 1400,
+      "count_2023": 1400
+    },
+    {
+      "key": "2020/子宮頸がん/IV期",
+      "count_2022": 1298,
+      "count_2023": 1298
+    },
+    {
+      "key": "2020/子宮頸がん/I期",
+      "count_2022": 3586,
+      "count_2023": 3582
+    },
+    {
+      "key": "2020/子宮頸がん/総数",
+      "count_2022": 26922,
+      "count_2023": 26836
+    },
+    {
+      "key": "2021/子宮頸がん/0期",
+      "count_2022": 19972,
+      "count_2023": 19880
+    },
+    {
+      "key": "2021/子宮頸がん/III期",
+      "count_2022": 2710,
+      "count_2023": 2710
+    },
+    {
+      "key": "2021/子宮頸がん/II期",
+      "count_2022": 1414,
+      "count_2023": 1414
+    },
+    {
+      "key": "2021/子宮頸がん/IV期",
+      "count_2022": 1312,
+      "count_2023": 1311
+    },
+    {
+      "key": "2021/子宮頸がん/I期",
+      "count_2022": 3718,
+      "count_2023": 3709
+    },
+    {
+      "key": "2021/子宮頸がん/総数",
+      "count_2022": 29230,
+      "count_2023": 29128
+    },
+    {
+      "key": "2022/子宮頸がん/0期",
+      "count_2022": 18643,
+      "count_2023": 18568
+    },
+    {
+      "key": "2022/子宮頸がん/III期",
+      "count_2022": 2647,
+      "count_2023": 2647
+    },
+    {
+      "key": "2022/子宮頸がん/II期",
+      "count_2022": 1446,
+      "count_2023": 1446
+    },
+    {
+      "key": "2022/子宮頸がん/IV期",
+      "count_2022": 1308,
+      "count_2023": 1306
+    },
+    {
+      "key": "2022/子宮頸がん/I期",
+      "count_2022": 3507,
+      "count_2023": 3505
+    },
+    {
+      "key": "2022/子宮頸がん/総数",
+      "count_2022": 27636,
+      "count_2023": 27557
+    },
+    {
+      "key": "2018/胃がん/III期",
+      "count_2022": 8132,
+      "count_2023": 8096
+    },
+    {
+      "key": "2018/胃がん/II期",
+      "count_2022": 7257,
+      "count_2023": 7207
+    },
+    {
+      "key": "2018/胃がん/IV期",
+      "count_2022": 14910,
+      "count_2023": 14831
+    },
+    {
+      "key": "2018/胃がん/I期",
+      "count_2022": 54056,
+      "count_2023": 53865
+    },
+    {
+      "key": "2018/胃がん/総数",
+      "count_2022": 85742,
+      "count_2023": 85373
+    },
+    {
+      "key": "2019/胃がん/III期",
+      "count_2022": 7876,
+      "count_2023": 7831
+    },
+    {
+      "key": "2019/胃がん/II期",
+      "count_2022": 6995,
+      "count_2023": 6960
+    },
+    {
+      "key": "2019/胃がん/IV期",
+      "count_2022": 14737,
+      "count_2023": 14649
+    },
+    {
+      "key": "2019/胃がん/I期",
+      "count_2022": 54356,
+      "count_2023": 54130
+    },
+    {
+      "key": "2019/胃がん/総数",
+      "count_2022": 85405,
+      "count_2023": 84992
+    },
+    {
+      "key": "2020/胃がん/III期",
+      "count_2022": 7283,
+      "count_2023": 7245
+    },
+    {
+      "key": "2020/胃がん/II期",
+      "count_2022": 6147,
+      "count_2023": 6109
+    },
+    {
+      "key": "2020/胃がん/IV期",
+      "count_2022": 13956,
+      "count_2023": 13878
+    },
+    {
+      "key": "2020/胃がん/I期",
+      "count_2022": 46050,
+      "count_2023": 45863
+    },
+    {
+      "key": "2020/胃がん/総数",
+      "count_2022": 74755,
+      "count_2023": 74400
+    },
+    {
+      "key": "2021/胃がん/III期",
+      "count_2022": 7342,
+      "count_2023": 7302
+    },
+    {
+      "key": "2021/胃がん/II期",
+      "count_2022": 6547,
+      "count_2023": 6509
+    },
+    {
+      "key": "2021/胃がん/IV期",
+      "count_2022": 13930,
+      "count_2023": 13863
+    },
+    {
+      "key": "2021/胃がん/I期",
+      "count_2022": 48815,
+      "count_2023": 48634
+    },
+    {
+      "key": "2021/胃がん/総数",
+      "count_2022": 77972,
+      "count_2023": 77632
+    },
+    {
+      "key": "2022/胃がん/III期",
+      "count_2022": 7158,
+      "count_2023": 7120
+    },
+    {
+      "key": "2022/胃がん/II期",
+      "count_2022": 6233,
+      "count_2023": 6198
+    },
+    {
+      "key": "2022/胃がん/IV期",
+      "count_2022": 13574,
+      "count_2023": 13518
+    },
+    {
+      "key": "2022/胃がん/I期",
+      "count_2022": 48700,
+      "count_2023": 48545
+    },
+    {
+      "key": "2022/胃がん/総数",
+      "count_2022": 76953,
+      "count_2023": 76653
+    },
+    {
+      "key": "2018/膵がん/0期",
+      "count_2022": 712,
+      "count_2023": 711
+    },
+    {
+      "key": "2018/膵がん/III期",
+      "count_2022": 4415,
+      "count_2023": 4394
+    },
+    {
+      "key": "2018/膵がん/II期",
+      "count_2022": 4513,
+      "count_2023": 4490
+    },
+    {
+      "key": "2018/膵がん/IV期",
+      "count_2022": 12273,
+      "count_2023": 12207
+    },
+    {
+      "key": "2018/膵がん/I期",
+      "count_2022": 4239,
+      "count_2023": 4219
+    },
+    {
+      "key": "2018/膵がん/総数",
+      "count_2022": 26860,
+      "count_2023": 26725
+    },
+    {
+      "key": "2019/膵がん/0期",
+      "count_2022": 760,
+      "count_2023": 757
+    },
+    {
+      "key": "2019/膵がん/III期",
+      "count_2022": 4398,
+      "count_2023": 4384
+    },
+    {
+      "key": "2019/膵がん/II期",
+      "count_2022": 4270,
+      "count_2023": 4245
+    },
+    {
+      "key": "2019/膵がん/IV期",
+      "count_2022": 12801,
+      "count_2023": 12719
+    },
+    {
+      "key": "2019/膵がん/I期",
+      "count_2022": 5413,
+      "count_2023": 5391
+    },
+    {
+      "key": "2019/膵がん/総数",
+      "count_2022": 28317,
+      "count_2023": 28165
+    },
+    {
+      "key": "2020/膵がん/0期",
+      "count_2022": 755,
+      "count_2023": 753
+    },
+    {
+      "key": "2020/膵がん/III期",
+      "count_2022": 4136,
+      "count_2023": 4120
+    },
+    {
+      "key": "2020/膵がん/II期",
+      "count_2022": 4161,
+      "count_2023": 4144
+    },
+    {
+      "key": "2020/膵がん/IV期",
+      "count_2022": 12562,
+      "count_2023": 12492
+    },
+    {
+      "key": "2020/膵がん/I期",
+      "count_2022": 6145,
+      "count_2023": 6114
+    },
+    {
+      "key": "2020/膵がん/総数",
+      "count_2022": 28527,
+      "count_2023": 28382
+    },
+    {
+      "key": "2021/膵がん/0期",
+      "count_2022": 753,
+      "count_2023": 749
+    },
+    {
+      "key": "2021/膵がん/III期",
+      "count_2022": 4137,
+      "count_2023": 4118
+    },
+    {
+      "key": "2021/膵がん/II期",
+      "count_2022": 4022,
+      "count_2023": 4005
+    },
+    {
+      "key": "2021/膵がん/IV期",
+      "count_2022": 12778,
+      "count_2023": 12708
+    },
+    {
+      "key": "2021/膵がん/I期",
+      "count_2022": 6920,
+      "count_2023": 6895
+    },
+    {
+      "key": "2021/膵がん/総数",
+      "count_2022": 29362,
+      "count_2023": 29209
+    },
+    {
+      "key": "2022/膵がん/0期",
+      "count_2022": 892,
+      "count_2023": 891
+    },
+    {
+      "key": "2022/膵がん/III期",
+      "count_2022": 4067,
+      "count_2023": 4054
+    },
+    {
+      "key": "2022/膵がん/II期",
+      "count_2022": 3829,
+      "count_2023": 3813
+    },
+    {
+      "key": "2022/膵がん/IV期",
+      "count_2022": 13083,
+      "count_2023": 13015
+    },
+    {
+      "key": "2022/膵がん/I期",
+      "count_2022": 7267,
+      "count_2023": 7253
+    },
+    {
+      "key": "2022/膵がん/総数",
+      "count_2022": 29948,
+      "count_2023": 29830
+    },
+    {
+      "key": "2018/非小細胞肺がん/0期",
+      "count_2022": 3290,
+      "count_2023": 3278
+    },
+    {
+      "key": "2018/非小細胞肺がん/III期",
+      "count_2022": 13357,
+      "count_2023": 13301
+    },
+    {
+      "key": "2018/非小細胞肺がん/II期",
+      "count_2022": 7091,
+      "count_2023": 7064
+    },
+    {
+      "key": "2018/非小細胞肺がん/IV期",
+      "count_2022": 24765,
+      "count_2023": 24637
+    },
+    {
+      "key": "2018/非小細胞肺がん/I期",
+      "count_2022": 32274,
+      "count_2023": 32186
+    },
+    {
+      "key": "2018/非小細胞肺がん/総数",
+      "count_2022": 82466,
+      "count_2023": 82133
+    },
+    {
+      "key": "2019/非小細胞肺がん/0期",
+      "count_2022": 3515,
+      "count_2023": 3511
+    },
+    {
+      "key": "2019/非小細胞肺がん/III期",
+      "count_2022": 13709,
+      "count_2023": 13646
+    },
+    {
+      "key": "2019/非小細胞肺がん/II期",
+      "count_2022": 7361,
+      "count_2023": 7334
+    },
+    {
+      "key": "2019/非小細胞肺がん/IV期",
+      "count_2022": 25573,
+      "count_2023": 25431
+    },
+    {
+      "key": "2019/非小細胞肺がん/I期",
+      "count_2022": 34816,
+      "count_2023": 34729
+    },
+    {
+      "key": "2019/非小細胞肺がん/総数",
+      "count_2022": 86763,
+      "count_2023": 86408
+    },
+    {
+      "key": "2020/非小細胞肺がん/0期",
+      "count_2022": 3133,
+      "count_2023": 3125
+    },
+    {
+      "key": "2020/非小細胞肺がん/III期",
+      "count_2022": 13117,
+      "count_2023": 13063
+    },
+    {
+      "key": "2020/非小細胞肺がん/II期",
+      "count_2022": 6800,
+      "count_2023": 6785
+    },
+    {
+      "key": "2020/非小細胞肺がん/IV期",
+      "count_2022": 25053,
+      "count_2023": 24942
+    },
+    {
+      "key": "2020/非小細胞肺がん/I期",
+      "count_2022": 33127,
+      "count_2023": 33056
+    },
+    {
+      "key": "2020/非小細胞肺がん/総数",
+      "count_2022": 82953,
+      "count_2023": 82670
+    },
+    {
+      "key": "2021/非小細胞肺がん/0期",
+      "count_2022": 3327,
+      "count_2023": 3319
+    },
+    {
+      "key": "2021/非小細胞肺がん/III期",
+      "count_2022": 13137,
+      "count_2023": 13091
+    },
+    {
+      "key": "2021/非小細胞肺がん/II期",
+      "count_2022": 7016,
+      "count_2023": 6998
+    },
+    {
+      "key": "2021/非小細胞肺がん/IV期",
+      "count_2022": 25595,
+      "count_2023": 25492
+    },
+    {
+      "key": "2021/非小細胞肺がん/I期",
+      "count_2022": 35625,
+      "count_2023": 35545
+    },
+    {
+      "key": "2021/非小細胞肺がん/総数",
+      "count_2022": 86392,
+      "count_2023": 86121
+    },
+    {
+      "key": "2022/非小細胞肺がん/0期",
+      "count_2022": 3257,
+      "count_2023": 3248
+    },
+    {
+      "key": "2022/非小細胞肺がん/III期",
+      "count_2022": 13051,
+      "count_2023": 12999
+    },
+    {
+      "key": "2022/非小細胞肺がん/II期",
+      "count_2022": 6897,
+      "count_2023": 6883
+    },
+    {
+      "key": "2022/非小細胞肺がん/IV期",
+      "count_2022": 25146,
+      "count_2023": 25036
+    },
+    {
+      "key": "2022/非小細胞肺がん/I期",
+      "count_2022": 36041,
+      "count_2023": 35947
+    },
+    {
+      "key": "2022/非小細胞肺がん/総数",
+      "count_2022": 86078,
+      "count_2023": 85774
+    }
+  ]
+}
