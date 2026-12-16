@@ -1,0 +1,310 @@
+{
+  "recorded_jst": "2026-12-16T12:37:41.455+09:00",
+  "status": "DRAFT_CONCEPT_NOT_APPROVED",
+  "source": {
+    "path": "management/V12_PROPOSED_100_ANALYSIS_SCOPE_20261216.json",
+    "sha": "a8d683234f2f7f0fb2f5fd85a4e1f4fabf23145c"
+  },
+  "methodology": "Retain M01-M09 for component associations and multivariable regressions. Formal causal mediation, path analysis and SEM require separate approval and identification assumptions. No causal inference from chained correlations. Distinguish mediators and pre-exposure confounding, time-varying feedback, and missing links.",
+  "references": [
+    {
+      "url": "https://imai.fas.harvard.edu/research/mediation/",
+      "note": "Identification and sensitivity assumptions for causal mediation"
+    },
+    {
+      "url": "https://jech.bmj.com/content/76/11/960",
+      "note": "Causal diagrams and observational estimation"
+    },
+    {
+      "url": "https://academic.oup.com/ije/article/48/1/254/5144425",
+      "note": "Time-varying confounding and exposure-affected confounders"
+    }
+  ],
+  "rows": [
+    {
+      "id": "H01",
+      "title": "感染抑制経路",
+      "variables": [
+        "P01-6",
+        "P02-1",
+        "E00-1",
+        "A04-1",
+        "E00-7",
+        "E00-8"
+      ],
+      "edges": [
+        {
+          "x": "P01-6",
+          "y": "P02-1",
+          "proposed100_no": 67
+        },
+        {
+          "x": "P02-1",
+          "y": "E00-1",
+          "proposed100_no": 71
+        },
+        {
+          "x": "E00-1",
+          "y": "A04-1",
+          "proposed100_no": null
+        },
+        {
+          "x": "A04-1",
+          "y": "E00-7",
+          "proposed100_no": null
+        },
+        {
+          "x": "E00-7",
+          "y": "E00-8",
+          "proposed100_no": null
+        }
+      ],
+      "status": "DRAFT_HYPOTHESIS_NOT_AUTHORIZED",
+      "note": "Arrows hypothesized, not established. No automatic new pair analysis; require user approval and common observation keys, temporal ordering, confounder design."
+    },
+    {
+      "id": "H02",
+      "title": "医療逼迫経路",
+      "variables": [
+        "P01-6",
+        "A04-1",
+        "A01-1"
+      ],
+      "edges": [
+        {
+          "x": "P01-6",
+          "y": "A04-1",
+          "proposed100_no": 80
+        },
+        {
+          "x": "A04-1",
+          "y": "A01-1",
+          "proposed100_no": 98
+        }
+      ],
+      "status": "DRAFT_HYPOTHESIS_NOT_AUTHORIZED",
+      "note": "Arrows hypothesized, not established. No automatic new pair analysis; require user approval and common observation keys, temporal ordering, confounder design."
+    },
+    {
+      "id": "H03",
+      "title": "経済損失経路",
+      "variables": [
+        "P01-10",
+        "P02-1",
+        "C04-9",
+        "C02-15",
+        "C02-2"
+      ],
+      "edges": [
+        {
+          "x": "P01-10",
+          "y": "P02-1",
+          "proposed100_no": 99
+        },
+        {
+          "x": "P02-1",
+          "y": "C04-9",
+          "proposed100_no": null
+        },
+        {
+          "x": "C04-9",
+          "y": "C02-15",
+          "proposed100_no": null
+        },
+        {
+          "x": "C02-15",
+          "y": "C02-2",
+          "proposed100_no": null
+        }
+      ],
+      "status": "DRAFT_HYPOTHESIS_NOT_AUTHORIZED",
+      "note": "Arrows hypothesized, not established. No automatic new pair analysis; require user approval and common observation keys, temporal ordering, confounder design."
+    },
+    {
+      "id": "H04",
+      "title": "精神保健経路",
+      "variables": [
+        "P01-12",
+        "P02-1",
+        "H02-8",
+        "H02-3",
+        "H02-11"
+      ],
+      "edges": [
+        {
+          "x": "P01-12",
+          "y": "P02-1",
+          "proposed100_no": 69
+        },
+        {
+          "x": "P02-1",
+          "y": "H02-8",
+          "proposed100_no": null
+        },
+        {
+          "x": "H02-8",
+          "y": "H02-3",
+          "proposed100_no": null
+        },
+        {
+          "x": "H02-3",
+          "y": "H02-11",
+          "proposed100_no": null
+        }
+      ],
+      "status": "DRAFT_HYPOTHESIS_NOT_AUTHORIZED",
+      "note": "Arrows hypothesized, not established. No automatic new pair analysis; require user approval and common observation keys, temporal ordering, confounder design."
+    },
+    {
+      "id": "H05",
+      "title": "医療アクセス経路",
+      "variables": [
+        "P01-6",
+        "A02-1",
+        "A03-4",
+        "A03-6"
+      ],
+      "edges": [
+        {
+          "x": "P01-6",
+          "y": "A02-1",
+          "proposed100_no": 85
+        },
+        {
+          "x": "A02-1",
+          "y": "A03-4",
+          "proposed100_no": null
+        },
+        {
+          "x": "A03-4",
+          "y": "A03-6",
+          "proposed100_no": 23
+        }
+      ],
+      "status": "DRAFT_HYPOTHESIS_NOT_AUTHORIZED",
+      "note": "Arrows hypothesized, not established. No automatic new pair analysis; require user approval and common observation keys, temporal ordering, confounder design."
+    },
+    {
+      "id": "H06",
+      "title": "教育格差経路",
+      "variables": [
+        "P01-8",
+        "C01-9",
+        "C01-16",
+        "C01-12"
+      ],
+      "edges": [
+        {
+          "x": "P01-8",
+          "y": "C01-9",
+          "proposed100_no": null
+        },
+        {
+          "x": "C01-9",
+          "y": "C01-16",
+          "proposed100_no": 54
+        },
+        {
+          "x": "C01-16",
+          "y": "C01-12",
+          "proposed100_no": null
+        }
+      ],
+      "status": "DRAFT_HYPOTHESIS_NOT_AUTHORIZED",
+      "note": "Arrows hypothesized, not established. No automatic new pair analysis; require user approval and common observation keys, temporal ordering, confounder design."
+    },
+    {
+      "id": "H07",
+      "title": "医療従事者負担経路",
+      "variables": [
+        "A04-1",
+        "A05-13",
+        "B01-5",
+        "B01-7"
+      ],
+      "edges": [
+        {
+          "x": "A04-1",
+          "y": "A05-13",
+          "proposed100_no": null
+        },
+        {
+          "x": "A05-13",
+          "y": "B01-5",
+          "proposed100_no": 65
+        },
+        {
+          "x": "B01-5",
+          "y": "B01-7",
+          "proposed100_no": null
+        }
+      ],
+      "status": "DRAFT_HYPOTHESIS_NOT_AUTHORIZED",
+      "note": "Arrows hypothesized, not established. No automatic new pair analysis; require user approval and common observation keys, temporal ordering, confounder design."
+    },
+    {
+      "id": "H08",
+      "title": "感染自体による社会損失",
+      "variables": [
+        "P01-6",
+        "P02-1",
+        "E00-1",
+        "C02-2",
+        "H02-11"
+      ],
+      "edges": [
+        {
+          "x": "P01-6",
+          "y": "P02-1",
+          "proposed100_no": 67
+        },
+        {
+          "x": "P02-1",
+          "y": "E00-1",
+          "proposed100_no": 71
+        },
+        {
+          "x": "E00-1",
+          "y": "C02-2",
+          "proposed100_no": 72
+        },
+        {
+          "x": "C02-2",
+          "y": "H02-11",
+          "proposed100_no": null
+        }
+      ],
+      "status": "DRAFT_HYPOTHESIS_NOT_AUTHORIZED",
+      "note": "Arrows hypothesized, not established. No automatic new pair analysis; require user approval and common observation keys, temporal ordering, confounder design."
+    },
+    {
+      "id": "H09",
+      "title": "長期健康影響",
+      "variables": [
+        "P01-6",
+        "P02-1",
+        "E00-1",
+        "H01-11"
+      ],
+      "edges": [
+        {
+          "x": "P01-6",
+          "y": "P02-1",
+          "proposed100_no": 67
+        },
+        {
+          "x": "P02-1",
+          "y": "E00-1",
+          "proposed100_no": 71
+        },
+        {
+          "x": "E00-1",
+          "y": "H01-11",
+          "proposed100_no": 90
+        }
+      ],
+      "status": "DRAFT_HYPOTHESIS_NOT_AUTHORIZED",
+      "note": "Arrows hypothesized, not established. No automatic new pair analysis; require user approval and common observation keys, temporal ordering, confounder design."
+    }
+  ]
+}
