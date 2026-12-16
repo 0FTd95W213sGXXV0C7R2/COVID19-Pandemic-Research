@@ -1,0 +1,46 @@
+name: Research join inventory
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/research-join-inventory.yml']
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          python - <<'PY'
+          import csv,json,pathlib,datetime,subprocess
+          rows=[]
+          for name in subprocess.check_output(['git','ls-files'],text=True).splitlines():
+              p=pathlib.Path(name)
+              if p.suffix.lower() not in ('.csv','.json') or not any(s in name.lower() for s in ('join','candidate','analysis_confirmed','analysis_ready','analysis_results')): continue
+              r={'path':name,'blob':subprocess.check_output(['git','rev-parse','HEAD:'+name],text=True).strip()}
+              try:
+                  if p.suffix=='.csv':
+                      with p.open(encoding='utf-8-sig',newline='') as f:
+                          reader=csv.DictReader(f); h=reader.fieldnames or []; n=0; keys=set()
+                          fields=[k for k in ['candidate_id','predictor','outcome','x_id','y_id','industry_code','statInfId','industry'] if k in h]
+                          for row in reader:
+                              n+=1
+                              if fields: keys.add(tuple(row.get(k) for k in fields))
+                          r.update(rows=n,header=h,key_fields=fields,distinct_keys=len(keys),classification='requires semantic review')
+                  else:
+                      o=json.loads(p.read_text(encoding='utf-8-sig'))
+                      r.update(json_keys=list(o) if isinstance(o,dict) else [],classification='metadata not numerical join')
+              except Exception as e: r['error']=str(e)
+              rows.append(r)
+          pathlib.Path('management/RESEARCH_JOIN_FILE_INVENTORY_20261216.json').write_text(json.dumps({'recorded_jst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'head':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'files':rows},ensure_ascii=False,indent=2))
+          print('files',len(rows))
+          PY
+      - run: |
+          git config user.name research-actions
+          git config user.email research-actions@users.noreply.github.com
+          git add management/RESEARCH_JOIN_FILE_INVENTORY_20261216.json
+          git commit -m "Inventory all tracked join and analysis files"
+          git pull --rebase origin research/acquisition-qa-r142
+          git push
