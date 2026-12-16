@@ -58,3 +58,9 @@ DOT219：修正後CSVとQA、週フラグの検証処理を同じコミットで
 - [全国月次22候補の照合](../analysis_results/methodology_v12_new_monthly_reconciliation/source_reconciliation_22.csv)：計659行。既存16候補は一致、全死因死亡数の誤結合2候補は修正済み、外来患者数4候補は37組とは独立に探索分析。
 - [訂正2候補＋外来4候補の24モデル](../analysis_results/methodology_v12_new_monthly_reconciliation/corrected_and_new_6_sensitivity.csv)。
 - 誤結合に基づく候補448・498の旧統計結果・旧描画は論文で使用しない。新しいスクリーニングは探索用のままHOLD。正式採用0。
+
+## 企業倒産（全国月次・10業種）の追加分析（2026-12-16T09:54:00+09:00）
+- [新規業種別倒産結合表](national_month_industry_bankruptcy_join_20261216.csv)：候補429/479/529、計610業種・月行。元の倒産原典候補の数値と610/610一致、欠落0。正式QAはHOLD。
+- 各月の全国感染指標を10業種へ重複記録したため、610件を独立標本とは扱わず、10業種合計の全国月次23か月（候補429）・19か月（479/529）で分析した。
+- [新規分析12モデルと記述統計・前年同月比較](../analysis_results/methodology_v12_bankruptcy_industry/)：12/12探索的モデル成功。水準値と月次一次差分では関連の有意性が一致しない。因果推論・正式図表掲載不可。
+- [研究監査記録・出典・JST](../../management/BANKRUPTCY_INDUSTRY_ANALYSIS_AUDIT_20261216.md)。既存37組の正式実行セットは変更しない。
