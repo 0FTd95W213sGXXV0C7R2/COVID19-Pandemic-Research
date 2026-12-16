@@ -1,0 +1,66 @@
+{
+  "recorded_jst": "2026-12-16T10:56:35.502+09:00",
+  "status": "PROPOSED_EXPLORATORY_REANALYSIS_NOT_PREREGISTRATION_NOT_AUTHORIZATION",
+  "methodology": "v1.2",
+  "families": [
+    {
+      "id": "F_LABOUR_MONTHLY",
+      "candidates": [
+        40,
+        244
+      ],
+      "endpoint": "monthly unemployment rate percent; source table 0003005865; seasonal adjustment and series definition pending",
+      "primary": "M07 association with month-of-year and linear time trend, HAC lag 3; policy-specific separate models",
+      "sensitivity": "HAC lags 1 and 6; first differences; M03/M04 descriptive coefficients only until time-series inference plan validated",
+      "blockers": [
+        "monthly versus annual metadata discrepancy",
+        "seasonal adjustment status",
+        "policy-before-infection confounder series and timing",
+        "formal authorization"
+      ]
+    },
+    {
+      "id": "F_DEATH_PANEL",
+      "candidates": [
+        72,
+        140
+      ],
+      "endpoint": "monthly net cumulative reported deaths per 100000, not death-date mortality",
+      "primary": "M09 region and month fixed effects; region-cluster CR1; separate policy models",
+      "sensitivity": "upper/lower bounds; joint policy model; lagged pre-exposure epidemic severity only if independently validated",
+      "blockers": [
+        "regional source coverage and revision audit",
+        "pre-exposure epidemic confounding",
+        "formal authorization"
+      ]
+    }
+  ],
+  "multiplicity": "two-sided alpha .05; 95% intervals; BH within each fixed two-candidate primary family; no replacement by significant sensitivity models; no formal q until gates passed",
+  "checks": {
+    "monthly_rows": 36,
+    "monthly_crossfile_mismatch": 0,
+    "panel_rows": 1457,
+    "panel_regions": 47,
+    "panel_months": 31,
+    "regions_with_within_variation": {
+      "72": 21,
+      "140": 41
+    },
+    "panel_balanced_on_retained_window": true
+  },
+  "sources": [
+    {
+      "path": "data/analysis_ready/CROSS_DOMAIN_NATIONAL_MONTH_MASTER_CANDIDATE_20261215.csv",
+      "sha": "89fc6bca2da6dc3499756212fa210ddcbf7b189d"
+    },
+    {
+      "path": "data/analysis_ready/P_C02_UNEMPLOYMENT_MONTH_JOIN_CANDIDATE_20261215.csv",
+      "sha": "dcb9bb1f8e66d538f7a4dce76110e1b2cfdc5f07"
+    },
+    {
+      "path": "data/analysis_ready/CROSS_DOMAIN_PREFECTURE_MONTH_MASTER_CANDIDATE_20261215.csv",
+      "sha": "01a816219c305f3450c00e27f41c8d87153e1219"
+    }
+  ],
+  "note": "Already explored outcomes; prospective record for replay only. No estimation executed."
+}
