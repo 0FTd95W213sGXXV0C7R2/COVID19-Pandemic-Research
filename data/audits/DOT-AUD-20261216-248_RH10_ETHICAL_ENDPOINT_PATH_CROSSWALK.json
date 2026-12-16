@@ -1,0 +1,593 @@
+{
+  "id": "DOT-AUD-20261216-248",
+  "jst": "2026-12-16T23:32:48.526+09:00",
+  "head": "98c956f3cba22f1069fd00d2ab0382dea7072648",
+  "status": "INDEPENDENT_METADATA_CROSSWALK_ONLY",
+  "sources": [
+    {
+      "path": "management/V12_ETHICAL_VARIABLE_CLASSIFICATION_109_20261216.json",
+      "blob": "e676ea63943905aa5f7ca1506b86885e64ee9f10"
+    },
+    {
+      "path": "data/metadata/ANALYSIS_READINESS_GATE_109_20261215.json",
+      "blob": "7aa811b149a96459f68cba7abb19f2b9e8ae23c7"
+    },
+    {
+      "path": "data/audits/CODEX_ISSUE20_QA_ADOPTION_109.json",
+      "blob": "832b90ccce45b81e5ae9fc0de6f4f4fbb3270324"
+    },
+    {
+      "path": "management/V12_MULTIVARIABLE_PATH_HYPOTHESES_DRAFT_20261216.json",
+      "blob": "2cd680abff7064003c6d4afc75046d8e6cf8dfcb"
+    },
+    {
+      "path": "management/V12_PROPOSED_100_ANALYSIS_SCOPE_20261216.json",
+      "blob": "a8d683234f2f7f0fb2f5fd85a4e1f4fabf23145c"
+    },
+    {
+      "path": "management/V12_RESEARCH_HYPOTHESES_10_PAIR_SCOPE_114_DRAFT_20261216.json",
+      "blob": "34d460eabb831642e138efb8cba45f86d3c7d27e"
+    }
+  ],
+  "audit": {
+    "method": "Full deterministic policy/metadata crosswalk; no new primary-numeric verification or ethical adjudication",
+    "N": 109,
+    "k": 109,
+    "rate": 1,
+    "id_title_matches": 109,
+    "id_title_mismatches": 0,
+    "ethics_class_counts": {
+      "A": 15,
+      "B": 35,
+      "C": 21,
+      "D": 27,
+      "E": 11
+    },
+    "outcomes_proposed_A_or_B": 50,
+    "endpoint_role_not_analysis_authority": true
+  },
+  "draft_paths": {
+    "count": 9,
+    "level_B_proxies": 9,
+    "unique_endpoints": 8,
+    "directed_edge_occurrences": 31,
+    "old_scope_slots_matching": 16,
+    "current_114_directional_proposal_slots_matched": 23,
+    "current_missing_edge_occurrences": 8,
+    "matching_all_component_slots": [
+      "H02",
+      "H08",
+      "H09"
+    ],
+    "named_integration_evaluated_endpoints": 0,
+    "authorized_endpoints": 0
+  },
+  "results": [
+    {
+      "path": "H01",
+      "endpoint": "E00-8",
+      "title": "死亡者数及び死亡報告増分",
+      "scope": "全国・報告日別・累積死亡報告／日次増分／7日移動平均",
+      "qa": [
+        "PASS",
+        "PARTIAL_ACQUISITION",
+        "NOT_ASSESSED",
+        "NOT_AUTHORIZED"
+      ],
+      "endpoint_class": "B",
+      "edges": [
+        {
+          "x": "P01-6",
+          "y": "P02-1",
+          "proposed100_no": 67,
+          "reference_match": true,
+          "alternate_refs": [
+            67
+          ],
+          "rh10_current_proposals": [
+            66
+          ],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "P02-1",
+          "y": "E00-1",
+          "proposed100_no": 71,
+          "reference_match": true,
+          "alternate_refs": [
+            71
+          ],
+          "rh10_current_proposals": [
+            70
+          ],
+          "reversed_only_proposals": [
+            69
+          ]
+        },
+        {
+          "x": "E00-1",
+          "y": "A04-1",
+          "proposed100_no": null,
+          "reference_match": false,
+          "alternate_refs": [],
+          "rh10_current_proposals": [
+            97
+          ],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "A04-1",
+          "y": "E00-7",
+          "proposed100_no": null,
+          "reference_match": false,
+          "alternate_refs": [],
+          "rh10_current_proposals": [],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "E00-7",
+          "y": "E00-8",
+          "proposed100_no": null,
+          "reference_match": false,
+          "alternate_refs": [],
+          "rh10_current_proposals": [],
+          "reversed_only_proposals": []
+        }
+      ],
+      "ethical_connection_candidate": "生命の保護",
+      "measurement_limit": "報告日別の増分を累積・死亡日別・全死因死亡と区別する。政策による救命効果そのものではない。",
+      "current_numeric_path_ready": false
+    },
+    {
+      "path": "H02",
+      "endpoint": "A01-1",
+      "title": "救急搬送困難事案件数",
+      "scope": "週次・消防本部／都道府県別、コロナ疑い区分を含む候補",
+      "qa": [
+        "PASS",
+        "PARTIAL_ACQUISITION",
+        "NOT_ASSESSED",
+        "NOT_AUTHORIZED"
+      ],
+      "endpoint_class": "B",
+      "edges": [
+        {
+          "x": "P01-6",
+          "y": "A04-1",
+          "proposed100_no": 80,
+          "reference_match": true,
+          "alternate_refs": [
+            80
+          ],
+          "rh10_current_proposals": [
+            78
+          ],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "A04-1",
+          "y": "A01-1",
+          "proposed100_no": 98,
+          "reference_match": true,
+          "alternate_refs": [
+            98
+          ],
+          "rh10_current_proposals": [
+            94
+          ],
+          "reversed_only_proposals": []
+        }
+      ],
+      "ethical_connection_candidate": "救急医療へのアクセス",
+      "measurement_limit": "消防本部の報告件数。住民全員の受診拒否率や死亡結果ではない。区域・分母を揃える。",
+      "current_numeric_path_ready": false
+    },
+    {
+      "path": "H03",
+      "endpoint": "C02-2",
+      "title": "完全失業率",
+      "scope": "全国・暦年・性別（総数・男性・女性）・完全失業率（％）",
+      "qa": [
+        "PASS",
+        "COMPLETE",
+        "NOT_ASSESSED",
+        "NOT_AUTHORIZED"
+      ],
+      "endpoint_class": "B",
+      "edges": [
+        {
+          "x": "P01-10",
+          "y": "P02-1",
+          "proposed100_no": 99,
+          "reference_match": true,
+          "alternate_refs": [
+            99
+          ],
+          "rh10_current_proposals": [
+            95
+          ],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "P02-1",
+          "y": "C04-9",
+          "proposed100_no": null,
+          "reference_match": false,
+          "alternate_refs": [],
+          "rh10_current_proposals": [
+            101
+          ],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "C04-9",
+          "y": "C02-15",
+          "proposed100_no": null,
+          "reference_match": false,
+          "alternate_refs": [],
+          "rh10_current_proposals": [
+            102
+          ],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "C02-15",
+          "y": "C02-2",
+          "proposed100_no": null,
+          "reference_match": false,
+          "alternate_refs": [],
+          "rh10_current_proposals": [],
+          "reversed_only_proposals": []
+        }
+      ],
+      "ethical_connection_candidate": "生活保障",
+      "measurement_limit": "失業率は労働力人口を分母にする。困窮率、給付未受給率、労働力外への移行を直接測らない。",
+      "current_numeric_path_ready": false
+    },
+    {
+      "path": "H04",
+      "endpoint": "H02-11",
+      "title": "自殺死亡数及び死亡率の公的集計",
+      "scope": "全国年齢・性別死亡数・死亡率、2020年度職業・産業・地域別",
+      "qa": [
+        "PASS",
+        "PARTIAL_ACQUISITION",
+        "NOT_ASSESSED",
+        "NOT_AUTHORIZED"
+      ],
+      "endpoint_class": "B",
+      "edges": [
+        {
+          "x": "P01-12",
+          "y": "P02-1",
+          "proposed100_no": 69,
+          "reference_match": true,
+          "alternate_refs": [
+            69
+          ],
+          "rh10_current_proposals": [
+            68
+          ],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "P02-1",
+          "y": "H02-8",
+          "proposed100_no": null,
+          "reference_match": false,
+          "alternate_refs": [],
+          "rh10_current_proposals": [],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "H02-8",
+          "y": "H02-3",
+          "proposed100_no": null,
+          "reference_match": false,
+          "alternate_refs": [],
+          "rh10_current_proposals": [
+            105
+          ],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "H02-3",
+          "y": "H02-11",
+          "proposed100_no": null,
+          "reference_match": false,
+          "alternate_refs": [],
+          "rh10_current_proposals": [
+            106
+          ],
+          "reversed_only_proposals": []
+        }
+      ],
+      "ethical_connection_candidate": "生命・精神的健康",
+      "measurement_limit": "自殺死亡は抑うつ・相談の利用件数とは別。集団指標間の経路から個人の因果関係を導かない。",
+      "current_numeric_path_ready": false
+    },
+    {
+      "path": "H05",
+      "endpoint": "A03-6",
+      "title": "がん診断時の進行度",
+      "scope": "全国・継続参加施設別集計・がん種別・病期別",
+      "qa": [
+        "PASS",
+        "PARTIAL_ACQUISITION",
+        "NOT_ASSESSED",
+        "NOT_AUTHORIZED"
+      ],
+      "endpoint_class": "B",
+      "edges": [
+        {
+          "x": "P01-6",
+          "y": "A02-1",
+          "proposed100_no": 85,
+          "reference_match": true,
+          "alternate_refs": [
+            85
+          ],
+          "rh10_current_proposals": [
+            83
+          ],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "A02-1",
+          "y": "A03-4",
+          "proposed100_no": null,
+          "reference_match": false,
+          "alternate_refs": [],
+          "rh10_current_proposals": [],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "A03-4",
+          "y": "A03-6",
+          "proposed100_no": 23,
+          "reference_match": true,
+          "alternate_refs": [
+            23
+          ],
+          "rh10_current_proposals": [
+            23
+          ],
+          "reversed_only_proposals": []
+        }
+      ],
+      "ethical_connection_candidate": "診療機会・健康",
+      "measurement_limit": "継続参加施設の診断時病期。未受診や受診拒否を直接測定せず、症例構成と施設選択に注意。",
+      "current_numeric_path_ready": false
+    },
+    {
+      "path": "H06",
+      "endpoint": "C01-12",
+      "title": "不登校児童生徒数",
+      "scope": "2017・2018年度：全国・47都道府県・小中合計；2024年度：全国・小中別；高校全国・年度・人数/千人当たり/新規/継続",
+      "qa": [
+        "PASS",
+        "PARTIAL_ACQUISITION",
+        "NOT_ASSESSED",
+        "NOT_AUTHORIZED"
+      ],
+      "endpoint_class": "B",
+      "edges": [
+        {
+          "x": "P01-8",
+          "y": "C01-9",
+          "proposed100_no": null,
+          "reference_match": false,
+          "alternate_refs": [],
+          "rh10_current_proposals": [],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "C01-9",
+          "y": "C01-16",
+          "proposed100_no": 54,
+          "reference_match": true,
+          "alternate_refs": [
+            54
+          ],
+          "rh10_current_proposals": [
+            53
+          ],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "C01-16",
+          "y": "C01-12",
+          "proposed100_no": null,
+          "reference_match": false,
+          "alternate_refs": [],
+          "rh10_current_proposals": [],
+          "reversed_only_proposals": []
+        }
+      ],
+      "ethical_connection_candidate": "児童福祉・教育機会",
+      "measurement_limit": "不登校人数は学力格差を直接測らない。学力・所得別の格差を主張するには同じ層の分母と結果が必要。",
+      "current_numeric_path_ready": false
+    },
+    {
+      "path": "H07",
+      "endpoint": "B01-7",
+      "title": "心理的負担",
+      "scope": "回答者・回答病院別集計",
+      "qa": [
+        "PASS",
+        "PARTIAL_ACQUISITION",
+        "NOT_ASSESSED",
+        "NOT_AUTHORIZED"
+      ],
+      "endpoint_class": "B",
+      "edges": [
+        {
+          "x": "A04-1",
+          "y": "A05-13",
+          "proposed100_no": null,
+          "reference_match": false,
+          "alternate_refs": [],
+          "rh10_current_proposals": [],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "A05-13",
+          "y": "B01-5",
+          "proposed100_no": 65,
+          "reference_match": true,
+          "alternate_refs": [
+            65
+          ],
+          "rh10_current_proposals": [
+            64
+          ],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "B01-5",
+          "y": "B01-7",
+          "proposed100_no": null,
+          "reference_match": false,
+          "alternate_refs": [],
+          "rh10_current_proposals": [
+            114
+          ],
+          "reversed_only_proposals": []
+        }
+      ],
+      "ethical_connection_candidate": "医療従事者の安全・福祉",
+      "measurement_limit": "回答者が申告した心理的負担。勤務データとの同一対象照合なしに負荷の因果や安全基準違反を推定しない。",
+      "current_numeric_path_ready": false
+    },
+    {
+      "path": "H08",
+      "endpoint": "H02-11",
+      "title": "自殺死亡数及び死亡率の公的集計",
+      "scope": "全国年齢・性別死亡数・死亡率、2020年度職業・産業・地域別",
+      "qa": [
+        "PASS",
+        "PARTIAL_ACQUISITION",
+        "NOT_ASSESSED",
+        "NOT_AUTHORIZED"
+      ],
+      "endpoint_class": "B",
+      "edges": [
+        {
+          "x": "P01-6",
+          "y": "P02-1",
+          "proposed100_no": 67,
+          "reference_match": true,
+          "alternate_refs": [
+            67
+          ],
+          "rh10_current_proposals": [
+            66
+          ],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "P02-1",
+          "y": "E00-1",
+          "proposed100_no": 71,
+          "reference_match": true,
+          "alternate_refs": [
+            71
+          ],
+          "rh10_current_proposals": [
+            70
+          ],
+          "reversed_only_proposals": [
+            69
+          ]
+        },
+        {
+          "x": "E00-1",
+          "y": "C02-2",
+          "proposed100_no": 72,
+          "reference_match": true,
+          "alternate_refs": [
+            72
+          ],
+          "rh10_current_proposals": [
+            71
+          ],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "C02-2",
+          "y": "H02-11",
+          "proposed100_no": null,
+          "reference_match": false,
+          "alternate_refs": [],
+          "rh10_current_proposals": [
+            104
+          ],
+          "reversed_only_proposals": []
+        }
+      ],
+      "ethical_connection_candidate": "生命・精神的健康",
+      "measurement_limit": "集団の公表死亡を、個人の感染・失業・自殺の連鎖と同一視しない。",
+      "current_numeric_path_ready": false
+    },
+    {
+      "path": "H09",
+      "endpoint": "H01-11",
+      "title": "COVID-19後遺症",
+      "scope": "八尾市・札幌市、成人・小児別、感染後3・12・24か月、自己申告罹患後症状割合（%）",
+      "qa": [
+        "PASS",
+        "PARTIAL_ACQUISITION",
+        "NOT_ASSESSED",
+        "NOT_AUTHORIZED"
+      ],
+      "endpoint_class": "B",
+      "edges": [
+        {
+          "x": "P01-6",
+          "y": "P02-1",
+          "proposed100_no": 67,
+          "reference_match": true,
+          "alternate_refs": [
+            67
+          ],
+          "rh10_current_proposals": [
+            66
+          ],
+          "reversed_only_proposals": []
+        },
+        {
+          "x": "P02-1",
+          "y": "E00-1",
+          "proposed100_no": 71,
+          "reference_match": true,
+          "alternate_refs": [
+            71
+          ],
+          "rh10_current_proposals": [
+            70
+          ],
+          "reversed_only_proposals": [
+            69
+          ]
+        },
+        {
+          "x": "E00-1",
+          "y": "H01-11",
+          "proposed100_no": 90,
+          "reference_match": true,
+          "alternate_refs": [
+            90
+          ],
+          "rh10_current_proposals": [
+            88
+          ],
+          "reversed_only_proposals": []
+        }
+      ],
+      "ethical_connection_candidate": "長期の健康・福祉",
+      "measurement_limit": "八尾市・札幌市の自己申告を全国や新規症状発生率に外挿しない。追跡時点・回答率・対象定義の一致が必要。",
+      "current_numeric_path_ready": false
+    }
+  ],
+  "next": "At review, require each endpoint to name what it measures and the ethical question, then separately verify unit, denominator, same observation key and timing. A numerical gap or absent slot is not a request to fill/impute or to add pairs. No formal scope, adoption, HOLD, or methods changes."
+}
