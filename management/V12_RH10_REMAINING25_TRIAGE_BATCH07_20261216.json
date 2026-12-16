@@ -1,0 +1,551 @@
+{
+  "recorded_jst": "2026-12-16T14:13:39.809+09:00",
+  "status": "DRAFT_INITIAL_TRIAGE_COMPLETE_NOT_FULL_QA",
+  "source": {
+    "path": "management/V12_RH10_114_SOURCE_LOCATION_AUDIT_DRAFT_20261216.json",
+    "sha": "ce348587bc9bc9253c8f69bca8e0d017228edc89"
+  },
+  "previous_reviewed": 89,
+  "additional": 25,
+  "all_triaged": 114,
+  "full_target_join_structure_checks": 56,
+  "proxy_joins_total": 5,
+  "prior_compatibility_reviews": 31,
+  "additional_gates": 22,
+  "proxies": [
+    {
+      "no": 90,
+      "rows": 36,
+      "status": "PROXY_JOIN",
+      "uncertain": 2
+    },
+    {
+      "no": 91,
+      "rows": 36,
+      "status": "PROXY_JOIN",
+      "uncertain": 0
+    },
+    {
+      "no": 97,
+      "rows": 7,
+      "status": "PROXY_JOIN"
+    }
+  ],
+  "rows": [
+    {
+      "no": 12,
+      "x": "P01-10",
+      "y": "E00-1",
+      "candidate_id": "297",
+      "status": "DESIGN_HOLD",
+      "reason": "東京都限定の時短条件と全国陽性者数を直接結合しない。東京都日次の対象条件と感染系列を確認。",
+      "source_locations": [
+        {
+          "path": "data/analysis_ready/items/P01-10.csv",
+          "sha": "5f6c6a93c8b1528d4eadcb37d876029fe11b92d4"
+        },
+        {
+          "path": "data/analysis_ready/schema16/P01-10.csv",
+          "sha": "d64e3f6670f85fd4d21b9e08a8ecd55827098c18"
+        },
+        {
+          "path": "data/analysis_items/E00-1.csv",
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "evidence_level": "SOURCE_RECORD_OR_PREVIOUS_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 21,
+      "x": "P01-6",
+      "y": "A02-14",
+      "candidate_id": "81",
+      "status": "SOURCE_REVIEW",
+      "reason": "2023年オンライン調査、6か月想起。宣言期の同一対象に対応しない。",
+      "source_locations": [
+        {
+          "path": "data/analysis_ready/items/P01-6.csv",
+          "sha": "100387c00a92d705c1fe57e3eab5bcb365f71033"
+        },
+        {
+          "path": "data/analysis_ready/schema16/P01-6.csv",
+          "sha": "8c666fa4b85ca922c03198b5ac5c2b60236bb0d8"
+        },
+        {
+          "path": "data/analysis_items/A02-14.csv",
+          "sha": "6f4eefff6e1f77cab7214bdd8783c4bc535ba566"
+        }
+      ],
+      "evidence_level": "SOURCE_RECORD_OR_PREVIOUS_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 22,
+      "x": "P01-6",
+      "y": "A03-4",
+      "candidate_id": "82",
+      "status": "JOIN_QA_PENDING",
+      "reason": "がん検診原本の地域・がん種・年度・分母を確認してから宣言期間と照合。",
+      "source_locations": [
+        {
+          "path": "data/analysis_ready/items/P01-6.csv",
+          "sha": "100387c00a92d705c1fe57e3eab5bcb365f71033"
+        },
+        {
+          "path": "data/analysis_ready/schema16/P01-6.csv",
+          "sha": "8c666fa4b85ca922c03198b5ac5c2b60236bb0d8"
+        },
+        {
+          "path": "data/analysis_items/A03-4.csv",
+          "sha": "2d709484cb3a1fb0c84d83f339d8ca9e9cec6d0a"
+        }
+      ],
+      "evidence_level": "PROVISIONAL_GATE_NOT_FULL_CONTENT_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 23,
+      "x": "A03-4",
+      "y": "A03-6",
+      "candidate_id": null,
+      "status": "JOIN_QA_PENDING",
+      "reason": "検診と院内がん登録は対象施設・集団が異なり得る。同一がん種・診断年・病期分母を確認。",
+      "source_locations": [
+        {
+          "path": "data/analysis_items/A03-4.csv",
+          "sha": "2d709484cb3a1fb0c84d83f339d8ca9e9cec6d0a"
+        },
+        {
+          "path": "data/analysis_items/A03-6.csv",
+          "sha": "42c61e52c90ebd4d73befd96425e8fecf67e5b9f"
+        }
+      ],
+      "evidence_level": "PROVISIONAL_GATE_NOT_FULL_CONTENT_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 39,
+      "x": "P01-10",
+      "y": "C02-15",
+      "candidate_id": "306",
+      "status": "DESIGN_HOLD",
+      "reason": "東京都時短条件と全国業種別雇用指数を直接結合不可。既存306名のファイルは時短以外の予測変数。",
+      "source_locations": [
+        {
+          "path": "data/analysis_ready/items/P01-10.csv",
+          "sha": "5f6c6a93c8b1528d4eadcb37d876029fe11b92d4"
+        },
+        {
+          "path": "data/analysis_ready/schema16/P01-10.csv",
+          "sha": "d64e3f6670f85fd4d21b9e08a8ecd55827098c18"
+        },
+        {
+          "path": "data/analysis_items/C02-15.csv",
+          "sha": "c67c4098c71c39b0dc8864ab008213b6ea2ea3f4"
+        }
+      ],
+      "evidence_level": "SOURCE_RECORD_OR_PREVIOUS_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 40,
+      "x": "P01-10",
+      "y": "C04-9",
+      "candidate_id": "312",
+      "status": "DESIGN_HOLD",
+      "reason": "東京都時短条件と全国飲食店売上高の範囲不一致。",
+      "source_locations": [
+        {
+          "path": "data/analysis_ready/items/P01-10.csv",
+          "sha": "5f6c6a93c8b1528d4eadcb37d876029fe11b92d4"
+        },
+        {
+          "path": "data/analysis_ready/schema16/P01-10.csv",
+          "sha": "d64e3f6670f85fd4d21b9e08a8ecd55827098c18"
+        },
+        {
+          "path": "data/analysis_items/C04-9.csv",
+          "sha": "a37f19d37f824b15ba3b0103d4dddad611f60425"
+        }
+      ],
+      "evidence_level": "SOURCE_RECORD_OR_PREVIOUS_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 41,
+      "x": "P01-10",
+      "y": "C04-4",
+      "candidate_id": "311",
+      "status": "DESIGN_HOLD",
+      "reason": "東京都時短条件と全国業種別倒産の範囲不一致。",
+      "source_locations": [
+        {
+          "path": "data/analysis_ready/items/P01-10.csv",
+          "sha": "5f6c6a93c8b1528d4eadcb37d876029fe11b92d4"
+        },
+        {
+          "path": "data/analysis_ready/schema16/P01-10.csv",
+          "sha": "d64e3f6670f85fd4d21b9e08a8ecd55827098c18"
+        },
+        {
+          "path": "data/analysis_items/C04-4.csv",
+          "sha": "e59093dbdd017dacdd361812e9a0a11e3fd3c0db"
+        }
+      ],
+      "evidence_level": "SOURCE_RECORD_OR_PREVIOUS_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 67,
+      "x": "P01-7",
+      "y": "P02-1",
+      "candidate_id": "203",
+      "status": "JOIN_QA_PENDING",
+      "reason": "重点措置の都道府県日次適用と人流共通日。非適用日を未確認のままゼロにしない。",
+      "source_locations": [
+        {
+          "path": "data/analysis_ready/items/P01-7.csv",
+          "sha": "bd5cfa727a679830767d77bde49272bf4c2f913c"
+        },
+        {
+          "path": "data/analysis_ready/schema16/P01-7.csv",
+          "sha": "3a4da04aedb8c03459be736211f82c3d02c4e66b"
+        },
+        {
+          "path": "data/analysis_ready/items/P02-1.csv",
+          "sha": "3d56c83a911b0d4f3495b1dc840b6ba3a0b99fa8"
+        },
+        {
+          "path": "data/analysis_ready/schema16/P02-1.csv",
+          "sha": "b529f67a7a2f6a35ef00954e02abff413b1ee02b"
+        }
+      ],
+      "evidence_level": "PROVISIONAL_GATE_NOT_FULL_CONTENT_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 77,
+      "x": "P01-2",
+      "y": "A04-1",
+      "candidate_id": "5",
+      "status": "JOIN_QA_PENDING",
+      "reason": "全国厳格度とG-MIS報告施設入院数の同日候補。原本・報告率・全国カバー範囲を確認。",
+      "source_locations": [
+        {
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        },
+        {
+          "path": "data/analysis_items/A04-1.csv",
+          "sha": "33979b6fea08a39291bc0ea78edbefa258939c6f"
+        }
+      ],
+      "evidence_level": "PROVISIONAL_GATE_NOT_FULL_CONTENT_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 78,
+      "x": "P01-6",
+      "y": "A04-1",
+      "candidate_id": "73",
+      "status": "JOIN_QA_PENDING",
+      "reason": "宣言と入院数の同一地域・日付候補。重点措置用G-MISスナップショットだけでは宣言期を代表しない。",
+      "source_locations": [
+        {
+          "path": "data/analysis_ready/items/P01-6.csv",
+          "sha": "100387c00a92d705c1fe57e3eab5bcb365f71033"
+        },
+        {
+          "path": "data/analysis_ready/schema16/P01-6.csv",
+          "sha": "8c666fa4b85ca922c03198b5ac5c2b60236bb0d8"
+        },
+        {
+          "path": "data/analysis_items/A04-1.csv",
+          "sha": "33979b6fea08a39291bc0ea78edbefa258939c6f"
+        }
+      ],
+      "evidence_level": "PROVISIONAL_GATE_NOT_FULL_CONTENT_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 87,
+      "x": "P01-2",
+      "y": "H01-2",
+      "candidate_id": "18",
+      "status": "SOURCE_REVIEW",
+      "reason": "死因階層・性別の重複加算禁止。年次の数値は年齢未調整。死因の事前選定が必要。",
+      "source_locations": [
+        {
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        },
+        {
+          "path": "data/analysis_items/H01-2.csv",
+          "sha": "49c470f5320278587235a4a8f7c04fb409a5a059"
+        }
+      ],
+      "evidence_level": "SOURCE_RECORD_OR_PREVIOUS_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 88,
+      "x": "E00-1",
+      "y": "H01-11",
+      "candidate_id": "402",
+      "status": "SOURCE_REVIEW",
+      "reason": "2024年度の八尾市等の自己申告後遺症割合、感染時期不明。全国報告陽性者と直接結合不可。",
+      "source_locations": [
+        {
+          "path": "data/analysis_items/E00-1.csv",
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        },
+        {
+          "path": "data/analysis_items/H01-11.csv",
+          "sha": "5f5808b79fc644f0f46a8df8bff2dfbfd1295ef9"
+        }
+      ],
+      "evidence_level": "SOURCE_RECORD_OR_PREVIOUS_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 89,
+      "x": "P01-6",
+      "y": "H04-9",
+      "candidate_id": "96",
+      "status": "JOIN_QA_PENDING",
+      "reason": "障害福祉の9月スナップショット既存表に候補96なし。地域・サービス・年度・対象者を確認。",
+      "source_locations": [
+        {
+          "path": "data/analysis_ready/items/P01-6.csv",
+          "sha": "100387c00a92d705c1fe57e3eab5bcb365f71033"
+        },
+        {
+          "path": "data/analysis_ready/schema16/P01-6.csv",
+          "sha": "8c666fa4b85ca922c03198b5ac5c2b60236bb0d8"
+        },
+        {
+          "path": "data/analysis_items/H04-9.csv",
+          "sha": "c92bdd11df14299dbc595d6a49351cefc28f5dd9"
+        }
+      ],
+      "evidence_level": "PROVISIONAL_GATE_NOT_FULL_CONTENT_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 92,
+      "x": "P01-2",
+      "y": "C07-9",
+      "candidate_id": "54",
+      "status": "SOURCE_REVIEW",
+      "reason": "文化活動参加率の調査年と参照年、設問・母集団を区別。参加機会制限の直接指標ではない。",
+      "source_locations": [
+        {
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        },
+        {
+          "path": "data/analysis_items/C07-9.csv",
+          "sha": "d4dfc17ef4b2b1ccdcbb65ea132589693c19cd0c"
+        }
+      ],
+      "evidence_level": "SOURCE_RECORD_OR_PREVIOUS_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 94,
+      "x": "A04-1",
+      "y": "A01-1",
+      "candidate_id": "664",
+      "status": "JOIN_QA_PENDING",
+      "reason": "入院患者ストックと消防本部の搬送困難件数は管轄・日付・分母を要確認。大容量個別本体未読。",
+      "source_locations": [
+        {
+          "path": "data/analysis_items/A04-1.csv",
+          "sha": "33979b6fea08a39291bc0ea78edbefa258939c6f"
+        },
+        {
+          "path": "data/analysis_items/A01-1.csv",
+          "sha": "854718a4e2049f828d9c6078931a961fd20809f4"
+        }
+      ],
+      "evidence_level": "PROVISIONAL_GATE_NOT_FULL_CONTENT_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 95,
+      "x": "P01-10",
+      "y": "P02-1",
+      "candidate_id": "316",
+      "status": "DESIGN_HOLD",
+      "reason": "東京都時短の適用期間と東京都人流の共通日を確認。全国一般化不可。",
+      "source_locations": [
+        {
+          "path": "data/analysis_ready/items/P01-10.csv",
+          "sha": "5f6c6a93c8b1528d4eadcb37d876029fe11b92d4"
+        },
+        {
+          "path": "data/analysis_ready/schema16/P01-10.csv",
+          "sha": "d64e3f6670f85fd4d21b9e08a8ecd55827098c18"
+        },
+        {
+          "path": "data/analysis_ready/items/P02-1.csv",
+          "sha": "3d56c83a911b0d4f3495b1dc840b6ba3a0b99fa8"
+        },
+        {
+          "path": "data/analysis_ready/schema16/P02-1.csv",
+          "sha": "b529f67a7a2f6a35ef00954e02abff413b1ee02b"
+        }
+      ],
+      "evidence_level": "PROVISIONAL_GATE_NOT_FULL_CONTENT_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 100,
+      "x": "DERIVED-BED-OCCUPANCY",
+      "y": "A01-1",
+      "candidate_id": null,
+      "status": "PARTIAL_DERIVATION",
+      "reason": "G-MIS報告施設の即応病床比329行を算出済み。消防本部の搬送総数・管轄対応未確定のため目的組は未結合。",
+      "source_locations": [
+        {
+          "path": "data/analysis_items/A01-1.csv",
+          "sha": "854718a4e2049f828d9c6078931a961fd20809f4"
+        }
+      ],
+      "evidence_level": "SOURCE_RECORD_OR_PREVIOUS_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 102,
+      "x": "C04-9",
+      "y": "C02-15",
+      "candidate_id": null,
+      "status": "JOIN_QA_PENDING",
+      "reason": "名目売上高、雇用指数の産業分類・同一業種・物価調整を確認。",
+      "source_locations": [
+        {
+          "path": "data/analysis_items/C04-9.csv",
+          "sha": "a37f19d37f824b15ba3b0103d4dddad611f60425"
+        },
+        {
+          "path": "data/analysis_items/C02-15.csv",
+          "sha": "c67c4098c71c39b0dc8864ab008213b6ea2ea3f4"
+        }
+      ],
+      "evidence_level": "PROVISIONAL_GATE_NOT_FULL_CONTENT_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 108,
+      "x": "A03-4",
+      "y": "A03-14",
+      "candidate_id": null,
+      "status": "SOURCE_REVIEW",
+      "reason": "単一病院の受診までの日数と全国・地域の検診率に共通患者キーなし。",
+      "source_locations": [
+        {
+          "path": "data/analysis_items/A03-4.csv",
+          "sha": "2d709484cb3a1fb0c84d83f339d8ca9e9cec6d0a"
+        },
+        {
+          "path": "data/analysis_items/A03-14.csv",
+          "sha": "e3013fd74c97e180cfe1989a1db5374fdff4dc7f"
+        }
+      ],
+      "evidence_level": "SOURCE_RECORD_OR_PREVIOUS_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 109,
+      "x": "A03-14",
+      "y": "A03-6",
+      "candidate_id": null,
+      "status": "SOURCE_REVIEW",
+      "reason": "単一病院の診断遅延調査と全国参加施設の院内がん登録は同一患者集団ではない。",
+      "source_locations": [
+        {
+          "path": "data/analysis_items/A03-14.csv",
+          "sha": "e3013fd74c97e180cfe1989a1db5374fdff4dc7f"
+        },
+        {
+          "path": "data/analysis_items/A03-6.csv",
+          "sha": "42c61e52c90ebd4d73befd96425e8fecf67e5b9f"
+        }
+      ],
+      "evidence_level": "SOURCE_RECORD_OR_PREVIOUS_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 111,
+      "x": "C01-9",
+      "y": "C01-8",
+      "candidate_id": null,
+      "status": "DEFINITION_HOLD",
+      "reason": "学習時間C01-8の正式指標・原本所在未確認。",
+      "source_locations": [
+        {
+          "path": "data/analysis_items/C01-9.csv",
+          "sha": "ce989280fcc467637dae5fe01d0cbbcbc9349db6"
+        }
+      ],
+      "evidence_level": "SOURCE_RECORD_OR_PREVIOUS_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 112,
+      "x": "C01-8",
+      "y": "C01-1",
+      "candidate_id": null,
+      "status": "DEFINITION_HOLD",
+      "reason": "学習時間の正式指標・学力尺度・対象集団の確認が必要。",
+      "source_locations": [
+        {
+          "path": "data/analysis_items/C01-1.csv",
+          "sha": "15118c0fc8686c2bcaae940213f9c625c956be2a"
+        },
+        {
+          "path": "data/analysis_ready/items/C01-1.csv",
+          "sha": "ba75752c2b5ff12a9a6ecd9191b8e1b173e0f370"
+        },
+        {
+          "path": "data/analysis_ready/items/C01-1_migration_audit_20261215.json",
+          "sha": "bea1a2b12842fc2bd174b38214722403823b1d62"
+        },
+        {
+          "path": "data/analysis_ready/schema16/C01-1.csv",
+          "sha": "fb1eda21d92ce3db36af10ac90d352ed9c5c58b4"
+        }
+      ],
+      "evidence_level": "SOURCE_RECORD_OR_PREVIOUS_AUDIT",
+      "formal_permission": "NOT_AUTHORIZED"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "data/analysis_ready/RH10_POLICY_UNEMPLOYMENT_INPATIENT_PROXY_BATCH07_20261216.csv",
+      "sha": "687de2b39dfbada4c54595707227601be7993c8f",
+      "rows": 79,
+      "verified": true
+    },
+    {
+      "path": "data/analysis_ready/RH10_GMIS_REPORTED_BED_OCCUPANCY_BATCH07_20261216.csv",
+      "sha": "c9b017ebc133b7773f9613dbdbc0c7a9d95afbcb",
+      "rows": 329,
+      "verified": true
+    }
+  ],
+  "notes": "All 114 have first-pass routing, not all source contents independently inspected. 22 gates include 9 provisional gates and one partial derivation. No new statistical tests, no scope approval, no source QA upgrade. Prior 56 structural count includes limited descriptive series, not formal eligibility."
+}
