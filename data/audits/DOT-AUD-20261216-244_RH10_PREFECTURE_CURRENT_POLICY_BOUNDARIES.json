@@ -1,0 +1,86 @@
+{
+  "id": "DOT-AUD-20261216-244",
+  "recorded_jst": "2026-12-16T21:30:02.989+09:00",
+  "head": "09c4b60179bca4e51acc98db8beb83e7c7d4af82",
+  "scope": "Full audit of revised policy side for RH10 6/32/83 and death outcome for pair 6 only. No analysis or adoption change.",
+  "policy_original": {
+    "path": "data/policy/verified/policy_intervals.csv",
+    "blob": "cb070fc3f37f8b1988c8e0101f7cf89b80174cb7",
+    "source_scope": "88 already source-verified emergency intervals, from 177 total legal emergency/priority intervals; priority intentionally excluded"
+  },
+  "national_non_designation_evidence": {
+    "path": "data/audits/DOT-AUD-20261216-239_NATIONAL_NON_DESIGNATION_WINDOWS.json",
+    "blob": "4838cd86a3a47b6dd6ae97c7e8ccc5d7feba3ba8",
+    "use": "counterpart coverage audit only; not included in candidate output or a zero for local policy"
+  },
+  "death_original": {
+    "path": "data/raw/e00/mhlw_deaths_cumulative_daily_20230830.csv",
+    "blob": "854a92f201a755e83b0049ed0f061e79e8a3622b",
+    "scope": "MHLW reported cumulative death counts, source file begins 2020-05-09; previous month-end as baseline, no fill"
+  },
+  "method": "Purposeful exhaustive enumeration. Recompute daily inclusive starts and inclusive ends except end-day upper-only for 2020 release boundaries; independent per-prefecture day membership and calendar intersections. Legacy removes 2020 start from lower only. Verify lower/upper/legacy/calendar/unknown days and the two recorded shares. For monthly death net reported count, subtract previous month-end cumulative from current month-end cumulative when both exist.",
+  "audit": {
+    "N_policy": 2464,
+    "k_policy": 2464,
+    "rate": 1,
+    "policy_matching_rows": 2464,
+    "policy_mismatch_rows": 0,
+    "policy_undetermined": 0,
+    "outcome_6_n": 1692,
+    "outcome_6_value_match": 1457,
+    "outcome_6_preserved_blank_no_baseline": 235,
+    "outcome_6_numeric_mismatch": 0
+  },
+  "results": {
+    "rr": [
+      {
+        "no": 6,
+        "path": "data/analysis_unified/rh10/revisions/pair_006_current_boundary_v1.csv",
+        "blob": "fa42fac10a319f6f5bfe7aea65040a9e6c248bb3",
+        "rows": 1692,
+        "changed_lower_vs_legacy": 47,
+        "confirmed_zero_days_in_unverified_outer_by_row": 33981,
+        "remaining_days_in_unverified_outer_by_row": 14030,
+        "rows_whose_outer_area_is_all_confirmed_zero": 1054,
+        "matched_death_n": 1457,
+        "blank_missing_death_n": 235,
+        "negative_net_revisions": 0,
+        "fail_count": 0,
+        "samples": []
+      },
+      {
+        "no": 32,
+        "path": "data/analysis_unified/rh10/revisions/pair_032_current_boundary_v1.csv",
+        "blob": "450c4506f93fa83f78b6d5fbd6d6f0f9a8df8c91",
+        "rows": 631,
+        "changed_lower_vs_legacy": 315,
+        "confirmed_zero_days_in_unverified_outer_by_row": 112569,
+        "remaining_days_in_unverified_outer_by_row": 94307,
+        "rows_whose_outer_area_is_all_confirmed_zero": 26,
+        "fail_count": 0,
+        "samples": []
+      },
+      {
+        "no": 83,
+        "path": "data/analysis_unified/rh10/revisions/pair_083_current_boundary_v1.csv",
+        "blob": "56f9dbb63d97df12f8f58bef33f9fc4a15d73324",
+        "rows": 141,
+        "changed_lower_vs_legacy": 47,
+        "confirmed_zero_days_in_unverified_outer_by_row": 33981,
+        "remaining_days_in_unverified_outer_by_row": 14030,
+        "rows_whose_outer_area_is_all_confirmed_zero": 4,
+        "fail_count": 0,
+        "samples": []
+      }
+    ],
+    "unique_policy_region_windows": 1927,
+    "unique_source_death_boundary_cells": 1504
+  },
+  "limits": [
+    "Policy-window counts across pair rows overlap and must not be added as unique prefecture-days. Case counting and official source re-download not part of this audit.",
+    "Death counts are changes in reported cumulative counts, not actual deaths by date of occurrence, nor all-cause deaths. Outcome sides of pairs 32 and 83 not tested this run.",
+    "Known non-designation windows can reduce unknown coverage if separately applied, but do not establish non-designation for the remainder or rule out independent local policies.",
+    "Prior calendar vintage is retained; do not treat new policy day counts as equal to old. Existing permissions and HOLD retained."
+  ],
+  "next": "If an exact-exposure workflow needs the five non-designation windows, apply them through the separately tracked coverage gate, retain unknown days and uncertain end boundaries. Independently check outcomes 32/83 only if required for current reuse."
+}
