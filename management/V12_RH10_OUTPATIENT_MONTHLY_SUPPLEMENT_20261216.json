@@ -1,6 +1,6 @@
 {
   "stage": 44,
-  "recorded_jst": "2026-12-16T20:57:32+09:00",
+  "recorded_jst": "2026-12-16T20:58:09+09:00",
   "status": "NUMERIC_REPLAY_ONLY_NOT_AUTHORIZED",
   "sources": [
     {
@@ -34,14 +34,15 @@
   ],
   "supplement": {
     "path": "data/analysis_unified/rh10/revisions/A02-1_national_monthly_v1.csv",
-    "blob": "f9060707cd839c5e4e25339474d6eab33d9fc08c",
-    "rows": 252,
-    "unique_keys": 252,
+    "blob": "5191a97023ae04d3a73bcf3585c03e888ae1b4eb",
+    "rows": 288,
+    "unique_keys": 288,
     "first": "2017-01-01",
     "last": "2024-12-01",
-    "crosscheck": 252,
-    "matched": 252,
-    "differences": []
+    "crosscheck": 288,
+    "matched": 288,
+    "differences": [],
+    "added_2021": 36
   },
   "compressed_manifest_entries": [
     {
@@ -170,108 +171,108 @@
         "x_old": "154777",
         "x_new": 154777,
         "y_old": "33995036",
-        "y_new": null,
+        "y_new": "33995036",
         "x_match": true,
-        "y_match": false
+        "y_match": true
       },
       {
         "month": "2021-02",
         "x_old": "41824",
         "x_new": 41824,
         "y_old": "33035434",
-        "y_new": null,
+        "y_new": "33035434",
         "x_match": true,
-        "y_match": false
+        "y_match": true
       },
       {
         "month": "2021-03",
         "x_old": "42286",
         "x_new": 42286,
         "y_old": "40173620",
-        "y_new": null,
+        "y_new": "40173620",
         "x_match": true,
-        "y_match": false
+        "y_match": true
       },
       {
         "month": "2021-04",
         "x_old": "117400",
         "x_new": 117400,
         "y_old": "37878565",
-        "y_new": null,
+        "y_new": "37878565",
         "x_match": true,
-        "y_match": false
+        "y_match": true
       },
       {
         "month": "2021-05",
         "x_old": "153565",
         "x_new": 153565,
         "y_old": "34774393",
-        "y_new": null,
+        "y_new": "34774393",
         "x_match": true,
-        "y_match": false
+        "y_match": true
       },
       {
         "month": "2021-06",
         "x_old": "52939",
         "x_new": 52939,
         "y_old": "39381337",
-        "y_new": null,
+        "y_new": "39381337",
         "x_match": true,
-        "y_match": false
+        "y_match": true
       },
       {
         "month": "2021-07",
         "x_old": "126664",
         "x_new": 126664,
         "y_old": "39125659",
-        "y_new": null,
+        "y_new": "39125659",
         "x_match": true,
-        "y_match": false
+        "y_match": true
       },
       {
         "month": "2021-08",
         "x_old": "567485",
         "x_new": 567485,
         "y_old": "38693162",
-        "y_new": null,
+        "y_new": "38693162",
         "x_match": true,
-        "y_match": false
+        "y_match": true
       },
       {
         "month": "2021-09",
         "x_old": "210043",
         "x_new": 210043,
         "y_old": "38567178",
-        "y_new": null,
+        "y_new": "38567178",
         "x_match": true,
-        "y_match": false
+        "y_match": true
       },
       {
         "month": "2021-10",
         "x_old": "17237",
         "x_new": 17237,
         "y_old": "39596142",
-        "y_new": null,
+        "y_new": "39596142",
         "x_match": true,
-        "y_match": false
+        "y_match": true
       },
       {
         "month": "2021-11",
         "x_old": "4307",
         "x_new": 4307,
         "y_old": "38967511",
-        "y_new": null,
+        "y_new": "38967511",
         "x_match": true,
-        "y_match": false
+        "y_match": true
       },
       {
         "month": "2021-12",
         "x_old": "5683",
         "x_new": 5683,
         "y_old": "39506981",
-        "y_new": null,
+        "y_new": "39506981",
         "x_match": true,
-        "y_match": false
+        "y_match": true
       },
       {
         "month": "2022-01",
@@ -347,13 +348,171 @@
       }
     ],
     "x_match": 31,
-    "y_match": 19,
-    "both": 19,
-    "status": "PARTIAL_OR_DIFFERENCE_RECORDED"
+    "y_match": 31,
+    "both": 31,
+    "status": "FULL_MATCH_RECORDED"
   },
   "limitations": [
     "Supplement not merged into immutable collection_v1; load explicitly. No original source re-audit.",
     "Hospital outpatient visits are not unique patients.",
     "Previous claim A01-1/A04-1 unified files absent needs correction based on compressed manifest; existence not independently verified here."
-  ]
+  ],
+  "correction": {
+    "sources": [
+      {
+        "path": "data/curated/research_candidates/R294_A02_1_NATIONAL_OUTPATIENT_2017_2024_312_HOLD.csv",
+        "sha": "3c5dbb4ec050d497568d01f2b44924eb8b57a87c"
+      },
+      {
+        "path": "data/curated/public_source_transcriptions/A02_1_NATIONAL_OUTPATIENT_VISITS_R142_20261208.csv",
+        "sha": "7c77131156c5818b0b04440ae6a538254ed50695"
+      }
+    ],
+    "checks": [
+      {
+        "key": "2021|1|一般病院",
+        "match": true
+      },
+      {
+        "key": "2021|2|一般病院",
+        "match": true
+      },
+      {
+        "key": "2021|3|一般病院",
+        "match": true
+      },
+      {
+        "key": "2021|4|一般病院",
+        "match": true
+      },
+      {
+        "key": "2021|5|一般病院",
+        "match": true
+      },
+      {
+        "key": "2021|6|一般病院",
+        "match": true
+      },
+      {
+        "key": "2021|7|一般病院",
+        "match": true
+      },
+      {
+        "key": "2021|8|一般病院",
+        "match": true
+      },
+      {
+        "key": "2021|9|一般病院",
+        "match": true
+      },
+      {
+        "key": "2021|10|一般病院",
+        "match": true
+      },
+      {
+        "key": "2021|11|一般病院",
+        "match": true
+      },
+      {
+        "key": "2021|12|一般病院",
+        "match": true
+      },
+      {
+        "key": "2021|1|精神科病院",
+        "match": true
+      },
+      {
+        "key": "2021|2|精神科病院",
+        "match": true
+      },
+      {
+        "key": "2021|3|精神科病院",
+        "match": true
+      },
+      {
+        "key": "2021|4|精神科病院",
+        "match": true
+      },
+      {
+        "key": "2021|5|精神科病院",
+        "match": true
+      },
+      {
+        "key": "2021|6|精神科病院",
+        "match": true
+      },
+      {
+        "key": "2021|7|精神科病院",
+        "match": true
+      },
+      {
+        "key": "2021|8|精神科病院",
+        "match": true
+      },
+      {
+        "key": "2021|9|精神科病院",
+        "match": true
+      },
+      {
+        "key": "2021|10|精神科病院",
+        "match": true
+      },
+      {
+        "key": "2021|11|精神科病院",
+        "match": true
+      },
+      {
+        "key": "2021|12|精神科病院",
+        "match": true
+      },
+      {
+        "key": "2021|1|総数",
+        "match": true
+      },
+      {
+        "key": "2021|2|総数",
+        "match": true
+      },
+      {
+        "key": "2021|3|総数",
+        "match": true
+      },
+      {
+        "key": "2021|4|総数",
+        "match": true
+      },
+      {
+        "key": "2021|5|総数",
+        "match": true
+      },
+      {
+        "key": "2021|6|総数",
+        "match": true
+      },
+      {
+        "key": "2021|7|総数",
+        "match": true
+      },
+      {
+        "key": "2021|8|総数",
+        "match": true
+      },
+      {
+        "key": "2021|9|総数",
+        "match": true
+      },
+      {
+        "key": "2021|10|総数",
+        "match": true
+      },
+      {
+        "key": "2021|11|総数",
+        "match": true
+      },
+      {
+        "key": "2021|12|総数",
+        "match": true
+      }
+    ]
+  }
 }
