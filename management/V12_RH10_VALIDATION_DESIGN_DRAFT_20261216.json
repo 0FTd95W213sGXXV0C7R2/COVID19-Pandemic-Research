@@ -1,0 +1,369 @@
+{
+  "recorded_jst": "2026-12-16T13:42:26.432+09:00",
+  "status": "DRAFT_VALIDATION_DESIGN_NOT_APPROVED",
+  "sources": [
+    {
+      "path": "management/V12_RESEARCH_HYPOTHESES_10_PAIR_SCOPE_114_DRAFT_20261216.json",
+      "sha": "34d460eabb831642e138efb8cba45f86d3c7d27e"
+    },
+    {
+      "path": "management/METHODOLOGY_V1_2_FINAL_20261215.md",
+      "sha": "fdbc7ec6d8490a3b37d8f3a2e8ed77d47e9b9538"
+    },
+    {
+      "path": "README.md",
+      "sha": "57fbc094d1b9f8744e255c94c9b55b79e61b2971"
+    }
+  ],
+  "scope": "114 candidate pairs unchanged; no statistical execution or authorization expansion",
+  "levels": [
+    "L1 M01-M05 descriptive/bivariate",
+    "L2 M06-M07 adjusted associations",
+    "L3 M08-M09 conditional quasi-experimental/panel designs",
+    "L4 proposed sequential multivariable pathway models, not yet approved"
+  ],
+  "rules": [
+    "Define outcome, exposure, population, grain, lag and covariates before analysis; no selection by significance.",
+    "Primary estimands are associations; no causal mediation without additional assumptions and approval.",
+    "Two-sided 5%, 95% CI, prespecified BH-FDR families, HAC/cluster, sensitivity, no interpolation; use effect estimates and uncertainty.",
+    "Do not adjust for downstream mediator when estimating total association; separate mediator-adjusted model. Policy response and feedback explicitly considered.",
+    "Missing data and unavailable designs are not null findings. All historical analyses remain exploratory.",
+    "L4 candidate: linked linear regressions on common observation keys, time ordered, with uncertainty accounting for dependence; product-of-coefficients only if justified, no new M10 adoption."
+  ],
+  "designs": [
+    {
+      "id": "RH01",
+      "grain": "都道府県週次（人流・政策は日次原本）",
+      "path": "政策→人流→報告感染；先行感染→政策・人流；政策→定点報告",
+      "estimand": "政策と人流、人流と後続感染の調整後係数。先行感染による行動変容との差",
+      "data_requirements": "人流の場所分類・政策対象・検査分母・報告制度、季節",
+      "expected_direction": "政策→人流負、人流→後続感染正。先行感染→人流負。その他感染症は季節調整後に評価",
+      "guardrails": "政策前感染を調整しても関連が残るか。逆方向ラグ・報告制度別感度。人流は接触の代理。",
+      "primary_test_families": [
+        "政策→人流",
+        "人流→感染"
+      ],
+      "pair_nos": [
+        1,
+        4,
+        7,
+        10,
+        11,
+        12,
+        15,
+        16,
+        66,
+        67,
+        68,
+        69,
+        70,
+        95
+      ],
+      "status": "DRAFT_NOT_APPROVED"
+    },
+    {
+      "id": "RH02",
+      "grain": "都道府県×年齢週次（年齢対応不能なら別モデル）",
+      "path": "感染→入院負荷・重症・死亡（並列）；接種→各転帰；政策×接種",
+      "estimand": "人口当たり入院負荷・重症・死亡の調整後関連、接種段階別政策係数差",
+      "data_requirements": "年齢別人口・接種適格性・変異株・報告日と死亡日、在院数と新入院の区別",
+      "expected_direction": "感染→後続転帰正、接種→転帰負。政策×接種は両側評価",
+      "guardrails": "代替可能性は交互作用のみで確定不可。政策・接種の共通支持域と安全性・実施可能性を別評価。",
+      "primary_test_families": [
+        "感染→重症/死亡",
+        "接種→重症/死亡",
+        "政策×接種"
+      ],
+      "pair_nos": [
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        17,
+        18,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        97,
+        98,
+        99
+      ],
+      "status": "DRAFT_NOT_APPROVED"
+    },
+    {
+      "id": "RH03",
+      "grain": "消防本部週次／都道府県月次／がん種別コホート（別モデル）",
+      "path": "感染→入院負荷→病床逼迫→搬送困難；政策/感染→診療；検診→診断遅延→病期；感染→後遺症",
+      "estimand": "搬送困難割合、未受診割合、検診率、病期割合、年齢調整死亡率・後遺症リスク",
+      "data_requirements": "管轄一致の搬送総数、対象病床、同一がん種・コホート、死因・人口、比較可能な基準期間",
+      "expected_direction": "病床逼迫→搬送困難正、検診減少→遅延増加→進行病期増加。外来数は方向を両側評価",
+      "guardrails": "病床分母と患者定義が一致しなければ比率不可。診療量減少≠必要医療の喪失。超過死亡≠政策死亡。",
+      "primary_test_families": [
+        "病床逼迫→搬送困難",
+        "政策/感染→未受診",
+        "検診→診断遅延→病期"
+      ],
+      "pair_nos": [
+        13,
+        14,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        32,
+        33,
+        74,
+        83,
+        84,
+        87,
+        88,
+        94,
+        96,
+        100,
+        108,
+        109
+      ],
+      "status": "DRAFT_NOT_APPROVED"
+    },
+    {
+      "id": "RH04",
+      "grain": "都道府県×年齢月次（死亡・相談）／同一個人の調査波（心理尺度）",
+      "path": "政策/感染→孤独・抑うつ；失業→精神健康；孤独→抑うつ；相談アクセス→相談件数",
+      "estimand": "年齢別自殺死亡率、妥当な抑うつ尺度、相談件数",
+      "data_requirements": "調査母集団・尺度・時点、相談窓口稼働、事前精神健康、景気・年齢",
+      "expected_direction": "外出制限→孤独正、孤独→抑うつ正、失業→自殺率正を予想、両側検定",
+      "guardrails": "異なる集計間の連鎖は個人媒介の証拠にしない。相談件数≠発生率。",
+      "primary_test_families": [
+        "政策→孤独",
+        "孤独→抑うつ",
+        "失業→自殺率"
+      ],
+      "pair_nos": [
+        26,
+        27,
+        28,
+        50,
+        75,
+        85,
+        86,
+        104,
+        105,
+        106
+      ],
+      "status": "DRAFT_NOT_APPROVED"
+    },
+    {
+      "id": "RH05",
+      "grain": "高齢者個人・施設の反復調査／自治体月次サービス",
+      "path": "外出自粛→高齢者活動・介護利用→フレイル；政策→障害福祉利用",
+      "estimand": "同尺度のフレイル変化、活動量、介護・障害福祉利用率",
+      "data_requirements": "高齢者活動の専用指標、介護度・既往・供給、追跡脱落",
+      "expected_direction": "活動低下→フレイル進行、サービス利用低下を予想",
+      "guardrails": "児童H03-7の流用禁止。利用率の分母と必要性を確認。介護利用→フレイルは現在の114組に欠落。",
+      "primary_test_families": [
+        "高齢者活動→フレイル",
+        "政策→サービス利用"
+      ],
+      "pair_nos": [
+        29,
+        30,
+        31,
+        89,
+        107
+      ],
+      "status": "DRAFT_NOT_APPROVED"
+    },
+    {
+      "id": "RH06",
+      "grain": "都道府県×業種月次／地域四半期／世帯調査（別モデル）",
+      "path": "政策/感染→人流→実質売上→雇用→所得；助成→雇用・倒産",
+      "estimand": "実質売上、雇用率、失業率、実質所得、倒産率",
+      "data_requirements": "価格指数、産業分類、就業・企業分母、支給フロー、制度適格性",
+      "expected_direction": "人流→売上正、売上→雇用正、失業→所得負。助成→雇用維持を予想",
+      "guardrails": "助成受給の選択交絡。全国失業率を飲食業失業率と扱わない。所得から困窮への中間経路は未収録。",
+      "primary_test_families": [
+        "人流→売上→雇用",
+        "失業→所得",
+        "助成→雇用/倒産"
+      ],
+      "pair_nos": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        71,
+        72,
+        73,
+        90,
+        91,
+        92,
+        101,
+        102,
+        103
+      ],
+      "status": "DRAFT_NOT_APPROVED"
+    },
+    {
+      "id": "RH07",
+      "grain": "学校・自治体×学年年度／個人調査波",
+      "path": "休校→学習時間→学力；休校→活動・視力・発達；家庭環境による差",
+      "estimand": "比較可能な学力尺度、不登校率、視力区分、年齢別自殺率",
+      "data_requirements": "実休校日、学習時間の定義、学年・在籍分母、事前学力、家庭環境",
+      "expected_direction": "休校→学習時間減少、学習時間→学力正を予想。属性差は両側",
+      "guardrails": "異なる試験難易度の単純比較不可。2020年欠測補間禁止。学習時間ID未検証。身体活動→視力は未収録。",
+      "primary_test_families": [
+        "休校→学習時間→学力",
+        "休校×家庭環境"
+      ],
+      "pair_nos": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        110,
+        111,
+        112
+      ],
+      "status": "DRAFT_NOT_APPROVED"
+    },
+    {
+      "id": "RH08",
+      "grain": "同一病院×月／職員反復調査",
+      "path": "入院負荷・資源不足→時間外労働→心理負担；安全確保",
+      "estimand": "職員当たり時間外労働、心理尺度、安全指標",
+      "data_requirements": "施設ID、職種、実働職員、病床稼働、調査時期",
+      "expected_direction": "入院負荷→時間外労働正、時間外労働→心理負担正",
+      "guardrails": "病床数だけでは実働資源と見なさない。横断調査では時間順序不明。",
+      "primary_test_families": [
+        "入院負荷→時間外労働→心理負担"
+      ],
+      "pair_nos": [
+        64,
+        65,
+        93,
+        113,
+        114
+      ],
+      "status": "DRAFT_NOT_APPROVED"
+    },
+    {
+      "id": "RH09",
+      "grain": "施設×月または調査波／文書と実運用の別評価",
+      "path": "面会制限→例外・同意支援；隔離→差別・権利制限；指針→運用・属性別アクセス",
+      "estimand": "終末期面会例外率、同意支援、属性別アクセス、差別経験",
+      "data_requirements": "対象患者分母、導入時期、法的条件、患者重症度、実運用記録",
+      "expected_direction": "制限→交流・同意機会低下を予想。例外措置と負担の関係は別途必要",
+      "guardrails": "規範文書の恣意的数値化禁止。例外措置→負担軽減の直接検証は未収録。",
+      "primary_test_families": [
+        "面会制限→例外/同意",
+        "指針→運用/アクセス"
+      ],
+      "pair_nos": [
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "status": "DRAFT_NOT_APPROVED"
+    },
+    {
+      "id": "RH10",
+      "grain": "RH01–09の共通支持域内で政策・地域・属性・解除後期間別",
+      "path": "既存推定の層別・交互作用・解除後推移；政策ごとに便益と損失を並列評価",
+      "estimand": "調整後関連の群差・持続期間・回復、医療逼迫指標、各転帰別CI",
+      "data_requirements": "共通定義・対象・観測期間、政策実施/解除日、属性別分母、政策文書",
+      "expected_direction": "群差・時期差は両側。関連のない結果も報告",
+      "guardrails": "有意性の差≠群間差。便益と損失の単一得点化禁止。閾値は予測検証・倫理評価なしに確定しない。",
+      "primary_test_families": [
+        "政策×属性",
+        "政策×期間",
+        "政策別便益・損失"
+      ],
+      "pair_nos": [],
+      "status": "DRAFT_NOT_APPROVED"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "G01",
+      "pair_no": 107,
+      "issue": "H03-7 is child health domain; replace with verified older-adult activity variable, not automatic reuse."
+    },
+    {
+      "id": "G02",
+      "pair_nos": [
+        111,
+        112
+      ],
+      "issue": "C01-8 learning time ID provisional; verify official inventory and source."
+    },
+    {
+      "id": "G03",
+      "hypothesis": "RH01",
+      "issue": "Prior infection→policy not independently identified in 114; model policy response or treat as explicit covariate design."
+    },
+    {
+      "id": "G04",
+      "hypothesis": "RH05",
+      "issue": "Care utilization→frailty missing."
+    },
+    {
+      "id": "G05",
+      "hypothesis": "RH06",
+      "issue": "Income→poverty/assistance and sales→bankruptcy missing."
+    },
+    {
+      "id": "G06",
+      "hypothesis": "RH07",
+      "issue": "Activity→vision, social interaction→development missing."
+    },
+    {
+      "id": "G07",
+      "hypothesis": "RH09",
+      "issue": "Exception measures→patient burden missing."
+    },
+    {
+      "id": "G08",
+      "hypothesis": "RH03",
+      "issue": "Bed occupancy→general access and ambulance difficulty→access missing; direct model or revised claim needed."
+    },
+    {
+      "id": "G09",
+      "hypothesis": "RH04",
+      "issue": "Mobility/interaction→loneliness, economic distress→depression and household outcomes missing."
+    }
+  ],
+  "counts": {
+    "hypotheses": 10,
+    "pairs": 114,
+    "method_evaluations": 1026,
+    "primary_families": 24,
+    "unresolved_groups": 9
+  }
+}
