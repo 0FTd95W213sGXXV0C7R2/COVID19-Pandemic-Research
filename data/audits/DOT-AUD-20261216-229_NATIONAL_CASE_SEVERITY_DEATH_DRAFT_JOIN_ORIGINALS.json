@@ -1,0 +1,78 @@
+{
+  "id": "DOT-AUD-20261216-229",
+  "recorded_jst": "2026-12-16T14:01:56+09:00",
+  "pinned_head": "29763b682dab437886efc42cb7f039d76e95a0da",
+  "target": {
+    "path": "data/analysis_ready/RH10_INTERMEDIATE_PATH_JOIN_BATCH05_20261216.csv",
+    "blob": "d55a0cc1575f15106d7c44585d4a2fa3a28e991f",
+    "creation_commit": "bde37b8d0ba7920d951652bd461d1f1a49e42edf"
+  },
+  "sources": [
+    {
+      "path": "data/raw/mhlw/covid19/newly_confirmed_cases_daily.csv",
+      "pinned_commit": "29763b682dab437886efc42cb7f039d76e95a0da",
+      "blob": "0c5cc6b9c407230a5a2530bb784ddaaeda8e3de6",
+      "field": "Date,ALL",
+      "transformation": "no arithmetic on national ALL"
+    },
+    {
+      "path": "data/raw/research/r143/E00-7.csv",
+      "pinned_commit": "29763b682dab437886efc42cb7f039d76e95a0da",
+      "blob": "67bc76825dfdbbc59c1f39b7909e2c273fefb259",
+      "field": "Date,ALL",
+      "transformation": "no arithmetic on national ALL"
+    },
+    {
+      "path": "data/raw/e00/mhlw_deaths_cumulative_daily_20230830.csv",
+      "pinned_commit": "29763b682dab437886efc42cb7f039d76e95a0da",
+      "blob": "854a92f201a755e83b0049ed0f061e79e8a3622b",
+      "field": "Date,ALL",
+      "transformation": "current calendar day's national cumulative report minus preceding calendar day's report; no first-day value"
+    }
+  ],
+  "method": "Full enumeration of both epidemiological draft join blocks only. Parse date by components; compare literal reported values by calendar date. Inspect continuity, duplicate keys, cutoff and HOLD. Reuse saved official originals; no external fetch or refit.",
+  "N": 3478,
+  "k": 3478,
+  "rate": 1,
+  "matched": 3478,
+  "mismatched": 0,
+  "indeterminate": 0,
+  "unique_join_rows": 1739,
+  "unique_original_derived_indicator_dates": 2609,
+  "counting_note": "870 case dates are distinct; the 869 case dates in proposal 99 overlap proposal 98. Distinct coordinates = 870 cases + 870 severe stock + 869 calculated increments.",
+  "per_proposal": {
+    "98": {
+      "n": 870,
+      "unique": 870,
+      "hold": 870,
+      "from": "2020-05-09",
+      "to": "2022-09-25",
+      "nullmatch": 0,
+      "neg_y": 0,
+      "mismatches": [],
+      "calendarDays": 870
+    },
+    "99": {
+      "n": 869,
+      "unique": 869,
+      "hold": 869,
+      "from": "2020-05-10",
+      "to": "2022-09-25",
+      "nullmatch": 0,
+      "neg_y": 0,
+      "mismatches": [],
+      "calendarDays": 869
+    }
+  },
+  "initial_death_difference_day": {
+    "date": "2020-05-09",
+    "handling": "No preceding archived day; not in numeric join, not zero"
+  },
+  "scope_limits": [
+    "2022-09-25 last date, no mixing 09-26 operation change or later",
+    "Cases by public report date; severe is daily stock, not new severe cases; death is net reported cumulative difference, not deaths by occurrence date",
+    "Same-date national keys do not identify individual progression, timing lag, or causal effect",
+    "Proposals 103/104 and Batch06 excluded; no formal adoption, HOLD or analysis permission changes"
+  ],
+  "next": "Check newly saved weekly prefectural cases or another changed join against originals, without repeating these two unchanged blocks."
+}
