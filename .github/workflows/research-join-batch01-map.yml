@@ -1,0 +1,48 @@
+name: Map existing policy outcome numeric joins
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/research-join-batch01-map.yml']
+permissions:
+  contents: write
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import csv,math,collections,datetime,json
+          def read(p):
+              with open(p,encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
+          master=read('management/RESEARCH_JOIN_PENDING_612_20261216.csv')
+          pairs=collections.defaultdict(list)
+          for r in master:pairs[(r['x'],r['y'])].append(r)
+          src='data/analysis_ready/POLICY_OUTCOME_ACTUAL_JOIN_BATCH01_20261215.csv'
+          stamp=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat()
+          out=[]; skipped=collections.Counter()
+          for r in read(src):
+              p=pairs[(r['policy_id'],r['outcome_id'])]
+              if len(p)!=1:skipped['ambiguous_or_absent_pair']+=1;continue
+              try:
+                  if not all(math.isfinite(float(r[k])) for k in ('policy_mean','outcome_value')):raise ValueError()
+              except (ValueError,TypeError):skipped['nonfinite']+=1;continue
+              if r['outcome_id']=='E00-1' and not ('2020-02-01'<=r['period'][:10]<='2022-08-31'):skipped['case_boundary']+=1;continue
+              out.append(dict(candidate_id=p[0]['candidate_id'],x_id=r['policy_id'],y_id=r['outcome_id'],grain=r['grain'],period=r['period'],attribute=r['outcome_attribute'],x_value=r['policy_mean'],y_value=r['outcome_value'],unit=r['outcome_unit'],policy_blob=r['policy_blob'],outcome_blob=r['outcome_blob'],quality='HOLD',analysis_permission=r['analysis_status'],recorded_jst=stamp))
+          assert out
+          keys=collections.Counter((r['candidate_id'],r['grain'],r['period'],r['attribute']) for r in out)
+          out=[r for r in out if keys[(r['candidate_id'],r['grain'],r['period'],r['attribute'])]==1]
+          counts=collections.Counter(r['candidate_id'] for r in out)
+          prior={r['candidate_id'] for r in master if r['mapping_status']=='EXPLICIT_ID_MATCH'}
+          with open('data/analysis_confirmed/policy_outcome_batch01_id_mapped_20261216.csv','w',newline='',encoding='utf-8') as f:
+              w=csv.DictWriter(f,fieldnames=list(out[0]));w.writeheader();w.writerows(out)
+          with open('management/RESEARCH_JOIN_BATCH01_MAP_20261216.json','w') as f:json.dump(dict(recorded_jst=stamp,source=src,rows=len(out),counts=counts,new_ids=sorted(set(counts)-prior),skipped=skipped,duplicate_rows=sum(v for v in keys.values() if v>1),scope='existing numerical joins, no new analysis permission'),f,indent=2)
+          print(counts)
+          PY
+      - run: |
+          git config user.name research-actions
+          git config user.email research-actions@users.noreply.github.com
+          git add data/analysis_confirmed/policy_outcome_batch01_id_mapped_20261216.csv management/RESEARCH_JOIN_BATCH01_MAP_20261216.json
+          git commit -m "Map existing policy outcome joins to formal candidate IDs"
+          git pull --rebase origin research/acquisition-qa-r142
+          git push
