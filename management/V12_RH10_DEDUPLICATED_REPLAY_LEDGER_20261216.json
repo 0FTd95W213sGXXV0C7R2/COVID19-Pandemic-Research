@@ -1,6 +1,6 @@
 {
-  "recorded_jst": "2026-12-16T21:02:13+09:00",
-  "stage": 45,
+  "recorded_jst": "2026-12-16T21:03:32+09:00",
+  "stage": 46,
   "status": "DEDUPLICATED_REPLAY_EVIDENCE_INDEX_NOT_AUTHORIZED",
   "scope": 48,
   "summary": {
@@ -75,6 +75,10 @@
     {
       "path": "management/V12_RH10_POLICY_START_BOUNDARY_REPLAY_20261216.json",
       "sha": "381ebfad8f8cbce7c43a601436e8a8a17f6be1ea"
+    },
+    {
+      "path": "management/V12_RH10_CURRENT_BOUNDARY_REVISIONS_20261216.json",
+      "sha": "ab8ec51d34504b3fb4ccba10d3af55a480c89860"
     }
   ],
   "rows": [
@@ -228,11 +232,28 @@
             "y_matches": 0,
             "coverage_guard": "unrecorded days remain unknown"
           }
+        },
+        {
+          "path": "management/V12_RH10_CURRENT_BOUNDARY_REVISIONS_20261216.json",
+          "blob": "ab8ec51d34504b3fb4ccba10d3af55a480c89860",
+          "status": "CURRENT_BOUNDARY_REVISION_SAVED",
+          "detail": {
+            "no": 6,
+            "path": "data/analysis_unified/rh10/revisions/pair_006_current_boundary_v1.csv",
+            "blob": "fa42fac10a319f6f5bfe7aea65040a9e6c248bb3",
+            "rows": 1692,
+            "policy_matches": 1692,
+            "outcome_matches": 1457,
+            "outcome_missing": 235,
+            "unknown_policy_rows": 1655,
+            "changed_lower": 47,
+            "readback": true
+          }
         }
       ],
       "analysis_authorized": false,
       "status": "PARTIAL_OR_DIFFERENCE_RECORDED",
-      "remaining_issue": "Legacy boundary fully reproduced; 235 death month boundary rows missing; current vintage differs."
+      "remaining_issue": "Current revision saved; missing outcome boundary and unknown policy days remain."
     },
     {
       "no": 7,
@@ -605,11 +626,28 @@
             "y_matches": 0,
             "coverage_guard": "unrecorded days remain unknown"
           }
+        },
+        {
+          "path": "management/V12_RH10_CURRENT_BOUNDARY_REVISIONS_20261216.json",
+          "blob": "ab8ec51d34504b3fb4ccba10d3af55a480c89860",
+          "status": "CURRENT_BOUNDARY_REVISION_SAVED",
+          "detail": {
+            "no": 32,
+            "path": "data/analysis_unified/rh10/revisions/pair_032_current_boundary_v1.csv",
+            "blob": "450c4506f93fa83f78b6d5fbd6d6f0f9a8df8c91",
+            "rows": 631,
+            "policy_matches": 631,
+            "outcome_matches": 631,
+            "outcome_missing": 0,
+            "unknown_policy_rows": 631,
+            "changed_lower": 315,
+            "readback": true
+          }
         }
       ],
       "analysis_authorized": false,
       "status": "PARTIAL_OR_DIFFERENCE_RECORDED",
-      "remaining_issue": "Legacy boundary fully reproduced; outcome matched in stage 43; current vintage differs."
+      "remaining_issue": "Current revision saved and numerically replayed; unknown policy days and historical vintage distinction remain."
     },
     {
       "no": 33,
@@ -1095,11 +1133,28 @@
             "y_matches": 141,
             "coverage_guard": "unrecorded days remain unknown"
           }
+        },
+        {
+          "path": "management/V12_RH10_CURRENT_BOUNDARY_REVISIONS_20261216.json",
+          "blob": "ab8ec51d34504b3fb4ccba10d3af55a480c89860",
+          "status": "CURRENT_BOUNDARY_REVISION_SAVED",
+          "detail": {
+            "no": 83,
+            "path": "data/analysis_unified/rh10/revisions/pair_083_current_boundary_v1.csv",
+            "blob": "56f9dbb63d97df12f8f58bef33f9fc4a15d73324",
+            "rows": 141,
+            "policy_matches": 141,
+            "outcome_matches": 141,
+            "outcome_missing": 0,
+            "unknown_policy_rows": 141,
+            "changed_lower": 47,
+            "readback": true
+          }
         }
       ],
       "analysis_authorized": false,
       "status": "PARTIAL_OR_DIFFERENCE_RECORDED",
-      "remaining_issue": "Current/legacy policy boundary convention differs; outcome fully matched; do not promote to current-vintage full match."
+      "remaining_issue": "Current revision saved and numerically replayed; unknown policy days and historical vintage distinction remain."
     },
     {
       "no": 84,
@@ -1154,5 +1209,16 @@
       "analysis_authorized": false,
       "status": "PARTIAL_OR_DIFFERENCE_RECORDED"
     }
-  ]
+  ],
+  "current_boundary_revision_summary": {
+    "pairs": [
+      6,
+      32,
+      83
+    ],
+    "fully_replayed_pairs": [
+      32,
+      83
+    ]
+  }
 }
