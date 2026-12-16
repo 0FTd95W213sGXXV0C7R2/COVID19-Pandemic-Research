@@ -152,6 +152,26 @@ def run():
     if set(obs.candidate_id) != set(batch.candidate_id):
         fail("Observed candidates do not match batch candidates")
     obs[["x_value", "y_value"]] = obs[["x_value", "y_value"]].apply(pd.to_numeric, errors="coerce")
+    # Historical all-cause H01-1 rows for 448/498 used the wrong wide-table field.
+    # Enforce the corrected 27-month mortality source before EVERY full-batch run.
+    corrected = pd.read_csv(SOURCE/"national_month_epi_outcome_join_20261216.csv",
+                            dtype={"candidate_id":str,"month":str})
+    for cid in ("448","498"):
+        got = obs[obs.candidate_id==cid].copy()
+        truth = corrected[corrected.candidate_id==cid].copy()
+        if (len(got)!=27 or len(truth)!=27 or
+            got.period.max()>"2022-08" or got.period.min()!="2020-06" or
+            not got.source_path.eq("data/analysis_confirmed/national_month_epi_outcome_join_20261216.csv").all()):
+            fail(f"Corrected 27-month all-cause series not adopted for {cid}")
+        check = got.merge(truth,left_on="period",right_on="month",
+                          validate="one_to_one",indicator=True)
+        if len(check)!=27 or not check._merge.eq("both").all():
+            fail(f"Correction join integrity failed for {cid}")
+        # Values from the joined observations have x_value_x/y_value_x;
+        # source-corrected observations are x_value_y/y_value_y.
+        if not (np.allclose(check.x_value_x,check.x_value_y,rtol=1e-11,atol=1e-7)
+                and np.allclose(check.y_value_x,check.y_value_y,rtol=1e-11,atol=1e-7)):
+            fail(f"Corrected source numerical mismatch for {cid}")
     groups = {cid: frame for cid, frame in obs.groupby("candidate_id", sort=False)}
     results = [fit_candidate(row, groups.get(row["candidate_id"], obs.iloc[0:0]))
                for row in batch.to_dict("records")]
