@@ -23,11 +23,17 @@ OUT=ROOT/"data/analysis_results/methodology_v12_bankruptcy_industry"
 JST=timezone(timedelta(hours=9))
 IDS={"429":("E00-1","C04-4",23),"479":("E00-7","C04-4",19),"529":("E00-8","C04-4",19)}
 
-def model(d:pd.DataFrame,delta:bool,trend:bool):
+def model(d:pd.DataFrame,delta:bool,trend:bool,exclude_month:str|None=None):
     d=d.sort_values("month").copy()
     if delta:
         d[["x_value","y_total"]]=d[["x_value","y_total"]].diff()
         d=d.iloc[1:].copy()
+    # Remove a DIFFERENCED month only after computing changes on the intact
+    # original series. Otherwise the differenced gap would span two months.
+    if exclude_month is not None:
+        if exclude_month not in set(d.month):
+            raise ValueError("Omitted month absent from eligible month set")
+        d=d.loc[d.month!=exclude_month].copy()
     x=d.x_value.to_numpy(float)
     y=d.y_total.to_numpy(float)
     if len(d)<15 or not np.isfinite(x).all() or not np.isfinite(y).all() or x.std()<1e-12 or y.std()<1e-12:
@@ -162,7 +168,46 @@ def run():
         (fits.ci90_low>-.3)&(fits.ci90_high<.3)],
         ["STRONG_EXPLORATORY","SIGNIFICANT_SMALL_EXPLORATORY","BOUNDED_NEAR_ZERO_EXPLORATORY"],
         default="INCONCLUSIVE")
+    loo=[]
+    for cid in IDS:
+        series=total.loc[total.candidate_id==cid].copy()
+        for delta in (False,True):
+            clean=series.sort_values("month")
+            eligible=clean.month.iloc[1:].tolist() if delta else clean.month.tolist()
+            base=model(series,delta,True)
+            for month in eligible:
+                row={"candidate_id":cid,
+                     "spec":"MONTHLY_CHANGE" if delta else "MONTHLY_LEVEL",
+                     "omitted_month":month,
+                     "baseline_beta_std":base["coefficient_std"],
+                     "status":"EXPLORATORY_HOLD"}
+                try:
+                    check=model(series,delta,True,exclude_month=str(month))
+                    row.update({"n":check["n"],"omitted_beta_std":check["coefficient_std"],
+                                "omitted_p_hac":check["p_hac_exploratory"],
+                                "beta_shift":check["coefficient_std"]-base["coefficient_std"],
+                                "sign_preserved":bool(check["coefficient_std"]*base["coefficient_std"]>0)})
+                except (ValueError,TypeError,np.linalg.LinAlgError) as exc:
+                    row.update({"status":"UNESTIMABLE_HOLD","reason":str(exc),
+                                "n":np.nan,"omitted_beta_std":np.nan,"omitted_p_hac":np.nan,
+                                "beta_shift":np.nan,"sign_preserved":False})
+                loo.append(row)
+    influence=pd.DataFrame(loo)
+    loo_summary=[]
+    for (cid,spec),frame in influence.groupby(["candidate_id","spec"],sort=True):
+        valid=frame[frame.status=="EXPLORATORY_HOLD"]
+        loo_summary.append({"candidate_id":cid,"spec":spec,
+            "baseline_beta_std":float(frame.baseline_beta_std.iloc[0]),
+            "leave_one_out_attempts":len(frame),
+            "estimable_models":len(valid),
+            "sign_flip_count":int((~valid.sign_preserved).sum()),
+            "min_omitted_beta_std":float(valid.omitted_beta_std.min()) if len(valid) else np.nan,
+            "max_omitted_beta_std":float(valid.omitted_beta_std.max()) if len(valid) else np.nan,
+            "largest_absolute_beta_shift":float(valid.beta_shift.abs().max()) if len(valid) else np.nan,
+            "status":"EXPLORATORY_HOLD"})
     OUT.mkdir(parents=True,exist_ok=True)
+    influence.to_csv(OUT/"leave_one_month_out.csv",index=False)
+    pd.DataFrame(loo_summary).to_csv(OUT/"leave_one_month_out_summary.csv",index=False)
     total.to_csv(OUT/"national_monthly_by_candidate.csv",index=False)
     pd.DataFrame(stats).to_csv(OUT/"candidate_descriptive.csv",index=False)
     industry.to_csv(OUT/"industry_descriptive.csv",index=False)
@@ -175,6 +220,9 @@ def run():
         "national_monthly_rows":len(total),"independent_national_exposure_months_across_candidates":int(total.month.nunique()),
         "industry_descriptive_rows":len(industry),
         "matched_yoy_rows":len(yoy),"models":len(fits),
+        "leave_one_month_out_models":len(influence),
+        "leave_one_month_out_model_status":influence.status.value_counts().to_dict(),
+        "leave_one_month_out_sign_flip_counts":{str(x["candidate_id"])+"/"+x["spec"]:x["sign_flip_count"] for x in loo_summary},
         "model_status_counts":fits.status.value_counts().to_dict(),
         "model_classification":fits.groupby(["spec","adjustment","classification"]).size().rename_axis(["spec","adjustment","classification"]).reset_index(name="count").to_dict("records"),
         "source_sha256":{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (IN,QA,ORIGIN)},
@@ -185,6 +233,7 @@ def run():
           "TSR bankruptcy observations are from a provisional bridge requiring original-source QA and coverage review.",
           "19-23 months do not permit reliable seasonal fixed effects; trend-only sensitivity does not adjust seasonality.",
           "HAC regression and post-hoc FDR are exploratory; short time series and confounding limit confidence.",
+          "Leave-one-month-out sensitivity is a post-hoc influence diagnostic, not independent replications or a causal test.",
           "2020 vs 2021 month matching is descriptive and not a causal pandemic-policy estimate.",
           "All inputs HOLD; no automatic promotion to formal paper figures."]}
     (OUT/"summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding="utf-8")
