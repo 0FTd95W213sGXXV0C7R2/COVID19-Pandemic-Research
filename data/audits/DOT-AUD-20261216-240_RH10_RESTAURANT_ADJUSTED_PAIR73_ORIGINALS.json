@@ -1,0 +1,82 @@
+{
+  "id": "DOT-AUD-20261216-240",
+  "recorded_jst": "2026-12-16T19:31:41.493+09:00",
+  "pinned_head": "956cf5990d22c7ca48048826615e35b6cc359c39",
+  "inputs": [
+    {
+      "path": "data/analysis_unified/rh10/revisions/C04-9_adjusted_v1.csv",
+      "blob": "135d2f88dcb3e971ea827677e65364e60d3c071f",
+      "commit": "956cf5990d22c7ca48048826615e35b6cc359c39"
+    },
+    {
+      "path": "data/analysis_unified/rh10/revisions/pair_073_adjusted_v1.csv",
+      "blob": "84ca60d6bc3a3db1289a18ccbcf520d9ace316b1",
+      "commit": "956cf5990d22c7ca48048826615e35b6cc359c39"
+    },
+    {
+      "path": "data/audits/r168_api/0004024060.json",
+      "blob": "b67fe4568deec5c86a95978c3c842098c6e9e05e",
+      "commit": "956cf5990d22c7ca48048826615e35b6cc359c39"
+    },
+    {
+      "path": "data/processed/C04_9_RESTAURANT_ADJUSTED_R172.csv",
+      "blob": "4430274ef7d06ea97c9285bdf028d825978bfb84",
+      "commit": "956cf5990d22c7ca48048826615e35b6cc359c39"
+    },
+    {
+      "path": "data/raw/mhlw/covid19/newly_confirmed_cases_daily.csv",
+      "blob": "0c5cc6b9c407230a5a2530bb784ddaaeda8e3de6",
+      "commit": "956cf5990d22c7ca48048826615e35b6cc359c39"
+    }
+  ],
+  "sources": {
+    "sales": "https://www.e-stat.go.jp/dbview?sid=0004024060",
+    "cases": "https://www.mhlw.go.jp/stf/covid-19/open-data.html"
+  },
+  "method": "Full series join on exact e-Stat table+time+industry+area+unit; checks archival API wrapper, not independently verified raw HTTP bytes. Independently aggregate MHLW official daily ALL from archive and require exact calendar-month coverage and single reported-count regime. No statistical estimation.",
+  "series": {
+    "N": 165,
+    "k": 165,
+    "matches": 165,
+    "mismatches": 0,
+    "unknown": 0
+  },
+  "pair_cells": {
+    "N": 76,
+    "k": 76,
+    "matches": 76,
+    "mismatches": 0,
+    "unknown": 0
+  },
+  "result": {
+    "seriesN": 165,
+    "regimes": {
+      "retro_adjusted_pre2025": 144,
+      "post2025_survey": 21
+    },
+    "joinedMonths": 38,
+    "joinByCaseRegime": {
+      "pre20220926": 31,
+      "post20220926": 7
+    },
+    "excluded": [
+      [
+        "2020-01",
+        16,
+        "partial"
+      ],
+      [
+        "2022-09",
+        30,
+        "definition break"
+      ],
+      [
+        "2023-05",
+        8,
+        "partial (sentinel transition)"
+      ]
+    ],
+    "casesCompared": 1155
+  },
+  "limits": "Nominal, not real or seasonal adjusted values; 144 retrospective adjusted values before 2025 and 21 after 2025 survey transition are separate. Sales amount not an industry aggregate across subgroups. Daily reported cases not infections by onset day; no sentinel splice. No status changes, no fresh collection, no new original unique coordinates beyond earlier audits."
+}
