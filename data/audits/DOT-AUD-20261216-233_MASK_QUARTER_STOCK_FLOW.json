@@ -1,0 +1,65 @@
+{
+  "id": "DOT-AUD-20261216-233",
+  "jst": "2026-12-16T16:01:11+09:00",
+  "source_commit": "b07be1e811fcc47e515c24446c6f1d94bdeae2b8",
+  "issue": "DOT-NEW-SUPPLY-01-STOCK-TIMING-01",
+  "status": "READY_FOR_VALIDATION_CANDIDATE_ONLY",
+  "official": {
+    "url": "https://report.jbaudit.go.jp/org/r02/2020-r02-0565-0.htm#zuhyo7",
+    "path": "data/raw/research/issue21-economy/jbaudit-mask-report.html",
+    "blob": "5efa40c699ac76e4a37433869530ffa50de755a6",
+    "sha256": "e639aeca0348724c6796d850eb4ee149632639e92bffcd65d0cfa2bbb8b8e065"
+  },
+  "input": {
+    "path": "data/analysis_ready/schema16/NEW-SUPPLY-01.csv",
+    "blob": "1d67e5784c27a5bc655764e18293e4936c5c654c",
+    "sha256": "a9ce5f27ae71a05366bedb5880ceffa5fe09a09806836838da490463a5a5bffd"
+  },
+  "adapter": {
+    "path": "scripts/normalize_research_csv_v1_3.py",
+    "blob": "78e592a4cbab98a962be0437c3d38b1ffe4a46a2",
+    "sha256": "2357e892ba18d4fe5aa0d39e74491c8a548e01afa8f852c833a7429811d300a1"
+  },
+  "audit": {
+    "sampling": "census of official Figure 7, seven consecutive calendar quarters 2019Q1–2020Q3 × 2 metrics",
+    "N": 14,
+    "k": 14,
+    "coverage_pct": 100,
+    "value_matches": 14,
+    "value_mismatches": 0,
+    "unknown": 0,
+    "temporal_support_matches_before": 7,
+    "temporal_support_mismatches_before": 7,
+    "temporal_support_matches_candidate": 14,
+    "cumulative_unique_in_this_table": 14,
+    "unit": "千枚",
+    "scope": "日衛連会員業者の家庭用マスク、全国全業者の供給量・需要量ではない。"
+  },
+  "replay": {
+    "input_rows": 132,
+    "converted": 14,
+    "quarantined": 118,
+    "quarantine_reasons": {
+      "unsupported_short_month_interval": 3,
+      "unmapped_region": 47,
+      "unsupported_grain": 38,
+      "missing_registered_dimension": 30
+    },
+    "row_coverage": "132/132 present in output or quarantine; other input rows not independently value-audited"
+  },
+  "candidate": {
+    "path": "data/audits/dot_20261216_233/NEW-SUPPLY-01.snapshot-candidate.csv",
+    "sha256": "1b9aba6e2d750bdd3c09863556c7cef40acbd76ffdc08a6997cc00925a9da593",
+    "production_rows_unchanged": 7,
+    "inventory_rows_changed": 7,
+    "only_fields_changed": [
+      "period_start",
+      "time_grain",
+      "definition_version",
+      "series_id"
+    ],
+    "snapshot_rule": "inventory at calendar quarter end only; period_start=period_end; never sum stock or treat it as observed throughout quarter",
+    "analysis_permission": "NOT_AUTHORIZED"
+  },
+  "next": "Coordinate with migration owner to incorporate snapshot rule with separate regression; do not activate this verification-only candidate or extrapolate to 118 quarantined rows. Existing adapter, source files, formal QA and adoption unchanged."
+}
