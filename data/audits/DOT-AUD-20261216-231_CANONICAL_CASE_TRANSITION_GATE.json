@@ -1,0 +1,109 @@
+{
+  "id": "DOT-AUD-20261216-231",
+  "problem": "DOT-E00-1-CANONICAL-TRANSITION-01",
+  "status": "READY_FOR_VALIDATION",
+  "recorded_jst": "2026-12-16T15:02:57+09:00",
+  "pinned_head": "750f948620846ee2de07ef6d33e5cce044ed006d",
+  "affected_adapter": {
+    "path": "scripts/normalize_research_csv_v1.py",
+    "old_blob": "b56dbddb751c256a34a43330f15fda5c4ef6c2de"
+  },
+  "reference": {
+    "path": "data/audits/DOT-AUD-20261215-213_EXPLORATORY_JOIN_INPUT_BOUNDARIES.json",
+    "blob": "7b4a42f4aadf88d8cbc23875b631971c5d02397f"
+  },
+  "source_paths": [
+    {
+      "path": "data/analysis_items/E00-1.csv",
+      "sha256": "a34f2c3e7a73157fcaab29c55bac34226c1493bf7794df9a49a2ced81e247e17"
+    },
+    {
+      "path": "data/analysis_items/E00-7.csv",
+      "sha256": "be11fdd956e144fe13385353bed2c5ba2c14a05288d95c43e052c1417459f912"
+    },
+    {
+      "path": "data/analysis_items/E00-8.csv",
+      "sha256": "a8e1dbfba6a33200b6d43a80ac1201f9bd42ce58bf303bc8aac244de6fed2f3f"
+    },
+    {
+      "path": "data/analysis_items/H02-11.csv",
+      "sha256": "520b3997b10ce99d151e221aaed6d8b6efb90f67d2a1544b74f9e552c954ce04"
+    }
+  ],
+  "comparison_scope": {
+    "input_records": 4640,
+    "canonical_records_before_and_after": 4639,
+    "quarantined_before_and_after": 1,
+    "selection": "Full enumeration, four existing supported pilots",
+    "new_original_cell_rechecks": 0,
+    "observed_definition_discrepancies_before": 1,
+    "after": 0,
+    "actual_changed_fields": [
+      "series_id",
+      "definition_version"
+    ],
+    "normalization_timestamp_not_compared": true
+  },
+  "out": {
+    "E00-1": {
+      "rows": 1209,
+      "converted": 1209,
+      "quarantined": 0,
+      "changed": [
+        {
+          "series_id": [
+            "f18862ed3a869ff3ab0b5385136bc6e4763c526079c27d77f2c3e8d7e3519b5b",
+            "cec80463e909ea96f4ff3f0bca54c76b8c65e85c1cf037e8bf3786549fa63796"
+          ],
+          "definition_version": [
+            "UNVERIFIED:04209d69101595b64802:post20220926",
+            "UNVERIFIED:04209d69101595b64802:transition20220926"
+          ],
+          "period": "2022-09-26",
+          "value": "43682"
+        }
+      ],
+      "boundary": [
+        [
+          "2022-09-25",
+          "46700",
+          "pre20220926"
+        ],
+        [
+          "2022-09-26",
+          "43682",
+          "transition20220926"
+        ],
+        [
+          "2022-09-27",
+          "41611",
+          "post20220926"
+        ]
+      ]
+    },
+    "E00-7": {
+      "rows": 1097,
+      "converted": 1097,
+      "quarantined": 0,
+      "changed": []
+    },
+    "E00-8": {
+      "rows": 2190,
+      "converted": 2189,
+      "quarantined": 1,
+      "changed": []
+    },
+    "H02-11": {
+      "rows": 144,
+      "converted": 144,
+      "quarantined": 0,
+      "changed": []
+    }
+  },
+  "regression": {
+    "mixed_september_2022_month_rejected": true,
+    "all_inference_permissions_remain": "NOT_AUTHORIZED",
+    "source_files_changed": 0
+  },
+  "next": "Use corrected adapter in later migration, regenerate any locally produced pre-fix E00-1 pilot output, then check published migration manifest. Do not overwrite any source CSV. Research-side acceptance pending."
+}

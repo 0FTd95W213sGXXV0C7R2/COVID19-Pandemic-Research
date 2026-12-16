@@ -50,7 +50,11 @@ def normalize(raw, source_hash, line):
     version="UNVERIFIED:"+digest(a["source_url"]+"|"+a["category_code"])[:20]
     if a["item_id"]=="E00-1":
         if start<"2022-09-26"<=end: raise ValueError("reporting transition crossed")
-        version += ":pre20220926" if end<"2022-09-26" else ":post20220926"
+        if start=="2022-09-26":
+            if end!=start: raise ValueError("reporting transition crossed")
+            version += ":transition20220926"
+        else:
+            version += ":pre20220926" if end<"2022-09-26" else ":post20220926"
     a.update(period_start=start,period_end=end,time_grain=grain,calendar_basis="calendar",region_level="national",region_code="00000",age_group="unknown",sex="unknown",population_group="unknown",definition_version=version,source_id=source_hash,source_locator=a["source_locator"]+"; input CSV record "+str(line),analysis_permission="NOT_AUTHORIZED",recorded_jst=datetime.now(timezone(timedelta(hours=9))).isoformat(),notes=a["notes"]+"; original recorded: "+a["original_recorded_jst"])
     a["series_id"]=digest(json.dumps([a[k] for k in ("item_id","indicator","category_code","unit","definition_version","time_grain")],ensure_ascii=False))
     return {k:a.get(k,"") for k in COLS}
