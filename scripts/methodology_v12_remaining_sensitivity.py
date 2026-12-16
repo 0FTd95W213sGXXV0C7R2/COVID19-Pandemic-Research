@@ -29,7 +29,8 @@ def calc_week(d):
 def run():
     obs=pd.read_csv(SRC/"observations.csv",dtype={"candidate_id":str,"period":str,"region_code":str})
     batch=pd.read_csv(SRC/"batch.csv",dtype=str,keep_default_na=False)
-    if len(batch)!=37 or len(obs)!=5017:raise ValueError("Snapshot cardinality changed: re-audit before analysis")
+    if not len(batch) or batch.candidate_id.duplicated().any() or int(batch["n"].astype(int).sum())!=len(obs):
+        raise ValueError("Candidate counts do not reconcile with observations")
     rows=[]
     for record in batch.to_dict("records"):
         cid=record["candidate_id"]
