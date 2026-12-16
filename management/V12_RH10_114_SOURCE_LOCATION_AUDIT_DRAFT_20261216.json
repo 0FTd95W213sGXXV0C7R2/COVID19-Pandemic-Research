@@ -1,0 +1,5529 @@
+{
+  "recorded_jst": "2026-12-16T13:47:48.981+09:00",
+  "status": "DRAFT_SOURCE_LOCATION_AUDIT_NOT_APPROVED",
+  "source": {
+    "path": "management/V12_RH10_SIMPLE_ANALYSIS_PRIORITY_DRAFT_20261216.json",
+    "sha": "913a4e10425bb34e9d4b5cdde056332a86721a52"
+  },
+  "directories": [
+    "data/analysis_items",
+    "data/analysis_ready/items",
+    "data/analysis_ready/schema16"
+  ],
+  "manifest": {
+    "path": "data/analysis_items/ANALYSIS_MASTER_MANIFEST_850_20261216.csv",
+    "sha": "bec7b2acca2bcbcb9b0e8c90551ea7e6f7738a70"
+  },
+  "notes": "Directory listings verify existence only, not contents, completeness, matching grain or permissions. Manifest snapshots may be stale; no formal approval, statistics, or new acquisition. Missing in these directories is not proof of absent repository data. Proposed swaps remain unapplied.",
+  "counts": {
+    "EXISTING_EXPLORATORY_REPLAY_REVIEW": 12,
+    "JOIN_QA_REQUIRED": 54,
+    "DESCRIPTIVE_REVIEW": 23,
+    "SOURCE_DOCUMENT_REVIEW": 20,
+    "DEFINITION_HOLD": 4,
+    "SOURCE_LOCATION_OR_DERIVATION_HOLD": 1
+  },
+  "variables": {
+    "total": 71,
+    "located": 69,
+    "not_located": [
+      "DERIVED-BED-OCCUPANCY",
+      "C01-8"
+    ]
+  },
+  "rows": [
+    {
+      "no": 1,
+      "hypothesis": "RH01",
+      "x": "P01-2",
+      "y": "E00-1",
+      "candidate_id": "1",
+      "title": "Stringency Index × 新規陽性者数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXPLORATORY_REPLAY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-1.csv",
+          "path": "data/analysis_items/E00-1.csv",
+          "size": 544360,
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "manifest_grain": "全国月次",
+      "manifest_numeric_rows": "35",
+      "manifest_input": "data/analysis_ready/EXPLORATORY_WEEKLY_POLICY_EPI_JOIN_20261215.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "CONDITIONAL_ONLY",
+      "coverage": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "EXISTING_EXPLORATORY_REPLAY_REVIEW"
+    },
+    {
+      "no": 2,
+      "hypothesis": "RH02",
+      "x": "P01-2",
+      "y": "E00-7",
+      "candidate_id": "3",
+      "title": "Stringency Index × 重症者数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXPLORATORY_REPLAY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-7.csv",
+          "path": "data/analysis_items/E00-7.csv",
+          "size": 479931,
+          "sha": "7f32b7e0d07c367229aeb112ad0dbbf541910f1e"
+        }
+      ],
+      "manifest_grain": "day",
+      "manifest_numeric_rows": null,
+      "manifest_input": "data/analysis_ready/EXPLORATORY_WEEKLY_POLICY_EPI_JOIN_20261215.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "CONDITIONAL_ONLY",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "EXISTING_EXPLORATORY_REPLAY_REVIEW"
+    },
+    {
+      "no": 3,
+      "hypothesis": "RH02",
+      "x": "P01-2",
+      "y": "E00-8",
+      "candidate_id": "4",
+      "title": "Stringency Index × 死亡者数及び死亡報告増分",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXPLORATORY_REPLAY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-8.csv",
+          "path": "data/analysis_items/E00-8.csv",
+          "size": 1104599,
+          "sha": "28175a0df8abab701babb9efd495ffcb38fbd782"
+        }
+      ],
+      "manifest_grain": "day",
+      "manifest_numeric_rows": null,
+      "manifest_input": "data/analysis_ready/EXPLORATORY_WEEKLY_POLICY_EPI_JOIN_20261215.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "CONDITIONAL_ONLY",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "EXISTING_EXPLORATORY_REPLAY_REVIEW"
+    },
+    {
+      "no": 4,
+      "hypothesis": "RH01",
+      "x": "P01-6",
+      "y": "E00-1",
+      "candidate_id": "69",
+      "title": "緊急事態宣言の発出・適用・解除 × 新規陽性者数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/items/P01-6.csv",
+          "size": 31159,
+          "sha": "100387c00a92d705c1fe57e3eab5bcb365f71033"
+        },
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/schema16/P01-6.csv",
+          "size": 86265,
+          "sha": "8c666fa4b85ca922c03198b5ac5c2b60236bb0d8"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-1.csv",
+          "path": "data/analysis_items/E00-1.csv",
+          "size": 544360,
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 5,
+      "hypothesis": "RH02",
+      "x": "P01-6",
+      "y": "E00-7",
+      "candidate_id": "71",
+      "title": "緊急事態宣言の発出・適用・解除 × 重症者数",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/items/P01-6.csv",
+          "size": 31159,
+          "sha": "100387c00a92d705c1fe57e3eab5bcb365f71033"
+        },
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/schema16/P01-6.csv",
+          "size": 86265,
+          "sha": "8c666fa4b85ca922c03198b5ac5c2b60236bb0d8"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-7.csv",
+          "path": "data/analysis_items/E00-7.csv",
+          "size": 479931,
+          "sha": "7f32b7e0d07c367229aeb112ad0dbbf541910f1e"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 6,
+      "hypothesis": "RH02",
+      "x": "P01-6",
+      "y": "E00-8",
+      "candidate_id": "72",
+      "title": "緊急事態宣言の発出・適用・解除 × 死亡者数及び死亡報告増分",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXPLORATORY_REPLAY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/items/P01-6.csv",
+          "size": 31159,
+          "sha": "100387c00a92d705c1fe57e3eab5bcb365f71033"
+        },
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/schema16/P01-6.csv",
+          "size": 86265,
+          "sha": "8c666fa4b85ca922c03198b5ac5c2b60236bb0d8"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-8.csv",
+          "path": "data/analysis_items/E00-8.csv",
+          "size": 1104599,
+          "sha": "28175a0df8abab701babb9efd495ffcb38fbd782"
+        }
+      ],
+      "manifest_grain": "都道府県月次",
+      "manifest_numeric_rows": "1457",
+      "manifest_input": "data/analysis_ready/CROSS_DOMAIN_PREFECTURE_MONTH_MASTER_CANDIDATE_20261215.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "CONDITIONAL_ONLY",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "EXISTING_EXPLORATORY_REPLAY_REVIEW"
+    },
+    {
+      "no": 7,
+      "hypothesis": "RH01",
+      "x": "P01-7",
+      "y": "E00-1",
+      "candidate_id": "137",
+      "title": "まん延防止等重点措置の発出・適用・解除 × 新規陽性者数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-7.csv",
+          "path": "data/analysis_ready/items/P01-7.csv",
+          "size": 31088,
+          "sha": "bd5cfa727a679830767d77bde49272bf4c2f913c"
+        },
+        {
+          "name": "P01-7.csv",
+          "path": "data/analysis_ready/schema16/P01-7.csv",
+          "size": 84746,
+          "sha": "3a4da04aedb8c03459be736211f82c3d02c4e66b"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-1.csv",
+          "path": "data/analysis_items/E00-1.csv",
+          "size": 544360,
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 8,
+      "hypothesis": "RH02",
+      "x": "P01-7",
+      "y": "E00-7",
+      "candidate_id": "139",
+      "title": "まん延防止等重点措置の発出・適用・解除 × 重症者数",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-7.csv",
+          "path": "data/analysis_ready/items/P01-7.csv",
+          "size": 31088,
+          "sha": "bd5cfa727a679830767d77bde49272bf4c2f913c"
+        },
+        {
+          "name": "P01-7.csv",
+          "path": "data/analysis_ready/schema16/P01-7.csv",
+          "size": 84746,
+          "sha": "3a4da04aedb8c03459be736211f82c3d02c4e66b"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-7.csv",
+          "path": "data/analysis_items/E00-7.csv",
+          "size": 479931,
+          "sha": "7f32b7e0d07c367229aeb112ad0dbbf541910f1e"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 9,
+      "hypothesis": "RH02",
+      "x": "P01-7",
+      "y": "E00-8",
+      "candidate_id": "140",
+      "title": "まん延防止等重点措置の発出・適用・解除 × 死亡者数及び死亡報告増分",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXPLORATORY_REPLAY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-7.csv",
+          "path": "data/analysis_ready/items/P01-7.csv",
+          "size": 31088,
+          "sha": "bd5cfa727a679830767d77bde49272bf4c2f913c"
+        },
+        {
+          "name": "P01-7.csv",
+          "path": "data/analysis_ready/schema16/P01-7.csv",
+          "size": 84746,
+          "sha": "3a4da04aedb8c03459be736211f82c3d02c4e66b"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-8.csv",
+          "path": "data/analysis_items/E00-8.csv",
+          "size": 1104599,
+          "sha": "28175a0df8abab701babb9efd495ffcb38fbd782"
+        }
+      ],
+      "manifest_grain": "都道府県月次",
+      "manifest_numeric_rows": "1457",
+      "manifest_input": "data/analysis_ready/CROSS_DOMAIN_PREFECTURE_MONTH_MASTER_CANDIDATE_20261215.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "CONDITIONAL_ONLY",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "EXISTING_EXPLORATORY_REPLAY_REVIEW"
+    },
+    {
+      "no": 10,
+      "hypothesis": "RH01",
+      "x": "P01-12",
+      "y": "E00-1",
+      "candidate_id": "205",
+      "title": "外出自粛要請 × 新規陽性者数",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXPLORATORY_REPLAY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/items/P01-12.csv",
+          "size": 330976,
+          "sha": "5b37661b6542259c2915e2b0a345be4c63611655"
+        },
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/schema16/P01-12.csv",
+          "size": 1086185,
+          "sha": "457119f5e7f1e64efca5988ffbe2515d9f894d47"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-1.csv",
+          "path": "data/analysis_items/E00-1.csv",
+          "size": 544360,
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "manifest_grain": "全国月次",
+      "manifest_numeric_rows": "35",
+      "manifest_input": "data/analysis_ready/EXPLORATORY_WEEKLY_POLICY_EPI_JOIN_20261215.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "CONDITIONAL_ONLY",
+      "coverage": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "EXISTING_EXPLORATORY_REPLAY_REVIEW"
+    },
+    {
+      "no": 11,
+      "hypothesis": "RH01",
+      "x": "P01-8",
+      "y": "E00-1",
+      "candidate_id": "273",
+      "title": "学校閉鎖政策 × 新規陽性者数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXPLORATORY_REPLAY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-8.csv",
+          "path": "data/analysis_ready/items/P01-8.csv",
+          "size": 314631,
+          "sha": "032ae7456993458d43917194139eb1641b203f9e"
+        },
+        {
+          "name": "P01-8.csv",
+          "path": "data/analysis_ready/schema16/P01-8.csv",
+          "size": 1065456,
+          "sha": "3535aedd8dcfd695d4b3665f48773e09d464fa80"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-1.csv",
+          "path": "data/analysis_items/E00-1.csv",
+          "size": 544360,
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "manifest_grain": "全国月次",
+      "manifest_numeric_rows": "35",
+      "manifest_input": "data/analysis_ready/EXPLORATORY_WEEKLY_POLICY_EPI_JOIN_20261215.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "CONDITIONAL_ONLY",
+      "coverage": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "EXISTING_EXPLORATORY_REPLAY_REVIEW"
+    },
+    {
+      "no": 12,
+      "hypothesis": "RH01",
+      "x": "P01-10",
+      "y": "E00-1",
+      "candidate_id": "297",
+      "title": "営業時間短縮要請 × 新規陽性者数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXCLUDE_DIRECT_JOIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-10.csv",
+          "path": "data/analysis_ready/items/P01-10.csv",
+          "size": 2514,
+          "sha": "5f6c6a93c8b1528d4eadcb37d876029fe11b92d4"
+        },
+        {
+          "name": "P01-10.csv",
+          "path": "data/analysis_ready/schema16/P01-10.csv",
+          "size": 26127,
+          "sha": "d64e3f6670f85fd4d21b9e08a8ecd55827098c18"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-1.csv",
+          "path": "data/analysis_items/E00-1.csv",
+          "size": 544360,
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 13,
+      "hypothesis": "RH03",
+      "x": "P01-6",
+      "y": "A01-1",
+      "candidate_id": "74",
+      "title": "緊急事態宣言の発出・適用・解除 × 救急搬送困難事案件数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_PANEL_HOLD",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/items/P01-6.csv",
+          "size": 31159,
+          "sha": "100387c00a92d705c1fe57e3eab5bcb365f71033"
+        },
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/schema16/P01-6.csv",
+          "size": 86265,
+          "sha": "8c666fa4b85ca922c03198b5ac5c2b60236bb0d8"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "A01-1.csv",
+          "path": "data/analysis_items/A01-1.csv",
+          "size": 28113036,
+          "sha": "854718a4e2049f828d9c6078931a961fd20809f4"
+        }
+      ],
+      "manifest_grain": "fire_department_week",
+      "manifest_numeric_rows": "5407",
+      "manifest_input": "data/analysis_confirmed/d_group_fdma_policy_weekly_20261216.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 14,
+      "hypothesis": "RH03",
+      "x": "P01-7",
+      "y": "A01-1",
+      "candidate_id": "142",
+      "title": "まん延防止等重点措置の発出・適用・解除 × 救急搬送困難事案件数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_PANEL_HOLD",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-7.csv",
+          "path": "data/analysis_ready/items/P01-7.csv",
+          "size": 31088,
+          "sha": "bd5cfa727a679830767d77bde49272bf4c2f913c"
+        },
+        {
+          "name": "P01-7.csv",
+          "path": "data/analysis_ready/schema16/P01-7.csv",
+          "size": 84746,
+          "sha": "3a4da04aedb8c03459be736211f82c3d02c4e66b"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "A01-1.csv",
+          "path": "data/analysis_items/A01-1.csv",
+          "size": 28113036,
+          "sha": "854718a4e2049f828d9c6078931a961fd20809f4"
+        }
+      ],
+      "manifest_grain": "fire_department_week",
+      "manifest_numeric_rows": "2703",
+      "manifest_input": "data/analysis_confirmed/d_group_fdma_policy_weekly_20261216.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 15,
+      "hypothesis": "RH01",
+      "x": "P01-2",
+      "y": "H06-1",
+      "candidate_id": "7",
+      "title": "Stringency Index × インフルエンザ患者報告数",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_SOURCE_MAPPING",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H06-1.csv",
+          "path": "data/analysis_items/H06-1.csv",
+          "size": 8441987,
+          "sha": "7e629ea83db604ffad627d449b671f8fb5799de1"
+        }
+      ],
+      "manifest_grain": "week",
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "CONDITIONAL_ONLY",
+      "coverage": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 16,
+      "hypothesis": "RH01",
+      "x": "P01-2",
+      "y": "H06-2",
+      "candidate_id": "8",
+      "title": "Stringency Index × RSウイルス感染症",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_SOURCE_MAPPING",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H06-2.csv",
+          "path": "data/analysis_items/H06-2.csv",
+          "size": 8359864,
+          "sha": "c806841095130e048183c0c25767742b5c94fca2"
+        }
+      ],
+      "manifest_grain": "week",
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "CONDITIONAL_ONLY",
+      "coverage": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 17,
+      "hypothesis": "RH02",
+      "x": "E00-13",
+      "y": "E00-7",
+      "candidate_id": "381",
+      "title": "ワクチン接種回数及び接種率 × 重症者数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "E00-13.csv",
+          "path": "data/analysis_items/E00-13.csv",
+          "size": 407818,
+          "sha": "e88ac7e8f711b3593ff00a56844d9601e809f13e"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-7.csv",
+          "path": "data/analysis_items/E00-7.csv",
+          "size": 479931,
+          "sha": "7f32b7e0d07c367229aeb112ad0dbbf541910f1e"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 18,
+      "hypothesis": "RH02",
+      "x": "E00-13",
+      "y": "E00-8",
+      "candidate_id": "382",
+      "title": "ワクチン接種回数及び接種率 × 死亡者数及び死亡報告増分",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "E00-13.csv",
+          "path": "data/analysis_items/E00-13.csv",
+          "size": 407818,
+          "sha": "e88ac7e8f711b3593ff00a56844d9601e809f13e"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-8.csv",
+          "path": "data/analysis_items/E00-8.csv",
+          "size": 1104599,
+          "sha": "28175a0df8abab701babb9efd495ffcb38fbd782"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 19,
+      "hypothesis": "RH03",
+      "x": "P01-2",
+      "y": "A02-1",
+      "candidate_id": "11",
+      "title": "Stringency Index × 外来患者数及び延数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "A02-1.csv",
+          "path": "data/analysis_items/A02-1.csv",
+          "size": 450532,
+          "sha": "0c1de619d63f735c904b3c9dcf79af8d07dda296"
+        }
+      ],
+      "manifest_grain": "全国月次",
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 20,
+      "hypothesis": "RH03",
+      "x": "P01-2",
+      "y": "A02-2",
+      "candidate_id": "12",
+      "title": "Stringency Index × 新入院患者数",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_PANEL_HOLD",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "A02-2.csv",
+          "path": "data/analysis_items/A02-2.csv",
+          "size": 63864,
+          "sha": "0834870cac22924f8c58954e7c2726161062af41"
+        }
+      ],
+      "manifest_grain": "month",
+      "manifest_numeric_rows": "36",
+      "manifest_input": "data/analysis_confirmed/national_month_admissions_pair_join_20261216.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 21,
+      "hypothesis": "RH03",
+      "x": "P01-6",
+      "y": "A02-14",
+      "candidate_id": "81",
+      "title": "緊急事態宣言の発出・適用・解除 × 医療を受けられなかった患者の割合",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXCLUDE_DIRECT_JOIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/items/P01-6.csv",
+          "size": 31159,
+          "sha": "100387c00a92d705c1fe57e3eab5bcb365f71033"
+        },
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/schema16/P01-6.csv",
+          "size": 86265,
+          "sha": "8c666fa4b85ca922c03198b5ac5c2b60236bb0d8"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "A02-14.csv",
+          "path": "data/analysis_items/A02-14.csv",
+          "size": 1777,
+          "sha": "6f4eefff6e1f77cab7214bdd8783c4bc535ba566"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 22,
+      "hypothesis": "RH03",
+      "x": "P01-6",
+      "y": "A03-4",
+      "candidate_id": "82",
+      "title": "緊急事態宣言の発出・適用・解除 × がん検診受診者数及び受診率",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/items/P01-6.csv",
+          "size": 31159,
+          "sha": "100387c00a92d705c1fe57e3eab5bcb365f71033"
+        },
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/schema16/P01-6.csv",
+          "size": 86265,
+          "sha": "8c666fa4b85ca922c03198b5ac5c2b60236bb0d8"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "A03-4.csv",
+          "path": "data/analysis_items/A03-4.csv",
+          "size": 3092649,
+          "sha": "2d709484cb3a1fb0c84d83f339d8ca9e9cec6d0a"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 23,
+      "hypothesis": "RH03",
+      "x": "A03-4",
+      "y": "A03-6",
+      "candidate_id": null,
+      "title": "",
+      "priority": "CORE",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "A03-4.csv",
+          "path": "data/analysis_items/A03-4.csv",
+          "size": 3092649,
+          "sha": "2d709484cb3a1fb0c84d83f339d8ca9e9cec6d0a"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "A03-6.csv",
+          "path": "data/analysis_items/A03-6.csv",
+          "size": 249531,
+          "sha": "42c61e52c90ebd4d73befd96425e8fecf67e5b9f"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 24,
+      "hypothesis": "RH03",
+      "x": "P01-2",
+      "y": "H01-1",
+      "candidate_id": "17",
+      "title": "Stringency Index × 全死因死亡者数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_PANEL_HOLD",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H01-1.csv",
+          "path": "data/analysis_items/H01-1.csv",
+          "size": 68090,
+          "sha": "c3f0ea9d94d0bf6b3d9162d5235b7d0a16820422"
+        }
+      ],
+      "manifest_grain": "month",
+      "manifest_numeric_rows": "36",
+      "manifest_input": "data/analysis_confirmed/national_month_remaining_five_pair_join_20261216.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 25,
+      "hypothesis": "RH03",
+      "x": "P01-2",
+      "y": "H01-3",
+      "candidate_id": "19",
+      "title": "Stringency Index × 超過死亡",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXCLUDE_DIRECT_JOIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H01-3.csv",
+          "path": "data/analysis_items/H01-3.csv",
+          "size": 18774,
+          "sha": "fef2cac6a1eefda3e6ba1e166bc659d2d692e722"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 26,
+      "hypothesis": "RH04",
+      "x": "P01-12",
+      "y": "H02-3",
+      "candidate_id": "227",
+      "title": "外出自粛要請 × 抑うつ症状の有症率",
+      "priority": "CORE",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "EXCLUDE_DIRECT_JOIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/items/P01-12.csv",
+          "size": 330976,
+          "sha": "5b37661b6542259c2915e2b0a345be4c63611655"
+        },
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/schema16/P01-12.csv",
+          "size": 1086185,
+          "sha": "457119f5e7f1e64efca5988ffbe2515d9f894d47"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H02-3.csv",
+          "path": "data/analysis_items/H02-3.csv",
+          "size": 3735,
+          "sha": "629c6f603c929a4dbf4a8c429020c03974b6a8f6"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 27,
+      "hypothesis": "RH04",
+      "x": "P01-12",
+      "y": "H02-8",
+      "candidate_id": "228",
+      "title": "外出自粛要請 × 孤独感",
+      "priority": "CORE",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "DESCRIPTIVE_NATIVE_GRAIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/items/P01-12.csv",
+          "size": 330976,
+          "sha": "5b37661b6542259c2915e2b0a345be4c63611655"
+        },
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/schema16/P01-12.csv",
+          "size": 1086185,
+          "sha": "457119f5e7f1e64efca5988ffbe2515d9f894d47"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H02-8.csv",
+          "path": "data/analysis_items/H02-8.csv",
+          "size": 41286,
+          "sha": "37e6980a3d0870068f9efb2bc5499afa602c508d"
+        }
+      ],
+      "manifest_grain": "全国年次/年度",
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 28,
+      "hypothesis": "RH04",
+      "x": "P01-12",
+      "y": "H02-11",
+      "candidate_id": "229",
+      "title": "外出自粛要請 × 自殺死亡数及び死亡率の公的集計",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXPLORATORY_REPLAY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/items/P01-12.csv",
+          "size": 330976,
+          "sha": "5b37661b6542259c2915e2b0a345be4c63611655"
+        },
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/schema16/P01-12.csv",
+          "size": 1086185,
+          "sha": "457119f5e7f1e64efca5988ffbe2515d9f894d47"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H02-11.csv",
+          "path": "data/analysis_items/H02-11.csv",
+          "size": 82678,
+          "sha": "76d6ac1d1cbdec84b3de9daf3ee7442fbd3f3280"
+        }
+      ],
+      "manifest_grain": "全国月次",
+      "manifest_numeric_rows": "36",
+      "manifest_input": "data/analysis_ready/CROSS_DOMAIN_NATIONAL_MONTH_MASTER_CANDIDATE_20261215.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "CONDITIONAL_ONLY",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "EXISTING_EXPLORATORY_REPLAY_REVIEW"
+    },
+    {
+      "no": 29,
+      "hypothesis": "RH05",
+      "x": "P01-12",
+      "y": "H03-7",
+      "candidate_id": "241",
+      "title": "外出自粛要請 × 身体活動量",
+      "priority": "CORE",
+      "workflow": "DEFINITION_HOLD",
+      "manifest_route": "DESCRIPTIVE_NATIVE_GRAIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": "Do not use child activity as older adult activity.",
+      "x_files": [
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/items/P01-12.csv",
+          "size": 330976,
+          "sha": "5b37661b6542259c2915e2b0a345be4c63611655"
+        },
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/schema16/P01-12.csv",
+          "size": 1086185,
+          "sha": "457119f5e7f1e64efca5988ffbe2515d9f894d47"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H03-7.csv",
+          "path": "data/analysis_items/H03-7.csv",
+          "size": 14136,
+          "sha": "4c92c0def6ca3491214f8a04f92d0acaae3eb86a"
+        }
+      ],
+      "manifest_grain": "全国年次/年度",
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DEFINITION_HOLD"
+    },
+    {
+      "no": 30,
+      "hypothesis": "RH05",
+      "x": "P01-12",
+      "y": "H04-1",
+      "candidate_id": "230",
+      "title": "外出自粛要請 × フレイルの発生及び進行",
+      "priority": "CORE",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "EXCLUDE_DIRECT_JOIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/items/P01-12.csv",
+          "size": 330976,
+          "sha": "5b37661b6542259c2915e2b0a345be4c63611655"
+        },
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/schema16/P01-12.csv",
+          "size": 1086185,
+          "sha": "457119f5e7f1e64efca5988ffbe2515d9f894d47"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H04-1.csv",
+          "path": "data/analysis_items/H04-1.csv",
+          "size": 840,
+          "sha": "f96f841cf9d0a7163a1cdc7694551cbff79e5c85"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 31,
+      "hypothesis": "RH05",
+      "x": "P01-12",
+      "y": "H04-5",
+      "candidate_id": "231",
+      "title": "外出自粛要請 × 介護サービス利用者数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_NATIVE_GRAIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/items/P01-12.csv",
+          "size": 330976,
+          "sha": "5b37661b6542259c2915e2b0a345be4c63611655"
+        },
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/schema16/P01-12.csv",
+          "size": 1086185,
+          "sha": "457119f5e7f1e64efca5988ffbe2515d9f894d47"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H04-5.csv",
+          "path": "data/analysis_items/H04-5.csv",
+          "size": 15217,
+          "sha": "3ec86bd3c69c43f3784be845b7a32e0895720d76"
+        }
+      ],
+      "manifest_grain": "全国年度",
+      "manifest_numeric_rows": "2",
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 32,
+      "hypothesis": "RH03",
+      "x": "P01-6",
+      "y": "H05-5",
+      "candidate_id": "97",
+      "title": "緊急事態宣言の発出・適用・解除 × 乳幼児健診受診率",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/items/P01-6.csv",
+          "size": 31159,
+          "sha": "100387c00a92d705c1fe57e3eab5bcb365f71033"
+        },
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/schema16/P01-6.csv",
+          "size": 86265,
+          "sha": "8c666fa4b85ca922c03198b5ac5c2b60236bb0d8"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H05-5.csv",
+          "path": "data/analysis_items/H05-5.csv",
+          "size": 165035,
+          "sha": "9d833b04c15f0b6a216b173e04bae2361784b681"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "LIMITED_PUBLISHED"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 33,
+      "hypothesis": "RH03",
+      "x": "P01-6",
+      "y": "H05-6",
+      "candidate_id": "98",
+      "title": "緊急事態宣言の発出・適用・解除 × 小児定期予防接種率",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXCLUDE_DIRECT_JOIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/items/P01-6.csv",
+          "size": 31159,
+          "sha": "100387c00a92d705c1fe57e3eab5bcb365f71033"
+        },
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/schema16/P01-6.csv",
+          "size": 86265,
+          "sha": "8c666fa4b85ca922c03198b5ac5c2b60236bb0d8"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H05-6.csv",
+          "path": "data/analysis_items/H05-6.csv",
+          "size": 12837,
+          "sha": "1c56c5d225854140eb351265a2e0a50a4f12b65e"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 34,
+      "hypothesis": "RH06",
+      "x": "P01-2",
+      "y": "C02-2",
+      "candidate_id": "40",
+      "title": "Stringency Index × 完全失業率",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXPLORATORY_REPLAY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C02-2.csv",
+          "path": "data/analysis_items/C02-2.csv",
+          "size": 14611,
+          "sha": "a0069da276795311d21e5828f9c4a0e2eafe7ac2"
+        }
+      ],
+      "manifest_grain": "全国月次",
+      "manifest_numeric_rows": "36",
+      "manifest_input": "data/analysis_ready/CROSS_DOMAIN_NATIONAL_MONTH_MASTER_CANDIDATE_20261215.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "CONDITIONAL_ONLY",
+      "coverage": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "EXISTING_EXPLORATORY_REPLAY_REVIEW"
+    },
+    {
+      "no": 35,
+      "hypothesis": "RH06",
+      "x": "P01-12",
+      "y": "C02-2",
+      "candidate_id": "244",
+      "title": "外出自粛要請 × 完全失業率",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXPLORATORY_REPLAY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/items/P01-12.csv",
+          "size": 330976,
+          "sha": "5b37661b6542259c2915e2b0a345be4c63611655"
+        },
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/schema16/P01-12.csv",
+          "size": 1086185,
+          "sha": "457119f5e7f1e64efca5988ffbe2515d9f894d47"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C02-2.csv",
+          "path": "data/analysis_items/C02-2.csv",
+          "size": 14611,
+          "sha": "a0069da276795311d21e5828f9c4a0e2eafe7ac2"
+        }
+      ],
+      "manifest_grain": "全国月次",
+      "manifest_numeric_rows": "36",
+      "manifest_input": "data/analysis_ready/CROSS_DOMAIN_NATIONAL_MONTH_MASTER_CANDIDATE_20261215.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "CONDITIONAL_ONLY",
+      "coverage": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "EXISTING_EXPLORATORY_REPLAY_REVIEW"
+    },
+    {
+      "no": 36,
+      "hypothesis": "RH06",
+      "x": "P01-12",
+      "y": "C02-4",
+      "candidate_id": "245",
+      "title": "外出自粛要請 × 休業者数",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_NATIVE_GRAIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/items/P01-12.csv",
+          "size": 330976,
+          "sha": "5b37661b6542259c2915e2b0a345be4c63611655"
+        },
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/schema16/P01-12.csv",
+          "size": 1086185,
+          "sha": "457119f5e7f1e64efca5988ffbe2515d9f894d47"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C02-4.csv",
+          "path": "data/analysis_items/C02-4.csv",
+          "size": 42858,
+          "sha": "ea790d13267fd6a216396f3cc4aa30048889dfff"
+        }
+      ],
+      "manifest_grain": "全国四半期",
+      "manifest_numeric_rows": "7",
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 37,
+      "hypothesis": "RH06",
+      "x": "P01-8",
+      "y": "C02-4",
+      "candidate_id": "294",
+      "title": "学校閉鎖政策 × 休業者数",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_NATIVE_GRAIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-8.csv",
+          "path": "data/analysis_ready/items/P01-8.csv",
+          "size": 314631,
+          "sha": "032ae7456993458d43917194139eb1641b203f9e"
+        },
+        {
+          "name": "P01-8.csv",
+          "path": "data/analysis_ready/schema16/P01-8.csv",
+          "size": 1065456,
+          "sha": "3535aedd8dcfd695d4b3665f48773e09d464fa80"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C02-4.csv",
+          "path": "data/analysis_items/C02-4.csv",
+          "size": 42858,
+          "sha": "ea790d13267fd6a216396f3cc4aa30048889dfff"
+        }
+      ],
+      "manifest_grain": "全国四半期",
+      "manifest_numeric_rows": "7",
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 38,
+      "hypothesis": "RH06",
+      "x": "P01-2",
+      "y": "C02-6",
+      "candidate_id": "42",
+      "title": "Stringency Index × 非正規雇用者数",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_NATIVE_GRAIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C02-6.csv",
+          "path": "data/analysis_items/C02-6.csv",
+          "size": 10614,
+          "sha": "3a818e1f281b45ead440a5328819f2b281dd6aa8"
+        }
+      ],
+      "manifest_grain": "全国年次・調査年",
+      "manifest_numeric_rows": "3",
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 39,
+      "hypothesis": "RH06",
+      "x": "P01-10",
+      "y": "C02-15",
+      "candidate_id": "306",
+      "title": "営業時間短縮要請 × 業種別雇用変化",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-10.csv",
+          "path": "data/analysis_ready/items/P01-10.csv",
+          "size": 2514,
+          "sha": "5f6c6a93c8b1528d4eadcb37d876029fe11b92d4"
+        },
+        {
+          "name": "P01-10.csv",
+          "path": "data/analysis_ready/schema16/P01-10.csv",
+          "size": 26127,
+          "sha": "d64e3f6670f85fd4d21b9e08a8ecd55827098c18"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C02-15.csv",
+          "path": "data/analysis_items/C02-15.csv",
+          "size": 3135193,
+          "sha": "c67c4098c71c39b0dc8864ab008213b6ea2ea3f4"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 40,
+      "hypothesis": "RH06",
+      "x": "P01-10",
+      "y": "C04-9",
+      "candidate_id": "312",
+      "title": "営業時間短縮要請 × 飲食店売上高",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXCLUDE_DIRECT_JOIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-10.csv",
+          "path": "data/analysis_ready/items/P01-10.csv",
+          "size": 2514,
+          "sha": "5f6c6a93c8b1528d4eadcb37d876029fe11b92d4"
+        },
+        {
+          "name": "P01-10.csv",
+          "path": "data/analysis_ready/schema16/P01-10.csv",
+          "size": 26127,
+          "sha": "d64e3f6670f85fd4d21b9e08a8ecd55827098c18"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C04-9.csv",
+          "path": "data/analysis_items/C04-9.csv",
+          "size": 33980,
+          "sha": "a37f19d37f824b15ba3b0103d4dddad611f60425"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 41,
+      "hypothesis": "RH06",
+      "x": "P01-10",
+      "y": "C04-4",
+      "candidate_id": "311",
+      "title": "営業時間短縮要請 × 業種別倒産件数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXCLUDE_DIRECT_JOIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-10.csv",
+          "path": "data/analysis_ready/items/P01-10.csv",
+          "size": 2514,
+          "sha": "5f6c6a93c8b1528d4eadcb37d876029fe11b92d4"
+        },
+        {
+          "name": "P01-10.csv",
+          "path": "data/analysis_ready/schema16/P01-10.csv",
+          "size": 26127,
+          "sha": "d64e3f6670f85fd4d21b9e08a8ecd55827098c18"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C04-4.csv",
+          "path": "data/analysis_items/C04-4.csv",
+          "size": 8008,
+          "sha": "e59093dbdd017dacdd361812e9a0a11e3fd3c0db"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 42,
+      "hypothesis": "RH06",
+      "x": "P01-2",
+      "y": "C04-1",
+      "candidate_id": "47",
+      "title": "Stringency Index × 全国企業倒産件数",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_NATIVE_GRAIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C04-1.csv",
+          "path": "data/analysis_items/C04-1.csv",
+          "size": 3889,
+          "sha": "7302ae19c5d5d5fa4a11e2a8c38c9a4b12d92f6e"
+        }
+      ],
+      "manifest_grain": "全国年次・調査年",
+      "manifest_numeric_rows": "3",
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 43,
+      "hypothesis": "RH06",
+      "x": "P01-2",
+      "y": "C03-6",
+      "candidate_id": "45",
+      "title": "Stringency Index × 生活保護申請件数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_NATIVE_GRAIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C03-6.csv",
+          "path": "data/analysis_items/C03-6.csv",
+          "size": 20381,
+          "sha": "732eebdb3163f081613c23925619573f78f27302"
+        }
+      ],
+      "manifest_grain": "全国年度",
+      "manifest_numeric_rows": "2",
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 44,
+      "hypothesis": "RH06",
+      "x": "P01-2",
+      "y": "C05-4",
+      "candidate_id": "50",
+      "title": "Stringency Index × 世帯所得",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_NATIVE_GRAIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C05-4.csv",
+          "path": "data/analysis_items/C05-4.csv",
+          "size": 16560,
+          "sha": "11ca788b8f787f8f3b7fdb1e7914a8f1d3d05c6d"
+        }
+      ],
+      "manifest_grain": "全国年次・調査年",
+      "manifest_numeric_rows": "3",
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 45,
+      "hypothesis": "RH06",
+      "x": "P01-2",
+      "y": "C05-8",
+      "candidate_id": "51",
+      "title": "Stringency Index × 貧困率",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_NATIVE_GRAIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C05-8.csv",
+          "path": "data/analysis_items/C05-8.csv",
+          "size": 31227,
+          "sha": "c1d4d7e98c2082887a81c2ba18d53c654d64daa7"
+        }
+      ],
+      "manifest_grain": "全国年次・調査年",
+      "manifest_numeric_rows": "1",
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "LIMITED_PUBLISHED"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 46,
+      "hypothesis": "RH06",
+      "x": "P01-2",
+      "y": "C05-9",
+      "candidate_id": "52",
+      "title": "Stringency Index × 所得格差",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_NATIVE_GRAIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C05-9.csv",
+          "path": "data/analysis_items/C05-9.csv",
+          "size": 2103,
+          "sha": "2abe93e0c7927f638d9c6ab8e109d427fa5b4aac"
+        }
+      ],
+      "manifest_grain": "全国年次・調査年",
+      "manifest_numeric_rows": "1",
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "LIMITED_PUBLISHED"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 47,
+      "hypothesis": "RH06",
+      "x": "C03-1",
+      "y": "C02-15",
+      "candidate_id": "371",
+      "title": "雇用調整助成金支給件数及び支給額 × 業種別雇用変化",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "C03-1.csv",
+          "path": "data/analysis_items/C03-1.csv",
+          "size": 1154,
+          "sha": "3f400e393db194f012c822de556043173acda360"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C02-15.csv",
+          "path": "data/analysis_items/C02-15.csv",
+          "size": 3135193,
+          "sha": "c67c4098c71c39b0dc8864ab008213b6ea2ea3f4"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 48,
+      "hypothesis": "RH06",
+      "x": "C03-1",
+      "y": "C02-2",
+      "candidate_id": "368",
+      "title": "雇用調整助成金支給件数及び支給額 × 完全失業率",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "C03-1.csv",
+          "path": "data/analysis_items/C03-1.csv",
+          "size": 1154,
+          "sha": "3f400e393db194f012c822de556043173acda360"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C02-2.csv",
+          "path": "data/analysis_items/C02-2.csv",
+          "size": 14611,
+          "sha": "a0069da276795311d21e5828f9c4a0e2eafe7ac2"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 49,
+      "hypothesis": "RH06",
+      "x": "C03-1",
+      "y": "C04-1",
+      "candidate_id": "374",
+      "title": "雇用調整助成金支給件数及び支給額 × 全国企業倒産件数",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "C03-1.csv",
+          "path": "data/analysis_items/C03-1.csv",
+          "size": 1154,
+          "sha": "3f400e393db194f012c822de556043173acda360"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C04-1.csv",
+          "path": "data/analysis_items/C04-1.csv",
+          "size": 3889,
+          "sha": "7302ae19c5d5d5fa4a11e2a8c38c9a4b12d92f6e"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 50,
+      "hypothesis": "RH04",
+      "x": "P01-12",
+      "y": "C06-1",
+      "candidate_id": "257",
+      "title": "外出自粛要請 × DV相談件数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_NATIVE_GRAIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/items/P01-12.csv",
+          "size": 330976,
+          "sha": "5b37661b6542259c2915e2b0a345be4c63611655"
+        },
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/schema16/P01-12.csv",
+          "size": 1086185,
+          "sha": "457119f5e7f1e64efca5988ffbe2515d9f894d47"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C06-1.csv",
+          "path": "data/analysis_items/C06-1.csv",
+          "size": 3536,
+          "sha": "b7eb6c0ca626ab8ee9bee9719a92574aab57f9e1"
+        }
+      ],
+      "manifest_grain": "全国年度",
+      "manifest_numeric_rows": "2",
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 51,
+      "hypothesis": "RH07",
+      "x": "C01-9",
+      "y": "C01-1",
+      "candidate_id": "648",
+      "title": "休校日数 × 全国学力・学習状況調査得点",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "C01-9.csv",
+          "path": "data/analysis_items/C01-9.csv",
+          "size": 23743,
+          "sha": "ce989280fcc467637dae5fe01d0cbbcbc9349db6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C01-1.csv",
+          "path": "data/analysis_items/C01-1.csv",
+          "size": 2194,
+          "sha": "15118c0fc8686c2bcaae940213f9c625c956be2a"
+        },
+        {
+          "name": "C01-1.csv",
+          "path": "data/analysis_ready/items/C01-1.csv",
+          "size": 9138,
+          "sha": "ba75752c2b5ff12a9a6ecd9191b8e1b173e0f370"
+        },
+        {
+          "name": "C01-1_migration_audit_20261215.json",
+          "path": "data/analysis_ready/items/C01-1_migration_audit_20261215.json",
+          "size": 1683,
+          "sha": "bea1a2b12842fc2bd174b38214722403823b1d62"
+        },
+        {
+          "name": "C01-1.csv",
+          "path": "data/analysis_ready/schema16/C01-1.csv",
+          "size": 25990,
+          "sha": "fb1eda21d92ce3db36af10ac90d352ed9c5c58b4"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 52,
+      "hypothesis": "RH07",
+      "x": "C01-9",
+      "y": "C01-12",
+      "candidate_id": "650",
+      "title": "休校日数 × 不登校児童生徒数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "C01-9.csv",
+          "path": "data/analysis_items/C01-9.csv",
+          "size": 23743,
+          "sha": "ce989280fcc467637dae5fe01d0cbbcbc9349db6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C01-12.csv",
+          "path": "data/analysis_items/C01-12.csv",
+          "size": 80551,
+          "sha": "1fc56314e7fa846b538a5e919d8293f35695a862"
+        },
+        {
+          "name": "C01-12.csv",
+          "path": "data/analysis_ready/schema16/C01-12.csv",
+          "size": 357024,
+          "sha": "4c529c779f68998d21580539f1334c572e9da916"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 53,
+      "hypothesis": "RH07",
+      "x": "C01-9",
+      "y": "C01-16",
+      "candidate_id": "651",
+      "title": "休校日数 × 家庭環境及び所得別学力格差",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "C01-9.csv",
+          "path": "data/analysis_items/C01-9.csv",
+          "size": 23743,
+          "sha": "ce989280fcc467637dae5fe01d0cbbcbc9349db6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C01-16.csv",
+          "path": "data/analysis_items/C01-16.csv",
+          "size": 14305,
+          "sha": "2de6d3d9bea32221f4d3336d3760ab762a25d9f3"
+        },
+        {
+          "name": "C01-16.csv",
+          "path": "data/analysis_ready/items/C01-16.csv",
+          "size": 28133,
+          "sha": "192c362461f10e1534123c87bb80bbf1ff78f281"
+        },
+        {
+          "name": "C01-16_migration_audit_20261215.json",
+          "path": "data/analysis_ready/items/C01-16_migration_audit_20261215.json",
+          "size": 1266,
+          "sha": "51f5accf239ac40a52fe90a8876babd019a04b83"
+        },
+        {
+          "name": "C01-16.csv",
+          "path": "data/analysis_ready/schema16/C01-16.csv",
+          "size": 26969,
+          "sha": "e3cc05f72a4d65e109187b4bcca9911bbdb97386"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 54,
+      "hypothesis": "RH07",
+      "x": "C01-9",
+      "y": "H03-1",
+      "candidate_id": "652",
+      "title": "休校日数 × 小学生の裸眼視力",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "C01-9.csv",
+          "path": "data/analysis_items/C01-9.csv",
+          "size": 23743,
+          "sha": "ce989280fcc467637dae5fe01d0cbbcbc9349db6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H03-1.csv",
+          "path": "data/analysis_items/H03-1.csv",
+          "size": 192227,
+          "sha": "991877740a2a05a9b200172f37a6e6a806d29512"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "HOLD_UNVERIFIED"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 55,
+      "hypothesis": "RH07",
+      "x": "C01-9",
+      "y": "H03-7",
+      "candidate_id": "653",
+      "title": "休校日数 × 身体活動量",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "C01-9.csv",
+          "path": "data/analysis_items/C01-9.csv",
+          "size": 23743,
+          "sha": "ce989280fcc467637dae5fe01d0cbbcbc9349db6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H03-7.csv",
+          "path": "data/analysis_items/H03-7.csv",
+          "size": 14136,
+          "sha": "4c92c0def6ca3491214f8a04f92d0acaae3eb86a"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 56,
+      "hypothesis": "RH07",
+      "x": "C01-9",
+      "y": "H03-16",
+      "candidate_id": "654",
+      "title": "休校日数 × 社会性及び発達への影響",
+      "priority": "SUPPLEMENT",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "EXCLUDE_DIRECT_JOIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "C01-9.csv",
+          "path": "data/analysis_items/C01-9.csv",
+          "size": 23743,
+          "sha": "ce989280fcc467637dae5fe01d0cbbcbc9349db6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H03-16.csv",
+          "path": "data/analysis_items/H03-16.csv",
+          "size": 3735,
+          "sha": "b4ea3372c016baa7a5eeaf1c95a9c2ba7b3bb7af"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 57,
+      "hypothesis": "RH07",
+      "x": "P01-8",
+      "y": "C06-2",
+      "candidate_id": "289",
+      "title": "学校閉鎖政策 × 児童虐待相談対応件数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_NATIVE_GRAIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-8.csv",
+          "path": "data/analysis_ready/items/P01-8.csv",
+          "size": 314631,
+          "sha": "032ae7456993458d43917194139eb1641b203f9e"
+        },
+        {
+          "name": "P01-8.csv",
+          "path": "data/analysis_ready/schema16/P01-8.csv",
+          "size": 1065456,
+          "sha": "3535aedd8dcfd695d4b3665f48773e09d464fa80"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C06-2.csv",
+          "path": "data/analysis_items/C06-2.csv",
+          "size": 4156,
+          "sha": "1d8485b74f35819e90150589bb67c55fdb73dfcc"
+        }
+      ],
+      "manifest_grain": "全国年度",
+      "manifest_numeric_rows": "2",
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 58,
+      "hypothesis": "RH09",
+      "x": "B02-1",
+      "y": "B02-4",
+      "candidate_id": "351",
+      "title": "面会制限実施率 × 終末期患者への面会例外",
+      "priority": "CORE",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "B02-1.csv",
+          "path": "data/analysis_items/B02-1.csv",
+          "size": 1645,
+          "sha": "c9760f2d7f9de70f3a961fdd3fdbcbb287af3122"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "B02-4.csv",
+          "path": "data/analysis_items/B02-4.csv",
+          "size": 762,
+          "sha": "8233782792665dc1b3cd6ed80da04d93ea510716"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 59,
+      "hypothesis": "RH09",
+      "x": "B02-1",
+      "y": "B02-6",
+      "candidate_id": "352",
+      "title": "面会制限実施率 × インフォームド・コンセントへの影響",
+      "priority": "CORE",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "B02-1.csv",
+          "path": "data/analysis_items/B02-1.csv",
+          "size": 1645,
+          "sha": "c9760f2d7f9de70f3a961fdd3fdbcbb287af3122"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "B02-6.csv",
+          "path": "data/analysis_items/B02-6.csv",
+          "size": 2838,
+          "sha": "ba364699dba798fe369f9863cc52eb3ef4226adc"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 60,
+      "hypothesis": "RH09",
+      "x": "P01-18",
+      "y": "B02-9",
+      "candidate_id": "340",
+      "title": "隔離政策 × 感染者及び関係者への差別",
+      "priority": "CORE",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-18.csv",
+          "path": "data/analysis_ready/items/P01-18.csv",
+          "size": 4672,
+          "sha": "5ee1b35502d1f8f199b33c27e90739a472d4f17f"
+        },
+        {
+          "name": "P01-18.csv",
+          "path": "data/analysis_ready/schema16/P01-18.csv",
+          "size": 12994,
+          "sha": "0519ecb3870c4830f4bf73c3318a6284e178205c"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "B02-9.csv",
+          "path": "data/analysis_items/B02-9.csv",
+          "size": 843,
+          "sha": "b9cecf1341b71b4b1f24eff43345131efc8e08fd"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 61,
+      "hypothesis": "RH09",
+      "x": "P01-18",
+      "y": "B02-11",
+      "candidate_id": "341",
+      "title": "隔離政策 × 隔離等による権利制限",
+      "priority": "CORE",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-18.csv",
+          "path": "data/analysis_ready/items/P01-18.csv",
+          "size": 4672,
+          "sha": "5ee1b35502d1f8f199b33c27e90739a472d4f17f"
+        },
+        {
+          "name": "P01-18.csv",
+          "path": "data/analysis_ready/schema16/P01-18.csv",
+          "size": 12994,
+          "sha": "0519ecb3870c4830f4bf73c3318a6284e178205c"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "B02-11.csv",
+          "path": "data/analysis_items/B02-11.csv",
+          "size": 967,
+          "sha": "72af0dcd98157dc95edc651acea1df698568d1b1"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 62,
+      "hypothesis": "RH09",
+      "x": "B03-1",
+      "y": "B03-9",
+      "candidate_id": "359",
+      "title": "トリアージ指針 × 年齢・地域・所得・障害等による医療アクセスの差",
+      "priority": "CORE",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "SEPARATE_REVIEW",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "B03-1.csv",
+          "path": "data/analysis_items/B03-1.csv",
+          "size": 876,
+          "sha": "61dbec51a6612c8a3dbd0fee537e43a9f40a5029"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "B03-9.csv",
+          "path": "data/analysis_items/B03-9.csv",
+          "size": 1368,
+          "sha": "f3dcc73a1329301f25622fff1d42fa27d3db3b71"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "HOLD"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 63,
+      "hypothesis": "RH09",
+      "x": "B03-1",
+      "y": "B03-10",
+      "candidate_id": "360",
+      "title": "トリアージ指針 × 配分指針の実際の運用状況",
+      "priority": "CORE",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "SEPARATE_REVIEW",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "B03-1.csv",
+          "path": "data/analysis_items/B03-1.csv",
+          "size": 876,
+          "sha": "61dbec51a6612c8a3dbd0fee537e43a9f40a5029"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "B03-10.csv",
+          "path": "data/analysis_items/B03-10.csv",
+          "size": 2693,
+          "sha": "a56ed4f5f54307b6b94843b81baa3b5a8a43aa50"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 64,
+      "hypothesis": "RH08",
+      "x": "A05-13",
+      "y": "B01-5",
+      "candidate_id": null,
+      "title": "",
+      "priority": "CORE",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "A05-13.csv",
+          "path": "data/analysis_items/A05-13.csv",
+          "size": 152532,
+          "sha": "2ada4f9e7f728ef79773091a3b2fa1ba83eb5540"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "B01-5.csv",
+          "path": "data/analysis_items/B01-5.csv",
+          "size": 574,
+          "sha": "e2a0b093a8e379b3a0296bf709224836697aae65"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 65,
+      "hypothesis": "RH08",
+      "x": "A05-13",
+      "y": "B01-7",
+      "candidate_id": null,
+      "title": "",
+      "priority": "SUPPLEMENT",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "A05-13.csv",
+          "path": "data/analysis_items/A05-13.csv",
+          "size": 152532,
+          "sha": "2ada4f9e7f728ef79773091a3b2fa1ba83eb5540"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "B01-7.csv",
+          "path": "data/analysis_items/B01-7.csv",
+          "size": 2713,
+          "sha": "044a9b5bf69424d31f34b1b2cfa72d5d8cac0bc7"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 66,
+      "hypothesis": "RH01",
+      "x": "P01-6",
+      "y": "P02-1",
+      "candidate_id": "135",
+      "title": "緊急事態宣言の発出・適用・解除 × 人流",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_ENCODING",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/items/P01-6.csv",
+          "size": 31159,
+          "sha": "100387c00a92d705c1fe57e3eab5bcb365f71033"
+        },
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/schema16/P01-6.csv",
+          "size": 86265,
+          "sha": "8c666fa4b85ca922c03198b5ac5c2b60236bb0d8"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "P02-1.csv",
+          "path": "data/analysis_ready/items/P02-1.csv",
+          "size": 2564771,
+          "sha": "3d56c83a911b0d4f3495b1dc840b6ba3a0b99fa8"
+        },
+        {
+          "name": "P02-1.csv",
+          "path": "data/analysis_ready/schema16/P02-1.csv",
+          "size": 4528511,
+          "sha": "b529f67a7a2f6a35ef00954e02abff413b1ee02b"
+        }
+      ],
+      "manifest_grain": "都道府県日次",
+      "manifest_numeric_rows": null,
+      "manifest_input": "data/analysis_ready/P01_6_P02_1_JOIN_CANDIDATE_20261215.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "CONDITIONAL_ONLY",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 67,
+      "hypothesis": "RH01",
+      "x": "P01-7",
+      "y": "P02-1",
+      "candidate_id": "203",
+      "title": "まん延防止等重点措置の発出・適用・解除 × 人流",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-7.csv",
+          "path": "data/analysis_ready/items/P01-7.csv",
+          "size": 31088,
+          "sha": "bd5cfa727a679830767d77bde49272bf4c2f913c"
+        },
+        {
+          "name": "P01-7.csv",
+          "path": "data/analysis_ready/schema16/P01-7.csv",
+          "size": 84746,
+          "sha": "3a4da04aedb8c03459be736211f82c3d02c4e66b"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "P02-1.csv",
+          "path": "data/analysis_ready/items/P02-1.csv",
+          "size": 2564771,
+          "sha": "3d56c83a911b0d4f3495b1dc840b6ba3a0b99fa8"
+        },
+        {
+          "name": "P02-1.csv",
+          "path": "data/analysis_ready/schema16/P02-1.csv",
+          "size": 4528511,
+          "sha": "b529f67a7a2f6a35ef00954e02abff413b1ee02b"
+        }
+      ],
+      "manifest_grain": "都道府県日次",
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 68,
+      "hypothesis": "RH01",
+      "x": "P01-12",
+      "y": "P02-1",
+      "candidate_id": "271",
+      "title": "外出自粛要請 × 人流",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/items/P01-12.csv",
+          "size": 330976,
+          "sha": "5b37661b6542259c2915e2b0a345be4c63611655"
+        },
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/schema16/P01-12.csv",
+          "size": 1086185,
+          "sha": "457119f5e7f1e64efca5988ffbe2515d9f894d47"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "P02-1.csv",
+          "path": "data/analysis_ready/items/P02-1.csv",
+          "size": 2564771,
+          "sha": "3d56c83a911b0d4f3495b1dc840b6ba3a0b99fa8"
+        },
+        {
+          "name": "P02-1.csv",
+          "path": "data/analysis_ready/schema16/P02-1.csv",
+          "size": 4528511,
+          "sha": "b529f67a7a2f6a35ef00954e02abff413b1ee02b"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 69,
+      "hypothesis": "RH01",
+      "x": "E00-1",
+      "y": "P02-1",
+      "candidate_id": "827",
+      "title": "新規陽性者数 × 人流",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "E00-1.csv",
+          "path": "data/analysis_items/E00-1.csv",
+          "size": 544360,
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "P02-1.csv",
+          "path": "data/analysis_ready/items/P02-1.csv",
+          "size": 2564771,
+          "sha": "3d56c83a911b0d4f3495b1dc840b6ba3a0b99fa8"
+        },
+        {
+          "name": "P02-1.csv",
+          "path": "data/analysis_ready/schema16/P02-1.csv",
+          "size": 4528511,
+          "sha": "b529f67a7a2f6a35ef00954e02abff413b1ee02b"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 70,
+      "hypothesis": "RH01",
+      "x": "P02-1",
+      "y": "E00-1",
+      "candidate_id": "640",
+      "title": "人流 × 新規陽性者数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P02-1.csv",
+          "path": "data/analysis_ready/items/P02-1.csv",
+          "size": 2564771,
+          "sha": "3d56c83a911b0d4f3495b1dc840b6ba3a0b99fa8"
+        },
+        {
+          "name": "P02-1.csv",
+          "path": "data/analysis_ready/schema16/P02-1.csv",
+          "size": 4528511,
+          "sha": "b529f67a7a2f6a35ef00954e02abff413b1ee02b"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-1.csv",
+          "path": "data/analysis_items/E00-1.csv",
+          "size": 544360,
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 71,
+      "hypothesis": "RH06",
+      "x": "E00-1",
+      "y": "C02-2",
+      "candidate_id": "421",
+      "title": "新規陽性者数 × 完全失業率",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_PANEL_HOLD",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "E00-1.csv",
+          "path": "data/analysis_items/E00-1.csv",
+          "size": 544360,
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C02-2.csv",
+          "path": "data/analysis_items/C02-2.csv",
+          "size": 14611,
+          "sha": "a0069da276795311d21e5828f9c4a0e2eafe7ac2"
+        }
+      ],
+      "manifest_grain": "全国月次",
+      "manifest_numeric_rows": "31",
+      "manifest_input": "data/analysis_confirmed/national_month_remaining_five_pair_join_20261216.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 72,
+      "hypothesis": "RH06",
+      "x": "E00-1",
+      "y": "C02-4",
+      "candidate_id": "422",
+      "title": "新規陽性者数 × 休業者数",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "E00-1.csv",
+          "path": "data/analysis_items/E00-1.csv",
+          "size": 544360,
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C02-4.csv",
+          "path": "data/analysis_items/C02-4.csv",
+          "size": 42858,
+          "sha": "ea790d13267fd6a216396f3cc4aa30048889dfff"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 73,
+      "hypothesis": "RH06",
+      "x": "E00-1",
+      "y": "C04-9",
+      "candidate_id": "430",
+      "title": "新規陽性者数 × 飲食店売上高",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_PANEL_HOLD",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "E00-1.csv",
+          "path": "data/analysis_items/E00-1.csv",
+          "size": 544360,
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C04-9.csv",
+          "path": "data/analysis_items/C04-9.csv",
+          "size": 33980,
+          "sha": "a37f19d37f824b15ba3b0103d4dddad611f60425"
+        }
+      ],
+      "manifest_grain": "全国月次",
+      "manifest_numeric_rows": "35",
+      "manifest_input": "data/analysis_confirmed/national_month_sales_pair_join_20261216.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 74,
+      "hypothesis": "RH03",
+      "x": "E00-1",
+      "y": "A02-1",
+      "candidate_id": "392",
+      "title": "新規陽性者数 × 外来患者数及び延数",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_PANEL_HOLD",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "E00-1.csv",
+          "path": "data/analysis_items/E00-1.csv",
+          "size": 544360,
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "A02-1.csv",
+          "path": "data/analysis_items/A02-1.csv",
+          "size": 450532,
+          "sha": "0c1de619d63f735c904b3c9dcf79af8d07dda296"
+        }
+      ],
+      "manifest_grain": "全国月次",
+      "manifest_numeric_rows": "31",
+      "manifest_input": "data/analysis_confirmed/national_month_outpatient_pair_join_20261216.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 75,
+      "hypothesis": "RH04",
+      "x": "E00-1",
+      "y": "H02-11",
+      "candidate_id": "406",
+      "title": "新規陽性者数 × 自殺死亡数及び死亡率の公的集計",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_PANEL_HOLD",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "E00-1.csv",
+          "path": "data/analysis_items/E00-1.csv",
+          "size": 544360,
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H02-11.csv",
+          "path": "data/analysis_items/H02-11.csv",
+          "size": 82678,
+          "sha": "76d6ac1d1cbdec84b3de9daf3ee7442fbd3f3280"
+        }
+      ],
+      "manifest_grain": "全国月次",
+      "manifest_numeric_rows": "31",
+      "manifest_input": "data/analysis_confirmed/national_month_remaining_five_pair_join_20261216.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 76,
+      "hypothesis": "RH02",
+      "x": "E00-12",
+      "y": "E00-7",
+      "candidate_id": null,
+      "title": "",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "E00-12.csv",
+          "path": "data/analysis_items/E00-12.csv",
+          "size": 20510,
+          "sha": "7d8940332d20bc623dcb8cea36d7304639713b5b"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-7.csv",
+          "path": "data/analysis_items/E00-7.csv",
+          "size": 479931,
+          "sha": "7f32b7e0d07c367229aeb112ad0dbbf541910f1e"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 77,
+      "hypothesis": "RH02",
+      "x": "P01-2",
+      "y": "A04-1",
+      "candidate_id": "5",
+      "title": "Stringency Index × COVID-19実入院患者数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "A04-1.csv",
+          "path": "data/analysis_items/A04-1.csv",
+          "size": 69735598,
+          "sha": "33979b6fea08a39291bc0ea78edbefa258939c6f"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "LIMITED_PUBLISHED"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 78,
+      "hypothesis": "RH02",
+      "x": "P01-6",
+      "y": "A04-1",
+      "candidate_id": "73",
+      "title": "緊急事態宣言の発出・適用・解除 × COVID-19実入院患者数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/items/P01-6.csv",
+          "size": 31159,
+          "sha": "100387c00a92d705c1fe57e3eab5bcb365f71033"
+        },
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/schema16/P01-6.csv",
+          "size": 86265,
+          "sha": "8c666fa4b85ca922c03198b5ac5c2b60236bb0d8"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "A04-1.csv",
+          "path": "data/analysis_items/A04-1.csv",
+          "size": 69735598,
+          "sha": "33979b6fea08a39291bc0ea78edbefa258939c6f"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "LIMITED_PUBLISHED"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 79,
+      "hypothesis": "RH02",
+      "x": "P01-7",
+      "y": "A04-1",
+      "candidate_id": "141",
+      "title": "まん延防止等重点措置の発出・適用・解除 × COVID-19実入院患者数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-7.csv",
+          "path": "data/analysis_ready/items/P01-7.csv",
+          "size": 31088,
+          "sha": "bd5cfa727a679830767d77bde49272bf4c2f913c"
+        },
+        {
+          "name": "P01-7.csv",
+          "path": "data/analysis_ready/schema16/P01-7.csv",
+          "size": 84746,
+          "sha": "3a4da04aedb8c03459be736211f82c3d02c4e66b"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "A04-1.csv",
+          "path": "data/analysis_items/A04-1.csv",
+          "size": 69735598,
+          "sha": "33979b6fea08a39291bc0ea78edbefa258939c6f"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "LIMITED_PUBLISHED"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 80,
+      "hypothesis": "RH02",
+      "x": "E00-13",
+      "y": "A04-1",
+      "candidate_id": "383",
+      "title": "ワクチン接種回数及び接種率 × COVID-19実入院患者数",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "E00-13.csv",
+          "path": "data/analysis_items/E00-13.csv",
+          "size": 407818,
+          "sha": "e88ac7e8f711b3593ff00a56844d9601e809f13e"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "A04-1.csv",
+          "path": "data/analysis_items/A04-1.csv",
+          "size": 69735598,
+          "sha": "33979b6fea08a39291bc0ea78edbefa258939c6f"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "LIMITED_PUBLISHED"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 81,
+      "hypothesis": "RH02",
+      "x": "P01-12",
+      "y": "E00-7",
+      "candidate_id": "207",
+      "title": "外出自粛要請 × 重症者数",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXPLORATORY_REPLAY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/items/P01-12.csv",
+          "size": 330976,
+          "sha": "5b37661b6542259c2915e2b0a345be4c63611655"
+        },
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/schema16/P01-12.csv",
+          "size": 1086185,
+          "sha": "457119f5e7f1e64efca5988ffbe2515d9f894d47"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-7.csv",
+          "path": "data/analysis_items/E00-7.csv",
+          "size": 479931,
+          "sha": "7f32b7e0d07c367229aeb112ad0dbbf541910f1e"
+        }
+      ],
+      "manifest_grain": "全国週次",
+      "manifest_numeric_rows": null,
+      "manifest_input": "data/analysis_ready/EXPLORATORY_WEEKLY_POLICY_EPI_JOIN_20261215.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "CONDITIONAL_ONLY",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "EXISTING_EXPLORATORY_REPLAY_REVIEW"
+    },
+    {
+      "no": 82,
+      "hypothesis": "RH02",
+      "x": "P01-12",
+      "y": "E00-8",
+      "candidate_id": "208",
+      "title": "外出自粛要請 × 死亡者数及び死亡報告増分",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXPLORATORY_REPLAY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/items/P01-12.csv",
+          "size": 330976,
+          "sha": "5b37661b6542259c2915e2b0a345be4c63611655"
+        },
+        {
+          "name": "P01-12.csv",
+          "path": "data/analysis_ready/schema16/P01-12.csv",
+          "size": 1086185,
+          "sha": "457119f5e7f1e64efca5988ffbe2515d9f894d47"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-8.csv",
+          "path": "data/analysis_items/E00-8.csv",
+          "size": 1104599,
+          "sha": "28175a0df8abab701babb9efd495ffcb38fbd782"
+        }
+      ],
+      "manifest_grain": "全国週次",
+      "manifest_numeric_rows": null,
+      "manifest_input": "data/analysis_ready/EXPLORATORY_WEEKLY_POLICY_EPI_JOIN_20261215.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "CONDITIONAL_ONLY",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "EXISTING_EXPLORATORY_REPLAY_REVIEW"
+    },
+    {
+      "no": 83,
+      "hypothesis": "RH03",
+      "x": "P01-6",
+      "y": "A02-1",
+      "candidate_id": "79",
+      "title": "緊急事態宣言の発出・適用・解除 × 外来患者数及び延数",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_NATIVE_GRAIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/items/P01-6.csv",
+          "size": 31159,
+          "sha": "100387c00a92d705c1fe57e3eab5bcb365f71033"
+        },
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/schema16/P01-6.csv",
+          "size": 86265,
+          "sha": "8c666fa4b85ca922c03198b5ac5c2b60236bb0d8"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "A02-1.csv",
+          "path": "data/analysis_items/A02-1.csv",
+          "size": 450532,
+          "sha": "0c1de619d63f735c904b3c9dcf79af8d07dda296"
+        }
+      ],
+      "manifest_grain": "都道府県年次",
+      "manifest_numeric_rows": "141",
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 84,
+      "hypothesis": "RH03",
+      "x": "P01-7",
+      "y": "A02-1",
+      "candidate_id": "147",
+      "title": "まん延防止等重点措置の発出・適用・解除 × 外来患者数及び延数",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_NATIVE_GRAIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-7.csv",
+          "path": "data/analysis_ready/items/P01-7.csv",
+          "size": 31088,
+          "sha": "bd5cfa727a679830767d77bde49272bf4c2f913c"
+        },
+        {
+          "name": "P01-7.csv",
+          "path": "data/analysis_ready/schema16/P01-7.csv",
+          "size": 84746,
+          "sha": "3a4da04aedb8c03459be736211f82c3d02c4e66b"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "A02-1.csv",
+          "path": "data/analysis_items/A02-1.csv",
+          "size": 450532,
+          "sha": "0c1de619d63f735c904b3c9dcf79af8d07dda296"
+        }
+      ],
+      "manifest_grain": "都道府県年次",
+      "manifest_numeric_rows": "141",
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 85,
+      "hypothesis": "RH04",
+      "x": "P01-6",
+      "y": "H02-11",
+      "candidate_id": "93",
+      "title": "緊急事態宣言の発出・適用・解除 × 自殺死亡数及び死亡率の公的集計",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/items/P01-6.csv",
+          "size": 31159,
+          "sha": "100387c00a92d705c1fe57e3eab5bcb365f71033"
+        },
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/schema16/P01-6.csv",
+          "size": 86265,
+          "sha": "8c666fa4b85ca922c03198b5ac5c2b60236bb0d8"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H02-11.csv",
+          "path": "data/analysis_items/H02-11.csv",
+          "size": 82678,
+          "sha": "76d6ac1d1cbdec84b3de9daf3ee7442fbd3f3280"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 86,
+      "hypothesis": "RH04",
+      "x": "P01-7",
+      "y": "H02-11",
+      "candidate_id": "161",
+      "title": "まん延防止等重点措置の発出・適用・解除 × 自殺死亡数及び死亡率の公的集計",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-7.csv",
+          "path": "data/analysis_ready/items/P01-7.csv",
+          "size": 31088,
+          "sha": "bd5cfa727a679830767d77bde49272bf4c2f913c"
+        },
+        {
+          "name": "P01-7.csv",
+          "path": "data/analysis_ready/schema16/P01-7.csv",
+          "size": 84746,
+          "sha": "3a4da04aedb8c03459be736211f82c3d02c4e66b"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H02-11.csv",
+          "path": "data/analysis_items/H02-11.csv",
+          "size": 82678,
+          "sha": "76d6ac1d1cbdec84b3de9daf3ee7442fbd3f3280"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 87,
+      "hypothesis": "RH03",
+      "x": "P01-2",
+      "y": "H01-2",
+      "candidate_id": "18",
+      "title": "Stringency Index × 死因別死亡者数",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_NATIVE_GRAIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H01-2.csv",
+          "path": "data/analysis_items/H01-2.csv",
+          "size": 3863613,
+          "sha": "49c470f5320278587235a4a8f7c04fb409a5a059"
+        }
+      ],
+      "manifest_grain": "全国年次/年度",
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 88,
+      "hypothesis": "RH03",
+      "x": "E00-1",
+      "y": "H01-11",
+      "candidate_id": "402",
+      "title": "新規陽性者数 × COVID-19後遺症",
+      "priority": "SUPPLEMENT",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "EXCLUDE_DIRECT_JOIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "E00-1.csv",
+          "path": "data/analysis_items/E00-1.csv",
+          "size": 544360,
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H01-11.csv",
+          "path": "data/analysis_items/H01-11.csv",
+          "size": 7731,
+          "sha": "5f5808b79fc644f0f46a8df8bff2dfbfd1295ef9"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 89,
+      "hypothesis": "RH05",
+      "x": "P01-6",
+      "y": "H04-9",
+      "candidate_id": "96",
+      "title": "緊急事態宣言の発出・適用・解除 × 障害福祉サービス利用状況",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/items/P01-6.csv",
+          "size": 31159,
+          "sha": "100387c00a92d705c1fe57e3eab5bcb365f71033"
+        },
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/schema16/P01-6.csv",
+          "size": 86265,
+          "sha": "8c666fa4b85ca922c03198b5ac5c2b60236bb0d8"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H04-9.csv",
+          "path": "data/analysis_items/H04-9.csv",
+          "size": 3732060,
+          "sha": "c92bdd11df14299dbc595d6a49351cefc28f5dd9"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 90,
+      "hypothesis": "RH06",
+      "x": "P01-6",
+      "y": "C02-2",
+      "candidate_id": "108",
+      "title": "緊急事態宣言の発出・適用・解除 × 完全失業率",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXCLUDE_DIRECT_JOIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/items/P01-6.csv",
+          "size": 31159,
+          "sha": "100387c00a92d705c1fe57e3eab5bcb365f71033"
+        },
+        {
+          "name": "P01-6.csv",
+          "path": "data/analysis_ready/schema16/P01-6.csv",
+          "size": 86265,
+          "sha": "8c666fa4b85ca922c03198b5ac5c2b60236bb0d8"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C02-2.csv",
+          "path": "data/analysis_items/C02-2.csv",
+          "size": 14611,
+          "sha": "a0069da276795311d21e5828f9c4a0e2eafe7ac2"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 91,
+      "hypothesis": "RH06",
+      "x": "P01-7",
+      "y": "C02-2",
+      "candidate_id": "176",
+      "title": "まん延防止等重点措置の発出・適用・解除 × 完全失業率",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "EXCLUDE_DIRECT_JOIN",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-7.csv",
+          "path": "data/analysis_ready/items/P01-7.csv",
+          "size": 31088,
+          "sha": "bd5cfa727a679830767d77bde49272bf4c2f913c"
+        },
+        {
+          "name": "P01-7.csv",
+          "path": "data/analysis_ready/schema16/P01-7.csv",
+          "size": 84746,
+          "sha": "3a4da04aedb8c03459be736211f82c3d02c4e66b"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C02-2.csv",
+          "path": "data/analysis_items/C02-2.csv",
+          "size": 14611,
+          "sha": "a0069da276795311d21e5828f9c4a0e2eafe7ac2"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "HOLD_UNVERIFIED",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 92,
+      "hypothesis": "RH06",
+      "x": "P01-2",
+      "y": "C07-9",
+      "candidate_id": "54",
+      "title": "Stringency Index × 文化活動及びスポーツ活動への参加機会",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C07-9.csv",
+          "path": "data/analysis_items/C07-9.csv",
+          "size": 304369,
+          "sha": "d4dfc17ef4b2b1ccdcbb65ea132589693c19cd0c"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 93,
+      "hypothesis": "RH08",
+      "x": "P01-2",
+      "y": "B01-11",
+      "candidate_id": "57",
+      "title": "Stringency Index × 医療従事者の安全確保状況",
+      "priority": "CORE",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/items/P01-2.csv",
+          "size": 325618,
+          "sha": "204dfec4bc2279e5c30467ae67ab3b18e7dcde51"
+        },
+        {
+          "name": "P01-2.csv",
+          "path": "data/analysis_ready/schema16/P01-2.csv",
+          "size": 526259,
+          "sha": "b2a4591540b448820d6b0eb8bd93fd1f69f79110"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "B01-11.csv",
+          "path": "data/analysis_items/B01-11.csv",
+          "size": 3942,
+          "sha": "3ab48271c4d1d11f99854b4d21566c04458ab9eb"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 94,
+      "hypothesis": "RH03",
+      "x": "A04-1",
+      "y": "A01-1",
+      "candidate_id": "664",
+      "title": "COVID-19実入院患者数 × 救急搬送困難事案件数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "A04-1.csv",
+          "path": "data/analysis_items/A04-1.csv",
+          "size": 69735598,
+          "sha": "33979b6fea08a39291bc0ea78edbefa258939c6f"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "A01-1.csv",
+          "path": "data/analysis_items/A01-1.csv",
+          "size": 28113036,
+          "sha": "854718a4e2049f828d9c6078931a961fd20809f4"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "LIMITED_PUBLISHED",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 95,
+      "hypothesis": "RH01",
+      "x": "P01-10",
+      "y": "P02-1",
+      "candidate_id": "316",
+      "title": "営業時間短縮要請 × 人流",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P01-10.csv",
+          "path": "data/analysis_ready/items/P01-10.csv",
+          "size": 2514,
+          "sha": "5f6c6a93c8b1528d4eadcb37d876029fe11b92d4"
+        },
+        {
+          "name": "P01-10.csv",
+          "path": "data/analysis_ready/schema16/P01-10.csv",
+          "size": 26127,
+          "sha": "d64e3f6670f85fd4d21b9e08a8ecd55827098c18"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "P02-1.csv",
+          "path": "data/analysis_ready/items/P02-1.csv",
+          "size": 2564771,
+          "sha": "3d56c83a911b0d4f3495b1dc840b6ba3a0b99fa8"
+        },
+        {
+          "name": "P02-1.csv",
+          "path": "data/analysis_ready/schema16/P02-1.csv",
+          "size": 4528511,
+          "sha": "b529f67a7a2f6a35ef00954e02abff413b1ee02b"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 96,
+      "hypothesis": "RH03",
+      "x": "E00-1",
+      "y": "H01-1",
+      "candidate_id": "398",
+      "title": "新規陽性者数 × 全死因死亡者数",
+      "priority": "SUPPLEMENT",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "DESCRIPTIVE_PANEL_HOLD",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "E00-1.csv",
+          "path": "data/analysis_items/E00-1.csv",
+          "size": 544360,
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H01-1.csv",
+          "path": "data/analysis_items/H01-1.csv",
+          "size": 68090,
+          "sha": "c3f0ea9d94d0bf6b3d9162d5235b7d0a16820422"
+        }
+      ],
+      "manifest_grain": "全国月次",
+      "manifest_numeric_rows": "31",
+      "manifest_input": "data/analysis_confirmed/national_month_remaining_five_pair_join_20261216.csv",
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "COMPLETE",
+        "COMPLETE"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DESCRIPTIVE_REVIEW"
+    },
+    {
+      "no": 97,
+      "hypothesis": "RH02",
+      "x": "E00-1",
+      "y": "A04-1",
+      "candidate_id": null,
+      "title": "新規陽性者数 × COVID-19実入院患者数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "E00-1.csv",
+          "path": "data/analysis_items/E00-1.csv",
+          "size": 544360,
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "A04-1.csv",
+          "path": "data/analysis_items/A04-1.csv",
+          "size": 69735598,
+          "sha": "33979b6fea08a39291bc0ea78edbefa258939c6f"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 98,
+      "hypothesis": "RH02",
+      "x": "E00-1",
+      "y": "E00-7",
+      "candidate_id": null,
+      "title": "新規陽性者数 × 重症者数",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "E00-1.csv",
+          "path": "data/analysis_items/E00-1.csv",
+          "size": 544360,
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-7.csv",
+          "path": "data/analysis_items/E00-7.csv",
+          "size": 479931,
+          "sha": "7f32b7e0d07c367229aeb112ad0dbbf541910f1e"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 99,
+      "hypothesis": "RH02",
+      "x": "E00-1",
+      "y": "E00-8",
+      "candidate_id": null,
+      "title": "新規陽性者数 × COVID-19死亡報告増分",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "E00-1.csv",
+          "path": "data/analysis_items/E00-1.csv",
+          "size": 544360,
+          "sha": "e677051c3501f8bc64c9cc70e8ff869ee5417db6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "E00-8.csv",
+          "path": "data/analysis_items/E00-8.csv",
+          "size": 1104599,
+          "sha": "28175a0df8abab701babb9efd495ffcb38fbd782"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 100,
+      "hypothesis": "RH03",
+      "x": "DERIVED-BED-OCCUPANCY",
+      "y": "A01-1",
+      "candidate_id": null,
+      "title": "同定義のCOVID病床逼迫率 × 救急搬送困難割合",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [],
+      "y_files": [
+        {
+          "name": "A01-1.csv",
+          "path": "data/analysis_items/A01-1.csv",
+          "size": 28113036,
+          "sha": "854718a4e2049f828d9c6078931a961fd20809f4"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_LOCATION_OR_DERIVATION_HOLD"
+    },
+    {
+      "no": 101,
+      "hypothesis": "RH06",
+      "x": "P02-1",
+      "y": "C04-9",
+      "candidate_id": "580",
+      "title": "人流 × 飲食店実質売上高",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "P02-1.csv",
+          "path": "data/analysis_ready/items/P02-1.csv",
+          "size": 2564771,
+          "sha": "3d56c83a911b0d4f3495b1dc840b6ba3a0b99fa8"
+        },
+        {
+          "name": "P02-1.csv",
+          "path": "data/analysis_ready/schema16/P02-1.csv",
+          "size": 4528511,
+          "sha": "b529f67a7a2f6a35ef00954e02abff413b1ee02b"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C04-9.csv",
+          "path": "data/analysis_items/C04-9.csv",
+          "size": 33980,
+          "sha": "a37f19d37f824b15ba3b0103d4dddad611f60425"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 102,
+      "hypothesis": "RH06",
+      "x": "C04-9",
+      "y": "C02-15",
+      "candidate_id": null,
+      "title": "飲食店実質売上高 × 同業種雇用変化",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "C04-9.csv",
+          "path": "data/analysis_items/C04-9.csv",
+          "size": 33980,
+          "sha": "a37f19d37f824b15ba3b0103d4dddad611f60425"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C02-15.csv",
+          "path": "data/analysis_items/C02-15.csv",
+          "size": 3135193,
+          "sha": "c67c4098c71c39b0dc8864ab008213b6ea2ea3f4"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 103,
+      "hypothesis": "RH06",
+      "x": "C02-2",
+      "y": "C05-4",
+      "candidate_id": null,
+      "title": "完全失業率 × 世帯所得",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "C02-2.csv",
+          "path": "data/analysis_items/C02-2.csv",
+          "size": 14611,
+          "sha": "a0069da276795311d21e5828f9c4a0e2eafe7ac2"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "C05-4.csv",
+          "path": "data/analysis_items/C05-4.csv",
+          "size": 16560,
+          "sha": "11ca788b8f787f8f3b7fdb1e7914a8f1d3d05c6d"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 104,
+      "hypothesis": "RH04",
+      "x": "C02-2",
+      "y": "H02-11",
+      "candidate_id": null,
+      "title": "完全失業率 × 自殺死亡率",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "C02-2.csv",
+          "path": "data/analysis_items/C02-2.csv",
+          "size": 14611,
+          "sha": "a0069da276795311d21e5828f9c4a0e2eafe7ac2"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H02-11.csv",
+          "path": "data/analysis_items/H02-11.csv",
+          "size": 82678,
+          "sha": "76d6ac1d1cbdec84b3de9daf3ee7442fbd3f3280"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 105,
+      "hypothesis": "RH04",
+      "x": "H02-8",
+      "y": "H02-3",
+      "candidate_id": null,
+      "title": "孤独感 × 抑うつ症状",
+      "priority": "CORE",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "H02-8.csv",
+          "path": "data/analysis_items/H02-8.csv",
+          "size": 41286,
+          "sha": "37e6980a3d0870068f9efb2bc5499afa602c508d"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H02-3.csv",
+          "path": "data/analysis_items/H02-3.csv",
+          "size": 3735,
+          "sha": "629c6f603c929a4dbf4a8c429020c03974b6a8f6"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 106,
+      "hypothesis": "RH04",
+      "x": "H02-3",
+      "y": "H02-11",
+      "candidate_id": null,
+      "title": "抑うつ症状 × 自殺死亡率",
+      "priority": "SUPPLEMENT",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "H02-3.csv",
+          "path": "data/analysis_items/H02-3.csv",
+          "size": 3735,
+          "sha": "629c6f603c929a4dbf4a8c429020c03974b6a8f6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H02-11.csv",
+          "path": "data/analysis_items/H02-11.csv",
+          "size": 82678,
+          "sha": "76d6ac1d1cbdec84b3de9daf3ee7442fbd3f3280"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 107,
+      "hypothesis": "RH05",
+      "x": "H03-7",
+      "y": "H04-1",
+      "candidate_id": null,
+      "title": "高齢者身体活動量 × フレイル発生・進行",
+      "priority": "CORE",
+      "workflow": "DEFINITION_HOLD",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": "Do not use child activity as older adult activity.",
+      "x_files": [
+        {
+          "name": "H03-7.csv",
+          "path": "data/analysis_items/H03-7.csv",
+          "size": 14136,
+          "sha": "4c92c0def6ca3491214f8a04f92d0acaae3eb86a"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H04-1.csv",
+          "path": "data/analysis_items/H04-1.csv",
+          "size": 840,
+          "sha": "f96f841cf9d0a7163a1cdc7694551cbff79e5c85"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DEFINITION_HOLD"
+    },
+    {
+      "no": 108,
+      "hypothesis": "RH03",
+      "x": "A03-4",
+      "y": "A03-14",
+      "candidate_id": null,
+      "title": "がん検診受診率 × 診断遅延",
+      "priority": "SUPPLEMENT",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "A03-4.csv",
+          "path": "data/analysis_items/A03-4.csv",
+          "size": 3092649,
+          "sha": "2d709484cb3a1fb0c84d83f339d8ca9e9cec6d0a"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "A03-14.csv",
+          "path": "data/analysis_items/A03-14.csv",
+          "size": 2174,
+          "sha": "e3013fd74c97e180cfe1989a1db5374fdff4dc7f"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 109,
+      "hypothesis": "RH03",
+      "x": "A03-14",
+      "y": "A03-6",
+      "candidate_id": null,
+      "title": "がん診断遅延 × 診断時病期",
+      "priority": "SUPPLEMENT",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "A03-14.csv",
+          "path": "data/analysis_items/A03-14.csv",
+          "size": 2174,
+          "sha": "e3013fd74c97e180cfe1989a1db5374fdff4dc7f"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "A03-6.csv",
+          "path": "data/analysis_items/A03-6.csv",
+          "size": 249531,
+          "sha": "42c61e52c90ebd4d73befd96425e8fecf67e5b9f"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    },
+    {
+      "no": 110,
+      "hypothesis": "RH07",
+      "x": "C01-9",
+      "y": "H02-11",
+      "candidate_id": "658",
+      "title": "実休校日数 × 児童生徒年齢別自殺死亡率",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "C01-9.csv",
+          "path": "data/analysis_items/C01-9.csv",
+          "size": 23743,
+          "sha": "ce989280fcc467637dae5fe01d0cbbcbc9349db6"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "H02-11.csv",
+          "path": "data/analysis_items/H02-11.csv",
+          "size": 82678,
+          "sha": "76d6ac1d1cbdec84b3de9daf3ee7442fbd3f3280"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "PARTIAL_ACQUISITION",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 111,
+      "hypothesis": "RH07",
+      "x": "C01-9",
+      "y": "C01-8",
+      "candidate_id": null,
+      "title": "休校日数 × 学習時間",
+      "priority": "CORE",
+      "workflow": "DEFINITION_HOLD",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": "Learning time ID not verified.",
+      "x_files": [
+        {
+          "name": "C01-9.csv",
+          "path": "data/analysis_items/C01-9.csv",
+          "size": 23743,
+          "sha": "ce989280fcc467637dae5fe01d0cbbcbc9349db6"
+        }
+      ],
+      "y_files": [],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DEFINITION_HOLD"
+    },
+    {
+      "no": 112,
+      "hypothesis": "RH07",
+      "x": "C01-8",
+      "y": "C01-1",
+      "candidate_id": null,
+      "title": "学習時間 × 学力得点",
+      "priority": "CORE",
+      "workflow": "DEFINITION_HOLD",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": "Learning time ID not verified.",
+      "x_files": [],
+      "y_files": [
+        {
+          "name": "C01-1.csv",
+          "path": "data/analysis_items/C01-1.csv",
+          "size": 2194,
+          "sha": "15118c0fc8686c2bcaae940213f9c625c956be2a"
+        },
+        {
+          "name": "C01-1.csv",
+          "path": "data/analysis_ready/items/C01-1.csv",
+          "size": 9138,
+          "sha": "ba75752c2b5ff12a9a6ecd9191b8e1b173e0f370"
+        },
+        {
+          "name": "C01-1_migration_audit_20261215.json",
+          "path": "data/analysis_ready/items/C01-1_migration_audit_20261215.json",
+          "size": 1683,
+          "sha": "bea1a2b12842fc2bd174b38214722403823b1d62"
+        },
+        {
+          "name": "C01-1.csv",
+          "path": "data/analysis_ready/schema16/C01-1.csv",
+          "size": 25990,
+          "sha": "fb1eda21d92ce3db36af10ac90d352ed9c5c58b4"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "DEFINITION_HOLD"
+    },
+    {
+      "no": 113,
+      "hypothesis": "RH08",
+      "x": "A04-1",
+      "y": "B01-5",
+      "candidate_id": "670",
+      "title": "COVID-19入院負荷 × 時間外労働",
+      "priority": "CORE",
+      "workflow": "NUMERIC_FEASIBILITY_REVIEW",
+      "manifest_route": "BLOCKED_FEASIBILITY",
+      "formal_permission": "NOT_AUTHORIZED",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "A04-1.csv",
+          "path": "data/analysis_items/A04-1.csv",
+          "size": 69735598,
+          "sha": "33979b6fea08a39291bc0ea78edbefa258939c6f"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "B01-5.csv",
+          "path": "data/analysis_items/B01-5.csv",
+          "size": 574,
+          "sha": "e2a0b093a8e379b3a0296bf709224836697aae65"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        "PASS",
+        "PASS"
+      ],
+      "inference_permission": "NO_AUTOMATIC_INFERENCE",
+      "coverage": [
+        "LIMITED_PUBLISHED",
+        "PARTIAL_ACQUISITION"
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "JOIN_QA_REQUIRED"
+    },
+    {
+      "no": 114,
+      "hypothesis": "RH08",
+      "x": "B01-5",
+      "y": "B01-7",
+      "candidate_id": null,
+      "title": "時間外労働 × 心理的負担",
+      "priority": "CORE",
+      "workflow": "SOURCE_OR_DOCUMENT_REVIEW",
+      "manifest_route": "NOT_MAPPED",
+      "formal_permission": "UNKNOWN",
+      "analysis_methods": "M01–M05 where appropriate; M06–M09 only when conditions verified; no M10",
+      "note": null,
+      "x_files": [
+        {
+          "name": "B01-5.csv",
+          "path": "data/analysis_items/B01-5.csv",
+          "size": 574,
+          "sha": "e2a0b093a8e379b3a0296bf709224836697aae65"
+        }
+      ],
+      "y_files": [
+        {
+          "name": "B01-7.csv",
+          "path": "data/analysis_items/B01-7.csv",
+          "size": 2713,
+          "sha": "044a9b5bf69424d31f34b1b2cfa72d5d8cac0bc7"
+        }
+      ],
+      "manifest_grain": null,
+      "manifest_numeric_rows": null,
+      "manifest_input": null,
+      "source_qa": [
+        null,
+        null
+      ],
+      "inference_permission": null,
+      "coverage": [
+        null,
+        null
+      ],
+      "audit_level": "FILE_LOCATION_AND_EXISTING_MANIFEST_ONLY",
+      "gate": "SOURCE_DOCUMENT_REVIEW"
+    }
+  ]
+}
