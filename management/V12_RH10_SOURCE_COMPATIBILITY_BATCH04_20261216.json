@@ -1,0 +1,405 @@
+{
+  "recorded_jst": "2026-12-16T13:54:51.285+09:00",
+  "status": "DRAFT_SOURCE_COMPATIBILITY_REVIEW_NOT_APPROVED",
+  "sources": [
+    {
+      "path": "management/V12_RH10_114_SOURCE_LOCATION_AUDIT_DRAFT_20261216.json",
+      "sha": "ce348587bc9bc9253c8f69bca8e0d017228edc89"
+    },
+    {
+      "path": "management/V12_RH10_JOIN_CONTENT_AUDIT_BATCH01_20261216.json",
+      "sha": "99d9245f3ee847dc8e41255dd09dd58d94dbf5cb"
+    },
+    {
+      "path": "management/V12_RH10_JOIN_CONTENT_AUDIT_BATCH02_20261216.json",
+      "sha": "1b5a9999876642705bf00692805444d87d8c86c5"
+    },
+    {
+      "path": "management/V12_RH10_JOIN_CONTENT_AUDIT_BATCH03_20261216.json",
+      "sha": "1cea72f9ba1599e1ff1782adda44b47ab3a793dc"
+    }
+  ],
+  "notes": "Education source inspection from preceding turn, ethics sources read in current turn. Findings based on CSV headings and visible records; not full-file original QA. No new numeric join; no inference. Existing 48 structural checks unchanged. 18 further pair feasibility assessments. Proposed scope remains unchanged.",
+  "counts": {
+    "DESIGN_HOLD": 5,
+    "DEFINITION_HOLD": 1,
+    "SOURCE_DOCUMENT_REVIEW": 8,
+    "DATA_HOLD": 4
+  },
+  "structural_checks": 48,
+  "compatibility_reviews": 18,
+  "total_reviewed": 66,
+  "remaining": 48,
+  "rows": [
+    {
+      "no": 51,
+      "hypothesis": "RH07",
+      "x": "C01-9",
+      "y": "C01-1",
+      "candidate_id": "648",
+      "status": "DESIGN_HOLD",
+      "reason": "休校日数は設置者の階級別割合。学校・地域別実日数と比較可能な学力尺度が必要。",
+      "inspected_sources": [
+        {
+          "path": "data/analysis_items/C01-9.csv",
+          "sha": "ce989280fcc467637dae5fe01d0cbbcbc9349db6"
+        },
+        {
+          "path": "data/analysis_items/C01-1.csv",
+          "sha": "15118c0fc8686c2bcaae940213f9c625c956be2a"
+        }
+      ],
+      "other_source_location_only": [],
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 52,
+      "hypothesis": "RH07",
+      "x": "C01-9",
+      "y": "C01-12",
+      "candidate_id": "650",
+      "status": "DESIGN_HOLD",
+      "reason": "設置者の全国階級別割合と都道府県別不登校年度値は結合不可。地域別休校日数・在籍者分母が必要。",
+      "inspected_sources": [
+        {
+          "path": "data/analysis_items/C01-9.csv",
+          "sha": "ce989280fcc467637dae5fe01d0cbbcbc9349db6"
+        },
+        {
+          "path": "data/analysis_items/C01-12.csv",
+          "sha": "1fc56314e7fa846b538a5e919d8293f35695a862"
+        }
+      ],
+      "other_source_location_only": [],
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 53,
+      "hypothesis": "RH07",
+      "x": "C01-9",
+      "y": "C01-16",
+      "candidate_id": "651",
+      "status": "DESIGN_HOLD",
+      "reason": "SES複合指標の全国調査と設置者割合は同一集団ではない。共通学校・学年・調査年が必要。",
+      "inspected_sources": [
+        {
+          "path": "data/analysis_items/C01-9.csv",
+          "sha": "ce989280fcc467637dae5fe01d0cbbcbc9349db6"
+        },
+        {
+          "path": "data/analysis_items/C01-16.csv",
+          "sha": "2de6d3d9bea32221f4d3336d3760ab762a25d9f3"
+        }
+      ],
+      "other_source_location_only": [],
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 54,
+      "hypothesis": "RH07",
+      "x": "C01-9",
+      "y": "H03-1",
+      "candidate_id": "652",
+      "status": "DESIGN_HOLD",
+      "reason": "視力の矯正区分と年齢別分母・実休校日を一致させる。",
+      "inspected_sources": [
+        {
+          "path": "data/analysis_items/C01-9.csv",
+          "sha": "ce989280fcc467637dae5fe01d0cbbcbc9349db6"
+        },
+        {
+          "path": "data/analysis_items/H03-1.csv",
+          "sha": "991877740a2a05a9b200172f37a6e6a806d29512"
+        }
+      ],
+      "other_source_location_only": [],
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 55,
+      "hypothesis": "RH07",
+      "x": "C01-9",
+      "y": "H03-7",
+      "candidate_id": "653",
+      "status": "DEFINITION_HOLD",
+      "reason": "H03-7全国歩数系列は児童専用でなく2020・2021調査中止。児童別指標が必要。",
+      "inspected_sources": [
+        {
+          "path": "data/analysis_items/C01-9.csv",
+          "sha": "ce989280fcc467637dae5fe01d0cbbcbc9349db6"
+        },
+        {
+          "path": "data/analysis_items/H03-7.csv",
+          "sha": "4c92c0def6ca3491214f8a04f92d0acaae3eb86a"
+        }
+      ],
+      "other_source_location_only": [],
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 56,
+      "hypothesis": "RH07",
+      "x": "C01-9",
+      "y": "H03-16",
+      "candidate_id": "654",
+      "status": "SOURCE_DOCUMENT_REVIEW",
+      "reason": "単一自治体出生コホートの発達指標。休校曝露との共通対象なし。原著の独立評価に限定。",
+      "inspected_sources": [
+        {
+          "path": "data/analysis_items/C01-9.csv",
+          "sha": "ce989280fcc467637dae5fe01d0cbbcbc9349db6"
+        },
+        {
+          "path": "data/analysis_items/H03-16.csv",
+          "sha": "b4ea3372c016baa7a5eeaf1c95a9c2ba7b3bb7af"
+        }
+      ],
+      "other_source_location_only": [],
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 110,
+      "hypothesis": "RH07",
+      "x": "C01-9",
+      "y": "H02-11",
+      "candidate_id": "658",
+      "status": "DESIGN_HOLD",
+      "reason": "児童生徒年齢別死亡数・人口・地域別実休校日を要確認。",
+      "inspected_sources": [
+        {
+          "path": "data/analysis_items/C01-9.csv",
+          "sha": "ce989280fcc467637dae5fe01d0cbbcbc9349db6"
+        },
+        {
+          "path": "data/analysis_items/H02-11.csv",
+          "sha": "76d6ac1d1cbdec84b3de9daf3ee7442fbd3f3280"
+        }
+      ],
+      "other_source_location_only": [],
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 58,
+      "hypothesis": "RH09",
+      "x": "B02-1",
+      "y": "B02-4",
+      "candidate_id": "351",
+      "status": "SOURCE_DOCUMENT_REVIEW",
+      "reason": "面会制限は緩和ケア病棟2021年3・11月、終末期面会は別調査2021年6–7月・分母不明。同一施設パネルなし。",
+      "inspected_sources": [
+        {
+          "path": "data/analysis_items/B02-1.csv",
+          "sha": "c9760f2d7f9de70f3a961fdd3fdbcbb287af3122"
+        },
+        {
+          "path": "data/analysis_items/B02-4.csv",
+          "sha": "8233782792665dc1b3cd6ed80da04d93ea510716"
+        }
+      ],
+      "other_source_location_only": [],
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 59,
+      "hypothesis": "RH09",
+      "x": "B02-1",
+      "y": "B02-6",
+      "candidate_id": "352",
+      "status": "SOURCE_DOCUMENT_REVIEW",
+      "reason": "面会制限調査と単施設患者家族調査は別標本。期間重複だけで結合不可。",
+      "inspected_sources": [
+        {
+          "path": "data/analysis_items/B02-1.csv",
+          "sha": "c9760f2d7f9de70f3a961fdd3fdbcbb287af3122"
+        },
+        {
+          "path": "data/analysis_items/B02-6.csv",
+          "sha": "ba364699dba798fe369f9863cc52eb3ef4226adc"
+        }
+      ],
+      "other_source_location_only": [],
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 60,
+      "hypothesis": "RH09",
+      "x": "P01-18",
+      "y": "B02-9",
+      "candidate_id": "340",
+      "status": "SOURCE_DOCUMENT_REVIEW",
+      "reason": "隔離政策の制度区分と看護協会回答者の差別経験は共通曝露・対象なし。全国発生率として扱わない。",
+      "inspected_sources": [
+        {
+          "path": "data/analysis_items/B02-9.csv",
+          "sha": "b9cecf1341b71b4b1f24eff43345131efc8e08fd"
+        }
+      ],
+      "other_source_location_only": [
+        "P01-18"
+      ],
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 61,
+      "hypothesis": "RH09",
+      "x": "P01-18",
+      "y": "B02-11",
+      "candidate_id": "341",
+      "status": "SOURCE_DOCUMENT_REVIEW",
+      "reason": "就業制限・入院勧告は制度文書の定性記録、実施件数・当時法令版未確認。数値化しない。",
+      "inspected_sources": [
+        {
+          "path": "data/analysis_items/B02-11.csv",
+          "sha": "72af0dcd98157dc95edc651acea1df698568d1b1"
+        }
+      ],
+      "other_source_location_only": [
+        "P01-18"
+      ],
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 62,
+      "hypothesis": "RH09",
+      "x": "B03-1",
+      "y": "B03-9",
+      "candidate_id": "359",
+      "status": "SOURCE_DOCUMENT_REVIEW",
+      "reason": "トリアージ提言は非拘束的文書、受診回避ORは感染規模比較。指針実施とアクセスの因果は検証不可。CI端点は独立観測ではない。",
+      "inspected_sources": [
+        {
+          "path": "data/analysis_items/B03-1.csv",
+          "sha": "61dbec51a6612c8a3dbd0fee537e43a9f40a5029"
+        },
+        {
+          "path": "data/analysis_items/B03-9.csv",
+          "sha": "f3dcc73a1329301f25622fff1d42fa27d3db3b71"
+        }
+      ],
+      "other_source_location_only": [],
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 63,
+      "hypothesis": "RH09",
+      "x": "B03-1",
+      "y": "B03-10",
+      "candidate_id": "360",
+      "status": "SOURCE_DOCUMENT_REVIEW",
+      "reason": "提言文書と2025年回顧施設調査は別証拠。回答27/50施設、設問別分母。施設別実施データが必要。",
+      "inspected_sources": [
+        {
+          "path": "data/analysis_items/B03-1.csv",
+          "sha": "61dbec51a6612c8a3dbd0fee537e43a9f40a5029"
+        },
+        {
+          "path": "data/analysis_items/B03-10.csv",
+          "sha": "a56ed4f5f54307b6b94843b81baa3b5a8a43aa50"
+        }
+      ],
+      "other_source_location_only": [],
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 64,
+      "hypothesis": "RH08",
+      "x": "A05-13",
+      "y": "B01-5",
+      "candidate_id": null,
+      "status": "DATA_HOLD",
+      "reason": "A05-13は病床先行採用、実働職員なし。B01-5は2019年9月常勤医の時間外上位10%境界のみ。施設別同時期データなし。",
+      "inspected_sources": [
+        {
+          "path": "data/analysis_items/A05-13.csv",
+          "sha": "2ada4f9e7f728ef79773091a3b2fa1ba83eb5540"
+        },
+        {
+          "path": "data/analysis_items/B01-5.csv",
+          "sha": "e2a0b093a8e379b3a0296bf709224836697aae65"
+        }
+      ],
+      "other_source_location_only": [],
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 65,
+      "hypothesis": "RH08",
+      "x": "A05-13",
+      "y": "B01-7",
+      "candidate_id": null,
+      "status": "DATA_HOLD",
+      "reason": "病床資料と看護師等の異質な心理負担調査に共通施設キーなし。",
+      "inspected_sources": [
+        {
+          "path": "data/analysis_items/A05-13.csv",
+          "sha": "2ada4f9e7f728ef79773091a3b2fa1ba83eb5540"
+        },
+        {
+          "path": "data/analysis_items/B01-7.csv",
+          "sha": "044a9b5bf69424d31f34b1b2cfa72d5d8cac0bc7"
+        }
+      ],
+      "other_source_location_only": [],
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 93,
+      "hypothesis": "RH08",
+      "x": "P01-2",
+      "y": "B01-11",
+      "candidate_id": "57",
+      "status": "SOURCE_DOCUMENT_REVIEW",
+      "reason": "ICU回答者のN95使用等は2020年4–5月の設問別分母。全国政策指数との反復観測なし。",
+      "inspected_sources": [
+        {
+          "path": "data/analysis_items/B01-11.csv",
+          "sha": "3ab48271c4d1d11f99854b4d21566c04458ab9eb"
+        }
+      ],
+      "other_source_location_only": [
+        "P01-2"
+      ],
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 113,
+      "hypothesis": "RH08",
+      "x": "A04-1",
+      "y": "B01-5",
+      "candidate_id": "670",
+      "status": "DATA_HOLD",
+      "reason": "B01-5は2019年9月単一基準値、流行中の実測勤務時間なし。A04-1入院負荷との結合不可。",
+      "inspected_sources": [
+        {
+          "path": "data/analysis_items/B01-5.csv",
+          "sha": "e2a0b093a8e379b3a0296bf709224836697aae65"
+        }
+      ],
+      "other_source_location_only": [
+        "A04-1"
+      ],
+      "formal_permission": "NOT_AUTHORIZED"
+    },
+    {
+      "no": 114,
+      "hypothesis": "RH08",
+      "x": "B01-5",
+      "y": "B01-7",
+      "candidate_id": null,
+      "status": "DATA_HOLD",
+      "reason": "2019年医師勤務時間と2020年以降の異なる職種・標本の心理負担。共通職員または施設パネルなし。",
+      "inspected_sources": [
+        {
+          "path": "data/analysis_items/B01-5.csv",
+          "sha": "e2a0b093a8e379b3a0296bf709224836697aae65"
+        },
+        {
+          "path": "data/analysis_items/B01-7.csv",
+          "sha": "044a9b5bf69424d31f34b1b2cfa72d5d8cac0bc7"
+        }
+      ],
+      "other_source_location_only": [],
+      "formal_permission": "NOT_AUTHORIZED"
+    }
+  ]
+}
