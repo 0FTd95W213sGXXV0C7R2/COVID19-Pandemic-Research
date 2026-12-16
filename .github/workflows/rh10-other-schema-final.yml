@@ -1,0 +1,88 @@
+name: RH10 other schema final batch
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/rh10-other-schema-final.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Expand registered nested survey and policy records
+        run: |
+          mkdir -p /tmp/rh10other3
+          python - <<'PY'
+          import csv,json,pathlib,hashlib,re
+          from datetime import datetime,timezone,timedelta
+          from decimal import Decimal
+          root=pathlib.Path('/tmp/rh10other3')
+          cols="item_id series_id indicator variable_class period_start period_end time_grain calendar_basis region_level region_code age_group sex population_group category_code value unit numerator denominator missing_reason definition_version source_id source_url source_locator quality_status analysis_permission notes recorded_jst".split()
+          stamp=datetime.now(timezone(timedelta(hours=9))).isoformat()
+          def dump(x): return json.dumps(x,ensure_ascii=False,sort_keys=True)
+          def h(s): return hashlib.sha256(s.encode()).hexdigest()
+          def expand(item,x):
+              if item=='C07-9':
+                  n=json.loads(x['source_record_json']); d=x['source_dataset']
+                  if 'adult_direct_attendance_yes_pct' in n: fields=['adult_direct_attendance_yes_pct','adult_direct_attendance_none_pct','dont_know_pct','sample_n']
+                  elif 'percent' in n: fields=['percent']
+                  elif 'participation_pct' in n: fields=['participation_pct']
+                  elif 'sport_participation_pct' in n: fields=['sport_participation_pct']
+                  elif 'raw_value' in n: fields=['raw_value']
+                  else: raise ValueError('unregistered nested schema')
+                  for field in fields:
+                      attrs={k:n[k] for k in ('reason','question','response_code','answer_type','sex_code','age_code','sport_code','denominator','denominator_definition','comparability_note') if k in n}
+                      attrs.update(dataset=d,field=field)
+                      unit='人' if field=='sample_n' else n.get('unit','percent')
+                      code=n.get('area_code_5',x['region_code'])
+                      if code=='00000': reg='national'
+                      elif re.fullmatch(r'(0[1-9]|[1-3][0-9]|4[0-7])000',code): reg='prefecture'
+                      else: raise ValueError('unregistered geography')
+                      den=n.get('denominator_n','') if field=='percent' else ''
+                      yield dict(field=field,value=n[field],unit=unit,attrs=attrs,reg=reg,code=code,a='',b='',g='year',basis='survey',pop=n.get('denominator_definition',n.get('denominator','unknown')),sex=n.get('sex',n.get('sex_name','unknown')),age=n.get('age','unknown'),den=den,source=x['source_url'],vc=x['variable_class'],ind=field,quality=x['quality'],reference=x['year'])
+              elif item=='P01-10':
+                  fields=['days'] if x['certified'] else ['observations','closed_after_20','difference','computed_percent']
+                  for field in fields:
+                      attrs={k:x[k] for k in ('certified','open','close','alcohol','grain','note')}; attrs['field']=field
+                      yield dict(field=field,value=x[field],unit='日' if field=='days' else 'percent' if field=='computed_percent' else '延べ確認件数',attrs=attrs,reg='prefecture',code='13000',a=x['start'],b=x['end'],g='interval',basis='calendar',pop='unknown',sex='unknown',age='unknown',den='',source=x['source'],vc='policy',ind='営業時間短縮要請',quality=x['quality'],reference='')
+              else:
+                  attrs={k:x[k] for k in ('period','population','type','day_zero','condition')}; attrs['field']='days'
+                  yield dict(field='days',value=x['days'],unit='日',attrs=attrs,reg='national',code='00000',a=x['effective_from'],b=x['effective_until'],g='interval',basis='calendar',pop=x['population'],sex='unknown',age='unknown',den='',source=x['source'],vc='policy',ind='隔離期間',quality=x['quality'],reference='')
+          reports=[]
+          for item in ('C07-9','P01-10','P01-18'):
+              p=pathlib.Path('data/analysis_items' if item.startswith('C') else 'data/analysis_ready/items')/(item+'.csv')
+              sha=hashlib.sha256(p.read_bytes()).hexdigest(); dst=root/p.name
+              total=expected=0; seen=set()
+              with p.open(encoding='utf-8-sig',newline='') as f,dst.open('w',encoding='utf-8',newline='') as o:
+                  w=csv.DictWriter(o,fieldnames=cols); w.writeheader()
+                  for i,x in enumerate(csv.DictReader(f),1):
+                      total+=1; assert x.get('item_id',x.get('id'))==item
+                      for z in expand(item,x):
+                          expected+=1; val=z['value']; missing=''
+                          if val: assert Decimal(val).is_finite()
+                          else: missing='source_blank_or_not_applicable'
+                          cat=dump(z['attrs']); version='UNVERIFIED:'+h(dump([item,cat,z['source'],z['unit']]))
+                          sid=h(dump([item,cat,z['ind'],z['unit'],version,z['pop'],z['sex'],z['age']]))
+                          key=(sid,z['a'],z['b'],z['code'],z['reference'])
+                          assert key not in seen,(item,i,key); seen.add(key)
+                          # Survey reference year is retained as a category for unambiguous row identity, not a fabricated observation interval.
+                          category=dump(dict(z['attrs'],reference_year=z['reference'])) if z['reference'] else cat
+                          w.writerow(dict(zip(cols,[item,sid,z['ind'],z['vc'],z['a'],z['b'],z['g'],z['basis'],z['reg'],z['code'],z['age'],z['sex'],z['pop'],category,val,z['unit'],'',z['den'],missing,version,sha,z['source'],f'input CSV record {i}; field {z["field"]}',z['quality'],'NOT_AUTHORIZED',dump(x),stamp])))
+              with p.open(encoding='utf-8-sig',newline='') as f,dst.open(encoding='utf-8',newline='') as o:
+                  accepted=iter(csv.DictReader(o))
+                  for x in csv.DictReader(f):
+                      for z in expand(item,x):
+                          y=next(accepted); assert json.loads(y['notes'])==x and y['value']==z['value'] and y['unit']==z['unit'] and y['analysis_permission']=='NOT_AUTHORIZED'
+                  assert next(accepted,None) is None
+              reports.append(dict(id=item,input_rows=total,converted=expected,quarantined=0,source_sha256=sha,output_sha256=hashlib.sha256(dst.read_bytes()).hexdigest(),status='PROVISIONAL_STRUCTURAL'))
+          report=dict(recorded_jst=stamp,reports=reports)
+          (root/'audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rh10-other-schema-final
+          path: /tmp/rh10other3/
