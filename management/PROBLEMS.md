@@ -1505,3 +1505,8 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 - [固定実行監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/cb9b23df0a144bc7f1d35133f24b141049f3297a/data/audits/DOT-AUD-20261216-220_FDMA_CORRECTED_DESCRIPTIVE_OUTPUTS.json)／[訂正後要約](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/00140eca43414e231347f96b7e1c6012140cb9ea/data/analysis_results/methodology_v12_fdma/summary.json)。既存記述集計を訂正済み入力からローカルで再生し、コード・案内・5出力を同じ非強制コミットで保存。7/7ファイルの内容一致、週次131行、消防本部別104行、出力の入力SHA2件も一致。新規原典照合0（DOT217の10,816セルを継承）。
 - 3月7日週は空欄1で比較不可、3月14日週は52本部・3,764件。候補142のみ記述集計対象2,600→2,652行、候補74不変。週次表はこの2週以外の既存値不変。不完全週と原表不一致を別フラグに分離。旧版はGit履歴に保持。
 - Actions再実行、推論・因果評価、HOLD解除、採否変更なし。研究側の利用確認を待つ。同じ入力の再実行・再照合は不要。次の自然実行では出力の入力SHAを確認。
+
+
+### 2026-12-16T10:00:00+09:00／DOT-AUD-20261216-223・DOT-H01-1-EXTENDED-WRONG-COLUMN-01（P0、READY_FOR_VALIDATION）
+- [監査証拠](../data/audits/DOT-AUD-20261216-223_MONTHLY_ALLCAUSE_COLUMN_REPAIR.json)。拡張月次CSVの全死因死亡欄は陽性者欄の複製（35値＋1空欄）。2020年1月～2022年12月36/36不一致のため、DOT213の既照合e-Stat表5-4に一致する36値に差し替え。2020年4月11,952→112,869人。誤欄の複製は確定、生成時の実装経路は未特定。その他の列・HOLDは不変。
+- 現行の観測CSVでH01-1の157行は正値。拡張CSV参照258行に誤欄の利用なし。業種倒産の結合850行（既存610＋追加240）も誤欄を用いず、転記差0。旧拡張CSVを直接参照した図表・手元の派生などは別途確認。新規原典再取得・推定・CI再実行なし。研究側確認待ち。
