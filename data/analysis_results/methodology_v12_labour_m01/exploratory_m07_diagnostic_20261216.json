@@ -1,0 +1,124 @@
+{
+  "recorded_jst": "2026-12-16T10:59:49.179+09:00",
+  "source": "data/analysis_ready/CROSS_DOMAIN_NATIONAL_MONTH_MASTER_CANDIDATE_20261215.csv",
+  "source_blob": "89fc6bca2da6dc3499756212fa210ddcbf7b189d",
+  "plan": "management/V12_INFERENCE_GATE_PLAN_20261216.json",
+  "method": "M07 exploratory diagnostic only; OLS QR, Bartlett HAC n/(n-k), normal asymptotic CI; no p/q formal",
+  "results": [
+    {
+      "id": 40,
+      "primary": {
+        "n": 36,
+        "k": 14,
+        "beta": 0.011918714436965202,
+        "residual_df": 22,
+        "hac": [
+          {
+            "lag": 1,
+            "se": 0.0029966754897862375,
+            "t": 3.977312350832957,
+            "ci95_normal": [
+              0.006045338403630412,
+              0.017792090470299993
+            ]
+          },
+          {
+            "lag": 3,
+            "se": 0.0033961486194935284,
+            "t": 3.509479640718036,
+            "ci95_normal": [
+              0.005262385456612646,
+              0.01857504341731776
+            ]
+          },
+          {
+            "lag": 6,
+            "se": 0.0034019254569719283,
+            "t": 3.503520164599407,
+            "ci95_normal": [
+              0.0052510630632104415,
+              0.018586365810719964
+            ]
+          }
+        ]
+      },
+      "first_difference": {
+        "n": 35,
+        "k": 2,
+        "beta": 0.009185648871677832,
+        "residual_df": 33,
+        "hac": [
+          {
+            "lag": 3,
+            "se": 0.0018954019685896964,
+            "t": 4.84628011572266,
+            "ci95_normal": [
+              0.00547072927701581,
+              0.012900568466339853
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 244,
+      "primary": {
+        "n": 36,
+        "k": 14,
+        "beta": 0.5151885992795074,
+        "residual_df": 22,
+        "hac": [
+          {
+            "lag": 1,
+            "se": 0.11110751519573692,
+            "t": 4.63684745691509,
+            "ci95_normal": [
+              0.2974218710841323,
+              0.7329553274748826
+            ]
+          },
+          {
+            "lag": 3,
+            "se": 0.11034586975784276,
+            "t": 4.668852585149801,
+            "ci95_normal": [
+              0.29891466871139405,
+              0.7314625298476208
+            ]
+          },
+          {
+            "lag": 6,
+            "se": 0.09520494240843477,
+            "t": 5.4113640137433014,
+            "ci95_normal": [
+              0.3285903410087704,
+              0.7017868575502445
+            ]
+          }
+        ]
+      },
+      "first_difference": {
+        "n": 35,
+        "k": 2,
+        "beta": 0.18608359163819252,
+        "residual_df": 33,
+        "hac": [
+          {
+            "lag": 3,
+            "se": 0.025477948480867835,
+            "t": 7.303711748138919,
+            "ci95_normal": [
+              0.13614773021572596,
+              0.23601945306065908
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "external_sources": [
+    "https://www.stat.go.jp/data/roudou/kisetsu/index.html",
+    "https://www.stat.go.jp/data/roudou/qa-1.html"
+  ],
+  "limitations": "Seasonal adjustment status and pre-policy infection confounder not verified; no formal adoption; first difference model only intercept; no causal interpretation."
+}
