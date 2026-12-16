@@ -1,0 +1,84 @@
+{
+  "recorded_at_jst": "2026-12-16T09:52:59.442834+09:00",
+  "input_rows": 610,
+  "origin_matched_rows": 610,
+  "candidate_ids": [
+    "429",
+    "479",
+    "529"
+  ],
+  "distinct_industries": 10,
+  "independent_national_months_by_candidate": {
+    "429": 23,
+    "479": 19,
+    "529": 19
+  },
+  "national_monthly_rows": 61,
+  "independent_national_exposure_months_across_candidates": 23,
+  "industry_descriptive_rows": 30,
+  "matched_yoy_rows": 25,
+  "models": 12,
+  "model_status_counts": {
+    "EXPLORATORY_HOLD": 12
+  },
+  "model_classification": [
+    {
+      "spec": "MONTHLY_CHANGE",
+      "adjustment": "linear_trend",
+      "classification": "BOUNDED_NEAR_ZERO_EXPLORATORY",
+      "count": 1
+    },
+    {
+      "spec": "MONTHLY_CHANGE",
+      "adjustment": "linear_trend",
+      "classification": "INCONCLUSIVE",
+      "count": 2
+    },
+    {
+      "spec": "MONTHLY_CHANGE",
+      "adjustment": "unadjusted",
+      "classification": "BOUNDED_NEAR_ZERO_EXPLORATORY",
+      "count": 1
+    },
+    {
+      "spec": "MONTHLY_CHANGE",
+      "adjustment": "unadjusted",
+      "classification": "INCONCLUSIVE",
+      "count": 2
+    },
+    {
+      "spec": "MONTHLY_LEVEL",
+      "adjustment": "linear_trend",
+      "classification": "SIGNIFICANT_SMALL_EXPLORATORY",
+      "count": 3
+    },
+    {
+      "spec": "MONTHLY_LEVEL",
+      "adjustment": "unadjusted",
+      "classification": "SIGNIFICANT_SMALL_EXPLORATORY",
+      "count": 1
+    },
+    {
+      "spec": "MONTHLY_LEVEL",
+      "adjustment": "unadjusted",
+      "classification": "STRONG_EXPLORATORY",
+      "count": 2
+    }
+  ],
+  "source_sha256": {
+    "data/analysis_confirmed/national_month_industry_bankruptcy_join_20261216.csv": "80d7c34b0d1d4747bfd15ad3220c23391f01a58bbd7769c5842c76267026a343",
+    "data/analysis_confirmed/national_month_industry_bankruptcy_join_20261216_qa.json": "a06374b270d129650c36c9c63c9dd80ba9ecca90b4c041c36d34fe6a43ce92da",
+    "data/curated/research_candidates/CODEX_C04_TSR_CALENDAR_BRIDGE_HOLD_20261211.csv": "c92554bc33926217ff084b0f9a5c0ba337f4e0ae8ce8bbf19f11b4be11f93815"
+  },
+  "formal_adoption": "NONE",
+  "research_qa": "HOLD",
+  "limitations": [
+    "The 610 industry rows are not 610 independent national exposures; only 23 or 19 national months per candidate enter regressions.",
+    "The 3 candidate series share the same monthly bankruptcy counts, so candidate tests are correlated.",
+    "TSR bankruptcy observations are from a provisional bridge requiring original-source QA and coverage review.",
+    "19-23 months do not permit reliable seasonal fixed effects; trend-only sensitivity does not adjust seasonality.",
+    "HAC regression and post-hoc FDR are exploratory; short time series and confounding limit confidence.",
+    "2020 vs 2021 month matching is descriptive and not a causal pandemic-policy estimate.",
+    "All inputs HOLD; no automatic promotion to formal paper figures."
+  ]
+}
