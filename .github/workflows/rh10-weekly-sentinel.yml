@@ -1,0 +1,81 @@
+name: RH10 weekly sentinel alignment
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/rh10-weekly-sentinel.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Match policy days to native surveillance weeks
+        run: |
+          python - <<'PY'
+          import csv,json,pathlib,hashlib,collections
+          from datetime import date,datetime,timezone,timedelta
+          from decimal import Decimal,InvalidOperation
+          root=pathlib.Path('data/analysis_unified/rh10/collection_v1')
+          dst=pathlib.Path('data/analysis_unified/rh10/weekly_sentinel_v1')
+          assert not dst.exists()
+          dst.mkdir()
+          manifest={x['id']:x for x in json.loads((root/'manifest.json').read_text())['items']}
+          stamp=datetime.now(timezone(timedelta(hours=9))).isoformat()
+          def load(item):
+              p=root/(item+'.csv')
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==manifest[item]['csv_sha256']
+              with p.open(encoding='utf-8-sig') as f: return list(csv.DictReader(f))
+          policy=collections.defaultdict(dict)
+          for r in load('P01-2'):
+              if r['region_level']!='national' or r['time_grain']!='day' or not r['value']: continue
+              d=date.fromisoformat(r['period_start'])
+              assert r['period_start']==r['period_end'] and d not in policy[r['series_id']]
+              policy[r['series_id']][d]=Decimal(r['value'])
+          reports=[]
+          for no,item in [(15,'H06-1'),(16,'H06-2')]:
+              groups=collections.defaultdict(list); flags=collections.Counter()
+              for r in load(item):
+                  if r['region_level']!='national' or r['time_grain']!='week': continue
+                  try:
+                      a=date.fromisoformat(r['period_start']); b=date.fromisoformat(r['period_end']); v=Decimal(r['value'])
+                      if not v.is_finite() or (b-a).days!=6: raise ValueError()
+                  except (ValueError,InvalidOperation): flags['unusable_week_or_value']+=1; continue
+                  groups[r['series_id']].append((a,b,r))
+              output=[]; series=[]
+              for sid,rows in groups.items():
+                  counts=collections.Counter((a,b) for a,b,r in rows)
+                  for ps,days in policy.items():
+                      n=0
+                      for a,b,r in rows:
+                          if counts[(a,b)]!=1: flags['duplicate_week_excluded']+=1; continue
+                          dates=[a+timedelta(days=i) for i in range(7)]
+                          if not all(d in days for d in dates): flags['policy_week_incomplete']+=1; continue
+                          output.append(dict(proposal_no=no,period_start=str(a),period_end=str(b),x_series=ps,y_series=sid,x_value=str(sum(days[d] for d in dates)/7),y_value=r['value'],y_indicator=r['indicator'],y_unit=r['unit'],y_category=r['category_code'],y_definition=r['definition_version'],y_source_locator=r['source_locator'],policy_days=7,analysis_permission='NOT_AUTHORIZED',recorded_jst=stamp))
+                          n+=1
+                      if n: series.append(dict(x_series=ps,y_series=sid,n=n,indicator=rows[0][2]['indicator'],unit=rows[0][2]['unit'],category=rows[0][2]['category_code']))
+              p=dst/f'pair_{no:03}.csv'
+              fields='proposal_no period_start period_end x_series y_series x_value y_value y_indicator y_unit y_category y_definition y_source_locator policy_days analysis_permission recorded_jst'.split()
+              with p.open('w',encoding='utf-8',newline='') as f:
+                  w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(output)
+              reports.append(dict(proposal_no=no,item=item,rows=len(output),distinct_weeks=len({(x['period_start'],x['period_end']) for x in output}),series=series,flags=dict(flags),sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
+          report=dict(recorded_jst=stamp,status='DIAGNOSTIC_ONLY',reports=reports,limitations=['Uses source-native week boundaries; no allocation across calendar months.','No pooling of sentinel count and count per sentinel, age groups, or duplicate weeks.','No statistical inference or analysis authorization.'])
+          (dst/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print(json.dumps(report,ensure_ascii=False))
+          PY
+      - name: Persist diagnostic weekly inputs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/analysis_unified/rh10/weekly_sentinel_v1
+          git commit -m 'Save native-week sentinel diagnostic inputs'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin research/acquisition-qa-r142
+            git rebase FETCH_HEAD || { git rebase --abort; exit 1; }
+            if git push origin HEAD:research/acquisition-qa-r142; then break; fi
+            if [ "$attempt" = 5 ]; then exit 1; fi
+            sleep 3
+          done
+          git fetch origin research/acquisition-qa-r142
+          git diff --exit-code HEAD FETCH_HEAD -- data/analysis_unified/rh10/weekly_sentinel_v1
