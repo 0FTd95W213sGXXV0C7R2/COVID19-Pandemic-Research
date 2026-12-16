@@ -1,0 +1,67 @@
+name: C02-15 normalize verified artifact
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/c02-15-normalize.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49691816883
+          name: c02-15-official-originals-and-sheet-csv
+          path: /tmp/c02
+      - run: pip install xlrd==2.0.1
+      - run: |
+          python - <<'PY'
+          import pathlib,csv,json,hashlib,datetime,math,xlrd,shutil
+          p=pathlib.Path('/tmp/c02')
+          dest=pathlib.Path('data/analysis_confirmed')
+          archive=pathlib.Path('data/originals/C02-15_index_20261216')
+          archive.mkdir(parents=True,exist_ok=True)
+          manifest=json.loads((p/'manifest.json').read_text())
+          stamp=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat()
+          rows=[]; missing=0; checked=0
+          for m in manifest:
+              raw=p/(m['statInfId']+'.xls')
+              assert hashlib.sha256(raw.read_bytes()).hexdigest()==m['sha256']
+              shutil.copy2(raw,archive/raw.name)
+              book=xlrd.open_workbook(raw)
+              for s in m['sheets']:
+                  sheet=book.sheet_by_name(s['name'])
+                  data=list(csv.reader((p/s['file']).open(encoding='utf-8')))
+                  for year in range(2017,2025):
+                      matches=[i for i,r in enumerate(data) if r and r[0]==str(float(year))]
+                      assert len(matches)==2
+                      for month in range(1,13):
+                          vals=[]
+                          for i in matches:
+                              v=data[i][month+7]
+                              assert str(sheet.cell_value(i,month+7))==v
+                              checked+=1
+                              try:
+                                  assert math.isfinite(float(v))
+                                  vals.append(v)
+                              except (ValueError,AssertionError):
+                                  vals.append('')
+                                  missing+=1
+                          rows.append([f'{year}-{month:02}',s['name'],m['statInfId'],*vals,m['sha256'],matches[0]+1,matches[1]+1,month+8,'HOLD','STOPPED',stamp])
+          assert len(rows)==4896 and len({tuple(r[:3]) for r in rows})==4896
+          with (dest/'C02-15_official_index_monthly_20261216.csv').open('w',newline='') as f:
+              w=csv.writer(f);w.writerow(['month','industry_code','statInfId','index_2020_100','official_yoy_pct','source_sha256','index_row','yoy_row','source_column','quality','analysis_permission','recorded_jst']);w.writerows(rows)
+          (archive/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+          pathlib.Path('management/C02-15_NORMALIZATION_20261216.json').write_text(json.dumps(dict(rows=len(rows),checked_cells=checked,missing_cells=missing,recorded_jst=stamp,quality='HOLD',analysis_permission='STOPPED'),indent=2))
+          PY
+      - run: |
+          git config user.name research-actions
+          git config user.email research-actions@users.noreply.github.com
+          git add data/originals/C02-15_index_20261216 data/analysis_confirmed/C02-15_official_index_monthly_20261216.csv management/C02-15_NORMALIZATION_20261216.json
+          git commit -m "Archive and normalize verified official employment indices"
+          git push
