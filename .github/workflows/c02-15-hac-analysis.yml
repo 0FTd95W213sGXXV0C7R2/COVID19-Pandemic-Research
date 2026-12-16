@@ -1,0 +1,49 @@
+name: C02-15 HAC analysis
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/c02-15-hac-analysis.yml']
+permissions:
+  contents: write
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas numpy scipy statsmodels
+      - run: |
+          python - <<'PY'
+          import pandas as pd, numpy as np, statsmodels.api as sm, datetime
+          from statsmodels.stats.multitest import multipletests
+          d=pd.read_csv('data/analysis_confirmed/C02-15_306_joined_20261216.csv',dtype={'statInfId':str})
+          out=[]
+          for key,g in d.groupby(['industry_code','statInfId','predictor']):
+              g=g.sort_values('month')
+              t=np.arange(len(g))
+              x=g.x.to_numpy(); y=g.y.to_numpy()
+              if np.std(x)==0 or np.std(y)==0: continue
+              x=(x-x.mean())/x.std(); y=(y-y.mean())/y.std()
+              z=sm.add_constant(np.column_stack([x,t,np.sin(2*np.pi*t/12),np.cos(2*np.pi*t/12)]))
+              if np.linalg.matrix_rank(z)<z.shape[1]: continue
+              fit=sm.OLS(y,z).fit(cov_type='HAC',cov_kwds={'maxlags':3,'use_correction':True},use_t=True)
+              ci=fit.conf_int(); ci90=fit.conf_int(alpha=.1)
+              out.append([*key,len(g),fit.params[1],fit.bse[1],fit.pvalues[1],*ci[1],*ci90[1]])
+          r=pd.DataFrame(out,columns=['industry_code','statInfId','predictor','n','beta','hac_se','p','ci95_low','ci95_high','ci90_low','ci90_high'])
+          r['q']=multipletests(r.p,method='fdr_bh')[1]
+          r['quality']='HOLD'
+          r['recorded_jst']=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat()
+          r.to_csv('data/analysis_confirmed/C02-15_306_hac_20261216.csv',index=False)
+          print('models',len(r),'FDR significant',sum(r.q<.05))
+          PY
+      - run: |
+          git config user.name research-actions
+          git config user.email research-actions@users.noreply.github.com
+          git add data/analysis_confirmed/C02-15_306_hac_20261216.csv
+          git commit -m "Save C02-15 HAC and BH-FDR results"
+          git pull --rebase origin research/acquisition-qa-r142
+          git push
