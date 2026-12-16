@@ -1,0 +1,114 @@
+{
+  "stage": 47,
+  "recorded_jst": "2026-12-16T21:11:13+09:00",
+  "status": "PARTIAL_INTEGRITY_AND_BOUNDED_TRANSFER_REPLAY_NOT_AUTHORIZED",
+  "sources": [
+    {
+      "path": "data/analysis_unified/rh10/collection_v1/manifest.json",
+      "sha": "773d4c5e41765bd1f44652b1bf1ad76895fad565"
+    },
+    {
+      "path": "data/analysis_ready/RH10_GMIS_REPORTED_BED_OCCUPANCY_BATCH07_20261216.csv",
+      "sha": "c9b017ebc133b7773f9613dbdbc0c7a9d95afbcb"
+    },
+    {
+      "path": "data/analysis_confirmed/d_group_gmis_priority_snapshot_20261216.csv",
+      "sha": "94dcf51d633ad9078493032a91b713b327b678dd"
+    },
+    {
+      "path": "data/analysis_confirmed/FDMA_formal_candidate_join_20261216.csv",
+      "sha": "f435f1d3ad2ec87d7b61cb8adf97b9de43dbca69"
+    },
+    {
+      "path": "data/analysis_ready/DOT_A01_1_FDMA_POLICY_WEEKLY_CORRECTED_20261216.csv",
+      "sha": "f06353e0776f9a12298548f39cab0f684192c073"
+    },
+    {
+      "path": "data/audits/DOT-AUD-20261216-235_RH10_STORED_INPUT_LINEAGE.json",
+      "sha": "4863c3c6758d1c0a9c67c39166bb501d23edb07b"
+    },
+    {
+      "path": "management/V12_RH10_DEDUPLICATED_REPLAY_LEDGER_20261216.json",
+      "sha": "5f25d1b86d0fc22fd187b5fe43663914eafc30cf"
+    }
+  ],
+  "integrity": [
+    {
+      "id": "A01-1",
+      "path": "data/analysis_unified/rh10/collection_v1/A01-1.csv.gz",
+      "blob": "7d5f8d77faca85b913e60a2598a28e97ee157c21",
+      "tree_blob": "7d5f8d77faca85b913e60a2598a28e97ee157c21",
+      "base64_chars": 7336636,
+      "decoded_length_calculated": 5502476,
+      "manifest_bytes": 5502476,
+      "metadata_match": true,
+      "expected_rows": 44308,
+      "expected_sha256": "a1babd52d6701822bc2ed051740b3650051a91b5b05868a9995eae76547a38cf",
+      "expected_csv_sha256": "7a414c2e1eb125e3ebd3b184c18dbc5c815618d84e3f6a0244f39f64fc6c7bdc",
+      "actual_sha256": null,
+      "actual_csv_rows": null,
+      "status": "BODY_RETRIEVED_HASH_DECOMPRESSION_UNVERIFIED"
+    },
+    {
+      "id": "A04-1",
+      "path": "data/analysis_unified/rh10/collection_v1/A04-1.csv.gz",
+      "blob": "f9e611c03ff020410f39f8b166ab2e06967c15cc",
+      "tree_blob": "f9e611c03ff020410f39f8b166ab2e06967c15cc",
+      "base64_chars": 17154936,
+      "decoded_length_calculated": 12866200,
+      "manifest_bytes": 12866200,
+      "metadata_match": true,
+      "expected_rows": 116164,
+      "expected_sha256": "8d938ab4beebafac54e89e34e7f25de658d21586a9b6b14396ab8783100520f5",
+      "expected_csv_sha256": "c8d1e068b1e83315f015999d9681dcf97cc97cc11c0c5d1b99df36997ae2b43b",
+      "actual_sha256": null,
+      "actual_csv_rows": null,
+      "status": "BODY_RETRIEVED_HASH_DECOMPRESSION_UNVERIFIED"
+    }
+  ],
+  "fdma": [
+    {
+      "no": 13,
+      "rows": 5304,
+      "source_rows": 5408,
+      "unique_keys": 5304,
+      "source_matches": 5304,
+      "x_matches": 5304,
+      "y_matches": 5304,
+      "both": 5304,
+      "missing": 0,
+      "exceptions": [],
+      "scope": "transfer comparison only; formal join derived from same saved FDMA source, not independent gzip audit"
+    },
+    {
+      "no": 14,
+      "rows": 5356,
+      "source_rows": 5408,
+      "unique_keys": 5356,
+      "source_matches": 5356,
+      "x_matches": 5356,
+      "y_matches": 5356,
+      "both": 5356,
+      "missing": 0,
+      "exceptions": [],
+      "scope": "transfer comparison only; formal join derived from same saved FDMA source, not independent gzip audit"
+    }
+  ],
+  "gmis": {
+    "no": 79,
+    "rows": 329,
+    "unique_keys": 329,
+    "patients_match": 329,
+    "beds_match": 329,
+    "report_rate_match": 329,
+    "all_match": 329,
+    "exceptions": [],
+    "lineage_audit": "DOT-AUD-20261216-235",
+    "scope": "seven audited snapshot intermediate, not entire gzip"
+  },
+  "limitations": [
+    "In-process decompression and SHA256 attempt timed out; no independent hash or decompressed count claimed.",
+    "FDMA comparison uses derived join and its same stored source; cannot count as independent original audit.",
+    "Policy unknown days remain unverified; no analysis authorization."
+  ]
+}
