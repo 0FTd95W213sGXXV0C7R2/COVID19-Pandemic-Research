@@ -1,0 +1,43 @@
+name: C02-15 independent source audit
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/c02-15-independent-audit.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gnumeric
+      - run: |
+          python - <<'PY'
+          import csv, pathlib, subprocess, tempfile, hashlib, json, datetime
+          root=pathlib.Path('data/originals/C02-15_index_20261216')
+          rows=list(csv.DictReader(open('data/analysis_confirmed/C02-15_official_index_monthly_20261216.csv')))
+          checked=0
+          with tempfile.TemporaryDirectory() as d:
+              for id in sorted({r['statInfId'] for r in rows}):
+                  src=root/(id+'.xls')
+                  subset=[r for r in rows if r['statInfId']==id]
+                  assert hashlib.sha256(src.read_bytes()).hexdigest()==subset[0]['source_sha256']
+                  # Independent Gnumeric export of all sheets, in workbook order.
+                  subprocess.run(['ssconvert','-S',str(src),d+'/'+id+'-%s.csv'],check=True)
+                  for code in dict.fromkeys(r['industry_code'] for r in subset):
+                      candidates=[p for p in pathlib.Path(d).glob(id+'-*.csv') if p.stem.split('-',1)[1]==code]
+                      assert len(candidates)==1, (id,code)
+                      data=list(csv.reader(candidates[0].open()))
+                      for r in subset:
+                          if r['industry_code']!=code: continue
+                          assert abs(float(data[int(r['index_row'])-1][int(r['source_column'])-1])-float(r['index_2020_100']))<1e-8
+                          checked+=1
+          assert checked==4896
+          pathlib.Path('management/C02-15_INDEPENDENT_INDEX_AUDIT_20261216.json').write_text(json.dumps({'checked':checked,'mismatches':0,'engine':'Gnumeric','recorded_jst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'scope':'index only','formal_permission':'STOPPED pending formal review'},indent=2))
+          PY
+      - run: |
+          git config user.name research-actions
+          git config user.email research-actions@users.noreply.github.com
+          git add management/C02-15_INDEPENDENT_INDEX_AUDIT_20261216.json
+          git commit -m "Record independent Gnumeric employment index audit"
+          git push
