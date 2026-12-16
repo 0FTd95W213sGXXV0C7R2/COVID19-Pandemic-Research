@@ -1,0 +1,42 @@
+name: Audit recovered schemas and numeric join eligibility
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/research-schema-audit.yml']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import csv,json,pathlib,collections,datetime
+          records=[]
+          for p in sorted(pathlib.Path('data/analysis_items').glob('*.csv'))+sorted(pathlib.Path('data/analysis_ready/schema16').glob('*.csv')):
+              if not p.stem.startswith(('A','B','C','E','G','H','P','X','NEW')):continue
+              try:
+                  with p.open(encoding='utf-8-sig',newline='') as f:
+                      rd=csv.DictReader(f); h=rd.fieldnames or []
+                      if not ('項目ID' in h or 'item_id' in h):continue
+                      fields=[k for k in ['時間粒度','地域粒度','品質判定','temporal_granularity','geographic_granularity','quality','analysis_permission'] if k in h]
+                      counts={k:collections.Counter() for k in fields};n=0
+                      for r in rd:
+                          n+=1
+                          for k in fields:counts[k][str(r.get(k,''))]+=1
+                      records.append(dict(path=str(p),rows=n,header=h,counts={k:dict(v) for k,v in counts.items()}))
+              except Exception as e:records.append(dict(path=str(p),error=str(e)))
+          pathlib.Path('management/RECOVERED_SCHEMA_ELIGIBILITY_20261216.json').write_text(json.dumps(dict(recorded_jst=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),records=records),ensure_ascii=False,indent=2))
+          PY
+      - run: |
+          git config user.name research-actions
+          git config user.email research-actions@users.noreply.github.com
+          git add management/RECOVERED_SCHEMA_ELIGIBILITY_20261216.json
+          git commit -m "Audit actual recovered CSV schema and permission distributions"
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull --rebase origin research/acquisition-qa-r142 || exit 1
+            if git push; then exit 0; fi
+            sleep $((i*3))
+          done
+          exit 1
