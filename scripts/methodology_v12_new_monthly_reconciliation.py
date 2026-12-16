@@ -89,9 +89,10 @@ def run():
         same=sub._merge.eq("both")
         xd=int((same&~sub.x_same).sum());yd=int((same&~sub.y_same).sum());missing=int((~same).sum())
         if cid in CORRECTIONS:
-            if len(sub)!=27 or xd!=0 or yd!=27 or missing!=0:
-                raise ValueError("Corrected all-cause mismatch changed: "+cid)
-            status="CORRECTED_ALLCAUSE_REANALYSE"
+            if len(sub)!=27 or xd!=0 or yd not in (0,27) or missing!=0:
+                raise ValueError("Corrected all-cause reconciliation changed unexpectedly: "+cid)
+            status=("CORRECTED_ALLCAUSE_ALREADY_APPLIED" if yd==0
+                    else "CORRECTED_ALLCAUSE_REANALYSE")
         elif cid in NEW:
             if missing!=len(sub):raise ValueError("Unexpected preexisting new outpatient candidate: "+cid)
             status="NEW_MONTHLY_OUTPATIENT_REANALYSE"
