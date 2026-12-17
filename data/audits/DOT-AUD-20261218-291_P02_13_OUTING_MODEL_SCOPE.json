@@ -1,0 +1,69 @@
+{
+  "id": "DOT-AUD-20261218-291",
+  "recorded_jst": "2026-12-18T02:31:39.056+09:00",
+  "head": "258087beecbf622998007108b2d6d38d88c142ce",
+  "input": {
+    "path": "data/analysis_unified/rh10/collection_v1/P02-13.csv",
+    "blob": "f152966c51c731f7a2006ee1d388b4b501daa97d"
+  },
+  "source": {
+    "title": "Watanabe and Yabu (2021), Japan’s voluntary lockdown",
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0252468",
+    "locators": [
+      "§§3 and 4.1",
+      "§5.1 / Table 1 specification (5)",
+      "§5.2 / Figure 8"
+    ]
+  },
+  "design": {
+    "selection": "Fixed published-estimate census; CSV records 1–4; no random sampling",
+    "N": 4,
+    "k": 4,
+    "rate": 1,
+    "cumulative_unique_published_estimates_verified": 4
+  },
+  "counts": {
+    "matched": 4,
+    "numeric_mismatched": 0,
+    "undetermined": 0,
+    "blank_units_completed": 4,
+    "generic_locators_replaced": 4
+  },
+  "rows": [
+    {
+      "record": 1,
+      "value": "8.5",
+      "unit": "%",
+      "locator": "§5.1, Table 1 model (5): 0.07 / 0.83"
+    },
+    {
+      "record": 2,
+      "value": "0.027",
+      "unit": "%",
+      "locator": "§5.1, Table 1 model (5): 0.00022 / 0.83; 1% more within-prefecture new infections"
+    },
+    {
+      "record": 3,
+      "value": "25",
+      "unit": "%",
+      "locator": "§5.2, Figure 8: Tokyo, weekdays, 2020-05-01; approximate share"
+    },
+    {
+      "record": 4,
+      "value": "75",
+      "unit": "%",
+      "locator": "§5.2, Figure 8: Tokyo, weekdays, 2020-05-01; approximate share"
+    }
+  ],
+  "limits": [
+    "8.5 and 0.027 are positive reported reduction magnitudes; signed changes are negative, not percentage-point changes.",
+    "The model uses a 47-prefecture daily panel (2020-01-06 to 2020-06-28). The latter two rows refer to a Tokyo weekday decomposition at the May 1 peak, not the overall panel or a nationwide compliance rate.",
+    "At the peak the rounded contributions are intervention 5+7 percentage points and information 12+30 percentage points; 25/75 are author approximations, not exact fractions calculated from rounded components. The information channel includes time fixed effects and cannot identify government announcements alone.",
+    "Residential-mesh day/night mobile population proxy, not observed individual contact, compliance or exposure. Figshare underlying dataset cited by publisher; raw data not retrieved or re-estimated."
+  ],
+  "acceptance": {
+    "quality": "HOLD",
+    "analysis_permission": "NOT_AUTHORIZED",
+    "research_side": "pending downstream acceptance"
+  }
+}

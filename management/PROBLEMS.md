@@ -1666,3 +1666,7 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 
 ### 2026-12-18T01:00:14.204+09:00／DOT-H02-TERADA-OBSERVATION-WINDOW-01（P2、READY_FOR_VALIDATION）
 - [証拠・修正検証](../data/audits/DOT-AUD-20261218-288_H02_TERADA_TABLE2_WINDOW_REPLAY.json)。表2の宣言期間中60行が4・5月全体の日付になっていたため、方法欄に明記の宣言期間へ限定修正。数値・分母・解除後36行の日付空欄・HOLDに変更なし。下流参照を研究側が確認するまで解消済みにしない。
+
+
+### 2026-12-18T02:31:39.056+09:00／DOT-P02-13-MODEL-METADATA-01（P2、READY_FOR_VALIDATION）
+- [DOT-AUD-20261218-291](../data/audits/DOT-AUD-20261218-291_P02_13_OUTING_MODEL_SCOPE.json)。統一CSVで単位4欄が空欄、出典4欄も入力行番号のみで、モデル効果の割合と東京の構成割合の区別が読み取れなかった。4値は原著と一致。単位と出典位置のみ補正し、値・HOLD・分析未許可は保持。下流の表示・利用条件を研究側が確認するまでRESOLVEDにしない。
