@@ -253,8 +253,8 @@
       "required": "政策解除後効果の公表推定と転帰の回復を区別。後遺症追跡は疾患別回復の限定的候補。"
     }
   ],
-  "stage": "H01 age snapshot plus population and reporting-facility bed structural join saved and readback verified; historical age and variant gaps remain",
-  "next": "Acquire VRS detailed age ZIP and historical variant surveillance; retain scope limitations",
+  "stage": "H01 historical genome raw/unified and direct lineage-week joins saved and readback verified under HOLD; age denominator and week definition remain",
+  "next": "Confirm historical genome week definition and source final-week completeness; same-definition age population denominator; candidate-specific readiness; no analysis without authorization",
   "analysis_permission": "NOT_GRANTED",
   "h01_vrs_daily_preparation": {
     "recorded_jst": "2026-12-17T18:22:11.900+09:00",
@@ -677,9 +677,25 @@
     "quality": "HOLD",
     "analysis_permission": "NOT_AUTHORIZED",
     "remaining": [
-      "direct lineage join",
-      "raw permanent storage",
-      "week convention"
-    ]
+      "week convention",
+      "source final-week completeness"
+    ],
+    "direct_join": {
+      "recorded_jst": "2026-12-17T19:01:31+09:00",
+      "commit": "1298d0f8ce7ac81023bf3cd636a5a56004d6cad3",
+      "manifest": "data/analysis_ready/H01_LINEAGE_DIRECT_JOIN_MANIFEST_20261217.json",
+      "readback": "10/10 byte-identical",
+      "rows_89": 57939,
+      "rows_108": 70308,
+      "columns": 22,
+      "policy_missing_weeks": 19,
+      "quality": "HOLD_WEEK_CONVENTION_UNVERIFIED",
+      "analysis_permission": "NOT_AUTHORIZED",
+      "files": [
+        "data/analysis_ready/H01_LINEAGE_EPI_VRS_89WEEK_DIRECT_JOIN_20261217.csv.gz",
+        "data/analysis_ready/H01_LINEAGE_EPI_VRS_108WEEK_DIRECT_JOIN_20261217.csv.gz"
+      ],
+      "note": "Existing weekly input copied unchanged; no daily reaggregation; repeated weekly measures not independent."
+    }
   }
 }

@@ -1,6 +1,6 @@
 # 研究実行計画・引継ぎ
 
-更新日時 JST：2026-12-17T18:43:53+09:00
+更新日時 JST：2026-12-17T19:01:31+09:00
 
 ## 目的・優先順位
 日本のCOVID-19対応の有効性と悪影響の5W1Hを実証的に検討し、倫理的課題と将来の政策改善につなげる。最上位計画を変更しない。Type Iは有効性、Type IIは悪影響・実態。結果を先取りしない。H01感染抑制、H02医療提供、H03健康、H04経済、H05雇用家計、H06支援、H07教育、H08社会構造、H09人権医療倫理、H10格差・代替（横断評価）。3変数以上も最終倫理アウトカムを明示する。
@@ -67,3 +67,10 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 ## H01 変異株週次整備
 
 2026-12-17T18:55:22.254+09:00 JST：E00-12公式原本651系統176週、494662件。暫定週次結合89週・108週はGitHub保存済み。108週対応70308系統週セルの原本数値一致、453455件、週総数108/108一致。週定義未確定HOLD、NOT_AUTHORIZED。系統別直接結合・原本永続保存未完了。出典 https://id-info.jihs.go.jp/relevant-information/covid-19/past-variants/index.html 。
+
+
+## H01 変異株系統別週次直接結合・永続保存
+
+2026-12-17T19:01:31+09:00 JST：H01歴史的変異株の原本・27列229152行・176週系統キー・89/108週系統別既存CSVと週次疫学/VRS/政策の直接結合を保存し、10/10バイト完全一致。89週57939行、108週70308行（22列、651系統、週はISO仮定）。既存週次実数全列保持、標本数・系統数・構成比照合一致。108週の政策欠測19週12369行維持。週定義HOLD_WEEK_CONVENTION_UNVERIFIED、NOT_AUTHORIZED。週次疫学値は既存結合入力を使用し、日次からの再集計は本工程対象外。標本構成比は人口有病割合でなく、週内の疫学値反復は独立観測ではない。人口分母は未使用。出典 https://id-info.jihs.go.jp/relevant-information/covid-19/past-variants/20230511_genome_weekly_lineageJAPAN.csv 。保存・照合コミット 1298d0f8ce7ac81023bf3cd636a5a56004d6cad3。マニフェスト https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/H01_LINEAGE_DIRECT_JOIN_MANIFEST_20261217.json。本分析なし、既存採用・候補数・計画変更なし。残課題：原典週定義・末尾週の完全性、同定義人口分母、候補別充足判定。
+
+- [89週結合](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/H01_LINEAGE_EPI_VRS_89WEEK_DIRECT_JOIN_20261217.csv.gz)／[108週結合](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/H01_LINEAGE_EPI_VRS_108WEEK_DIRECT_JOIN_20261217.csv.gz)／[原本・成果物マニフェスト](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/H01_LINEAGE_DIRECT_JOIN_MANIFEST_20261217.json)
