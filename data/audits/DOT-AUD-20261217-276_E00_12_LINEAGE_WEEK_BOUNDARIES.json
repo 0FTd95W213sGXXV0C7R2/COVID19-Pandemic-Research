@@ -1,0 +1,182 @@
+{
+  "audit": "DOT-AUD-20261217-276",
+  "started_jst": "2026-12-17T18:59:00+09:00",
+  "recorded_jst": "2026-12-17T19:02:18.042+09:00",
+  "head": "1298d0f8ce7ac81023bf3cd636a5a56004d6cad3",
+  "source": {
+    "official_index": "https://id-info.jihs.go.jp/relevant-information/covid-19/past-variants/index.html",
+    "official_csv": "https://id-info.jihs.go.jp/relevant-information/covid-19/past-variants/20230511_genome_weekly_lineageJAPAN.csv",
+    "archived": "data/raw/variants/20230511_genome_weekly_lineageJAPAN.csv",
+    "sha256": "dbacb9e07c4893ec7e03dd673d560861df078ad2e6a9b0b841a37ea7b94e0fb4",
+    "bytes": 238942,
+    "byte_for_byte": true
+  },
+  "manifest_blob": "fe1a65fea4501c49a0c7bc3004d45b256ebe4ab9",
+  "published_join_sha256": {
+    "89": "6df999690072e44e7d9b422acb88979f80d8e31e1df643c2c589961b6aa74b8e",
+    "108": "21cf255bcae98d24a52e868609e6d68a490f42b15187b9f73530065b727db5ef"
+  },
+  "daily_input": {
+    "path": "data/analysis_ready/H01_VRS_EPI_DAILY_STRUCTURAL_JOIN_20261217.csv",
+    "sha256": "675f4051dc18927d3611c3f419e2717aef47e0aa4dd791f7190105dbd237648a"
+  },
+  "method": "Independent full join readback. Compare count by original lineage and literal week label; sum official counts per label; check sample share and within-week repeated values. For provisional Monday-start weeks separately recompute from pinned daily join: seven VRS dose sums, cases and deaths sums, severe mean, and full seven-day policy mean. This does not validate the upstream official lineage clock.",
+  "population": {
+    "N": 70308,
+    "k": 70308,
+    "rate": 1,
+    "matches": 70308,
+    "mismatches": 0,
+    "indeterminate_raw_count": 0,
+    "unique_cumulative_this_join": 70308,
+    "not_a_claim_about_all_official_source_weeks": true
+  },
+  "results": {
+    "89": {
+      "rows": 57939,
+      "keys": 57939,
+      "weekly_values_checked": 979,
+      "sum_source": 410268,
+      "zero_cells": 52601,
+      "errors": {},
+      "examples": {},
+      "partial_policy_weeks": [],
+      "boundaries": {
+        "2022-38(w)": {
+          "regimes": [
+            "PRE"
+          ],
+          "policy_days": 7,
+          "days": [
+            "2022-09-19",
+            "2022-09-20",
+            "2022-09-21",
+            "2022-09-22",
+            "2022-09-23",
+            "2022-09-24",
+            "2022-09-25"
+          ],
+          "official_sample_total": 2924
+        },
+        "2022-39(w)": {
+          "regimes": [
+            "POST",
+            "TRANSITION"
+          ],
+          "policy_days": 7,
+          "days": [
+            "2022-09-26",
+            "2022-09-27",
+            "2022-09-28",
+            "2022-09-29",
+            "2022-09-30",
+            "2022-10-01",
+            "2022-10-02"
+          ],
+          "official_sample_total": 3000
+        }
+      },
+      "official_unjoined_19": 6
+    },
+    "108": {
+      "rows": 70308,
+      "keys": 70308,
+      "weekly_values_checked": 1188,
+      "sum_source": 453455,
+      "zero_cells": 62753,
+      "errors": {},
+      "examples": {},
+      "partial_policy_weeks": [
+        [
+          "2022-52(w)",
+          6
+        ]
+      ],
+      "boundaries": {
+        "2022-38(w)": {
+          "regimes": [
+            "PRE"
+          ],
+          "policy_days": 7,
+          "days": [
+            "2022-09-19",
+            "2022-09-20",
+            "2022-09-21",
+            "2022-09-22",
+            "2022-09-23",
+            "2022-09-24",
+            "2022-09-25"
+          ],
+          "official_sample_total": 2924
+        },
+        "2022-39(w)": {
+          "regimes": [
+            "POST",
+            "TRANSITION"
+          ],
+          "policy_days": 7,
+          "days": [
+            "2022-09-26",
+            "2022-09-27",
+            "2022-09-28",
+            "2022-09-29",
+            "2022-09-30",
+            "2022-10-01",
+            "2022-10-02"
+          ],
+          "official_sample_total": 3000
+        },
+        "2022-52(w)": {
+          "regimes": [
+            "POST"
+          ],
+          "policy_days": 6,
+          "days": [
+            "2022-12-26",
+            "2022-12-27",
+            "2022-12-28",
+            "2022-12-29",
+            "2022-12-30",
+            "2022-12-31",
+            "2023-01-01"
+          ],
+          "official_sample_total": 3811
+        },
+        "2023-18(w)": {
+          "regimes": [
+            "POST"
+          ],
+          "policy_days": 0,
+          "days": [
+            "2023-05-01",
+            "2023-05-02",
+            "2023-05-03",
+            "2023-05-04",
+            "2023-05-05",
+            "2023-05-06",
+            "2023-05-07"
+          ],
+          "official_sample_total": 105
+        }
+      },
+      "official_unjoined_19": 6
+    },
+    "overlap": {
+      "keys": 57939,
+      "rows_differ": 0
+    }
+  },
+  "scope_findings": {
+    "week_39_2022": {
+      "state": "HOLD_REPORTING_TRANSITION",
+      "affected_rows_per_join": 651,
+      "scope_unique": 651,
+      "instruction_for_future_analysis": "Do not classify mixed 2022-09-26 to 2022-10-02 as homogeneous post-change or combine with comparable stable-week outcomes. Preserve row and require explicit exclusion flag or justified distinct transition stratum; no values modified here."
+    },
+    "week_52_2022": "Six of seven days have policy; blank weekly policy is intended; it is neither zero nor a seven-day exposure.",
+    "week_19_2023": "Official column has 6 specimens; not joined: the comparable stored daily outcome series has only 2023-05-08 in proposed 2023-05-08 to 2023-05-14 window. Do not force 7 days or infer zero. The last week of the CSV is an as-of record, and completeness is not proven.",
+    "scope": "Sample shares are shares of sequences in this published sample and not population prevalence. Repeated week-level values are not 651 independent weekly observations."
+  },
+  "state": "HOLD_WEEK_CONVENTION_UNVERIFIED; NOT_AUTHORIZED",
+  "next": "Reuse this replay. For week/calendar release require documentation for the exact 2023-05-11 CSV on what date is grouped and week boundary; before any permitted analytic use apply the transition-week safeguard and validate week-level eligibility."
+}
