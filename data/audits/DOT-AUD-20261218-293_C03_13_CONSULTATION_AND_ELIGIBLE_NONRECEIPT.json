@@ -1,0 +1,76 @@
+{
+  "id": "DOT-AUD-20261218-293",
+  "recorded_jst": "2026-12-18T03:29:39.736+09:00",
+  "head": "bbf61566e39847d076ceab4f26ebebf75cd3f8d8",
+  "inputs": [
+    {
+      "path": "data/analysis_unified/rh10/collection_v1/C03-13.csv",
+      "blob": "17b64482755c3fb475dd3a6c3a0d8317224ce32d"
+    },
+    {
+      "path": "management/ETHICS_REQUIRED_VARIABLE_REGISTER_20261217.csv",
+      "sha": "90ec7788d1bab93bdc2704d5f66b66687cfc64b2",
+      "lines": 2
+    }
+  ],
+  "source": {
+    "url": "https://www.mhlw.go.jp/content/11601000/001518993.pdf",
+    "pdf_page": 11,
+    "chart": "New consultations accepted, raw count axis, support status survey",
+    "separate_pdf_page_12_extract": 273954,
+    "original_binary_sha256_verified": false
+  },
+  "sampling": {
+    "design": "Complete census of fixed six C03-13 records (five published consultation counts plus one missing-target row); not random.",
+    "N": 6,
+    "k": 6,
+    "rate": 1,
+    "published_numeric_match": 5,
+    "mismatch": 0,
+    "target_value_indeterminate": 1,
+    "cumulative_unique_for_this_source_scope": 5
+  },
+  "rows": [
+    {
+      "fiscal_year": 2019,
+      "expected": 248398,
+      "observed": 248398,
+      "source_axis": "R1",
+      "match": true
+    },
+    {
+      "fiscal_year": 2020,
+      "expected": 786163,
+      "observed": 786163,
+      "source_axis": "R2",
+      "match": true
+    },
+    {
+      "fiscal_year": 2021,
+      "expected": 555779,
+      "observed": 555779,
+      "source_axis": "R3",
+      "match": true
+    },
+    {
+      "fiscal_year": 2022,
+      "expected": 353095,
+      "observed": 353095,
+      "source_axis": "R4",
+      "match": true
+    },
+    {
+      "fiscal_year": 2023,
+      "expected": 293455,
+      "observed": 293455,
+      "source_axis": "R5",
+      "match": true
+    }
+  ],
+  "verification_limits": [
+    "293455 is FY2023 consultation intake count from support status survey; 273954 is the FY2023 system extract used in the adjacent characteristics tabulation. Not interchangeable. The source doesn't resolve the difference.",
+    "The chart counts consultations accepted, not people confirmed eligible, benefit receipt or eligible nonreceipt. It lists a separate population-based series and plan preparation series; neither supplies the take-up denominator.",
+    "Missing target row remains blank, not zero. No general claim that eligible nonreceipt is never published. REQ-052 stays missing; REQ-023 (loan utilization) is also not measured by these values.",
+    "No data rewrite or HOLD change. Reopen only upon evidence of same-program, period and region eligibility and receipt on the same household basis."
+  ]
+}
