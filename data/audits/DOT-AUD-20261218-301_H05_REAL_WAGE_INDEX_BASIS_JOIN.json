@@ -1,0 +1,134 @@
+{
+  "id": "DOT-AUD-20261218-301",
+  "recorded_jst": "2026-12-18T07:30:25.493+09:00",
+  "base_commit": "1c7929e380767e2a02eec981cc2712f70cf02c78",
+  "input": {
+    "path": "data/analysis_ready/H05_GDP_EMPLOYMENT_WAGE_INCOME_POVERTY_YEAR_JOIN_20261217.csv",
+    "blob": "311b3e7bf5d8a36802edba9d132cc7ddc4b97ebd",
+    "common_blob": "170e99477658b003ee2606e35208826a58a15817",
+    "curated_blob": "e234e67e447cb2c9055ddc0f412c8c34f71be38c",
+    "archived_original_blob": "8fe5d8b02093702a56dd374de7e8bec5959fb125",
+    "archived_original_sha256_prior": "6b3c6cf3dc54df118b56e67766a3511dbad0cfdc9d3735559d4f6af84ae5e5cd"
+  },
+  "sources": [
+    {
+      "url": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r06/24cr/dl/pdf24cr.pdf",
+      "locator": "令和６年分結果確報 時系列表第６表、５人以上・現金給与総額指数"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r07/25cr/dl/sankou25cr.pdf",
+      "locator": "2025年分結果確報 参考資料 印刷p5と利用上の注意"
+    }
+  ],
+  "design": {
+    "method": "Fixed scope census; existing national calendar-year downstream rows 2017–23, unique year-region keys",
+    "N": 7,
+    "k": 7,
+    "rate": 1,
+    "official_matches": 7,
+    "official_mismatches": 0,
+    "indeterminate": 0,
+    "cumulative_unique": 7,
+    "second_release_agreement": 7,
+    "archived_coordinate_trace_agreement": 7,
+    "duplicate_common_subset_agreement": 2
+  },
+  "rows": [
+    {
+      "year": "2017",
+      "region": "00000",
+      "index": "101.9",
+      "archive_row": "5002",
+      "archive_sha": "6b3c6cf3dc54df118b56e67766a3511dbad0cfdc9d3735559d4f6af84ae5e5cd",
+      "publisher_2024": "101.9",
+      "publisher_2025": "101.9",
+      "different_cpi_series_2025": "101.6",
+      "trace_ok": true
+    },
+    {
+      "year": "2018",
+      "region": "00000",
+      "index": "102.1",
+      "archive_row": "5238",
+      "archive_sha": "6b3c6cf3dc54df118b56e67766a3511dbad0cfdc9d3735559d4f6af84ae5e5cd",
+      "publisher_2024": "102.1",
+      "publisher_2025": "102.1",
+      "different_cpi_series_2025": "102.1",
+      "trace_ok": true
+    },
+    {
+      "year": "2019",
+      "region": "00000",
+      "index": "101.2",
+      "archive_row": "5474",
+      "archive_sha": "6b3c6cf3dc54df118b56e67766a3511dbad0cfdc9d3735559d4f6af84ae5e5cd",
+      "publisher_2024": "101.2",
+      "publisher_2025": "101.2",
+      "different_cpi_series_2025": "101.2",
+      "trace_ok": true
+    },
+    {
+      "year": "2020",
+      "region": "00000",
+      "index": "100.0",
+      "archive_row": "5710",
+      "archive_sha": "6b3c6cf3dc54df118b56e67766a3511dbad0cfdc9d3735559d4f6af84ae5e5cd",
+      "publisher_2024": "100.0",
+      "publisher_2025": "100.0",
+      "different_cpi_series_2025": "100.0",
+      "trace_ok": true
+    },
+    {
+      "year": "2021",
+      "region": "00000",
+      "index": "100.6",
+      "archive_row": "5946",
+      "archive_sha": "6b3c6cf3dc54df118b56e67766a3511dbad0cfdc9d3735559d4f6af84ae5e5cd",
+      "publisher_2024": "100.6",
+      "publisher_2025": "100.6",
+      "different_cpi_series_2025": "100.5",
+      "trace_ok": true
+    },
+    {
+      "year": "2022",
+      "region": "00000",
+      "index": "99.6",
+      "archive_row": "6182",
+      "archive_sha": "6b3c6cf3dc54df118b56e67766a3511dbad0cfdc9d3735559d4f6af84ae5e5cd",
+      "publisher_2024": "99.6",
+      "publisher_2025": "99.6",
+      "different_cpi_series_2025": "100.0",
+      "trace_ok": true
+    },
+    {
+      "year": "2023",
+      "region": "00000",
+      "index": "97.1",
+      "archive_row": "6418",
+      "archive_sha": "6b3c6cf3dc54df118b56e67766a3511dbad0cfdc9d3735559d4f6af84ae5e5cd",
+      "publisher_2024": "97.1",
+      "publisher_2025": "97.1",
+      "different_cpi_series_2025": "98.0",
+      "trace_ok": true
+    }
+  ],
+  "semantic_boundary": {
+    "definition": "National, all surveyed industries, establishments with at least 5 workers, cash earnings total, calendar-year average index, 2020 mean=100; CPI excluding imputed rent",
+    "not_equivalent": [
+      "CPI all items including imputed rent",
+      "regularly paid earnings only",
+      "nominal household income",
+      "official YoY growth",
+      "fiscal year"
+    ],
+    "distinct_cpi_series_difference_count": 4,
+    "benchmark_warning": "Official 2024 YoY -0.3% uses the 2023 reference value following the benchmark update. Rounded displayed levels 97.1 and 99.3 must not replace that published YoY."
+  },
+  "unchanged": [
+    "Research data",
+    "HOLD",
+    "NOT_AUTHORIZED"
+  ],
+  "not_repeated": "Existing 16.65 MB archive was not downloaded or rehashed; fixed trace reused; no owner-authenticated raw readback",
+  "restart": "No repeat of these seven rows; check only newly revised wage release or newly used monthly join and CPI/coverage boundary."
+}
