@@ -1,0 +1,30 @@
+name: Candidate structural joins batch02 20261217
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/ethics-candidate-joins-batch02-20261217.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+      - name: Inspect actual join inputs
+        run: |
+          python - <<'PY'
+          import csv,gzip,collections,json
+          p='data/analysis_unified/rh10/collection_v1/A01-1.csv.gz'
+          with gzip.open(p,'rt',encoding='utf-8-sig',newline='') as f:r=list(csv.DictReader(f))
+          print('ROWS',len(r))
+          print('FIRST',json.dumps(r[:2],ensure_ascii=False))
+          for k in ['region_level','region_code','time_grain','calendar_basis','indicator','category_code','population_group']:
+              c=collections.Counter(x[k] for x in r)
+              print(k,len(c),c.most_common(8))
+          for level in sorted(set(x['region_level'] for x in r)):
+              print('SAMPLE LEVEL',level,json.dumps(next(x for x in r if x['region_level']==level and x['period_start']>='2021-12-01'),ensure_ascii=False))
+          PY
