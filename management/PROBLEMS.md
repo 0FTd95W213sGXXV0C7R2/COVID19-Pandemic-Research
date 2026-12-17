@@ -1656,3 +1656,7 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 
 ### 2026-12-17T21:02:13.094+09:00／DOT-H07-POVERTY-TABLE-PROSE-01（P2、READY_FOR_VALIDATION）
 - [原典との独立照合](../data/audits/DOT-AUD-20261217-280_H07_POVERTY_STUDYTIME_SOURCE_REPLAY.json)。文科省報告書の本文と表5.5の群名、表5.6の学年見出しが不一致。表値の転記84件と中学校段階のみの記録は適合し、CSV訂正不要。引用時に本文の誤対応を継承せず、学年不整合を明記。原因・著者訂正は未確認、採否・分析未許可に変更なし。
+
+### 2026-12-17T22:31:14.297+09:00／DOT-H02-HBCR-SOURCE-SCOPE-01（P2、READY_FOR_VALIDATION）
+- [独立照合](../data/audits/DOT-AUD-20261217-283_H02_HBCR_MONTHLY_OFFICIAL_REPLAY.json)。旧報道資料URLはクラウドからHTTP 404。国立がん研究センターの[公式報告書173頁](https://ganjoho.jp/public/qa_links/report/hosp_c/pdf/2020_report.pdf#page=173)を代替に用い、定義・図の表示値を確認した。保存済みの月次比24値は一致。
+- 入力系列の「735継続参加施設」だけでは、発見経緯別集計における自施設初回治療開始例の限定が伝わらない。研究側は月次系列の出典・症例区分の注記へ反映し読み戻す。年次系列の旧リンクは今回未代替。原本・データ値・採否・分析許可は変更なし。
