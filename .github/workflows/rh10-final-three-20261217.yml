@@ -1,0 +1,226 @@
+name: RH10 final three full migration
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/rh10-final-three-20261217.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rh10-final-three
+  cancel-in-progress: false
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Convert all three and verify remote data before catalog registration
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python - <<'PY'
+          import csv, gzip, hashlib, json, re, subprocess, pathlib, collections, io, calendar, shutil
+          from decimal import Decimal, InvalidOperation
+          from datetime import date, datetime, timezone, timedelta
+          from itertools import zip_longest
+          
+          ROOT=pathlib.Path('.')
+          DEST=ROOT/'data/analysis_unified/rh10/collection_v1'
+          CAT=ROOT/'management/MASTER_DATA_CATALOG.csv'
+          MAN=DEST/'manifest.json'
+          AUD=ROOT/'management/RH10_FINAL_THREE_STRUCTURAL_AUDIT_20261217.json'
+          ITEMS={'H01-12':'778c9dec892d53d3bceee20d0a748b0e358c5814','A05-2':'4579240c428a81b84b739d1cc42a1e722afeb23b','A04-3':'f2ad8bdbee6cee9512f66fb1d5c7975bde26286a'}
+          COLS="item_id series_id indicator variable_class period_start period_end time_grain calendar_basis region_level region_code age_group sex population_group category_code value unit numerator denominator missing_reason definition_version source_id source_url source_locator quality_status analysis_permission notes recorded_jst".split()
+          JP="項目ID 指標名 変数分類 観測期間 時間粒度 地域粒度 地域コード 属性 実測値 単位 分母 出典 原本内位置 品質判定 研究上の注意点 記録日時".split()
+          def now(): return datetime.now(timezone(timedelta(hours=9))).isoformat()
+          def h(x): return hashlib.sha256(x.encode('utf-8')).hexdigest()
+          def digest(p):
+              with p.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
+          def git(*args): return subprocess.check_output(['git',*args],text=True).strip()
+          def finite(v):
+              try: return bool(v) and Decimal(v).is_finite()
+              except (InvalidOperation,ValueError): return False
+          def temporal(p,g):
+              gr={'日次':'day','月次':'month','年次':'year','年度':'year','指定期間':'interval','週次':'week','四半期':'quarter','累積時点':'snapshot','時点累積':'snapshot','観測時点':'snapshot','時点':'snapshot'}.get(g,'other')
+              basis='fiscal' if g=='年度' else 'calendar'
+              try:
+                  if re.fullmatch(r'\d{4}-\d{2}-\d{2}/\d{4}-\d{2}-\d{2}',p):
+                      a,b=map(date.fromisoformat,p.split('/'))
+                  elif re.fullmatch(r'\d{4}-\d{2}-\d{2}',p):
+                      a=b=date.fromisoformat(p)
+                      # An annual point-in-time population is a snapshot, not annual exposure.
+                      if gr=='year': gr='snapshot'
+                  elif re.fullmatch(r'\d{4}/\d{1,2}/\d{1,2}',p):
+                      a=b=date(*map(int,p.split('/')))
+                      if gr=='year': gr='snapshot'
+                  elif re.fullmatch(r'\d{4}',p) and gr=='year':
+                      y=int(p); a=date(y,4,1) if basis=='fiscal' else date(y,1,1); b=date(y+1,3,31) if basis=='fiscal' else date(y,12,31)
+                  elif re.fullmatch(r'\d{4}-\d{2}',p) and gr=='month':
+                      y,m=map(int,p.split('-')); a=date(y,m,1); b=date(y,m,calendar.monthrange(y,m)[1])
+                  else: raise ValueError()
+                  if a>b or gr=='other' or gr in ('day','snapshot') and a!=b: raise ValueError()
+                  if gr=='year' and ((a,b)!=(date(a.year,4,1),date(a.year+1,3,31)) if basis=='fiscal' else (a,b)!=(date(a.year,1,1),date(a.year,12,31))): raise ValueError()
+                  return str(a),str(b),gr,basis
+              except ValueError: return '','','other','other'
+          def maprow(x,item,source_hash,i,stamp):
+              assert set(x)==set(JP) and all(v is not None for v in x.values()) and x['項目ID']==item,(item,i,'source width or id')
+              p,g,reg,code,attr=x['観測期間'],x['時間粒度'],x['地域粒度'],x['地域コード'],x['属性']
+              a,b,grain,basis=temporal(p,g)
+              if reg=='全国' and code in ('','JPN','00000','NAT_TOTAL'): reg,code='national','00000'
+              elif reg=='都道府県' and re.fullmatch(r'(0[1-9]|[1-3][0-9]|4[0-7])000',code): reg='prefecture'
+              elif reg=='医療機関':
+                  reg='facility'
+                  m=re.search(r'(?:^|;)施設コード=([^;]+)',attr)
+                  if not code and m: code=m.group(1)
+              else: reg={'原表地域コード':'source_geography'}.get(reg,'other')
+              age=sex=pop='unknown'
+              if item=='H01-12':
+                  parts=attr.split(';')
+                  if len(parts)==3:
+                      age,sex0,cause=parts
+                      sex={'MALE':'male','FEMALE':'female','TOTAL':'total'}.get(sex0,sex0)
+              elif item=='A05-2':
+                  parts=attr.split(';')
+                  if len(parts)==3 and parts[0] in ('male','female','total'):
+                      sex,age,pop=parts
+                  else:
+                      for part in parts:
+                          if part.startswith('性別コード'): sex=part
+                          elif part.startswith('年齢コード'): age=part
+                          elif part in ('日本人人口','総人口'): pop=part
+              value=x['実測値']
+              missing='' if finite(value) else ('unspecified_source_blank' if not value else 'source_nonnumeric_token_unverified')
+              val=value if not missing else ''
+              denom=x['分母'] if finite(x['分母']) else ''
+              version='UNVERIFIED:'+h(json.dumps([x['出典'],g,x['地域粒度'],x['指標名'],attr],ensure_ascii=False))
+              sid=h(json.dumps([item,x['指標名'],attr,x['単位'],version,grain],ensure_ascii=False))
+              return dict(zip(COLS,[item,sid,x['指標名'],x['変数分類'],a,b,grain,basis,reg,code,age,sex,pop,attr,val,x['単位'],'',denom,missing,version,source_hash,x['出典'],x['原本内位置']+'; input CSV record '+str(i),x['品質判定'],'NOT_AUTHORIZED',json.dumps(x,ensure_ascii=False,sort_keys=True),stamp]))
+          def read(p):
+              op=gzip.open if str(p).endswith('.gz') else open
+              return op(p,'rt',encoding='utf-8-sig',newline='')
+          def source(item): return ROOT/'data/analysis_items'/(item+'.csv')
+          def verify(item,p,sha,stamp):
+              counts=collections.Counter(); seen=set()
+              with read(source(item)) as f, read(p) as o:
+                  rr=csv.DictReader(f,strict=True); ww=csv.DictReader(o,strict=True)
+                  assert ww.fieldnames==COLS and rr.fieldnames==JP
+                  for i,(x,y) in enumerate(zip_longest(rr,ww),1):
+                      assert x is not None and y is not None,(item,i,'length')
+                      assert set(y)==set(COLS) and all(v is not None for v in y.values())
+                      assert json.loads(y['notes'])==x and y==maprow(x,item,sha,i,stamp),(item,i,'roundtrip')
+                      assert y['category_code']==x['属性'] and y['source_url']==x['出典'] and y['quality_status']==x['品質判定']
+                      assert y['analysis_permission']=='NOT_AUTHORIZED' and y['source_id']==sha
+                      assert y['value']==x['実測値'] or (not y['value'] and y['missing_reason'] and not finite(x['実測値']))
+                      assert y['denominator']==x['分母'] or not finite(x['分母'])
+                      key=tuple(y[k] for k in ('series_id','period_start','period_end','region_code','age_group','sex','population_group','category_code'))
+                      counts['duplicate_coordinates']+=key in seen; seen.add(key)
+                      counts['rows']+=1
+                      counts['missing']+=bool(y['missing_reason'])
+                      counts['nonnumeric_source']+=y['missing_reason']=='source_nonnumeric_token_unverified'
+                      counts['unmapped_denominator']+=bool(x['分母']) and not bool(y['denominator'])
+                      counts['unresolved_period']+=not bool(y['period_start'])
+                      counts['unresolved_geography']+=y['region_level']=='other' or not y['region_code']
+                      counts['numerical_values']+=bool(y['value'])
+              return dict(counts)
+          def csvdigest(p):
+              with gzip.open(p,'rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
+          def commit_push(paths,msg):
+              subprocess.run(['git','add','--',*map(str,paths)],check=True)
+              subprocess.run(['git','commit','-m',msg],check=True)
+              # Fail safely on concurrent change, never overwrite another writer.
+              subprocess.run(['git','push','origin','HEAD:research/acquisition-qa-r142'],check=True)
+              return git('rev-parse','HEAD')
+          def main():
+              stamp=now(); results=[]; paths=[]
+              for item,blob in ITEMS.items():
+                  src=source(item)
+                  assert git('hash-object',str(src))==blob,(item,'source blob changed')
+                  sha=digest(src); p=DEST/(item+'.csv.gz')
+                  assert not p.exists() and not p.with_suffix('').exists(),(item,'refuse overwrite')
+                  with read(src) as f,p.open('xb') as raw:
+                      rr=csv.DictReader(f,strict=True); assert rr.fieldnames==JP
+                      with gzip.GzipFile(filename='',fileobj=raw,mode='wb',mtime=0) as z:
+                          with io.TextIOWrapper(z,encoding='utf-8',newline='') as o:
+                              w=csv.DictWriter(o,fieldnames=COLS); w.writeheader()
+                              for i,x in enumerate(rr,1): w.writerow(maprow(x,item,sha,i,stamp))
+                  counts=verify(item,p,sha,stamp)
+                  assert p.stat().st_size<100*1024*1024 and counts['rows']>0
+                  if item=='H01-12': assert counts['rows']==8580
+                  r=dict(id=item,path=str(p),rows=counts['rows'],origin='final_three_schema16',csv_sha256=csvdigest(p),stored_sha256=digest(p),bytes=p.stat().st_size,source_sha256=sha,source_blob=blob,counts=counts)
+                  results.append(r); paths.append(p)
+                  print(json.dumps(r,ensure_ascii=False),flush=True)
+              data_commit=commit_push(paths,'Persist three complete provisional RH10 gzip CSVs')
+              subprocess.run(['git','fetch','origin','research/acquisition-qa-r142'],check=True)
+              remote=git('rev-parse','FETCH_HEAD')
+              for r in results:
+                  p=pathlib.Path(r['path'])
+                  # Verify full remotely fetched Git blob, then parse its decompressed CSV against original.
+                  rb=pathlib.Path('/tmp')/p.name
+                  with rb.open('wb') as f: subprocess.run(['git','show',remote+':'+str(p)],stdout=f,check=True)
+                  assert digest(rb)==r['stored_sha256'] and csvdigest(rb)==r['csv_sha256']
+                  assert verify(r['id'],rb,r['source_sha256'],stamp)==r['counts']
+                  r['independent_integrity']=dict(status='PASS',blob=git('rev-parse',remote+':'+str(p)),scope='remote readback, row-by-row source reconciliation, not analysis authorization')
+              # Update existing manifest only for these 3. Catalog is the authoritative 109-item index.
+              m=json.loads(MAN.read_text())
+              assert not ({r['id'] for r in results}&{r['id'] for r in m['items']})
+              m['items'].extend(results); m['items'].sort(key=lambda r:r['id'])
+              m['rows']=sum(r['rows'] for r in m['items'])
+              m['recorded_jst']=now()
+              m['unresolved']=[x for x in m.get('unresolved',[]) if x not in ITEMS]
+              MAN.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+              with CAT.open(encoding='utf-8-sig',newline='') as f:
+                  reader=csv.DictReader(f); fields=reader.fieldnames; rows=list(reader)
+              lookup={r['id']:r for r in results}; changed=set()
+              stamp2=now()
+              for row in rows:
+                  item=row['項目ID']
+                  if item not in lookup: continue
+                  r=lookup[item]; assert row['個別CSV Blob SHA']==r['source_blob'] and not row['統一CSV URL']
+                  old_date=row['取得日']
+                  row['統一CSV URL']='https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/'+r['path']
+                  row['統一CSV SHA256']=r['csv_sha256']; row['収録行数']=str(r['rows'])
+                  row['取得日']='2026-12-15（管理上の基準日）'
+                  row['最終更新日時JST']=stamp2
+                  row['備考']+='；従来の取得日記録：'+old_date+'；管理基準日と実取得日時を区別。27列全件gzip変換・原行JSON保持・遠隔読み戻し全件一致。重複座標及び未解決属性は原値保持、分析未許可。'
+                  assert row['分析許可']=='NOT_AUTHORIZED'
+                  changed.add(item)
+              assert changed==set(ITEMS)
+              official=[r for r in rows if r['項目ID']!='DERIVED-BED-OCCUPANCY']
+              assert len(official)==109 and all(r['統一CSV URL'] for r in official)
+              with CAT.open('w',encoding='utf-8',newline='') as f:
+                  w=csv.DictWriter(f,fieldnames=fields,quoting=csv.QUOTE_ALL); w.writeheader(); w.writerows(rows)
+              # Common reader handles both CSV and gzip through the master catalog.
+              loader=ROOT/'scripts/read_rh10_catalog_csv.py'
+              assert not loader.exists()
+              loader.write_text("""import csv, gzip
+          from pathlib import Path
+          from urllib.parse import unquote
+          ROOT=Path(__file__).resolve().parents[1]
+          PREFIX='https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/'
+          def iter_rows(item_id):
+              with (ROOT/'management/MASTER_DATA_CATALOG.csv').open(encoding='utf-8-sig',newline='') as f:
+                  matches=[r for r in csv.DictReader(f) if r['項目ID']==item_id]
+              if len(matches)!=1: raise ValueError('Unknown or duplicate item')
+              url=matches[0]['統一CSV URL']
+              if not url.startswith(PREFIX): raise ValueError('Unregistered local collection URL')
+              path=(ROOT/unquote(url[len(PREFIX):])).resolve()
+              if not path.is_relative_to(ROOT.resolve()): raise ValueError('Unsafe catalog path')
+              op=gzip.open if path.suffix=='.gz' else open
+              with op(path,'rt',encoding='utf-8-sig',newline='') as f:
+                  reader=csv.DictReader(f,strict=True)
+                  if len(reader.fieldnames or [])!=27: raise ValueError('Not canonical CSV')
+                  yield from reader
+          """,encoding='utf-8')
+              import runpy
+              reader=runpy.run_path(str(loader))['iter_rows']
+              for r in results: assert sum(1 for _ in reader(r['id']))==r['rows']
+              report=dict(recorded_jst=stamp2,source_commit=git('rev-parse','HEAD~1'),data_commit=data_commit,remote_verified_commit=remote,source_value_scope='saved original CSV, not external primary source revalidation',analysis_permission_changed=False,official_catalog_items=109,official_registered=109,manifest_items=len(m['items']),results=results)
+              AUD.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+              last=commit_push([CAT,MAN,AUD,loader],'Register three remotely verified RH10 CSVs and common reader')
+              subprocess.run(['git','fetch','origin','research/acquisition-qa-r142'],check=True)
+              assert git('diff','--name-only',last,'FETCH_HEAD','--',str(CAT),str(MAN),str(AUD),str(loader),*map(str,paths))==''
+              print(json.dumps(report,ensure_ascii=False),flush=True)
+              print('FINAL_COMMIT='+last,flush=True)
+          if __name__=='__main__': main()
+          PY
