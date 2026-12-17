@@ -3058,3 +3058,10 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 
 ### 2026-12-15T16:24:15+09:00／A05-13脚注定義QA
 - [171版脚注定義監査](../data/audits/A05_13_FOOTNOTE_DEFINITION_171_QA_20261215.json)：定義文10群を座標付き保存、東京都L20の5件は注8により500床と確認。ただし国基準重症者との使用率算出禁止。2024-02-02掲載リンクPDF本文は2/7観測・2/9公表を公式サイトで再確認。Excel本文日は未確認のため結合保留。S限定PASS維持、C=PARTIAL_ACQUISITION、I=NOT_ASSESSED、A=NOT_AUTHORIZED。原本再取得・分析なし。
+
+
+### 2026-12-17T12:07:21.217+09:00／新最上位計画：109変数・優先78組の再分類、経済・社会構造の不足確認
+- 根拠コミット `6dfae0a0018fc1b2924dcdb456409f0a99acc6c3`：[再分類・結合記録](../data/analysis_items/ethics_redesign_20261217/README.md)、[109変数](../data/analysis_items/ethics_redesign_20261217/variable_crosswalk_109.csv)、[優先78組](../data/analysis_items/ethics_redesign_20261217/pair_crosswalk_78.csv)、[追加候補](../data/analysis_items/ethics_redesign_20261217/gap_screen.json)、[5W1H](../data/analysis_items/ethics_redesign_20261217/h08_5w1h.csv)。7ファイルとも保存後読み戻し本文完全一致。
+- 新計画H01–H10の主対応を109/109、Type I 26組・Type II 52組の78/78を分類。時点付き旧9手法702セルを保持（新判定ではない）。旧R8の結合ファイルあり38、記述のみ6、その他34。H08は2組のみ、直接的同調圧力尺度不足。B02-9の統一CSV2値は1複合回答、原典表127–128の職種・職位別集計は既存Dot監査を参照。R02の死亡率分母・報告範囲HOLD等を引継ぎ。
+- 追加案17ペア+1三変数経路、測定不足11束。正式採用0。全国月次の[売上×失業72月](../data/analysis_items/ethics_redesign_20261217/restaurant_unemployment_monthly_72.csv)と[厳格度×売上×失業36月](../data/analysis_items/ethics_redesign_20261217/policy_restaurant_unemployment_monthly_36.csv)のキー結合。重複なし、失業率一致36/36、補間なし。名目売上、失業は全国・原数値、政策強度は営業時間短縮を直接測らない。36月は72月の部分集合。統計推定・仮説検定なし、正式I/A・採否・HOLD・109項目正本は変更なし。
+- 次工程：原資料・台帳からG05–09（社会構造・差別）およびG01–04（経済・財政・教育支援）の直接尺度を探索、追加候補のG1目的、G2反証可能性、G3正式9手法の条件を個別判定。R01–06・R18の定義・分母・系列・標本・個別許可を確認。既存78は維持し、追加案は正式許可まで実分析不可。
