@@ -14,17 +14,193 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: research/acquisition-qa-r142
-      - name: Inspect actual join inputs
+      - name: Actual structural joins and verified saves
         run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python - <<'PY'
-          import csv,gzip,collections,json
-          p='data/analysis_unified/rh10/collection_v1/A01-1.csv.gz'
-          with gzip.open(p,'rt',encoding='utf-8-sig',newline='') as f:r=list(csv.DictReader(f))
-          print('ROWS',len(r))
-          print('FIRST',json.dumps(r[:2],ensure_ascii=False))
-          for k in ['region_level','region_code','time_grain','calendar_basis','indicator','category_code','population_group']:
-              c=collections.Counter(x[k] for x in r)
-              print(k,len(c),c.most_common(8))
-          for level in sorted(set(x['region_level'] for x in r)):
-              print('SAMPLE LEVEL',level,json.dumps(next(x for x in r if x['region_level']==level and x['period_start']>='2021-12-01'),ensure_ascii=False))
+          import csv,io,json,gzip,hashlib,subprocess,pathlib,datetime,collections
+          from decimal import Decimal
+          def git(*a):return subprocess.check_output(['git',*a])
+          source=git('rev-parse','HEAD').decode().strip()
+          def now():return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat()
+          stamp=now()
+          def read(p):return git('show',source+':'+p)
+          def rows(p):return list(csv.DictReader(io.StringIO((gzip.decompress(read(p)) if p.endswith('.gz') else read(p)).decode('utf-8-sig'),newline='')))
+          def js(p):return json.loads(read(p))
+          def index(rs,key):
+              d={}
+              for r in rs:
+                  k=key(r)
+                  assert k not in d,k
+                  d[k]=r
+              return d
+          def num(v):
+              try:return Decimal(str(v)).is_finite()
+              except:return False
+          def blob(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          def write(p,rs):
+              assert rs
+              with open(p,'w',encoding='utf-8',newline='') as f:
+                  w=csv.DictWriter(f,fieldnames=list(rs[0]),lineterminator='\n');w.writeheader();w.writerows(rs)
+              b=pathlib.Path(p).read_bytes()
+              rr=list(csv.DictReader(io.StringIO(b.decode(),newline='')))
+              assert len(rr)==len(rs) and all(all(str(v)==z[k] for k,v in x.items()) for x,z in zip(rs,rr))
+              return dict(path=p,rows=len(rs),columns=len(rs[0]),bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),blob_sha=blob(b))
+          def save(ps,msg):
+              git('add',*ps);git('commit','-m',msg);git('push','origin','HEAD:research/acquisition-qa-r142');git('fetch','origin','research/acquisition-qa-r142')
+              for p in ps:assert git('show','FETCH_HEAD:'+p)==pathlib.Path(p).read_bytes(),p
+              print('READBACK PASS',msg,flush=True)
+          def dump(p,x):pathlib.Path(p).write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          root='data/analysis_unified/rh10/collection_v1/'
+          ready='data/analysis_ready/'
+          rp='management/ETHICS_CANDIDATE_STRUCTURAL_JOIN_BATCH02_20261217.json'
+          bedp='data/analysis_unified/rh10/derived/DERIVED-BED-OCCUPANCY.csv'
+          ap=root+'A01-1.csv.gz'
+          fraw='data/processed/fdma/emergency_transport/weekly_long.csv'
+          fqa='data/audits/CHATGPT_A01_1_FDMA_52HQ_WEEKLY_SOURCE_STORAGE_GATE_20261214.json'
+          bed=rows(bedp);assert len(bed)==1974
+          bi=index(bed,lambda r:(r['period_start'],r['region_code']))
+          dates=sorted({r['period_start'] for r in bed});assert len(dates)==42
+          names='北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split()
+          codes={n:f'{i:02d}000' for i,n in enumerate(names,1)};assert set(codes.values())=={r['region_code'] for r in bed}
+          ar=rows(ap);assert len(ar)==44308
+          fd=collections.defaultdict(list);published={};roster=collections.defaultdict(set);bad=[];metrics=collections.Counter()
+          for r in ar:
+              if r['time_grain']!='week' or not r['category_code'].endswith(';current_overall'):continue
+              pref,hq,label,role=r['category_code'].split(';')
+              if r['region_level']=='fire_department' and pref in codes:roster[pref].add(hq)
+              s,e=r['period_start'],r['period_end']
+              try:sd,ed=datetime.date.fromisoformat(s),datetime.date.fromisoformat(e)
+              except ValueError:bad.append(r['source_locator']);continue
+              n=json.loads(r['notes'])
+              note=n['研究上の注意点']
+              if (ed-sd).days!=6 or sd.weekday()!=0 or ed.weekday()!=6 or ';matched;' not in note:
+                  bad.append(r['source_locator']);continue
+              if r['region_level']=='fire_department':
+                  assert pref in codes and r['unit']=='件' and r['analysis_permission']=='NOT_AUTHORIZED'
+                  fd[(s,e,pref)].append((hq,r))
+              elif hq=='52本部合計':
+                  assert (s,e) not in published
+                  published[(s,e)]=r
+          assert len(roster)==47 and sum(map(len,roster.values()))==52
+          # Cross-check selected HQ observations against the already archived extracted source, not a new download.
+          raw=rows(fraw)
+          rawidx=index([r for r in raw if r['series_role']=='current_overall' and r['aggregation_level']=='fire_department' and r['date_header_status']=='matched' and r['period_start_date'] and r['period_end_date']],lambda r:(r['period_start_date'],r['period_end_date'],r['prefecture'],r['fire_department']))
+          out=[];detail=[];checks=0;coverage={};source_mismatch=[]
+          for d in dates:
+              dd=datetime.date.fromisoformat(d)
+              # Choose an explicitly stored Mon-Sun interval, never use ISO week number from another series.
+              s=(dd-datetime.timedelta(days=dd.weekday())).isoformat();e=(dd+datetime.timedelta(days=6-dd.weekday())).isoformat()
+              weekexists=any((s,e,p) in fd for p in names)
+              for pref in names:
+                  code=codes[pref];b=bi[(d,code)];g=fd.get((s,e,pref),[])
+                  assert len({hq for hq,r in g})==len(g)
+                  obs=[(hq,r) for hq,r in g if num(r['value'])]
+                  for hq,r in g:
+                      rr=rawidx.get((s,e,pref,hq))
+                      if rr is None or (num(r['value']) and (not num(rr['value']) or Decimal(r['value'])!=Decimal(rr['value']))) or (not num(r['value']) and num(rr['value'])):
+                          source_mismatch.append([s,pref,hq,r['value'],None if rr is None else rr['value']])
+                      else:checks+=1
+                      detail.append(dict(snapshot_date=d,week_start=s,week_end=e,prefecture=pref,prefecture_code=code,fire_department=hq,weekly_transport_difficulty_count=r['value'] if num(r['value']) else '',fdma_missing_reason=r['missing_reason'] or ('source_non_numeric' if not num(r['value']) else ''),fdma_source_locator=r['source_locator'],fdma_definition=r['definition_version'],quality='HOLD',analysis_permission='NOT_AUTHORIZED',recorded_jst=stamp))
+                  full=set(hq for hq,r in obs)==roster[pref]
+                  val=str(sum(Decimal(r['value']) for hq,r in obs)) if full else ''
+                  out.append(dict(snapshot_date=d,week_start=s,week_end=e,prefecture=pref,prefecture_code=code,fdma_week_observed=str(weekexists),fdma_selected_hq_expected=len(roster[pref]),fdma_selected_hq_rows=len(g),fdma_selected_hq_numeric=len(obs),fdma_selected_hq_weekly_count=val,fdma_missing_reason='' if full else ('no_matching_published_week' if not weekexists else 'selected_hq_missing_or_non_numeric'),fdma_hq_names=';'.join(sorted(roster[pref])),fdma_source_locators=';'.join(r['source_locator'] for hq,r in g),gmis_reported_inpatients=b['numerator'],gmis_reported_ready_beds=b['denominator'],gmis_reported_ratio_pct=b['value'],gmis_missing_reason=b['missing_reason'],gmis_definition=b['definition_version'],gmis_source_url=b['source_url'],gmis_source_locator=b['source_locator'],scope='selected FDMA headquarters within prefecture; G-MIS reporting facilities snapshot; different populations; no daily interpolation',quality='HOLD',analysis_permission='NOT_AUTHORIZED',recorded_jst=stamp))
+              gp=out[-47:];q=published.get((s,e),{})
+              total_complete=all(num(x['fdma_selected_hq_weekly_count']) for x in gp)
+              total=str(sum(Decimal(x['fdma_selected_hq_weekly_count']) for x in gp)) if total_complete else ''
+              pt=q.get('value','')
+              match=bool(total_complete and num(pt) and Decimal(total)==Decimal(pt))
+              if total_complete and num(pt):assert match,(d,total,pt)
+              coverage[d]={'week_start':s,'week_end':e,'numeric_hq':sum(x['fdma_selected_hq_numeric'] for x in gp),'selected_hq_total':total,'published_52hq_total':pt,'body_total_matches_published':match,'complete_prefectures':sum(num(x['fdma_selected_hq_weekly_count']) for x in gp),'joint_numeric_prefectures':sum(num(x['fdma_selected_hq_weekly_count']) and num(x['gmis_reported_ratio_pct']) for x in gp)}
+          assert not source_mismatch,source_mismatch[:10]
+          assert len(out)==1974 and len({(r['snapshot_date'],r['prefecture_code']) for r in out})==1974
+          common=[r for r in out if num(r['fdma_selected_hq_weekly_count']) and num(r['gmis_reported_ratio_pct'])]
+          p1=ready+'H02_GMIS_FDMA_PREFECTURE_SNAPSHOT_WEEK_JOIN_20261217.csv'
+          p2=ready+'H02_GMIS_FDMA_PREFECTURE_COMMON_NUMERIC_20261217.csv'
+          p3=ready+'H02_FDMA_SELECTED_HQ_SNAPSHOT_WEEK_SOURCE_20261217.csv'
+          lim2='Matched prefecture context only: FDMA selected 52 fire headquarters weekly counts, not entire prefecture, G-MIS single-day reported facility census. Bed count is denominator of reported ratio, not independent supply series. No causal/time-lag claim or rate from FDMA; nonnumeric and missing retained; complete-roster sum only.'
+          r={'recorded_jst':stamp,'source_commit':source,'H02':{'outputs':[write(p1,out),write(p2,common),write(p3,detail)],'summary':{'snapshot_dates':42,'prefecture_snapshot_rows':1974,'common_numeric_rows':len(common),'dates_with_joint_numeric':len({x['snapshot_date'] for x in common}),'fdma_missing_prefecture_rows':sum(not num(x['fdma_selected_hq_weekly_count']) for x in out),'gmis_missing_ratio_rows':sum(not num(x['gmis_reported_ratio_pct']) for x in out),'selected_hq_detail_rows':len(detail),'source_value_matches':checks,'source_mismatches':len(source_mismatch),'complete_52hq_dates':sum(v['body_total_matches_published'] for v in coverage.values()),'excluded_invalid_week_rows_all_input':len(bad),'date_coverage':coverage},'sources':{p:blob(read(p)) for p in [ap,bedp,fraw,fqa]},'scope':lim2},'analysis_permission':'NOT_GRANTED'}
+          dump(rp,r);save([p1,p2,p3,rp],'H02 actual FDMA week and G-MIS snapshot joint keys')
+          # Reuse previous exact annual joins; GDP from existing original-source verified calendar-year audit, not fiscal GDP.
+          ep=ready+'H05_EMPLOYMENT_HOUSEHOLD_INCOME_ANNUAL_STRUCTURAL_JOIN_20261217.csv'
+          pp=ready+'H05_INCOME_POVERTY_INCOME_YEAR_STRUCTURAL_JOIN_20261217.csv'
+          wp='data/curated/c02/c02_real_wage_index_2017_2024_6b3c6cf3dc54_run21.csv'
+          wq='data/audits/C02_REAL_WAGE_INDEX_DUAL_PIPELINE_RECONCILIATION_RUN21_20261207.json'
+          gp='data/audits/CHATGPT_X01_19_JAPAN_CY_REAL_GDP_8_ORIGINAL_QA_20261214.json'
+          wage=index([x for x in rows(wp) if x['frequency']=='year'],lambda x:x['year'])
+          assert len(wage)==8 and js(wq)['validation']['all_index_values_equal'] and blob(read(wp))==js(wq)['independent_extraction_A']['blob_sha']
+          g=js(gp)['official_source'];gdp=index(g['rows'],lambda x:str(x['year']))
+          assert len(gdp)==8 and js(gp)['checks']['matched_original_cells']==16
+          pov=index(rows(pp),lambda x:x['income_year'])
+          hh=index(rows(ep),lambda x:x['period_start'][:4])
+          soc=[]
+          for y,x in sorted(hh.items()):
+              a=wage[y];b=gdp[y];p=pov.get(y,{})
+              if p:assert Decimal(p['household_mean_nominal_income_10k_yen'])==Decimal(x['household_mean_income_10k_yen'])
+              assert x['period_start']==y+'-01-01' and x['period_end']==y+'-12-31' and x['region_code']=='00000'
+              soc.append(dict(income_calendar_year=y,region_code='00000',real_gdp_growth_pct=b['valueLiteral'],real_gdp_source_coordinate=b['sourceCoordinate'],real_gdp_source_url=g['url'],real_gdp_vintage=g['release_date'],unemployment_rate_pct=x['unemployment_rate_pct'],nonregular_employees_10k=x['nonregular_employees_10k'],real_wage_cash_earnings_2020_100=a['value'],real_wage_source_row=a['raw_source_row'],real_wage_source_sha256=a['source_sha256'],household_mean_nominal_income_10k_yen=x['household_mean_income_10k_yen'],income_missing_reason=x['income_missing_reason'],equivalent_mean_disposable_income_10k_yen=p.get('equivalent_mean_disposable_income_10k_yen',''),relative_poverty_new_pct=p.get('relative_poverty_new_standard_percent',''),relative_poverty_old_pct=p.get('relative_poverty_old_standard_percent',''),poverty_missing_reason='' if p else 'no_confirmed_new_standard_income_year_in_prior_join',poverty_old_missing_reason=p.get('poverty_old_missing_reason','') if p else 'no_confirmed_income_year',income_source_locator=x['income_source_locator'],unemployment_source_locator=x['unemployment_source_locator'],nonregular_source_locator=x['nonregular_source_locator'],poverty_new_locator=p.get('poverty_new_locator',''),poverty_old_locator=p.get('poverty_old_locator',''),scope='national calendar/income year; national aggregate proxies; GDP growth not level; real wage index not nominal household income',quality='HOLD',analysis_permission='NOT_AUTHORIZED',recorded_jst=stamp))
+          cols=['real_gdp_growth_pct','unemployment_rate_pct','nonregular_employees_10k','real_wage_cash_earnings_2020_100','household_mean_nominal_income_10k_yen','relative_poverty_new_pct']
+          cs=[x for x in soc if all(num(x[k]) for k in cols)]
+          p4=ready+'H05_GDP_EMPLOYMENT_WAGE_INCOME_POVERTY_YEAR_JOIN_20261217.csv'
+          p5=ready+'H05_GDP_EMPLOYMENT_WAGE_INCOME_POVERTY_COMMON_20261217.csv'
+          lim5='National aggregates, two poverty-complete income years only. GDP real growth calendar-year official source QA and real wage published annual index (2020=100, TL/T/0) not household incomes or household-linked workers; incompatible fiscal series excluded; original 2019 missing retained; no nominal-price adjustment or statistical analysis.'
+          r['H05']={'outputs':[write(p4,soc),write(p5,cs)],'summary':{'year_rows':len(soc),'all_six_numeric':len(cs),'common_years':[x['income_calendar_year'] for x in cs],'wage_income_numeric':sum(num(x['real_wage_cash_earnings_2020_100']) and num(x['household_mean_nominal_income_10k_yen']) for x in soc),'gdp_employment_numeric':sum(all(num(x[k]) for k in cols[:3]) for x in soc),'poverty_missing_rows':sum(not num(x['relative_poverty_new_pct']) for x in soc)},'sources':{p:blob(read(p)) for p in [ep,pp,wp,wq,gp]},'scope':lim5}
+          dump(rp,r);save([p4,p5,rp],'H05 exact GDP employment wage income poverty calendar year join')
+          # Additional L1: annual observed policy index (complete calendar years only), annual published real consumption changes and GDP growth.
+          policy=root+'P01-2.csv';cons='data/analysis_items/ethics_redesign_stage3_20261217/real_consumption_yearly_33.csv'
+          pol=collections.defaultdict(list)
+          for x in rows(policy):
+              assert x['region_code']=='00000' and x['period_start']==x['period_end']
+              pol[x['period_start'][:4]].append(x)
+          ci=index([x for x in rows(cons) if x['household_type']=='all'],lambda x:x['year'])
+          econ=[]
+          for y,pr in sorted(pol.items()):
+              yr=int(y);start=datetime.date(yr,1,1);end=datetime.date(yr+1,1,1)
+              expected={(start+datetime.timedelta(days=i)).isoformat() for i in range((end-start).days)}
+              if len(pr)!=len(expected) or {x['period_start'] for x in pr}!=expected or not all(num(x['value']) for x in pr):continue
+              if y not in ci or y not in gdp:continue
+              c=ci[y];b=gdp[y]
+              econ.append(dict(calendar_year=y,region_code='00000',policy_stringency_daily_mean=str(sum(Decimal(x['value']) for x in pr)/Decimal(len(pr))),policy_observed_days=len(pr),consumption_published_real_yoy_pct=c['published_real_yoy_pct'],consumption_household_type=c['household_type'],consumption_nominal_monthly_mean_yen=c['monthly_mean_nominal_yen'],consumption_change_adjusted=c['change_adjusted'],consumption_source=c['source_primary'],real_gdp_growth_pct=b['valueLiteral'],real_gdp_source_coordinate=b['sourceCoordinate'],real_gdp_source_url=g['url'],scope='national policy index calendar-year observed day mean; actual restriction compliance not measured; all-household published real spending growth and GDP growth',quality='HOLD',analysis_permission='NOT_AUTHORIZED',recorded_jst=stamp))
+          p6=ready+'H04_POLICY_REAL_CONSUMPTION_GDP_YEAR_JOIN_20261217.csv'
+          lim4='Complete calendar years only; composite policy index not actual behavioral restrictions, annual published real consumption growth not level, GDP growth not level. No causal effect or statistical analysis.'
+          r['H04']={'outputs':[write(p6,econ)],'summary':{'year_rows':len(econ),'common_years':[x['calendar_year'] for x in econ],'consumption_numeric':sum(num(x['consumption_published_real_yoy_pct']) for x in econ),'gdp_numeric':sum(num(x['real_gdp_growth_pct']) for x in econ)},'sources':{p:blob(read(p)) for p in [policy,cons,gp]},'scope':lim4}
+          dump(rp,r);save([p6,rp],'H04 annual observed policy consumption and GDP structural join')
+          # Existing management, only L1 -> proxy L2, no analysis permission change.
+          mp='management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json'
+          cp='management/ETHICS_PROGRESS_CHECKPOINT_20261217.json'
+          hp='docs/ETHICS_RESEARCH_EXECUTION_HANDOFF.md'
+          cat='management/MASTER_DATA_CATALOG.csv'
+          a=json.loads(pathlib.Path(mp).read_text());updates={}
+          if common:updates.update({'H02-P007':(p2,lim2),'H02-P005':(p2,lim2)})
+          if cs:updates.update({'H05-P003':(p5,lim5),'H05-J01':(p5,lim5)})
+          if r['H05']['summary']['wage_income_numeric']:updates['H05-P012']=(p4,lim5)
+          if r['H05']['summary']['gdp_employment_numeric']:updates['H05-P001']=(p4,lim5)
+          if r['H04']['summary']['consumption_numeric']:updates['H04-P001']=(p6,lim4)
+          if r['H04']['summary']['gdp_numeric']:updates['SUP-4']=(p6,lim4)
+          changed=[]
+          for x in a['candidates']:
+              if x['id'] in updates and x['readiness_screen']['level']=='L1':
+                  p,l=updates[x['id']];x['readiness_screen'].update(level='L2',recorded_jst=now(),basis='Structural joint observation of aggregate proxy variables; see '+rp)
+                  x['structural_join_batch02']={'report':rp,'dataset':p,'status':'PROXY_SCOPE_JOINT_OBSERVATION_ONLY','analysis_permission':'NOT_GRANTED','limitations':l,'recorded_jst':stamp};changed.append(x['id'])
+          counts=dict(collections.Counter(x['readiness_screen']['level'] for x in a['candidates']));counts.update({k:counts.get(k,0) for k in ['L0','L1','L2','L3','L4','L5']})
+          assert len(a['candidates'])==125 and sum(counts.values())==125 and counts['L3']==counts['L4']==counts['L5']==0
+          a['readiness_screen'].update(counts=counts,recorded_jst=now(),status='VERIFIED_LOWER_BOUND_NOT_FINAL')
+          dump(mp,a)
+          r['new_L2_candidates']=changed;r['readiness_counts']=counts;r['recorded_jst']=now()
+          r['remaining']=['H02-P006/P011 diagnosis/treatment delay not joined; G-MIS and FDMA comparison population and source definition HOLD','P003/J01 only two poverty-complete years; more comparable observed years needed before analysis','H04-P002/P010 company revenue different scope/period; other L1 remain','HOLD_WEEK_CONVENTION_UNVERIFIED for variants unchanged; no analysis authorization']
+          dump(rp,r)
+          c=json.loads(pathlib.Path(cp).read_text());c['candidate_structural_join_batch02']={'report':rp,'recorded_jst':now(),'new_L2_candidates':changed,'readiness_counts':counts,'H02':{k:v for k,v in r['H02']['summary'].items() if k!='date_coverage'},'H05':r['H05']['summary'],'H04':r['H04']['summary'],'analysis_permission':'NOT_GRANTED','remaining':r['remaining']}
+          dump(cp,c)
+          msg=r['recorded_jst']+' JST：H02 '+json.dumps(c['candidate_structural_join_batch02']['H02'],ensure_ascii=False)+'；H05 '+json.dumps(r['H05']['summary'],ensure_ascii=False)+'；H04 '+json.dumps(r['H04']['summary'],ensure_ascii=False)+'。L2限定追加 '+str(changed)+'、全125候補 '+str(counts)+'。'+rp+'。選定消防本部と県全体の区別、G-MIS報告施設限定、所得年・暦年・実質指数と名目所得区別、欠測未補完。HOLD/NOT_AUTHORIZED維持。本分析なし。残課題 '+str(r['remaining'])
+          with open(hp,'a',encoding='utf-8') as f:f.write('\n## 候補別実数値結合 第2バッチ\n\n'+msg+'\n')
+          with open(cat,encoding='utf-8',newline='') as f:cr=list(csv.reader(f))
+          assert len(cr)==111
+          for row in cr[1:]:
+              if row[0] in ['A01-1','DERIVED-BED-OCCUPANCY','A04-3','C02-2','C02-6','C05-4','C05-8','X01-19','P01-2']:
+                  row[-1]+='；'+r['recorded_jst']+' JST：第2バッチ構造結合証拠 '+rp+'（原データ・採否・分析許可不変）。'
+          with open(cat,'w',encoding='utf-8',newline='') as f:csv.writer(f,quoting=csv.QUOTE_ALL,lineterminator='\n').writerows(cr)
+          save([mp,cp,hp,cat,rp],'Record batch02 evidence, readiness and existing catalog')
+          print('FINAL SUMMARY',json.dumps(c['candidate_structural_join_batch02'],ensure_ascii=False),flush=True)
+          
           PY
