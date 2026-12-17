@@ -1660,3 +1660,6 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 ### 2026-12-17T22:31:14.297+09:00／DOT-H02-HBCR-SOURCE-SCOPE-01（P2、READY_FOR_VALIDATION）
 - [独立照合](../data/audits/DOT-AUD-20261217-283_H02_HBCR_MONTHLY_OFFICIAL_REPLAY.json)。旧報道資料URLはクラウドからHTTP 404。国立がん研究センターの[公式報告書173頁](https://ganjoho.jp/public/qa_links/report/hosp_c/pdf/2020_report.pdf#page=173)を代替に用い、定義・図の表示値を確認した。保存済みの月次比24値は一致。
 - 入力系列の「735継続参加施設」だけでは、発見経緯別集計における自施設初回治療開始例の限定が伝わらない。研究側は月次系列の出典・症例区分の注記へ反映し読み戻す。年次系列の旧リンクは今回未代替。原本・データ値・採否・分析許可は変更なし。
+
+### 2026-12-18T00:30:54.558+09:00／DOT-H02-JACSIS-OUTCOME-LABEL-01（P2、READY_FOR_VALIDATION）
+- [独立照合・修正検証](../data/audits/DOT-AUD-20261218-287_H02_JACSIS_OUTCOME_LABELS.json)。原著の転帰名が日本語ラベルで縮約され、入院または手術の延期と薬を切らした経験が別の意味に読めた。ラベル2セルのみ修正し、数値・分母・観測期間・HOLDの無変更を確認。研究側の受入れと下流表示確認までRESOLVEDにしない。
