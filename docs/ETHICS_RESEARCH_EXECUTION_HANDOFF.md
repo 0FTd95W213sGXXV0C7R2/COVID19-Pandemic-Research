@@ -154,3 +154,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 2026-12-17T21:51:35.163+09:00 H02 JACSIS原著表1 https://pmc.ncbi.nlm.nih.gov/articles/PMC9037356/ 4指標（受診回避1367/17.7%、入院手術延期161/2.1%、薬不足379/4.9%、疾患悪化414/5.3%、分母7747）を data/analysis_unified/rh10/collection_v1/SUP-H02-JACSIS.csv に保存・読戻し一致、Blob 939a42cae2288f3526bca443da51d98974d148e6。B03-9既存同一論文ORと重複なし。周辺集計のみ、H02-P006/P011昇格なし、HOLD/NOT_AUTHORIZED、正式台帳未登録。本分析なし。
 
 2026-12-17T21:53:43.698+09:00 H02 Terada2025 Table2 https://www.jmaj.jp/table.php?cid=table1&id=10.31662%2Fjmaj.2024-0226 96行（32カテゴリ×3性別）、data/analysis_unified/rh10/collection_v1/SUP-H02-TERADA.csv 保存読戻し一致 Blob 60716c39b650c4d5faa611b4dc71bec2c2a160ef。公表割合と分子分母丸め照合差異 []。調査2021-04～2022-03、SOE2020-04～05、解除後厳密期間不明。条件付き分母保持、個票なし、HOLD/NOT_AUTHORIZED、L0=77 L1=25 L2=23、本分析なし。
+
+2026-12-17T21:54:32.622+09:00 H02 Takakubo2021 https://pmc.ncbi.nlm.nih.gov/articles/PMC8250737/ Table2 4行（249/37.8%,45/6.8%,37/5.6%,60/9.1%; n=659）を data/analysis_unified/rh10/collection_v1/SUP-H02-TAKAKUBO.csv に保存読戻し一致 Blob 4ec29e9345655fe34f012e935a52885e9dca3b62。関東標本、2020年5月調査、観測開始終了日不明。縦断追跡原著 https://pmc.ncbi.nlm.nih.gov/articles/PMC11239260/ を特定、未抽出。周辺集計のみ、HOLD/NOT_AUTHORIZED、L0=77 L1=25 L2=23、本分析なし。
