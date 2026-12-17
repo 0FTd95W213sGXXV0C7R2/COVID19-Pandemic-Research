@@ -74,3 +74,7 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 2026-12-17T19:01:31+09:00 JST：H01歴史的変異株の原本・27列229152行・176週系統キー・89/108週系統別既存CSVと週次疫学/VRS/政策の直接結合を保存し、10/10バイト完全一致。89週57939行、108週70308行（22列、651系統、週はISO仮定）。既存週次実数全列保持、標本数・系統数・構成比照合一致。108週の政策欠測19週12369行維持。週定義HOLD_WEEK_CONVENTION_UNVERIFIED、NOT_AUTHORIZED。週次疫学値は既存結合入力を使用し、日次からの再集計は本工程対象外。標本構成比は人口有病割合でなく、週内の疫学値反復は独立観測ではない。人口分母は未使用。出典 https://id-info.jihs.go.jp/relevant-information/covid-19/past-variants/20230511_genome_weekly_lineageJAPAN.csv 。保存・照合コミット 1298d0f8ce7ac81023bf3cd636a5a56004d6cad3。マニフェスト https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/H01_LINEAGE_DIRECT_JOIN_MANIFEST_20261217.json。本分析なし、既存採用・候補数・計画変更なし。残課題：原典週定義・末尾週の完全性、同定義人口分母、候補別充足判定。
 
 - [89週結合](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/H01_LINEAGE_EPI_VRS_89WEEK_DIRECT_JOIN_20261217.csv.gz)／[108週結合](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/H01_LINEAGE_EPI_VRS_108WEEK_DIRECT_JOIN_20261217.csv.gz)／[原本・成果物マニフェスト](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/H01_LINEAGE_DIRECT_JOIN_MANIFEST_20261217.json)
+
+## H02 病床追加整備
+
+2026-12-17T19:09:12.960+09:00：H02病床2022-04-06追加47件、累計376件・8実績日。報告入院10449、即応病床37023。保存コミット5062208949358dbb635d2445c28b2c611733c1d6。原典 https://www.mhlw.go.jp/content/10900000/000936093.csv 。HOLD/NOT_AUTHORIZED。残34実績日、原本永続保存、救急結合未完了。原本との独立再照合は未実施。
