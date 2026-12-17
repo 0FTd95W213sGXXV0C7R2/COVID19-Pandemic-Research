@@ -1615,3 +1615,7 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 
 ### 2026-12-17T15:02:52+09:00／DOT-A04-3-RH10-EXCEL-DATE-01（TESTING継続）
 - [固定14行の修正版](../data/audits/DOT-AUD-20261217-267_A04_3_DATE_REPAIR_LOCAL_ACCEPTANCE.json)を一時領域で再生成して116,164行全数一致を確認。日時4列以外は不変。正規gzipと台帳の本反映・遠隔読戻しは未完了。
+
+
+### 2026-12-17T15:33:35+09:00／DOT-A04-3-RH10-EXCEL-DATE-01（READY_FOR_VALIDATION）
+- 正規gzip・台帳を更新済み。[独立全数読戻し](../data/audits/DOT-AUD-20261217-268_A04_3_CANONICAL_REMOTE_READBACK.json)で日付欠落14→0・他フィールド不変。研究側の取り込み確認待ち。分析HOLD継続。
