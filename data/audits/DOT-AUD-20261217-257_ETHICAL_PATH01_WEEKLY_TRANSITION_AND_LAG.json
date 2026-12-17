@@ -1,0 +1,196 @@
+{
+  "audit_id": "DOT-AUD-20261217-257",
+  "recorded_at_jst": "2026-12-17T10:01:28+09:00",
+  "input_commit": "2cf24c8885f2189e9b9804903b85747e3c2a9783",
+  "scope": "優先倫理経路01の3候補CSVのみ。全国週次。原典・変換監査であり、統計分析、採用及びHOLD変更なし。",
+  "sources": [
+    {
+      "path": "data/raw/mhlw/covid19/newly_confirmed_cases_daily.csv",
+      "blob": "0c5cc6b9c407230a5a2530bb784ddaaeda8e3de6"
+    },
+    {
+      "path": "data/raw/research/r143/E00-7.csv",
+      "blob": "67bc76825dfdbbc59c1f39b7909e2c273fefb259"
+    },
+    {
+      "path": "data/policy/verified/oxcgrt_jpn_daily_indices_v1.csv",
+      "blob": "1c21f648b9d6b01c91890b5d8fce4d52f35dcdf5"
+    },
+    {
+      "path": "data/processed/demography/national_population_2017_2024.csv",
+      "blob": "18318c7ac9174c3353a40b70748758cbb0f23713"
+    }
+  ],
+  "method": "別実装で原典の日付を正規化し、全国列・7日区間・重複なし・値有限を確認。陽性報告日ごとの合計、重症者日次ストックの平均、政策厳格度の平均、全国10月1日人口（万人でなく千人→人）から2つの10万人当たり代理値を再構成。前期分は一つ前の完全週の陽性報告とその週開始年の人口を使用。CSV表示精度を考慮して相対10^-10以内。出力件数は重複を含み、原典座標の独立監査累積には加えない。",
+  "counts": {
+    "N": 1808,
+    "k": 1808,
+    "coverage_pct": 100,
+    "match": 1808,
+    "mismatch": 0,
+    "indeterminate": 0,
+    "distinct_output_week_fields": 1064,
+    "distinct_current_weeks": 136,
+    "lag_variant_weeks_overlapping_pre": 124,
+    "source_window_matches": 260
+  },
+  "results": [
+    {
+      "path": "data/analysis_results/ethical_multivariable_screen_20261217/path_01_pre20220926.csv",
+      "blob": "a19607d0deaec1fba80177b784f85a67b78941a4",
+      "n": 124,
+      "start": "2020-05-11",
+      "end": "2022-09-25",
+      "cells": 744,
+      "diff": [],
+      "proof": [
+        {
+          "d": "2020-05-11",
+          "e": "2020-05-17",
+          "lag": "2020-05-04",
+          "ln": 126146000,
+          "stringency_mean": 43.51714285714286,
+          "cases_sum": 408,
+          "severe_mean": 226.85714285714286,
+          "population_oct1_proxy": 126146000,
+          "severe_per100k_proxy": 0.1798369689543409,
+          "cases_per100k_proxy": 0.32343475021007406
+        },
+        {
+          "d": "2022-09-19",
+          "e": "2022-09-25",
+          "lag": "2022-09-12",
+          "ln": 124947000,
+          "stringency_mean": 37.04,
+          "cases_sum": 366973,
+          "severe_mean": 269.85714285714283,
+          "population_oct1_proxy": 124947000,
+          "severe_per100k_proxy": 0.21597728865610447,
+          "cases_per100k_proxy": 293.702930042338
+        }
+      ]
+    },
+    {
+      "path": "data/analysis_results/ethical_multivariable_screen_20261217/path_01_post20220926.csv",
+      "blob": "d62b7205347c98b6dd820229cdcca592f274ad2c",
+      "n": 12,
+      "start": "2022-10-03",
+      "end": "2022-12-25",
+      "cells": 72,
+      "diff": [],
+      "proof": [
+        {
+          "d": "2022-10-03",
+          "e": "2022-10-09",
+          "lag": "2022-09-26",
+          "ln": 124947000,
+          "stringency_mean": 31.479999999999997,
+          "cases_sum": 208499,
+          "severe_mean": 165.57142857142858,
+          "population_oct1_proxy": 124947000,
+          "severe_per100k_proxy": 0.13251332850843045,
+          "cases_per100k_proxy": 166.86995286001263
+        },
+        {
+          "d": "2022-12-19",
+          "e": "2022-12-25",
+          "lag": "2022-12-12",
+          "ln": 124947000,
+          "stringency_mean": 32.801428571428566,
+          "cases_sum": 1148513,
+          "severe_mean": 538.4285714285714,
+          "population_oct1_proxy": 124947000,
+          "severe_per100k_proxy": 0.43092556958436096,
+          "cases_per100k_proxy": 919.2001408597245
+        }
+      ]
+    },
+    {
+      "path": "data/analysis_results/ethical_multivariable_screen_20261217/path_01_prior_infection_sensitivity.csv",
+      "blob": "2a4055c1bc19ca42370ed9b35a29631d6dcc4749",
+      "n": 124,
+      "start": "2020-05-11",
+      "end": "2022-09-25",
+      "cells": 992,
+      "diff": [],
+      "proof": [
+        {
+          "d": "2020-05-11",
+          "e": "2020-05-17",
+          "lag": "2020-05-04",
+          "ln": 126146000,
+          "stringency_mean": 43.51714285714286,
+          "cases_sum": 408,
+          "severe_mean": 226.85714285714286,
+          "population_oct1_proxy": 126146000,
+          "severe_per100k_proxy": 0.1798369689543409,
+          "cases_per100k_proxy": 0.32343475021007406,
+          "prior_cases_sum": 764,
+          "prior_cases_per100k_proxy": 0.6056474244129818
+        },
+        {
+          "d": "2021-01-04",
+          "e": "2021-01-10",
+          "lag": "2020-12-28",
+          "ln": 126146000,
+          "stringency_mean": 49.34142857142857,
+          "cases_sum": 43834,
+          "severe_mean": 832.8571428571429,
+          "population_oct1_proxy": 125502000,
+          "severe_per100k_proxy": 0.6636206139002907,
+          "cases_per100k_proxy": 34.92693343532374,
+          "prior_cases_sum": 23831,
+          "prior_cases_per100k_proxy": 18.89160179474577
+        },
+        {
+          "d": "2022-01-03",
+          "e": "2022-01-09",
+          "lag": "2021-12-27",
+          "ln": 125502000,
+          "stringency_mean": 47.21999999999999,
+          "cases_sum": 31624,
+          "severe_mean": 147,
+          "population_oct1_proxy": 124947000,
+          "severe_per100k_proxy": 0.11764988355062546,
+          "cases_per100k_proxy": 25.30993141091823,
+          "prior_cases_sum": 2649,
+          "prior_cases_per100k_proxy": 2.1107233350862935
+        },
+        {
+          "d": "2022-09-19",
+          "e": "2022-09-25",
+          "lag": "2022-09-12",
+          "ln": 124947000,
+          "stringency_mean": 37.04,
+          "cases_sum": 366973,
+          "severe_mean": 269.85714285714283,
+          "population_oct1_proxy": 124947000,
+          "severe_per100k_proxy": 0.21597728865610447,
+          "cases_per100k_proxy": 293.702930042338,
+          "prior_cases_sum": 537288,
+          "prior_cases_per100k_proxy": 430.01272539556777
+        }
+      ]
+    }
+  ],
+  "unique_derived_cells": 1064,
+  "excluded_transition_day": 43682,
+  "excluded_transition_week": 278326,
+  "post_distinct_policy": [
+    [
+      "31.48",
+      11
+    ],
+    [
+      "32.8014285714",
+      1
+    ]
+  ],
+  "checks": {
+    "boundary": "2022-09-26→10-02の混在週（全国278326、9/26は43682）は両本体から除外。初の制度変更後完全週は10/03。",
+    "year_boundary": "2021-01-04週、2022-01-03週の前週分は前年の10月1日人口を使う。",
+    "support": "制度変更後12週では厳格度31.48が11週で、別水準は12/19週の1週のみ。数値結合が正しくても政策の比較には使わない。",
+    "limitations": "重症者は新規重症化数でなく報告人数ストック。報告陽性数は感染発生日ではなく、先行週を使っても外生性を主張できない。年次人口は週次実測・年齢調整でない。"
+  },
+  "next": "対象版または定義変更まで経路01を再監査せず、次は別の新規結合を点検。"
+}
