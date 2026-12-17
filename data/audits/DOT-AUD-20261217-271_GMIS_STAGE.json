@@ -1,0 +1,43 @@
+{
+  "id": "DOT-AUD-20261217-271",
+  "recorded_jst": "2026-12-17T17:01:00+09:00",
+  "input_commit": "c7b8d7e87cde862167f0ab066e4cb2cc3ce824b6",
+  "status": "STAGE_VERIFIED",
+  "prior": "data/audits/DOT-AUD-20261217-270_GMIS_RH10_COVERAGE_GAP.json",
+  "result": {
+    "A04-1": {
+      "rows": 116214,
+      "unchanged": 116150,
+      "changed_date": 14,
+      "added": {
+        "報告済み": 45,
+        "explicit_zero": 40,
+        "未報告": 5
+      },
+      "csv_sha256": "1003f4d73f9938189a459d85ee4d54854613ce029c64436a6832c59857e9ac98",
+      "stored_sha256": "4ebb18ed89ad962f38e30bc023a5a09efef22b075faa8715f759e9bda3799f30",
+      "bytes": 12874025
+    },
+    "A04-3": {
+      "rows": 116214,
+      "unchanged": 116164,
+      "changed_date": 0,
+      "added": {
+        "報告済み": 45,
+        "explicit_zero": 21,
+        "未報告": 5
+      },
+      "csv_sha256": "f637a4afebfa61f0f3d1166a17fbccefb39feab6ae3f6a62144d663798a483f1",
+      "stored_sha256": "23a4c91445b37f1e6203a3fd6d0f2c8fb7dc4868f223a44f7f906fdc9984a15d",
+      "bytes": 13568545
+    }
+  },
+  "test_rejections": [
+    "input SHA mismatch",
+    "File exists",
+    "unusable or changed source value"
+  ],
+  "catalog_manifest_dry_run": "PASS",
+  "independent_original_retrievals": 0,
+  "notes": "原典照合済みR330を再使用。旧232,328行すべて読戻し、A04-1の同一沖縄14行の日付4列だけを修正し、2指標に50行ずつ復元。公式施設コード空欄と未報告は維持。個別旧CSV・採否・分析許可は変更しない。正規反映後、遠隔バイトの読戻しを別途実施。"
+}

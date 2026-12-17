@@ -1,0 +1,90 @@
+name: RH10 G-MIS coverage repair
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: [.github/workflows/rh10-gmis-coverage-once.yml]
+permissions:
+  contents: write
+concurrency:
+  group: rh10-final-three
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == '0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research' && github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Regenerate the two verified derived files and sync their catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git cat-file -p HEAD | sed -n 's/^parent //p' | head -n 1)" = "c7b8d7e87cde862167f0ab066e4cb2cc3ce824b6"
+          test "$(git ls-remote --exit-code origin refs/heads/research/acquisition-qa-r142 | cut -f1)" = "$GITHUB_SHA"
+          root=data/analysis_unified/rh10/collection_v1
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          mkdir "$work/in"
+          ln "$root/A04-1.csv.gz" "$root/A04-3.csv.gz" data/metadata/mhlw/gmis_bed_candidate_cells_r330.csv data/audits/DOT_GMIS_MISSING_FACILITY_CODE_ACCEPTANCE_20261212.json "$work/in/"
+          python3 scripts/stage_rh10_gmis_coverage.py "$work/in" "$work/out" 2026-12-17T17:01:00+09:00 > "$work/result.json"
+          python3 - "$work" <<'PY'
+          import csv, io, json, os, subprocess, sys
+          from datetime import datetime, timezone, timedelta
+          from pathlib import Path
+          w=Path(sys.argv[1])
+          expected=json.loads(Path("data/audits/DOT-AUD-20261217-271_GMIS_STAGE.json").read_text())["result"]
+          actual=json.loads((w/"result.json").read_text())
+          for item in ("A04-1","A04-3"):
+              if not all(actual[item][k]==expected[item][k] for k in ("csv_sha256","rows","changed_date","unchanged","added")):
+                  raise ValueError("stage and release results differ")
+          root=Path("data/analysis_unified/rh10/collection_v1")
+          manifest=root/"manifest.json"
+          m=json.loads(manifest.read_text())
+          stamp=datetime.now(timezone(timedelta(hours=9))).isoformat()
+          cat=Path("management/MASTER_DATA_CATALOG.csv")
+          lines=cat.read_bytes().splitlines(keepends=True)
+          header=next(csv.reader([lines[0].decode("utf-8-sig")]))
+          proof="data/audits/DOT-AUD-20261217_GMIS_RH10_PUBLICATION.json"
+          for item, observed in actual.items():
+              entry,=[e for e in m["items"] if e["id"]==item]
+              before=entry["csv_sha256"]
+              assert entry["rows"]==116164
+              g= root/(item+".csv.gz")
+              g.write_bytes((w/"out"/g.name).read_bytes())
+              blob=subprocess.check_output(["git","hash-object",str(g)],text=True).strip()
+              observed["git_blob"]=blob
+              for k in ("rows","csv_sha256","stored_sha256","bytes"): entry[k]=observed[k]
+              if "counts" in entry:
+                  cc=entry["counts"]
+                  cc["rows"]+=50
+                  cc["missing"]+=5
+                  cc["numerical_values"]+=45
+              entry["independent_integrity"]={"status":"PENDING_REMOTE_READBACK","blob":blob,"scope":"stage validated against R330; remote readback separate"}
+              entry["coverage_repair_evidence"]=proof
+              idx,=[i for i,line in enumerate(lines) if line.startswith(('"' + item + '",').encode())]
+              prior=lines[idx]
+              row=next(csv.reader([prior.decode("utf-8")]))
+              assert len(row)==len(header)
+              a=dict(zip(header,row))
+              assert a["統一CSV SHA256"]==before and a["分析許可"]=="NOT_AUTHORIZED"
+              assert a["収録行数"]=="116164"
+              a.update({"収録行数":"116214","統一CSV SHA256":observed["csv_sha256"],"最終更新日時JST":stamp})
+              notes=a["備考"].split("；DOT-GMIS-01：現行統一版は")[0]
+              if notes==a["備考"]: raise ValueError("catalog warning missing")
+              a["備考"]=notes+"；統一CSVはR330証拠の施設コード空欄50行を収録済み（116,214行）。個別CSVは履歴版116,164行。採否・分析未許可は不変。"
+              if item=="A04-1": a["備考"]+="；統一CSVの日時14行を2022-01-05へ修正。"
+              buf=io.StringIO(newline="")
+              csv.writer(buf,quoting=csv.QUOTE_ALL,lineterminator="\r\n" if prior.endswith(b"\r\n") else "\n").writerow(a[k] for k in header)
+              lines[idx]=buf.getvalue().encode()
+          assert isinstance(m["rows"],int)
+          m["rows"]+=100
+          m["recorded_jst"]=stamp
+          manifest.write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n")
+          cat.write_bytes(b"".join(lines))
+          Path(proof).write_text(json.dumps({"recorded_jst":stamp,"input_commit":os.environ["GITHUB_SHA"],"issue":"DOT-GMIS-01","remote_readback":"PENDING","result":actual},ensure_ascii=False,indent=2)+"\n")
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$root/A04-1.csv.gz" "$root/A04-3.csv.gz" "$root/manifest.json" management/MASTER_DATA_CATALOG.csv data/audits/DOT-AUD-20261217_GMIS_RH10_PUBLICATION.json
+          git commit -m 'Publish RH10 G-MIS coverage repair [skip ci]'
+          git push origin HEAD:refs/heads/research/acquisition-qa-r142
