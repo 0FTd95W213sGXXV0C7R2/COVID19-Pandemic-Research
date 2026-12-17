@@ -1670,3 +1670,7 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 
 ### 2026-12-18T02:31:39.056+09:00／DOT-P02-13-MODEL-METADATA-01（P2、READY_FOR_VALIDATION）
 - [DOT-AUD-20261218-291](../data/audits/DOT-AUD-20261218-291_P02_13_OUTING_MODEL_SCOPE.json)。統一CSVで単位4欄が空欄、出典4欄も入力行番号のみで、モデル効果の割合と東京の構成割合の区別が読み取れなかった。4値は原著と一致。単位と出典位置のみ補正し、値・HOLD・分析未許可は保持。下流の表示・利用条件を研究側が確認するまでRESOLVEDにしない。
+
+
+### 2026-12-18T03:02:05.737+09:00／DOT-H07-SES-STANDARD-ERROR-01（P2、READY_FOR_VALIDATION）
+- [前後比較・読み戻し対象](../data/audits/DOT-AUD-20261218-292_H07_SES_EDUCATION_INCOME_SOURCE_REPLAY.json)。原典2値を二つのCSVで訂正。2021年度はPDF抽出層のフッター連結と整合。2017年度の発生経路は未確認。平均・他の値・品質判定は不変。下流で誤値の再利用がないことを研究側が確認するまでRESOLVEDにしない。
