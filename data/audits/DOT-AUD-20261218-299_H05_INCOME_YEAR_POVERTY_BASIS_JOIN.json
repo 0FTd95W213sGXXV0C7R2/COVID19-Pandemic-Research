@@ -1,0 +1,129 @@
+{
+  "id": "DOT-AUD-20261218-299",
+  "recorded_jst": "2026-12-18T06:31:33.025+09:00",
+  "input_commit": "08059b03c6ff1d8f9493ec05e80e338c22f4c402",
+  "inputs": [
+    {
+      "path": "data/analysis_ready/H05_GDP_EMPLOYMENT_WAGE_INCOME_POVERTY_YEAR_JOIN_20261217.csv",
+      "blob": "311b3e7bf5d8a36802edba9d132cc7ddc4b97ebd"
+    },
+    {
+      "path": "data/analysis_ready/H05_GDP_EMPLOYMENT_WAGE_INCOME_POVERTY_COMMON_20261217.csv",
+      "blob": "170e99477658b003ee2606e35208826a58a15817"
+    },
+    {
+      "path": "data/analysis_unified/rh10/collection_v1/C05-4.csv",
+      "blob": "e05453fbb34f9668d7f28eddc1ba846ab3aef32f"
+    },
+    {
+      "path": "data/analysis_unified/rh10/collection_v1/C05-8.csv",
+      "blob": "2508fc5780b37b0d03d8dfbf3ff47099a634eeb3"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa24/dl/10.pdf#page=11",
+      "locator": "2024年国民生活基礎調査・表7、所得年と中止注記"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa22/dl/03.pdf#page=6",
+      "locator": "2022年国民生活基礎調査・表11、新旧基準別"
+    },
+    {
+      "url": "https://www.e-stat.go.jp/stat-search/database?statdisp_id=0002137112",
+      "locator": "等価平均可処分所得・コード006、既監査の正規化値を再利用"
+    }
+  ],
+  "prior_evidence": "data/audits/DOT-AUD-20261211-36_C05_4_DEFINITION_RESULT.json",
+  "coverage": {
+    "method": "Full census of the seven fixed downstream joined rows; existing original audits re-used for source series and units.",
+    "N": 7,
+    "k": 7,
+    "rate": 1,
+    "joined_values_match": 11,
+    "joined_missing_cell_checks": 17,
+    "joined_numeric_mismatch": 0,
+    "indeterminate": 0,
+    "common_rows_match": 2,
+    "old_basis_2021": "NOT_PUBLISHED_OLD_STANDARD",
+    "new_original_coordinates_claimed": 0
+  },
+  "rows": [
+    {
+      "year": "2017",
+      "nominal_mean": "551.6",
+      "income_missing_reason": null,
+      "equivalent_mean": null,
+      "relative_poverty_new": null,
+      "relative_poverty_old": null,
+      "new_basis_locator": null,
+      "old_basis_locator": null
+    },
+    {
+      "year": "2018",
+      "nominal_mean": "552.3",
+      "income_missing_reason": null,
+      "equivalent_mean": "290",
+      "relative_poverty_new": "15.7",
+      "relative_poverty_old": "15.4",
+      "new_basis_locator": "0002042989; input CSV record 109; field value_raw",
+      "old_basis_locator": "0002042989; input CSV record 100; field value_raw"
+    },
+    {
+      "year": "2019",
+      "nominal_mean": null,
+      "income_missing_reason": "SURVEY_NOT_CONDUCTED",
+      "equivalent_mean": null,
+      "relative_poverty_new": null,
+      "relative_poverty_old": null,
+      "new_basis_locator": null,
+      "old_basis_locator": null
+    },
+    {
+      "year": "2020",
+      "nominal_mean": "564.3",
+      "income_missing_reason": null,
+      "equivalent_mean": null,
+      "relative_poverty_new": null,
+      "relative_poverty_old": null,
+      "new_basis_locator": null,
+      "old_basis_locator": null
+    },
+    {
+      "year": "2021",
+      "nominal_mean": "545.7",
+      "income_missing_reason": null,
+      "equivalent_mean": "299.9",
+      "relative_poverty_new": "15.4",
+      "relative_poverty_old": null,
+      "new_basis_locator": "0002042989; input CSV record 118; field value_raw",
+      "old_basis_locator": null
+    },
+    {
+      "year": "2022",
+      "nominal_mean": "524.2",
+      "income_missing_reason": null,
+      "equivalent_mean": null,
+      "relative_poverty_new": null,
+      "relative_poverty_old": null,
+      "new_basis_locator": null,
+      "old_basis_locator": null
+    },
+    {
+      "year": "2023",
+      "nominal_mean": "536",
+      "income_missing_reason": null,
+      "equivalent_mean": null,
+      "relative_poverty_new": null,
+      "relative_poverty_old": null,
+      "new_basis_locator": null,
+      "old_basis_locator": null
+    }
+  ],
+  "limits": [
+    "Income year is prior calendar year, not survey date. Income year 2019 is blank due to cancellation of 2020 survey; income year 2020 is present in 2021 survey.",
+    "Within this 2017–2023 join, only 2018 and 2021 have matched new-basis relative poverty rates. 2018 old-basis 15.4 and 2021 new-basis 15.4 are not comparable on the same basis. 2018 290 and 2021 299.9 are means, not the poverty-line medians 248 and 254.",
+    "Blank outside common scope is not a zero rate; 2024 income is outside the current join, not a source publication gap. Poverty denominator is household members with known equivalised disposable income, not households.",
+    "No GDP/labor claim or new analysis here, HOLD and NOT_AUTHORIZED remain. Two aligned observation years are not a time series fit."
+  ]
+}
