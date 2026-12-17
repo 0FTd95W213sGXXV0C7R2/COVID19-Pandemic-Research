@@ -1,0 +1,42 @@
+{
+  "id": "DOT-AUD-20261217-273",
+  "recorded_jst": "2026-12-17T17:32:00+09:00",
+  "input_commit": "a403f116fba1d5b1173c1d69ff572c4555852951",
+  "catalog_input_blob": "614adf4ebf856abc012781dfb83d3e2dfe878b4f",
+  "derived_path": "data/analysis_unified/rh10/derived/DERIVED-BED-OCCUPANCY.csv",
+  "derived_blob": "80d70942da146d4cc67e7a0bb504e250ba1fbe3a",
+  "official_source_reuse": {
+    "path": "data/audits/DOT-AUD-20261216-230_GMIS_REPORTED_BED_RATIO_ORIGINALS.json",
+    "blob": "e36c3f8e8e6d2576a32e3d4940ec6c4de6f355dd",
+    "previous_primary_cell_checks": 1316,
+    "new_primary_checks": 0
+  },
+  "scope": {
+    "N": 329,
+    "expected_metadata": 329,
+    "formula_match_1e_10": 329,
+    "duplicates": 0,
+    "report_incomplete": 115,
+    "dates": {
+      "2021-12-01": 47,
+      "2022-01-05": 47,
+      "2022-01-19": 47,
+      "2022-02-02": 47,
+      "2022-02-16": 47,
+      "2022-03-02": 47,
+      "2022-03-16": 47
+    },
+    "overlap_with_50_facility_dates": 0,
+    "k": 329,
+    "rate": 1,
+    "indeterminate": 0
+  },
+  "method": "固定派生CSV全数の都道府県・単日キー、分子÷分母×100、報告率、HOLD/分析未許可を確認。DOT272の施設時点50との日付重複を照合するだけで、研究データ結合や統計推定はしない。",
+  "findings": [
+    "報告入院患者数÷報告即応病床数。全病床の占有率や連続日次系列ではない。報告割合100%未満115県時点。",
+    "復元50行の対象日は派生の7時点と重複0。沖縄1月5日シリアル14行はDOT230の派生元集計に既に入っているため、DOT272のみを理由に再計算しない。",
+    "旧26案の154参照、固有72は登録済みだが、適格性は未判定。H01-H-N02・H02-V-N03では比率と構成要素の同時点での算術的依存を独立した媒介効果とみなさない。",
+    "H06-H-N15のC03-13は関連相談件数5行と対象未受給率の空欄1行。H08-V-N19のP02-13はモデル出力4行。H08-H-N20のB02-9は1調査標本の件数・割合2行、月次や個票でない。"
+  ],
+  "next": "新設の概念ネットワークの操作的定義・データ対応が準備された時にこの受入条件を再利用。設計・原値・採否・分析許可は不変。"
+}
