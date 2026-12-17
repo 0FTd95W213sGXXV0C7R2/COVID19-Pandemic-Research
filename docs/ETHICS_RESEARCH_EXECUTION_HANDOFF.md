@@ -162,3 +162,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 2026-12-17T21:57:04.995+09:00 H02 HBCR Okuyama2022 https://academic.oup.com/jjco/article/52/10/1215/6652558 表1全24区分、表2全12区分、計36区分×4指標=144行を data/analysis_unified/rh10/collection_v1/SUP-H02-HBCR.csv 保存読戻し一致=true Blob b991f175144f1f5135273cba9b118486defb89cc。差・割合整合例外=[]。735継続施設の初回治療例を診断年で集計。2016–19平均は年別値でない。全がんと部位重複、診断遅延日数ではない。病期・月・地域未取得。HOLD/NOT_AUTHORIZED、候補昇格なし、本分析なし。
 
 2026-12-17T21:58:17.185+09:00 H02 HBCR Table3 https://doi.org/10.1093/jjco/hyac129 18がん種 82病期区分 328行 data/analysis_unified/rh10/collection_v1/SUP-H02-HBCR-STAGE.csv 保存読戻し一致=true Blob b06465944efae03d03b7b4889bd58a6b739a65d7。公表数値丸め照合例外 []。2018–19平均、UICC8 summary stage、病期不明は表にない。本文の胆嚢癌stage II >10%記述と表-9.7%は不一致、表採用。HOLD/NOT_AUTHORIZED、本分析なし、候補昇格なし。
+
+2026-12-17T21:59:13.569+09:00 NCC公式PDF https://www.ncc.go.jp/jp/information/pr_release/2021/1126/2020_innaigantouroku_zenkokusyukei.pdf 図2年次120行・図3月次比24行、計144行 data/analysis_unified/rh10/collection_v1/SUP-H02-HBCR-NCC.csv 保存読戻し一致=true Blob 3f03686e6f668959b2a2c13fc3a2b61ae20a8591。年次は拠点病院等、月次は735継続施設。月次実件数・地域別未取得。HOLD/NOT_AUTHORIZED、本分析なし。
