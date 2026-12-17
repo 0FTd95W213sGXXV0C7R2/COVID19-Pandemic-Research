@@ -148,3 +148,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 2026-12-17T21:00:58.827+09:00 H07第4バッチ追加：文科省 https://www.mext.go.jp/content/20230601-mxt_chousa02-000029720-1.pdf 表5.2/5.5/5.6の84行を data/analysis_ready/H07_POVERTY_HOUSEHOLD_STUDYTIME_CROSSTABS_20261217.csv に保存・読戻し一致。commit e34582bc40adb6162c73cefe36d1160dc9de4d68。累計168行。別クロス集計で三変数共同観測ではない。表5.6見出し中学校6年生は本文中3と不一致、学校段階のみ記録。表5.5本文と表の不一致は表値採用。教育支出未抽出、正式台帳未登録、L0=77 L1=25 L2=23、本分析なし。
 
 2026-12-17T21:01:47.320+09:00 H07教育支出別学力84行追加、原典 https://www.mext.go.jp/content/20230601-mxt_chousa02-000029720-1.pdf 表1.9/1.10、data/analysis_ready/H07_EDUCATION_SPENDING_SCORE_CROSSTAB_20261217.csv 保存読戻し一致、commit 671b67d4a8e93a6d4f43be181e5d4db2cd90edf0。累計252行。別クロス集計、休校キーなし、分析未許可。
+
+2026-12-17T21:50:02.063+09:00 H07補足252行→27列420行（平均168・標準誤差168・割合84）。data/analysis_unified/rh10/collection_v1/SUP-H07-SES.csv、commit 40faef173cb98c8ab2ffd4f0ee01d5e6774cb6f7、保存読戻し一致。MASTER_DATA_CATALOGに補足ID登録、正式109項目の変更なし。SHA256未計算、原典全数独立照合未完、HOLD/NOT_AUTHORIZED、L0=77 L1=25 L2=23、本分析なし。
