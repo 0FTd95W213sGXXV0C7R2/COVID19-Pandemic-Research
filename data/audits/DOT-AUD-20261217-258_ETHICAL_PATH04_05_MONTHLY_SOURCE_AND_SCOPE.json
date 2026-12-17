@@ -1,0 +1,412 @@
+{
+  "audit_id": "DOT-AUD-20261217-258",
+  "recorded_at_jst": "2026-12-17T10:32:25+09:00",
+  "input_commit": "d053dc081a28c7149d9b201e4ba8973ee5b0ba97",
+  "scope": "新しい全国月次の倫理経路04・05、本体と前月陽性の各派生。研究分析・公式の率の新作成ではない。",
+  "sources": [
+    {
+      "path": "data/curated/public_source_transcriptions/h01_mhlw_eStat_table5_4_2017_2024_monthly_final_96_cells_transcribed_20261203.csv",
+      "blob": "852099e8adb6e7cd2d481f614f252d74e12086e1"
+    },
+    {
+      "path": "data/curated/public_source_transcriptions/h02_npa_suicide_monthly_final_2019_2024_96_published_cells_20261203.csv",
+      "blob": "0532f19445147f5fae59dfc7efc8f4501bfa9aea"
+    },
+    {
+      "path": "data/raw/mhlw/hospital_report/2020/outpatient_2020.csv",
+      "blob": "206c92872930cef36f26f391fe6882fed2a52bf9"
+    },
+    {
+      "path": "data/raw/mhlw/hospital_report/2021/outpatient_2021.csv",
+      "blob": "daaa2f5eb99a1ca8377ebcaaf264613accd0a5af"
+    },
+    {
+      "path": "data/raw/mhlw/hospital_report/2022/outpatient_2022.csv",
+      "blob": "737f02a7beaa01afbf760beaae31f5814ea77b55"
+    },
+    {
+      "path": "data/audits/DOT-AUD-20261217-254_RH10_C02_2_UNEMPLOYMENT_FREQUENCY_ADJUSTMENT.json",
+      "blob": "014abd107a79857a51ba5d3d9d66e0226d94ac5d"
+    },
+    {
+      "path": "data/audits/R285_H02_11_SUICIDE_SAVED_120_CELLS_CROSSCHECK_20261211.json",
+      "blob": "34ce8526a30da7da0be48feb33211e0d02456a58"
+    },
+    {
+      "path": "data/raw/mhlw/covid19/newly_confirmed_cases_daily.csv",
+      "blob": "0c5cc6b9c407230a5a2530bb784ddaaeda8e3de6"
+    },
+    {
+      "path": "data/policy/verified/oxcgrt_jpn_daily_indices_v1.csv",
+      "blob": "1c21f648b9d6b01c91890b5d8fce4d52f35dcdf5"
+    },
+    {
+      "path": "data/processed/demography/national_population_2017_2024.csv",
+      "blob": "18318c7ac9174c3353a40b70748758cbb0f23713"
+    }
+  ],
+  "method": "対象4ファイルを全件比較。既存保存の原表または照合済み公式表転記から全国月次の原値を選択し、OxCGRT日次の暦月平均と10月1日人口による候補の変換値を別実装で再現。前月陽性は完全暦月で集計し、前月の年の人口を使用。表示精度許容1e-10相対。原典の再取得・新規原典座標はなし。",
+  "counts": {
+    "N": 846,
+    "k": 846,
+    "matched": 846,
+    "mismatched": 0,
+    "indeterminate": 0,
+    "unique_month_field_pairs": 384,
+    "base_months_each": 36,
+    "sensitivity_months_each": 30
+  },
+  "outcome": [
+    {
+      "path": "data/analysis_results/ethical_multivariable_screen_20261217/path_04_monthly.csv",
+      "blob": "aa10c24c210db9337926b62401906a5aa6e7bbc8",
+      "rows": 36,
+      "cells": 216,
+      "bad": [],
+      "picks": [
+        {
+          "m": "2020-01",
+          "prior_month": null,
+          "prior_denominator": null,
+          "stringency_mean": 2.2419354838709684,
+          "population_oct1_proxy": 126146000,
+          "outpatient_visits": 38716007,
+          "allcause_deaths": 131091,
+          "outpatient_visits_per100k_proxy": 30691.42660092274,
+          "allcause_deaths_per100k_proxy": 103.92006088183533
+        },
+        {
+          "m": "2020-06",
+          "prior_month": null,
+          "prior_denominator": null,
+          "stringency_mean": 27.77666666666665,
+          "population_oct1_proxy": 126146000,
+          "outpatient_visits": 36089921,
+          "allcause_deaths": 99326,
+          "outpatient_visits_per100k_proxy": 28609.643587588984,
+          "allcause_deaths_per100k_proxy": 78.73892156707308
+        },
+        {
+          "m": "2020-07",
+          "prior_month": null,
+          "prior_denominator": null,
+          "stringency_mean": 27.990322580645152,
+          "population_oct1_proxy": 126146000,
+          "outpatient_visits": 37769782,
+          "allcause_deaths": 104126,
+          "outpatient_visits_per100k_proxy": 29941.323545732725,
+          "allcause_deaths_per100k_proxy": 82.54403627542689
+        },
+        {
+          "m": "2021-01",
+          "prior_month": null,
+          "prior_denominator": null,
+          "stringency_mean": 49.3606451612903,
+          "population_oct1_proxy": 125502000,
+          "outpatient_visits": 33995036,
+          "allcause_deaths": 139899,
+          "outpatient_visits_per100k_proxy": 27087.24641838377,
+          "allcause_deaths_per100k_proxy": 111.47153033417796
+        },
+        {
+          "m": "2022-01",
+          "prior_month": null,
+          "prior_denominator": null,
+          "stringency_mean": 47.22000000000002,
+          "population_oct1_proxy": 124947000,
+          "outpatient_visits": 36211973,
+          "allcause_deaths": 143288,
+          "outpatient_visits_per100k_proxy": 28981.866711485673,
+          "allcause_deaths_per100k_proxy": 114.67902390613621
+        },
+        {
+          "m": "2022-12",
+          "prior_month": null,
+          "prior_denominator": null,
+          "stringency_mean": 32.136451612903244,
+          "population_oct1_proxy": 124947000,
+          "outpatient_visits": 39749508,
+          "allcause_deaths": 157772,
+          "outpatient_visits_per100k_proxy": 31813.095152344595,
+          "allcause_deaths_per100k_proxy": 126.27113896292028
+        }
+      ]
+    },
+    {
+      "path": "data/analysis_results/ethical_multivariable_screen_20261217/path_04_prior_infection_sensitivity.csv",
+      "blob": "9dc605f962d9644839a203e05750cef14eb8c410",
+      "rows": 30,
+      "cells": 240,
+      "bad": [],
+      "picks": [
+        {
+          "m": "2020-03",
+          "prior_month": "2020-02",
+          "prior_denominator": 126146000,
+          "stringency_mean": 41.15870967741936,
+          "population_oct1_proxy": 126146000,
+          "outpatient_visits": 37860472,
+          "allcause_deaths": 118020,
+          "outpatient_visits_per100k_proxy": 30013.21643175368,
+          "allcause_deaths_per100k_proxy": 93.55825789164935,
+          "prior_cases_sum": 213,
+          "prior_cases_per100k_proxy": 0.16885196518320042
+        },
+        {
+          "m": "2020-06",
+          "prior_month": "2020-05",
+          "prior_denominator": 126146000,
+          "stringency_mean": 27.77666666666665,
+          "population_oct1_proxy": 126146000,
+          "outpatient_visits": 36089921,
+          "allcause_deaths": 99326,
+          "outpatient_visits_per100k_proxy": 28609.643587588984,
+          "allcause_deaths_per100k_proxy": 78.73892156707308,
+          "prior_cases_sum": 2439,
+          "prior_cases_per100k_proxy": 1.933473911182281
+        },
+        {
+          "m": "2020-07",
+          "prior_month": "2020-06",
+          "prior_denominator": 126146000,
+          "stringency_mean": 27.990322580645152,
+          "population_oct1_proxy": 126146000,
+          "outpatient_visits": 37769782,
+          "allcause_deaths": 104126,
+          "outpatient_visits_per100k_proxy": 29941.323545732725,
+          "allcause_deaths_per100k_proxy": 82.54403627542689,
+          "prior_cases_sum": 1741,
+          "prior_cases_per100k_proxy": 1.380146814009164
+        },
+        {
+          "m": "2021-01",
+          "prior_month": "2020-12",
+          "prior_denominator": 126146000,
+          "stringency_mean": 49.3606451612903,
+          "population_oct1_proxy": 125502000,
+          "outpatient_visits": 33995036,
+          "allcause_deaths": 139899,
+          "outpatient_visits_per100k_proxy": 27087.24641838377,
+          "allcause_deaths_per100k_proxy": 111.47153033417796,
+          "prior_cases_sum": 86596,
+          "prior_cases_per100k_proxy": 68.64744026762641
+        },
+        {
+          "m": "2022-01",
+          "prior_month": "2021-12",
+          "prior_denominator": 125502000,
+          "stringency_mean": 47.22000000000002,
+          "population_oct1_proxy": 124947000,
+          "outpatient_visits": 36211973,
+          "allcause_deaths": 143288,
+          "outpatient_visits_per100k_proxy": 28981.866711485673,
+          "allcause_deaths_per100k_proxy": 114.67902390613621,
+          "prior_cases_sum": 5683,
+          "prior_cases_per100k_proxy": 4.528214689805741
+        },
+        {
+          "m": "2022-08",
+          "prior_month": "2022-07",
+          "prior_denominator": 124947000,
+          "stringency_mean": 37.518387096774184,
+          "population_oct1_proxy": 124947000,
+          "outpatient_visits": 40330248,
+          "allcause_deaths": 134527,
+          "outpatient_visits_per100k_proxy": 32277.884222910514,
+          "allcause_deaths_per100k_proxy": 107.66725091438771,
+          "prior_cases_sum": 3464083,
+          "prior_cases_per100k_proxy": 2772.441915372118
+        }
+      ]
+    },
+    {
+      "path": "data/analysis_results/ethical_multivariable_screen_20261217/path_05_monthly.csv",
+      "blob": "5ebf23c1bdc508fc575405417b01722e35f5085b",
+      "rows": 36,
+      "cells": 180,
+      "bad": [],
+      "picks": [
+        {
+          "m": "2020-01",
+          "prior_month": null,
+          "prior_denominator": null,
+          "stringency_mean": 2.2419354838709684,
+          "population_oct1_proxy": 126146000,
+          "unemployment_pct": 2.3,
+          "suicide_deaths": 1686,
+          "suicide_deaths_per100k_proxy": 1.3365465413092765
+        },
+        {
+          "m": "2020-06",
+          "prior_month": null,
+          "prior_denominator": null,
+          "stringency_mean": 27.77666666666665,
+          "population_oct1_proxy": 126146000,
+          "unemployment_pct": 2.8,
+          "suicide_deaths": 1572,
+          "suicide_deaths_per100k_proxy": 1.2461750669858735
+        },
+        {
+          "m": "2020-07",
+          "prior_month": null,
+          "prior_denominator": null,
+          "stringency_mean": 27.990322580645152,
+          "population_oct1_proxy": 126146000,
+          "unemployment_pct": 2.9,
+          "suicide_deaths": 1865,
+          "suicide_deaths_per100k_proxy": 1.4784456106416375
+        },
+        {
+          "m": "2021-01",
+          "prior_month": null,
+          "prior_denominator": null,
+          "stringency_mean": 49.3606451612903,
+          "population_oct1_proxy": 125502000,
+          "unemployment_pct": 2.9,
+          "suicide_deaths": 1755,
+          "suicide_deaths_per100k_proxy": 1.3983840894965818
+        },
+        {
+          "m": "2022-01",
+          "prior_month": null,
+          "prior_denominator": null,
+          "stringency_mean": 47.22000000000002,
+          "population_oct1_proxy": 124947000,
+          "unemployment_pct": 2.7,
+          "suicide_deaths": 1716,
+          "suicide_deaths_per100k_proxy": 1.373382314101179
+        },
+        {
+          "m": "2022-12",
+          "prior_month": null,
+          "prior_denominator": null,
+          "stringency_mean": 32.136451612903244,
+          "population_oct1_proxy": 124947000,
+          "unemployment_pct": 2.3,
+          "suicide_deaths": 1571,
+          "suicide_deaths_per100k_proxy": 1.257333109238317
+        }
+      ]
+    },
+    {
+      "path": "data/analysis_results/ethical_multivariable_screen_20261217/path_05_prior_infection_sensitivity.csv",
+      "blob": "00aa24fa3d1f1fb845bd9c91b27c28bf41c4f33e",
+      "rows": 30,
+      "cells": 210,
+      "bad": [],
+      "picks": [
+        {
+          "m": "2020-03",
+          "prior_month": "2020-02",
+          "prior_denominator": 126146000,
+          "stringency_mean": 41.15870967741936,
+          "population_oct1_proxy": 126146000,
+          "unemployment_pct": 2.6,
+          "suicide_deaths": 1758,
+          "suicide_deaths_per100k_proxy": 1.3936232619345836,
+          "prior_cases_sum": 213,
+          "prior_cases_per100k_proxy": 0.16885196518320042
+        },
+        {
+          "m": "2020-06",
+          "prior_month": "2020-05",
+          "prior_denominator": 126146000,
+          "stringency_mean": 27.77666666666665,
+          "population_oct1_proxy": 126146000,
+          "unemployment_pct": 2.8,
+          "suicide_deaths": 1572,
+          "suicide_deaths_per100k_proxy": 1.2461750669858735,
+          "prior_cases_sum": 2439,
+          "prior_cases_per100k_proxy": 1.933473911182281
+        },
+        {
+          "m": "2020-07",
+          "prior_month": "2020-06",
+          "prior_denominator": 126146000,
+          "stringency_mean": 27.990322580645152,
+          "population_oct1_proxy": 126146000,
+          "unemployment_pct": 2.9,
+          "suicide_deaths": 1865,
+          "suicide_deaths_per100k_proxy": 1.4784456106416375,
+          "prior_cases_sum": 1741,
+          "prior_cases_per100k_proxy": 1.380146814009164
+        },
+        {
+          "m": "2021-01",
+          "prior_month": "2020-12",
+          "prior_denominator": 126146000,
+          "stringency_mean": 49.3606451612903,
+          "population_oct1_proxy": 125502000,
+          "unemployment_pct": 2.9,
+          "suicide_deaths": 1755,
+          "suicide_deaths_per100k_proxy": 1.3983840894965818,
+          "prior_cases_sum": 86596,
+          "prior_cases_per100k_proxy": 68.64744026762641
+        },
+        {
+          "m": "2022-01",
+          "prior_month": "2021-12",
+          "prior_denominator": 125502000,
+          "stringency_mean": 47.22000000000002,
+          "population_oct1_proxy": 124947000,
+          "unemployment_pct": 2.7,
+          "suicide_deaths": 1716,
+          "suicide_deaths_per100k_proxy": 1.373382314101179,
+          "prior_cases_sum": 5683,
+          "prior_cases_per100k_proxy": 4.528214689805741
+        },
+        {
+          "m": "2022-08",
+          "prior_month": "2022-07",
+          "prior_denominator": 124947000,
+          "stringency_mean": 37.518387096774184,
+          "population_oct1_proxy": 124947000,
+          "unemployment_pct": 2.6,
+          "suicide_deaths": 1780,
+          "suicide_deaths_per100k_proxy": 1.4246040321096145,
+          "prior_cases_sum": 3464083,
+          "prior_cases_per100k_proxy": 2772.441915372118
+        }
+      ]
+    }
+  ],
+  "unique_value_cells_across_paths_and_variants": 384,
+  "guards": {
+    "path04": {
+      "outpatient_coverage_months": [
+        "2020-06",
+        "2020-07"
+      ],
+      "coverage_label": "ONE_HOSPITAL_REPORT_ONLY_KUMAMOTO_KUMA",
+      "quality_link": "DOT-A02-1-MONTHLY-OUTPATIENT-COVERAGE-01",
+      "unit": "外来患者延数（受診実人数ではない）",
+      "death_population_problem": "DOT-H01-1-ETHICAL04-POPULATION-BASIS-01",
+      "mortality_count_basis": "日本における日本人・人口動態統計確定数・全死因",
+      "denominator_basis": "各年10月1日総人口（外国人を含む）。表5-4の2020–2022年の公表率は月初人口、単位人口千対。",
+      "population_example_2022": {
+        "total_oct1": 124947000,
+        "japanese_oct1": 122031000
+      },
+      "gate": "元の代理値は再現できるが、公表死亡率・同じ母集団の率・年齢調整率とみなさない。率を使う候補は、表5-4公表率の版・単位を固定して採るか、同じ対象の月初分母を別途検証するまでHOLD。"
+    },
+    "path05": {
+      "suicide_basis": "警察庁確定・発見日/発見地。人口動態統計の死因件数ではない。",
+      "unemployment_basis": "e-Stat 0003005865 全国・男女計・非季節調整・労働力人口が分母",
+      "memo": "2022年1月から警察票の職業・原因等の分類改訂。集計の総数に不連続が生じたとはこの監査から判断しない。"
+    },
+    "lag": {
+      "main": "2020年1月～2022年12月",
+      "sensitivity": "2020年3月～2022年8月",
+      "caution": "本体と標本範囲が同じでない。両仕様の比較では共通期間が必要。9月混在を避ける保守的範囲で、前月8月を用いる9月行は現定義で対象外。"
+    }
+  },
+  "official_references": [
+    "https://www.e-stat.go.jp/dbview?sid=0003411651",
+    "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/geppo/s2025/dl/202512h.pdf#page=3",
+    "https://www.stat.go.jp/info/t-news/pdf/2305.pdf#page=6",
+    "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/jisatsu/toukeinosyurui.html",
+    "https://www.npa.go.jp/safetylife/seianki/jisatsu/R05/R4jisatsunojyoukyou2.pdf#page=39"
+  ],
+  "status": "数値差なし、率定義と外来注記の保護候補。正式採用・現行候補・分析許可・HOLDは変更なし。",
+  "restart": "公表死亡率と候補の目的を明示した研究側の選択、適合分母の提示又は注記統合後に再検証。"
+}
