@@ -1,0 +1,65 @@
+{
+  "id": "DOT-AUD-20261217-270",
+  "recorded_jst": "2026-12-17T16:31:00+09:00",
+  "input_commit": "993b40d440c1c7b5081e0f27e6afd72a67b9c96b",
+  "issue": "DOT-GMIS-01",
+  "affected_stage": "RH10派生CSV（原典保管・R330別版の障害ではない）",
+  "evidence": {
+    "data/analysis_unified/rh10/collection_v1/A04-1.csv.gz": {
+      "git_blob": "f9e611c03ff020410f39f8b166ab2e06967c15cc",
+      "sha256": "8d938ab4beebafac54e89e34e7f25de658d21586a9b6b14396ab8783100520f5"
+    },
+    "data/analysis_unified/rh10/collection_v1/A04-3.csv.gz": {
+      "git_blob": "959f7c716207367bb16f0a826ecd15d477dd16eb",
+      "sha256": "a831d249312216f08793d7fc2c134f5599a8b7495d4638b238ac941ed87815ae"
+    },
+    "data/metadata/mhlw/gmis_bed_candidate_cells_r330.csv": {
+      "git_blob": "695b0e0747a3ed30a0cae58801971d90b237a52c",
+      "sha256": "c5a9ab3f5fc6ee349dcdf777fddb5e7a8de2e7612b25015dcf26eb0c7e73739c"
+    },
+    "data/audits/DOT_GMIS_MISSING_FACILITY_CODE_ACCEPTANCE_20261212.json": {
+      "git_blob": "1526f84ea609af5f7c289cf77ca86d082d396060",
+      "sha256": "0d7b5e92532469a34215f5a60a1e9afaa7e3b67170b8465fa1e894a7011fee63"
+    },
+    "data/audits/R456_GMIS_43_SNAPSHOT_348642_INDEPENDENT_DIRECT_COMPARE.json": {
+      "git_blob": "a972a0ffce2f7b3a9b721e316c5560408198f842",
+      "sha256": null
+    }
+  },
+  "method": "原典を再取得せず、R456により原典照合済みのR330候補の同一SHA-256を遠隔読戻しで確認。現行gzip各1ファイルも保存SHAを照合。固定43時点の原本ファイル名・論理CSVレコード・指標で非標本の全数比較。既知の欠落例外表を別に全数照合。",
+  "N": 232428,
+  "k": 232428,
+  "compared_coordinate_matches": 232328,
+  "missing_coordinates": 100,
+  "extra_or_duplicate_coordinates": 0,
+  "indeterminate": 0,
+  "unique_missing_facility_snapshots": 50,
+  "existing_coverage_percent_each": 99.95697592372692,
+  "fixture_matching_cells_all_three_metrics": 150,
+  "new_primary_source_retrievals": 0,
+  "published": {
+    "A04-1": {
+      "metric": "inpatient",
+      "rows": 116164,
+      "missing": 50,
+      "matched_usable_value_disagreement": 0,
+      "matched_report_or_unit_disagreement": 0,
+      "period_disagreement": 14,
+      "added_reported": 45,
+      "added_unreported": 5,
+      "added_explicit_zeros": 40
+    },
+    "A04-3": {
+      "metric": "immediate",
+      "rows": 116164,
+      "missing": 50,
+      "matched_usable_value_disagreement": 0,
+      "matched_report_or_unit_disagreement": 0,
+      "period_disagreement": 0,
+      "added_reported": 45,
+      "added_unreported": 5,
+      "added_explicit_zeros": 21
+    }
+  },
+  "remaining": "R330の既存証拠を用いRH10派生を修正。公式コードは空欄維持、照合キーは原本ファイル・論理行・指標、縦断結合禁止。A04-1の14行は同じ沖縄由来か座標を確認してから補正。未報告5行は当日値なし。個別版と統一版の差を明示し、116,214行×2・各SHA・全数値・報告状態・日時・既存研究許可を検証後にmanifest・台帳と同期。今回は派生バイト・S/C/I/A・採否・分析許可を変更しない。"
+}
