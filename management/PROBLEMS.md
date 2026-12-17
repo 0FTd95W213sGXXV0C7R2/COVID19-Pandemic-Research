@@ -1599,3 +1599,7 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 
 ### 2026-12-17T13:01:45+09:00／DOT-H08-MOJ-START-PAGE-01（P3、READY_FOR_VALIDATION）
 - 2020年の新規救済開始数4行が事例頁にリンクしていたため開始件数頁に修正。[原典照合](../data/audits/DOT-AUD-20261217-263_MOJ_REMEDY_COUNTS_CASE_EVIDENCE.json)で数値4/4一致。研究側確認待ち。採否とHOLDは変更なし。
+
+
+### 2026-12-17T13:32:06+09:00／DOT-X01-REGISTER-BOUNDED-S-01（P2、READY_FOR_VALIDATION）
+- 総合台帳の3行で限定Sの対象が未明記。備考に限定範囲と行HOLDを明記し、X01-20の保存期間を更新。原CSV・統一CSVは変更なし。[検証](../data/audits/DOT-AUD-20261217-264_MASTER_CATALOG_X01_SCOPE.json)。次は台帳の利用側が備考を無視してPASSを全行へ伝播させないこと、および性別結合の規約の確認。
