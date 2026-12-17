@@ -88,3 +88,7 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 - [統一27列CSV](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_unified/rh10/derived/DERIVED-BED-OCCUPANCY.csv)
 - [取得日時・照合マニフェスト](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/raw/gmis/GMIS_20220420_20240207_manifest.json)
 - [再現コード](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/scripts/prepare_h02_gmis_34_snapshots_20261217.py)
+
+## 125候補の到達段階管理
+
+2026-12-17T19:45:59.733+09:00：125候補の保守的な最低到達段階を登録。L0=77、L1=41、L2=7、L3～L5=0（未確認は未達と断定しない）。測定証拠ファイルのコミット9768c83702d7a72acbd76a27497b5fb50d4af4a5。次は既存結合の候補別照合、定義確認、全変数結合、統計条件確認。H02病床42実績日取得済み。分析禁止維持。
