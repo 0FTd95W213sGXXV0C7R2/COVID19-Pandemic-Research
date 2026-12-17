@@ -1,0 +1,109 @@
+{
+  "recorded_jst": "2026-12-17T20:24:10.180790+09:00",
+  "source_commit": "03003b52baf0f0417893723a411deffec22d403b",
+  "source_blobs": {
+    "data/analysis_unified/rh10/derived/DERIVED-BED-OCCUPANCY.csv": "de9c8767c8ce6c388f9acd8aa927a2764dea382a",
+    "data/raw/gmis/GMIS_20220420_20240207_manifest.json": "87c5715dc5f8b8647314129e05878df4513d8111",
+    "data/analysis_ready/H01_EPI_DAILY_STRUCTURAL_JOIN_20261217.csv": "8a0bf8578b134e24415ee8afc94da858cacfb06a",
+    "data/analysis_unified/rh10/collection_v1/E00-13_age_daily_vrs_20240409/H01_VRS_national_age_daily.csv": "1557e8fb66cd7d78aa793c2bfba312f961dddb97",
+    "data/raw/vrs/001243481_20240331.csv": "644dec7d978b22d7af10d3e141e250793be20b50",
+    "data/analysis_ready/H01_VRS_AGE_EPI_POLICY_GMIS_REPORTED_SNAPSHOT_JOIN_20261217.csv": "c066a8885e9b11955b089bb8485d966151d6dac5",
+    "data/analysis_ready/H01_VRS_AGE_EPI_DAILY_STRUCTURAL_JOIN_20261217.csv": "16ba3bd929674f6774b921f6301ebd795f108dbc"
+  },
+  "H01": {
+    "summary": {
+      "all_dates": 42,
+      "first": "2021-12-01",
+      "last": "2024-02-07",
+      "common_epi_dates": 34,
+      "common_policy_epi_dates": 25,
+      "new_common_epi_dates_vs_prior7": 27,
+      "all_dates_vrs_numeric": 42,
+      "age_observation_cells": 564,
+      "epi_missing_dates": 8,
+      "old_prior_seven_bed_sum_ratio_match": 7,
+      "new_34_manifest_total_match": 34,
+      "existing_vrs_age_values_match": 1904,
+      "age_blank_cells": 42,
+      "all_age_slots_blank_count": 1200,
+      "policy_blank_dates": 17,
+      "common_dates_by_regime": {
+        "PRE": 19,
+        "POST": 15
+      },
+      "new_dates": [
+        "2022-04-06",
+        "2022-04-20",
+        "2022-05-04",
+        "2022-05-18",
+        "2022-06-01",
+        "2022-06-15",
+        "2022-07-06",
+        "2022-07-20",
+        "2022-08-03",
+        "2022-08-17",
+        "2022-09-07",
+        "2022-09-21",
+        "2022-10-05",
+        "2022-10-19",
+        "2022-11-02",
+        "2022-11-16",
+        "2022-12-07",
+        "2022-12-21",
+        "2023-01-04",
+        "2023-01-18",
+        "2023-02-01",
+        "2023-02-15",
+        "2023-03-01",
+        "2023-03-15",
+        "2023-04-05",
+        "2023-04-19",
+        "2023-05-03",
+        "2023-06-07",
+        "2023-07-05",
+        "2023-08-02",
+        "2023-09-06",
+        "2023-11-01",
+        "2023-12-06",
+        "2024-01-03",
+        "2024-02-07"
+      ]
+    },
+    "outputs": [
+      {
+        "path": "data/analysis_ready/H01_VRS_EPI_GMIS_42_SNAPSHOT_STRUCTURAL_JOIN_20261217.csv",
+        "rows": 42,
+        "columns": 94,
+        "bytes": 42546,
+        "sha256": "24373c70dcf807d58d77fef304b9393919e40178d0af5058219f156a0dca0bc4",
+        "blob_sha": "6f18633f32ce754b97f4d5b3434ef8bffc030e7b"
+      },
+      {
+        "path": "data/analysis_ready/H01_VRS_EPI_GMIS_COMMON_SNAPSHOT_20261217.csv",
+        "rows": 34,
+        "columns": 94,
+        "bytes": 37047,
+        "sha256": "42b395c806e1b92434250cce48c071047ec77baee93bd4ecfa6ea515f36ac84d",
+        "blob_sha": "17c201a5f5e1b23143153fcb643a7d34f3668488"
+      }
+    ],
+    "candidates": {
+      "H01-P019": "Joint national snapshot proxy, not individual vaccination/severe incident/death risk",
+      "H01-P021": "Severe prevalence and reported ready-bed ratio",
+      "H01-P024": "Reported ready-bed ratio and death report increment",
+      "H01-P009": "reuse previous epi daily; no redundant build",
+      "H01-P013": "reuse previous VRS+epi daily",
+      "H01-P016": "reuse previous VRS+epi daily",
+      "H01-P017": "reuse previous VRS+epi daily",
+      "H01-P023": "reuse previous epi daily",
+      "SUP-1": "reuse previous policy+epi daily",
+      "SUP-2": "reuse previous policy+epi daily"
+    },
+    "limitations": [
+      "No causal or statistical analysis; not population-wide occupancy; age detail blanks mean no recorded key, not zero.",
+      "No inferred weekly alignment, no population denominator, reporting-regime differences retained.",
+      "Same dates for national aggregates do not imply person-level linkage or common sampling population."
+    ]
+  },
+  "analysis_permission": "NOT_GRANTED"
+}
