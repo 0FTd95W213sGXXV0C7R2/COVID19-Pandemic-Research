@@ -1652,3 +1652,7 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 
 ### 2026-12-17T20:31:45.641+09:00／DOT-CATALOG-UNIFIED-HASH-01・定性文書の形式追補（READY_FOR_VALIDATION）
 - [独立監査](../data/audits/DOT-AUD-20261217-279_QUALITATIVE_SCHEMA_SOURCE_SCOPE.json)。研究側の27列変換を受け、20列原版の4行全80セル保持と4行の数値空欄・許可フラグを確認。形式の残件は技術検証済み。B03-1学会誌本文へ到達し、対象範囲の略称・実施指標との区別を記録した。採否・分析許可不変。
+
+
+### 2026-12-17T21:02:13.094+09:00／DOT-H07-POVERTY-TABLE-PROSE-01（P2、READY_FOR_VALIDATION）
+- [原典との独立照合](../data/audits/DOT-AUD-20261217-280_H07_POVERTY_STUDYTIME_SOURCE_REPLAY.json)。文科省報告書の本文と表5.5の群名、表5.6の学年見出しが不一致。表値の転記84件と中学校段階のみの記録は適合し、CSV訂正不要。引用時に本文の誤対応を継承せず、学年不整合を明記。原因・著者訂正は未確認、採否・分析未許可に変更なし。

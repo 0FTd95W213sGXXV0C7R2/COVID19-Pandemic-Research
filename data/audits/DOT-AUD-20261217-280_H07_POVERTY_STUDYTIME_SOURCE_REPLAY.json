@@ -1,0 +1,60 @@
+{
+  "audit": "DOT-AUD-20261217-280",
+  "started_jst": "2026-12-17T21:00:00+09:00",
+  "recorded_jst": "2026-12-17T21:02:13.094+09:00",
+  "head": "27408ddaaebc157e27a2397fb278f6a202428e70",
+  "data": {
+    "path": "data/analysis_ready/H07_POVERTY_HOUSEHOLD_STUDYTIME_CROSSTABS_20261217.csv",
+    "blob": "739ff9f9039a3a213bfc536d50a82714c31af81e"
+  },
+  "primary": "https://www.mext.go.jp/content/20230601-mxt_chousa02-000029720-1.pdf",
+  "method": "Direct read of the three source tables, independently reconstruct keyed order (table/stage/group/category) and compare published percentages to the saved candidate; distinguish table from prose.",
+  "coverage": {
+    "N": 84,
+    "k": 84,
+    "rate": 1,
+    "matched": 84,
+    "mismatched": 0,
+    "indeterminate_values": 0,
+    "distinct_cumulative_for_these_tables": 84
+  },
+  "checks": [
+    {
+      "table": "5.2",
+      "page": 60,
+      "compared": 36,
+      "mis": []
+    },
+    {
+      "table": "5.5",
+      "page": 64,
+      "compared": 24,
+      "mis": []
+    },
+    {
+      "table": "5.6",
+      "page": 64,
+      "compared": 24,
+      "mis": []
+    }
+  ],
+  "semantics": [
+    "2021年度・小6／中3の保護者調査を利用した公表表。相対的貧困・準貧困は報告書の質問票・算定に基づく分類で、厚労省国民生活基礎調査の子ども全体の貧困率とは同じ母集団・測定ではない。公表割合の独立照合は所得等価化・集計重みの再現ではない。",
+    "表5.2は世帯類型→貧困区分の群内比率。ひとり親合計とその内訳の母子・父子を互いに排他的な同列グループとして合計しない。親不在は質問票上の分類で、ネグレクト認定ではない。",
+    "表5.5/5.6は貧困区分→平日の学校外学習時間の回答分布。休日・休校時系列・学力変化・学習機会全体ではない。表5.2と結合して世帯類型×貧困×学習時間の共同観測を作らない。"
+  ],
+  "source_inconsistencies": [
+    {
+      "p": 64,
+      "table": "5.6",
+      "detail": "見出しは中学校6年生、前後本文と表5.1は中学校3年生。既存CSVはjunior_highのみで誤学年を移植していない。引用時は見出し不整合を明記。"
+    },
+    {
+      "p": 63,
+      "table": "5.5",
+      "detail": "小学の本文では学習なし・30分未満の値の一部が表の群と不一致。表では全体3.3/9.3、貧困5.7/12.7、準貧困3.4/9.6、非貧困1.8/6.2。保存は表の値に一致。執筆側の原因は未確認。"
+    }
+  ],
+  "permission": "NOT_AUTHORIZED unchanged; no analysis or adoption",
+  "next": "When linking to other education materials, require common observed group, cohort/period and denominator. Reuse this full replay unless the edition or output changes."
+}
