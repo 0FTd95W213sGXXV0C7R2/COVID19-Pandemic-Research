@@ -1578,18 +1578,7 @@ AIが直接操作できる場合には直接操作を優先する。
 
 ⸻
 
-第18章　正式な参照先・改訂履歴
-
-- [最上位研究計画確定記録](RESEARCH_PLAN_AUTHORITY.md)
-- [正式分析方法論v1.2](../management/METHODOLOGY_V1_2_FINAL_20261215.md)
-- [研究領域・使用データ一覧v2](../data/metadata/consolidation/research_domain_data_inventory_v2.csv)
-- [取得完遂条件](DATA_ACQUISITION_COMPLETION_GATE_20261129.md)（本計画に従属）
-- [109項目優先取得台帳](../data/metadata/PRIORITY_RESEARCH_ACQUISITION_REGISTER_20261207.csv)
-- [旧README・最上位計画と短期従属実行計画（改訂前の完全版）](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/43106932f708eb2d9c7973b707a7ffb36633a6e5/README.md)
-- [旧拡張取得計画v2（改訂前の完全版）](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/43106932f708eb2d9c7973b707a7ffb36633a6e5/docs/RESEARCH_DATA_ACQUISITION_EXPANDED_PLAN_20261129.md)
-- [旧確定記録](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/43106932f708eb2d9c7973b707a7ffb36633a6e5/docs/RESEARCH_PLAN_AUTHORITY.md)
-- [承認前の10仮説案](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/fdbb0f4e625da0d2161325459c676712444ff504/management/ETHICS_INTEGRATED_HYPOTHESES_10_REDESIGN_DRAFT_20261217.md)
-- [承認前の二系統・5W1H案](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/fdbb0f4e625da0d2161325459c676712444ff504/management/ETHICS_HYPOTHESES_TWO_TYPES_5W1H_20261217.md)
+第18章　最終規定
 
 最終規定：本研究の目的は数値の収集そのものではなく、医学・経済・教育・社会構造・人権等を含む感染症対策の便益と損失、その規模・分布・持続及び回復を、科学的・倫理的に明らかにし、より有効で公平で社会的損失の少ない将来の政策判断に生かすことである。本計画は従来の研究計画及び個別作業方針に優先する。未承認の分析を自動開始しない。
 
