@@ -1,0 +1,170 @@
+name: Candidate structural joins batch01 20261217
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/ethics-candidate-joins-batch01-20261217.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+      - name: Actual join and verified save
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python - <<'PY'
+          import csv,io,json,hashlib,subprocess,pathlib,datetime,re,collections
+          from decimal import Decimal
+          def git(*a): return subprocess.check_output(['git',*a])
+          source=git('rev-parse','HEAD').decode().strip()
+          def now(): return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat()
+          stamp=now()
+          def read(p): return git('show',source+':'+p)
+          def rows(p): return list(csv.DictReader(io.StringIO(read(p).decode('utf-8-sig'),newline='')))
+          def idx(rs,key): 
+              o={}
+              for r in rs:
+                  k=key(r)
+                  assert k not in o, k
+                  o[k]=r
+              return o
+          def num(x):
+              try: return Decimal(x).is_finite()
+              except: return False
+          def blob(b): return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def write(p,rs):
+              with open(p,'w',encoding='utf-8',newline='') as f:
+                  w=csv.DictWriter(f,fieldnames=list(rs[0]),lineterminator='\n');w.writeheader();w.writerows(rs)
+              rr=list(csv.DictReader(open(p,encoding='utf-8',newline='')))
+              assert len(rr)==len(rs) and all(all(str(v)==b[k] for k,v in a.items()) for a,b in zip(rs,rr))
+              return dict(path=p,rows=len(rr),columns=len(rr[0]),bytes=pathlib.Path(p).stat().st_size,sha256=sha(pathlib.Path(p).read_bytes()),blob_sha=blob(pathlib.Path(p).read_bytes()))
+          def save(files,msg):
+              git('add',*files);git('commit','-m',msg);git('push','origin','HEAD:research/acquisition-qa-r142');git('fetch','origin','research/acquisition-qa-r142')
+              for p in files: assert git('show','FETCH_HEAD:'+p)==pathlib.Path(p).read_bytes(),p
+              print('READBACK PASS',msg,flush=True)
+          root='data/analysis_unified/rh10/collection_v1/'
+          bedp='data/analysis_unified/rh10/derived/DERIVED-BED-OCCUPANCY.csv'
+          manifest='data/raw/gmis/GMIS_20220420_20240207_manifest.json'
+          epip='data/analysis_ready/H01_EPI_DAILY_STRUCTURAL_JOIN_20261217.csv'
+          agep=root+'E00-13_age_daily_vrs_20240409/H01_VRS_national_age_daily.csv'
+          vrsp='data/raw/vrs/001243481_20240331.csv'
+          priorp='data/analysis_ready/H01_VRS_AGE_EPI_POLICY_GMIS_REPORTED_SNAPSHOT_JOIN_20261217.csv'
+          prior_agep='data/analysis_ready/H01_VRS_AGE_EPI_DAILY_STRUCTURAL_JOIN_20261217.csv'
+          bed=rows(bedp); assert len(bed)==1974
+          bi=idx(bed,lambda r:(r['period_start'],r['region_code']))
+          groups=collections.defaultdict(list)
+          for r in bed:
+              assert r['period_start']==r['period_end'] and r['analysis_permission']=='NOT_AUTHORIZED'
+              groups[r['period_start']].append(r)
+          assert len(groups)==42 and all(len(x)==47 for x in groups.values())
+          m=idx(json.loads(read(manifest))['source_files'],lambda r:r['date']);assert len(m)==34
+          epi=idx(rows(epip),lambda r:r['date']);assert all(r['region_code']=='00000' for r in epi.values())
+          old=idx(rows(prior_agep),lambda r:r['date'])
+          prior=idx(rows(priorp),lambda r:r['date']);assert len(prior)==7
+          vr=rows(vrsp)
+          def iso(d): return datetime.datetime.strptime(d,'%Y/%m/%d').date().isoformat()
+          vrs=idx(vr,lambda r:iso(r['date']))
+          age=idx(rows(agep),lambda r:(r['date'],r['age'],r['dose'],r['deceased'].lower()))
+          acols=[(a,code,str(d),b) for a,code in [('-64','le64'),('65-','ge65'),('UNK','UNK')] for d in range(1,8) for b in ['false','true']]
+          vcols=[k for k in vr[0] if k!='date']
+          ecols=[k for k in next(iter(epi.values())) if k not in ('date','region_code','analysis_permission','recorded_jst')]
+          pcols=['policy_stringency_index','policy_source_locator','policy_definition_version','policy_missing_reason']
+          out=[];checks=[];prior_checks=0;old_values=0
+          for d,g in sorted(groups.items()):
+              pairs=[r for r in g if num(r['numerator']) and num(r['denominator'])]
+              # Include zero-denominator pairs in total paired counts, never calculate a prefecture zero-denominator ratio.
+              n=sum(Decimal(r['numerator']) for r in pairs);den=sum(Decimal(r['denominator']) for r in pairs)
+              ratio=Decimal(100)*n/den if den else None
+              notes=[json.loads(r['notes']) for r in g]
+              observed=sum(r['value']!='' for r in g)
+              below=sum(num(str(x.get('report_rate',''))) and Decimal(str(x['report_rate']))<1 for x in notes)
+              if d in m:
+                  md=m[d]
+                  assert (n,den)==(Decimal(str(md['numerator'])),Decimal(str(md['denominator']))),(d,n,den,md)
+                  checks.append(d)
+              if d in prior:
+                  p=prior[d];assert n==Decimal(p['reported_inpatients_sum']) and den==Decimal(p['reported_ready_beds_sum'])
+                  assert abs(ratio-Decimal(p['reported_ratio_pct']))<Decimal('0.00000001')
+                  prior_checks+=1
+              r={'date':d,'region_code':'00000','gmis_prefecture_rows':len(g),'gmis_prefectures_numeric_pair':len(pairs),'gmis_prefectures_ratio_available':observed,'gmis_prefectures_report_rate_below_1':below,'gmis_prefectures_report_rate_unknown':sum(not num(str(x.get('report_rate',''))) for x in notes),'reported_inpatients_sum':str(n),'reported_ready_beds_sum':str(den),'reported_ratio_pct':str(ratio) if ratio is not None else '', 'gmis_definition_scope':'reporting facilities with recorded paired values; not all-facility occupancy','gmis_definition_versions':';'.join(sorted({x['definition_version'] for x in g})),'gmis_source_locators':';'.join(sorted({x['source_url'] for x in g})),'gmis_reported_facilities':str(m[d]['reported']) if d in m else '', 'gmis_published_facilities':str(m[d]['total']) if d in m else '', 'gmis_complete_pairs':str(m[d]['paired']) if d in m else ''}
+              er=epi.get(d,{})
+              r.update({k:er.get(k,'') for k in ecols})
+              r['epi_missing_reason']='' if d in epi else 'outside_saved_epi_common_period'
+              o=old.get(d,{})
+              r.update({k:o.get(k,'') for k in pcols})
+              if not r['policy_stringency_index']:r['policy_missing_reason']=r['policy_missing_reason'] or 'outside_saved_policy_period'
+              assert d in vrs
+              r.update({k:vrs[d][k] for k in vcols})
+              for k in vcols:
+                  if d in old: assert r[k]==old[d][k],(d,k);old_values+=1
+              for a,code,dose,b in acols:
+                  k=f'vrs_detail_age_{code}_dose_{dose}_deceased_{b}';v=age.get((d,a,dose,b),{}).get('count','')
+                  r[k]=v
+                  if d in old: assert v==old[d][k],(d,k,v,old[d][k]);old_values+=1
+              r['age_observed_cells']=sum(r[k]!='' for k in r if k.startswith('vrs_detail_age_'))
+              r['population_denominator']=''
+              r['population_denominator_missing_reason']='age definition and population reference date not matched'
+              r['vrs_scope']='daily published totals and detailed age series are separate snapshot populations; never sum them'
+              r['analysis_permission']='NOT_AUTHORIZED';r['quality']='HOLD';r['recorded_jst']=stamp
+              out.append(r)
+          assert len(checks)==34 and prior_checks==7
+          f1='data/analysis_ready/H01_VRS_EPI_GMIS_42_SNAPSHOT_STRUCTURAL_JOIN_20261217.csv'
+          f2='data/analysis_ready/H01_VRS_EPI_GMIS_COMMON_SNAPSHOT_20261217.csv'
+          common=[r for r in out if all(num(r[k]) for k in ['cases','severe_prevalent','death_report_increment','reported_ratio_pct'])]
+          stats={'all_dates':len(out),'first':out[0]['date'],'last':out[-1]['date'],'common_epi_dates':len(common),'common_policy_epi_dates':sum(num(r['policy_stringency_index']) for r in common),'new_common_epi_dates_vs_prior7':sum(r['date'] not in prior for r in common),'all_dates_vrs_numeric':sum(all(num(r[k]) for k in vcols) for r in out),'age_observation_cells':sum(r['age_observed_cells'] for r in out),'epi_missing_dates':sum(r['epi_missing_reason']!='' for r in out),'old_prior_seven_bed_sum_ratio_match':prior_checks,'new_34_manifest_total_match':len(checks),'existing_vrs_age_values_match':old_values,'age_blank_cells':sum(r['age_observed_cells']!=42 for r in out),'all_age_slots_blank_count':sum(42-r['age_observed_cells'] for r in out),'policy_blank_dates':sum(not r['policy_stringency_index'] for r in out),'common_dates_by_regime':dict(collections.Counter(r['report_regime'] for r in common)),'new_dates':sorted(set(groups)-set(prior))}
+          report={'recorded_jst':stamp,'source_commit':source,'source_blobs':{p:blob(read(p)) for p in [bedp,manifest,epip,agep,vrsp,priorp,prior_agep]},'H01':{'summary':stats,'outputs':[write(f1,out),write(f2,common)],'candidates':{'H01-P019':'Joint national snapshot proxy, not individual vaccination/severe incident/death risk','H01-P021':'Severe prevalence and reported ready-bed ratio','H01-P024':'Reported ready-bed ratio and death report increment','H01-P009':'reuse previous epi daily; no redundant build','H01-P013':'reuse previous VRS+epi daily','H01-P016':'reuse previous VRS+epi daily','H01-P017':'reuse previous VRS+epi daily','H01-P023':'reuse previous epi daily','SUP-1':'reuse previous policy+epi daily','SUP-2':'reuse previous policy+epi daily'},'limitations':['No causal or statistical analysis; not population-wide occupancy; age detail blanks mean no recorded key, not zero.','No inferred weekly alignment, no population denominator, reporting-regime differences retained.','Same dates for national aggregates do not imply person-level linkage or common sampling population.']},'analysis_permission':'NOT_GRANTED'}
+          rp='management/ETHICS_CANDIDATE_STRUCTURAL_JOIN_BATCH01_20261217.json'
+          pathlib.Path(rp).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+          save([f1,f2,rp],'H01 extend GMIS snapshot joint observations to 42 dates')
+          # H05-P007 national year exact join; no extrapolation of household outcomes.
+          ip=root+'C05-4.csv';up=root+'C02-2.csv';np=root+'C02-6.csv'
+          income=idx([r for r in rows(ip) if json.loads(r['category_code'])['indicator_code']=='001'],lambda r:(r['period_start'],r['period_end']))
+          unemp=idx([r for r in rows(up) if r['sex']=='total'],lambda r:(r['period_start'],r['period_end']))
+          nonreg=idx([r for r in rows(np) if r['sex']=='total'],lambda r:(r['period_start'],r['period_end']))
+          soc=[]
+          for k in sorted(set(income)&set(unemp)&set(nonreg)):
+              a,b,c=income[k],unemp[k],nonreg[k]
+              assert all(r['time_grain']=='year' and r['calendar_basis']=='calendar' and r['region_code']=='00000' for r in [a,b,c])
+              assert a['unit']=='万円' and b['unit']=='％' and c['unit']=='万人'
+              soc.append(dict(period_start=k[0],period_end=k[1],region_code='00000',household_mean_income_10k_yen=a['value'] if num(a['value']) else '',income_missing_reason=a['missing_reason'] or ('source_non_numeric' if not num(a['value']) else ''),unemployment_rate_pct=b['value'] if num(b['value']) else '',nonregular_employees_10k=c['value'] if num(c['value']) else '',income_source_locator=a['source_locator'],unemployment_source_locator=b['source_locator'],nonregular_source_locator=c['source_locator'],income_source_raw_value=a['value'],income_series=a['series_id'],unemployment_series=b['series_id'],nonregular_series=c['series_id'],scope='national calendar/income-year aggregates; not matched households or persons',quality='HOLD',analysis_permission='NOT_AUTHORIZED',recorded_jst=now()))
+          f3='data/analysis_ready/H05_EMPLOYMENT_HOUSEHOLD_INCOME_ANNUAL_STRUCTURAL_JOIN_20261217.csv'
+          report['H05']={'candidate':'H05-P007','summary':{'common_year_keys':len(soc),'all_three_numeric':sum(all(num(r[k]) for k in ['household_mean_income_10k_yen','unemployment_rate_pct','nonregular_employees_10k']) for r in soc),'income_missing_years':[r['period_start'][:4] for r in soc if not r['household_mean_income_10k_yen']]},'output':write(f3,soc),'sources':{p:blob(read(p)) for p in [ip,up,np]},'limitations':'National aggregates, nominal income; no household-linked employment status, no counterfactual; 2019 not imputed. H05-P003/J01 still need poverty, wages and consistent income year; C05-8 raw survey labels require source-specific confirmation before join.'}
+          report['recorded_jst']=now()
+          pathlib.Path(rp).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+          save([f3,rp],'H05 join annual employment and household income aggregates')
+          # Update existing candidate evidence, checkpoint, catalog and handoff, no permission alteration.
+          mp='management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json'
+          cp='management/ETHICS_PROGRESS_CHECKPOINT_20261217.json'
+          hp='docs/ETHICS_RESEARCH_EXECUTION_HANDOFF.md'
+          cat='management/MASTER_DATA_CATALOG.csv'
+          e=json.loads(pathlib.Path(mp).read_text()); newids=['H01-P019','H01-P021','H01-P024','H05-P007']
+          for r in e['candidates']:
+              if r['id'] in newids:
+                  r['structural_join_batch01']={'report':rp,'recorded_jst':report['recorded_jst'],'dataset':f3 if r['id']=='H05-P007' else f2,'status':'PROXY_SCOPE_JOINT_OBSERVATION_ONLY','analysis_permission':'NOT_GRANTED','limitations':report['H05']['limitations'] if r['id']=='H05-P007' else report['H01']['limitations']}
+                  if r.get('readiness_screen',{}).get('level')=='L1':
+                      r['readiness_screen'].update(level='L2',recorded_jst=report['recorded_jst'],basis='National aggregate structural joint observation; proxy and definition limitations remain; see '+rp)
+          counts=dict(collections.Counter(r['readiness_screen']['level'] for r in e['candidates']));counts.update({k:counts.get(k,0) for k in ['L0','L1','L2','L3','L4','L5']})
+          assert len(e['candidates'])==125
+          e['readiness_screen'].update(counts=counts,recorded_jst=report['recorded_jst'],status='VERIFIED_LOWER_BOUND_NOT_FINAL')
+          pathlib.Path(mp).write_text(json.dumps(e,ensure_ascii=False,indent=2)+'\n')
+          c=json.loads(pathlib.Path(cp).read_text());c['candidate_structural_join_batch01']={'report':rp,'recorded_jst':now(),'summary_H01':stats,'summary_H05':report['H05']['summary'],'readiness_counts':counts,'analysis_permission':'NOT_GRANTED'}
+          pathlib.Path(cp).write_text(json.dumps(c,ensure_ascii=False,indent=2)+'\n')
+          msg=report['recorded_jst']+' JST：H01 42実績日G-MIS×VRS×疫学の実構造結合 '+json.dumps(stats,ensure_ascii=False)+'。H05-P007全国年次雇用・世帯所得 '+json.dumps(report['H05']['summary'],ensure_ascii=False)+'。'+rp+'。L2限定候補 '+str(newids)+'、到達段階 '+str(counts)+'。定義同等・分析適格性・個人連結は未確認、HOLD/NOT_AUTHORIZED維持、週定義HOLD。本分析なし。'
+          with open(hp,'a',encoding='utf-8') as f:f.write('\n## 候補別実数値結合 第1バッチ\n\n'+msg+'\n')
+          # preserve every other row and all original catalog fields, only append evidence into notes.
+          with open(cat,encoding='utf-8',newline='') as f: catrows=list(csv.reader(f))
+          assert len(catrows)==111
+          for row in catrows[1:]:
+              if row[0] in ['DERIVED-BED-OCCUPANCY','E00-1','E00-7','E00-8','E00-13','P01-2','C02-2','C02-6','C05-4']:
+                  row[-1]+='；'+report['recorded_jst']+' JST：候補別構造結合の証拠 '+rp+'（原データ・採否・分析許可を変更せず）。'
+          with open(cat,'w',encoding='utf-8',newline='') as f:csv.writer(f,quoting=csv.QUOTE_ALL,lineterminator='\n').writerows(catrows)
+          save([mp,cp,hp,cat],'Record candidate joins in existing catalog and handoff')
+          
+          PY
