@@ -1,6 +1,6 @@
 # 研究実行計画・引継ぎ
 
-更新日時 JST：2026-12-17T19:01:31+09:00
+更新日時 JST：2026-12-17T19:35:18.750+09:00
 
 ## 目的・優先順位
 日本のCOVID-19対応の有効性と悪影響の5W1Hを実証的に検討し、倫理的課題と将来の政策改善につなげる。最上位計画を変更しない。Type Iは有効性、Type IIは悪影響・実態。結果を先取りしない。H01感染抑制、H02医療提供、H03健康、H04経済、H05雇用家計、H06支援、H07教育、H08社会構造、H09人権医療倫理、H10格差・代替（横断評価）。3変数以上も最終倫理アウトカムを明示する。
@@ -78,3 +78,13 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 ## H02 病床追加整備
 
 2026-12-17T19:09:12.960+09:00：H02病床2022-04-06追加47件、累計376件・8実績日。報告入院10449、即応病床37023。保存コミット5062208949358dbb635d2445c28b2c611733c1d6。原典 https://www.mhlw.go.jp/content/10900000/000936093.csv 。HOLD/NOT_AUTHORIZED。残34実績日、原本永続保存、救急結合未完了。原本との独立再照合は未実施。
+
+
+## H02 G-MIS 残34実績日の取得・統一CSV追加
+
+2026-12-17T19:35:18.750+09:00 JST：H02 G-MIS 公式一覧の2022-04-20～2024-02-07の34実績日原本を取得（9,042,381 bytes、原バイトZIP保存、34ファイルのSHA-256・ZIP CRC照合）。既存8日376行はバイト単位で維持し、34×47=1,598キー追加、累計42日1,974行・27列（新規実数割合1,557、欠測41＝茨城県掲載なし4、分母ゼロ37；旧376行の割合あり）。新規施設時点95,195、報告済92,381、未報告2,814を除外、報告済の分子分母片欠測57もペアから除外、完全ペア92,324。同日・県別の報告済完全ペアの入院中÷即応病床×100、全施設稼働率ではない。未掲載県・分母ゼロは空欄、補間・0補完なし、独立した列名抽出による1598キー再照合一致。原本ZIP・統一CSV・マニフェスト・再現コード4/4バイト完全一致。データコミット 4b3a8a99731ae7b23be2b8673e6b40e2be4f2723。HOLD/NOT_AUTHORIZED維持、計画・候補数・採用・分析許可を変更せず、本分析なし。残課題：救急等との定義一致共通キー結合、報告施設範囲・制度変化の比較可能性、旧8日の全期間原本独立照合の残り。4/6は並行DOT-AUD-20261217-277で原本・47県照合済。
+
+- [原本ZIP（34 CSV）](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/raw/gmis/GMIS_20220420_20240207_originals.zip)
+- [統一27列CSV](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_unified/rh10/derived/DERIVED-BED-OCCUPANCY.csv)
+- [取得日時・照合マニフェスト](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/raw/gmis/GMIS_20220420_20240207_manifest.json)
+- [再現コード](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/scripts/prepare_h02_gmis_34_snapshots_20261217.py)
