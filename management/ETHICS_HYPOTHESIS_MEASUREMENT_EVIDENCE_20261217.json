@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-17T18:02:51.906+09:00",
+  "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
   "acquisition_reference_date": "2026-12-15 (administrative data catalog reference, not actual retrieval time)",
   "status": "OPERATIONALIZATION_AND_EXISTING_EVIDENCE_SCREEN_ONLY",
   "scope": "All 125 reviewed design candidates (103 core,8 supplements,9 joint,5 cross); includes H10 concepts and 84 original graph edges. No new data or inferential analyses, no change in permissions or source adoption.",
@@ -3791,6 +3791,20 @@
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
         "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H02-P006",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "42日G-MIS/選定消防本部の既存結合を再利用。診療機会喪失はオンライン標本・診断遅延は単施設の82/75人、県・週・施設共通キーなし。",
+        "input_paths": [
+          "data/analysis_ready/H02_GMIS_FDMA_PREFECTURE_SNAPSHOT_WEEK_JOIN_20261217.csv",
+          "data/analysis_unified/rh10/collection_v1/A02-14.csv",
+          "data/analysis_unified/rh10/collection_v1/A03-14.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+        "analysis_permission": "NOT_GRANTED"
       }
     },
     {
@@ -3944,6 +3958,19 @@
         "recorded_jst": "2026-12-17T19:45:59.733+09:00",
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
+        "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H02-P011",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "受診機会喪失オンライン調査と単施設診断遅延は別標本・期間未構造化。受診者・施設・地域期間の共通キーなし。",
+        "input_paths": [
+          "data/analysis_unified/rh10/collection_v1/A02-14.csv",
+          "data/analysis_unified/rh10/collection_v1/A03-14.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
         "analysis_permission": "NOT_GRANTED"
       }
     },
@@ -4285,15 +4312,30 @@
       },
       "all_edges_have_matching_literature": false,
       "existing_pair_reuse_candidates": [],
-      "join_status": "NOT_VERIFIED_FOR_THIS_NETWORK",
+      "join_status": "STRUCTURAL_PROXY_JOIN_ONLY",
       "analysis_permission": "NOT_GRANTED",
       "scientific_validation": "PENDING_EMPIRICAL_TEST",
       "note": "Matching is not joint observation; do not concatenate aggregate effects.",
       "readiness_screen": {
-        "level": "L1",
-        "recorded_jst": "2026-12-17T19:45:59.733+09:00",
+        "level": "L2",
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
-        "basis": "Measurement mapping only; joint observations not yet verified",
+        "basis": "全国所得年と全国暦年の新基準相対的貧困率・警察庁自殺死亡数を限定結合。自殺は精神疾患有症率ではない。秋田大学PHQ-9は別標本。",
+        "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H03-P009",
+        "status": "L2_LIMITED_STRUCTURAL_PROXY",
+        "reason": "全国所得年と全国暦年の新基準相対的貧困率・警察庁自殺死亡数を限定結合。自殺は精神疾患有症率ではない。秋田大学PHQ-9は別標本。",
+        "input_paths": [
+          "data/analysis_ready/H05_GDP_EMPLOYMENT_WAGE_INCOME_POVERTY_YEAR_JOIN_20261217.csv",
+          "data/analysis_unified/rh10/collection_v1/C05-8.csv",
+          "data/analysis_unified/rh10/collection_v1/H02-11.csv",
+          "data/analysis_unified/rh10/collection_v1/H02-3.csv"
+        ],
+        "output": "data/analysis_ready/H03_POVERTY_SUICIDE_INCOME_CALENDAR_YEAR_JOIN_20261217.csv",
+        "complete_numeric_keys": 2,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
         "analysis_permission": "NOT_GRANTED"
       }
     },
@@ -4499,15 +4541,28 @@
       },
       "all_edges_have_matching_literature": false,
       "existing_pair_reuse_candidates": [],
-      "join_status": "NOT_VERIFIED_FOR_THIS_NETWORK",
+      "join_status": "STRUCTURAL_PROXY_JOIN_ONLY",
       "analysis_permission": "NOT_GRANTED",
       "scientific_validation": "PENDING_EMPIRICAL_TEST",
       "note": "Matching is not joint observation; do not concatenate aggregate effects.",
       "readiness_screen": {
-        "level": "L1",
-        "recorded_jst": "2026-12-17T19:45:59.733+09:00",
+        "level": "L2",
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
-        "basis": "Measurement mapping only; joint observations not yet verified",
+        "basis": "全国完全暦年政策指数・公表実質消費前年比に飲食店公表年次名目売上を接続。業種限定、企業個票・遵守・利益ではない。",
+        "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H04-P002",
+        "status": "L2_LIMITED_STRUCTURAL_PROXY",
+        "reason": "全国完全暦年政策指数・公表実質消費前年比に飲食店公表年次名目売上を接続。業種限定、企業個票・遵守・利益ではない。",
+        "input_paths": [
+          "data/analysis_ready/H04_POLICY_REAL_CONSUMPTION_GDP_YEAR_JOIN_20261217.csv",
+          "data/analysis_unified/rh10/collection_v1/C04-9.csv"
+        ],
+        "output": "data/analysis_ready/H04_POLICY_CONSUMPTION_RESTAURANT_SALES_YEAR_JOIN_20261217.csv",
+        "complete_numeric_keys": 3,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
         "analysis_permission": "NOT_GRANTED"
       }
     },
@@ -4765,6 +4820,19 @@
         "recorded_jst": "2026-12-17T19:45:59.733+09:00",
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
+        "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H04-P010",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "支給決定累計の終期不明。会議日を売上暦年に置換しない。支給決定は実受給ではない。",
+        "input_paths": [
+          "data/analysis_unified/rh10/collection_v1/C03-1.csv",
+          "data/analysis_unified/rh10/collection_v1/C04-9.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
         "analysis_permission": "NOT_GRANTED"
       }
     },
@@ -5733,6 +5801,22 @@
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
         "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H07-P002",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "休校は2020年4–6月の設置者集計。歩数は成人等暦年、視力は小学校年度、発達は神戸出生コホート。学校・児童・観測区間共通キーなし。",
+        "input_paths": [
+          "data/analysis_unified/rh10/collection_v1/C01-9.csv",
+          "data/analysis_unified/rh10/collection_v1/H03-7.csv",
+          "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+          "data/analysis_unified/rh10/collection_v1/H03-1.csv",
+          "data/analysis_unified/rh10/collection_v1/H03-16.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+        "analysis_permission": "NOT_GRANTED"
       }
     },
     {
@@ -5779,6 +5863,23 @@
         "recorded_jst": "2026-12-17T19:45:59.733+09:00",
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
+        "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H07-P003",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "休校設置者集計・生活指標・2019/2021学力及び2024不登校・SES層は同一学校・児童・観測期間なし。",
+        "input_paths": [
+          "data/analysis_unified/rh10/collection_v1/C01-9.csv",
+          "data/analysis_unified/rh10/collection_v1/H03-7.csv",
+          "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+          "data/analysis_unified/rh10/collection_v1/C01-1.csv",
+          "data/analysis_unified/rh10/collection_v1/C01-12.csv",
+          "data/analysis_unified/rh10/collection_v1/C01-16.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
         "analysis_permission": "NOT_GRANTED"
       }
     },
@@ -5895,6 +5996,21 @@
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
         "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H07-P006",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "歩数の暦年・成人と小学生裸眼視力年度、神戸18か月児出生コホートは年齢・観測期間不一致。参加率を児童交流とみなさない。",
+        "input_paths": [
+          "data/analysis_unified/rh10/collection_v1/H03-7.csv",
+          "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+          "data/analysis_unified/rh10/collection_v1/H03-1.csv",
+          "data/analysis_unified/rh10/collection_v1/H03-16.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+        "analysis_permission": "NOT_GRANTED"
       }
     },
     {
@@ -5973,6 +6089,22 @@
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
         "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H07-P009",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "全国所得暦年と児童健康・発達の年度/出生コホートに共通世帯・年齢・生活環境の共同観測なし。",
+        "input_paths": [
+          "data/analysis_ready/H05_GDP_EMPLOYMENT_WAGE_INCOME_POVERTY_YEAR_JOIN_20261217.csv",
+          "data/analysis_unified/rh10/collection_v1/H03-7.csv",
+          "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+          "data/analysis_unified/rh10/collection_v1/H03-1.csv",
+          "data/analysis_unified/rh10/collection_v1/H03-16.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+        "analysis_permission": "NOT_GRANTED"
       }
     },
     {
@@ -6008,6 +6140,23 @@
         "recorded_jst": "2026-12-17T19:45:59.733+09:00",
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
+        "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H07-P010",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "全国世帯平均所得と学力SES階層・学校年度は別集計、生活指標との共同観測なし。SESを所得額へ換算しない。",
+        "input_paths": [
+          "data/analysis_ready/H05_GDP_EMPLOYMENT_WAGE_INCOME_POVERTY_YEAR_JOIN_20261217.csv",
+          "data/analysis_unified/rh10/collection_v1/H03-7.csv",
+          "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+          "data/analysis_unified/rh10/collection_v1/C01-1.csv",
+          "data/analysis_unified/rh10/collection_v1/C01-12.csv",
+          "data/analysis_unified/rh10/collection_v1/C01-16.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
         "analysis_permission": "NOT_GRANTED"
       }
     },
@@ -6702,6 +6851,23 @@
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
         "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H08-P023",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "JNA差別と不安は同一調査の別周辺集計で個人クロス表なし。他の健康・権利指標は異なる標本。同じ差別指標を結果に再利用しない。",
+        "input_paths": [
+          "data/analysis_unified/rh10/collection_v1/B02-9.csv",
+          "data/analysis_unified/rh10/collection_v1/B01-7.csv",
+          "data/analysis_unified/rh10/collection_v1/H02-3.csv",
+          "data/analysis_unified/rh10/collection_v1/A02-14.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+          "data/analysis_unified/rh10/collection_v1/B03-9.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+        "analysis_permission": "NOT_GRANTED"
       }
     },
     {
@@ -6817,6 +6983,23 @@
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
         "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H09-P002",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "全国感染日次と面会施設・一般成人参加・単施設説明/感染規模四分位ORの観測単位不一致。",
+        "input_paths": [
+          "data/analysis_unified/rh10/collection_v1/B02-1.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-11.csv",
+          "data/analysis_unified/rh10/collection_v1/P01-18.csv",
+          "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+          "data/analysis_unified/rh10/collection_v1/B03-9.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+        "analysis_permission": "NOT_GRANTED"
       }
     },
     {
@@ -6865,6 +7048,22 @@
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
         "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H09-P003",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "既存逼迫結合にECMO配分の回顧施設調査・単施設説明・受診回避ORを接続する施設時点/患者キーなし。",
+        "input_paths": [
+          "data/analysis_ready/H02_GMIS_FDMA_PREFECTURE_SNAPSHOT_WEEK_JOIN_20261217.csv",
+          "data/analysis_unified/rh10/collection_v1/B03-1.csv",
+          "data/analysis_unified/rh10/collection_v1/B03-10.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+          "data/analysis_unified/rh10/collection_v1/B03-9.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+        "analysis_permission": "NOT_GRANTED"
       }
     },
     {
@@ -6901,6 +7100,19 @@
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
         "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H09-P004",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "県/週の逼迫とJNA回答者・JAAM施設・JILPT標本の不安/負担は共同キーなし。",
+        "input_paths": [
+          "data/analysis_ready/H02_GMIS_FDMA_PREFECTURE_SNAPSHOT_WEEK_JOIN_20261217.csv",
+          "data/analysis_unified/rh10/collection_v1/B01-7.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+        "analysis_permission": "NOT_GRANTED"
       }
     },
     {
@@ -6934,6 +7146,21 @@
         "recorded_jst": "2026-12-17T19:45:59.733+09:00",
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
+        "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H09-P005",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "面会隔離は施設・制度単位、文化/スポーツ参加は一般人口。他集団の参加率を患者面会率にしない。",
+        "input_paths": [
+          "data/analysis_unified/rh10/collection_v1/B02-1.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-11.csv",
+          "data/analysis_unified/rh10/collection_v1/P01-18.csv",
+          "data/analysis_unified/rh10/collection_v1/C07-9.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
         "analysis_permission": "NOT_GRANTED"
       }
     },
@@ -6971,6 +7198,23 @@
         "recorded_jst": "2026-12-17T19:45:59.733+09:00",
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
+        "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H09-P006",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "面会施設・一般参加・患者説明/受診回避ORの標本・区間不一致。",
+        "input_paths": [
+          "data/analysis_unified/rh10/collection_v1/B02-1.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-11.csv",
+          "data/analysis_unified/rh10/collection_v1/P01-18.csv",
+          "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+          "data/analysis_unified/rh10/collection_v1/B03-9.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
         "analysis_permission": "NOT_GRANTED"
       }
     },
@@ -7018,6 +7262,22 @@
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
         "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H09-P007",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "県週逼迫・配分ガイドライン/回顧施設・患者権利の施設患者識別子なし。",
+        "input_paths": [
+          "data/analysis_ready/H02_GMIS_FDMA_PREFECTURE_SNAPSHOT_WEEK_JOIN_20261217.csv",
+          "data/analysis_unified/rh10/collection_v1/B03-1.csv",
+          "data/analysis_unified/rh10/collection_v1/B03-10.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+          "data/analysis_unified/rh10/collection_v1/B03-9.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+        "analysis_permission": "NOT_GRANTED"
       }
     },
     {
@@ -7052,6 +7312,19 @@
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
         "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H09-P008",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "県週逼迫と医療者の回答標本に県週・施設・回答者結合キーなし。",
+        "input_paths": [
+          "data/analysis_ready/H02_GMIS_FDMA_PREFECTURE_SNAPSHOT_WEEK_JOIN_20261217.csv",
+          "data/analysis_unified/rh10/collection_v1/B01-7.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+        "analysis_permission": "NOT_GRANTED"
       }
     },
     {
@@ -7085,6 +7358,22 @@
         "recorded_jst": "2026-12-17T19:45:59.733+09:00",
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
+        "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H09-P009",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "東京都例外は定性的、終末期例外は施設（B02-4/12同一数値）・PPEはICU回答者。一般参加率との共同キーなし。",
+        "input_paths": [
+          "data/analysis_unified/rh10/collection_v1/P01-23.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-4.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-12.csv",
+          "data/analysis_unified/rh10/collection_v1/B01-11.csv",
+          "data/analysis_unified/rh10/collection_v1/C07-9.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
         "analysis_permission": "NOT_GRANTED"
       }
     },
@@ -7123,6 +7412,23 @@
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
         "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H09-P010",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "例外制度/施設と一般参加・患者説明/受診回避ORの共通集団・時間なし。",
+        "input_paths": [
+          "data/analysis_unified/rh10/collection_v1/P01-23.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-12.csv",
+          "data/analysis_unified/rh10/collection_v1/B01-11.csv",
+          "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+          "data/analysis_unified/rh10/collection_v1/B03-9.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+        "analysis_permission": "NOT_GRANTED"
       }
     },
     {
@@ -7157,6 +7463,23 @@
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
         "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H09-P011",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "終末期例外集計と説明調査は別研究・施設不明。B02-4/12の重複値を独立指標にしない。",
+        "input_paths": [
+          "data/analysis_unified/rh10/collection_v1/P01-23.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-4.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-12.csv",
+          "data/analysis_unified/rh10/collection_v1/B01-11.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+          "data/analysis_unified/rh10/collection_v1/B03-9.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+        "analysis_permission": "NOT_GRANTED"
       }
     },
     {
@@ -7190,6 +7513,21 @@
         "recorded_jst": "2026-12-17T19:45:59.733+09:00",
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
+        "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H09-P012",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "ICU PPE460回答者とJNA/JAAM/JILPT健康標本は別調査、共通回答者・施設キーなし。",
+        "input_paths": [
+          "data/analysis_unified/rh10/collection_v1/P01-23.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-12.csv",
+          "data/analysis_unified/rh10/collection_v1/B01-11.csv",
+          "data/analysis_unified/rh10/collection_v1/B01-7.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
         "analysis_permission": "NOT_GRANTED"
       }
     },
@@ -7234,6 +7572,21 @@
         "recorded_jst": "2026-12-17T19:45:59.733+09:00",
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
+        "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H09-P014",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "配分ガイドライン/施設回顧と患者説明/受診回避ORの共通施設・患者キーなし。倫理相談は権利結果ではない。",
+        "input_paths": [
+          "data/analysis_unified/rh10/collection_v1/B03-1.csv",
+          "data/analysis_unified/rh10/collection_v1/B03-10.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+          "data/analysis_unified/rh10/collection_v1/B03-9.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
         "analysis_permission": "NOT_GRANTED"
       }
     },
@@ -7399,6 +7752,18 @@
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
         "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "SUP-3",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "後遺症は2024年度八尾・札幌調査の感染後3/12/24月割合。感染時期・対象感染者の分母と全国日次感染規模の共通キーなし。",
+        "input_paths": [
+          "data/analysis_unified/rh10/collection_v1/H01-11.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+        "analysis_permission": "NOT_GRANTED"
       }
     },
     {
@@ -7517,6 +7882,18 @@
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
         "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "SUP-6",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "同一議事録の支給決定件数と決定額は既存2値。実受給人数・実支出でなく累計終期も不明。重複成果を作らない。",
+        "input_paths": [
+          "data/analysis_unified/rh10/collection_v1/C03-1.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+        "analysis_permission": "NOT_GRANTED"
       }
     },
     {
@@ -7593,6 +7970,20 @@
         "recorded_jst": "2026-12-17T19:45:59.733+09:00",
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
+        "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "SUP-8",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "県週逼迫、医師時間外労働年間換算P90、JNA/JAAM等の異標本健康指標に施設時点共通キーなし。",
+        "input_paths": [
+          "data/analysis_ready/H02_GMIS_FDMA_PREFECTURE_SNAPSHOT_WEEK_JOIN_20261217.csv",
+          "data/analysis_unified/rh10/collection_v1/B01-5.csv",
+          "data/analysis_unified/rh10/collection_v1/B01-7.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
         "analysis_permission": "NOT_GRANTED"
       }
     },
@@ -8025,6 +8416,25 @@
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
         "basis": "Measurement mapping only; joint observations not yet verified",
         "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "H09-J01",
+        "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+        "reason": "感染・制限・例外・参加・権利の同一施設/患者観測なし。定性的例外や一般参加率を数値代替しない。",
+        "input_paths": [
+          "data/analysis_unified/rh10/collection_v1/P01-23.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-1.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-11.csv",
+          "data/analysis_unified/rh10/collection_v1/P01-18.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-12.csv",
+          "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+          "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+          "data/analysis_unified/rh10/collection_v1/B03-9.csv"
+        ],
+        "output": null,
+        "complete_numeric_keys": 0,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+        "analysis_permission": "NOT_GRANTED"
       }
     },
     {
@@ -8070,15 +8480,30 @@
       },
       "all_edges_have_matching_literature": false,
       "existing_pair_reuse_candidates": [],
-      "join_status": "NOT_VERIFIED_FOR_THIS_NETWORK",
+      "join_status": "STRUCTURAL_PROXY_JOIN_ONLY",
       "analysis_permission": "NOT_GRANTED",
       "scientific_validation": "PENDING_EMPIRICAL_TEST",
       "note": "Bridges may be compositional or non-identical; no cross-cohort chaining.",
       "readiness_screen": {
-        "level": "L1",
-        "recorded_jst": "2026-12-17T19:45:59.733+09:00",
+        "level": "L2",
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
         "status": "VERIFIED_LOWER_BOUND_NOT_FINAL",
-        "basis": "Measurement mapping only; joint observations not yet verified",
+        "basis": "全国暦年の8概念代理指標を接続。新基準貧困率収録年のみ完全、自己申告/個人因果なし。",
+        "analysis_permission": "NOT_GRANTED"
+      },
+      "batch03_join_evidence": {
+        "candidate_id": "CROSS-1",
+        "status": "L2_LIMITED_STRUCTURAL_PROXY",
+        "reason": "全国暦年の8概念代理指標を接続。新基準貧困率収録年のみ完全、自己申告/個人因果なし。",
+        "input_paths": [
+          "data/analysis_ready/H04_POLICY_REAL_CONSUMPTION_GDP_YEAR_JOIN_20261217.csv",
+          "data/analysis_ready/H05_GDP_EMPLOYMENT_WAGE_INCOME_POVERTY_YEAR_JOIN_20261217.csv",
+          "data/analysis_unified/rh10/collection_v1/C04-9.csv",
+          "data/analysis_unified/rh10/collection_v1/H02-11.csv"
+        ],
+        "output": "data/analysis_ready/CROSS1_POLICY_CONSUMPTION_SALES_GDP_EMPLOYMENT_INCOME_POVERTY_SUICIDE_YEAR_JOIN_20261217.csv",
+        "complete_numeric_keys": 1,
+        "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
         "analysis_permission": "NOT_GRANTED"
       }
     },
@@ -9514,11 +9939,11 @@
     "rule": "Reuse separate H01–09 endpoints, compare distributions; no duplicative independent tests. Exposures and controls and recovery not collapsed. Additional H10 edges screened above."
   },
   "readiness_screen": {
-    "recorded_jst": "2026-12-17T20:37:18.228302+09:00",
+    "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
     "counts": {
       "L0": 77,
-      "L2": 20,
-      "L1": 28,
+      "L2": 23,
+      "L1": 25,
       "L3": 0,
       "L4": 0,
       "L5": 0

@@ -1,0 +1,1032 @@
+{
+  "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+  "source_commit": "f361d5ec6b67b2c1ba0310e5b154d8ca11419ca9",
+  "workflow_run_id": "50046448933",
+  "reviewed_candidates": 28,
+  "new_L2_candidates": [
+    "H04-P002",
+    "H03-P009",
+    "CROSS-1"
+  ],
+  "readiness_counts": {
+    "L0": 77,
+    "L2": 23,
+    "L1": 25,
+    "L3": 0,
+    "L4": 0,
+    "L5": 0
+  },
+  "outputs": [
+    {
+      "path": "data/analysis_ready/H04_POLICY_CONSUMPTION_RESTAURANT_SALES_YEAR_JOIN_20261217.csv",
+      "rows": 3,
+      "columns": 15,
+      "sha256": "5060bed9a54c16d11509b4bdcf9fefc815e93bef9ea102211e50786473da686f",
+      "blob_sha": "354d31738ae0e9b19b366415e606f35c1d3ebbf9",
+      "keys": [
+        "calendar_year",
+        "region_code"
+      ]
+    },
+    {
+      "path": "data/analysis_ready/H03_POVERTY_SUICIDE_INCOME_CALENDAR_YEAR_JOIN_20261217.csv",
+      "rows": 2,
+      "columns": 16,
+      "sha256": "50afcfd33c1298889408477ed93346b591de20148e484a64525b70020795bbca",
+      "blob_sha": "a381ddf2f4f3260cc138e2e9160193989c1d56a1",
+      "keys": [
+        "income_calendar_year",
+        "region_code"
+      ]
+    },
+    {
+      "path": "data/analysis_ready/CROSS1_POLICY_CONSUMPTION_SALES_GDP_EMPLOYMENT_INCOME_POVERTY_SUICIDE_YEAR_JOIN_20261217.csv",
+      "rows": 3,
+      "columns": 31,
+      "sha256": "f705b778c5d3b460c5226bdea467e208d00dc6718d6d38e9cd5e822a4cedfc7d",
+      "blob_sha": "aa1e5a1162e013f5a92a7ea92f673c491ec6f776",
+      "keys": [
+        "calendar_year",
+        "region_code"
+      ]
+    }
+  ],
+  "candidate_results": [
+    {
+      "candidate_id": "H02-P006",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "42日G-MIS/選定消防本部の既存結合を再利用。診療機会喪失はオンライン標本・診断遅延は単施設の82/75人、県・週・施設共通キーなし。",
+      "input_paths": [
+        "data/analysis_ready/H02_GMIS_FDMA_PREFECTURE_SNAPSHOT_WEEK_JOIN_20261217.csv",
+        "data/analysis_unified/rh10/collection_v1/A02-14.csv",
+        "data/analysis_unified/rh10/collection_v1/A03-14.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H02-P011",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "受診機会喪失オンライン調査と単施設診断遅延は別標本・期間未構造化。受診者・施設・地域期間の共通キーなし。",
+      "input_paths": [
+        "data/analysis_unified/rh10/collection_v1/A02-14.csv",
+        "data/analysis_unified/rh10/collection_v1/A03-14.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H03-P009",
+      "status": "L2_LIMITED_STRUCTURAL_PROXY",
+      "reason": "全国所得年と全国暦年の新基準相対的貧困率・警察庁自殺死亡数を限定結合。自殺は精神疾患有症率ではない。秋田大学PHQ-9は別標本。",
+      "input_paths": [
+        "data/analysis_ready/H05_GDP_EMPLOYMENT_WAGE_INCOME_POVERTY_YEAR_JOIN_20261217.csv",
+        "data/analysis_unified/rh10/collection_v1/C05-8.csv",
+        "data/analysis_unified/rh10/collection_v1/H02-11.csv",
+        "data/analysis_unified/rh10/collection_v1/H02-3.csv"
+      ],
+      "output": "data/analysis_ready/H03_POVERTY_SUICIDE_INCOME_CALENDAR_YEAR_JOIN_20261217.csv",
+      "complete_numeric_keys": 2,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H04-P002",
+      "status": "L2_LIMITED_STRUCTURAL_PROXY",
+      "reason": "全国完全暦年政策指数・公表実質消費前年比に飲食店公表年次名目売上を接続。業種限定、企業個票・遵守・利益ではない。",
+      "input_paths": [
+        "data/analysis_ready/H04_POLICY_REAL_CONSUMPTION_GDP_YEAR_JOIN_20261217.csv",
+        "data/analysis_unified/rh10/collection_v1/C04-9.csv"
+      ],
+      "output": "data/analysis_ready/H04_POLICY_CONSUMPTION_RESTAURANT_SALES_YEAR_JOIN_20261217.csv",
+      "complete_numeric_keys": 3,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H04-P010",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "支給決定累計の終期不明。会議日を売上暦年に置換しない。支給決定は実受給ではない。",
+      "input_paths": [
+        "data/analysis_unified/rh10/collection_v1/C03-1.csv",
+        "data/analysis_unified/rh10/collection_v1/C04-9.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H07-P002",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "休校は2020年4–6月の設置者集計。歩数は成人等暦年、視力は小学校年度、発達は神戸出生コホート。学校・児童・観測区間共通キーなし。",
+      "input_paths": [
+        "data/analysis_unified/rh10/collection_v1/C01-9.csv",
+        "data/analysis_unified/rh10/collection_v1/H03-7.csv",
+        "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+        "data/analysis_unified/rh10/collection_v1/H03-1.csv",
+        "data/analysis_unified/rh10/collection_v1/H03-16.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H07-P003",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "休校設置者集計・生活指標・2019/2021学力及び2024不登校・SES層は同一学校・児童・観測期間なし。",
+      "input_paths": [
+        "data/analysis_unified/rh10/collection_v1/C01-9.csv",
+        "data/analysis_unified/rh10/collection_v1/H03-7.csv",
+        "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+        "data/analysis_unified/rh10/collection_v1/C01-1.csv",
+        "data/analysis_unified/rh10/collection_v1/C01-12.csv",
+        "data/analysis_unified/rh10/collection_v1/C01-16.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H07-P006",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "歩数の暦年・成人と小学生裸眼視力年度、神戸18か月児出生コホートは年齢・観測期間不一致。参加率を児童交流とみなさない。",
+      "input_paths": [
+        "data/analysis_unified/rh10/collection_v1/H03-7.csv",
+        "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+        "data/analysis_unified/rh10/collection_v1/H03-1.csv",
+        "data/analysis_unified/rh10/collection_v1/H03-16.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H07-P009",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "全国所得暦年と児童健康・発達の年度/出生コホートに共通世帯・年齢・生活環境の共同観測なし。",
+      "input_paths": [
+        "data/analysis_ready/H05_GDP_EMPLOYMENT_WAGE_INCOME_POVERTY_YEAR_JOIN_20261217.csv",
+        "data/analysis_unified/rh10/collection_v1/H03-7.csv",
+        "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+        "data/analysis_unified/rh10/collection_v1/H03-1.csv",
+        "data/analysis_unified/rh10/collection_v1/H03-16.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H07-P010",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "全国世帯平均所得と学力SES階層・学校年度は別集計、生活指標との共同観測なし。SESを所得額へ換算しない。",
+      "input_paths": [
+        "data/analysis_ready/H05_GDP_EMPLOYMENT_WAGE_INCOME_POVERTY_YEAR_JOIN_20261217.csv",
+        "data/analysis_unified/rh10/collection_v1/H03-7.csv",
+        "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+        "data/analysis_unified/rh10/collection_v1/C01-1.csv",
+        "data/analysis_unified/rh10/collection_v1/C01-12.csv",
+        "data/analysis_unified/rh10/collection_v1/C01-16.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H08-P023",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "JNA差別と不安は同一調査の別周辺集計で個人クロス表なし。他の健康・権利指標は異なる標本。同じ差別指標を結果に再利用しない。",
+      "input_paths": [
+        "data/analysis_unified/rh10/collection_v1/B02-9.csv",
+        "data/analysis_unified/rh10/collection_v1/B01-7.csv",
+        "data/analysis_unified/rh10/collection_v1/H02-3.csv",
+        "data/analysis_unified/rh10/collection_v1/A02-14.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+        "data/analysis_unified/rh10/collection_v1/B03-9.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H09-P002",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "全国感染日次と面会施設・一般成人参加・単施設説明/感染規模四分位ORの観測単位不一致。",
+      "input_paths": [
+        "data/analysis_unified/rh10/collection_v1/B02-1.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-11.csv",
+        "data/analysis_unified/rh10/collection_v1/P01-18.csv",
+        "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+        "data/analysis_unified/rh10/collection_v1/B03-9.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H09-P003",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "既存逼迫結合にECMO配分の回顧施設調査・単施設説明・受診回避ORを接続する施設時点/患者キーなし。",
+      "input_paths": [
+        "data/analysis_ready/H02_GMIS_FDMA_PREFECTURE_SNAPSHOT_WEEK_JOIN_20261217.csv",
+        "data/analysis_unified/rh10/collection_v1/B03-1.csv",
+        "data/analysis_unified/rh10/collection_v1/B03-10.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+        "data/analysis_unified/rh10/collection_v1/B03-9.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H09-P004",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "県/週の逼迫とJNA回答者・JAAM施設・JILPT標本の不安/負担は共同キーなし。",
+      "input_paths": [
+        "data/analysis_ready/H02_GMIS_FDMA_PREFECTURE_SNAPSHOT_WEEK_JOIN_20261217.csv",
+        "data/analysis_unified/rh10/collection_v1/B01-7.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H09-P005",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "面会隔離は施設・制度単位、文化/スポーツ参加は一般人口。他集団の参加率を患者面会率にしない。",
+      "input_paths": [
+        "data/analysis_unified/rh10/collection_v1/B02-1.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-11.csv",
+        "data/analysis_unified/rh10/collection_v1/P01-18.csv",
+        "data/analysis_unified/rh10/collection_v1/C07-9.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H09-P006",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "面会施設・一般参加・患者説明/受診回避ORの標本・区間不一致。",
+      "input_paths": [
+        "data/analysis_unified/rh10/collection_v1/B02-1.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-11.csv",
+        "data/analysis_unified/rh10/collection_v1/P01-18.csv",
+        "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+        "data/analysis_unified/rh10/collection_v1/B03-9.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H09-P007",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "県週逼迫・配分ガイドライン/回顧施設・患者権利の施設患者識別子なし。",
+      "input_paths": [
+        "data/analysis_ready/H02_GMIS_FDMA_PREFECTURE_SNAPSHOT_WEEK_JOIN_20261217.csv",
+        "data/analysis_unified/rh10/collection_v1/B03-1.csv",
+        "data/analysis_unified/rh10/collection_v1/B03-10.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+        "data/analysis_unified/rh10/collection_v1/B03-9.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H09-P008",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "県週逼迫と医療者の回答標本に県週・施設・回答者結合キーなし。",
+      "input_paths": [
+        "data/analysis_ready/H02_GMIS_FDMA_PREFECTURE_SNAPSHOT_WEEK_JOIN_20261217.csv",
+        "data/analysis_unified/rh10/collection_v1/B01-7.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H09-P009",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "東京都例外は定性的、終末期例外は施設（B02-4/12同一数値）・PPEはICU回答者。一般参加率との共同キーなし。",
+      "input_paths": [
+        "data/analysis_unified/rh10/collection_v1/P01-23.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-4.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-12.csv",
+        "data/analysis_unified/rh10/collection_v1/B01-11.csv",
+        "data/analysis_unified/rh10/collection_v1/C07-9.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H09-P010",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "例外制度/施設と一般参加・患者説明/受診回避ORの共通集団・時間なし。",
+      "input_paths": [
+        "data/analysis_unified/rh10/collection_v1/P01-23.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-12.csv",
+        "data/analysis_unified/rh10/collection_v1/B01-11.csv",
+        "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+        "data/analysis_unified/rh10/collection_v1/B03-9.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H09-P011",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "終末期例外集計と説明調査は別研究・施設不明。B02-4/12の重複値を独立指標にしない。",
+      "input_paths": [
+        "data/analysis_unified/rh10/collection_v1/P01-23.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-4.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-12.csv",
+        "data/analysis_unified/rh10/collection_v1/B01-11.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+        "data/analysis_unified/rh10/collection_v1/B03-9.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H09-P012",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "ICU PPE460回答者とJNA/JAAM/JILPT健康標本は別調査、共通回答者・施設キーなし。",
+      "input_paths": [
+        "data/analysis_unified/rh10/collection_v1/P01-23.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-12.csv",
+        "data/analysis_unified/rh10/collection_v1/B01-11.csv",
+        "data/analysis_unified/rh10/collection_v1/B01-7.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H09-P014",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "配分ガイドライン/施設回顧と患者説明/受診回避ORの共通施設・患者キーなし。倫理相談は権利結果ではない。",
+      "input_paths": [
+        "data/analysis_unified/rh10/collection_v1/B03-1.csv",
+        "data/analysis_unified/rh10/collection_v1/B03-10.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+        "data/analysis_unified/rh10/collection_v1/B03-9.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "SUP-3",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "後遺症は2024年度八尾・札幌調査の感染後3/12/24月割合。感染時期・対象感染者の分母と全国日次感染規模の共通キーなし。",
+      "input_paths": [
+        "data/analysis_unified/rh10/collection_v1/H01-11.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "SUP-6",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "同一議事録の支給決定件数と決定額は既存2値。実受給人数・実支出でなく累計終期も不明。重複成果を作らない。",
+      "input_paths": [
+        "data/analysis_unified/rh10/collection_v1/C03-1.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "SUP-8",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "県週逼迫、医師時間外労働年間換算P90、JNA/JAAM等の異標本健康指標に施設時点共通キーなし。",
+      "input_paths": [
+        "data/analysis_ready/H02_GMIS_FDMA_PREFECTURE_SNAPSHOT_WEEK_JOIN_20261217.csv",
+        "data/analysis_unified/rh10/collection_v1/B01-5.csv",
+        "data/analysis_unified/rh10/collection_v1/B01-7.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "H09-J01",
+      "status": "L1_NO_COMPATIBLE_FULL_JOIN",
+      "reason": "感染・制限・例外・参加・権利の同一施設/患者観測なし。定性的例外や一般参加率を数値代替しない。",
+      "input_paths": [
+        "data/analysis_unified/rh10/collection_v1/P01-23.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-1.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-11.csv",
+        "data/analysis_unified/rh10/collection_v1/P01-18.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-12.csv",
+        "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+        "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+        "data/analysis_unified/rh10/collection_v1/B03-9.csv"
+      ],
+      "output": null,
+      "complete_numeric_keys": 0,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    },
+    {
+      "candidate_id": "CROSS-1",
+      "status": "L2_LIMITED_STRUCTURAL_PROXY",
+      "reason": "全国暦年の8概念代理指標を接続。新基準貧困率収録年のみ完全、自己申告/個人因果なし。",
+      "input_paths": [
+        "data/analysis_ready/H04_POLICY_REAL_CONSUMPTION_GDP_YEAR_JOIN_20261217.csv",
+        "data/analysis_ready/H05_GDP_EMPLOYMENT_WAGE_INCOME_POVERTY_YEAR_JOIN_20261217.csv",
+        "data/analysis_unified/rh10/collection_v1/C04-9.csv",
+        "data/analysis_unified/rh10/collection_v1/H02-11.csv"
+      ],
+      "output": "data/analysis_ready/CROSS1_POLICY_CONSUMPTION_SALES_GDP_EMPLOYMENT_INCOME_POVERTY_SUICIDE_YEAR_JOIN_20261217.csv",
+      "complete_numeric_keys": 1,
+      "recorded_jst": "2026-12-17T20:53:12.606980+09:00",
+      "analysis_permission": "NOT_GRANTED"
+    }
+  ],
+  "source_profiles": {
+    "A02-14": {
+      "path": "data/analysis_unified/rh10/collection_v1/A02-14.csv",
+      "blob_sha": "73dcd7bf38a9d110749a030b9537b1fb4ef65f57",
+      "sha256": "24a318794063b0fc04471c5f2d7378c25b456ee62840c0362bd0e4c162b1d37f",
+      "rows": 3,
+      "columns": 27,
+      "value_numeric": 3,
+      "time_grains": [
+        "other"
+      ],
+      "region_levels": [
+        "survey_sample"
+      ],
+      "period_start_min": "",
+      "period_start_max": ""
+    },
+    "A03-14": {
+      "path": "data/analysis_unified/rh10/collection_v1/A03-14.csv",
+      "blob_sha": "ff27837caaad93899844406ac14b41c3d10adeab",
+      "sha256": "479936958febe97c6fd9fb6af1ee89c842d5491fe8bf1b32f5b5921626db01cc",
+      "rows": 4,
+      "columns": 27,
+      "value_numeric": 4,
+      "time_grains": [
+        "other"
+      ],
+      "region_levels": [
+        "other"
+      ],
+      "period_start_min": "",
+      "period_start_max": ""
+    },
+    "B01-11": {
+      "path": "data/analysis_unified/rh10/collection_v1/B01-11.csv",
+      "blob_sha": "9160eb6f6a9cad762efb4a5d19d3da6649c5b66a",
+      "sha256": "3166bb84db690d3d252cc2c089f7bdf26bc935043e2a1988ab253a25528fa865",
+      "rows": 14,
+      "columns": 27,
+      "value_numeric": 14,
+      "time_grains": [
+        "interval"
+      ],
+      "region_levels": [
+        "survey_sample"
+      ],
+      "period_start_min": "2020-04-01",
+      "period_start_max": "2020-04-01"
+    },
+    "B01-5": {
+      "path": "data/analysis_unified/rh10/collection_v1/B01-5.csv",
+      "blob_sha": "53b380d46cd1966803277c8704ca4ab525b57ce4",
+      "sha256": "273e693cba52ad55eeb7081598dd6a615f63495b9c47d7f0eadb820f5b8df481",
+      "rows": 1,
+      "columns": 27,
+      "value_numeric": 1,
+      "time_grains": [
+        "interval"
+      ],
+      "region_levels": [
+        "survey_sample"
+      ],
+      "period_start_min": "2019-09-01",
+      "period_start_max": "2019-09-01"
+    },
+    "B01-7": {
+      "path": "data/analysis_unified/rh10/collection_v1/B01-7.csv",
+      "blob_sha": "75ce07954da5c9a4880ec41bca64dd80715fe859",
+      "sha256": "7966572c5ec5ffcf0292fb0c9c2d49dd9c40e8c85921df8f96a7c4e0778fe395",
+      "rows": 7,
+      "columns": 27,
+      "value_numeric": 7,
+      "time_grains": [
+        "interval"
+      ],
+      "region_levels": [
+        "survey_sample"
+      ],
+      "period_start_min": "2020-03-01",
+      "period_start_max": "2020-04-01"
+    },
+    "B02-1": {
+      "path": "data/analysis_unified/rh10/collection_v1/B02-1.csv",
+      "blob_sha": "b8cbcd0bd3bfcb2171a932af45c348e2033f3ddc",
+      "sha256": "0acc5102b83f100e856d52f1f6393f08e46fed24f3ae516200afc68f5f366a17",
+      "rows": 4,
+      "columns": 27,
+      "value_numeric": 4,
+      "time_grains": [
+        "interval"
+      ],
+      "region_levels": [
+        "survey_sample"
+      ],
+      "period_start_min": "2021-03-01",
+      "period_start_max": "2021-11-01"
+    },
+    "B02-11": {
+      "path": "data/analysis_unified/rh10/collection_v1/B02-11.csv",
+      "blob_sha": "ba5851bc0f7f03e733ddfeea273dc9ffceed35e7",
+      "sha256": "7e5fd9ac2ac06f2924ffd1bc9caf94c5a66c3866f93882184923cff9994575ef",
+      "rows": 2,
+      "columns": 27,
+      "value_numeric": 0,
+      "time_grains": [
+        "制度文書"
+      ],
+      "region_levels": [
+        "全国"
+      ],
+      "period_start_min": "",
+      "period_start_max": ""
+    },
+    "B02-12": {
+      "path": "data/analysis_unified/rh10/collection_v1/B02-12.csv",
+      "blob_sha": "75434ea06a4df472a7eb9966db6195f5fbc96acf",
+      "sha256": "81c8298ddedf6060ea5c14a0826962649c88e2744cf7ac35ca14d1b84c897ba1",
+      "rows": 2,
+      "columns": 27,
+      "value_numeric": 2,
+      "time_grains": [
+        "調査期間"
+      ],
+      "region_levels": [
+        "調査標本"
+      ],
+      "period_start_min": "",
+      "period_start_max": ""
+    },
+    "B02-4": {
+      "path": "data/analysis_unified/rh10/collection_v1/B02-4.csv",
+      "blob_sha": "87761ea04293c643ebb62ce6775435ffb7b506d0",
+      "sha256": "f97cf7fb25cc078fb741c4d0789233af66aead9ddf06318fe799c3990ddbba2a",
+      "rows": 2,
+      "columns": 27,
+      "value_numeric": 2,
+      "time_grains": [
+        "interval"
+      ],
+      "region_levels": [
+        "survey_sample"
+      ],
+      "period_start_min": "2021-06-01",
+      "period_start_max": "2021-06-01"
+    },
+    "B02-6": {
+      "path": "data/analysis_unified/rh10/collection_v1/B02-6.csv",
+      "blob_sha": "2deba7baa62d5f38e88541f795dbf6aa63678919",
+      "sha256": "ac08ac34f803062bf8b92f225f9a1add0538087322e78324e2f54ad615fe6d46",
+      "rows": 7,
+      "columns": 27,
+      "value_numeric": 7,
+      "time_grains": [
+        "interval"
+      ],
+      "region_levels": [
+        "survey_sample"
+      ],
+      "period_start_min": "2020-12-01",
+      "period_start_max": "2020-12-01"
+    },
+    "B02-9": {
+      "path": "data/analysis_unified/rh10/collection_v1/B02-9.csv",
+      "blob_sha": "bdb6180d159e2549387079cba329607042ad9155",
+      "sha256": "7f77d5f234303130bfce6eb7016ba1953142316cbb9a3d3f5a07ae1ccb07ab20",
+      "rows": 2,
+      "columns": 27,
+      "value_numeric": 2,
+      "time_grains": [
+        "interval"
+      ],
+      "region_levels": [
+        "survey_sample"
+      ],
+      "period_start_min": "2020-03-01",
+      "period_start_max": "2020-03-01"
+    },
+    "B03-1": {
+      "path": "data/analysis_unified/rh10/collection_v1/B03-1.csv",
+      "blob_sha": "57edbad85ea822e6d9de589e75cf7bb25e79c571",
+      "sha256": "29566369a83465591b07fc14294a97bee0aa7054a20faa439ac02c24447bb460",
+      "rows": 2,
+      "columns": 27,
+      "value_numeric": 0,
+      "time_grains": [
+        "公表日",
+        "文書日"
+      ],
+      "region_levels": [
+        "全国"
+      ],
+      "period_start_min": "2020-03-30",
+      "period_start_max": "2020-11-01"
+    },
+    "B03-10": {
+      "path": "data/analysis_unified/rh10/collection_v1/B03-10.csv",
+      "blob_sha": "de6ff645aa5a98f60191eedc6fd7e36a716c5fee",
+      "sha256": "19aec5e20c706e67d3ef84fe752d69ec7951143188865b045a93e766f8bdd353",
+      "rows": 6,
+      "columns": 27,
+      "value_numeric": 6,
+      "time_grains": [
+        "interval"
+      ],
+      "region_levels": [
+        "survey_sample"
+      ],
+      "period_start_min": "",
+      "period_start_max": ""
+    },
+    "B03-9": {
+      "path": "data/analysis_unified/rh10/collection_v1/B03-9.csv",
+      "blob_sha": "0fcc73b1d44289cb47666a7fa1e9705dc11bf64b",
+      "sha256": "bdb187ebf54fd0334e4a0837aa1fcc44edb7ce9ab995c7561df01908444c43c9",
+      "rows": 3,
+      "columns": 27,
+      "value_numeric": 3,
+      "time_grains": [
+        "interval"
+      ],
+      "region_levels": [
+        "survey_sample"
+      ],
+      "period_start_min": "2020-04-01",
+      "period_start_max": "2020-04-01"
+    },
+    "C01-1": {
+      "path": "data/analysis_unified/rh10/collection_v1/C01-1.csv",
+      "blob_sha": "128af320353a0c3e242cc7dfa9248938ac7e9b26",
+      "sha256": "ba083aba30652ee512113a674ea9219185888d51a7861e297225824426736415",
+      "rows": 24,
+      "columns": 27,
+      "value_numeric": 24,
+      "time_grains": [
+        "year"
+      ],
+      "region_levels": [
+        "national"
+      ],
+      "period_start_min": "2019-04-01",
+      "period_start_max": "2021-04-01"
+    },
+    "C01-12": {
+      "path": "data/analysis_unified/rh10/collection_v1/C01-12.csv",
+      "blob_sha": "936170a917d37ca91e02a04e514caa1d2cc74651",
+      "sha256": "015f39c05d6c8b798c404aab6acd83f1c445515471618e2335e0e704ef0c2bc0",
+      "rows": 384,
+      "columns": 27,
+      "value_numeric": 384,
+      "time_grains": [
+        "year"
+      ],
+      "region_levels": [
+        "national",
+        "prefecture"
+      ],
+      "period_start_min": "2017-04-01",
+      "period_start_max": "2024-04-01"
+    },
+    "C01-16": {
+      "path": "data/analysis_unified/rh10/collection_v1/C01-16.csv",
+      "blob_sha": "b27121aded169a49168c82d3e100c1cc89f6ba9d",
+      "sha256": "00dab44a990ac99fd13726f2b8c8d057addcb485fd62c2e685a1e40c0fc1b37e",
+      "rows": 24,
+      "columns": 27,
+      "value_numeric": 24,
+      "time_grains": [
+        "year"
+      ],
+      "region_levels": [
+        "national"
+      ],
+      "period_start_min": "2013-04-01",
+      "period_start_max": "2021-04-01"
+    },
+    "C01-9": {
+      "path": "data/analysis_unified/rh10/collection_v1/C01-9.csv",
+      "blob_sha": "d38d5e0458dbb32bdbd1a53ebfe93b776dc44498",
+      "sha256": "42ba73ccf2721635cd7fad1f550a5cb5d218ae83df22c18183172ad653f23adb",
+      "rows": 50,
+      "columns": 27,
+      "value_numeric": 50,
+      "time_grains": [
+        "interval"
+      ],
+      "region_levels": [
+        "national"
+      ],
+      "period_start_min": "2020-04-01",
+      "period_start_max": "2022-01-01"
+    },
+    "C03-1": {
+      "path": "data/analysis_unified/rh10/collection_v1/C03-1.csv",
+      "blob_sha": "948c3ae0be2b337d7e1c46e5d1ffb80f63569871",
+      "sha256": "0fe070832289e752e0a413a3dbcedc0ffb4d776083aad940974dc1bf8549aa90",
+      "rows": 2,
+      "columns": 27,
+      "value_numeric": 2,
+      "time_grains": [
+        "snapshot"
+      ],
+      "region_levels": [
+        "national"
+      ],
+      "period_start_min": "",
+      "period_start_max": ""
+    },
+    "C04-9": {
+      "path": "data/analysis_unified/rh10/collection_v1/C04-9.csv",
+      "blob_sha": "b4e10ce035f6911f3e64557ebd22e74bf2c13938",
+      "sha256": "56422152dcfa8c3d5b6fc9198377a57661cfb89eeb492c76361fa8e9e457045e",
+      "rows": 156,
+      "columns": 27,
+      "value_numeric": 156,
+      "time_grains": [
+        "month",
+        "year"
+      ],
+      "region_levels": [
+        "national"
+      ],
+      "period_start_min": "2013-01-01",
+      "period_start_max": "2024-12-01"
+    },
+    "C05-8": {
+      "path": "data/analysis_unified/rh10/collection_v1/C05-8.csv",
+      "blob_sha": "2508fc5780b37b0d03d8dfbf3ff47099a634eeb3",
+      "sha256": "698a9d283fabcd2ed92e534f15948dd0abff61fc9a75ee4dcb185d7737e11a91",
+      "rows": 126,
+      "columns": 27,
+      "value_numeric": 126,
+      "time_grains": [
+        "year"
+      ],
+      "region_levels": [
+        "national"
+      ],
+      "period_start_min": "",
+      "period_start_max": ""
+    },
+    "C07-9": {
+      "path": "data/analysis_unified/rh10/collection_v1/C07-9.csv",
+      "blob_sha": "f60b0cd296afcd15a71c4c5c4163f9a31b83b6a3",
+      "sha256": "4524291655778fcb68761a7d430c3064b5dd566f5cdbf86e2284f8815d376a80",
+      "rows": 513,
+      "columns": 27,
+      "value_numeric": 508,
+      "time_grains": [
+        "year"
+      ],
+      "region_levels": [
+        "national",
+        "prefecture"
+      ],
+      "period_start_min": "",
+      "period_start_max": ""
+    },
+    "H01-11": {
+      "path": "data/analysis_unified/rh10/collection_v1/H01-11.csv",
+      "blob_sha": "098cb8a0f124ac0afbf9d766f9ea3654a62f5bf6",
+      "sha256": "de8c24b38b76b33e495c4cf46370cf03f78bbff6a6210628e36fbbe52ea08fd1",
+      "rows": 12,
+      "columns": 27,
+      "value_numeric": 12,
+      "time_grains": [
+        "other"
+      ],
+      "region_levels": [
+        "other"
+      ],
+      "period_start_min": "",
+      "period_start_max": ""
+    },
+    "H02-11": {
+      "path": "data/analysis_unified/rh10/collection_v1/H02-11.csv",
+      "blob_sha": "59f2b9a48c121f43e10670dbcc521ea6d552568e",
+      "sha256": "ac6551e409c55d9c76a1cade4a3a9a54d443b1d01ad23f815dd2fcd7a0db034a",
+      "rows": 144,
+      "columns": 27,
+      "value_numeric": 144,
+      "time_grains": [
+        "month",
+        "year"
+      ],
+      "region_levels": [
+        "national"
+      ],
+      "period_start_min": "2017-01-01",
+      "period_start_max": "2024-12-01"
+    },
+    "H02-3": {
+      "path": "data/analysis_unified/rh10/collection_v1/H02-3.csv",
+      "blob_sha": "810177bbe1f86fac60e1484182fee9f5232f1088",
+      "sha256": "4471a0c9290e0b14808a7e636340b96ba9bd914d7b2a9e84a31388aa79a08e73",
+      "rows": 6,
+      "columns": 27,
+      "value_numeric": 6,
+      "time_grains": [
+        "other"
+      ],
+      "region_levels": [
+        "other"
+      ],
+      "period_start_min": "",
+      "period_start_max": ""
+    },
+    "H03-1": {
+      "path": "data/analysis_unified/rh10/collection_v1/H03-1.csv",
+      "blob_sha": "f67a4222d6dc906358977f14443dc06525c3f1cd",
+      "sha256": "7e9e0577296253982a68c01d243be2087084601bec143cdbe1c91a88df8ec01f",
+      "rows": 312,
+      "columns": 27,
+      "value_numeric": 312,
+      "time_grains": [
+        "year"
+      ],
+      "region_levels": [
+        "national"
+      ],
+      "period_start_min": "2017-04-01",
+      "period_start_max": "2024-04-01"
+    },
+    "H03-16": {
+      "path": "data/analysis_unified/rh10/collection_v1/H03-16.csv",
+      "blob_sha": "33393b9e546aa3b661ca8ed0d648ec472685241b",
+      "sha256": "92be1295cce52e5e9c2ab48414708cb3ada8235549da23a9f09027958e3e4862",
+      "rows": 6,
+      "columns": 27,
+      "value_numeric": 6,
+      "time_grains": [
+        "other"
+      ],
+      "region_levels": [
+        "other"
+      ],
+      "period_start_min": "",
+      "period_start_max": ""
+    },
+    "H03-7": {
+      "path": "data/analysis_unified/rh10/collection_v1/H03-7.csv",
+      "blob_sha": "529e47c178b969ad5f340453db512cc6ee7ff511",
+      "sha256": "95ea274c25681d681f46f208f441c2b1761884ee0a3de2587fca17f508e3deee",
+      "rows": 28,
+      "columns": 27,
+      "value_numeric": 20,
+      "time_grains": [
+        "year"
+      ],
+      "region_levels": [
+        "national"
+      ],
+      "period_start_min": "2017-01-01",
+      "period_start_max": "2023-01-01"
+    },
+    "P01-18": {
+      "path": "data/analysis_unified/rh10/collection_v1/P01-18.csv",
+      "blob_sha": "8ef7f8de5f1d3d05a8132d52c92d4cf14e46d060",
+      "sha256": "0fef39b7ce55cf3ce90d83bd47e5ffe6b4810ac6894db90400edef8e62a7a7f4",
+      "rows": 9,
+      "columns": 27,
+      "value_numeric": 7,
+      "time_grains": [
+        "interval"
+      ],
+      "region_levels": [
+        "national"
+      ],
+      "period_start_min": "2023-05-08",
+      "period_start_max": "2023-05-08"
+    },
+    "P01-23": {
+      "path": "data/analysis_unified/rh10/collection_v1/P01-23.csv",
+      "blob_sha": "8f73456c5949a3aeaa6d52d74424e5fb03c122d3",
+      "sha256": "12425bafcdc02c0d926b7559fbdecba77068ae9e5851f6ddd388327fec13bd3e",
+      "rows": 4,
+      "columns": 27,
+      "value_numeric": 0,
+      "time_grains": [
+        "interval",
+        "unknown"
+      ],
+      "region_levels": [
+        "prefecture"
+      ],
+      "period_start_min": "2022-01-21",
+      "period_start_max": "2022-01-21"
+    },
+    "prior02": {
+      "path": "data/analysis_ready/H02_GMIS_FDMA_PREFECTURE_SNAPSHOT_WEEK_JOIN_20261217.csv",
+      "blob_sha": "3c99c1715d5a23c97f24e16a76bc9aeaf3a4b96e",
+      "sha256": "715c9393143f6f043e3735d05420b61dffeef2d4c94821bf8d2e36b33f677d2d",
+      "rows": 1974,
+      "columns": 24,
+      "value_numeric": null,
+      "time_grains": [
+        ""
+      ],
+      "region_levels": [
+        ""
+      ],
+      "period_start_min": "",
+      "period_start_max": ""
+    },
+    "prior04": {
+      "path": "data/analysis_ready/H04_POLICY_REAL_CONSUMPTION_GDP_YEAR_JOIN_20261217.csv",
+      "blob_sha": "2480a818b51cfd4b508be0c3e2dde8a10b091265",
+      "sha256": "a81bc03c1d4ddb94db55ce00dc38513537ab827ce90fc3e54007f49fff295cc1",
+      "rows": 3,
+      "columns": 16,
+      "value_numeric": null,
+      "time_grains": [
+        ""
+      ],
+      "region_levels": [
+        ""
+      ],
+      "period_start_min": "",
+      "period_start_max": ""
+    },
+    "prior05": {
+      "path": "data/analysis_ready/H05_GDP_EMPLOYMENT_WAGE_INCOME_POVERTY_YEAR_JOIN_20261217.csv",
+      "blob_sha": "311b3e7bf5d8a36802edba9d132cc7ddc4b97ebd",
+      "sha256": "7041add8bff8d518d52eca231ed235a005aecee2472618d0c63935e6a94e6a9b",
+      "rows": 7,
+      "columns": 27,
+      "value_numeric": null,
+      "time_grains": [
+        ""
+      ],
+      "region_levels": [
+        ""
+      ],
+      "period_start_min": "",
+      "period_start_max": ""
+    }
+  },
+  "complete_cross_years": [
+    "2021"
+  ],
+  "poverty_income_years": [
+    "2018",
+    "2021"
+  ],
+  "H04_years": [
+    "2020",
+    "2021",
+    "2022"
+  ],
+  "analysis_permission": "NOT_GRANTED",
+  "week_convention": "HOLD_WEEK_CONVENTION_UNVERIFIED unchanged",
+  "note": "No imputation, no statistical analysis, no new qualification; CROSS-1 only one complete key. Existing batch02 results reused. No independent observation inferred from marginal tables."
+}
