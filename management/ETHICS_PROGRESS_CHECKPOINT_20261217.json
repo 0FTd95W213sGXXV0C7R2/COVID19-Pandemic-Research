@@ -253,8 +253,8 @@
       "required": "政策解除後効果の公表推定と転帰の回復を区別。後遺症追跡は疾患別回復の限定的候補。"
     }
   ],
-  "stage": "H01 VRS daily supplement saved and readback verified; candidate-level readiness not established",
-  "next": "H01 age-specific vaccine data/denominator, bed strain and variants; continue other candidates",
+  "stage": "H01 age snapshot plus population and reporting-facility bed structural join saved and readback verified; historical age and variant gaps remain",
+  "next": "Acquire VRS detailed age ZIP and historical variant surveillance; retain scope limitations",
   "analysis_permission": "NOT_GRANTED",
   "h01_vrs_daily_preparation": {
     "recorded_jst": "2026-12-17T18:22:11.900+09:00",
@@ -406,5 +406,98 @@
       "no analysis; formal adoption unchanged",
       "bed strain and variants not yet joined"
     ]
+  },
+  "h01_age_population_bed_preparation": {
+    "recorded_jst": "2026-12-17T18:30:19.325+09:00",
+    "source": "https://www.mhlw.go.jp/content/nenreikaikyubetsu-vaccination_data.xlsx",
+    "snapshot": "2025-07-01",
+    "population_reference": "2023 resident register as published in VRS workbook",
+    "population_rows": 576,
+    "vrs_counts": 2403,
+    "vrs_ratios": 2403,
+    "join_rows": 2403,
+    "ratio_above_one": 347,
+    "ratio_differences_gt_1e_10": 7,
+    "bed_observed_prefecture_dates": 329,
+    "bed_join_dates": 7,
+    "bed_incomplete_report_prefecture_dates": 115,
+    "variant_common_keys": 0,
+    "detailed_zip_status": "blocked; Firecrawl unsupported zip",
+    "commit": "286fd1a36eea11962398cc96d4651f4c94705ffa",
+    "files": [
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_snapshot_20250701/pediatric_product_count_1.csv",
+        "exact": true,
+        "sha": "f022bc3751b2ad034dac13a25b977a69d06a0642",
+        "rows": 288
+      },
+      {
+        "path": "data/raw/vrs/nenreikaikyubetsu-vaccination_data_20250701.xlsx",
+        "exact": true,
+        "sha": "bce11ddb78465d0a6e5c7989f91e8698b7b106a2",
+        "rows": null
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_snapshot_20250701/autumn_2023_ratio_1.csv",
+        "exact": true,
+        "sha": "d91cf005065c3e1c68bd9d4d18e7e90a9c9fff16",
+        "rows": 528
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_snapshot_20250701/autumn_2023_count_1.csv",
+        "exact": true,
+        "sha": "05d741d9b2c5970ee2bb64585782df01e26b709e",
+        "rows": 528
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_snapshot_20250701/pediatric_product_ratio_1.csv",
+        "exact": true,
+        "sha": "2785403701a9096464a97ec1cb059a80ccda85d1",
+        "rows": 288
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_snapshot_20250701/age_at_publication_ratio_2.csv",
+        "exact": true,
+        "sha": "beca72002154dd59cd97feb65aa623b2a79a89b2",
+        "rows": 587
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_snapshot_20250701/age_at_publication_count_1.csv",
+        "exact": true,
+        "sha": "c8e9636ad86d222700f1b06a1160af8ef8864d72",
+        "rows": 1000
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_snapshot_20250701/age_at_publication_ratio_1.csv",
+        "exact": true,
+        "sha": "840c6f120939ac0ceb20df8b02eac307d66303d9",
+        "rows": 1000
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_snapshot_20250701/population.csv",
+        "exact": true,
+        "sha": "def2b263cc891c10c440d7e524a7675e93b014e8",
+        "rows": 576
+      },
+      {
+        "path": "data/analysis_ready/H01_VRS_EPI_POLICY_GMIS_REPORTED_SNAPSHOT_JOIN_20261217.csv",
+        "exact": true,
+        "sha": "04bc02b9b2fecd0963ff1ed37dafa875f30bf3e5",
+        "rows": 7
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_snapshot_20250701/age_at_publication_count_2.csv",
+        "exact": true,
+        "sha": "27b198317efb0bddb054524e481cbd67c129d1e5",
+        "rows": 587
+      },
+      {
+        "path": "data/analysis_ready/H01_VRS_AGE_POPULATION_SNAPSHOT_JOIN_20261217.csv",
+        "exact": true,
+        "sha": "cc1d382e93b603097242eee465a96d7175ec3b6b",
+        "rows": 2403
+      }
+    ],
+    "analysis_permission": "NOT_GRANTED"
   }
 }
