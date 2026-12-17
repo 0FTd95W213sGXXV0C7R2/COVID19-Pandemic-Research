@@ -1663,3 +1663,6 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 
 ### 2026-12-18T00:30:54.558+09:00／DOT-H02-JACSIS-OUTCOME-LABEL-01（P2、READY_FOR_VALIDATION）
 - [独立照合・修正検証](../data/audits/DOT-AUD-20261218-287_H02_JACSIS_OUTCOME_LABELS.json)。原著の転帰名が日本語ラベルで縮約され、入院または手術の延期と薬を切らした経験が別の意味に読めた。ラベル2セルのみ修正し、数値・分母・観測期間・HOLDの無変更を確認。研究側の受入れと下流表示確認までRESOLVEDにしない。
+
+### 2026-12-18T01:00:14.204+09:00／DOT-H02-TERADA-OBSERVATION-WINDOW-01（P2、READY_FOR_VALIDATION）
+- [証拠・修正検証](../data/audits/DOT-AUD-20261218-288_H02_TERADA_TABLE2_WINDOW_REPLAY.json)。表2の宣言期間中60行が4・5月全体の日付になっていたため、方法欄に明記の宣言期間へ限定修正。数値・分母・解除後36行の日付空欄・HOLDに変更なし。下流参照を研究側が確認するまで解消済みにしない。
