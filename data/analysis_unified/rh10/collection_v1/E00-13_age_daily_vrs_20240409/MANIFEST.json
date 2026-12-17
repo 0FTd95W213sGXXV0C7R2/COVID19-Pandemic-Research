@@ -1,0 +1,137 @@
+{
+  "recorded_jst": "2026-12-17T18:41:07+09:00",
+  "source_url": "https://www.mhlw.go.jp/content/001244169.zip",
+  "source_acquisition": "user-attached Library original; exact initial download timestamp not independently verified",
+  "raw": {
+    "path": "data/raw/vrs/001244169.zip",
+    "bytes": 4791183,
+    "sha256": "0981465ced4439d0c4c94d180006d8c4ff64f5364f0f57e4301765046af6fa88",
+    "ndjson_rows": 830350,
+    "zip_crc": "PASS"
+  },
+  "unified": {
+    "rows": 496928,
+    "columns": 27,
+    "bytes": 23963520,
+    "sha256": "f6fedb9214cea8288a2a0b3719df6a59f9ca8e4cdfce7128af15dae940f7a91e",
+    "whole_git_blob": "62a8559ef358d4233ae8243614880577ca480e8a",
+    "parts": [
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_daily_vrs_20240409/E00-13_prefecture_age_daily_27cols.csv.gz.part01",
+        "bytes": 3600000,
+        "blob": "900c68536e2933057b0e198f6bdd356d21a10405"
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_daily_vrs_20240409/E00-13_prefecture_age_daily_27cols.csv.gz.part02",
+        "bytes": 3600000,
+        "blob": "b233e586b02d9777e8601156fbaef1b8481e1de4"
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_daily_vrs_20240409/E00-13_prefecture_age_daily_27cols.csv.gz.part03",
+        "bytes": 3600000,
+        "blob": "a5c1baeb8e287ceeb14b26653307053f9f150d6e"
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_daily_vrs_20240409/E00-13_prefecture_age_daily_27cols.csv.gz.part04",
+        "bytes": 3600000,
+        "blob": "c6633e289930b2446b0fe20dc6f7e49ec1cc1d18"
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_daily_vrs_20240409/E00-13_prefecture_age_daily_27cols.csv.gz.part05",
+        "bytes": 3600000,
+        "blob": "b95e3c9e45b2660860705f32f788abefdf079ebd"
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_daily_vrs_20240409/E00-13_prefecture_age_daily_27cols.csv.gz.part06",
+        "bytes": 3600000,
+        "blob": "4ca35556f5df712acbdb2358b0e2416dcc791eda"
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_daily_vrs_20240409/E00-13_prefecture_age_daily_27cols.csv.gz.part07",
+        "bytes": 2363520,
+        "blob": "d7054ff759808fee37fcebe74c046d0db52279a2"
+      }
+    ],
+    "reassemble": "Concatenate binary parts 01–07 in order without separators; then verify SHA-256 and gzip integrity. Parts individually are not gzip files."
+  },
+  "national": {
+    "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_daily_vrs_20240409/H01_VRS_national_age_daily.csv",
+    "rows": 13984,
+    "days": 1084,
+    "sha256": "ba67865378556aad1596291f6e98446b1069ab10cd5868df3b6d972933241f5d"
+  },
+  "prefecture": {
+    "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_daily_vrs_20240409/H01_VRS_prefecture_age_daily.csv.gz",
+    "rows": 496928,
+    "sha256": "97f09de7cc1e4fc6042aa058c0a3d04f24a82df5c7fd136f11c587c41ff1091c"
+  },
+  "qa": {
+    "raw_prefecture_exact": true,
+    "prefecture_27cols_exact": true,
+    "prefecture_national_exact": true,
+    "total_count": 423899226,
+    "region": "47 prefectures; national aggregate",
+    "age": [
+      "-64",
+      "65-",
+      "UNK"
+    ],
+    "dose": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "deceased": [
+      false,
+      true
+    ],
+    "medical_worker": false,
+    "missing_cells": "blank, not zero"
+  },
+  "joins": [
+    {
+      "path": "data/analysis_ready/H01_VRS_AGE_EPI_POLICY_DAILY_STRUCTURAL_JOIN_20261217.csv",
+      "rows": 629,
+      "observed": 5834,
+      "empty": 20584,
+      "sum": 360925443,
+      "first": "2021-04-12",
+      "last": "2022-12-31",
+      "length": 504257,
+      "source_blob": "fa3022699c32c3134827268f6c504606315cfbd4",
+      "blob": "5ab6378e856e605ecac690888980edfc3716c054",
+      "join_key": [
+        "date",
+        "region_code=00000"
+      ],
+      "population_denominator": "not used; incompatible age definition and reference date"
+    },
+    {
+      "path": "data/analysis_ready/H01_VRS_AGE_EPI_DAILY_STRUCTURAL_JOIN_20261217.csv",
+      "rows": 757,
+      "observed": 7742,
+      "empty": 24052,
+      "sum": 371790081,
+      "first": "2021-04-12",
+      "last": "2023-05-08",
+      "length": 602423,
+      "source_blob": "e71dab84ca100af8dc207593dba3fdbeae5f5582",
+      "blob": "16ba3bd929674f6774b921f6301ebd795f108dbc",
+      "join_key": [
+        "date",
+        "region_code=00000"
+      ],
+      "population_denominator": "not used; incompatible age definition and reference date"
+    }
+  ],
+  "analysis_permission": "NOT_AUTHORIZED",
+  "quality": "HOLD",
+  "limitations": [
+    "Detailed and existing national VRS series differ in scope and published snapshot; both preserved without replacement; no rate calculated. Age groups and deceased flag as published; not individual-level effects.",
+    "No analysis, no change to plan or adoption."
+  ]
+}
