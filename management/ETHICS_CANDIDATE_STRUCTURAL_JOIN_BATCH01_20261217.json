@@ -129,5 +129,35 @@
       "data/analysis_unified/rh10/collection_v1/C02-6.csv": "64bead7e2e9a2ffcec971caa009fbafd33a0f2b7"
     },
     "limitations": "National aggregates, nominal income; no household-linked employment status, no counterfactual; 2019 not imputed. H05-P003/J01 still need poverty, wages and consistent income year; C05-8 raw survey labels require source-specific confirmation before join."
-  }
+  },
+  "H05_P014": {
+    "candidate": "H05-P014",
+    "recorded_jst": "2026-12-17T20:26:11.454+09:00",
+    "source_definition_url": "https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa22/dl/14.pdf#page=16",
+    "source_definition": "Table 11 income years 2018 and 2021, new standard relative poverty 15.7% and 15.4%, 2018 old standard 15.4%. Survey label in C05-8 interpreted as income year only for these confirmed observations.",
+    "sources": {
+      "data/analysis_unified/rh10/collection_v1/C05-4.csv": "e05453fbb34f9668d7f28eddc1ba846ab3aef32f",
+      "data/analysis_unified/rh10/collection_v1/C05-8.csv": "2508fc5780b37b0d03d8dfbf3ff47099a634eeb3"
+    },
+    "output": {
+      "path": "data/analysis_ready/H05_INCOME_POVERTY_INCOME_YEAR_STRUCTURAL_JOIN_20261217.csv",
+      "rows": 2,
+      "columns": 14,
+      "blob_sha": "24c5bdce5f3a63dad3a8635617ee94a6b7de7a3b",
+      "commit": "66bb6b439a3f71e61acc649986370213e7b0e9c0",
+      "readback_exact": true
+    },
+    "summary": {
+      "common_income_years": [
+        2018,
+        2021
+      ],
+      "new_standard_complete_rows": 2,
+      "old_standard_rows": 1,
+      "old_standard_missing_rows": 1
+    },
+    "limitations": "National aggregate income and relative poverty proxy, not household-linked observations or causal evidence. Two comparable income years only, old/new standard distinct; 2021 old standard unavailable. Original HOLD and NOT_AUTHORIZED retained; no imputation. Nominal household income and equivalent disposable income are distinct.",
+    "analysis_permission": "NOT_GRANTED"
+  },
+  "supplement_recorded_jst": "2026-12-17T20:26:11.454+09:00"
 }
