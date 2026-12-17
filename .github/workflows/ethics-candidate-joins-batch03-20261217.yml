@@ -1,0 +1,21 @@
+name: Ethics candidate structural joins batch03
+on:
+  push:
+    branches: ['research/acquisition-qa-r142']
+    paths: ['.github/workflows/ethics-candidate-joins-batch03-20261217.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run structural joins and readback
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 scripts/ethics_candidate_joins_batch03_20261217.py
