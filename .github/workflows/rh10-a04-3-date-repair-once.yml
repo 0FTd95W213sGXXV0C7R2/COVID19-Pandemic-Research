@@ -19,7 +19,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = "7b4c68230091fe6bacd923fb6a59401f214ea5d9"
+          test "$(git cat-file -p HEAD | sed -n 's/^parent //p' | head -n 1)" = "7e237bb41cfc215b5ae63074e48e48a70b063a43"
           test "$(git ls-remote --exit-code origin refs/heads/research/acquisition-qa-r142 | cut -f1)" = "$GITHUB_SHA"
           p=data/analysis_unified/rh10/collection_v1/A04-3.csv.gz
           previous=data/audits/DOT-AUD-20261217-266_RH10_THREE_GZIP_AND_A04_DATE.json
