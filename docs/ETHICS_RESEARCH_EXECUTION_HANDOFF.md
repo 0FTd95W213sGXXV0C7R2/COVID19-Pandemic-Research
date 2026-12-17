@@ -63,3 +63,7 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 ## H01 年齢別VRS・病床結合
 
 2026-12-17T18:47:16.979+09:00 JST：年齢別VRS・疫学・政策・報告施設G-MISを全国同日7/7日で結合、91列、既存共通列一致、保存読み戻し完全一致。https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/H01_VRS_AGE_EPI_POLICY_GMIS_REPORTED_SNAPSHOT_JOIN_20261217.csv。コミット fabd5c6c8416d1a3a6d275edd1f3cd51a4e68607。HOLD/NOT_AUTHORIZED維持。変異株の公式過去資料一覧 https://id-info.jihs.go.jp/relevant-information/covid-19/past-variants/index.html を特定、原本未取得・未結合。人口分母未解決。本分析なし。
+
+## H01 変異株週次整備
+
+2026-12-17T18:55:22.254+09:00 JST：E00-12公式原本651系統176週、494662件。暫定週次結合89週・108週はGitHub保存済み。108週対応70308系統週セルの原本数値一致、453455件、週総数108/108一致。週定義未確定HOLD、NOT_AUTHORIZED。系統別直接結合・原本永続保存未完了。出典 https://id-info.jihs.go.jp/relevant-information/covid-19/past-variants/index.html 。
