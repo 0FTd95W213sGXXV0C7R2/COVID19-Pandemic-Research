@@ -1,0 +1,129 @@
+name: Extension 98 byte audit 20261217
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/catalog-extension-byte-audit-20261217.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: extension-byte-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/acquisition-qa-r142
+      - name: Audit pinned bytes and commit checkpoints
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python - <<'PY'
+          import csv, gzip, hashlib, io, json, os, pathlib, re, subprocess
+          from collections import Counter
+          from datetime import datetime, timezone, timedelta
+          from decimal import Decimal, InvalidOperation
+          def now(): return datetime.now(timezone(timedelta(hours=9))).isoformat()
+          def git(*a): return subprocess.check_output(['git',*a])
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          def blob(b): return hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+          source=git('rev-parse','HEAD').decode().strip()
+          def read(p): return git('show',source+':'+p)
+          def tree(p): return git('rev-parse',source+':'+p).decode().strip()
+          base='management/MASTER_DATA_CATALOG_UNIFIED_BYTE_AUDIT_20261217.json'
+          catalog='management/MASTER_DATA_CATALOG.csv'
+          prior=json.loads(read(base))
+          inventory=prior['extension_inventory']
+          assert len(inventory)==98 and len({x['path'] for x in inventory})==98
+          cat=list(csv.DictReader(io.StringIO(read(catalog).decode('utf-8-sig'))))
+          ids={x['項目ID'] for x in cat}
+          assert len(cat)==len(ids)==110
+          formal_paths={x['path']:x['item_id'] for x in prior['items']}
+          pattern=re.compile(r'(?<![A-Za-z0-9])(?:[A-Z]\d{2}-\d+|NEW-[A-Z]+-\d+)(?!\d)')
+          def identify(s): return set(pattern.findall(s))
+          def aliases(s):
+              s=s.lower()
+              out=set()
+              for pattern_,v in [(r'vrs|vaccin|dose_[1-7]|接種','E00-13'),(r'lineage|genome|変異株','E00-12'),(r'stringency|政策厳格度','P01-2'),(r'new_cases|new_positive|新規陽性','E00-1'),(r'severe|重症','E00-7'),(r'death_report|death_increment|死亡報告','E00-8'),(r'gmis|病床','DERIVED-BED-OCCUPANCY')]:
+                  if re.search(pattern_,s): out.add(v)
+              return out
+          def parse(data,p):
+              csv.field_size_limit(10000000)
+              rd=csv.reader(io.StringIO(data.decode('utf-8-sig'),newline=''),strict=True)
+              h=next(rd)
+              counts=[0]*len(h); n=bad=br=mr=unexplained=nonstandard=0; tokens=Counter(); rowids=set(); rawids=set()
+              ix=[i for i,k in enumerate(h) if re.search(r'(^|_)(item|variable|indicator|source|target|x|y|outcome|exposure)_?id(s)?($|_)|項目ID',k,re.I)]
+              vi=h.index('value') if 'value' in h else None
+              mi=h.index('missing_reason') if 'missing_reason' in h else None
+              for row in rd:
+                  n+=1
+                  if len(row)!=len(h): bad+=1; continue
+                  for i,v in enumerate(row):
+                      if not v.strip(): counts[i]+=1
+                  for i in ix:
+                      rawids.update(identify(row[i])); rowids.update(identify(row[i])&ids)
+                  if vi is not None:
+                      v=row[vi].strip()
+                      if not v: br+=1
+                      else:
+                          try:
+                              if not Decimal(v).is_finite(): raise InvalidOperation()
+                          except InvalidOperation: nonstandard+=1; tokens[v]+=1
+                      if mi is not None:
+                          if row[mi].strip(): mr+=1
+                          elif not v: unexplained+=1
+              pathids=identify(p)&ids
+              headerids=set().union(*(identify(s) for s in h))&ids
+              heur=aliases(p+' '+' '.join(h))&ids
+              return dict(csv_sha256=sha(data),columns=len(h),header=h,rows=n,bad_width=bad,duplicate_header_names=len(h)-len(set(h)),blank_cells=sum(counts),blank_by_column=dict(zip(h,counts)),blank_value_rows=br if vi is not None else None,missing_reason_rows=mr if mi is not None else None,blank_value_without_reason=unexplained if mi is not None and vi is not None else None,nonstandard_values=nonstandard if vi is not None else None,nonstandard_tokens=dict(tokens),mapping={'formal_ids_in_path':sorted(pathids),'formal_ids_in_header':sorted(headerids),'formal_ids_in_id_fields':sorted(rowids),'unregistered_ids_in_id_fields':sorted(rawids-ids),'semantic_candidates_not_verified':sorted(heur-(pathids|headerids|rowids))},structure_pass=bad==0 and len(h)==len(set(h)) and len(h)>0)
+          report=dict(source_commit=source,prior_report=base,prior_report_blob=tree(base),catalog_blob=tree(catalog),catalog_items=len(ids),scope=98,analysis_permission_changed=False,missing_definition='Blank/whitespace cells by column; value and missing_reason separately where present; nonnumeric value tokens separately; blanks in metadata are not automatically missing observations. Wide joins keep native columns. No sums of rows as unique observations.',items=[],split_restoration=None,batches=[])
+          out=pathlib.Path('management/MASTER_DATA_CATALOG_EXTENSION_BYTE_AUDIT_20261217.json')
+          cp=pathlib.Path('management/ETHICS_PROGRESS_CHECKPOINT_20261217.json')
+          handoff=pathlib.Path('docs/ETHICS_RESEARCH_EXECUTION_HANDOFF.md')
+          def summary():
+              a=report['items']; tables=[x for x in a if 'rows' in x]; return dict(checked=len(a),exists=sum(x.get('exists',False) for x in a),blob_match=sum(x.get('blob_match',False) for x in a),prior_blob_match=sum(x.get('prior_blob_match',False) for x in a),parts=sum(x.get('kind')=='split_part' for x in a),tables=len(tables),structure_pass=sum(x.get('structure_pass',False) for x in tables),columns_27=sum(x['columns']==27 for x in tables),errors=sum('error' in x for x in a),physical_table_rows_nonunique=sum(x['rows'] for x in tables),formal_mapping_explicit=sum(bool(x['mapping']['formal_ids_in_path'] or x['mapping']['formal_ids_in_header'] or x['mapping']['formal_ids_in_id_fields']) for x in tables),formal_path_overlap=sum(bool(x.get('formal_path_overlap')) for x in a))
+          def save(final=False):
+              report['summary']=summary()
+              report['recorded_jst']=now()
+              report['status']='COMPLETE' if final else 'PARTIAL'
+              report['batches'].append({'checked':len(report['items']),'recorded_jst':report['recorded_jst']})
+              out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+              files=[str(out)]
+              if final:
+                  info={'recorded_jst':report['recorded_jst'],'report':str(out),'source_commit':source,'summary':report['summary'],'split_restoration':{k:v for k,v in report['split_restoration'].items() if k!='csv_structure'},'analysis_permission':'NOT_GRANTED'}
+                  c=json.loads(cp.read_text()); c['master_catalog_extension_byte_audit']=info
+                  cp.write_text(json.dumps(c,ensure_ascii=False,indent=2)+'\n')
+                  with handoff.open('a',encoding='utf-8') as f: f.write('\n## 拡張98ファイル実バイト監査\n\n'+report['recorded_jst']+' JST：'+json.dumps(report['summary'],ensure_ascii=False)+'。固定元 '+source+'。詳細 '+str(out)+'。分割gzip復元 '+str(report['split_restoration'].get('manifest_match'))+'。物理ファイル行数は重複版を含み固有観測数ではない。正式項目・採否・研究計画・分析許可変更なし。本分析なし。X01-5原典確認は別途記録。\n')
+                  files += [str(cp),str(handoff)]
+              git('add',*files); git('commit','-m',f'QA extension byte audit {len(report["items"])}/98')
+              git('push','origin','HEAD:research/acquisition-qa-r142')
+              git('fetch','origin','research/acquisition-qa-r142')
+              for p in files: assert git('show','FETCH_HEAD:'+p)==pathlib.Path(p).read_bytes(),p
+              print('READBACK PASS',len(report['items']),git('rev-parse','HEAD').decode().strip(),flush=True)
+          for i, entry in enumerate(inventory,1):
+              p=entry['path']; rec=dict(path=p,prior_blob_sha=entry['blob_sha'],recorded_jst=now(),formal_path_overlap=formal_paths.get(p))
+              try:
+                  raw=read(p); b=blob(raw); tr=tree(p)
+                  rec.update(exists=True,bytes=len(raw),stored_sha256=sha(raw),blob_sha=b,tree_blob_sha=tr,blob_match=b==tr,prior_blob_match=b==entry['blob_sha'])
+                  if re.search(r'\.gz\.part\d+$',p):
+                      rec.update(kind='split_part',mapping={'formal_ids_in_path':sorted(identify(p)&ids)})
+                  else:
+                      rec['kind']='gzip' if p.endswith('.gz') else 'csv'
+                      rec.update(parse(gzip.decompress(raw) if p.endswith('.gz') else raw,p))
+              except Exception as e: rec['error']=repr(e)
+              report['items'].append(rec)
+              if i%20==0: save()
+          manifest_path='data/analysis_unified/rh10/collection_v1/E00-13_age_daily_vrs_20240409/MANIFEST.json'
+          try:
+              m=json.loads(read(manifest_path))['unified']; parts=m['parts']
+              raw=b''.join(read(x['path']) for x in parts)
+              s=parse(gzip.decompress(raw),parts[0]['path'])
+              checks={'part_count':len(parts)==7,'part_order':all(x['path'].endswith(f'part{i:02}') for i,x in enumerate(parts,1)),'parts':all(len(read(x['path']))==x['bytes'] and blob(read(x['path']))==x['blob'] for x in parts),'bytes':len(raw)==m['bytes'],'sha256':sha(raw)==m['sha256'],'blob':blob(raw)==m['whole_git_blob'],'rows':s['rows']==m['rows'],'columns':s['columns']==m['columns'],'structure':s['structure_pass']}
+              report['split_restoration']=dict(manifest=manifest_path,bytes=len(raw),sha256=sha(raw),blob_sha=blob(raw),checks=checks,manifest_match=all(checks.values()),csv_structure=s)
+          except Exception as e: report['split_restoration']={'error':repr(e),'manifest_match':False}
+          save(True)
+          
+          PY
