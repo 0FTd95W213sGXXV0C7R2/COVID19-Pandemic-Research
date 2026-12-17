@@ -1,0 +1,839 @@
+{
+  "recorded_jst": "2026-12-17T17:31:20.837+09:00",
+  "source_plan_blob": "cd17d5d80fbc715903c3a919571f61e492758774",
+  "status": "CONCEPTUAL_DESIGN_NOT_ANALYSIS_AUTHORIZED",
+  "networks": [
+    {
+      "hypothesis": "H01",
+      "name": "感染抑制・救命",
+      "nodes": [
+        {
+          "concept": "政策",
+          "operational_definition": "対策種類別の実施日・対象・強度（制度と遵守を分離）"
+        },
+        {
+          "concept": "予防行動",
+          "operational_definition": "接触回数、外出頻度、マスク着用率を別測定"
+        },
+        {
+          "concept": "感染規模",
+          "operational_definition": "報告陽性数・人口当たり率・推定感染数を区別"
+        },
+        {
+          "concept": "ワクチン",
+          "operational_definition": "接種回数別・年齢別接種率"
+        },
+        {
+          "concept": "重症化",
+          "operational_definition": "重症者数・感染者当たり重症化率を区別"
+        },
+        {
+          "concept": "医療逼迫",
+          "operational_definition": "病床使用率・受入困難率を別測定"
+        },
+        {
+          "concept": "死亡",
+          "operational_definition": "COVID死亡数・人口当たり死亡率・致死率を区別"
+        }
+      ],
+      "edges": [
+        [
+          "政策",
+          "予防行動"
+        ],
+        [
+          "予防行動",
+          "感染規模"
+        ],
+        [
+          "感染規模",
+          "重症化"
+        ],
+        [
+          "ワクチン",
+          "感染規模"
+        ],
+        [
+          "ワクチン",
+          "重症化"
+        ],
+        [
+          "重症化",
+          "医療逼迫"
+        ],
+        [
+          "重症化",
+          "死亡"
+        ],
+        [
+          "医療逼迫",
+          "死亡"
+        ]
+      ]
+    },
+    {
+      "hypothesis": "H02",
+      "name": "医療提供",
+      "nodes": [
+        {
+          "concept": "感染規模",
+          "operational_definition": "報告陽性数・人口当たり率・推定感染数を区別"
+        },
+        {
+          "concept": "医療需要",
+          "operational_definition": "入院・救急・外来の需要件数"
+        },
+        {
+          "concept": "医療供給能力",
+          "operational_definition": "稼働病床・人員・受入可能数"
+        },
+        {
+          "concept": "医療逼迫",
+          "operational_definition": "病床使用率・受入困難率を別測定"
+        },
+        {
+          "concept": "受診控え",
+          "operational_definition": "必要な受診を見送った人の割合・理由"
+        },
+        {
+          "concept": "診療機会喪失",
+          "operational_definition": "未受診・搬送困難・延期の件数又は割合"
+        },
+        {
+          "concept": "診断・治療遅延",
+          "operational_definition": "診断・治療までの日数、診断時病期"
+        }
+      ],
+      "edges": [
+        [
+          "感染規模",
+          "医療需要"
+        ],
+        [
+          "医療需要",
+          "医療逼迫"
+        ],
+        [
+          "医療供給能力",
+          "医療逼迫"
+        ],
+        [
+          "医療逼迫",
+          "診療機会喪失"
+        ],
+        [
+          "受診控え",
+          "診療機会喪失"
+        ],
+        [
+          "診療機会喪失",
+          "診断・治療遅延"
+        ]
+      ]
+    },
+    {
+      "hypothesis": "H03",
+      "name": "健康",
+      "nodes": [
+        {
+          "concept": "行動制限",
+          "operational_definition": "外出・営業・集会等の制限日数・対象・強度"
+        },
+        {
+          "concept": "医療中断",
+          "operational_definition": "必要な診療・健診・介護の中断割合"
+        },
+        {
+          "concept": "社会的孤立",
+          "operational_definition": "交流頻度・孤立尺度・孤独尺度を区別"
+        },
+        {
+          "concept": "経済困窮",
+          "operational_definition": "所得不足・食料住宅困窮等の実測割合"
+        },
+        {
+          "concept": "社会・医療支援",
+          "operational_definition": "支援種類別の利用・提供実績"
+        },
+        {
+          "concept": "身体健康",
+          "operational_definition": "疾患別死亡・罹患・身体機能等を別測定"
+        },
+        {
+          "concept": "精神健康",
+          "operational_definition": "抑うつ・不安尺度、自殺死亡等を別測定"
+        }
+      ],
+      "edges": [
+        [
+          "行動制限",
+          "医療中断"
+        ],
+        [
+          "行動制限",
+          "社会的孤立"
+        ],
+        [
+          "経済困窮",
+          "社会的孤立"
+        ],
+        [
+          "経済困窮",
+          "精神健康"
+        ],
+        [
+          "医療中断",
+          "身体健康"
+        ],
+        [
+          "社会的孤立",
+          "精神健康"
+        ],
+        [
+          "社会的孤立",
+          "身体健康"
+        ],
+        [
+          "社会・医療支援",
+          "医療中断"
+        ],
+        [
+          "社会・医療支援",
+          "社会的孤立"
+        ]
+      ]
+    },
+    {
+      "hypothesis": "H04",
+      "name": "経済",
+      "nodes": [
+        {
+          "concept": "行動制限",
+          "operational_definition": "外出・営業・集会等の制限日数・対象・強度"
+        },
+        {
+          "concept": "感染不安",
+          "operational_definition": "調査による感染への不安尺度"
+        },
+        {
+          "concept": "消費需要",
+          "operational_definition": "実質消費支出・需要量"
+        },
+        {
+          "concept": "企業売上",
+          "operational_definition": "業種別実質売上・売上変化"
+        },
+        {
+          "concept": "経済維持策",
+          "operational_definition": "営業継続策・給付等の実施又は利用"
+        },
+        {
+          "concept": "資金繰り",
+          "operational_definition": "資金不足・資金繰り判断指数"
+        },
+        {
+          "concept": "企業存続",
+          "operational_definition": "倒産・休廃業率、存続割合"
+        }
+      ],
+      "edges": [
+        [
+          "行動制限",
+          "消費需要"
+        ],
+        [
+          "感染不安",
+          "消費需要"
+        ],
+        [
+          "消費需要",
+          "企業売上"
+        ],
+        [
+          "企業売上",
+          "資金繰り"
+        ],
+        [
+          "経済維持策",
+          "企業売上"
+        ],
+        [
+          "経済維持策",
+          "資金繰り"
+        ],
+        [
+          "資金繰り",
+          "企業存続"
+        ]
+      ]
+    },
+    {
+      "hypothesis": "H05",
+      "name": "雇用・家計",
+      "nodes": [
+        {
+          "concept": "経済活動",
+          "operational_definition": "実質GDP・産業別生産活動"
+        },
+        {
+          "concept": "雇用",
+          "operational_definition": "就業・失業・離職率"
+        },
+        {
+          "concept": "労働時間",
+          "operational_definition": "実労働時間・休業時間"
+        },
+        {
+          "concept": "賃金",
+          "operational_definition": "名目・実質賃金を区別"
+        },
+        {
+          "concept": "世帯所得",
+          "operational_definition": "世帯可処分所得・等価所得"
+        },
+        {
+          "concept": "生活支援",
+          "operational_definition": "給付・貸付・相談等の実利用"
+        },
+        {
+          "concept": "生活困窮",
+          "operational_definition": "貧困・食料住宅困窮・生活保護申請を別測定"
+        }
+      ],
+      "edges": [
+        [
+          "経済活動",
+          "雇用"
+        ],
+        [
+          "経済活動",
+          "労働時間"
+        ],
+        [
+          "労働時間",
+          "賃金"
+        ],
+        [
+          "雇用",
+          "世帯所得"
+        ],
+        [
+          "賃金",
+          "世帯所得"
+        ],
+        [
+          "生活支援",
+          "世帯所得"
+        ],
+        [
+          "生活支援",
+          "生活困窮"
+        ],
+        [
+          "世帯所得",
+          "生活困窮"
+        ]
+      ]
+    },
+    {
+      "hypothesis": "H06",
+      "name": "経済支援",
+      "nodes": [
+        {
+          "concept": "経済的損失",
+          "operational_definition": "支援前の売上・所得・雇用の減少"
+        },
+        {
+          "concept": "制度設計",
+          "operational_definition": "適格条件・給付額・申請手続・期限"
+        },
+        {
+          "concept": "支援アクセス",
+          "operational_definition": "適格者の認知・申請可能性・申請率"
+        },
+        {
+          "concept": "実受給",
+          "operational_definition": "適格者中の受給率・受給額・時期"
+        },
+        {
+          "concept": "資金・所得維持",
+          "operational_definition": "支援後の資金残高・所得変化を別測定"
+        },
+        {
+          "concept": "生活・企業転帰",
+          "operational_definition": "困窮・雇用・倒産を個別に測定"
+        }
+      ],
+      "edges": [
+        [
+          "経済的損失",
+          "支援アクセス"
+        ],
+        [
+          "経済的損失",
+          "生活・企業転帰"
+        ],
+        [
+          "制度設計",
+          "支援アクセス"
+        ],
+        [
+          "支援アクセス",
+          "実受給"
+        ],
+        [
+          "実受給",
+          "資金・所得維持"
+        ],
+        [
+          "資金・所得維持",
+          "生活・企業転帰"
+        ]
+      ]
+    },
+    {
+      "hypothesis": "H07",
+      "name": "教育",
+      "nodes": [
+        {
+          "concept": "実休校",
+          "operational_definition": "学校別の実際の休校日数"
+        },
+        {
+          "concept": "代替学習支援",
+          "operational_definition": "オンライン授業・補習・端末利用実績"
+        },
+        {
+          "concept": "学習機会",
+          "operational_definition": "授業・学習時間・教材アクセス"
+        },
+        {
+          "concept": "生活・交流環境",
+          "operational_definition": "運動・画面時間・交流頻度を別測定"
+        },
+        {
+          "concept": "家庭資源",
+          "operational_definition": "所得・端末・保護者支援を別測定"
+        },
+        {
+          "concept": "学力・教育機会",
+          "operational_definition": "比較可能な得点・出席・進学等"
+        },
+        {
+          "concept": "児童健康・発達",
+          "operational_definition": "視力・体力・睡眠・心理・発達指標"
+        }
+      ],
+      "edges": [
+        [
+          "実休校",
+          "学習機会"
+        ],
+        [
+          "実休校",
+          "生活・交流環境"
+        ],
+        [
+          "代替学習支援",
+          "学習機会"
+        ],
+        [
+          "家庭資源",
+          "学習機会"
+        ],
+        [
+          "家庭資源",
+          "生活・交流環境"
+        ],
+        [
+          "学習機会",
+          "学力・教育機会"
+        ],
+        [
+          "生活・交流環境",
+          "児童健康・発達"
+        ],
+        [
+          "生活・交流環境",
+          "学力・教育機会"
+        ]
+      ]
+    },
+    {
+      "hypothesis": "H08",
+      "name": "社会構造",
+      "nodes": [
+        {
+          "concept": "感染不安",
+          "operational_definition": "調査による感染への不安尺度"
+        },
+        {
+          "concept": "社会規範",
+          "operational_definition": "規範認識・同調圧力の直接調査"
+        },
+        {
+          "concept": "社会的信頼",
+          "operational_definition": "対人・制度信頼の調査尺度"
+        },
+        {
+          "concept": "予防協力",
+          "operational_definition": "予防行動の実施率・協力意識を区別"
+        },
+        {
+          "concept": "差別・排除",
+          "operational_definition": "差別経験・排除経験・態度を別測定"
+        },
+        {
+          "concept": "申告忌避",
+          "operational_definition": "感染申告を避けた経験・意向"
+        },
+        {
+          "concept": "社会的孤立",
+          "operational_definition": "交流頻度・孤立尺度・孤独尺度を区別"
+        },
+        {
+          "concept": "健康・権利",
+          "operational_definition": "健康転帰・医療機会・尊厳侵害を個別測定"
+        }
+      ],
+      "edges": [
+        [
+          "感染不安",
+          "予防協力"
+        ],
+        [
+          "感染不安",
+          "差別・排除"
+        ],
+        [
+          "社会規範",
+          "予防協力"
+        ],
+        [
+          "社会規範",
+          "差別・排除"
+        ],
+        [
+          "社会的信頼",
+          "予防協力"
+        ],
+        [
+          "社会的信頼",
+          "社会的孤立"
+        ],
+        [
+          "予防協力",
+          "健康・権利"
+        ],
+        [
+          "差別・排除",
+          "申告忌避"
+        ],
+        [
+          "差別・排除",
+          "社会的孤立"
+        ],
+        [
+          "差別・排除",
+          "健康・権利"
+        ],
+        [
+          "申告忌避",
+          "健康・権利"
+        ],
+        [
+          "社会的孤立",
+          "健康・権利"
+        ]
+      ]
+    },
+    {
+      "hypothesis": "H09",
+      "name": "人権・医療倫理",
+      "nodes": [
+        {
+          "concept": "感染状況",
+          "operational_definition": "感染規模と同定義の場合のみ共有"
+        },
+        {
+          "concept": "面会・隔離制限",
+          "operational_definition": "施設別面会条件・隔離期間"
+        },
+        {
+          "concept": "医療逼迫",
+          "operational_definition": "病床使用率・受入困難率を別測定"
+        },
+        {
+          "concept": "例外・支援措置",
+          "operational_definition": "面会例外・意思決定支援・PPE等を別測定"
+        },
+        {
+          "concept": "交流・参加機会",
+          "operational_definition": "面会実績・社会参加頻度"
+        },
+        {
+          "concept": "資源配分",
+          "operational_definition": "治療資源の配分基準・実際の受入"
+        },
+        {
+          "concept": "自己決定・権利",
+          "operational_definition": "意思確認・同意・治療機会・権利侵害を別測定"
+        },
+        {
+          "concept": "医療者安全・健康",
+          "operational_definition": "職業感染・労働負担・精神健康を別測定"
+        }
+      ],
+      "edges": [
+        [
+          "感染状況",
+          "面会・隔離制限"
+        ],
+        [
+          "感染状況",
+          "医療逼迫"
+        ],
+        [
+          "面会・隔離制限",
+          "交流・参加機会"
+        ],
+        [
+          "例外・支援措置",
+          "交流・参加機会"
+        ],
+        [
+          "例外・支援措置",
+          "自己決定・権利"
+        ],
+        [
+          "例外・支援措置",
+          "医療者安全・健康"
+        ],
+        [
+          "交流・参加機会",
+          "自己決定・権利"
+        ],
+        [
+          "医療逼迫",
+          "資源配分"
+        ],
+        [
+          "資源配分",
+          "自己決定・権利"
+        ],
+        [
+          "医療逼迫",
+          "医療者安全・健康"
+        ]
+      ]
+    },
+    {
+      "hypothesis": "H10",
+      "name": "格差・代替",
+      "nodes": [
+        {
+          "concept": "事前流行",
+          "operational_definition": "政策開始前の感染規模・重症状況"
+        },
+        {
+          "concept": "政策選択",
+          "operational_definition": "政策種類・強度・期間"
+        },
+        {
+          "concept": "支援・例外",
+          "operational_definition": "支援制度・例外措置の実施・利用"
+        },
+        {
+          "concept": "集団属性",
+          "operational_definition": "年齢・性別・所得・地域等を別分類"
+        },
+        {
+          "concept": "H01–09便益",
+          "operational_definition": "各仮説の有益な転帰を個別参照"
+        },
+        {
+          "concept": "H01–09損失",
+          "operational_definition": "各仮説の不利益転帰を個別参照"
+        },
+        {
+          "concept": "持続・回復",
+          "operational_definition": "転帰の持続期間・基準水準への回復"
+        }
+      ],
+      "edges": [
+        [
+          "事前流行",
+          "政策選択"
+        ],
+        [
+          "事前流行",
+          "H01–09便益"
+        ],
+        [
+          "事前流行",
+          "H01–09損失"
+        ],
+        [
+          "政策選択",
+          "H01–09便益"
+        ],
+        [
+          "政策選択",
+          "H01–09損失"
+        ],
+        [
+          "支援・例外",
+          "H01–09便益"
+        ],
+        [
+          "支援・例外",
+          "H01–09損失"
+        ],
+        [
+          "集団属性",
+          "H01–09便益"
+        ],
+        [
+          "集団属性",
+          "H01–09損失"
+        ],
+        [
+          "H01–09損失",
+          "持続・回復"
+        ]
+      ]
+    }
+  ],
+  "shared_exact_labels": [
+    {
+      "concept": "感染規模",
+      "hypotheses": [
+        "H01",
+        "H02"
+      ]
+    },
+    {
+      "concept": "医療逼迫",
+      "hypotheses": [
+        "H01",
+        "H02",
+        "H09"
+      ]
+    },
+    {
+      "concept": "行動制限",
+      "hypotheses": [
+        "H03",
+        "H04"
+      ]
+    },
+    {
+      "concept": "社会的孤立",
+      "hypotheses": [
+        "H03",
+        "H08"
+      ]
+    },
+    {
+      "concept": "感染不安",
+      "hypotheses": [
+        "H04",
+        "H08"
+      ]
+    }
+  ],
+  "bridges": [
+    [
+      "H01",
+      "感染規模",
+      "H02",
+      "感染規模",
+      "same definition"
+    ],
+    [
+      "H01",
+      "医療逼迫",
+      "H02",
+      "医療逼迫",
+      "same definition"
+    ],
+    [
+      "H02",
+      "医療逼迫",
+      "H09",
+      "医療逼迫",
+      "same definition"
+    ],
+    [
+      "H02",
+      "診療機会喪失",
+      "H03",
+      "医療中断",
+      "related not identical"
+    ],
+    [
+      "H04",
+      "企業売上",
+      "H05",
+      "経済活動",
+      "related not identical"
+    ],
+    [
+      "H05",
+      "生活困窮",
+      "H03",
+      "経済困窮",
+      "conditional definition match"
+    ],
+    [
+      "H05",
+      "世帯所得",
+      "H07",
+      "家庭資源",
+      "component"
+    ],
+    [
+      "H08",
+      "予防協力",
+      "H01",
+      "予防行動",
+      "behavior component only"
+    ],
+    [
+      "H08",
+      "申告忌避",
+      "H02",
+      "受診控え",
+      "hypothesized link not identity"
+    ],
+    [
+      "H08",
+      "社会的孤立",
+      "H03",
+      "社会的孤立",
+      "same definition"
+    ],
+    [
+      "H06",
+      "実受給",
+      "H05",
+      "生活支援",
+      "program-specific component"
+    ],
+    [
+      "H06",
+      "実受給",
+      "H04",
+      "経済維持策",
+      "program-specific component"
+    ],
+    [
+      "H09",
+      "交流・参加機会",
+      "H03",
+      "社会的孤立",
+      "hypothesized link not identity"
+    ]
+  ],
+  "rule": "Concept definitions are measurement candidates, not composite scores; same label requires matching population, time, unit and definition. H10 references individual outcomes. No data mapping or estimation."
+}
