@@ -1,0 +1,139 @@
+{
+  "audit_id": "DOT-AUD-20261217-263",
+  "recorded_at_jst": "2026-12-17T13:01:45+09:00",
+  "input_commit": "9b5881d5506b3f6a9a1c9248cfbbb9d30f099bd1",
+  "input_files": {
+    "data/analysis_items/ethics_redesign_stage2_20261217/moj_admin_counts_8.csv": "85bea90a3a653126ee6a46fd9165db9453e59b2f",
+    "data/analysis_items/ethics_redesign_stage3_20261217/case_evidence_rule_6.csv": "7493af51233a73a28655fcf75067a22d34808b30"
+  },
+  "method": "候補全数。公式PDFの掲載テキストを直接照合。独立資料照合であり、人間の第二コーダー検証ではない。",
+  "coverage": {
+    "counts": {
+      "N": 8,
+      "k": 8,
+      "match": 8
+    },
+    "cases": {
+      "N": 6,
+      "k": 6,
+      "match": 6
+    },
+    "mismatch": 0,
+    "indeterminate": 0
+  },
+  "sources": [
+    {
+      "year": 2020,
+      "counts": "https://www.moj.go.jp/content/001344251.pdf#page=22",
+      "cases": "https://www.moj.go.jp/content/001344251.pdf#page=23",
+      "locator": "別添7 (1)・(3)、節内印刷1–2頁、テキスト928–953"
+    },
+    {
+      "year": 2021,
+      "counts": "https://www.moj.go.jp/content/001369627.pdf#page=27",
+      "cases": "https://www.moj.go.jp/content/001369627.pdf#page=28",
+      "locator": "コロナ節(1)・(3)、節内印刷1–3頁、テキスト758–811"
+    }
+  ],
+  "counts": [
+    {
+      "year": 2020,
+      "metric": "start_total",
+      "candidate": 175,
+      "official": 175
+    },
+    {
+      "year": 2020,
+      "metric": "start_discrimination_treatment",
+      "candidate": 74,
+      "official": 74
+    },
+    {
+      "year": 2020,
+      "metric": "start_privacy",
+      "candidate": 41,
+      "official": 41
+    },
+    {
+      "year": 2020,
+      "metric": "start_labour_rights",
+      "candidate": 32,
+      "official": 32
+    },
+    {
+      "year": 2021,
+      "metric": "start_total",
+      "candidate": 232,
+      "official": 232
+    },
+    {
+      "year": 2021,
+      "metric": "start_discrimination_treatment",
+      "candidate": 81,
+      "official": 81
+    },
+    {
+      "year": 2021,
+      "metric": "start_labour_rights",
+      "candidate": 70,
+      "official": 70
+    },
+    {
+      "year": 2021,
+      "metric": "start_coercion",
+      "candidate": 25,
+      "official": 25
+    }
+  ],
+  "cases": [
+    {
+      "id": "MOJ2020-1",
+      "candidate": "NOT_ESTABLISHED",
+      "official_text_based_code": "NOT_ESTABLISHED",
+      "source_summary": "薬の郵送を提案し、来院拒否ではなかった",
+      "official_measure": "調整"
+    },
+    {
+      "id": "MOJ2020-2",
+      "candidate": "NO_SEPARATE_FINAL_FINDING",
+      "official_text_based_code": "NO_SEPARATE_FINAL_FINDING",
+      "source_summary": "学校の説明・見守り等の提案を受け入れ、別個の認定記述なし",
+      "official_measure": "調整"
+    },
+    {
+      "id": "MOJ2020-3",
+      "candidate": "CONFIRMED_PRIVACY",
+      "official_text_based_code": "CONFIRMED_PRIVACY",
+      "source_summary": "他の投稿と合わせると特定可能で、プライバシー侵害と認め、対象投稿は削除",
+      "official_measure": "要請"
+    },
+    {
+      "id": "MOJ2021-1",
+      "candidate": "NO_SEPARATE_FINAL_FINDING",
+      "official_text_based_code": "NO_SEPARATE_FINAL_FINDING",
+      "source_summary": "登園拒否の説明への不納得を確認、園が説明改善を表明、差別認定の記述なし",
+      "official_measure": "調整"
+    },
+    {
+      "id": "MOJ2021-2",
+      "candidate": "NOT_ESTABLISHED",
+      "official_text_based_code": "NOT_ESTABLISHED",
+      "source_summary": "申告した転院発言は認められず、説明の反復と治療継続希望を確認",
+      "official_measure": "調整"
+    },
+    {
+      "id": "MOJ2021-3",
+      "candidate": "CONFIRMED_PRIVACY",
+      "official_text_based_code": "CONFIRMED_PRIVACY",
+      "source_summary": "誤情報による流言を確認し、プライバシー侵害として説示",
+      "official_measure": "説示"
+    }
+  ],
+  "limits": [
+    "新規開始175/232と処理151/256は別。相談数、被害発生数、認定総数ではない。",
+    "事例は選択掲載。発生日・地域・動機・全国率を推定しない。",
+    "原本PDFバイトと原本SHA未確認。"
+  ],
+  "fix": "2020年の開始数4行のURLフラグメントを事例頁から新規開始件数頁へ変更。値・採否・HOLD・論文への使用許可変更なし。",
+  "restart": "公式PDF原本のバイト検証と第二の人間コーダーによる盲検比較。8値・6分類は同一版では再計上しない。"
+}
