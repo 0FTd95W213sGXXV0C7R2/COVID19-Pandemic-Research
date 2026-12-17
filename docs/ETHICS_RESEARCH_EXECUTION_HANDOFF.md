@@ -144,3 +144,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 2026-12-17T20:58:32.695+09:00：第4バッチH07追加原典。JPSRE v20検索（全国学力 学習状況調査 保護者）0件、2026-12-17T20:57:20.907+09:00。文科省委託福岡教育大学報告書 https://www.mext.go.jp/content/20230601-mxt_chousa02-000029720-1.pdf PDF10頁表1.3から18行を抽出、data/analysis_ready/H07_PARENT_EDUCATION_SCORE_PUBLISHED_CROSSTAB_20261217.csv 保存・読戻し一致、commit 95d59535b8945cf94abd3ccc3c103bdfe3b96401。年度内標準化得点、休校共同観測なし、候補昇格なし、独立原典再照合未実施。本分析なし。
 
 2026-12-17T20:59:52.049+09:00 H07追加取得：文科省 https://www.mext.go.jp/content/20230601-mxt_chousa02-000029720-1.pdf 表1.3の既存36数値を原典再確認。表1.4/1.6/1.7の66行を data/analysis_ready/H07_PARENT_SES_SCORE_CROSSTAB_EXTENSION_20261217.csv に保存、読戻し一致、commit c1657c3f5d4d7b4ea65d74359fdd87bd6482b3ab。累計84行。学歴別・所得別は別クロス表であり三変数共同観測ではない。休校キーなし、L0=77 L1=25 L2=23、分析未許可。正式台帳登録未完。
+
+2026-12-17T21:00:58.827+09:00 H07第4バッチ追加：文科省 https://www.mext.go.jp/content/20230601-mxt_chousa02-000029720-1.pdf 表5.2/5.5/5.6の84行を data/analysis_ready/H07_POVERTY_HOUSEHOLD_STUDYTIME_CROSSTABS_20261217.csv に保存・読戻し一致。commit e34582bc40adb6162c73cefe36d1160dc9de4d68。累計168行。別クロス集計で三変数共同観測ではない。表5.6見出し中学校6年生は本文中3と不一致、学校段階のみ記録。表5.5本文と表の不一致は表値採用。教育支出未抽出、正式台帳未登録、L0=77 L1=25 L2=23、本分析なし。
