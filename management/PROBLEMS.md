@@ -1674,3 +1674,7 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 
 ### 2026-12-18T03:02:05.737+09:00／DOT-H07-SES-STANDARD-ERROR-01（P2、READY_FOR_VALIDATION）
 - [前後比較・読み戻し対象](../data/audits/DOT-AUD-20261218-292_H07_SES_EDUCATION_INCOME_SOURCE_REPLAY.json)。原典2値を二つのCSVで訂正。2021年度はPDF抽出層のフッター連結と整合。2017年度の発生経路は未確認。平均・他の値・品質判定は不変。下流で誤値の再利用がないことを研究側が確認するまでRESOLVEDにしない。
+
+
+### 2026-12-18T04:32:42.875+09:00／DOT-H02-HBCR-SOURCE-SCOPE-01（P2、READY_FOR_VALIDATION）年次追補
+- [年次全数監査・前後比較](../data/audits/DOT-AUD-20261218-295_H02_NCC_ANNUAL_COUNTS_SOURCE_REPLAY.json)。公式年次図への参照を確立し、年次120件のうち4値を訂正。男性前立腺の隣接年ずれと女性肺の1値の誤り。月次図24値は以前の検証を再利用し値不変。採否・分析許可は不変。下流の旧値と参照経路が確認されるまでRESOLVEDにしない。
