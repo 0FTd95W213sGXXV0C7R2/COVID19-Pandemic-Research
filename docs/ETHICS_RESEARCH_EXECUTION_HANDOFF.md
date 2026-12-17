@@ -113,3 +113,11 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 ## 拡張98ファイル実バイト監査
 
 2026-12-17T20:16:38.652915+09:00 JST：{"checked": 98, "exists": 98, "blob_match": 98, "prior_blob_match": 98, "parts": 7, "tables": 91, "structure_pass": 91, "columns_27": 39, "errors": 0, "physical_table_rows_nonunique": 1209297, "formal_mapping_explicit": 75, "formal_path_overlap": 0}。固定元 1cf8a5b38d3fd802a90add860a7cdb9c322efa8e。詳細 management/MASTER_DATA_CATALOG_EXTENSION_BYTE_AUDIT_20261217.json。分割gzip復元 True。物理ファイル行数は重複版を含み固有観測数ではない。正式項目・採否・研究計画・分析許可変更なし。本分析なし。X01-5原典確認は別途記録。
+
+## 拡張監査の正式項目対応・X01-5原典定義
+
+2026-12-17T20:18:25.909+09:00 JST：拡張98物理ファイル実バイト監査（Actions run 50040012839、固定元 1cf8a5b38d3fd802a90add860a7cdb9c322efa8e、報告Blob e248185dcccc0dafe0881d6b104928f531ba37b7）。実在・Blob再計算・旧インベントリSHA一致98/98、CSV/gzip本体91/91構造正常、27列39、その他52（結合・旧証拠等の固有構造）、実行エラー0。物理表の行数合計1,209,297（重複系列を含み固有件数ではない）、value列のある38表の空欄2,605、理由記載2,605、非標準値0。7パート23,963,520バイトを復元、元gzip SHA256・Blob・マニフェスト全項目一致、27列496,928行、value欠測0。対応付け98件：明示ID82（7パート含む）、既存記録・列による関連15、別定義の関連候補1（H01-3の超過死亡とCOVID死因死亡を区別）。X01-5：e-Stat API表0002137113の2019所得・相対度数26/26で「…」が保存原値と一致。公式NOTEおよび表注6で調査中止を確認、欠測（ゼロでない）。原値保持、補間なし。既存110項目の再監査なし。HOLD/NOT_AUTHORIZED、週定義HOLD、計画・採否・本分析なし。詳細 management/MASTER_DATA_CATALOG_EXTENSION_MAPPING_X01_5_EVIDENCE_20261217.json。
+
+- [実バイト監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/management/MASTER_DATA_CATALOG_EXTENSION_BYTE_AUDIT_20261217.json)
+- [対応・原典照合証拠](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/management/MASTER_DATA_CATALOG_EXTENSION_MAPPING_X01_5_EVIDENCE_20261217.json)
+- [e-Stat原典](https://www.e-stat.go.jp/dbview?sid=0002137113)
