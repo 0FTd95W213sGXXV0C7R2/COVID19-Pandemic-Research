@@ -1,0 +1,43 @@
+name: Ethical multivariable screen readback
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: [.github/workflows/ethical-multivariable-screen.yml]
+permissions:
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned calculation dependencies
+        run: pip install pandas==2.2.3 numpy==2.3.5
+      - name: Reproduce using complete repository source files
+        run: |
+          python scripts/ethical_multivariable_screen_20261217.py --output /tmp/ethical-multivariable-replay
+          python - <<'PY'
+          import hashlib,json,pathlib
+          original=pathlib.Path('data/analysis_results/ethical_multivariable_screen_20261217')
+          replay=pathlib.Path('/tmp/ethical-multivariable-replay')
+          a=json.load(open(original/'summary.json'))
+          b=json.load(open(replay/'summary.json'))
+          assert set(a['sources'])==set(b['sources'])
+          for p,x in a['sources'].items():
+              assert x['git_blob_sha']==b['sources'][p]['git_blob_sha'], p
+          aa={r['file']:r for r in a['results'] if r.get('file')}
+          bb={r['file']:r for r in b['results'] if r.get('file')}
+          assert set(aa)==set(bb)
+          for f,r in aa.items():
+              before=(original/f).read_bytes()
+              after=(replay/f).read_bytes()
+              assert hashlib.sha256(before).hexdigest()==r['file_sha256'],f
+              assert before==after,f
+              assert r['n']==bb[f]['n'],f
+              print('READBACK_PASS',f,r['n'],r['file_sha256'])
+          assert all(r['authorization']=='NOT_AUTHORIZED' for r in b['results'])
+          print('SOURCE_BLOB_MATCH',len(a['sources']),'CSV_BYTE_MATCH',len(aa),'FORMAL_AUTHORIZATION_UNCHANGED')
+          PY
