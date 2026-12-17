@@ -1603,3 +1603,7 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 
 ### 2026-12-17T13:32:06+09:00／DOT-X01-REGISTER-BOUNDED-S-01（P2、READY_FOR_VALIDATION）
 - 総合台帳の3行で限定Sの対象が未明記。備考に限定範囲と行HOLDを明記し、X01-20の保存期間を更新。原CSV・統一CSVは変更なし。[検証](../data/audits/DOT-AUD-20261217-264_MASTER_CATALOG_X01_SCOPE.json)。次は台帳の利用側が備考を無視してPASSを全行へ伝播させないこと、および性別結合の規約の確認。
+
+
+### 2026-12-17T14:00:00+09:00／DOT-H01-8-CATALOG-DIRECT-RATE-01（P2、READY_FOR_VALIDATION）
+- 台帳のH01-8が旧資料の死亡数・人口のみを案内し、既存の公表率を見落とす状態だった。公式表5-15と保存済み352値を確認し参照先を修正。[監査](../data/audits/DOT-AUD-20261217-265_H01_8_RATE_CATALOG_RECONCILIATION.json)。データ・分析許可不変、研究側確認待ち。
