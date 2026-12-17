@@ -109,3 +109,7 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 ## 統一CSVハッシュ照合
 
 2026-12-17T20:10:53.349+09:00：MASTER_DATA_CATALOGの全110項目SHA256記載済み（37件補完済みを確認）。gzip5件は展開CSVハッシュと一致。B02-11/B03-1の原本旧ハッシュ照合後、新27列CSVハッシュを更新し読戻し一致。台帳コミット5eacf7d5a35619ccd640d4d1fe7fabba7750d83f。X01-5の非数値26件は2019年の「…」、原典定義未確認、原値保持。拡張98件本体監査未完了。本分析なし。
+
+## 拡張98ファイル実バイト監査
+
+2026-12-17T20:16:38.652915+09:00 JST：{"checked": 98, "exists": 98, "blob_match": 98, "prior_blob_match": 98, "parts": 7, "tables": 91, "structure_pass": 91, "columns_27": 39, "errors": 0, "physical_table_rows_nonunique": 1209297, "formal_mapping_explicit": 75, "formal_path_overlap": 0}。固定元 1cf8a5b38d3fd802a90add860a7cdb9c322efa8e。詳細 management/MASTER_DATA_CATALOG_EXTENSION_BYTE_AUDIT_20261217.json。分割gzip復元 True。物理ファイル行数は重複版を含み固有観測数ではない。正式項目・採否・研究計画・分析許可変更なし。本分析なし。X01-5原典確認は別途記録。
