@@ -1,0 +1,84 @@
+name: RH10 A04-3 audited date repair
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: [.github/workflows/rh10-a04-3-date-repair-once.yml]
+permissions:
+  contents: write
+concurrency:
+  group: rh10-final-three
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == '0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research' && github.ref == 'refs/heads/research/acquisition-qa-r142'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Regenerate, verify, and publish the pinned correction
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "7b4c68230091fe6bacd923fb6a59401f214ea5d9"
+          test "$(git ls-remote --exit-code origin refs/heads/research/acquisition-qa-r142 | cut -f1)" = "$GITHUB_SHA"
+          p=data/analysis_unified/rh10/collection_v1/A04-3.csv.gz
+          previous=data/audits/DOT-AUD-20261217-266_RH10_THREE_GZIP_AND_A04_DATE.json
+          test "$(git hash-object "$p")" = b34ffcd755ad5fccef5ee164bba64b007fa394b3
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          python3 scripts/repair_rh10_a04_3_dates.py "$p" "$previous" "$work/corrected.gz" > "$work/repair.json"
+          mv "$work/corrected.gz" "$p"
+          python3 - "$work/repair.json" <<'PY'
+          import csv, hashlib, json, os, subprocess, sys
+          from datetime import datetime, timezone, timedelta
+          from pathlib import Path
+          result=json.loads(Path(sys.argv[1]).read_text())
+          assert result["rows"] == 116164 and result["changed"] == result["readback_changed"] == 14
+          assert result["unchanged_rows"] == 116150 and not result["duplicates"]
+          verified=json.loads(Path("data/audits/DOT-AUD-20261217-267_A04_3_DATE_REPAIR_LOCAL_ACCEPTANCE.json").read_text())
+          assert result["csv_sha256"] == verified["result"]["csv_sha256"]
+          root=Path("data/analysis_unified/rh10/collection_v1")
+          blob=subprocess.check_output(["git","hash-object",str(root/"A04-3.csv.gz")],text=True).strip()
+          stamp=datetime.now(timezone(timedelta(hours=9))).isoformat()
+          manifest=root/"manifest.json"
+          m=json.loads(manifest.read_text())
+          matches=[x for x in m["items"] if x["id"]=="A04-3"]
+          assert len(matches)==1
+          entry=matches[0]
+          assert entry["stored_sha256"]==result["gzip_input_sha256"] and entry["counts"]["unresolved_period"]==14
+          assert entry["independent_integrity"]["blob"]=="b34ffcd755ad5fccef5ee164bba64b007fa394b3"
+          before=entry["csv_sha256"]
+          for key in ("bytes","csv_sha256","stored_sha256"): entry[key]=result[key]
+          entry["counts"]["unresolved_period"]=0
+          entry["independent_integrity"]={"status":"PENDING_REMOTE_READBACK","blob":blob,"scope":"verified local regeneration; remote readback separate"}
+          proof="data/audits/DOT-AUD-20261217_A04_3_CANONICAL_DATE_PUBLICATION.json"
+          entry["date_repair_evidence"]=proof
+          m["recorded_jst"]=stamp
+          manifest.write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          cat=Path("management/MASTER_DATA_CATALOG.csv")
+          raw=cat.read_bytes()
+          lines=raw.splitlines(keepends=True)
+          idx=[i for i,line in enumerate(lines) if line.startswith(b'"A04-3",')]
+          assert len(idx)==1
+          old=lines[idx[0]]
+          row=next(csv.reader([old.decode("utf-8")]))
+          head=next(csv.reader([lines[0].decode("utf-8-sig")]))
+          from io import StringIO
+          assert len(row)==len(head)
+          a=dict(zip(head,row))
+          assert a["統一CSV SHA256"]==before and a["分析許可"]=="NOT_AUTHORIZED"
+          a["統一CSV SHA256"]=result["csv_sha256"]
+          a["最終更新日時JST"]=stamp
+          a["備考"]+="；原典確認済み14行の日時のみ修正。原値・原表記・分析未許可を維持。"
+          tmp=StringIO(newline="")
+          csv.writer(tmp,quoting=csv.QUOTE_ALL,lineterminator="\r\n" if old.endswith(b"\r\n") else "\n").writerow(a[k] for k in head)
+          lines[idx[0]]=tmp.getvalue().encode("utf-8")
+          cat.write_bytes(b"".join(lines))
+          result.update(issue="DOT-A04-3-RH10-EXCEL-DATE-01", recorded_jst=stamp, input_commit=os.environ["GITHUB_SHA"], new_blob=blob, no_analysis_authorization_change=True, remote_readback="PENDING")
+          Path(proof).write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$p" data/analysis_unified/rh10/collection_v1/manifest.json management/MASTER_DATA_CATALOG.csv data/audits/DOT-AUD-20261217_A04_3_CANONICAL_DATE_PUBLICATION.json
+          git commit -m 'Publish verified A04-3 date correction [skip ci]'
+          git push origin HEAD:refs/heads/research/acquisition-qa-r142
