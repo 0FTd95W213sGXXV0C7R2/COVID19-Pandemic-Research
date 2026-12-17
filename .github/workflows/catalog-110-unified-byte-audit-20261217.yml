@@ -1,0 +1,107 @@
+name: Catalog 110 unified CSV byte audit
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/catalog-110-unified-byte-audit-20261217.yml']
+permissions:
+  contents: write
+concurrency:
+  group: catalog-110-unified-byte-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Audit actual files and persist cumulative batches
+        run: |
+          python - <<'PY'
+          import csv,gzip,hashlib,io,json,pathlib,subprocess,collections,datetime,re
+          P=pathlib.Path
+          def git(*a): return subprocess.check_output(['git',*a])
+          def now(): return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat()
+          source='5e8b0581f9fb1f99db7ca9082ad855013327ec3f'
+          branch='research/acquisition-qa-r142'
+          root='data/analysis_unified/'
+          prefix='https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/'+branch+'/'
+          catalog='management/MASTER_DATA_CATALOG.csv'
+          rawcat=git('show',source+':'+catalog)
+          records=list(csv.DictReader(io.StringIO(rawcat.decode('utf-8-sig'),newline='')))
+          assert len(records)==110 and len({r['項目ID'] for r in records})==110
+          tree={}
+          for line in git('ls-tree','-r','-z',source).split(b'\0'):
+              if not line: continue
+              a,p=line.split(b'\t',1); mode,typ,sha=a.decode().split()
+              if typ=='blob': tree[p.decode()]=sha
+          header='item_id,series_id,indicator,variable_class,period_start,period_end,time_grain,calendar_basis,region_level,region_code,age_group,sex,population_group,category_code,value,unit,numerator,denominator,missing_reason,definition_version,source_id,source_url,source_locator,quality_status,analysis_permission,notes,recorded_jst'.split(',')
+          def inspect(path):
+              r={'path':path,'tree_blob_sha':tree.get(path),'exists':path in tree,'recorded_jst':now()}
+              if path not in tree: return r
+              try:
+                  raw=git('show',source+':'+path)
+                  r.update(bytes=len(raw),blob_sha=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest(),stored_sha256=hashlib.sha256(raw).hexdigest())
+                  r['blob_match']=r['blob_sha']==r['tree_blob_sha']
+                  data=gzip.decompress(raw) if path.endswith('.gz') else raw
+                  r['csv_sha256']=hashlib.sha256(data).hexdigest()
+                  reader=csv.reader(io.StringIO(data.decode('utf-8-sig'),newline=''),strict=True)
+                  fields=next(reader)
+                  r.update(columns=len(fields),exact_27_header=fields==header,rows=0,bad_width=0,blank_value_rows=0,missing_reason_rows=0,missing_reason_without_blank_rows=0,nonstandard_value_tokens=0)
+                  v=fields.index('value') if 'value' in fields else None
+                  m=fields.index('missing_reason') if 'missing_reason' in fields else None
+                  for row in reader:
+                      r['rows']+=1
+                      if len(row)!=len(fields):
+                          r['bad_width']+=1
+                          continue
+                      blank=v is not None and not row[v].strip()
+                      reason=m is not None and bool(row[m].strip())
+                      r['blank_value_rows']+=int(blank)
+                      r['missing_reason_rows']+=int(reason)
+                      r['missing_reason_without_blank_rows']+=int(reason and not blank)
+                      r['nonstandard_value_tokens']+=int(v is not None and row[v].strip().lower() in {'na','n/a','nan','null','-','－','—','…','..','x','*'})
+                  if v is None: r['blank_value_rows']=r['nonstandard_value_tokens']=None
+                  if m is None: r['missing_reason_rows']=r['missing_reason_without_blank_rows']=None
+                  r['pass_structure']=r['exact_27_header'] and r['bad_width']==0 and r['blob_match']
+              except Exception as e: r['error']=repr(e)
+              return r
+          out=P('management/MASTER_DATA_CATALOG_UNIFIED_BYTE_AUDIT_20261217.json')
+          cp=P('management/ETHICS_PROGRESS_CHECKPOINT_20261217.json')
+          git('config','user.name','github-actions[bot]')
+          git('config','user.email','41898282+github-actions[bot]@users.noreply.github.com')
+          result={'source_commit':source,'catalog_blob_sha':tree[catalog],'scope':110,'analysis_authorization_changed':False,'missing_definition':'blank value; nonempty missing_reason and explicit nonstandard tokens counted separately; no imputation','items':[],'extension_inventory':[]}
+          def save(label,final=False):
+              items=result['items']
+              result['recorded_jst']=now()
+              result['status']='COMPLETE' if final else 'IN_PROGRESS'
+              result['summary']={'checked':len(items),'exists':sum(x['exists'] for x in items),'exact_27':sum(x.get('exact_27_header',False) for x in items),'blob_match':sum(x.get('blob_match',False) for x in items),'structural_pass':sum(x.get('pass_structure',False) for x in items),'rows':sum(x.get('rows',0) for x in items),'blank_value_rows':sum(x.get('blank_value_rows') or 0 for x in items),'missing_reason_rows':sum(x.get('missing_reason_rows') or 0 for x in items),'nonstandard_value_tokens':sum(x.get('nonstandard_value_tokens') or 0 for x in items),'gzip':sum(x['path'].endswith('.gz') for x in items),'errors':sum('error' in x for x in items),'catalog_sha256_match':sum(x.get('catalog_sha256_match',False) for x in items),'extension_files':len(result['extension_inventory'])}
+              out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+              git('add','--',str(out))
+              if final:
+                  checkpoint=json.loads(cp.read_text())
+                  checkpoint['master_catalog_unified_byte_audit']={'recorded_jst':result['recorded_jst'],'source_commit':source,'report':str(out),'summary':result['summary'],'analysis_authorization_changed':False}
+                  cp.write_text(json.dumps(checkpoint,ensure_ascii=False,indent=2)+'\n')
+                  git('add','--',str(cp))
+              git('commit','-m',label)
+              git('push','origin','HEAD:'+branch)
+              git('fetch','origin',branch)
+              assert git('show','FETCH_HEAD:'+str(out))==out.read_bytes()
+              if final: assert git('show','FETCH_HEAD:'+str(cp))==cp.read_bytes()
+              print(json.dumps(result['summary'],ensure_ascii=False),flush=True)
+          for i,e in enumerate(records,1):
+              url=e['統一CSV URL'].strip()
+              path=url[len(prefix):] if url.startswith(prefix) else url
+              r=inspect(path)
+              r.update(item_id=e['項目ID'],catalog_rows=e['収録行数'],catalog_sha256=e['統一CSV SHA256'])
+              r['catalog_sha256_match']=bool(e['統一CSV SHA256'] and e['統一CSV SHA256'] in (r.get('csv_sha256'),r.get('stored_sha256')))
+              result['items'].append(r)
+              if i%20==0: save('Audit catalog unified CSV batch '+str(i))
+          registered={r['path'] for r in result['items']}
+          for path,sha in sorted(tree.items()):
+              extension=(path.startswith(root) and (path.endswith(('.csv','.csv.gz')) or '.csv.gz.part' in path)) or (path.startswith('data/analysis_ready/') and re.search(r'/(H01_|E00-12_|H02_GMIS|GMIS_)',path) and path.endswith(('.csv','.csv.gz')))
+              if extension and path not in registered:
+                  result['extension_inventory'].append({'path':path,'blob_sha':sha,'scope':'inventory only; not included in 110 totals'})
+          save('Complete 110 catalog byte audit and extension inventory',True)
+          PY
