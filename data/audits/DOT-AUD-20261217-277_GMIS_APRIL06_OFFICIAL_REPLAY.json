@@ -1,0 +1,78 @@
+{
+  "audit": "DOT-AUD-20261217-277",
+  "started_jst": "2026-12-17T19:29:00+09:00",
+  "recorded_jst": "2026-12-17T19:31:51.610+09:00",
+  "head": "3b1ece183668eb64d3206f1a879bfc06e0a21402",
+  "item": "DERIVED-BED-OCCUPANCY / H02",
+  "source": {
+    "index": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00335.html",
+    "url": "https://www.mhlw.go.jp/content/10900000/000936093.csv",
+    "archived_path": "data/raw/mhlw/gmis_all_snapshots/2022-04-06_000936093.csv",
+    "archived_blob": "08799ab33d2c703400700bfbaf9adbdb4c086be2",
+    "sha256": "008d714a7ee91b359e602e95e184146e69b71556ec95bbeb97c637ed1521f484",
+    "byte_identical": true,
+    "encoding": "CP932",
+    "logical_header": 21,
+    "columns": {
+      "都道府県番号": 1,
+      "報告状況": 7,
+      "実績日": 8,
+      "即応病床数": 10,
+      "入院中": 11
+    }
+  },
+  "derived": {
+    "path": "data/analysis_unified/rh10/derived/DERIVED-BED-OCCUPANCY.csv",
+    "blob": "db23641646a70a6dc3a92a9df45f77a1f5a94b36",
+    "sha256": "28a5a44e44e44fa88c2eb3b3660698a5592f5a260e0b3377157d0b8747d2089b",
+    "previous": "fd5b7e0a3260f27f6d794474dbe99c26f18a697e"
+  },
+  "method": "Enumerate official facility records and compare reaggregation grouped by prefecture, reported status only for patient and ready-bed sums. Calculate 100*patients/beds; compare reporting facility count and listed facility count and rate, date, unit and quality gate. Do not coerce missing values.",
+  "scope": {
+    "N": 47,
+    "k": 47,
+    "rate": 1,
+    "matches": 47,
+    "mismatches": 0,
+    "indeterminate": 0,
+    "new_numeric_comparisons": 282,
+    "cumulative_dates": 8,
+    "cumulative_distinct_prefecture_snapshots": 376
+  },
+  "results": {
+    "source_rows": 2431,
+    "dates": {
+      "2022/4/6": 2431
+    },
+    "coverage": {
+      "報告済み": 2350,
+      "未報告": 81
+    },
+    "blanks": [],
+    "unreported_nonempty": 0,
+    "reported_blank_codes": 0,
+    "zeros": [
+      507,
+      106
+    ],
+    "new_rows": 47,
+    "old_rows": 329,
+    "old_identical": true,
+    "total_rows": 376,
+    "region_keys_identical": true,
+    "mismatches": [],
+    "report_rate_below_1": 21,
+    "sum_patients": 10449,
+    "sum_beds": 37023,
+    "source_start": 22,
+    "source_end": 2452,
+    "source_bytes": 231183
+  },
+  "interpretation": [
+    "分子は報告済み施設の陽性入院患者数、分母は当該施設の即応病床数。全病床の稼働率や人口ベースの入院率ではない。未報告81は分子・分母に入れず、施設数の分母に含む。",
+    "旧329行を変更せず、4月6日47行のみ追加。研究実行引継ぎ上の原本永続保存未完は少なくとも4月6日分については既存保存原本で解消。全期間の原本・比較可能性の証明ではない。",
+    "全国の合計10449人・37023床は報告済み施設の単純合計。47都道府県の比率の単純平均と混同しない。"
+  ],
+  "status": "HOLD / NOT_AUTHORIZED unchanged",
+  "next": "既に保存された次の公表実績日原本を優先再利用し、未検証の変更行だけ独立確認。日次・消防本部週・全病床指標に無断連結しない。"
+}
