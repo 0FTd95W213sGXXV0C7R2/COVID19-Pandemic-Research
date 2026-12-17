@@ -1,0 +1,2639 @@
+{
+  "audit_id": "DOT-AUD-20261217-259",
+  "recorded_at_jst": "2026-12-17T11:02:08+09:00",
+  "input_commit": "bedc5026adeb513294f201ca8fc1fbf0d0a9275e",
+  "inputs": [
+    {
+      "path": "data/analysis_results/ethical_multivariable_screen_20261217/path_03_snapshot_week_auxiliary.csv",
+      "blob": "875120fd47022abbb26c1dcf6cc095c780bef9b3"
+    },
+    {
+      "path": "data/analysis_confirmed/d_group_fdma_policy_weekly_20261216.csv",
+      "blob": "f06353e0776f9a12298548f39cab0f684192c073"
+    },
+    {
+      "path": "data/analysis_ready/RH10_GMIS_REPORTED_BED_OCCUPANCY_BATCH07_20261216.csv",
+      "blob": "c9b017ebc133b7773f9613dbdbc0c7a9d95afbcb"
+    },
+    {
+      "path": "data/policy/verified/policy_intervals.csv",
+      "blob": "cb070fc3f37f8b1988c8e0101f7cf89b80174cb7"
+    }
+  ],
+  "official_fdma_archive": {
+    "path": "data/raw/fdma/emergency_transport/coronavirus_data.xlsx",
+    "blob": "6082563b37d2cde972b5e1f5a1f9094d476157a7",
+    "sha256_independent": "bc586c494b32dd83c8d79c1ffd736e828ca208c93a7932667c5a606e1a6a4101",
+    "sheet": "搬送困難事案（今回）",
+    "source_url": "https://www.fdma.go.jp/disaster/coronavirus/items/coronavirus_data.xlsx"
+  },
+  "related_gmis_audit": "data/audits/DOT-AUD-20261216-230_GMIS_REPORTED_BED_RATIO_ORIGINALS.json",
+  "method": "対象364行を全数検証（無作為でない）。消防庁の保存公式XLSXから、週見出し、結合セルの県名、消防本部行、原値を照合。G-MIS既存原典照合済み329キーを再利用し、HOLDのまま分子・分母・比率を照合。重点措置日数は既照合期間台帳から暦日を再構成。新規分析・数値推定なし。",
+  "N": 364,
+  "k": 364,
+  "matched_rows": 364,
+  "mismatched_rows": 0,
+  "indeterminate_rows": 0,
+  "numerical_field_checks": 1820,
+  "distinct_new_original_FDMA_coordinates_in_this_artifact": 364,
+  "global_new_original_coordinates_not_claimed": true,
+  "fdma_reference_cells": [
+    {
+      "week": "2021-11-29",
+      "prefecture": "北海道",
+      "fire_department": "札幌市消防局",
+      "cell": "CM6",
+      "count": 57
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "北海道",
+      "fire_department": "札幌市消防局",
+      "cell": "CR6",
+      "count": 112
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "北海道",
+      "fire_department": "札幌市消防局",
+      "cell": "CT6",
+      "count": 198
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "北海道",
+      "fire_department": "札幌市消防局",
+      "cell": "CV6",
+      "count": 161
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "北海道",
+      "fire_department": "札幌市消防局",
+      "cell": "CX6",
+      "count": 164
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "北海道",
+      "fire_department": "札幌市消防局",
+      "cell": "CZ6",
+      "count": 149
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "北海道",
+      "fire_department": "札幌市消防局",
+      "cell": "DB6",
+      "count": 117
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "青森県",
+      "fire_department": "青森地域広域事務組合消防本部",
+      "cell": "CM7",
+      "count": 1
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "青森県",
+      "fire_department": "青森地域広域事務組合消防本部",
+      "cell": "CR7",
+      "count": 0
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "青森県",
+      "fire_department": "青森地域広域事務組合消防本部",
+      "cell": "CT7",
+      "count": 2
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "青森県",
+      "fire_department": "青森地域広域事務組合消防本部",
+      "cell": "CV7",
+      "count": 1
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "青森県",
+      "fire_department": "青森地域広域事務組合消防本部",
+      "cell": "CX7",
+      "count": 1
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "青森県",
+      "fire_department": "青森地域広域事務組合消防本部",
+      "cell": "CZ7",
+      "count": 6
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "青森県",
+      "fire_department": "青森地域広域事務組合消防本部",
+      "cell": "DB7",
+      "count": 4
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "岩手県",
+      "fire_department": "盛岡地区広域消防組合消防本部",
+      "cell": "CM8",
+      "count": 7
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "岩手県",
+      "fire_department": "盛岡地区広域消防組合消防本部",
+      "cell": "CR8",
+      "count": 15
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "岩手県",
+      "fire_department": "盛岡地区広域消防組合消防本部",
+      "cell": "CT8",
+      "count": 9
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "岩手県",
+      "fire_department": "盛岡地区広域消防組合消防本部",
+      "cell": "CV8",
+      "count": 7
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "岩手県",
+      "fire_department": "盛岡地区広域消防組合消防本部",
+      "cell": "CX8",
+      "count": 3
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "岩手県",
+      "fire_department": "盛岡地区広域消防組合消防本部",
+      "cell": "CZ8",
+      "count": 12
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "岩手県",
+      "fire_department": "盛岡地区広域消防組合消防本部",
+      "cell": "DB8",
+      "count": 23
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "宮城県",
+      "fire_department": "仙台市消防局",
+      "cell": "CM9",
+      "count": 50
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "宮城県",
+      "fire_department": "仙台市消防局",
+      "cell": "CR9",
+      "count": 72
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "宮城県",
+      "fire_department": "仙台市消防局",
+      "cell": "CT9",
+      "count": 66
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "宮城県",
+      "fire_department": "仙台市消防局",
+      "cell": "CV9",
+      "count": 74
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "宮城県",
+      "fire_department": "仙台市消防局",
+      "cell": "CX9",
+      "count": 101
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "宮城県",
+      "fire_department": "仙台市消防局",
+      "cell": "CZ9",
+      "count": 91
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "宮城県",
+      "fire_department": "仙台市消防局",
+      "cell": "DB9",
+      "count": 91
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "秋田県",
+      "fire_department": "秋田市消防本部",
+      "cell": "CM10",
+      "count": 0
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "秋田県",
+      "fire_department": "秋田市消防本部",
+      "cell": "CR10",
+      "count": 0
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "秋田県",
+      "fire_department": "秋田市消防本部",
+      "cell": "CT10",
+      "count": 0
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "秋田県",
+      "fire_department": "秋田市消防本部",
+      "cell": "CV10",
+      "count": 0
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "秋田県",
+      "fire_department": "秋田市消防本部",
+      "cell": "CX10",
+      "count": 0
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "秋田県",
+      "fire_department": "秋田市消防本部",
+      "cell": "CZ10",
+      "count": 0
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "秋田県",
+      "fire_department": "秋田市消防本部",
+      "cell": "DB10",
+      "count": 1
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "山形県",
+      "fire_department": "山形市消防本部",
+      "cell": "CM11",
+      "count": 6
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "山形県",
+      "fire_department": "山形市消防本部",
+      "cell": "CR11",
+      "count": 19
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "山形県",
+      "fire_department": "山形市消防本部",
+      "cell": "CT11",
+      "count": 11
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "山形県",
+      "fire_department": "山形市消防本部",
+      "cell": "CV11",
+      "count": 11
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "山形県",
+      "fire_department": "山形市消防本部",
+      "cell": "CX11",
+      "count": 10
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "山形県",
+      "fire_department": "山形市消防本部",
+      "cell": "CZ11",
+      "count": 9
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "山形県",
+      "fire_department": "山形市消防本部",
+      "cell": "DB11",
+      "count": 7
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "福島県",
+      "fire_department": "福島市消防本部",
+      "cell": "CM12",
+      "count": 3
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "福島県",
+      "fire_department": "福島市消防本部",
+      "cell": "CR12",
+      "count": 14
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "福島県",
+      "fire_department": "福島市消防本部",
+      "cell": "CT12",
+      "count": 13
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "福島県",
+      "fire_department": "福島市消防本部",
+      "cell": "CV12",
+      "count": 5
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "福島県",
+      "fire_department": "福島市消防本部",
+      "cell": "CX12",
+      "count": 5
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "福島県",
+      "fire_department": "福島市消防本部",
+      "cell": "CZ12",
+      "count": 9
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "福島県",
+      "fire_department": "福島市消防本部",
+      "cell": "DB12",
+      "count": 4
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "茨城県",
+      "fire_department": "水戸市消防局",
+      "cell": "CM13",
+      "count": 9
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "茨城県",
+      "fire_department": "水戸市消防局",
+      "cell": "CR13",
+      "count": 11
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "茨城県",
+      "fire_department": "水戸市消防局",
+      "cell": "CT13",
+      "count": 26
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "茨城県",
+      "fire_department": "水戸市消防局",
+      "cell": "CV13",
+      "count": 24
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "茨城県",
+      "fire_department": "水戸市消防局",
+      "cell": "CX13",
+      "count": 23
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "茨城県",
+      "fire_department": "水戸市消防局",
+      "cell": "CZ13",
+      "count": 24
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "茨城県",
+      "fire_department": "水戸市消防局",
+      "cell": "DB13",
+      "count": 30
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "栃木県",
+      "fire_department": "宇都宮市消防局",
+      "cell": "CM14",
+      "count": 15
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "栃木県",
+      "fire_department": "宇都宮市消防局",
+      "cell": "CR14",
+      "count": 33
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "栃木県",
+      "fire_department": "宇都宮市消防局",
+      "cell": "CT14",
+      "count": 27
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "栃木県",
+      "fire_department": "宇都宮市消防局",
+      "cell": "CV14",
+      "count": 38
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "栃木県",
+      "fire_department": "宇都宮市消防局",
+      "cell": "CX14",
+      "count": 27
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "栃木県",
+      "fire_department": "宇都宮市消防局",
+      "cell": "CZ14",
+      "count": 16
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "栃木県",
+      "fire_department": "宇都宮市消防局",
+      "cell": "DB14",
+      "count": 17
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "群馬県",
+      "fire_department": "前橋市消防局",
+      "cell": "CM15",
+      "count": 0
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "群馬県",
+      "fire_department": "前橋市消防局",
+      "cell": "CR15",
+      "count": 2
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "群馬県",
+      "fire_department": "前橋市消防局",
+      "cell": "CT15",
+      "count": 5
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "群馬県",
+      "fire_department": "前橋市消防局",
+      "cell": "CV15",
+      "count": 4
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "群馬県",
+      "fire_department": "前橋市消防局",
+      "cell": "CX15",
+      "count": 4
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "群馬県",
+      "fire_department": "前橋市消防局",
+      "cell": "CZ15",
+      "count": 3
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "群馬県",
+      "fire_department": "前橋市消防局",
+      "cell": "DB15",
+      "count": 2
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "埼玉県",
+      "fire_department": "さいたま市消防局",
+      "cell": "CM16",
+      "count": 60
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "埼玉県",
+      "fire_department": "さいたま市消防局",
+      "cell": "CR16",
+      "count": 114
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "埼玉県",
+      "fire_department": "さいたま市消防局",
+      "cell": "CT16",
+      "count": 175
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "埼玉県",
+      "fire_department": "さいたま市消防局",
+      "cell": "CV16",
+      "count": 185
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "埼玉県",
+      "fire_department": "さいたま市消防局",
+      "cell": "CX16",
+      "count": 214
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "埼玉県",
+      "fire_department": "さいたま市消防局",
+      "cell": "CZ16",
+      "count": 194
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "埼玉県",
+      "fire_department": "さいたま市消防局",
+      "cell": "DB16",
+      "count": 144
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "千葉県",
+      "fire_department": "千葉市消防局",
+      "cell": "CM17",
+      "count": 101
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "千葉県",
+      "fire_department": "千葉市消防局",
+      "cell": "CR17",
+      "count": 163
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "千葉県",
+      "fire_department": "千葉市消防局",
+      "cell": "CT17",
+      "count": 184
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "千葉県",
+      "fire_department": "千葉市消防局",
+      "cell": "CV17",
+      "count": 222
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "千葉県",
+      "fire_department": "千葉市消防局",
+      "cell": "CX17",
+      "count": 222
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "千葉県",
+      "fire_department": "千葉市消防局",
+      "cell": "CZ17",
+      "count": 138
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "千葉県",
+      "fire_department": "千葉市消防局",
+      "cell": "DB17",
+      "count": 135
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "東京都",
+      "fire_department": "東京消防庁",
+      "cell": "CM18",
+      "count": 871
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "東京都",
+      "fire_department": "東京消防庁",
+      "cell": "CR18",
+      "count": 1483
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "東京都",
+      "fire_department": "東京消防庁",
+      "cell": "CT18",
+      "count": 2632
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "東京都",
+      "fire_department": "東京消防庁",
+      "cell": "CV18",
+      "count": 2666
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "東京都",
+      "fire_department": "東京消防庁",
+      "cell": "CX18",
+      "count": 2849
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "東京都",
+      "fire_department": "東京消防庁",
+      "cell": "CZ18",
+      "count": 2276
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "東京都",
+      "fire_department": "東京消防庁",
+      "cell": "DB18",
+      "count": 1780
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "神奈川県",
+      "fire_department": "川崎市消防局",
+      "cell": "CM19",
+      "count": 24
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "神奈川県",
+      "fire_department": "川崎市消防局",
+      "cell": "CR19",
+      "count": 40
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "神奈川県",
+      "fire_department": "川崎市消防局",
+      "cell": "CT19",
+      "count": 120
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "神奈川県",
+      "fire_department": "川崎市消防局",
+      "cell": "CV19",
+      "count": 99
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "神奈川県",
+      "fire_department": "川崎市消防局",
+      "cell": "CX19",
+      "count": 160
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "神奈川県",
+      "fire_department": "川崎市消防局",
+      "cell": "CZ19",
+      "count": 80
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "神奈川県",
+      "fire_department": "川崎市消防局",
+      "cell": "DB19",
+      "count": 67
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "神奈川県",
+      "fire_department": "横浜市消防局",
+      "cell": "CM20",
+      "count": 64
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "神奈川県",
+      "fire_department": "横浜市消防局",
+      "cell": "CR20",
+      "count": 123
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "神奈川県",
+      "fire_department": "横浜市消防局",
+      "cell": "CT20",
+      "count": 285
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "神奈川県",
+      "fire_department": "横浜市消防局",
+      "cell": "CV20",
+      "count": 344
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "神奈川県",
+      "fire_department": "横浜市消防局",
+      "cell": "CX20",
+      "count": 432
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "神奈川県",
+      "fire_department": "横浜市消防局",
+      "cell": "CZ20",
+      "count": 281
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "神奈川県",
+      "fire_department": "横浜市消防局",
+      "cell": "DB20",
+      "count": 211
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "神奈川県",
+      "fire_department": "相模原市消防局",
+      "cell": "CM21",
+      "count": 14
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "神奈川県",
+      "fire_department": "相模原市消防局",
+      "cell": "CR21",
+      "count": 29
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "神奈川県",
+      "fire_department": "相模原市消防局",
+      "cell": "CT21",
+      "count": 44
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "神奈川県",
+      "fire_department": "相模原市消防局",
+      "cell": "CV21",
+      "count": 51
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "神奈川県",
+      "fire_department": "相模原市消防局",
+      "cell": "CX21",
+      "count": 71
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "神奈川県",
+      "fire_department": "相模原市消防局",
+      "cell": "CZ21",
+      "count": 46
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "神奈川県",
+      "fire_department": "相模原市消防局",
+      "cell": "DB21",
+      "count": 51
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "新潟県",
+      "fire_department": "新潟市消防局",
+      "cell": "CM22",
+      "count": 8
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "新潟県",
+      "fire_department": "新潟市消防局",
+      "cell": "CR22",
+      "count": 11
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "新潟県",
+      "fire_department": "新潟市消防局",
+      "cell": "CT22",
+      "count": 11
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "新潟県",
+      "fire_department": "新潟市消防局",
+      "cell": "CV22",
+      "count": 20
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "新潟県",
+      "fire_department": "新潟市消防局",
+      "cell": "CX22",
+      "count": 11
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "新潟県",
+      "fire_department": "新潟市消防局",
+      "cell": "CZ22",
+      "count": 4
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "新潟県",
+      "fire_department": "新潟市消防局",
+      "cell": "DB22",
+      "count": 15
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "富山県",
+      "fire_department": "富山市消防局",
+      "cell": "CM23",
+      "count": 0
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "富山県",
+      "fire_department": "富山市消防局",
+      "cell": "CR23",
+      "count": 1
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "富山県",
+      "fire_department": "富山市消防局",
+      "cell": "CT23",
+      "count": 3
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "富山県",
+      "fire_department": "富山市消防局",
+      "cell": "CV23",
+      "count": 1
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "富山県",
+      "fire_department": "富山市消防局",
+      "cell": "CX23",
+      "count": 1
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "富山県",
+      "fire_department": "富山市消防局",
+      "cell": "CZ23",
+      "count": 1
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "富山県",
+      "fire_department": "富山市消防局",
+      "cell": "DB23",
+      "count": 0
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "石川県",
+      "fire_department": "金沢市消防局",
+      "cell": "CM24",
+      "count": 8
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "石川県",
+      "fire_department": "金沢市消防局",
+      "cell": "CR24",
+      "count": 14
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "石川県",
+      "fire_department": "金沢市消防局",
+      "cell": "CT24",
+      "count": 10
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "石川県",
+      "fire_department": "金沢市消防局",
+      "cell": "CV24",
+      "count": 9
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "石川県",
+      "fire_department": "金沢市消防局",
+      "cell": "CX24",
+      "count": 12
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "石川県",
+      "fire_department": "金沢市消防局",
+      "cell": "CZ24",
+      "count": 4
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "石川県",
+      "fire_department": "金沢市消防局",
+      "cell": "DB24",
+      "count": 17
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "福井県",
+      "fire_department": "福井市消防局",
+      "cell": "CM25",
+      "count": 0
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "福井県",
+      "fire_department": "福井市消防局",
+      "cell": "CR25",
+      "count": 0
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "福井県",
+      "fire_department": "福井市消防局",
+      "cell": "CT25",
+      "count": 0
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "福井県",
+      "fire_department": "福井市消防局",
+      "cell": "CV25",
+      "count": 0
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "福井県",
+      "fire_department": "福井市消防局",
+      "cell": "CX25",
+      "count": 0
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "福井県",
+      "fire_department": "福井市消防局",
+      "cell": "CZ25",
+      "count": 2
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "福井県",
+      "fire_department": "福井市消防局",
+      "cell": "DB25",
+      "count": 0
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "山梨県",
+      "fire_department": "甲府地区広域行政事務組合消防本部",
+      "cell": "CM26",
+      "count": 21
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "山梨県",
+      "fire_department": "甲府地区広域行政事務組合消防本部",
+      "cell": "CR26",
+      "count": 12
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "山梨県",
+      "fire_department": "甲府地区広域行政事務組合消防本部",
+      "cell": "CT26",
+      "count": 9
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "山梨県",
+      "fire_department": "甲府地区広域行政事務組合消防本部",
+      "cell": "CV26",
+      "count": 18
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "山梨県",
+      "fire_department": "甲府地区広域行政事務組合消防本部",
+      "cell": "CX26",
+      "count": 19
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "山梨県",
+      "fire_department": "甲府地区広域行政事務組合消防本部",
+      "cell": "CZ26",
+      "count": 11
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "山梨県",
+      "fire_department": "甲府地区広域行政事務組合消防本部",
+      "cell": "DB26",
+      "count": 18
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "長野県",
+      "fire_department": "長野市消防局",
+      "cell": "CM27",
+      "count": 0
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "長野県",
+      "fire_department": "長野市消防局",
+      "cell": "CR27",
+      "count": 0
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "長野県",
+      "fire_department": "長野市消防局",
+      "cell": "CT27",
+      "count": 0
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "長野県",
+      "fire_department": "長野市消防局",
+      "cell": "CV27",
+      "count": 1
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "長野県",
+      "fire_department": "長野市消防局",
+      "cell": "CX27",
+      "count": 0
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "長野県",
+      "fire_department": "長野市消防局",
+      "cell": "CZ27",
+      "count": 1
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "長野県",
+      "fire_department": "長野市消防局",
+      "cell": "DB27",
+      "count": 0
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "岐阜県",
+      "fire_department": "岐阜市消防本部",
+      "cell": "CM28",
+      "count": 0
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "岐阜県",
+      "fire_department": "岐阜市消防本部",
+      "cell": "CR28",
+      "count": 2
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "岐阜県",
+      "fire_department": "岐阜市消防本部",
+      "cell": "CT28",
+      "count": 6
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "岐阜県",
+      "fire_department": "岐阜市消防本部",
+      "cell": "CV28",
+      "count": 5
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "岐阜県",
+      "fire_department": "岐阜市消防本部",
+      "cell": "CX28",
+      "count": 4
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "岐阜県",
+      "fire_department": "岐阜市消防本部",
+      "cell": "CZ28",
+      "count": 2
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "岐阜県",
+      "fire_department": "岐阜市消防本部",
+      "cell": "DB28",
+      "count": 0
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "静岡県",
+      "fire_department": "浜松市消防局",
+      "cell": "CM30",
+      "count": 3
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "静岡県",
+      "fire_department": "浜松市消防局",
+      "cell": "CR30",
+      "count": 7
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "静岡県",
+      "fire_department": "浜松市消防局",
+      "cell": "CT30",
+      "count": 17
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "静岡県",
+      "fire_department": "浜松市消防局",
+      "cell": "CV30",
+      "count": 11
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "静岡県",
+      "fire_department": "浜松市消防局",
+      "cell": "CX30",
+      "count": 19
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "静岡県",
+      "fire_department": "浜松市消防局",
+      "cell": "CZ30",
+      "count": 16
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "静岡県",
+      "fire_department": "浜松市消防局",
+      "cell": "DB30",
+      "count": 15
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "静岡県",
+      "fire_department": "静岡市消防局",
+      "cell": "CM29",
+      "count": 3
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "静岡県",
+      "fire_department": "静岡市消防局",
+      "cell": "CR29",
+      "count": 1
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "静岡県",
+      "fire_department": "静岡市消防局",
+      "cell": "CT29",
+      "count": 4
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "静岡県",
+      "fire_department": "静岡市消防局",
+      "cell": "CV29",
+      "count": 5
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "静岡県",
+      "fire_department": "静岡市消防局",
+      "cell": "CX29",
+      "count": 5
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "静岡県",
+      "fire_department": "静岡市消防局",
+      "cell": "CZ29",
+      "count": 3
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "静岡県",
+      "fire_department": "静岡市消防局",
+      "cell": "DB29",
+      "count": 1
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "愛知県",
+      "fire_department": "名古屋市消防局",
+      "cell": "CM31",
+      "count": 10
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "愛知県",
+      "fire_department": "名古屋市消防局",
+      "cell": "CR31",
+      "count": 24
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "愛知県",
+      "fire_department": "名古屋市消防局",
+      "cell": "CT31",
+      "count": 44
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "愛知県",
+      "fire_department": "名古屋市消防局",
+      "cell": "CV31",
+      "count": 143
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "愛知県",
+      "fire_department": "名古屋市消防局",
+      "cell": "CX31",
+      "count": 148
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "愛知県",
+      "fire_department": "名古屋市消防局",
+      "cell": "CZ31",
+      "count": 66
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "愛知県",
+      "fire_department": "名古屋市消防局",
+      "cell": "DB31",
+      "count": 36
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "三重県",
+      "fire_department": "四日市市消防本部",
+      "cell": "CM32",
+      "count": 2
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "三重県",
+      "fire_department": "四日市市消防本部",
+      "cell": "CR32",
+      "count": 2
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "三重県",
+      "fire_department": "四日市市消防本部",
+      "cell": "CT32",
+      "count": 1
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "三重県",
+      "fire_department": "四日市市消防本部",
+      "cell": "CV32",
+      "count": 0
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "三重県",
+      "fire_department": "四日市市消防本部",
+      "cell": "CX32",
+      "count": 0
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "三重県",
+      "fire_department": "四日市市消防本部",
+      "cell": "CZ32",
+      "count": 2
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "三重県",
+      "fire_department": "四日市市消防本部",
+      "cell": "DB32",
+      "count": 0
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "滋賀県",
+      "fire_department": "大津市消防局",
+      "cell": "CM33",
+      "count": 0
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "滋賀県",
+      "fire_department": "大津市消防局",
+      "cell": "CR33",
+      "count": 0
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "滋賀県",
+      "fire_department": "大津市消防局",
+      "cell": "CT33",
+      "count": 0
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "滋賀県",
+      "fire_department": "大津市消防局",
+      "cell": "CV33",
+      "count": 1
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "滋賀県",
+      "fire_department": "大津市消防局",
+      "cell": "CX33",
+      "count": 1
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "滋賀県",
+      "fire_department": "大津市消防局",
+      "cell": "CZ33",
+      "count": 2
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "滋賀県",
+      "fire_department": "大津市消防局",
+      "cell": "DB33",
+      "count": 0
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "京都府",
+      "fire_department": "京都市消防局",
+      "cell": "CM34",
+      "count": 18
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "京都府",
+      "fire_department": "京都市消防局",
+      "cell": "CR34",
+      "count": 45
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "京都府",
+      "fire_department": "京都市消防局",
+      "cell": "CT34",
+      "count": 108
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "京都府",
+      "fire_department": "京都市消防局",
+      "cell": "CV34",
+      "count": 136
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "京都府",
+      "fire_department": "京都市消防局",
+      "cell": "CX34",
+      "count": 164
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "京都府",
+      "fire_department": "京都市消防局",
+      "cell": "CZ34",
+      "count": 90
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "京都府",
+      "fire_department": "京都市消防局",
+      "cell": "DB34",
+      "count": 71
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "大阪府",
+      "fire_department": "堺市消防局",
+      "cell": "CM36",
+      "count": 12
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "大阪府",
+      "fire_department": "堺市消防局",
+      "cell": "CR36",
+      "count": 24
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "大阪府",
+      "fire_department": "堺市消防局",
+      "cell": "CT36",
+      "count": 55
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "大阪府",
+      "fire_department": "堺市消防局",
+      "cell": "CV36",
+      "count": 131
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "大阪府",
+      "fire_department": "堺市消防局",
+      "cell": "CX36",
+      "count": 120
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "大阪府",
+      "fire_department": "堺市消防局",
+      "cell": "CZ36",
+      "count": 94
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "大阪府",
+      "fire_department": "堺市消防局",
+      "cell": "DB36",
+      "count": 67
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "大阪府",
+      "fire_department": "大阪市消防局",
+      "cell": "CM35",
+      "count": 162
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "大阪府",
+      "fire_department": "大阪市消防局",
+      "cell": "CR35",
+      "count": 263
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "大阪府",
+      "fire_department": "大阪市消防局",
+      "cell": "CT35",
+      "count": 411
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "大阪府",
+      "fire_department": "大阪市消防局",
+      "cell": "CV35",
+      "count": 552
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "大阪府",
+      "fire_department": "大阪市消防局",
+      "cell": "CX35",
+      "count": 557
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "大阪府",
+      "fire_department": "大阪市消防局",
+      "cell": "CZ35",
+      "count": 603
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "大阪府",
+      "fire_department": "大阪市消防局",
+      "cell": "DB35",
+      "count": 447
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "兵庫県",
+      "fire_department": "神戸市消防局",
+      "cell": "CM37",
+      "count": 15
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "兵庫県",
+      "fire_department": "神戸市消防局",
+      "cell": "CR37",
+      "count": 28
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "兵庫県",
+      "fire_department": "神戸市消防局",
+      "cell": "CT37",
+      "count": 88
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "兵庫県",
+      "fire_department": "神戸市消防局",
+      "cell": "CV37",
+      "count": 163
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "兵庫県",
+      "fire_department": "神戸市消防局",
+      "cell": "CX37",
+      "count": 150
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "兵庫県",
+      "fire_department": "神戸市消防局",
+      "cell": "CZ37",
+      "count": 117
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "兵庫県",
+      "fire_department": "神戸市消防局",
+      "cell": "DB37",
+      "count": 89
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "奈良県",
+      "fire_department": "奈良市消防局",
+      "cell": "CM38",
+      "count": 3
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "奈良県",
+      "fire_department": "奈良市消防局",
+      "cell": "CR38",
+      "count": 4
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "奈良県",
+      "fire_department": "奈良市消防局",
+      "cell": "CT38",
+      "count": 25
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "奈良県",
+      "fire_department": "奈良市消防局",
+      "cell": "CV38",
+      "count": 33
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "奈良県",
+      "fire_department": "奈良市消防局",
+      "cell": "CX38",
+      "count": 42
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "奈良県",
+      "fire_department": "奈良市消防局",
+      "cell": "CZ38",
+      "count": 26
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "奈良県",
+      "fire_department": "奈良市消防局",
+      "cell": "DB38",
+      "count": 25
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "和歌山県",
+      "fire_department": "和歌山市消防局",
+      "cell": "CM39",
+      "count": 5
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "和歌山県",
+      "fire_department": "和歌山市消防局",
+      "cell": "CR39",
+      "count": 9
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "和歌山県",
+      "fire_department": "和歌山市消防局",
+      "cell": "CT39",
+      "count": 8
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "和歌山県",
+      "fire_department": "和歌山市消防局",
+      "cell": "CV39",
+      "count": 2
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "和歌山県",
+      "fire_department": "和歌山市消防局",
+      "cell": "CX39",
+      "count": 12
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "和歌山県",
+      "fire_department": "和歌山市消防局",
+      "cell": "CZ39",
+      "count": 8
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "和歌山県",
+      "fire_department": "和歌山市消防局",
+      "cell": "DB39",
+      "count": 11
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "鳥取県",
+      "fire_department": "鳥取県東部広域行政管理組合消防局",
+      "cell": "CM40",
+      "count": 0
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "鳥取県",
+      "fire_department": "鳥取県東部広域行政管理組合消防局",
+      "cell": "CR40",
+      "count": 0
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "鳥取県",
+      "fire_department": "鳥取県東部広域行政管理組合消防局",
+      "cell": "CT40",
+      "count": 0
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "鳥取県",
+      "fire_department": "鳥取県東部広域行政管理組合消防局",
+      "cell": "CV40",
+      "count": 0
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "鳥取県",
+      "fire_department": "鳥取県東部広域行政管理組合消防局",
+      "cell": "CX40",
+      "count": 0
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "鳥取県",
+      "fire_department": "鳥取県東部広域行政管理組合消防局",
+      "cell": "CZ40",
+      "count": 1
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "鳥取県",
+      "fire_department": "鳥取県東部広域行政管理組合消防局",
+      "cell": "DB40",
+      "count": 0
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "島根県",
+      "fire_department": "松江市消防本部",
+      "cell": "CM41",
+      "count": 0
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "島根県",
+      "fire_department": "松江市消防本部",
+      "cell": "CR41",
+      "count": 0
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "島根県",
+      "fire_department": "松江市消防本部",
+      "cell": "CT41",
+      "count": 0
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "島根県",
+      "fire_department": "松江市消防本部",
+      "cell": "CV41",
+      "count": 0
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "島根県",
+      "fire_department": "松江市消防本部",
+      "cell": "CX41",
+      "count": 0
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "島根県",
+      "fire_department": "松江市消防本部",
+      "cell": "CZ41",
+      "count": 1
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "島根県",
+      "fire_department": "松江市消防本部",
+      "cell": "DB41",
+      "count": 0
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "岡山県",
+      "fire_department": "岡山市消防局",
+      "cell": "CM42",
+      "count": 5
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "岡山県",
+      "fire_department": "岡山市消防局",
+      "cell": "CR42",
+      "count": 7
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "岡山県",
+      "fire_department": "岡山市消防局",
+      "cell": "CT42",
+      "count": 4
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "岡山県",
+      "fire_department": "岡山市消防局",
+      "cell": "CV42",
+      "count": 19
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "岡山県",
+      "fire_department": "岡山市消防局",
+      "cell": "CX42",
+      "count": 32
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "岡山県",
+      "fire_department": "岡山市消防局",
+      "cell": "CZ42",
+      "count": 8
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "岡山県",
+      "fire_department": "岡山市消防局",
+      "cell": "DB42",
+      "count": 16
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "広島県",
+      "fire_department": "広島市消防局",
+      "cell": "CM43",
+      "count": 48
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "広島県",
+      "fire_department": "広島市消防局",
+      "cell": "CR43",
+      "count": 79
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "広島県",
+      "fire_department": "広島市消防局",
+      "cell": "CT43",
+      "count": 72
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "広島県",
+      "fire_department": "広島市消防局",
+      "cell": "CV43",
+      "count": 65
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "広島県",
+      "fire_department": "広島市消防局",
+      "cell": "CX43",
+      "count": 85
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "広島県",
+      "fire_department": "広島市消防局",
+      "cell": "CZ43",
+      "count": 51
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "広島県",
+      "fire_department": "広島市消防局",
+      "cell": "DB43",
+      "count": 64
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "山口県",
+      "fire_department": "下関市消防局",
+      "cell": "CM44",
+      "count": 0
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "山口県",
+      "fire_department": "下関市消防局",
+      "cell": "CR44",
+      "count": 1
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "山口県",
+      "fire_department": "下関市消防局",
+      "cell": "CT44",
+      "count": 6
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "山口県",
+      "fire_department": "下関市消防局",
+      "cell": "CV44",
+      "count": 4
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "山口県",
+      "fire_department": "下関市消防局",
+      "cell": "CX44",
+      "count": 3
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "山口県",
+      "fire_department": "下関市消防局",
+      "cell": "CZ44",
+      "count": 6
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "山口県",
+      "fire_department": "下関市消防局",
+      "cell": "DB44",
+      "count": 4
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "徳島県",
+      "fire_department": "徳島市消防局",
+      "cell": "CM45",
+      "count": 9
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "徳島県",
+      "fire_department": "徳島市消防局",
+      "cell": "CR45",
+      "count": 9
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "徳島県",
+      "fire_department": "徳島市消防局",
+      "cell": "CT45",
+      "count": 9
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "徳島県",
+      "fire_department": "徳島市消防局",
+      "cell": "CV45",
+      "count": 7
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "徳島県",
+      "fire_department": "徳島市消防局",
+      "cell": "CX45",
+      "count": 10
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "徳島県",
+      "fire_department": "徳島市消防局",
+      "cell": "CZ45",
+      "count": 14
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "徳島県",
+      "fire_department": "徳島市消防局",
+      "cell": "DB45",
+      "count": 8
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "香川県",
+      "fire_department": "高松市消防局",
+      "cell": "CM46",
+      "count": 1
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "香川県",
+      "fire_department": "高松市消防局",
+      "cell": "CR46",
+      "count": 8
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "香川県",
+      "fire_department": "高松市消防局",
+      "cell": "CT46",
+      "count": 29
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "香川県",
+      "fire_department": "高松市消防局",
+      "cell": "CV46",
+      "count": 30
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "香川県",
+      "fire_department": "高松市消防局",
+      "cell": "CX46",
+      "count": 18
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "香川県",
+      "fire_department": "高松市消防局",
+      "cell": "CZ46",
+      "count": 21
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "香川県",
+      "fire_department": "高松市消防局",
+      "cell": "DB46",
+      "count": 29
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "愛媛県",
+      "fire_department": "松山市消防局",
+      "cell": "CM47",
+      "count": 2
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "愛媛県",
+      "fire_department": "松山市消防局",
+      "cell": "CR47",
+      "count": 3
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "愛媛県",
+      "fire_department": "松山市消防局",
+      "cell": "CT47",
+      "count": 1
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "愛媛県",
+      "fire_department": "松山市消防局",
+      "cell": "CV47",
+      "count": 2
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "愛媛県",
+      "fire_department": "松山市消防局",
+      "cell": "CX47",
+      "count": 1
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "愛媛県",
+      "fire_department": "松山市消防局",
+      "cell": "CZ47",
+      "count": 2
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "愛媛県",
+      "fire_department": "松山市消防局",
+      "cell": "DB47",
+      "count": 0
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "高知県",
+      "fire_department": "高知市消防局",
+      "cell": "CM48",
+      "count": 0
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "高知県",
+      "fire_department": "高知市消防局",
+      "cell": "CR48",
+      "count": 1
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "高知県",
+      "fire_department": "高知市消防局",
+      "cell": "CT48",
+      "count": 15
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "高知県",
+      "fire_department": "高知市消防局",
+      "cell": "CV48",
+      "count": 18
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "高知県",
+      "fire_department": "高知市消防局",
+      "cell": "CX48",
+      "count": 23
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "高知県",
+      "fire_department": "高知市消防局",
+      "cell": "CZ48",
+      "count": 12
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "高知県",
+      "fire_department": "高知市消防局",
+      "cell": "DB48",
+      "count": 21
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "福岡県",
+      "fire_department": "北九州市消防局",
+      "cell": "CM50",
+      "count": 5
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "福岡県",
+      "fire_department": "北九州市消防局",
+      "cell": "CR50",
+      "count": 4
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "福岡県",
+      "fire_department": "北九州市消防局",
+      "cell": "CT50",
+      "count": 32
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "福岡県",
+      "fire_department": "北九州市消防局",
+      "cell": "CV50",
+      "count": 29
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "福岡県",
+      "fire_department": "北九州市消防局",
+      "cell": "CX50",
+      "count": 129
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "福岡県",
+      "fire_department": "北九州市消防局",
+      "cell": "CZ50",
+      "count": 26
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "福岡県",
+      "fire_department": "北九州市消防局",
+      "cell": "DB50",
+      "count": 9
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "福岡県",
+      "fire_department": "福岡市消防局",
+      "cell": "CM49",
+      "count": 11
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "福岡県",
+      "fire_department": "福岡市消防局",
+      "cell": "CR49",
+      "count": 18
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "福岡県",
+      "fire_department": "福岡市消防局",
+      "cell": "CT49",
+      "count": 92
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "福岡県",
+      "fire_department": "福岡市消防局",
+      "cell": "CV49",
+      "count": 86
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "福岡県",
+      "fire_department": "福岡市消防局",
+      "cell": "CX49",
+      "count": 109
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "福岡県",
+      "fire_department": "福岡市消防局",
+      "cell": "CZ49",
+      "count": 69
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "福岡県",
+      "fire_department": "福岡市消防局",
+      "cell": "DB49",
+      "count": 42
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "佐賀県",
+      "fire_department": "佐賀広域消防局",
+      "cell": "CM51",
+      "count": 0
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "佐賀県",
+      "fire_department": "佐賀広域消防局",
+      "cell": "CR51",
+      "count": 2
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "佐賀県",
+      "fire_department": "佐賀広域消防局",
+      "cell": "CT51",
+      "count": 4
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "佐賀県",
+      "fire_department": "佐賀広域消防局",
+      "cell": "CV51",
+      "count": 8
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "佐賀県",
+      "fire_department": "佐賀広域消防局",
+      "cell": "CX51",
+      "count": 2
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "佐賀県",
+      "fire_department": "佐賀広域消防局",
+      "cell": "CZ51",
+      "count": 7
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "佐賀県",
+      "fire_department": "佐賀広域消防局",
+      "cell": "DB51",
+      "count": 2
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "長崎県",
+      "fire_department": "長崎市消防局",
+      "cell": "CM52",
+      "count": 11
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "長崎県",
+      "fire_department": "長崎市消防局",
+      "cell": "CR52",
+      "count": 17
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "長崎県",
+      "fire_department": "長崎市消防局",
+      "cell": "CT52",
+      "count": 25
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "長崎県",
+      "fire_department": "長崎市消防局",
+      "cell": "CV52",
+      "count": 20
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "長崎県",
+      "fire_department": "長崎市消防局",
+      "cell": "CX52",
+      "count": 18
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "長崎県",
+      "fire_department": "長崎市消防局",
+      "cell": "CZ52",
+      "count": 16
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "長崎県",
+      "fire_department": "長崎市消防局",
+      "cell": "DB52",
+      "count": 18
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "熊本県",
+      "fire_department": "熊本市消防局",
+      "cell": "CM53",
+      "count": 14
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "熊本県",
+      "fire_department": "熊本市消防局",
+      "cell": "CR53",
+      "count": 24
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "熊本県",
+      "fire_department": "熊本市消防局",
+      "cell": "CT53",
+      "count": 29
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "熊本県",
+      "fire_department": "熊本市消防局",
+      "cell": "CV53",
+      "count": 33
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "熊本県",
+      "fire_department": "熊本市消防局",
+      "cell": "CX53",
+      "count": 35
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "熊本県",
+      "fire_department": "熊本市消防局",
+      "cell": "CZ53",
+      "count": 21
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "熊本県",
+      "fire_department": "熊本市消防局",
+      "cell": "DB53",
+      "count": 38
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "大分県",
+      "fire_department": "大分市消防局",
+      "cell": "CM54",
+      "count": 7
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "大分県",
+      "fire_department": "大分市消防局",
+      "cell": "CR54",
+      "count": 8
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "大分県",
+      "fire_department": "大分市消防局",
+      "cell": "CT54",
+      "count": 19
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "大分県",
+      "fire_department": "大分市消防局",
+      "cell": "CV54",
+      "count": 9
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "大分県",
+      "fire_department": "大分市消防局",
+      "cell": "CX54",
+      "count": 28
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "大分県",
+      "fire_department": "大分市消防局",
+      "cell": "CZ54",
+      "count": 18
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "大分県",
+      "fire_department": "大分市消防局",
+      "cell": "DB54",
+      "count": 5
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "宮崎県",
+      "fire_department": "宮崎市消防局",
+      "cell": "CM55",
+      "count": 10
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "宮崎県",
+      "fire_department": "宮崎市消防局",
+      "cell": "CR55",
+      "count": 24
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "宮崎県",
+      "fire_department": "宮崎市消防局",
+      "cell": "CT55",
+      "count": 10
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "宮崎県",
+      "fire_department": "宮崎市消防局",
+      "cell": "CV55",
+      "count": 14
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "宮崎県",
+      "fire_department": "宮崎市消防局",
+      "cell": "CX55",
+      "count": 16
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "宮崎県",
+      "fire_department": "宮崎市消防局",
+      "cell": "CZ55",
+      "count": 8
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "宮崎県",
+      "fire_department": "宮崎市消防局",
+      "cell": "DB55",
+      "count": 11
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "鹿児島県",
+      "fire_department": "鹿児島市消防局",
+      "cell": "CM56",
+      "count": 1
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "鹿児島県",
+      "fire_department": "鹿児島市消防局",
+      "cell": "CR56",
+      "count": 0
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "鹿児島県",
+      "fire_department": "鹿児島市消防局",
+      "cell": "CT56",
+      "count": 3
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "鹿児島県",
+      "fire_department": "鹿児島市消防局",
+      "cell": "CV56",
+      "count": 2
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "鹿児島県",
+      "fire_department": "鹿児島市消防局",
+      "cell": "CX56",
+      "count": 4
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "鹿児島県",
+      "fire_department": "鹿児島市消防局",
+      "cell": "CZ56",
+      "count": 2
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "鹿児島県",
+      "fire_department": "鹿児島市消防局",
+      "cell": "DB56",
+      "count": 0
+    },
+    {
+      "week": "2021-11-29",
+      "prefecture": "沖縄県",
+      "fire_department": "那覇市消防局",
+      "cell": "CM57",
+      "count": 1
+    },
+    {
+      "week": "2022-01-03",
+      "prefecture": "沖縄県",
+      "fire_department": "那覇市消防局",
+      "cell": "CR57",
+      "count": 1
+    },
+    {
+      "week": "2022-01-17",
+      "prefecture": "沖縄県",
+      "fire_department": "那覇市消防局",
+      "cell": "CT57",
+      "count": 3
+    },
+    {
+      "week": "2022-01-31",
+      "prefecture": "沖縄県",
+      "fire_department": "那覇市消防局",
+      "cell": "CV57",
+      "count": 0
+    },
+    {
+      "week": "2022-02-14",
+      "prefecture": "沖縄県",
+      "fire_department": "那覇市消防局",
+      "cell": "CX57",
+      "count": 0
+    },
+    {
+      "week": "2022-02-28",
+      "prefecture": "沖縄県",
+      "fire_department": "那覇市消防局",
+      "cell": "CZ57",
+      "count": 2
+    },
+    {
+      "week": "2022-03-14",
+      "prefecture": "沖縄県",
+      "fire_department": "那覇市消防局",
+      "cell": "DB57",
+      "count": 1
+    }
+  ],
+  "gmis_and_policy": {
+    "rows": 364,
+    "unique_snapshot_prefecture": 329,
+    "distinct_fire_departments": 52,
+    "distinct_prefectures": 47,
+    "snapshot_dates": [
+      "2021-12-01",
+      "2022-01-05",
+      "2022-01-19",
+      "2022-02-02",
+      "2022-02-16",
+      "2022-03-02",
+      "2022-03-16"
+    ],
+    "multiplicity": {
+      "1": 301,
+      "2": 21,
+      "3": 7
+    },
+    "repeated_rows": 35,
+    "extra_replica_prefectures": [
+      "14000",
+      "22000",
+      "27000",
+      "40000"
+    ],
+    "faults": [],
+    "pBad": [],
+    "split": {
+      "0": 204,
+      "1": 3,
+      "2": 1,
+      "3": 15,
+      "7": 141
+    },
+    "gmis_below_100": 115,
+    "gmis_pct_above_100": 0,
+    "gmis_min_report_fraction": 0.8823529411764706,
+    "incomplete_report_rows_in_join": 133,
+    "sidecar": "data/audits/dot_20261217_259/path03_prefecture_snapshot_guard.csv"
+  },
+  "principles": [
+    "364観測は消防本部×週の異なる件数。35行は同じ都道府県×水曜の説明側の値を追加で共有する行であり、消防本部側の重複ではない。",
+    "水曜のスナップショットは週内であり、月・火の搬送事案より前の測定とは限らない。",
+    "報告即応病床に対する報告入院患者割合は全県全病院の稼働率ではない。回答状況は掲出施設内の比率。",
+    "消防本部の週次全搬送件数の分母がこの結合にない。率への変換・需要の推定は不可。",
+    "指定日数0は国の重点措置指定の0で、地域独自施策の不在を示さない。"
+  ],
+  "remaining": "同じ消防本部・週の全搬送分母と比較可能な時間軸が確認されるまで補助資料に限定。研究側の確認又は入力改訂後のみ再検証。正式採用、分析許可、候補数値およびHOLDを変更しない。"
+}
