@@ -146,3 +146,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 2026-12-17T20:59:52.049+09:00 H07追加取得：文科省 https://www.mext.go.jp/content/20230601-mxt_chousa02-000029720-1.pdf 表1.3の既存36数値を原典再確認。表1.4/1.6/1.7の66行を data/analysis_ready/H07_PARENT_SES_SCORE_CROSSTAB_EXTENSION_20261217.csv に保存、読戻し一致、commit c1657c3f5d4d7b4ea65d74359fdd87bd6482b3ab。累計84行。学歴別・所得別は別クロス表であり三変数共同観測ではない。休校キーなし、L0=77 L1=25 L2=23、分析未許可。正式台帳登録未完。
 
 2026-12-17T21:00:58.827+09:00 H07第4バッチ追加：文科省 https://www.mext.go.jp/content/20230601-mxt_chousa02-000029720-1.pdf 表5.2/5.5/5.6の84行を data/analysis_ready/H07_POVERTY_HOUSEHOLD_STUDYTIME_CROSSTABS_20261217.csv に保存・読戻し一致。commit e34582bc40adb6162c73cefe36d1160dc9de4d68。累計168行。別クロス集計で三変数共同観測ではない。表5.6見出し中学校6年生は本文中3と不一致、学校段階のみ記録。表5.5本文と表の不一致は表値採用。教育支出未抽出、正式台帳未登録、L0=77 L1=25 L2=23、本分析なし。
+
+2026-12-17T21:01:47.320+09:00 H07教育支出別学力84行追加、原典 https://www.mext.go.jp/content/20230601-mxt_chousa02-000029720-1.pdf 表1.9/1.10、data/analysis_ready/H07_EDUCATION_SPENDING_SCORE_CROSSTAB_20261217.csv 保存読戻し一致、commit 671b67d4a8e93a6d4f43be181e5d4db2cd90edf0。累計252行。別クロス集計、休校キーなし、分析未許可。
