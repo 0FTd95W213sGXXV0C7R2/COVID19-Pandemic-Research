@@ -164,3 +164,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 2026-12-17T21:58:17.185+09:00 H02 HBCR Table3 https://doi.org/10.1093/jjco/hyac129 18がん種 82病期区分 328行 data/analysis_unified/rh10/collection_v1/SUP-H02-HBCR-STAGE.csv 保存読戻し一致=true Blob b06465944efae03d03b7b4889bd58a6b739a65d7。公表数値丸め照合例外 []。2018–19平均、UICC8 summary stage、病期不明は表にない。本文の胆嚢癌stage II >10%記述と表-9.7%は不一致、表採用。HOLD/NOT_AUTHORIZED、本分析なし、候補昇格なし。
 
 2026-12-17T21:59:13.569+09:00 NCC公式PDF https://www.ncc.go.jp/jp/information/pr_release/2021/1126/2020_innaigantouroku_zenkokusyukei.pdf 図2年次120行・図3月次比24行、計144行 data/analysis_unified/rh10/collection_v1/SUP-H02-HBCR-NCC.csv 保存読戻し一致=true Blob 3f03686e6f668959b2a2c13fc3a2b61ae20a8591。年次は拠点病院等、月次は735継続施設。月次実件数・地域別未取得。HOLD/NOT_AUTHORIZED、本分析なし。
+
+2026-12-17T22:00:58.601+09:00 H02補足7ファイル726行をMASTER_DATA_CATALOGに登録（追加7）。月次構造結合 data/analysis_ready/H02_HBCR_POLICY_EPI_MONTHLY_STRUCTURAL_JOIN_20261217.csv commit 53710bb70281b24fb117dd0567de5c832808f397、12月キー、政策12/12、疫学完全月7/12（6–12月）、5月23日分のみで月値欠測。人流は県別のため除外。NCC公式PDF再取得。SHA256・原典独立全数照合・縦断27列未完。HOLD/NOT_AUTHORIZED、候補昇格なし、本分析なし。
