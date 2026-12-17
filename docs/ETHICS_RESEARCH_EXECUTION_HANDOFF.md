@@ -160,3 +160,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 2026-12-17T21:55:56.529+09:00 H02 Takakubo2024 DOI 10.2169/internalmedicine.2697-23 表3 https://pmc.ncbi.nlm.nih.gov/articles/PMC11239260/pdf/#page=6 初回2020年5月・追跡2021年2月、514人。受診低下・服薬不能・遠隔診療の既報OR/CI/p 2モデル計6行 data/analysis_ready/H02_TAKAKUBO_LONGITUDINAL_PUBLISHED_ESTIMATES_20261217.csv 保存読戻し一致=true Blob d4c9a7460f80520a3a0a2c43a8cb0eea2a7505f3。個票・アウトカム別人数未取得、モデル調整詳細未確認、診断遅延とは別、候補昇格なし、HOLD/NOT_AUTHORIZED、本分析なし。
 
 2026-12-17T21:57:04.995+09:00 H02 HBCR Okuyama2022 https://academic.oup.com/jjco/article/52/10/1215/6652558 表1全24区分、表2全12区分、計36区分×4指標=144行を data/analysis_unified/rh10/collection_v1/SUP-H02-HBCR.csv 保存読戻し一致=true Blob b991f175144f1f5135273cba9b118486defb89cc。差・割合整合例外=[]。735継続施設の初回治療例を診断年で集計。2016–19平均は年別値でない。全がんと部位重複、診断遅延日数ではない。病期・月・地域未取得。HOLD/NOT_AUTHORIZED、候補昇格なし、本分析なし。
+
+2026-12-17T21:58:17.185+09:00 H02 HBCR Table3 https://doi.org/10.1093/jjco/hyac129 18がん種 82病期区分 328行 data/analysis_unified/rh10/collection_v1/SUP-H02-HBCR-STAGE.csv 保存読戻し一致=true Blob b06465944efae03d03b7b4889bd58a6b739a65d7。公表数値丸め照合例外 []。2018–19平均、UICC8 summary stage、病期不明は表にない。本文の胆嚢癌stage II >10%記述と表-9.7%は不一致、表採用。HOLD/NOT_AUTHORIZED、本分析なし、候補昇格なし。
