@@ -253,7 +253,158 @@
       "required": "政策解除後効果の公表推定と転帰の回復を区別。後遺症追跡は疾患別回復の限定的候補。"
     }
   ],
-  "stage": "measurement mapping complete; joint observations not verified",
-  "next": "construct actual joins for existing-data candidates, retain gaps and no analysis permission",
-  "analysis_permission": "NOT_GRANTED"
+  "stage": "H01 VRS daily supplement saved and readback verified; candidate-level readiness not established",
+  "next": "H01 age-specific vaccine data/denominator, bed strain and variants; continue other candidates",
+  "analysis_permission": "NOT_GRANTED",
+  "h01_vrs_daily_preparation": {
+    "recorded_jst": "2026-12-17T18:22:11.900+09:00",
+    "analysis_permission": "NOT_GRANTED",
+    "source": "https://www.mhlw.go.jp/content/001243481.csv",
+    "specification": "https://www.mhlw.go.jp/content/001238245.pdf",
+    "raw_rows": 1085,
+    "values": 15190,
+    "period": [
+      "2021-04-12",
+      "2024-03-31"
+    ],
+    "raw_bytes": 73860,
+    "joins": [
+      {
+        "path": "data/analysis_ready/H01_VRS_EPI_DAILY_STRUCTURAL_JOIN_20261217.csv",
+        "rows": 757,
+        "completeEpiVrs": 757,
+        "first": "2021-04-12",
+        "last": "2023-05-08",
+        "missingPolicy": 128
+      },
+      {
+        "path": "data/analysis_ready/H01_VRS_EPI_POLICY_DAILY_STRUCTURAL_JOIN_20261217.csv",
+        "rows": 629,
+        "completeAll": 629,
+        "first": "2021-04-12",
+        "last": "2022-12-31"
+      }
+    ],
+    "unified": [
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_daily_vrs_20240331/dose_1.csv",
+        "rows": 2170,
+        "chars": 638213
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_daily_vrs_20240331/dose_2.csv",
+        "rows": 2170,
+        "chars": 640290
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_daily_vrs_20240331/dose_3.csv",
+        "rows": 2170,
+        "chars": 628674
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_daily_vrs_20240331/dose_4.csv",
+        "rows": 2170,
+        "chars": 629959
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_daily_vrs_20240331/dose_5.csv",
+        "rows": 2170,
+        "chars": 627063
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_daily_vrs_20240331/dose_6.csv",
+        "rows": 2170,
+        "chars": 625543
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_daily_vrs_20240331/dose_7.csv",
+        "rows": 2170,
+        "chars": 628945
+      }
+    ],
+    "files": [
+      {
+        "path": "data/raw/vrs/001243481_20240331.csv",
+        "commit": "0dd6189e8dd00a3d544ccac040f5cd8d3e562acc",
+        "blob": "644dec7d978b22d7af10d3e141e250793be20b50",
+        "exact": true,
+        "length": 73860
+      },
+      {
+        "path": "data/analysis_ready/H01_VRS_EPI_DAILY_STRUCTURAL_JOIN_20261217.csv",
+        "commit": "0389ead279768e00aac4bfc3d08ac0a5e839d0cc",
+        "blob": "e71dab84ca100af8dc207593dba3fdbeae5f5582",
+        "exact": true,
+        "length": 439494
+      },
+      {
+        "path": "data/analysis_ready/H01_VRS_EPI_POLICY_DAILY_STRUCTURAL_JOIN_20261217.csv",
+        "commit": "0373a4a6d6e0080eb351ba6431db4ce696bb6446",
+        "blob": "fa3022699c32c3134827268f6c504606315cfbd4",
+        "exact": true,
+        "length": 369445
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_daily_vrs_20240331/dose_1.csv",
+        "commit": "3f5c87417e1e9c98f1054bfbe93cf2fbb8fed01d",
+        "blob": "da936ae50226b6f1ab3e64c5e35d7dc1cf901325",
+        "exact": true,
+        "length": 638213
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_daily_vrs_20240331/dose_2.csv",
+        "commit": "685d1af2690c09ad68af1dad73d61a26bc685780",
+        "blob": "777e06da746e2ea4a0b53749e8302872351e8ea4",
+        "exact": true,
+        "length": 640290
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_daily_vrs_20240331/dose_3.csv",
+        "commit": "0ba8dd60a8c8c7dddecba5dfcc1d4d98f264053f",
+        "blob": "1bde95c7c9f53ca9a6ad951f02cef2fde4cc6ba6",
+        "exact": true,
+        "length": 628674
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_daily_vrs_20240331/dose_4.csv",
+        "commit": "3e90c80b5af769854fe5db37671b83d3b9f71135",
+        "blob": "90b8ff347599d11c7c3a32cc83e99504588844d2",
+        "exact": true,
+        "length": 629959
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_daily_vrs_20240331/dose_5.csv",
+        "commit": "427b05c5f9f12080343ed3591ca28ad4ec913055",
+        "blob": "d03628a1069ff7918f3476e9f21f32f42592dfcc",
+        "exact": true,
+        "length": 627063
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_daily_vrs_20240331/dose_6.csv",
+        "commit": "f60829e67e88f2bdbb96b91b19262f791d40bc13",
+        "blob": "fb8ac5669d8a6369d2ed4c2032d957e0385d95b7",
+        "exact": true,
+        "length": 625543
+      },
+      {
+        "path": "data/analysis_unified/rh10/collection_v1/E00-13_daily_vrs_20240331/dose_7.csv",
+        "commit": "eab119f9e4157ab341eeab48141ede5ab42b0048",
+        "blob": "31285b2edf63d7302b1eaea4827b75938687dd6e",
+        "exact": true,
+        "length": 628945
+      }
+    ],
+    "code": {
+      "path": "scripts/prepare_h01_vrs_daily_20261217.py",
+      "commit": "cbab3b4ee35941939143fd14eae2b3d7bb741689",
+      "exact": true,
+      "blob": "e4adab94e4e79cb224d50952e37b15544c5b3093"
+    },
+    "limitations": [
+      "general recipients first and second dose, all recipients third to seventh",
+      "age and denominator unavailable",
+      "no analysis; formal adoption unchanged",
+      "bed strain and variants not yet joined"
+    ]
+  }
 }
