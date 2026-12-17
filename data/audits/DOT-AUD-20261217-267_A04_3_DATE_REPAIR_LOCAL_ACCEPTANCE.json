@@ -1,0 +1,36 @@
+{
+  "id": "DOT-AUD-20261217-267",
+  "recorded_jst": "2026-12-17T15:02:52+09:00",
+  "input_commit": "c49037ec7dd210488fefb345b78e6981c1e59e5b",
+  "issue": "DOT-A04-3-RH10-EXCEL-DATE-01",
+  "source_original_evidence": "data/audits/DOT-AUD-20261217-266_RH10_THREE_GZIP_AND_A04_DATE.json",
+  "repair_program": "scripts/repair_rh10_a04_3_dates.py",
+  "scope": "固定gzipのローカル再生成・全件読戻し。GitHubの正規gzipは未変更。原典の追加取得・再計上なし。",
+  "checks": {
+    "rows": 116164,
+    "k": 116164,
+    "percent": 100,
+    "matched_expected": 116164,
+    "unexpected_field_changes": 0,
+    "indeterminate": 0,
+    "changed_date_rows": 14,
+    "other_rows_unchanged": 116150,
+    "duplicates": 0,
+    "wrong_gzip_rejected": true,
+    "source_coordinate_mismatch_rejected_and_partial_removed": true,
+    "existing_output_not_overwritten": true,
+    "quality_and_analysis_permission_unchanged": true
+  },
+  "result": {
+    "bytes": 13560566,
+    "changed": 14,
+    "csv_sha256": "1186f864ea18be252c7e4f3e58eca1a457c170a96ce50a603f889dfa4dc0ccec",
+    "duplicates": 0,
+    "gzip_input_sha256": "7f8f2434964bb5f61375db2c6e02a9247e32c0aa1ceaf5485bcd6c606ce62520",
+    "readback_changed": 14,
+    "rows": 116164,
+    "stored_sha256": "a831d249312216f08793d7fc2c134f5599a8b7495d4638b238ac941ed87815ae",
+    "unchanged_rows": 116150
+  },
+  "restart": "認証済みGit書込み経路で再生成したgzipを登録し、manifest/catalogの両SHA・サイズ・未解決期間件数を同一コミットで同期。その後GitHubから読み戻す。現行の正規gzipに修正が入ったとは扱わない。"
+}
