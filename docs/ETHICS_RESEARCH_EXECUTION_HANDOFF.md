@@ -92,3 +92,12 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 ## 125候補の到達段階管理
 
 2026-12-17T19:45:59.733+09:00：125候補の保守的な最低到達段階を登録。L0=77、L1=41、L2=7、L3～L5=0（未確認は未達と断定しない）。測定証拠ファイルのコミット9768c83702d7a72acbd76a27497b5fb50d4af4a5。次は既存結合の候補別照合、定義確認、全変数結合、統計条件確認。H02病床42実績日取得済み。分析禁止維持。
+
+
+## MASTER_DATA_CATALOG 全110統一CSV実バイト監査
+
+実記録日時：2026-12-17T19:55:10.230+09:00 JST。監査完了日時：2026-12-17T19:54:18.554739+09:00 JST。固定元コミット 5e8b0581f9fb1f99db7ca9082ad855013327ec3f、台帳Blob 95742a48d8b34aec13e86020d46413b50ce08c59。通常CSV105・gzip5をGitHub Actionsで実取得、20項目単位の累積保存（20/40/60/80/100/110）と各読戻し。実在110/110、Git Blob再計算一致110/110、収録行数台帳一致110/110（410,419行）、正規27列108/110、全行幅異常0、読取エラー0。B02-11・B03-1はいずれも20列2行、value/missing_reason列なしのため欠測判定不能。残108ファイルのvalue空欄7,539、missing_reason記載7,539、別途X01-5の非標準値記号26件（意味未確定）。台帳SHA-256記載73件は全一致、未記載37件（不一致ではない）。拡張ファイル・分割パート98件はパス・Blob SHAのみ特定し母数に加えない。採用・分析許可・研究計画を変更せず、本分析なし。残課題：20列2件の証拠型の27列への対応、欠測記号の定義確認、未記載SHA-256の台帳反映、拡張データの個別本体照合。
+
+- [110項目詳細監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/management/MASTER_DATA_CATALOG_UNIFIED_BYTE_AUDIT_20261217.json)
+- [既存チェックポイント](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/management/ETHICS_PROGRESS_CHECKPOINT_20261217.json)
+- [実行ワークフロー](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50036026711)
