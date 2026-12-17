@@ -101,3 +101,7 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 - [110項目詳細監査](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/management/MASTER_DATA_CATALOG_UNIFIED_BYTE_AUDIT_20261217.json)
 - [既存チェックポイント](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/management/ETHICS_PROGRESS_CHECKPOINT_20261217.json)
 - [実行ワークフロー](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50036026711)
+
+## 定性証拠CSVの27列化
+
+2026-12-17T20:08:14.252+09:00：B02-11/B03-1の定性証拠各2行を20→27列に変換、全旧列をnotes JSONに保持、原本は data/analysis_unified/rh10/evidence_original/ に保存し読戻し一致。新Blob B02-11 ba5851bc0f7f03e733ddfeea273dc9ffceed35e7、B03-1 57edbad85ea822e6d9de589e75cf7bb25e79c571。最終データコミット b323bd9f7536625dc09046ec6673a92ea281c497。数値観測なし4行、HOLD/NOT_AUTHORIZED維持。前回108件＋今回2件、全件再監査未実施。台帳SHA256更新・37件補完・X01-5・拡張98件監査は残。Copilot/Codex不使用、本分析なし。
