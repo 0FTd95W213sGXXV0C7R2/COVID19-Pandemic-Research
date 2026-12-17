@@ -1,0 +1,95 @@
+{
+  "id": "DOT-AUD-20261218-300",
+  "recorded_jst": "2026-12-18T07:01:36.091+09:00",
+  "input": {
+    "head": "3d73fba81f461c206d2d762214f7964d978858e9",
+    "path": "data/analysis_ready/H05_GDP_EMPLOYMENT_WAGE_INCOME_POVERTY_YEAR_JOIN_20261217.csv",
+    "blob": "311b3e7bf5d8a36802edba9d132cc7ddc4b97ebd"
+  },
+  "sources": [
+    {
+      "url": "https://www.stat.go.jp/info/t-news/pdf/2604.pdf#page=4",
+      "locator": "統計調査ニュース473、図1-1、労働力調査基本集計",
+      "series": "全国・男女計完全失業率、年平均、労働力人口が分母"
+    },
+    {
+      "url": "https://www.stat.go.jp/data/roudou/sokuhou/nen/dt/pdf/gaiyou.pdf#page=2",
+      "locator": "労働力調査（詳細集計）2025年平均結果の概要、表II-2、男女計・非正規の職員／従業員総数",
+      "series": "全国・男女計、年平均、万人"
+    }
+  ],
+  "alternative": {
+    "table_id": "0003091762",
+    "previous_evidence": "data/audits/CHATGPT_C02_6_2025_PDF_API_2017_2024_24_CELL_VINTAGE_DIFF_20261214.json",
+    "previous_blob": "7891d73d64ae80401413bdf8d443d55e9ea803ec",
+    "scope": "Cross-check comparison reused; no fresh API calls, revised and alternative series not silently spliced."
+  },
+  "design": {
+    "method": "Census; fixed national calendar-year 2017–23 downstream join keyed by region and year",
+    "N": 7,
+    "k": 7,
+    "rate": 1,
+    "publisher_comparisons": 14,
+    "publisher_match": 14,
+    "publisher_mismatch": 0,
+    "indeterminate": 0,
+    "other_series_differences": 5,
+    "cumulative_unique_in_this_downstream_check": 14
+  },
+  "rows": [
+    {
+      "year": 2017,
+      "unemployment_original_pct": 2.8,
+      "nonregular_official_print_10k": 2040,
+      "nonregular_other_e_stat_table_10k": 2036,
+      "difference_10k": 4
+    },
+    {
+      "year": 2018,
+      "unemployment_original_pct": 2.4,
+      "nonregular_official_print_10k": 2126,
+      "nonregular_other_e_stat_table_10k": 2120,
+      "difference_10k": 6
+    },
+    {
+      "year": 2019,
+      "unemployment_original_pct": 2.4,
+      "nonregular_official_print_10k": 2173,
+      "nonregular_other_e_stat_table_10k": 2165,
+      "difference_10k": 8
+    },
+    {
+      "year": 2020,
+      "unemployment_original_pct": 2.8,
+      "nonregular_official_print_10k": 2100,
+      "nonregular_other_e_stat_table_10k": 2090,
+      "difference_10k": 10
+    },
+    {
+      "year": 2021,
+      "unemployment_original_pct": 2.8,
+      "nonregular_official_print_10k": 2075,
+      "nonregular_other_e_stat_table_10k": 2064,
+      "difference_10k": 11
+    },
+    {
+      "year": 2022,
+      "unemployment_original_pct": 2.6,
+      "nonregular_official_print_10k": 2101,
+      "nonregular_other_e_stat_table_10k": 2101,
+      "difference_10k": 0
+    },
+    {
+      "year": 2023,
+      "unemployment_original_pct": 2.6,
+      "nonregular_official_print_10k": 2124,
+      "nonregular_other_e_stat_table_10k": 2124,
+      "difference_10k": 0
+    }
+  ],
+  "notes": [
+    "Nonregular count is not a nonregular rate, part-time count or population share. The rate denominator for unemployment is the labor force, not the population or the count of employees.",
+    "The official printed vintages and API table differ for annual nonregular totals in 2017–21. Difference range 4 to 11 ten-thousand persons is not a transcription error in this downstream product. Exact attribution of individual differences not established here.",
+    "Annual totals are independent of the monthly proxy. No GDP, wages, income or poverty also re-audited in this run. HOLD and NOT_AUTHORIZED unchanged."
+  ]
+}
