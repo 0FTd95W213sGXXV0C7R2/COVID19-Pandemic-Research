@@ -3693,3 +3693,8 @@ P01-6既存統一CSVの2020年区間から解除境界を下限・上限とし�
 ## 第236段階：県別検査累積差分候補
 記録日時（JST）：2026-12-19T08:04:39.234+09:00
 既存E00-4原本2系列は全国、統一CSVは北区12週のみ。追加取得 https://github.com/kaz-ogiwara/covid19/blob/master/data/prefectures.csv Blob=48b34017dd8b8954886253eda1cadef6dfbf48b7、15412行、47県、peopleTested数値15289行、末尾2021-01-30。県週パネル重複期間2020-05-11～2021-01-24の37週×47県について前日曜・当週日曜の累積候補差分を保存。{"UNVERIFIED_CUMULATIVE_DIFFERENCE":1733,"NEGATIVE_REVISION":6}。負差分保持、検査実施週の真値・陽性率とは認定しない。成果 data/analysis_ready/H01_TOYOKEIZAI_TESTED_PREF_WEEK_CANDIDATE_20261219.csv Blob=7e6c656f06b47c4a08a856c0e07fa60a7a3e5c30 commit=be10ffeddf9d0a7e1a4ac252ba4dab3daec131ad 読戻し=true。厚労省 https://www.mhlw.go.jp/content/10906000/001090081.pdf は捕捉範囲不一致、秋田247.9%。週別直接集計の例 https://www.mhlw.go.jp/content/10906000/001033866.pdf は対象期間外。次は公式週別PDFの対象期間探索と差分照合、2021-02以降補完。分析停止・許可変更なし、Notion未更新。
+
+
+## 第237段階：厚労省県週PCR実施件数の直接取得
+記録日時（JST）：2026-12-19T08:05:53.908+09:00
+原典 https://www.mhlw.go.jp/content/10906000/000877418.pdf、掲載元 https://www.mhlw.go.jp/stf/newpage_23287.html 。2021-12-27～2022-01-02、回答締切2022-01-06、公表2022-01-07、暫定値。47県47行、合計195293で原典一致。成果 data/analysis_ready/H01_MHLW_PCR_PREF_WEEK_CANDIDATE_20261219.csv Blob=72c5dfbdcceeb199a6b4d6a2f97b4725dc39f5df commit=ae5c554c14465ce1969bca2aa1befd3df331dc35 読戻し=true。人数と件数は別系列、陽性率算出なし。既存東洋経済系列との重複なし、直接照合未実施。対象内残88週、異種候補を含む期間カバー38/126週。次は日別報道発表の週次PDFリンクを探索し直接集計系列を拡張。分析停止・許可変更なし、Notion未更新。
