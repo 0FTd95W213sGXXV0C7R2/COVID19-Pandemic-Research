@@ -1,0 +1,117 @@
+{
+  "audit_id": "DOT-AUD-20261219-342",
+  "problem_id": "DOT-H05-H06-LOAN-T8-TRANSCRIPTION-01",
+  "timestamp_jst": "2026-12-19T04:02:04+09:00",
+  "input_commit": "d834e93fe9eb62acca107d4942444a7fcb86152e",
+  "input_blob": "318bf7f93984e207aef1437dc8e90ccc1bb9f9bd",
+  "path": "data/analysis_ready/H05_H06_SPECIAL_LOAN_EVALUATION_PUBLISHED_20261218.csv",
+  "source": {
+    "url": "https://www.mhlw.go.jp/content/12200000/001605339.pdf",
+    "bytes": 9193752,
+    "sha256": "8551b0e5cea41aa3b27e0f453b1fd0791e43ebc33ff03fe8e073424018174ffb",
+    "pdf_pages": [
+      18,
+      43,
+      44
+    ],
+    "printed_pages": [
+      13,
+      38,
+      39
+    ],
+    "report_vintage": "2025-03",
+    "table8_visual_confirmation": true
+  },
+  "scope": "目的全数：表3の8×2、表7/8の各14×4。行別分母・単位と観測範囲は別確認。対象外69行の値は未監査。",
+  "N": 128,
+  "k": 128,
+  "rate": 1.0,
+  "indeterminate": 0,
+  "distinct_cumulative": 128,
+  "before": {
+    "pdf_sha256": "8551b0e5cea41aa3b27e0f453b1fd0791e43ebc33ff03fe8e073424018174ffb",
+    "csv_sha256": "c684ceb045d96b3a11d923e0ebaa42180233d2bf3f7c242e66b150e53bad598e",
+    "checked": 128,
+    "matched": 125,
+    "mismatches": [
+      {
+        "table": "8",
+        "group": "consultation_plan",
+        "indicator": "not_supported",
+        "candidate": "99881",
+        "official": "109881"
+      },
+      {
+        "table": "8",
+        "group": "housing",
+        "indicator": "not_supported",
+        "candidate": "99876",
+        "official": "109876"
+      },
+      {
+        "table": "8",
+        "group": "job_training",
+        "indicator": "not_supported",
+        "candidate": "99935",
+        "official": "109935"
+      }
+    ],
+    "source_table3_rounding_differences": [
+      {
+        "group": "small_initial_reloan",
+        "count": 233153,
+        "published": "14.3",
+        "recomputed": "14.2"
+      },
+      {
+        "group": "initial_only",
+        "count": 40061,
+        "published": "2.5",
+        "recomputed": "2.4"
+      },
+      {
+        "group": "other",
+        "count": 26970,
+        "published": "1.7",
+        "recomputed": "1.6"
+      }
+    ],
+    "source_table7_8_count_identities": 28,
+    "source_table7_8_rate_identities": 56
+  },
+  "after": {
+    "pdf_sha256": "8551b0e5cea41aa3b27e0f453b1fd0791e43ebc33ff03fe8e073424018174ffb",
+    "csv_sha256": "6cddc2fef2abbf3a0c64d42eaa1136f184e2c8927a5b8521117c29edcd0fe9de",
+    "checked": 128,
+    "matched": 128,
+    "mismatches": [],
+    "source_table3_rounding_differences": [
+      {
+        "group": "small_initial_reloan",
+        "count": 233153,
+        "published": "14.3",
+        "recomputed": "14.2"
+      },
+      {
+        "group": "initial_only",
+        "count": 40061,
+        "published": "2.5",
+        "recomputed": "2.4"
+      },
+      {
+        "group": "other",
+        "count": 26970,
+        "published": "1.7",
+        "recomputed": "1.6"
+      }
+    ],
+    "source_table7_8_count_identities": 28,
+    "source_table7_8_rate_identities": 56
+  },
+  "changes": "対象197行中3行のvalueのみ。表8支援なし3件の各1万人過少をPDF表示と抽出で確認し訂正。初回転記工程の詳細は未確認。",
+  "definition": "借受人マスターデータでの被支援記録。表7全対象1,636,561人、表8記録あり割合30%以上を理由に選ばれた11都道府県109,983人。支援なし入力は実際の未受給と同一ではない。11県の結果を全国、適格者母集団、申請・アクセス率に外挿しない。丸めた0.0%と実数0は区分。表3は特例貸付の借受パターンであって所得や自立の直接指標ではない。",
+  "remaining": "表3の3公表割合は通常の小数第1位丸めと0.1ポイント差。原典値を維持し丸め方式・正誤未確認。次は研究側読戻し・利用確認、または公表版の差替え時に再照合。",
+  "state": "READY_FOR_VALIDATION",
+  "hold_unchanged": true,
+  "analysis_performed": false
+}
