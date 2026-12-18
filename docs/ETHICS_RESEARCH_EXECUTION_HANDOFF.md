@@ -481,3 +481,11 @@ data/analysis_ready/H07_LIFESTYLE_ACHIEVEMENT_PUBLISHED_20261218.csv に2019年�
 - H07-E05：data/analysis_ready/H07_INCOME_BREAKFAST_CROSSTAB_20261218.csv 15群、標本数と毎日朝食割合30数値。Blob fd95a28ff573bdae9ef16e17205e8452188d936a。保存照合 true。全国・神戸・神奈川を別集計として保持。神戸は報告年度ラベルで調査年未確定。原典は各行URL、全国値は神戸資料転載。高低差は全国15.3、神戸小15.5、中18.7、神奈川小7.9、中11.7ポイント。個票なし、因果・政策効果未確認。
 - H07-E07： https://www.esri.cao.go.jp/jp/esri/esr/esr_report/esr_043/esr_043_i.pdf 本文確認。2021年個票分析途中の報告、欠食と主観的健康の暫定関連、孤食は必ずしも悪影響なし。係数・標本数未掲載、数値採用なし。
 - 正式確認24/84維持、NOT_AUTHORIZED。全国原クロス表 https://www.e-stat.go.jp/stat-search/files?statInfId=000040209863 の取得は未完了。
+
+
+## 第139段階：H07-E07公表回帰結果取得
+記録日時JST：2026-12-18T15:34:25.296+09:00
+- data/analysis_ready/H07_CHILD_HEALTH_PUBLISHED_OR_20261218.csv：13推定値、ORと95%CI計39数値。Blob 67ade38abd72e1d541ed5b8baca04a53dc39d78c、読み戻し一致 true。
+- 原著3件：https://link.springer.com/article/10.1186/s12889-024-18712-6 Table 6本文8推定値（調査全体1535+1125=2660人、モデル有効N未確認）、https://pubmed.ncbi.nlm.nih.gov/35106288/ 抄録3推定値（全体959人）、https://www.nature.com/articles/s41598-024-67138-y 抄録2推定値（N未確認）。学校満足度は補助転帰。画面時間単位・調整変数は全文表確認待ち。異なる研究のORを合算しない。休校前後比較はH07-E07の直接生活習慣関連と区別する。
+- 追加候補 https://pubmed.ncbi.nlm.nih.gov/37371175/ (4339人)、https://pubmed.ncbi.nlm.nih.gov/35190801/ (293人)、https://pubmed.ncbi.nlm.nih.gov/33792099/ (191人)。係数未抽出。
+- 正式確認24/84維持、NOT_AUTHORIZED。個票なし、因果未確認。変数管理正本反映未実施。
