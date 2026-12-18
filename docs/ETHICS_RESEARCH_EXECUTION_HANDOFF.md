@@ -515,3 +515,10 @@ data/analysis_ready/H07_LIFESTYLE_ACHIEVEMENT_PUBLISHED_20261218.csv に2019年�
 - 原典 https://www.mdpi.com/2227-9067/10/6/943 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC10297420/ ; DOI 10.3390/children10060943。2022年2–3月富山県、完全回答1183/1460未就学児、3156/3747小学生。横断調査。
 - 原著Results/Table 3のモデル適合度：未就学児 chi-square=11.896, df=9; 小学生 chi-square=4.423, df=2; 両群p>0.05。Table 1生活技能平均(SD)未就学児10.87(2.61)、小学生11.93(2.69)、PPH平均(SD)22.16(3.53)、21.43(3.88)。
 - 睡眠・生活技能・食習慣→身体活動→PPHおよび直接経路を両群で報告。Figure 2/3の標準化beta数値は画像未取得のため未転記。OR用CSVに異種係数を混入させない。個票非公開、政策効果・因果未確定。正式分析許可NOT_AUTHORIZED、24/84は既存報告値を維持（再集計なし）。
+
+
+## 第144段階：H07-E07 標準化パス係数取得
+記録日時JST：2026-12-18T16:03:23.316+09:00
+原著Figure 2/3画像を直接確認。https://mdpi-res.com/children/children-10-00943/article_deploy/html/images/children-10-00943-g002-550.jpg ; https://mdpi-res.com/children/children-10-00943/article_deploy/html/images/children-10-00943-g003-550.jpg
+- 配列形式 [from,to,preschool_beta,elementary_beta]：[["sleep","activity",0.116,0.103],["skills","activity",0.143,0.122],["diet","activity",0.153,0.131],["sleep","PPH",0.06,0.112],["skills","PPH",0.202,0.17],["diet","PPH",0.078,0.073],["activity","PPH",0.07,0.159],["age","activity",null,-0.184],["age","PPH",null,-0.075],["sex","activity",null,-0.108],["sex","PPH",null,-0.073]]。非null 18件。未就学児sleep→PPH及びactivity→PPH p<0.05、diet→PPH p<0.01、他の上記未就学児経路p<0.001。小学生全11経路p<0.001。共分散矢印は除外。nullはゼロではない。
+- 間接経路の丸め済み係数積（独自計算、原著推定値ではない）[from,preschool,elementary]：[["sleep",0.00812,0.016377],["skills",0.01001,0.019398],["diet",0.01071,0.020829]]。CI・間接効果検定は独自計算不能。横断研究、因果・政策効果未確定、群間差検定なし。OR CSVとは分離し既存引継ぎ正本に保存。NOT_AUTHORIZED。24/84既存報告値維持、再集計なし。
