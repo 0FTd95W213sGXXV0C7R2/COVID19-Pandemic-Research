@@ -834,3 +834,7 @@ JPSRE v20 e-Stat catalog 000001497969 resource 000011067624、2026-12-08公表�
 
 ## 第182段階：REQ-019年報取得と代替公表値
 2026-12-18 22:20:19 JST 年報表17 121856 bytes SHA256 37cbc1991fe5f70a4bc74a2f17ecd90d2badaec0ea726a1b12a184f78efb75bf recoveryId 9fecfb9651a416b1e099925d276798f60b592af67735b30561533dd980d63fd5 ARCHIVE_EGRESS_DENIED。JILPT https://www.jil.go.jp/kokunai/statistics/shuyo/pdf/shuyo202503.pdf#page=31 2024年12月分まで12観測、総実・所定内24公表値、差分所定外12算出値（原典値ではない）。data/analysis_ready/H05_WORKING_HOURS_MONTHLY_2024_CANDIDATE_20261218.csv Blob 2e866301cf4c49b05da6696a36fc78ec2081367c readback true。2017–2023未取得、正式分析許可変更なし。
+
+
+## 第183段階：REQ-019月次拡張
+2026-12-18 22:22:43 JST JILPT 202203/202303/202403 PDF各31ページの表を目視転記、2021–2023年36月72公表値、36差分算出値。2024年既存12月を統合し48月。2019年6月500人以上全数調査変更に注意。data/analysis_ready/H05_WORKING_HOURS_MONTHLY_2021_2024_CANDIDATE_20261218.csv Blob 72d518fffc53eed949351d8f95b2582431b262cf readback true。2017–2020未取得、原典照合・分析許可変更なし。
