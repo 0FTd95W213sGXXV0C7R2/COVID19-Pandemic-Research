@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-18T09:17:31.025+09:00",
+  "recorded_jst": "2026-12-18T09:23:44.159+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -1102,5 +1102,232 @@
     "analysis_permission": "NOT_AUTHORIZED",
     "confirmed_relations_prior_total": 24,
     "relation_reclassification": "UNCHANGED"
+  },
+  "latest_h01_method_v12_stage54": {
+    "recorded_jst": "2026-12-18T09:23:44.159+09:00",
+    "methods_version": "v1.2",
+    "weekly_input": "data/analysis_ready/H01_POLICY_GOOGLE_MOBILITY_EPI_FDMA_WEEKLY_20200511_20221009_CANDIDATE.csv",
+    "weekly_sha": "e66bf6adf9cd79140220bb7d412f30673a91eb67",
+    "weekly_rows": 126,
+    "complete_six_variable_weeks": 125,
+    "pre_reporting_change_weeks": 124,
+    "pre_reporting_change_complete_weeks": 123,
+    "post_reporting_change_weeks": 2,
+    "missing_week": "2022-03-07/2022-03-13",
+    "roster_departments": 52,
+    "policy_weekly_changes": 47,
+    "autocorrelation_lag1": {
+      "stringency_mean": 0.964812,
+      "google_residential_pct_mean": 0.430869,
+      "new_positive_weekly_sum": 0.961547,
+      "severe_daily_mean": 0.953921,
+      "death_report_weekly_increment": 0.946379,
+      "transport_difficulty_52_departments_weekly_sum": 0.956535
+    },
+    "method_eligibility": [
+      {
+        "id": "M01",
+        "method": "記述統計",
+        "status": "CONDITIONALLY_DESCRIPTIVE",
+        "note": "126週、6変数完備125週。年別・報告制度別、地域定義及び欠測を明記する。"
+      },
+      {
+        "id": "M02",
+        "method": "基準年比較・変化率",
+        "status": "NOT_READY",
+        "note": "2017-2019の同月同週比較は不可能。Google指標の基準期間は共通感染前の年次統計ではない。代替可能な同定義の基準週と前提が必要。"
+      },
+      {
+        "id": "M03",
+        "method": "Pearson相関",
+        "status": "EXPLORATORY_ONLY",
+        "note": "124週報告制度変更前に限る記述診断のみ。高自己相関・トレンド・交絡により独立性前提のp値/CIは算出・採用しない。"
+      },
+      {
+        "id": "M04",
+        "method": "Spearman順位相関",
+        "status": "EXPLORATORY_ONLY",
+        "note": "計算自体は可能だが、単調関係・時系列自己相関の適切な推論未検証、順位相関から因果を主張不可。"
+      },
+      {
+        "id": "M05",
+        "method": "時間差相関",
+        "status": "NOT_READY_FOR_INFERENCE",
+        "note": "週単位でラグは作成可能。事前指定ラグ・調整・多重検定・自己相関HAC・感度分析が未充足。"
+      },
+      {
+        "id": "M06",
+        "method": "偏相関",
+        "status": "NOT_READY_FOR_INFERENCE",
+        "note": "政策前感染状況・季節性・変異株・ワクチン等の交絡候補が未接続、媒介との区別未了。"
+      },
+      {
+        "id": "M07",
+        "method": "線形重回帰",
+        "status": "NOT_READY_FOR_INFERENCE",
+        "note": "レベル系列強自己相関、陽性・死亡・搬送の件数分母不一致、非定常性やHAC補正未検証。媒介・交絡の役割確定前に係数解釈禁止。"
+      },
+      {
+        "id": "M08",
+        "method": "差の差法",
+        "status": "NOT_APPLICABLE",
+        "note": "全国単一系列に適切な非介入比較群なく、平行トレンド検証不可。"
+      },
+      {
+        "id": "M09",
+        "method": "固定効果パネル回帰",
+        "status": "NOT_APPLICABLE",
+        "note": "全国単一ユニットで地域内政策変動と地域固定効果比較不可。52消防本部のアウトカムは全国政策/全国人流と地域別曝露が対応せず、パネル推定に転用不可。"
+      }
+    ],
+    "exploratory_pre_change_pairwise_descriptive": [
+      {
+        "x": "stringency_mean",
+        "y": "google_residential_pct_mean",
+        "n_levels": 124,
+        "n_diffs": 123,
+        "r_levels": 0.132994,
+        "r_differences": 0.122156,
+        "interpretation": "DESCRIPTIVE_DIAGNOSTIC_ONLY_NOT_INFERENCE"
+      },
+      {
+        "x": "stringency_mean",
+        "y": "new_positive_weekly_sum",
+        "n_levels": 124,
+        "n_diffs": 123,
+        "r_levels": -0.115973,
+        "r_differences": 0.033517,
+        "interpretation": "DESCRIPTIVE_DIAGNOSTIC_ONLY_NOT_INFERENCE"
+      },
+      {
+        "x": "stringency_mean",
+        "y": "severe_daily_mean",
+        "n_levels": 124,
+        "n_diffs": 123,
+        "r_levels": 0.571732,
+        "r_differences": 0.207327,
+        "interpretation": "DESCRIPTIVE_DIAGNOSTIC_ONLY_NOT_INFERENCE"
+      },
+      {
+        "x": "stringency_mean",
+        "y": "death_report_weekly_increment",
+        "n_levels": 124,
+        "n_diffs": 123,
+        "r_levels": 0.135901,
+        "r_differences": 0.098078,
+        "interpretation": "DESCRIPTIVE_DIAGNOSTIC_ONLY_NOT_INFERENCE"
+      },
+      {
+        "x": "stringency_mean",
+        "y": "transport_difficulty_52_departments_weekly_sum",
+        "n_levels": 123,
+        "n_diffs": 122,
+        "r_levels": 0.142046,
+        "r_differences": 0.059403,
+        "interpretation": "DESCRIPTIVE_DIAGNOSTIC_ONLY_NOT_INFERENCE"
+      },
+      {
+        "x": "google_residential_pct_mean",
+        "y": "new_positive_weekly_sum",
+        "n_levels": 124,
+        "n_diffs": 123,
+        "r_levels": 0.11714,
+        "r_differences": 0.040845,
+        "interpretation": "DESCRIPTIVE_DIAGNOSTIC_ONLY_NOT_INFERENCE"
+      },
+      {
+        "x": "google_residential_pct_mean",
+        "y": "severe_daily_mean",
+        "n_levels": 124,
+        "n_diffs": 123,
+        "r_levels": 0.381759,
+        "r_differences": 0.128112,
+        "interpretation": "DESCRIPTIVE_DIAGNOSTIC_ONLY_NOT_INFERENCE"
+      },
+      {
+        "x": "google_residential_pct_mean",
+        "y": "death_report_weekly_increment",
+        "n_levels": 124,
+        "n_diffs": 123,
+        "r_levels": 0.195101,
+        "r_differences": -0.002767,
+        "interpretation": "DESCRIPTIVE_DIAGNOSTIC_ONLY_NOT_INFERENCE"
+      },
+      {
+        "x": "google_residential_pct_mean",
+        "y": "transport_difficulty_52_departments_weekly_sum",
+        "n_levels": 123,
+        "n_diffs": 122,
+        "r_levels": 0.248448,
+        "r_differences": 0.226682,
+        "interpretation": "DESCRIPTIVE_DIAGNOSTIC_ONLY_NOT_INFERENCE"
+      },
+      {
+        "x": "new_positive_weekly_sum",
+        "y": "severe_daily_mean",
+        "n_levels": 124,
+        "n_diffs": 123,
+        "r_levels": 0.099559,
+        "r_differences": 0.281658,
+        "interpretation": "DESCRIPTIVE_DIAGNOSTIC_ONLY_NOT_INFERENCE"
+      },
+      {
+        "x": "new_positive_weekly_sum",
+        "y": "death_report_weekly_increment",
+        "n_levels": 124,
+        "n_diffs": 123,
+        "r_levels": 0.719384,
+        "r_differences": 0.366968,
+        "interpretation": "DESCRIPTIVE_DIAGNOSTIC_ONLY_NOT_INFERENCE"
+      },
+      {
+        "x": "new_positive_weekly_sum",
+        "y": "transport_difficulty_52_departments_weekly_sum",
+        "n_levels": 123,
+        "n_diffs": 122,
+        "r_levels": 0.866869,
+        "r_differences": 0.627826,
+        "interpretation": "DESCRIPTIVE_DIAGNOSTIC_ONLY_NOT_INFERENCE"
+      },
+      {
+        "x": "severe_daily_mean",
+        "y": "death_report_weekly_increment",
+        "n_levels": 124,
+        "n_diffs": 123,
+        "r_levels": 0.465329,
+        "r_differences": 0.567254,
+        "interpretation": "DESCRIPTIVE_DIAGNOSTIC_ONLY_NOT_INFERENCE"
+      },
+      {
+        "x": "severe_daily_mean",
+        "y": "transport_difficulty_52_departments_weekly_sum",
+        "n_levels": 123,
+        "n_diffs": 122,
+        "r_levels": 0.265757,
+        "r_differences": 0.369261,
+        "interpretation": "DESCRIPTIVE_DIAGNOSTIC_ONLY_NOT_INFERENCE"
+      },
+      {
+        "x": "death_report_weekly_increment",
+        "y": "transport_difficulty_52_departments_weekly_sum",
+        "n_levels": 123,
+        "n_diffs": 122,
+        "r_levels": 0.681168,
+        "r_differences": 0.227929,
+        "interpretation": "DESCRIPTIVE_DIAGNOSTIC_ONLY_NOT_INFERENCE"
+      }
+    ],
+    "limitations": [
+      "Google第三者保存版原本で公式配信同一性未確認",
+      "全国曝露・感染転帰と52本部部分集計の空間的母集団不一致",
+      "報告日基準で感染日ではない",
+      "2022-09-26陽性者報告制度変更",
+      "A01-1一消防本部週で欠測、ゼロ補完なし",
+      "時間的自己相関・トレンド・交絡未調整",
+      "事前仮説・ラグ・BH-FDR・HACの正式検証未実施"
+    ],
+    "analysis_permission": "NOT_AUTHORIZED",
+    "classification": "DIAGNOSTIC_QA_ONLY",
+    "confirmed_relations": "UNCHANGED_24_OF_84"
   }
 }
