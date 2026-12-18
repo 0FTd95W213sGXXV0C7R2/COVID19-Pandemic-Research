@@ -3758,3 +3758,8 @@ artifact 17276471378 のPDFをpdftotext -layoutで再抽出。000803139 p32 2020
 ## 第252段階：ADB CSV再現・恒久保存処理実装
 記録日時（JST）：2026-12-19T08:24:06.784+09:00
 原典5PDFからpdftotext -layoutで独立再生成、2256行、全国合計全一致、重複値不一致0、既存CSVとバイト完全一致 SHA256=5ad2ea10500da7399eb5982234017f78b92a89c5ea7e80a76e670c604d0791f9。既存 .github/workflows/recover-adb-testing-pdfs.yml にcheckout、poppler、抽出、固定SHA256検証、対象CSVのみgit commit/pushを追加。contents writeに変更。commit=302a95abc085727d0501de0a181897c9d4ebe9f3、読戻し一致。実行照会={"workflow_runs":[{"id":50409906995,"name":"Recover ADB testing PDFs","status":"queued","conclusion":null,"run_number":2,"jobs_url":"https://api.github.com/repos/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50409906995/jobs","logs_url":"https://api.github.com/repos/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50409906995/logs","workflow_id":459849373}]}。恒久保存は実行成功・CSV読戻しまで未確定。次は実行確認と既存パネル結合。分析停止維持。
+
+
+## 第253段階：検査系列別結合・不足範囲確定
+記録日時（JST）：2026-12-19T08:25:33.330+09:00
+既存5922県週キーに東洋経済1739行と厚労省PCR188行を別列で左結合、負の累積差6件は品質フラグ付き保持、欠測は空欄、NOT_AUTHORIZED。成果 data/analysis_ready/H01_TESTING_SOURCE_SEPARATE_PREF_WEEK_CANDIDATE_20261219.csv 5922行、commit 96302ac6e2fdcdf7c1b79ad6c2a4c35b0aca4b74、読戻し完全一致。ADB予定42週1974行のうち東洋経済重複21週987行、3系列の候補和集合62週2914行、未補完64週3008行（2021-06-21以降、既取得4週除く）。ADB恒久保存run 50409906995は実行中、未結合。系列定義の混合禁止、正式分析停止維持。次はADB保存確認・結合、2021年6月以降の不足原典を優先。
