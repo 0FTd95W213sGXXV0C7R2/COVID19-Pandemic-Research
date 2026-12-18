@@ -1,0 +1,125 @@
+{
+  "audit_id": "DOT-AUD-20261219-343",
+  "problem_id": "DOT-H05-H06-LOAN-FIG12-LOCATOR-01",
+  "timestamp_jst": "2026-12-19T04:31:16+09:00",
+  "input_commit": "0f29c524962c5ff2f99b3ab44dcedfaa7553e3de",
+  "path": "data/analysis_ready/H05_H06_SPECIAL_LOAN_EVALUATION_PUBLISHED_20261218.csv",
+  "source": {
+    "url": "https://www.mhlw.go.jp/content/12200000/001605339.pdf",
+    "bytes": 9193752,
+    "sha256": "8551b0e5cea41aa3b27e0f453b1fd0791e43ebc33ff03fe8e073424018174ffb",
+    "report_vintage": "2025-03",
+    "pdf_pages": [
+      19,
+      34,
+      35,
+      36,
+      64,
+      65,
+      66,
+      67
+    ]
+  },
+  "scope": "前回の表3/7/8の128値と重複しない、表4・図12・表12・表13の残り69値を目的全数照合。表13は掲載推定値の転記確認のみ。",
+  "N": 69,
+  "k": 69,
+  "rate": 1,
+  "indeterminate": 0,
+  "distinct_cumulative": 197,
+  "before": {
+    "pdf_sha256": "8551b0e5cea41aa3b27e0f453b1fd0791e43ebc33ff03fe8e073424018174ffb",
+    "csv_sha256": "6cddc2fef2abbf3a0c64d42eaa1136f184e2c8927a5b8521117c29edcd0fe9de",
+    "checked": 69,
+    "matched": 68,
+    "mismatches": [
+      {
+        "key": [
+          "6",
+          "ineligible",
+          "share",
+          ""
+        ],
+        "candidate": "0.04",
+        "published": "0.0"
+      }
+    ],
+    "source_locators_mismatched": [
+      {
+        "key": [
+          "6",
+          "needs_support",
+          "share",
+          ""
+        ],
+        "expected_pdf_page": 35,
+        "candidate_url": "https://www.mhlw.go.jp/content/12200000/001605339.pdf#page=39"
+      },
+      {
+        "key": [
+          "6",
+          "potentially_independent",
+          "share",
+          ""
+        ],
+        "expected_pdf_page": 35,
+        "candidate_url": "https://www.mhlw.go.jp/content/12200000/001605339.pdf#page=39"
+      },
+      {
+        "key": [
+          "6",
+          "no_support_needed",
+          "share",
+          ""
+        ],
+        "expected_pdf_page": 35,
+        "candidate_url": "https://www.mhlw.go.jp/content/12200000/001605339.pdf#page=39"
+      },
+      {
+        "key": [
+          "6",
+          "ineligible",
+          "share",
+          ""
+        ],
+        "expected_pdf_page": 35,
+        "candidate_url": "https://www.mhlw.go.jp/content/12200000/001605339.pdf#page=39"
+      }
+    ],
+    "table4_published_share_checks": 12,
+    "figure12_visual_counts": [
+      34822,
+      18029,
+      3670,
+      24
+    ],
+    "figure12_total": 56545,
+    "figure12_ineligible_recomputed_percent": "0.04244407109381908214696259616"
+  },
+  "after": {
+    "pdf_sha256": "8551b0e5cea41aa3b27e0f453b1fd0791e43ebc33ff03fe8e073424018174ffb",
+    "csv_sha256": "d241a419a09a58d986a296ad9f00da800695da852f4a5fe9c24b7768876e9431",
+    "checked": 69,
+    "matched": 69,
+    "mismatches": [],
+    "source_locators_mismatched": [],
+    "table4_published_share_checks": 12,
+    "figure12_visual_counts": [
+      34822,
+      18029,
+      3670,
+      24
+    ],
+    "figure12_total": 56545,
+    "figure12_ineligible_recomputed_percent": "0.04244407109381908214696259616"
+  },
+  "changes": "図12の4行をPDF35頁へ付け替え、旧table=6は互換性維持のため保持し注記。貸付対象外の公表表示0.0%と、24/56,545≈0.04244%の再計算値、脚注13の0.004%を分離。",
+  "semantics": [
+    "表4は借受人の状態と列別分母（申込・借受・据置期間後・償還開始）。正常返済/完済15.9%と28.1%は分子共通、分母が異なる。98.1%は記録された申込者からの借受で、全適格者の捕捉率でも確定不支給率でもない。未応答は全貸付の返済額ゼロで、欠測又は未回答ではない。",
+    "図12は沖縄の借受データに基づく世帯分類、全国の適格/非適格割合同義ではない。表示0.0%は24人と両立する丸め値。脚注13の0.004%は図の4分類合計56,545からは再現できない。",
+    "表12のNは比較各標本総数で群別分母ではない。表13のNは別の推定標本。支援群は借入延長・再貸付のパターンとの結び付きがあり、原著も支援と資金需要の因果識別ができないと記述。刊行値のみを確認し、新規推定を行っていない。"
+  ],
+  "remaining": "研究側読戻し・利用確認後に解消扱い。脚注13の正誤は公式訂正を待つ。未監査の新規・変更資料を次に優先。",
+  "hold_unchanged": true,
+  "analysis_performed": false,
+  "status": "READY_FOR_VALIDATION"
+}
