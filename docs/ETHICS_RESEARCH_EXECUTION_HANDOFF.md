@@ -249,3 +249,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 第82段階 JST=2026-12-18T10:41:40.129+09:00：data/analysis_ready/H04_BOJ_CASHFLOW_DI_2017_2023_VERIFIED_20261218.csv 日銀原表 https://www.stat-search.boj.or.jp/ssi/mtshtml/co_q_7.html 2017～23年28時点84値、旧18値一致。業種別候補コードTK99F2100609GCQ03000（構成規則 https://www.stat-search.boj.or.jp/info/tankan_code.html、実在未確認）。全規模・業種別実数値・再結合未完、NOT_AUTHORIZED。
 
 第83段階 JST=2026-12-18T10:43:00.471+09:00：data/analysis_ready/H04_EXTENDED_SIX_VARIABLE_QUARTERLY_CANDIDATE_20261218.csv 全16四半期、6変数完全候補11、報告変更前9。全産業規模別DI、消費月次前年比平均、欠測補間なし。第82段階含む原典独立再照合保留、業種別DI・支援指標・基準期間・変数管理更新未完、NOT_AUTHORIZED、24/84維持。
+
+第84段階 JST=2026-12-18T10:44:42.998+09:00：data/analysis_ready/H04_SUPPORT_SIX_VARIABLE_MONTHLY_PROXY_20261218.csv 第43段階管理正本の支給決定額代理31月再利用、売上照合31/31、6変数代理28月、制度変更前24月。週終月帰属、実支給・暦月総額ではない。原典再照合・協力金融資未取得、NOT_AUTHORIZED。
