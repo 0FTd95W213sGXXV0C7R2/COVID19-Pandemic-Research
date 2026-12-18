@@ -279,3 +279,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 第99段階 JST=2026-12-18T11:07:20.380+09:00：data/analysis_ready/H04_H05_H06_QUARTERLY_EMPLOYMENT_PROXY_20261218.csv 四半期16行、休業総数9期、9指標共通1期。休業原典HOLD、月次補間なし、年次失業・所得未結合、NOT_AUTHORIZED。
 
 第100段階 JST=2026-12-18T11:08:34.266+09:00：data/analysis_ready/H05_SIMPLIFIED_EMPLOYMENT_PATHS_QUARTERLY_20261218.csv 休業帰結の簡素化候補11経路、延べ67行。経路間重複あり、原典未照合、統計分析なし、NOT_AUTHORIZED。
+
+第101段階 JST=2026-12-18T11:09:57.612+09:00：data/analysis_ready/H05_ANNUAL_EMPLOYMENT_INCOME_ECONOMY_CANDIDATE_20261218.csv 年次7行、経済・雇用・賃金・所得共通4年。既存年次成果再利用、月次失業未取得、原典未再照合、NOT_AUTHORIZED。
