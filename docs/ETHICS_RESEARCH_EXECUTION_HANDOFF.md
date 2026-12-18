@@ -3713,3 +3713,8 @@ P01-6既存統一CSVの2020年区間から解除境界を下限・上限とし�
 ## 第240段階：県週PCR追加取得
 記録日時（JST）：2026-12-19T08:08:41.868+09:00
 原典転載 https://h-crisis.niph.go.jp/wp-content/uploads/2022/09/000980965.pdf、2022-08-15～08-21、回答締切08-25、公表日未確認。47県合計1173741原典一致。既存CSV data/analysis_ready/H01_MHLW_PCR_PREF_WEEK_CANDIDATE_20261219.csv 計188行、重複0、9列、commit=6e18d650ea3bd9d5773eeebc1fbe978312aeff55、読戻し=true。08-08～08-14原典 https://h-crisis.niph.go.jp/wp-content/uploads/2022/08/000977686.pdf は掲載元 https://h-crisis.niph.go.jp/archives/317583/ で確認、公表08-19、PDFアクセス不能。対象外12月2週は除外。異種系列込み41/126週、残85週、公式直接系列4/126週。掲載一覧の一括取得は未達。分析停止・許可変更なし、Notion未更新。
+
+
+## 第241段階：検査系列の定義境界再確認
+記録日時（JST）：2026-12-19T08:09:17.110+09:00
+第91回ADB資料 https://h-crisis.niph.go.jp/wp-content/uploads/2022/07/20220722104139_content_10900000_000967338.pdf#page=57 により2022-04-04以降のADB検査件数はPCR件数に抗原検体採取人数を加えた系列と確認。PCR単独週次資料とは区別する。 https://h-crisis.niph.go.jp/wp-content/uploads/2023/04/20230407114045_content_10900000_001069223.pdf#page=6 は陽性者数・検査件数比が報告遅延等で100%超となる旨を明記。2022-01-24～01-30のPCR単独資料は https://h-crisis.niph.go.jp/archives/282675/ の検索索引で2022-02-11掲載を確認したが本文取得不能、数値未取得。新規数値0、公式4/126週、異種込み41/126週のまま。一括取得未達。分析停止・許可変更なし、Notion未更新。
