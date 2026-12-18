@@ -3733,3 +3733,8 @@ P01-6既存統一CSVの2020年区間から解除境界を下限・上限とし�
 ## 第245段階：既存陽性率復元成果の適用範囲確認
 記録日時（JST）：2026-12-19T08:12:31.369+09:00
 既存 .github/workflows/recover-positivity-pdf-20261208.yml と data/audits/positivity_pdf_20261208/manifest.json を確認。原典 https://www.mhlw.go.jp/content/10900000/000983452.pdf、3512683 bytes、既存manifest読戻し一致、33・34頁は画像主体（抽出語3/2）。data/processed/E00_4_KITA_POSITIVITY_IMAGE_VERIFIED_20261209.csv は東京都北区のみ12週（2022-06-06～08-22）、都道府県への転用不可。data/audits/E00_4_POSITIVITY_DEFINITION_AUDIT_20261208.json は累積比率の分母不一致を既にHOLD判定。第244段階の取得経路障害を踏まえ、既存復元処理の取得・ハッシュ・保存方式は再利用可能だが対象30週の原本は確認したツリーに該当ファイルなし。新規実数値0、公式4/126週、異種込み41/126週。次は対象PDFの取得専用処理を準備し、実行権限と結果を確認する。分析停止・許可変更なし、Notion未更新。
+
+
+## 第246段階：ADB検査PDF一括取得ワークフロー実装
+記録日時（JST）：2026-12-19T08:13:52.606+09:00
+.github/workflows/recover-adb-testing-pdfs.yml を新規実装、commit=3f1437c58331c849e713f94865046b68e8604429、読み戻し完全一致。対象000803139 p32、000928851 p49、000970018 p47、000945975 p44、000983440 p50（厚労省content/10900000）。取得・PDF形式・64MiB上限・SHA256保存後照合・座標付き文字・画像・JST manifest、個別失敗記録、30日artifact、contents readのみ。原典既知ハッシュとの独立照合は未実装。push実行照会結果={"workflow_runs":[{"id":50408457717,"name":"Recover ADB testing PDFs","status":"in_progress","conclusion":null,"run_number":1,"jobs_url":"https://api.github.com/repos/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50408457717/jobs","logs_url":"https://api.github.com/repos/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50408457717/logs","workflow_id":459849373}]}。実行成功・原本取得未確認、実数値追加0。公式4/126週、異種込み41/126週。次は実行状況確認と成果物抽出、起動されない場合は手動実行可否確認。分析停止・許可変更なし、Notion未更新。
