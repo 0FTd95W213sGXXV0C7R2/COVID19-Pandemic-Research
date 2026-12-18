@@ -508,3 +508,10 @@ data/analysis_ready/H07_LIFESTYLE_ACHIEVEMENT_PUBLISHED_20261218.csv に2019年�
 記録日時JST：2026-12-18T15:40:37.804+09:00
 - 原典 https://pmc.ncbi.nlm.nih.gov/articles/PMC8762980/ および https://reference-global.com/article/10.21307/sjcapp-2022-001?tab=figures-and-tables 。Table 3/5調整済みOR既存3件9数値一致、追加5件15数値（非有意1件含む）。性別・学年調整、横断、959人は調査全体。画面時間単位・モデル有効N未確認。行動問題と体重増加の逆方向回帰は独立証拠として二重計上しない。
 - data/analysis_ready/H07_CHILD_HEALTH_PUBLISHED_OR_20261218.csv 31行、Blob=ed9ce4157b2b430f1f661f89d489621fcc253e29、読み戻し一致=true。追加候補3論文の抄録取得：Sawa/Hagihara 4339人パス分析 https://pubmed.ncbi.nlm.nih.gov/37371175/ 、Ishimoto 293人前中比較 https://pubmed.ncbi.nlm.nih.gov/35190801/ 、Saito 外来児童 https://pubmed.ncbi.nlm.nih.gov/33792099/ 。係数未取得、OR以外をOR列に混入しない。正式24/84、NOT_AUTHORIZED維持。変数正本の第141段階件数は履歴であり最新件数への追記は未実施。
+
+
+## 第143段階：Sawa・Hagihara原著本文取得（H07-E07）
+記録日時JST：2026-12-18T15:59:30.713+09:00
+- 原典 https://www.mdpi.com/2227-9067/10/6/943 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC10297420/ ; DOI 10.3390/children10060943。2022年2–3月富山県、完全回答1183/1460未就学児、3156/3747小学生。横断調査。
+- 原著Results/Table 3のモデル適合度：未就学児 chi-square=11.896, df=9; 小学生 chi-square=4.423, df=2; 両群p>0.05。Table 1生活技能平均(SD)未就学児10.87(2.61)、小学生11.93(2.69)、PPH平均(SD)22.16(3.53)、21.43(3.88)。
+- 睡眠・生活技能・食習慣→身体活動→PPHおよび直接経路を両群で報告。Figure 2/3の標準化beta数値は画像未取得のため未転記。OR用CSVに異種係数を混入させない。個票非公開、政策効果・因果未確定。正式分析許可NOT_AUTHORIZED、24/84は既存報告値を維持（再集計なし）。
