@@ -3637,3 +3637,13 @@ P01-6既存統一CSVの2020年区間から解除境界を下限・上限とし�
   "commit": "7c60a36a594b2f848633dbccefed7dcb01337e74"
 }
 ```
+
+
+## 第227段階：県週長期パネル結合（再実行）
+記録日時（JST）：2026-12-19T00:15:43.802+09:00
+入力：data/analysis_unified/rh10/collection_v1/P01-6.csv Blob=c7cf1ac73e5029c6bbb7d9e90396e12f50976cea；data/analysis_unified/rh10/collection_v1/P01-7.csv Blob=3fdbea4e2e6090d601929e89d7450a159b3a844c；data/analysis_ready/priority_population_denominator_20261216.csv Blob=59fc6ec3f3ae639167f8e8b523b701aad54f80c1；data/analysis_ready/H01_GOOGLE_MOBILITY_FDMA_PREFECTURE_WEEK_CANDIDATE_20261218.csv Blob=6a0e4939062bf79d8f9232d288e9530131242754
+24列入力を列名参照に修正。宣言88・重点89区間、人口141件を結合。週内指定日数上下限を保持、既知初回非指定日は排他的、未知解除境界は下限除外・上限包含。区間外0は既存記録に基づく候補、原典網羅性未確認。週開始年10月人口を近似分母とした。人流6系列を保持。日次延長未実施、報告制度分離、分析停止・許可変更なし、Notion未更新。
+成果：data/analysis_ready/H01_POLICY_MOBILITY_CASES_POPULATION_PREF_WEEK_CANDIDATE_20261219.csv Blob=34cbd188d77917c248a8a9be602e216df3a3fd1d 読み戻し一致=true
+```json
+{"rows":5922,"unique":5922,"years":{"2020":1598,"2021":2444,"2022":1880},"uncertain":47,"missingCases":0,"completePre":5709,"emergencyWeeks":370,"priorityWeeks":527}
+```
