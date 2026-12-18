@@ -1,0 +1,106 @@
+{
+  "id": "DOT-AUD-20261219-338",
+  "recorded_jst": "2026-12-19T02:01:04.655+09:00",
+  "input_commit": "53a378608831024e359cfd11e0c2dc926b9a67b5",
+  "files": [
+    {
+      "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_POPULATION_PREF_WEEK_CANDIDATE_20261219.csv",
+      "sha256": "ecf0dd456b7f622ffaf94d864a76242cb6f27ccbca4e1d8b373bbc6e3c42ed50",
+      "local": "f0.csv"
+    },
+    {
+      "path": "data/analysis_unified/rh10/collection_v1/P01-6.csv",
+      "sha256": "c75abf7e2cf95b6a01a140ab0b32ef5407855076630378cca92384d9846017fe",
+      "local": "f1.csv"
+    },
+    {
+      "path": "data/analysis_unified/rh10/collection_v1/P01-7.csv",
+      "sha256": "4712281b03ea5c24d9d0b5483fe483d052df170124eb2eb0e5d0bdd9c93bcf65",
+      "local": "f2.csv"
+    },
+    {
+      "path": "data/policy/verified/policy_daily_2020_2024.csv",
+      "sha256": "d518240d41bb6f08034df5e71ae1e9200befcfb091d1aafa8a9411ba93c8a8a0",
+      "local": "f3.csv"
+    },
+    {
+      "path": "data/processed/P01_POLICY_EVENT_EVIDENCE_INTEGRATED_V7_20261208.csv",
+      "sha256": "67c592196a30fb4b02df56dea7ce3150d1999923c33acc5a0bbb24c81f629a1d",
+      "local": "v7.csv"
+    }
+  ],
+  "official": {
+    "release_dates": "https://www.mlit.go.jp/hakusyo/mlit/r01/hakusho/r02/html/nt102000.html",
+    "section": "§2（7）緊急事態宣言",
+    "bytes": 20864,
+    "sha256": "ff9975e7debfe312cad84814d2009a143a118435cc984991d9e2b78bb8cec4d2",
+    "national_zero_windows": "data/audits/DOT-AUD-20261216-239_NATIONAL_NON_DESIGNATION_WINDOWS.json",
+    "reuse": "Other interval source references pinned in V7. Direct MLIT recheck of known 2020 release groups only; not a renewed original-by-original audit of 177."
+  },
+  "period": [
+    "2020-05-11",
+    "2022-10-09"
+  ],
+  "coverage": {
+    "N": 5922,
+    "k": 5922,
+    "rate": 1,
+    "row_matches": 5922,
+    "fields": 23688,
+    "field_matches": 23688,
+    "disagreement": 0,
+    "undetermined": 0,
+    "derived_unique_rows": 5922,
+    "net_new_original_coordinates": 0
+  },
+  "replay": {
+    "intervals": 177,
+    "weeks": 5922,
+    "counts": {
+      "emergency_uncertain": 47,
+      "emergency_positive_upper": 375,
+      "priority_uncertain": 0,
+      "priority_positive_upper": 527
+    },
+    "nd_days": 543,
+    "nd_pref_days": 25521,
+    "nd_full_pref_weeks": 3478,
+    "nd_cross_pref_weeks": 235,
+    "diff": [],
+    "alt_n": 0,
+    "alt_examples": [],
+    "alt_types": {}
+  },
+  "boundary_groups": [
+    [
+      "2020-05-11",
+      "2020-05-14",
+      39,
+      3,
+      4
+    ],
+    [
+      "2020-05-18",
+      "2020-05-21",
+      3,
+      3,
+      4
+    ],
+    [
+      "2020-05-25",
+      "2020-05-25",
+      5,
+      0,
+      1
+    ]
+  ],
+  "counts_with_any_positive_days": {
+    "emergency_lower": 370,
+    "emergency_upper": 375,
+    "priority_lower": 527,
+    "priority_upper": 527
+  },
+  "method": "V7の177区間を統一入力の区間ID・境界・県と照合。同県、月曜〜日曜の積集合を日単位で再現。日付としての開始日は含む、2020解除当日は上限のみ、初回非指定日は含めない。別の検証用日次版と二重照合。",
+  "interpretation": "非指定監査の対象期間内543日・47県×543日＝25,521県日、完全にその期間内の3,478県週で両制度が0。他のゼロに地方独自措置なしの意味を与えない。境界差を効果推定には使わない。",
+  "restart": "V7または候補の変更時のみ再検査。次は新しい研究入力、候補の時点／定義の確認。採否・HOLD・分析許可維持。"
+}
