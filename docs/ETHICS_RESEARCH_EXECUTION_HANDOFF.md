@@ -871,3 +871,7 @@ JPSRE v20 e-Stat catalog 000001497969 resource 000011067624、2026-12-08公表�
 
 ## 第191段階：医療中断公表値抽出
 第191段階 2026-12-18 22:37:13 JST Ishikawa 2025 https://pmc.ncbi.nlm.nih.gov/articles/PMC12087208/ Table2 疾患全体3行抽出 data/analysis_ready/H03_CHRONIC_CARE_INTERRUPTION_PUBLISHED_20261218.csv。割合再計算3/3丸め一致。高血圧イベント本文2519対表5061、糖尿病Table1 N合計23368対Table2 23357、脂質異常症28725対28670。410911は疾患別解析Nと区別。60日閾値は中断継続期間ではなくREQ010未充足。政策因果・身体健康転帰・支援との結合なし。S1維持、NOT_AUTHORIZED。
+
+
+## 第192段階：CORoNaWork公表OR
+第192段階 2026-12-18 22:42:01 JST Fujimoto2021 PMID33998105 と Akashi2022 PMID35968419 原著公開本文・抄録確認。共通CORoNaWork 2020-12-22～26 N9510、約11%中断。調整OR9件 data/analysis_ready/H03_CORONAWORK_TREATMENT_INTERRUPTION_OR_20261218.csv、CI順序9/9正常。独立標本として合算不可。属性別中断率・健康悪化転帰・個票未取得、政策別実結合なし。S1維持。
