@@ -3163,3 +3163,98 @@ analysis_ready直下のH番号付き非圧縮CSVをファイル名で暫定分�
 |H10-E10|H01–09損失→持続・回復|限定代理|02/09:解除前後同一転帰・季節・流行・比較群| × |
 
 84/84設計、重複0。実効n・交絡・比較群・原典品質の個別実測未完了。新規取得・分析・許可変更なし。次は核心関係の既存CSV本体で要件充足を検査し、必要時に追加取得する。新規台帳なし。
+
+
+## 第216段階：優先5入力の全行適用条件検査
+記録日時（JST）：2026-12-18T23:26:37.532+09:00
+研究統合管理入口・第215段階を参照。既存CSV全行を解析し、数値列共通観測、キー、列幅、許可を検査。結果：
+```json
+[
+  {
+    "file": "H02_GMIS_FDMA_PREFECTURE_COMMON_NUMERIC_20261217.csv",
+    "sha": "0b53fec40aaf9b0f42f589cd28fe26e0e83b1f89",
+    "rows": 1933,
+    "badWidth": 0,
+    "uniqueKeys": 1933,
+    "numeric": {
+      "fdma_selected_hq_weekly_count": 1933,
+      "gmis_reported_inpatients": 1933,
+      "gmis_reported_ready_beds": 1933,
+      "gmis_reported_ratio_pct": 1933
+    },
+    "complete": 1933,
+    "permission": [
+      "NOT_AUTHORIZED"
+    ],
+    "prefectures": 47,
+    "weeks": 42,
+    "commonPrefWeeks": 1933,
+    "completeHQ": 1933
+  },
+  {
+    "file": "H03_CARE_ACCESS_DISEASE_WORSENING_OR_20261218.csv",
+    "sha": "c1df30de59bc8b31c70ef5502517c95848e652cd",
+    "rows": 28,
+    "badWidth": 0,
+    "uniqueKeys": 28,
+    "numeric": {
+      "or": 28,
+      "ci_lower": 28,
+      "ci_upper": 28,
+      "sample_n": 28
+    },
+    "complete": 28,
+    "permission": [
+      "NOT_AUTHORIZED"
+    ]
+  },
+  {
+    "file": "H06_FIRM_SUPPORT_PSM_DID_PUBLISHED_20261218.csv",
+    "sha": "de09eeedca7afef9a072dc4d95eb6526dd61ccd1",
+    "rows": 40,
+    "badWidth": 0,
+    "uniqueKeys": 40,
+    "numeric": {
+      "effect": 40,
+      "se": 40,
+      "nob": 40
+    },
+    "complete": 40,
+    "permission": [
+      "NOT_AUTHORIZED"
+    ]
+  },
+  {
+    "file": "H07_PARENT_SES_SCORE_CROSSTAB_EXTENSION_20261217.csv",
+    "sha": "4a0901d9f8e90421f04c21877acdea8a0e3bebf7",
+    "rows": 66,
+    "badWidth": 0,
+    "uniqueKeys": 66,
+    "numeric": {
+      "mean_standardized_score": 66,
+      "standard_error": 66
+    },
+    "complete": 66,
+    "permission": [
+      "NOT_AUTHORIZED"
+    ]
+  },
+  {
+    "file": "H08_GOVERNMENT_TRUST_PREVENTIVE_SCORE_PUBLISHED_20261218.csv",
+    "sha": "7fc0a855ca0918bb5b4476c67568e2fc5db8e14e",
+    "rows": 3,
+    "badWidth": 0,
+    "uniqueKeys": 3,
+    "numeric": {
+      "difference_pp": 3,
+      "difference_ci_lower": 3,
+      "difference_ci_upper": 3
+    },
+    "complete": 3,
+    "permission": [
+      "NOT_AUTHORIZED"
+    ]
+  }
+]
+```
+H02は県別G-MISスナップショットと選定消防本部週次件数で母集団不一致、定義未検証、全要請分母・患者別転帰なし。独立県週数は上記commonPrefWeeks。H03は公表ORで患者行なし、H06は公表PSM-DID係数で企業行なし、H07は公表群平均で児童別事前学力なし、H08は公表調整済割合で個票なし。公表推定値の再回帰禁止。5入力とも新規推測統計の許可なし。第216段階の分析完了目標は未達。次はH01/H04/H05の時系列入力の適格性・報告制度・欠測を全行検査し、許可済入力を優先。追加取得なし、台帳新設なし、Notion未更新。
