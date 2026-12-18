@@ -237,3 +237,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 第76段階 JST=2026-12-18T09:58:28.704+09:00：日銀短観資金繰り判断DI全産業6時点24値を data/analysis_ready/H04_BOJ_CASHFLOW_DI_QUARTERLY_20261218.csv 保存、重複8値一致。REQ-017部分取得、REQ-018未取得。全産業と飲食業を区別、月次補間なし、支援・期間延長・結合未完、24/84維持、NOT_AUTHORIZED。出典 https://www.boj.or.jp/statistics/tk/yoshi/tk2003.htm;https://www.boj.or.jp/statistics/tk/yoshi/tk2006.htm;https://www.boj.or.jp/statistics/tk/yoshi/tk2012.htm;https://www.boj.or.jp/statistics/tk/yoshi/tk2103.htm。
 
 第77段階 JST=2026-12-18T09:59:39.524+09:00：既存5変数月次と全産業資金繰りDIを四半期候補 data/analysis_ready/H04_SIX_VARIABLE_QUARTERLY_CANDIDATE_20261218.csv に集計、5四半期中4完全候補。消費は月次前年比の単純平均（四半期前年比ではない）、DIは期末月調査値、2020Q1陽性欠測、補間なし。原典再照合・業種別DI・期間延長・支援指標・変数管理更新未完。24/84維持、NOT_AUTHORIZED。
+
+第78段階 JST=2026-12-18T10:01:10.678+09:00：data/analysis_ready/H04_CONSUMPTION_MONTHLY_EXTENDED_20261218.csv に48月（新規33月）、2021～23年年報の実質前年比・名目額各36値。2021年1～3月旧値-6.1/-6.6/6.2→-6.0/-6.5/6.5、CPI基準改定。旧結合は再計算必要。2020年未再照合、管理変数行・再結合未更新、NOT_AUTHORIZED。
