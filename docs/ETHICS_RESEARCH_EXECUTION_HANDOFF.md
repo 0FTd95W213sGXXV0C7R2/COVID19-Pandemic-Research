@@ -3708,3 +3708,8 @@ P01-6既存統一CSVの2020年区間から解除境界を下限・上限とし�
 ## 第239段階：県週PCR追加取得
 記録日時（JST）：2026-12-19T08:07:42.058+09:00
 原典転載 https://h-crisis.niph.go.jp/wp-content/uploads/2022/03/000911500.pdf、2022-02-28～03-06、回答締切03-10、公表日未確認。47県合計997494原典一致。既存CSV data/analysis_ready/H01_MHLW_PCR_PREF_WEEK_CANDIDATE_20261219.csv 計141行、重複0、9列、commit=1eae11ab0464bebbe6978c0571d7a7ae978dd248、読戻し=true。01-24～01-30候補 https://h-crisis.niph.go.jp/archives/282675/ はアクセス不能、未取得。異種系列込み40/126週、残86週、公式直接系列3/126週。分析停止・許可変更なし、Notion未更新。
+
+
+## 第240段階：県週PCR追加取得
+記録日時（JST）：2026-12-19T08:08:41.868+09:00
+原典転載 https://h-crisis.niph.go.jp/wp-content/uploads/2022/09/000980965.pdf、2022-08-15～08-21、回答締切08-25、公表日未確認。47県合計1173741原典一致。既存CSV data/analysis_ready/H01_MHLW_PCR_PREF_WEEK_CANDIDATE_20261219.csv 計188行、重複0、9列、commit=6e18d650ea3bd9d5773eeebc1fbe978312aeff55、読戻し=true。08-08～08-14原典 https://h-crisis.niph.go.jp/wp-content/uploads/2022/08/000977686.pdf は掲載元 https://h-crisis.niph.go.jp/archives/317583/ で確認、公表08-19、PDFアクセス不能。対象外12月2週は除外。異種系列込み41/126週、残85週、公式直接系列4/126週。掲載一覧の一括取得は未達。分析停止・許可変更なし、Notion未更新。
