@@ -842,3 +842,8 @@ JPSRE v20 e-Stat catalog 000001497969 resource 000011067624、2026-12-08公表�
 
 ## 第184段階：REQ-019 96月候補完成
 2026-12-18 22:23:37 JST JILPT 201803/201903/202003/202103 PDF各31ページを目視転記、48月96公表値・48差分。既存48月と統合、96月重複なし。公表版差：2017-12 144.2/132.8→翌年版144.1/132.7、2018-12 144.1/132.7→翌年版140.9/130.0。今回は各年翌3月版を保持、2017年再集計前、2019年6月調査変更あり。原典照合・結合未実施。data/analysis_ready/H05_WORKING_HOURS_MONTHLY_2017_2024_CANDIDATE_20261218.csv Blob d5224115d122a5e723e32a0c3ae81215b9d1ee2c readback true。S・分析許可維持。
+
+
+## 第185段階：GDP・実労働時間・賃金結合
+第185段階 2026-12-18 22:24:40 JST JILPT月次96候補、GDP32四半期、賃金36月、3変数12四半期結合。data/analysis_ready/H05_MONTHLY_HOURS_WAGE_JOIN_20261218.csv Blob b8eee5ffc9fbe170f8afb66642e8ca6936c964fe；data/analysis_ready/H05_QUARTERLY_GDP_HOURS_WAGE_JOIN_20261218.csv Blob 5ec7549d7fb446bd198547127085e0ea78367dc2。公表版差・原典照合未解決、S2・分析許可維持。
+3月完全時のみ単純平均。月次値は労働者1人当たり月平均、四半期総時間ではない。差分算出照合 96/96。入力Blob d5224115d122a5e723e32a0c3ae81215b9d1ee2c / 621322d310b8e7cf6e2cbad4264afea19a983afa / 27f75e186c415d6c00e1d8118e3a8c3b0e2420df。保存検証 [{"path":"data/analysis_ready/H05_MONTHLY_HOURS_WAGE_JOIN_20261218.csv","commit":"326874b659f875a4f24babb15eaa180ad917206c","blob":"b8eee5ffc9fbe170f8afb66642e8ca6936c964fe","verified":true},{"path":"data/analysis_ready/H05_QUARTERLY_GDP_HOURS_WAGE_JOIN_20261218.csv","commit":"b212b635819c2a637f66f4b6243553644cf534ef","blob":"5ec7549d7fb446bd198547127085e0ea78367dc2","verified":true}]。管理正本読み戻し true。
