@@ -502,3 +502,9 @@ data/analysis_ready/H07_LIFESTYLE_ACHIEVEMENT_PUBLISHED_20261218.csv に2019年�
 記録日時JST：2026-12-18T15:37:23.904+09:00
 - https://www.nature.com/articles/s41598-024-67138-y 原著Results/Methods取得。既存2推定値6数値一致、新規7推定値追加（非有意2含む）。N=1795、2023年3月15–20日回顧横断調査、小6・中3・高3、年齢・性別・部活動・主観的対策評価・都道府県固定効果調整。WHO-5スクリーニングであり診断ではない。
 - data/analysis_ready/H07_CHILD_HEALTH_PUBLISHED_OR_20261218.csv 計26行、Blob=bb5185b41b2388f1ba654aff79dbedfe01120979、読み戻し一致=true。変数管理正本3行への補助証拠追記を実施（取得状態維持）。Ueno原典直接取得は本文なし、3推定値未照合。Kasai前段階記録の独立再検証及び追加候補3論文は未完了。正式24/84、NOT_AUTHORIZED維持。
+
+
+## 第142段階：Ueno原著表照合
+記録日時JST：2026-12-18T15:40:37.804+09:00
+- 原典 https://pmc.ncbi.nlm.nih.gov/articles/PMC8762980/ および https://reference-global.com/article/10.21307/sjcapp-2022-001?tab=figures-and-tables 。Table 3/5調整済みOR既存3件9数値一致、追加5件15数値（非有意1件含む）。性別・学年調整、横断、959人は調査全体。画面時間単位・モデル有効N未確認。行動問題と体重増加の逆方向回帰は独立証拠として二重計上しない。
+- data/analysis_ready/H07_CHILD_HEALTH_PUBLISHED_OR_20261218.csv 31行、Blob=ed9ce4157b2b430f1f661f89d489621fcc253e29、読み戻し一致=true。追加候補3論文の抄録取得：Sawa/Hagihara 4339人パス分析 https://pubmed.ncbi.nlm.nih.gov/37371175/ 、Ishimoto 293人前中比較 https://pubmed.ncbi.nlm.nih.gov/35190801/ 、Saito 外来児童 https://pubmed.ncbi.nlm.nih.gov/33792099/ 。係数未取得、OR以外をOR列に混入しない。正式24/84、NOT_AUTHORIZED維持。変数正本の第141段階件数は履歴であり最新件数への追記は未実施。
