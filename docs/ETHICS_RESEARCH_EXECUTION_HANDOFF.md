@@ -3619,3 +3619,21 @@ P01-6既存統一CSVの2020年区間から解除境界を下限・上限とし�
 }
 ```
 追加取得優先：都道府県人口（感染率分母、既存人口系列優先）、検査数・陽性率、地域別感染日次・人流の2021–22年延長、地域別政策強度、ワクチン・変異株・季節性。2020年4月比較は後発群指定前まで、平行トレンド未検証、因果推定なし。新規台帳なし、分析許可変更なし、Notion未更新。
+
+
+## 第226段階：都道府県人口分母の実数値結合
+記録日時（JST）：2026-12-19T00:07:49.157+09:00
+既存 data/analysis_ready/priority_population_denominator_20261216.csv（Blob 59fc6ec3f3ae639167f8e8b523b701aad54f80c1）の2020年10月1日総人口候補47県を data/analysis_ready/H01_EMERGENCY_STAYHOME_CASES_PREF_DAY_CANDIDATE_20261218.csv（Blob c4ddc71e268a24bd5e1636d22efc7859cf753152）に結合。10万人当たり新規陽性報告数=報告数×100000/人口。固定年人口は観測日より後のため近似分母、事前人口による感度確認が必要。原典再照合未実施、感染実数とは区別。2021–22人口候補も存在するが地域別日次系列の延長未実施。分析停止・許可変更なし・Notion未更新。
+成果：data/analysis_ready/H01_EMERGENCY_STAYHOME_CASES_POPULATION_PREF_DAY_CANDIDATE_20261219.csv
+```json
+{
+  "rows": 7755,
+  "prefectures": 47,
+  "unique": 7755,
+  "populationSum": 126146099,
+  "populationRows": 141,
+  "readback": true,
+  "blob": "34faafd2ac9012d20260a81941ce08f52af708a9",
+  "commit": "7c60a36a594b2f848633dbccefed7dcb01337e74"
+}
+```
