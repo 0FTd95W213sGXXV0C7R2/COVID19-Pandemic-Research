@@ -535,3 +535,23 @@ data/analysis_ready/H07_LIFESTYLE_ACHIEVEMENT_PUBLISHED_20261218.csv に2019年�
 - H07-E07：生活・交流環境→児童健康・発達：OR31行・標準化係数18件（第139–144段階、補助属性含む）
 - H07-E08：生活・交流環境→学力・教育機会：公表生活習慣別得点144行（第131–136段階）
 公表数値関連の記録あり5/8、直接結合未確認3/8（今回の履歴ベースの暫定整理で正式充足率ではない）。原典独立再照合・正式採用・分析許可なし。変数正本3行更新、読み戻し=true。正式24/84既存値維持。次はE01–03の同一対象証拠を優先。
+
+
+## 第146段階：H07-E01～E03 公表回帰係数補完
+記録日時JST：2026-12-18T16:11:18.461+09:00
+Nishihata & Kobayashi (2022), RIETI DP 22-E-107 https://www.rieti.go.jp/jp/publications/dp/22e107.pdf （査読版2024 DOI https://doi.org/10.1016/j.jjie.2023.101304、係数はDP版のみ照合）。2021年3月保護者回顧調査4000世帯、分析2758、2020年1月→5月の日平均時間変化。以下は公表係数・頑健SE・公表BH q・N。q=0.000は丸め表示。Table 3 PDF25頁、Table 5 PDF27頁、Table 9 PDF31頁、Table 10 PDF32頁。Table 10のNはTable 9と同じと仮定せず未確認のため空欄。
+
+|関係|表|説明変数|転帰|係数(h)|SE|q|N|
+|---|---|---|---|---:|---:|---:|---:|
+|E01|Table 5|closure_1_2_months|total_learning|-0.754|0.125|0.000|2758|
+|E01|Table 5|closure_2plus_months|total_learning|-1.709|0.14|0.000|2758|
+|E01|Table 3|closure_2plus_months|outside_school_learning|0.43|0.07|0.000|2758|
+|E02|Table 5|closure_1_2_months|screen_time|0.456|0.104|0.000|2758|
+|E02|Table 5|closure_2plus_months|screen_time|0.999|0.112|0.000|2758|
+|E03|Table 9|live_online_all|total_learning|0.269|0.145|0.198|2758|
+|E03|Table 9|live_online_elementary|total_learning|-0.043|0.267|0.980|1599|
+|E03|Table 9|live_online_junior|total_learning|1.083|0.258|0.000|647|
+|E03|Table 9|live_online_high|total_learning|0.008|0.234|0.980|512|
+|E03|Table 10|live_online_x_middle_achievement_junior|total_learning|2.204|0.835|0.124|未確認|
+|E03|Table 10|live_online_x_high_achievement_junior|total_learning|1.822|0.817|0.230|未確認|
+休校比較基準は休校なし。Table 5都道府県固定効果あり。スクリーン時間は生活環境の一側面で交流の直接測定ではない。Table 10は交互作用係数で単純効果ではなく、q>0.1。Ikeda & Yamaguchi (2021) https://doi.org/10.1007/s42973-021-00079-7 は特定サービス利用ログの補助証拠、総学習時間とは区別。個票未取得、独自結合なし、正式24/84維持、NOT_AUTHORIZED。新規台帳なし。
