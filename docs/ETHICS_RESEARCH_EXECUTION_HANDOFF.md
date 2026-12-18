@@ -3673,3 +3673,8 @@ P01-6既存統一CSVの2020年区間から解除境界を下限・上限とし�
 ## 第230段階：既存県別VRS原本の再発見・取得方針訂正
 記録日時（JST）：2026-12-19T07:58:00.327+09:00
 旧配信先 https://data.vrs.digital.go.jp/vaccination/opendata/latest/prefecture.ndjson の直接取得は実行環境のDNS失敗。配信終了とは断定しない。GitHub tree全件（truncated=false）を確認し、既存 data/raw/vrs/001244169.zip（4,791,183 bytes）と data/analysis_unified/rh10/collection_v1/E00-13_age_daily_vrs_20240409/MANIFEST.json を再発見。原典 https://www.mhlw.go.jp/content/001244169.zip 。既存manifestによれば原本830350行、県別集約496928行、47県、接種回次1–7、medical_worker=false、死亡フラグ両区分、年齢3区分、計423899226回。第229段階の地域粒度不足は既存詳細系列に限り訂正。全国日次DOT275とは別原本。県別圧縮集約 H01_VRS_prefecture_age_daily.csv.gz（1996781 bytes）を次回優先使用し、原本との照合、日付定義・欠測規則・分母の適合確認後、県週接種回数及び人口当たり累積記録回数候補を結合する。医療従事者除外のため全住民接種率と呼ばない。今回manifestとファイル存在確認のみ、圧縮本体再展開・実数値結合未実施。分析停止・許可変更なし、Notion未更新、新規台帳なし。
+
+
+## 第233段階：県別VRS gzip完全展開
+記録日時（JST）：2026-12-19T08:01:05.760+09:00
+第231–232段階の展開障害を解消。入力 data/analysis_unified/rh10/collection_v1/E00-13_age_daily_vrs_20240409/H01_VRS_prefecture_age_daily.csv.gz Blob=847f4ccad459c3aa7572fe1724357d4e3ccbb5fb。展開14913605 bytes、gzip ISIZE一致、CRC32=4020652647一致、496928行（manifest一致）。先頭2021-04-12、末尾2024-03-30。列 date,prefecture,age,dose,deceased,count。原典 https://www.mhlw.go.jp/content/001244169.zip 。manifestでは医療従事者除外、欠測は空欄でゼロではない。今回原本ZIPとの独立再照合・全行数値検査・週次集計・結合は未実施。次は全行キー・数値・総数423899226照合後、県週別観測記録件数を回次別に集計し、欠測と部分観測を区別する。分析停止・許可変更なし、Notion未更新、新規台帳なし。
