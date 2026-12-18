@@ -1,0 +1,99 @@
+{
+  "id": "DOT-AUD-20261219-335",
+  "recorded_jst": "2026-12-19T00:31:50.127+09:00",
+  "input_commit": "10119b04796d5dd984468381d422a88fce1c16d9",
+  "scope": "H01 第227–228段階、都道府県×月曜開始週の候補。全数、N=k=5922（100%）、全対象行一致5922、不一致0、判定不能0。",
+  "data": [
+    {
+      "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_POPULATION_PREF_WEEK_CANDIDATE_20261219.csv",
+      "sha256": "ecf0dd456b7f622ffaf94d864a76242cb6f27ccbca4e1d8b373bbc6e3c42ed50",
+      "replay_filename": "f0.csv"
+    },
+    {
+      "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_PREF_WEEK_LAG_SEASON_CANDIDATE_20261219.csv",
+      "sha256": "b9d5bc78d62ac413e1212b1f1f76a625ada083c77973dca898544c229754c803",
+      "replay_filename": "f1.csv"
+    },
+    {
+      "path": "data/analysis_ready/H01_WEEKLY_ADJUSTMENT_CANDIDATE_20261218.csv",
+      "sha256": "4a4bb5fe5290f9e1f5713caad0ece5f942195f3bcba48083cbc712dfc40a202c",
+      "replay_filename": "f2.csv"
+    },
+    {
+      "path": "data/analysis_ready/H01_GOOGLE_MOBILITY_FDMA_PREFECTURE_WEEK_CANDIDATE_20261218.csv",
+      "sha256": "cc436b2ca222e7ead6927c48327f3cbf48a0bf02af777e1ac67ce2dd146dbbfe",
+      "replay_filename": "f3.csv"
+    },
+    {
+      "path": "data/raw/mhlw/covid19/newly_confirmed_cases_daily.csv",
+      "sha256": "6493df56c3b46ee15bae36e69de1c176562e8535efd95b0aa15452d61e6ad9d7",
+      "replay_filename": "newly_confirmed_cases_daily.csv"
+    },
+    {
+      "path": "data/analysis_ready/priority_population_denominator_20261216.csv",
+      "sha256": "95eeb5222a288aa0dede1b61dd21034ef1055d260ea5c067186f8fc064b6e589",
+      "replay_filename": "priority_population_denominator_20261216.csv"
+    }
+  ],
+  "sources": {
+    "mhlw": "https://www.mhlw.go.jp/stf/covid-19/open-data.html",
+    "prior_transition": "data/audits/DOT-AUD-20261216-247_RH10_WEEKLY_CASE_TRANSITION.json",
+    "prior_population": "data/audits/DOT-AUD-20261216-228_PREFECTURE_POPULATION_DENOMINATOR_ORIGINALS.json"
+  },
+  "result": {
+    "n": 5922,
+    "weeks": 126,
+    "range": [
+      "2020-05-11",
+      "2022-10-03"
+    ],
+    "matches": {
+      "stage227_columns_preserved": 5922,
+      "population_proxy": 5922,
+      "archived_mhlw_cases": 5922,
+      "rate_per_100k": 5922,
+      "reporting_epoch": 5922,
+      "mobility_pass_through": 5922,
+      "calendar_pass_through": 5922,
+      "not_authorized": 5922,
+      "lag1": 5922,
+      "lag2": 5922,
+      "lag3": 5922,
+      "lag4": 5922,
+      "lag4_mean": 5922
+    },
+    "miscounts": {},
+    "examples": {},
+    "epochs": {
+      "pre_20220926": 5828,
+      "transition_week_20220926": 47,
+      "post_20220926": 47
+    },
+    "case_sums": {
+      "pre_20220926": 21010185,
+      "transition_week_20220926": 278326,
+      "post_20220926": 208499
+    },
+    "valid": {
+      "1": 5781,
+      "2": 5734,
+      "3": 5687,
+      "4": 5640,
+      "mean": 5640
+    },
+    "lag_year_change": {
+      "1": 94,
+      "2": 188,
+      "3": 282,
+      "4": 376
+    }
+  },
+  "pre_exact_policy_and_six_mobility": 5709,
+  "method": "保存厚労省原本から同県の月曜〜日曜の日別報告を独立合算。週開始年10月人口と率を再計算。同一県・正確な暦週差・同一制度以内の1～4週ラグ、4週完全時だけ平均、その他空欄。人流・暦季節項は保存入力との転記比較のみ。公表原本の新規座標は0、派生版5922固有キー。",
+  "limitations": [
+    "2022-09-26切替週47件は集計のみに保持。最初の純粋な切替後10/3週47件は同制度の先行週がなく、ラグ全空欄。",
+    "週観測人口でなく固定年10/1の総人口を用いた陽性報告率。年境を越えるラグは先行週年の人口のまま。症例発生日や感染率として扱わない。",
+    "人流の公式原本、政策区間そのもの、地域接種・検査・変異株は当監査外。HOLD・分析許可・採否を変更しない。"
+  ],
+  "restart": "次の地域入力または比較期間延長を優先し、同じラグ候補は版変更時のみ再監査。原典照合が残る人流尺度を優先。"
+}
