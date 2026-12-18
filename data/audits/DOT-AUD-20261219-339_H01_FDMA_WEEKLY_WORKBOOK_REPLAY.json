@@ -1,0 +1,65 @@
+{
+  "id": "DOT-AUD-20261219-339",
+  "recorded_jst": "2026-12-19T02:32:46.716+09:00",
+  "input_commit": "f6d6c80a59a156bd673ac97686a7c7cd76612644",
+  "official_source": {
+    "publisher": "消防庁",
+    "index": "https://www.fdma.go.jp/disaster/coronavirus/post-1.html",
+    "saved_path": "data/raw/fdma/emergency_transport/coronavirus_data.xlsx",
+    "sha256": "bc586c494b32dd83c8d79c1ffd736e828ca208c93a7932667c5a606e1a6a4101",
+    "bytes": 286999,
+    "local": "original.xlsx",
+    "sheet": "搬送困難事案（今回）",
+    "coordinates": "J6:EE57 (126週の本部行)、58行は52本部合計。4行の開始・終了月日検証。県名の結合セルB列だけ見出しを継承、数値セルを補完しない。"
+  },
+  "inputs": [
+    {
+      "path": "data/analysis_ready/H01_GOOGLE_MOBILITY_FDMA_PREFECTURE_WEEK_CANDIDATE_20261218.csv",
+      "local": "f0.csv",
+      "sha256": "cc436b2ca222e7ead6927c48327f3cbf48a0bf02af777e1ac67ce2dd146dbbfe"
+    },
+    {
+      "path": "data/analysis_confirmed/d_group_fdma_policy_weekly_20261216.csv",
+      "local": "f1.csv",
+      "sha256": "43ae0adbfa897db7dfc38952d0e14d3fdb5d3f032af1b9811d316fbf2d8cd064"
+    },
+    {
+      "path": "data/analysis_ready/H01_GOOGLE_MOBILITY_POLICY_EPI_TRANSPORT_WEEK_CANDIDATE_20261218.csv",
+      "local": "f2.csv",
+      "sha256": "3cb9a3e4972bd8b1afa5fddf0d29638bcf19e139e6b2f31cae9a53d75a2687df"
+    }
+  ],
+  "coverage": {
+    "N": 5922,
+    "k": 5922,
+    "rate": 1,
+    "matched": 5922,
+    "mismatched": 0,
+    "indeterminate": 0,
+    "national_weeks_matched": 126,
+    "distinct_prefecture_weeks": 5922,
+    "source_cells_seen_in_candidate": 6552,
+    "source_cells_outside_prior_DOT217_104weeks": 1456
+  },
+  "result": {
+    "pref_checked": 5922,
+    "pref_new_weeks_after_20220321": 1316,
+    "bands": {
+      "SAME_PREF_PARTIAL_FDMA": 5921,
+      "FDMA_AGENCY_BLANK": 1
+    },
+    "pref_mismatch_count": 0,
+    "pref_mis": [],
+    "nat_checked": 126,
+    "nat_mis": [],
+    "workbook_sum_vs_print_diff": [],
+    "source_compare_104": 5408,
+    "partial_national_weeks": [
+      "2022-03-07"
+    ]
+  },
+  "method": "同県の対象本部数、数値のある本部数、数値合計を公式保存原本から独立集計。週ごとに全国候補の本部数・数値本部数・数値合計・印刷合計も照合。比較期間2020-05-11〜2022-10-09。",
+  "boundary": "2022-03-07週は秋田市原本DA10空欄。数値51本部の和4,209が印刷合計と一致しても、52本部全体完備ではない。3/14週DB10=1、52本部完備。",
+  "limitation": "消防本部（県内1〜3）の集計で県全域・全国すべての救急要請を含まない。分母なし、率や患者単位の入院困難ではない。データ・採否・HOLD・分析許可は変更なし。",
+  "restart": "県週・全国候補の保存版変更時のみ再検査。次は未監査の新規入力または同じ本部・週の分母の公式根拠が現れた時点。"
+}
