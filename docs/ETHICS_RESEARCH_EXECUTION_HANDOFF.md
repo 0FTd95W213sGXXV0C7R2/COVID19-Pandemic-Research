@@ -855,3 +855,7 @@ JPSRE v20 e-Stat catalog 000001497969 resource 000011067624、2026-12-08公表�
 
 ## 第187段階：実質賃金定義・年報取得試行
 第187段階 2026-12-18 22:29:06 JST JILPT https://www.jil.go.jp/kokunai/statistics/shuyo/0301.html は前年比系列で指数実額と区別。定義候補2020年平均100、5人以上、現金給与総額、持家帰属家賃除くCPI https://www.jil.go.jp/kokunai/blt/backnumber/2026/04/kokunai_01.html 。2024年報表6 43520 bytes SHA256 14e15712db330cfea03b08183c71fcb6018e9cae623b407217e0788bd9e8e6c6 recoveryId c132124e37a1ba72906b63375946aeda282abf84d149c4f72c75d6f768fd8ac1 ARCHIVE_EGRESS_DENIED、書込応答あり読み戻し未確認。新規指数0、既存36月の定義照合未完、S2維持。
+
+
+## 第188段階：実質賃金原典定義とベンチマーク更新
+第188段階 2026-12-18 22:30:35 JST 厚労省2024年度確報 https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r06/24fr/dl/pdf24fr.pdf 1頁、2頁注5、10頁確認。2020基準、5人以上、現金給与総額、帰属家賃除くCPI、2024年度指数98.7・前年度比-0.5%。2024年1月ベンチマーク更新により公表増減率と指数計算値は不一致の場合あり。年度値を暦年・月次に転用禁止。月次新規0、S2維持。2023年報表6 https://www.e-stat.go.jp/stat-search/files?stat_infid=000040282434 特定。
