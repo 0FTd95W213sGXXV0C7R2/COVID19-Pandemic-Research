@@ -1,0 +1,84 @@
+name: Recover ADB testing PDFs
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/recover-adb-testing-extension.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: pip install requests==2.32.5 pymupdf==1.26.5
+      - run: |
+          python - <<'PY'
+          import requests, pathlib, hashlib, json, datetime, fitz
+          root=pathlib.Path('adb-pdfs')
+          root.mkdir(exist_ok=True)
+          manifest=[]
+          for ident,page in [('000928851',50),('000940726',48),('000892283',47)]:
+            url=f'https://www.mhlw.go.jp/content/10900000/{ident}.pdf'
+            rec={'url':url,'page':page,'quality':'HOLD'}
+            try:
+              with requests.get(url,timeout=(10,40),stream=True) as response:
+                response.raise_for_status()
+                b=bytearray()
+                for chunk in response.iter_content(65536):
+                  b.extend(chunk)
+                  if len(b)>64*1024*1024: raise ValueError('size limit')
+              if not b.startswith(b'%PDF-'): raise ValueError('not PDF')
+              with fitz.open(stream=bytes(b),filetype='pdf') as doc:
+                p=doc[page-1]
+                f=root/f'{ident}.pdf'
+                f.write_bytes(b)
+                sha=hashlib.sha256(b).hexdigest()
+                assert hashlib.sha256(f.read_bytes()).hexdigest()==sha
+                words=p.get_text('words')
+                (root/f'{ident}_words.json').write_text(json.dumps(words,ensure_ascii=False),encoding='utf-8')
+                p.get_pixmap(matrix=fitz.Matrix(2,2)).save(str(root/f'{ident}_page.png'))
+                rec.update(status='ACQUIRED',sha256=sha,bytes=len(b),pages=len(doc),words=len(words))
+            except Exception as e:
+              rec.update(status='FAILED',error=str(e))
+            manifest.append(rec)
+          (root/'manifest.json').write_text(json.dumps({'recorded_at_jst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'sources':manifest},indent=2),encoding='utf-8')
+          print(json.dumps(manifest,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adb-testing-extension-originals
+          path: adb-pdfs/
+          retention-days: 30
+      - run: |
+          python - <<'PY'
+          import csv, datetime as dt, pathlib, re, subprocess
+          root=pathlib.Path('adb-pdfs')
+          rows={}
+          for ident,page,start,n in [('000928851',50,'2021-06-21',16),('000940726',48,'2021-08-16',18),('000892283',47,'2021-06-21',16)]:
+              txt=subprocess.check_output(['pdftotext','-f',str(page),'-l',str(page),'-layout',str(root/f'{ident}.pdf'),'-'],text=True)
+              table=[]
+              for line in txt.splitlines():
+                  m=re.match(r'^\s*(日本|北海道|\S+?[都府県])\s+(\d.*)$',line)
+                  if not m: continue
+                  pairs=re.findall(r'(\d[\d,]*)\s+(\d+(?:\.\d+)?)%',m[2])
+                  if len(pairs)==n: table.append((m[1],pairs))
+              assert len(table)==48,(ident,len(table))
+              for j in range(n):
+                  assert sum(int(p[j][0].replace(',','')) for _,p in table[1:])==int(table[0][1][j][0].replace(',',''))
+                  week=str(dt.date.fromisoformat(start)+dt.timedelta(weeks=j))
+                  for i,(name,p) in enumerate(table[1:],1):
+                      k=(week,f'{i:02d}',ident)
+                      rows[k]=(name,p[j][0].replace(',',''),p[j][1])
+          out=root/'extension.csv'
+          with out.open('w',encoding='utf-8',newline='') as f:
+              w=csv.writer(f); w.writerow(['week_start','prefecture_code','source_pdf_id','prefecture_name','test_events','published_case_test_ratio_pct'])
+              for k,v in sorted(rows.items()): w.writerow([*k,*v])
+          assert len(rows)==2350
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adb-testing-extension-extracted
+          path: adb-pdfs/extension.csv
