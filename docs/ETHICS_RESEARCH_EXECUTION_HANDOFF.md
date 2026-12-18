@@ -466,3 +466,11 @@ data/analysis_ready/H07_LIFESTYLE_ACHIEVEMENT_PUBLISHED_20261218.csv に2019年�
 
 ### 第135段階 (2026-12-18T15:14:09.667+09:00)
 2022年度国立教育政策研究所原典 https://www.nier.go.jp/22chousakekkahoukoku/report/data/22qn_04.pdf#page=2 小学校質問紙回答人数を確認。選択肢1/2/3/4/その他/無回答：朝食831161/93260/40551/14226/359/241、就寝398750/399230/147467/33661/435/255。両方合計979798。目次 https://www.nier.go.jp/22chousakekkahoukoku/report/data/22qn_01.pdf#page=5 では両質問のクロス分析掲載ページ欄空白。正答率は未取得であり、非公表と断定しない。2022年度は欠測維持、既存正答率144行に混入させない。正式昇格なし、NOT_AUTHORIZED。前段階の割合とは別の原典人数として記録。
+
+
+## 第137段階：H07-E05/E07追加原典候補確認
+記録日時JST：2026-12-18T15:26:57.772+09:00
+- H07-E05：こども家庭庁「令和3年 子供の生活状況調査」 https://www.cfa.go.jp/resources/research/childrens-living-conditions-r3 、政府統計 https://www.e-stat.go.jp/surveyplan/p00100117002 、説明資料 https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/43b0d0fd-f60b-4663-9304-e015fc165f5a/589d0de3/20260309_councils_shingikai_hinkon_hitorioya_43b0d0fd_01.pdf#page=10 。中学2年生と保護者対象、低収入群で毎日の朝食・長期休暇中の昼食割合が低いとの公表記述確認。群別数値・分母未取得。
+- H07-E07：内閣府経済社会総合研究所「社会生活基本調査から見た子供の欠食・孤食と主観的健康」 https://www.esri.cao.go.jp/jp/esri/esr/esr_report/esr_043/esr_043_i.pdf 。関連原著候補、係数・対象年・標本未確認。
+- 補助指標：農林水産省食育白書 https://www.maff.go.jp/j/syokuiku/wpaper/attach/pdf/r3_wpaper-16.pdf#page=2 。2021年度小6/中3の不規則起床9.5/7.2%、不規則就寝18.8/20.1%、朝食欠食5.1/7.1%。所得・健康との同一標本結合ではないため正式関係に算入しない。
+- 新規数値結合0、正式状態変更なし、NOT_AUTHORIZED。次は群別クロス表と原著結果表の取得。第136段階のC01-1記録コミット7f417535a618bc019bb0a14cb86bfd7d994990e6を参照。
