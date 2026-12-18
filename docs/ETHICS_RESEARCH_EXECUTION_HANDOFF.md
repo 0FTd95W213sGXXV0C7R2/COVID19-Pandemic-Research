@@ -2919,7 +2919,23 @@ JPSRE v20 e-Stat catalog 000001497969 resource 000011067624、2026-12-08公表�
 記録日時：2026-12-18 22:59:12 JST
 第202段階の未充足33関係を再分類。13 CSV本体のヘッダ・先頭2行・物理行数を再取得確認。原典全数照合・分析許可変更なし。分類は候補であり、異なる母集団の結合を許可しない。
 H10第173段階の52転帰IDのうち40に専用URLあり。8関係の再利用登録を確認、回復指標REQ048未算出。専用URL基準51/84は不変、再利用込み59/84。追加CSVの参照は本正本に保持し、代理を直接変数の専用URL欄に誤登録しない。
-参照CSV（data/analysis_ready/）：H05_QUARTERLY_GDP_HOURS_WAGE_JOIN_20261218.csv (32), H05_GDP_LEVEL_EMPLOYMENT_WAGE_INCOME_POVERTY_YEAR_JOIN_20261218.csv (7), H03_CARE_ACCESS_DISEASE_WORSENING_OR_20261218.csv (28), H03_CORONAWORK_SOCIAL_SUPPORT_INTERRUPTION_OR_20261218.csv (5), H06_SUPPORT_ACCESS_SURVEY_PUBLISHED_20261218.csv (96), H06_SINGLE_MOTHER_FINANCIAL_OUTCOMES_PUBLISHED_20261218.csv (108), H06_FIRM_SUPPORT_PSM_DID_PUBLISHED_20261218.csv (40), H07_HOME_LEARNING_PROVIDER_SURVEY_20261218.csv (13), H07_OUT_OF_SCHOOL_STUDY_TIME_2021_2025_20261218.csv (60), H07_COMPARABLE_ACHIEVEMENT_STUDYTIME_PUBLISHED_20261218.csv (73), H07_POVERTY_HOUSEHOLD_STUDYTIME_CROSSTABS_20261217.csv (84), H08_DISCLOSURE_RELUCTANCE_PUBLISHED_20261218.csv (6), H05_H06_HOUSEHOLD_CASH_BENEFIT_PUBLISHED_20261218.csv (13)。合計645物理データ行。H05支援は受給率分母不足、H06制度設計・損失別アクセス未充足、H07学校外学習・提供者割合は代理、H08仮想申告忌避は実経験でない。H05 GDP結合は全国集計、H03/H06公表推計は個票でない。
+参照CSV（data/analysis_ready/）：H05_QUARTERLY_GDP_HOURS_WAGE_JOIN_20261218.csv (32), H05_GDP_LEVEL_EMPLOYMENT_WAGE_INCOME_POVERTY_YEAR_JOIN_20261218.csv (7), H03_CARE_ACCESS_DISEASE_WORSENING_OR_20261218.csv (28), H03_CORONAWORK_SOCIAL_SUPPORT_INTERRUPTION_OR_20261218.csv (5), H06_SUPPORT_ACCESS_SURVEY_PUBLISHED_20261218.csv (96), H06_SINGLE_MOTHER_FINANCIAL_OUTCOMES_PUBLISHED_20261218.csv (108), H06_FIRM_SUPPORT_PSM_DID_PUBLISHED_20261218.csv (40), H07_HOME_LEARNING_PROVIDER_SURVEY_20261218.csv (13), H07_OUT_OF_SCHOOL_STUDY_TIME_2021_2025_20261218.csv (60), H07_COMPARABLE_ACHIEVEMENT_STUDYTIME_PUBLISHED_20261218.csv (73), H07_POVERTY_HOUSEHOLD_STUDYTIME_CROSSTABS_20261217.csv (84), H08_DISCLOSURE_RELUCTANCE_PUBLISHED_20261218.csv (6), H05_H06_HOUSEHOLD_CASH_BENEFIT_PUBLISHED_20261218.csv (13)。合計565物理データ行。H05支援は受給率分母不足、H06制度設計・損失別アクセス未充足、H07学校外学習・提供者割合は代理、H08仮想申告忌避は実経験でない。H05 GDP結合は全国集計、H03/H06公表推計は個票でない。
 分類集計：{"未充足":9,"公表関連":3,"限定代理":8,"結合候補":2,"公表集計":3,"再利用登録":8}
 関係別：[{"edge":"H02：医療需要：医療逼迫","status":"未充足"},{"edge":"H02：受診控え：診療機会喪失","status":"未充足"},{"edge":"H02：感染規模：医療需要","status":"未充足"},{"edge":"H03：医療中断：身体健康","status":"公表関連"},{"edge":"H03：社会・医療支援：医療中断","status":"公表関連"},{"edge":"H03：行動制限：医療中断","status":"未充足"},{"edge":"H05：生活支援：世帯所得","status":"限定代理"},{"edge":"H05：生活支援：生活困窮","status":"限定代理"},{"edge":"H05：経済活動：労働時間","status":"結合候補"},{"edge":"H05：経済活動：雇用","status":"結合候補"},{"edge":"H06：制度設計：支援アクセス","status":"未充足"},{"edge":"H06：実受給：資金・所得維持","status":"限定代理"},{"edge":"H06：支援アクセス：実受給","status":"公表集計"},{"edge":"H06：経済的損失：支援アクセス","status":"未充足"},{"edge":"H06：経済的損失：生活・企業転帰","status":"限定代理"},{"edge":"H06：資金・所得維持：生活・企業転帰","status":"公表関連"},{"edge":"H07：代替学習支援：学習機会","status":"限定代理"},{"edge":"H07：学習機会：学力・教育機会","status":"公表集計"},{"edge":"H07：実休校：学習機会","status":"限定代理"},{"edge":"H07：家庭資源：学習機会","status":"公表集計"},{"edge":"H08：差別・排除：申告忌避","status":"限定代理"},{"edge":"H08：申告忌避：健康・権利","status":"限定代理"},{"edge":"H08：社会的信頼：予防協力","status":"未充足"},{"edge":"H08：社会的信頼：社会的孤立","status":"未充足"},{"edge":"H10：H01–09損失：持続・回復","status":"未充足"},{"edge":"H10：事前流行：H01–09便益","status":"再利用登録"},{"edge":"H10：事前流行：H01–09損失","status":"再利用登録"},{"edge":"H10：支援・例外：H01–09便益","status":"再利用登録"},{"edge":"H10：支援・例外：H01–09損失","status":"再利用登録"},{"edge":"H10：政策選択：H01–09便益","status":"再利用登録"},{"edge":"H10：政策選択：H01–09損失","status":"再利用登録"},{"edge":"H10：集団属性：H01–09便益","status":"再利用登録"},{"edge":"H10：集団属性：H01–09損失","status":"再利用登録"}]
 次段階：未充足の終了判定と既存直接データの結合条件確認。S段階・分析許可不変。新規台帳なし。
+
+
+## 第204段階：残存9関係の終了条件判定
+記録日時：2026-12-18 23:01:06 JST
+第203段階13 CSVの記載行数を再集計：32+7+28+5+96+108+40+13+60+73+84+6+13=565。645は誤記。関係数不変。
+必要変数管理正本を再取得し、既存記録に基づく暫定判定を実施。新規原典探索・数値取得・分析許可変更なし。
+- H02 感染規模→医療需要｜追加取得｜REQ005/006｜要請数の地域時点別原典。実入院・出動は代理のみ
+- H02 医療需要→医療逼迫｜追加取得｜REQ005/006,A01-1｜同地域同週の要請分母と逼迫指標。前関係と共通取得
+- H02 受診控え→診療機会喪失｜限定証拠候補｜REQ007/008,A02-14｜胃がん検診コホートと既存受診不能割合の別母集団結合禁止。同一調査内関連のみ
+- H03 行動制限→医療中断｜追加取得｜REQ009/010,P01-6/7｜流行規模と政策曝露を区別。地域時点別中断または同一調査内政策曝露が必要
+- H06 制度設計→支援アクセス｜限定証拠候補｜REQ026-031｜制度要領と制度別認知・申請の対象・時期一致を確認。制度間比較は交絡あり
+- H06 経済的損失→支援アクセス｜限定証拠候補｜REQ024/025/030/031｜既存JILPT生活破綻リスク別申請集計は代理候補。適格者分母と同一主体損失なし
+- H08 社会的信頼→予防協力｜公表関連候補｜REQ042/044｜既存JACSIS記録83.8/79.5%、差4.3pp CI2.4–6.2、原典再照合と抽出必要
+- H08 社会的信頼→社会的孤立｜追加取得｜REQ041-043/011/012｜同一標本の信頼と孤立尺度が必要。別調査の平均結合禁止
+- H10 損失→持続・回復｜派生候補｜REQ048,P01-6/7｜解除前4週・後4/8/12週、同地域同転帰、再宣言・欠測・制度変更確認。因果推定でない
+集計：追加取得4、限定証拠候補3、公表関連候補1、派生候補1。いずれも未充足9のまま。取得不能の断定ではなく、追加探索終了時に直接定義・共通母集団・共通時点・数値出典のいずれか不足なら限界として記録し、仮説否定とはしない。優先順は既存JACSIS原典再照合、REQ048派生入力確認、H02共通要請数探索、残り。第205段階はJACSIS及び回復指標入力の確認。新規台帳なし。
