@@ -847,3 +847,7 @@ JPSRE v20 e-Stat catalog 000001497969 resource 000011067624、2026-12-08公表�
 ## 第185段階：GDP・実労働時間・賃金結合
 第185段階 2026-12-18 22:24:40 JST JILPT月次96候補、GDP32四半期、賃金36月、3変数12四半期結合。data/analysis_ready/H05_MONTHLY_HOURS_WAGE_JOIN_20261218.csv Blob b8eee5ffc9fbe170f8afb66642e8ca6936c964fe；data/analysis_ready/H05_QUARTERLY_GDP_HOURS_WAGE_JOIN_20261218.csv Blob 5ec7549d7fb446bd198547127085e0ea78367dc2。公表版差・原典照合未解決、S2・分析許可維持。
 3月完全時のみ単純平均。月次値は労働者1人当たり月平均、四半期総時間ではない。差分算出照合 96/96。入力Blob d5224115d122a5e723e32a0c3ae81215b9d1ee2c / 621322d310b8e7cf6e2cbad4264afea19a983afa / 27f75e186c415d6c00e1d8118e3a8c3b0e2420df。保存検証 [{"path":"data/analysis_ready/H05_MONTHLY_HOURS_WAGE_JOIN_20261218.csv","commit":"326874b659f875a4f24babb15eaa180ad917206c","blob":"b8eee5ffc9fbe170f8afb66642e8ca6936c964fe","verified":true},{"path":"data/analysis_ready/H05_QUARTERLY_GDP_HOURS_WAGE_JOIN_20261218.csv","commit":"b212b635819c2a637f66f4b6243553644cf534ef","blob":"5ec7549d7fb446bd198547127085e0ea78367dc2","verified":true}]。管理正本読み戻し true。
+
+
+## 第186段階：実質賃金取得元再検証
+第186段階 2026-12-18 22:27:53 JST e-Stat検索41表、主要4表終了2008～2015年。現行CSV https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032189777&fileKind=1 HTTP200 RESPONSE_TOO_LARGE 16653823 bytes。2024年報表6 https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040445559&fileKind=4 特定、未取得。既存36月維持、新規0、基準年・定義未確認、S判定・分析許可不変。
