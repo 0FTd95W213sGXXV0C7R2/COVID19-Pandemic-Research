@@ -3688,3 +3688,8 @@ P01-6既存統一CSVの2020年区間から解除境界を下限・上限とし�
 ## 第235段階：VRS県週パネル回次別結合
 記録日時（JST）：2026-12-19T08:03:16.453+09:00
 入力Blob VRS=df147f56cf077ed078472b565653293044035ae3、県週パネル=34cbd188d77917c248a8a9be602e216df3a3fd1d。県週キー5922×7回次=41454行の縦持ち補助CSV data/analysis_ready/H01_VRS_POLICY_PANEL_PREF_WEEK_DOSE_CANDIDATE_20261219.csv、Blob bf002afc6826c8ed214ff08f1576d29a051fe46f、commit 6cce851ae82a00dd4eb9b5795232ffd2a1b214d9、全内容読み戻し一致。県週観測3666、原本開始前2256、開始後全回次欠測0。回次別観測3666/3525/2115/939/41/0/0、7日観測3360/3235/1967/862/0/0/0、件数97724739/97171347/82727196/37016141/102/0/0。週次欠測は空欄、累積は観測件数のみを加算し既観測累積を維持（真の累積ではない）、初回観測以前は空欄。前週末累積及び当該週人口10万人当たり件数を算出。医療従事者除外、人口は年次代理分母、接種率と呼ばない。元パネル全列の複製はせず県週キーで結合可能な補助表。原典ZIP独立照合未実施、分析停止・許可変更なし、Notion未更新。次は県別検査人数の期間・定義・原典取得を優先。
+
+
+## 第236段階：県別検査累積差分候補
+記録日時（JST）：2026-12-19T08:04:39.234+09:00
+既存E00-4原本2系列は全国、統一CSVは北区12週のみ。追加取得 https://github.com/kaz-ogiwara/covid19/blob/master/data/prefectures.csv Blob=48b34017dd8b8954886253eda1cadef6dfbf48b7、15412行、47県、peopleTested数値15289行、末尾2021-01-30。県週パネル重複期間2020-05-11～2021-01-24の37週×47県について前日曜・当週日曜の累積候補差分を保存。{"UNVERIFIED_CUMULATIVE_DIFFERENCE":1733,"NEGATIVE_REVISION":6}。負差分保持、検査実施週の真値・陽性率とは認定しない。成果 data/analysis_ready/H01_TOYOKEIZAI_TESTED_PREF_WEEK_CANDIDATE_20261219.csv Blob=7e6c656f06b47c4a08a856c0e07fa60a7a3e5c30 commit=be10ffeddf9d0a7e1a4ac252ba4dab3daec131ad 読戻し=true。厚労省 https://www.mhlw.go.jp/content/10906000/001090081.pdf は捕捉範囲不一致、秋田247.9%。週別直接集計の例 https://www.mhlw.go.jp/content/10906000/001033866.pdf は対象期間外。次は公式週別PDFの対象期間探索と差分照合、2021-02以降補完。分析停止・許可変更なし、Notion未更新。
