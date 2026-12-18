@@ -3668,3 +3668,8 @@ P01-6既存統一CSVの2020年区間から解除境界を下限・上限とし�
 ## 第229段階：地域別交絡要因の原典候補確定
 記録日時（JST）：2026-12-19T07:57:08.601+09:00
 第228段階及びDOT336–340を確認。既存変数台帳E00-12/13は対象期間・地域粒度不足。追加調査：厚労省 https://www.mhlw.go.jp/stf/covid-19/open-data.html のPCR検査人数は報告定義変更・遡及計上（2022-06-13）・2022-09-27システム上のゼロに注意。県別累積表 https://www.mhlw.go.jp/content/10906000/001052019.pdf は秋田239.3%等、分子分母の捕捉範囲が異なるため真の陽性率として採用不可。VRS仕様 https://www.mhlw.go.jp/content/001238245.pdf と https://www.digital.go.jp/news/snKVI9rx を確認。県別接種日詳細NDJSONを優先（候補URL https://data.vrs.digital.go.jp/vaccination/opendata/latest/prefecture.ndjson、現時点の配信可否未確認）。集計日別累積CSVは接種日と区別。接種回次・年齢・地域・分母を確認後に週末累積接種率候補を算出。変異株県週原典未確定。今回実数値追加0、原典候補・除外条件のみ記録。分析停止・許可変更なし、Notion未更新、新規台帳なし。
+
+
+## 第230段階：既存県別VRS原本の再発見・取得方針訂正
+記録日時（JST）：2026-12-19T07:58:00.327+09:00
+旧配信先 https://data.vrs.digital.go.jp/vaccination/opendata/latest/prefecture.ndjson の直接取得は実行環境のDNS失敗。配信終了とは断定しない。GitHub tree全件（truncated=false）を確認し、既存 data/raw/vrs/001244169.zip（4,791,183 bytes）と data/analysis_unified/rh10/collection_v1/E00-13_age_daily_vrs_20240409/MANIFEST.json を再発見。原典 https://www.mhlw.go.jp/content/001244169.zip 。既存manifestによれば原本830350行、県別集約496928行、47県、接種回次1–7、medical_worker=false、死亡フラグ両区分、年齢3区分、計423899226回。第229段階の地域粒度不足は既存詳細系列に限り訂正。全国日次DOT275とは別原本。県別圧縮集約 H01_VRS_prefecture_age_daily.csv.gz（1996781 bytes）を次回優先使用し、原本との照合、日付定義・欠測規則・分母の適合確認後、県週接種回数及び人口当たり累積記録回数候補を結合する。医療従事者除外のため全住民接種率と呼ばない。今回manifestとファイル存在確認のみ、圧縮本体再展開・実数値結合未実施。分析停止・許可変更なし、Notion未更新、新規台帳なし。
