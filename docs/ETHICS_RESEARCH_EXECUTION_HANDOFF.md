@@ -251,3 +251,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 第83段階 JST=2026-12-18T10:43:00.471+09:00：data/analysis_ready/H04_EXTENDED_SIX_VARIABLE_QUARTERLY_CANDIDATE_20261218.csv 全16四半期、6変数完全候補11、報告変更前9。全産業規模別DI、消費月次前年比平均、欠測補間なし。第82段階含む原典独立再照合保留、業種別DI・支援指標・基準期間・変数管理更新未完、NOT_AUTHORIZED、24/84維持。
 
 第84段階 JST=2026-12-18T10:44:42.998+09:00：data/analysis_ready/H04_SUPPORT_SIX_VARIABLE_MONTHLY_PROXY_20261218.csv 第43段階管理正本の支給決定額代理31月再利用、売上照合31/31、6変数代理28月、制度変更前24月。週終月帰属、実支給・暦月総額ではない。原典再照合・協力金融資未取得、NOT_AUTHORIZED。
+
+第85段階 JST=2026-12-18T10:46:16.984+09:00：金融庁 https://www.fsa.go.jp/policy/chuukai/shiryou/questionnaire/220630/01.pdf#page=6 図表明記25月安定割合を data/analysis_ready/H04_FSA_CASHFLOW_STABILITY_MONTHLY_20261218.csv に保存、data/analysis_ready/H04_SEVEN_VARIABLE_MONTHLY_PROXY_20261218.csv 7変数代理19月（変更前19）。補数は資金不足割合ではない、回顧2波の比較可能性保留。REQ-018直接欠測維持、NOT_AUTHORIZED。
