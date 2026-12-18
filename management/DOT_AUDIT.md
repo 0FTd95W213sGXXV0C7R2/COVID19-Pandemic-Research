@@ -2197,3 +2197,7 @@
 ### 2026-12-18T22:00:26.217+09:00／DOT-AUD-20261218-330：H05 労働時間・白書バックデータ全数照合
 - [原本・全セル座標](../data/audits/DOT-AUD-20261218-330_H05_WORKING_HOURS_BACKDATA_REPLAY.json)。[公式XLSX](https://www.mhlw.go.jp/wp/hakusyo/roudou/25/backdata/xls/1-3-1.xlsx)の2017～24年×年・所定内・所定外24/24一致（100%、不一致・判定不能0、固有累積24）。丸め表示の所定内外を加算した保存合計も8/8一致。原本バイトを保存して読戻し照合。白書バックデータに独立した総時間列はない。
 - [図注](https://www.mhlw.go.jp/wp/hakusyo/roudou/25/dl/25-1-1-3_01.pdf#page=2)により、5人以上事業所・調査産業／就業形態／性別計、労働者1人当たり月間時間を年単位で示した遡及系列。年間総時間・実月次ではない。REQ-019に出典と範囲のみ追記。採否・HOLD・分析未許可は維持。
+
+### 2026-12-18T22:31:36.416+09:00／DOT-AUD-20261218-331：H05実質賃金・月次結合入力と年報原本
+- [照合座標・原本・SHA-256](../data/audits/DOT-AUD-20261218-331_H05_REAL_WAGE_MONTHLY_SOURCE_REPLAY.json)。[e-Stat累積CSV](https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032189777&fileKind=1)を公式経路で取得し、保存済み原本とバイト一致。結合中の2020–22年36月は値・元行が全件一致。[2024年報第6表](https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040445559&fileKind=4)のC17:C28も累積CSVと12/12一致。計48/48（100%、不一致・判定不能0、固有累積48）。2024年報原本はGitHubに保存し別読み戻し。
+- 調査産業計・事業所5人以上・就業形態計、現金給与総額の実質指数（2020年平均=100）。前年比欄とは別。2024年報は公式経路で回収できたが、JPSREの上限は未解除。REQ-021へ出典と範囲を追記し、結合・HOLD・採否・分析許可は変更なし。
