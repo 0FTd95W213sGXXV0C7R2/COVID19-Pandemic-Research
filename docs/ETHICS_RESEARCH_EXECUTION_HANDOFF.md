@@ -3773,3 +3773,8 @@ run 50409906995/job 155533421029 SUCCESS。ADB CSV 2256行、blob ee713acc832a65
 ## 第255段階：ADB追加26週原典候補・取得処理
 記録日時（JST）：2026-12-19T08:28:22.772+09:00
 原典候補 https://www.mhlw.go.jp/content/10900000/000928851.pdf#page=50 (16週)、https://www.mhlw.go.jp/content/10900000/000940726.pdf#page=48 (18週)、https://www.mhlw.go.jp/content/10900000/000892283.pdf#page=47 (16週)。2021-06-21～12-19の26週1222県週候補、年は原典再確認必要。既存取得処理を再利用した追加workflow .github/workflows/recover-adb-testing-extension.yml commit 02b6cbe6608dd2ac048015b5e425ed960eded136、読戻し一致。原典別2350行を保持、全国合計検証、既存CSV上書きなし。実行照会 {"workflow_runs":[{"id":50410478668,"name":"Recover ADB testing PDFs","status":"in_progress","conclusion":null,"run_number":1,"jobs_url":"https://api.github.com/repos/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50410478668/jobs","logs_url":"https://api.github.com/repos/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50410478668/logs","workflow_id":459860273}]}。新規実数値未確定、充足62/126週維持、分析停止維持。次は実行結果と原典年・県順・重複数値照合。
+
+
+## 第256段階：検査系列の重複実数値照合・残存範囲確定
+記録日時（JST）：2026-12-19T08:29:24.102+09:00
+run 50410478668/job 155535367648 起動確認、artifact未生成。既存 H01_TESTING_SOURCE_SEPARATE_PREF_WEEK_CANDIDATE_20261219.csv 全5922行再読込、東洋経済累積差とADB件数の重複987行中完全一致7、不一致980、負差4。別定義のため代替・混合不可。欠測3008行、追加26週成功後の残1786行38週（2021-12-20、2022-01-03～10-03のうち既取得4週を除く）。現時点新規実数値0、62/126週維持。分析停止維持。
