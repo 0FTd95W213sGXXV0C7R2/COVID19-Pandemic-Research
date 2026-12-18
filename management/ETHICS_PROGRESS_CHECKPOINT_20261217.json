@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-18T09:28:14.622+09:00",
+  "recorded_jst": "2026-12-18T09:34:08.015+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -1404,5 +1404,54 @@
       },
       "methodological_interpretation": "M09 regional panel structure exists, but selected FDMA agencies are not a prefecture-wide outcome and denominators/covariate control are insufficient; descriptive QA only"
     }
+  },
+  "h01_stage59_adjustment_diagnostics": {
+    "recorded_jst": "2026-12-18T09:34:08.015+09:00",
+    "input": "data/analysis_ready/H01_WEEKLY_ADJUSTMENT_CANDIDATE_20261218.csv",
+    "blob": "0dae8df9d72180557741ebf540c9a326896b55c2",
+    "complete_rows": 75,
+    "predictors": [
+      "stringency_mean",
+      "google_national_residential_pct_change_mean",
+      "prior_4week_positive_mean",
+      "vrs_second_week_sum",
+      "vrs_third_week_sum",
+      "delta_share",
+      "omicron_share",
+      "season_sin",
+      "season_cos",
+      "week_index"
+    ],
+    "vif": {
+      "stringency_mean": 9.04,
+      "google_national_residential_pct_change_mean": 2.204,
+      "prior_4week_positive_mean": 5.16,
+      "vrs_second_week_sum": 11.648,
+      "vrs_third_week_sum": 5.537,
+      "delta_share": 17.481,
+      "omicron_share": 66.411,
+      "season_sin": 16.109,
+      "season_cos": 5.763,
+      "week_index": 61.492
+    },
+    "methods": {
+      "M01": "CONDITIONAL_DESCRIPTIVE",
+      "M02": "HOLD_NO_COMPARABLE_BASELINE",
+      "M03": "EXPLORATORY_ONLY",
+      "M04": "EXPLORATORY_ONLY",
+      "M05": "HOLD_PREDEFINED_LAG_AND_AUTOCORRELATION",
+      "M06": "HOLD_CONFOUNDERS_AND_COLLINEARITY",
+      "M07": "HOLD_SCOPE_WEEK_DEFINITION_COLLINEARITY",
+      "M08": "NOT_APPLICABLE_NO_COMPARISON_GROUP",
+      "M09": "NOT_APPLICABLE_NATIONAL_SERIES"
+    },
+    "analysis_permission": "NOT_AUTHORIZED",
+    "limitations": [
+      "diagnostic model only, not prespecified outcome model",
+      "variant week definition unresolved",
+      "national vs 52 fire departments",
+      "VRS counts not rates"
+    ],
+    "next": "H02–H10 remaining direct measurement gaps; prioritize existing evidence"
   }
 }
