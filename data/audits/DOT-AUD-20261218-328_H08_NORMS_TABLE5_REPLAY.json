@@ -1,0 +1,133 @@
+{
+  "id": "DOT-AUD-20261218-328",
+  "recorded_jst": "2026-12-18T21:00:44.756+09:00",
+  "input_commit": "ff680df45f43d36e07c93fdad977d931fa759774",
+  "input_file": "data/analysis_ready/H08_NORMS_PREVENTIVE_BEHAVIOR_PUBLISHED_20261218.csv",
+  "issue": "DOT-H08-HIGUCHI-TABLE5-LABEL-01",
+  "source": {
+    "doi": "10.11236/jph.20-112",
+    "url": "https://www.jstage.jst.go.jp/article/jph/68/9/68_20-112/_pdf",
+    "pdf_page": 6,
+    "printed_page": 602,
+    "table": 5,
+    "bytes": 395549,
+    "sha256": "ba8358c72e0368cd9ea205b895abb100950b407ad8069b49deaf663f01419633",
+    "verification": "発行元から別取得してバイト同一。表5・考察はレンダリング紙面で確認。"
+  },
+  "coverage": {
+    "scope": "指定CSV全6報告（無作為でない、原著表全体には外挿しない）",
+    "N": 6,
+    "k": 6,
+    "rate": 1,
+    "numeric_matching": 6,
+    "numeric_mismatching": 0,
+    "numeric_indeterminate": 0,
+    "unique_cumulative": 6,
+    "definition_conflicts_separate": 3
+  },
+  "rows": [
+    {
+      "csv_line": 2,
+      "outcome": "contact_outing_avoidance",
+      "predictor_jp": "命令的規範",
+      "beta": "0.343",
+      "p_operator": "<",
+      "p": "0.001",
+      "CI95": [
+        "0.273",
+        "0.414"
+      ],
+      "n": 1034
+    },
+    {
+      "csv_line": 3,
+      "outcome": "contact_outing_avoidance",
+      "predictor_jp": "記述的規範",
+      "beta": "-0.074",
+      "p_operator": "=",
+      "p": "0.010",
+      "CI95": [
+        "-0.130",
+        "-0.017"
+      ],
+      "n": 1034
+    },
+    {
+      "csv_line": 4,
+      "outcome": "contact_outing_avoidance",
+      "predictor_jp": "リスク認知×反応効果性認知×実行可能性認知",
+      "beta": "0.129",
+      "p_operator": "<",
+      "p": "0.001",
+      "CI95": [
+        "0.071",
+        "0.187"
+      ],
+      "n": 1034
+    },
+    {
+      "csv_line": 5,
+      "outcome": "handwashing",
+      "predictor_jp": "命令的規範",
+      "beta": "0.256",
+      "p_operator": "<",
+      "p": "0.001",
+      "CI95": [
+        "0.184",
+        "0.328"
+      ],
+      "n": 1034
+    },
+    {
+      "csv_line": 6,
+      "outcome": "handwashing",
+      "predictor_jp": "実行可能性認知",
+      "beta": "0.132",
+      "p_operator": "<",
+      "p": "0.001",
+      "CI95": [
+        "0.062",
+        "0.202"
+      ],
+      "n": 1034
+    },
+    {
+      "csv_line": 7,
+      "outcome": "handwashing",
+      "predictor_jp": "反応コスト",
+      "beta": "-0.193",
+      "p_operator": "<",
+      "p": "0.001",
+      "CI95": [
+        "-0.260",
+        "-0.127"
+      ],
+      "n": 1034
+    }
+  ],
+  "scope": {
+    "field_dates": "2020-04-26/2020-04-29",
+    "population": "東京都在住20–69歳、インターネット調査、有効分析1,034人",
+    "outcome": "直近1週間の自己申告。0–100 VASに基づく行動指標。行政記録や観察実測の遵守率ではない。",
+    "models": "外出・対人接触回避 Step 3、手洗い Step 2。βは標準化偏回帰係数で因果ではない。"
+  },
+  "conflicts": [
+    {
+      "csv_line": 3,
+      "observed": "表5・結果・抄録の記述的規範は負、考察の冒頭は正方向と読める。",
+      "handling": "表5の−0.074を維持。考察を係数の説明に使わない。"
+    },
+    {
+      "csv_line": 4,
+      "observed": "表5注は3変数の積（日本語の『2次交互作用』）、英語抄録の two-way はこの構造を曖昧にする。",
+      "handling": "3変数を明記。コードと既存保留注記は維持。"
+    },
+    {
+      "csv_line": 6,
+      "observed": "表5、日本語抄録・結果文の0.132は実行可能性認知。英語抄録では反応効果性。表5の反応効果性は0.015、P=0.652。",
+      "handling": "CSV predictorを表5の self_efficacy とした。原著不整合を示す既存HOLDは維持。"
+    }
+  ],
+  "changes": "CSVの表5参照6セルと手洗いの説明変数1セルのみ。値、記録済み保留、採否、分析許可不変。",
+  "remaining": "発行元訂正・著者の原集計は未確認。研究側の参照と下流の旧ラベル・考察引用の確認待ち。同じ6行は版が変わらない限り再照合不要。"
+}
