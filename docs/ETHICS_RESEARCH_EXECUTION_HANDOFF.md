@@ -891,3 +891,7 @@ JPSRE v20 e-Stat catalog 000001497969 resource 000011067624、2026-12-08公表�
 
 ## 第197段階：支援認知・アクセス公表値
 第197段階 2026-12-18 22:48:16 JST 原典 https://www.jil.go.jp/researcheye/bn/041_200731.html 表3 72行、https://www.gender.go.jp/kaigi/kento/covid-19/siryo/pdf/2-5-1.pdf#page=24 表8 9行・表9 15行（原表ダッシュ3行欠測保持）、計96行 data/analysis_ready/H06_SUPPORT_ACCESS_SURVEY_PUBLISHED_20261218.csv。認知人数合計9/9、割合丸め9/9一致。表9認知者分母957/1266/882、相談申請不能12.2/12.2/11.9%、受給11.7/15.5/14.2%。JILPT申請予定含む、適格性未確認。別調査結合不可、個票なし。S2維持、NOT_AUTHORIZED。
+
+
+## 第198段階：母子世帯経済転帰
+第198段階 2026-12-18 22:49:22 JST 原典 https://www.gender.go.jp/kaigi/kento/covid-19/siryo/pdf/2-5-1.pdf p7,10–13、data/analysis_ready/H06_SINGLE_MOTHER_FINANCIAL_OUTCOMES_PUBLISHED_20261218.csv 108行。図7/8人数合計 1816/1816/1816/1816、表4/5差分不一致 [['savings','not_working',-60553,-60554],['debt','all',39484,39485]]（1円差、原表保持）。所得はゼロ除外、実分母未確認。預貯金・借金は階級代表値推計、借金は住宅・自動車ローン除外。支援利用別転帰のクロス集計未取得、支援前後ではなく暦月比較、個票結合不可。REQ032/033状態・分析許可維持。
