@@ -259,3 +259,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 第87段階 JST=2026-12-18T10:49:20.812+09:00：data/analysis_ready/H04_H06_H10_PRIVATE_ZERO_ZERO_LOAN_NATIONAL_20261218.csv 金融庁 https://www.fsa.go.jp/news/r5/ginkou/20240628/02.pdf#page=9 民間ゼロゼロ融資約137万件・約23兆円、申込2020-05～2021-03（実行期間とは区別）。返済本格化2023-07～2024-04。月次・政府系・協力金・適格者分母未取得、結合なし、NOT_AUTHORIZED、24/84維持。
 
 第88段階 JST=2026-12-18T10:50:22.363+09:00：data/analysis_ready/H04_H06_H10_CREDIT_GUARANTEE_ANNUAL_20261218.csv 全国10年度・東京6年度、data/analysis_ready/H06_CREDIT_GUARANTEE_UTILIZATION_ANNUAL_20261218.csv 利用度5年。原典 https://www.zenshinhoren.or.jp/jfg/wp-content/uploads/2024/10/JP_Credit_Guarantee_System_in_Japan_2024.pdf#page=20 ; https://www.sangyo-rodo.metro.tokyo.lg.jp/documents/d/sangyo-rodo/5cf9370a4ce3fd5a8dcbb59f424137a4#page=183。全保証制度、年度単位、適格者申請率とは別。月次未取得、結合なし、NOT_AUTHORIZED。
+
+第89段階 JST=2026-12-18T10:52:18.873+09:00：data/analysis_ready/H04_H06_H10_FISCAL_YEAR_GUARANTEE_ECONOMY_CANDIDATE_20261218.csv 全国10年度、完全7概念候補2年度。4月～翌3月集計、部分年度補間なし、DI期末、利用度年定義未確認につき結合除外。原典再照合保留、NOT_AUTHORIZED、24/84維持。
