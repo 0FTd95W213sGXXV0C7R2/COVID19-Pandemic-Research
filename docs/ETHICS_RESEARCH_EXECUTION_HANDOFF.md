@@ -3738,3 +3738,8 @@ P01-6既存統一CSVの2020年区間から解除境界を下限・上限とし�
 ## 第246段階：ADB検査PDF一括取得ワークフロー実装
 記録日時（JST）：2026-12-19T08:13:52.606+09:00
 .github/workflows/recover-adb-testing-pdfs.yml を新規実装、commit=3f1437c58331c849e713f94865046b68e8604429、読み戻し完全一致。対象000803139 p32、000928851 p49、000970018 p47、000945975 p44、000983440 p50（厚労省content/10900000）。取得・PDF形式・64MiB上限・SHA256保存後照合・座標付き文字・画像・JST manifest、個別失敗記録、30日artifact、contents readのみ。原典既知ハッシュとの独立照合は未実装。push実行照会結果={"workflow_runs":[{"id":50408457717,"name":"Recover ADB testing PDFs","status":"in_progress","conclusion":null,"run_number":1,"jobs_url":"https://api.github.com/repos/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50408457717/jobs","logs_url":"https://api.github.com/repos/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50408457717/logs","workflow_id":459849373}]}。実行成功・原本取得未確認、実数値追加0。公式4/126週、異種込み41/126週。次は実行状況確認と成果物抽出、起動されない場合は手動実行可否確認。分析停止・許可変更なし、Notion未更新。
+
+
+## 第247段階：ADB原本取得成功・独立ZIP検査
+記録日時（JST）：2026-12-19T08:15:10.008+09:00
+run 50408457717/job 155528547732 SUCCESS。artifact 17276471378、56903177 bytes、SHA256（GitHub報告）9030751950fec95031c4efa1aef97a5307bd8e5f00d752991662189671ce6d57、期限2027-01-18 08:13:56 JST。ZIP実体取得、16ファイル、CRC全件PASS、manifestのPDF SHA256 5/5独立再計算一致。原典取得時刻2026-12-19T08:13:56.818502+09:00。座標語数1766/1664/1876/1876/1876、計9058。全5ページに検査実施件数・陽性者数/検査件数の表を確認。後3資料の冒頭全国数値が同一で重複資料の可能性あり。次は座標表抽出、期間・定義・全国値照合、重複排除。実数値追加0、正式分析停止維持、Notion未更新。原本は期限付きartifactであり恒久保存未完了。
