@@ -875,3 +875,7 @@ JPSRE v20 e-Stat catalog 000001497969 resource 000011067624、2026-12-08公表�
 
 ## 第192段階：CORoNaWork公表OR
 第192段階 2026-12-18 22:42:01 JST Fujimoto2021 PMID33998105 と Akashi2022 PMID35968419 原著公開本文・抄録確認。共通CORoNaWork 2020-12-22～26 N9510、約11%中断。調整OR9件 data/analysis_ready/H03_CORONAWORK_TREATMENT_INTERRUPTION_OR_20261218.csv、CI順序9/9正常。独立標本として合算不可。属性別中断率・健康悪化転帰・個票未取得、政策別実結合なし。S1維持。
+
+
+## 第194段階：医療アクセスと疾患悪化の公表推定値
+第194段階 2026-12-18 22:44:04 JST 原著PDF https://www.jstage.jst.go.jp/article/internalmedicine/63/12/63_2697-23/_pdf/-char/en Table3非参照12項目×2モデル24行、感度分析主要1行、Yoshida https://pmc.ncbi.nlm.nih.gov/articles/PMC9037356/ Table3医療アクセス3行、計28行 data/analysis_ready/H03_CARE_ACCESS_DISEASE_WORSENING_OR_20261218.csv。CI順序28/28正常。Takakubo Table2 178/514=34.6%（抄録34%より原表優先）、転帰26/514。遠隔医療30/514=5.8%だが原表5.9%記載、年齢本文と表の区分差あり。Yoshida Table3 college CI 0.97–0.91異常（抽出対象外）。自己申告、完全中断でなく代理、個票なし、政策因果不可、H03-E05公表関連証拠のみ、S1維持。
