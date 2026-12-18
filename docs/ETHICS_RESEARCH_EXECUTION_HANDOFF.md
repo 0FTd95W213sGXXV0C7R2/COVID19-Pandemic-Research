@@ -830,3 +830,7 @@ JPSRE v20 e-Stat catalog 000001497969 resource 000011067624、2026-12-08公表�
 
 ## 第181段階：実労働時間取得元再検証
 第181段階 2026-12-18 22:19:12 JST：REQ-019旧DB 0003140393 は2015年11月終了、2017–2024 API 0件（SHA256 41b482ca55f2da33735bc9fd733137075080719c95ca9f14aaa401438f72fd06）。現行累積実数CSV https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032189776&fileKind=1 （2026-11-25公表）は RESPONSE_TOO_LARGE 21026739 bytes。代替2024年報表17 https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040445570&fileKind=4 を特定、月別収録未確認。月次新規取得0、結合なし、S2維持。
+
+
+## 第182段階：REQ-019年報取得と代替公表値
+2026-12-18 22:20:19 JST 年報表17 121856 bytes SHA256 37cbc1991fe5f70a4bc74a2f17ecd90d2badaec0ea726a1b12a184f78efb75bf recoveryId 9fecfb9651a416b1e099925d276798f60b592af67735b30561533dd980d63fd5 ARCHIVE_EGRESS_DENIED。JILPT https://www.jil.go.jp/kokunai/statistics/shuyo/pdf/shuyo202503.pdf#page=31 2024年12月分まで12観測、総実・所定内24公表値、差分所定外12算出値（原典値ではない）。data/analysis_ready/H05_WORKING_HOURS_MONTHLY_2024_CANDIDATE_20261218.csv Blob 2e866301cf4c49b05da6696a36fc78ec2081367c readback true。2017–2023未取得、正式分析許可変更なし。
