@@ -2209,3 +2209,7 @@
 ### 2026-12-18T23:30:17.614+09:00／DOT-AUD-20261218-333：H06 企業支援の公表推定・表6全数照合
 - [照合・原典座標・SHA-256](../data/audits/DOT-AUD-20261218-333_H06_FIRM_SUPPORT_TABLE6_REPLAY.json)。[一橋大DP22-5表6](https://risk.ier.hit-u.ac.jp/English/dp22-5_rcesr.pdf#page=47)の10転帰×4制度、全40/40行が一致（各行の推定値・標準誤差・NOB・星印、計160欄一致、不一致・判定不能0、固有累積40行）。別GETのPDFはバイト同一。
 - 現金／総資産は比率差で資金残高額ではない。退出は2021年の倒産・休廃業等で、2019年は全社稼働のため原著では退出の差分をとらない。NOBは推定観測数、受給企業数や適格分母ではない。REQ-032に関連出典を追記し、CSV・HOLD・採否・分析許可を維持。
+
+### 2026-12-19T00:03:35.115+09:00／DOT-AUD-20261219-334：H05 四半期実質GDPの原典と入力参照
+- [監査・座標・原本SHA-256](../data/audits/DOT-AUD-20261219-334_H05_QUARTERLY_GDP_VINTAGE_REPLAY.json)。[e-Stat](https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040549084&fileKind=1)と[内閣府原本](https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263_2/tables/gaku-jg2632.csv)はバイト一致。全国四半期の候補131/131一致（100%、不一致・判定不能0、固有累積131）。結合32行のGDP水準・座標も全件一致、重複計上せず。2020暦年連鎖価格・10億円・原系列、2026-12-08版。
+- 第223段階のH05-E01/E02で四半期GDPの入力候補を実ファイルへ修正。X01-19には物価・年度GDP・暦年成長率等があるが対象四半期水準はない。正式仮説、数値、HOLD、分析未許可は維持。

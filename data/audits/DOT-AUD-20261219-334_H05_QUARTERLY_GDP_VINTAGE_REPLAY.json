@@ -1,0 +1,46 @@
+{
+  "id": "DOT-AUD-20261219-334",
+  "issue": "DOT-H05-GDP-QUARTER-LOCATOR-01",
+  "recorded_jst": "2026-12-19T00:03:35.115+09:00",
+  "input_commit": "19769588aae45eb59665b0bbb41a9115e3a1b7a8",
+  "source": {
+    "estat": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040549084&fileKind=1",
+    "esri": "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263_2/tables/gaku-jg2632.csv",
+    "archive": "data/raw/research/dot-esri-20261218/gaku-jg2632.csv",
+    "git_blob": "8cd0af3434aa4f0254c31454fd91dc143ca2aade",
+    "bytes": 40840,
+    "sha256": "f39538fe1557619160cd1741705e17fec8d623cb91813d36ec0a8cfc9569bf92",
+    "encoding": "CP932",
+    "byte_match_two_official_routes": true,
+    "column": "B 国内総生産（支出側）",
+    "range": "R8C2–R138C2",
+    "vintage": "2026-12-08 2026年7–9月期2次速報",
+    "unit": "10億円、2020暦年連鎖価格、原系列（季節調整なし）"
+  },
+  "coverage": {
+    "N": 131,
+    "k": 131,
+    "rate": 1,
+    "matching": 131,
+    "mismatching": 0,
+    "indeterminate": 0,
+    "unique_cumulative": 131,
+    "scope": "全国四半期実質GDP候補全131行の四半期・原値・座標。1994Q1–2026Q3。四半期結合32行のGDP水準と原典座標は全件一致、同一原典座標のため累積には再計上しない。"
+  },
+  "inputs": [
+    "data/analysis_ready/H05_REAL_GDP_QUARTERLY_CANDIDATE_20261218.csv",
+    "data/analysis_ready/H05_QUARTERLY_GDP_HOURS_WAGE_JOIN_20261218.csv",
+    "data/analysis_items/X01-19.csv"
+  ],
+  "locator_issue": {
+    "affected": [
+      "H05-E01",
+      "H05-E02"
+    ],
+    "before": "X01-19.csv（季調CPI、県民経済計算の年度値、国／世界の暦年成長率等を含む混在ファイル。対象全国四半期実質GDP水準は含まない）",
+    "after": "data/analysis_ready/H05_REAL_GDP_QUARTERLY_CANDIDATE_20261218.csv",
+    "status": "READY_FOR_VALIDATION（資料参照のみ）",
+    "unknown": "下流の参照を研究側が確認するまで解消扱いにしない。正式仮説のノード・辺は変更なし。"
+  },
+  "limits": "この監査は実質GDP水準・原典座標のみ。前年比・他の変数・因果推定・分析許可は対象外。2026年7–9月期2次速報の版を固定し、別版、年度、暦年前年比、季節調整済み、名目、都道府県には転用しない。HOLD・採否・分析停止を維持。"
+}
