@@ -1,0 +1,53 @@
+{
+  "id": "DOT-AUD-20261219-336",
+  "recorded_jst": "2026-12-19T01:01:48.413+09:00",
+  "input_commit": "1dcf3b306d9e5a55692e02592e74e768343fe538",
+  "scope": "H01の日別2候補のstayhomeのみ。同じ165日×47県=7,755固有座標。",
+  "source": {
+    "paper": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0252468#sec012",
+    "section": "§4.1 and Data Availability",
+    "paper_version": "https://doi.org/10.6084/m9.figshare.14658618.v1",
+    "archived_version": "https://doi.org/10.6084/m9.figshare.14658618.v2",
+    "archive": "data/behavior/raw/covid19_japan.xlsx",
+    "blob": "d0dddbcc1c24ee50937585ce47d4c0a650a6e816",
+    "bytes": 731879,
+    "sha256": "d89ba8080b798d26c3eb7a189d76453713c8cddea2e7612395e78a0320194f61",
+    "sheet": "covid19_japan",
+    "coordinates": "A 日付、B 県名、C 県ID、E stayhome。例 E12北海道2020-01-16、E8226沖縄2020-06-28。",
+    "prior_version_proof": "docs/P02_FIGSHARE_V1_V2_AUTHOR_SOURCE_PROVENANCE_20261202.md",
+    "download_note": "今回はFigshare API 403、ファイル直リンクは0バイトのため不採用。保存済みの提供元v2原本と既存の版差全数証明を再利用。v1を今回再取得したとはみなさない。"
+  },
+  "targets": [
+    {
+      "path": "data/analysis_ready/H01_EMERGENCY_STAYHOME_CASES_PREF_DAY_CANDIDATE_20261218.csv",
+      "sha256": "b68c49da5d8e05b39f976bbe2b24cee02bd476e320d584040da614cb6c760a39"
+    },
+    {
+      "path": "data/analysis_ready/H01_EMERGENCY_STAYHOME_CASES_POPULATION_PREF_DAY_CANDIDATE_20261219.csv",
+      "sha256": "ba31b8f12941df4e00a4b69bd3a69d00913977b0fca9232127e41f76c8a8d7fd"
+    }
+  ],
+  "coverage": {
+    "period": [
+      "2020-01-16",
+      "2020-06-28"
+    ],
+    "N": 7755,
+    "k": 7755,
+    "rate": 1,
+    "matched": 7755,
+    "mismatched": 0,
+    "indeterminate": 0,
+    "positive": 7355,
+    "negative": 400,
+    "zero": 0,
+    "missing": 0,
+    "population_candidate_same_base_fields": 7755,
+    "cumulative_unique_for_derived_axis": 7755,
+    "original_scope": 8225,
+    "original_not_in_candidate": 470
+  },
+  "method": "Sheet A/Cの暦日・県IDをキーにして一意性、BラベルとE値をCSVと全数比較。数値は同一binary64値、CSV文字列の過剰桁は原値より高い測定精度を表さない。人口追加版は共通全列をキーで同値確認。",
+  "definition": "居住メッシュの夜間と日中の人口差から外出人数を推計し、県内合算。基準は2020年1月6～31日の外出水準。平常値からの百分率偏差×−1（正値＝外出の減少、負値＝増加）。Google住宅地の滞在時間、在宅者割合、政策遵守率、実人口の外出者数と別。元の携帯基地局集計からの独立再構築は対象外。",
+  "restart": "県週Googleは別系列。公式原本と第三者ミラーの版同一性・欠損、または他の新規地域入力を優先。新規分析・採否・HOLD・許可変更なし。"
+}

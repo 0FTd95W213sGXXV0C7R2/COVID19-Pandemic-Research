@@ -3653,3 +3653,5 @@ P01-6既存統一CSVの2020年区間から解除境界を下限・上限とし�
 記録日時（JST）：2026-12-19T00:18:52.979+09:00
 入力 data/analysis_ready/H01_POLICY_MOBILITY_CASES_POPULATION_PREF_WEEK_CANDIDATE_20261219.csv Blob=34cbd188d77917c248a8a9be602e216df3a3fd1d、data/analysis_ready/H01_WEEKLY_ADJUSTMENT_CANDIDATE_20261218.csv Blob=0dae8df9d72180557741ebf540c9a326896b55c2。県別同一報告制度内の1～4週前人口10万人当たり報告数、4週平均、既存暦sin/cosを追加。欠測補完なし。全国接種回数・変異株標本を県別値として複製せず、地域別接種率・検査数・陽性率・変異株の取得を保留。E00-12は2024年標本、E00-13は2024年時点累積が中心で対象期間不一致。季節項は週固定効果と共線、同時投入不可。分析停止・許可変更なし、Notion未更新、新規台帳なし。
 成果 data/analysis_ready/H01_POLICY_MOBILITY_CASES_PREF_WEEK_LAG_SEASON_CANDIDATE_20261219.csv Blob=87dfc19f0e5d4943996ddb10d1107a1fce53e7a0 読戻し一致。行数=5922、ラグ別有効=5781/5734/5687/5640、4週完備=5640。
+
+- 2026-12-19T01:01:48.413+09:00 独立監査追補（第224～226段階の人流入力）：[DOT-AUD-20261219-336](../data/audits/DOT-AUD-20261219-336_H01_STAYHOME_ORIGINAL_REPLAY.json)。著者保存原本v2の `stayhome` と県日候補7,755/7,755一致、人口付加版は共通列不変。2020年1月6–31日を基準とする外出の百分率偏差の符号を反転した指標。Google住宅地滞在時間とは別。引用v1・保存v2を区別し、HOLD・分析停止は維持。
