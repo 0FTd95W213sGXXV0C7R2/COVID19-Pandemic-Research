@@ -879,3 +879,7 @@ JPSRE v20 e-Stat catalog 000001497969 resource 000011067624、2026-12-08公表�
 
 ## 第194段階：医療アクセスと疾患悪化の公表推定値
 第194段階 2026-12-18 22:44:04 JST 原著PDF https://www.jstage.jst.go.jp/article/internalmedicine/63/12/63_2697-23/_pdf/-char/en Table3非参照12項目×2モデル24行、感度分析主要1行、Yoshida https://pmc.ncbi.nlm.nih.gov/articles/PMC9037356/ Table3医療アクセス3行、計28行 data/analysis_ready/H03_CARE_ACCESS_DISEASE_WORSENING_OR_20261218.csv。CI順序28/28正常。Takakubo Table2 178/514=34.6%（抄録34%より原表優先）、転帰26/514。遠隔医療30/514=5.8%だが原表5.9%記載、年齢本文と表の区分差あり。Yoshida Table3 college CI 0.97–0.91異常（抽出対象外）。自己申告、完全中断でなく代理、個票なし、政策因果不可、H03-E05公表関連証拠のみ、S1維持。
+
+
+## 第195段階：社会的支援と治療中断
+第195段階 2026-12-18 22:45:38 JST Fujimoto2021 Table3 本文 https://pmc.ncbi.nlm.nih.gov/articles/PMC8126756/ 調整OR5件 data/analysis_ready/H03_CORONAWORK_SOCIAL_SUPPORT_INTERRUPTION_OR_20261218.csv。職場配慮不足5.87(5.06–6.82)、支援友人なし2.13(1.86–2.43)は支援代理、孤独・健康3件は別概念。第192段階と同一標本N9510、独立合算不可。REQ013既存2022–25支援受給割合と母集団・時点不一致。支援利用率・中断期間・介入因果・個票結合未充足。REQ009 S1、REQ013 S2、分析許可維持。
