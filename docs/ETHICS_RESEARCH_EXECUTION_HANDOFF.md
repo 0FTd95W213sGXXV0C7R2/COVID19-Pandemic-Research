@@ -474,3 +474,10 @@ data/analysis_ready/H07_LIFESTYLE_ACHIEVEMENT_PUBLISHED_20261218.csv に2019年�
 - H07-E07：内閣府経済社会総合研究所「社会生活基本調査から見た子供の欠食・孤食と主観的健康」 https://www.esri.cao.go.jp/jp/esri/esr/esr_report/esr_043/esr_043_i.pdf 。関連原著候補、係数・対象年・標本未確認。
 - 補助指標：農林水産省食育白書 https://www.maff.go.jp/j/syokuiku/wpaper/attach/pdf/r3_wpaper-16.pdf#page=2 。2021年度小6/中3の不規則起床9.5/7.2%、不規則就寝18.8/20.1%、朝食欠食5.1/7.1%。所得・健康との同一標本結合ではないため正式関係に算入しない。
 - 新規数値結合0、正式状態変更なし、NOT_AUTHORIZED。次は群別クロス表と原著結果表の取得。第136段階のC01-1記録コミット7f417535a618bc019bb0a14cb86bfd7d994990e6を参照。
+
+
+## 第138段階：H07-E05/E07公表値抽出
+記録日時JST：2026-12-18T15:33:09.671+09:00
+- H07-E05：data/analysis_ready/H07_INCOME_BREAKFAST_CROSSTAB_20261218.csv 15群、標本数と毎日朝食割合30数値。Blob fd95a28ff573bdae9ef16e17205e8452188d936a。保存照合 true。全国・神戸・神奈川を別集計として保持。神戸は報告年度ラベルで調査年未確定。原典は各行URL、全国値は神戸資料転載。高低差は全国15.3、神戸小15.5、中18.7、神奈川小7.9、中11.7ポイント。個票なし、因果・政策効果未確認。
+- H07-E07： https://www.esri.cao.go.jp/jp/esri/esr/esr_report/esr_043/esr_043_i.pdf 本文確認。2021年個票分析途中の報告、欠食と主観的健康の暫定関連、孤食は必ずしも悪影響なし。係数・標本数未掲載、数値採用なし。
+- 正式確認24/84維持、NOT_AUTHORIZED。全国原クロス表 https://www.e-stat.go.jp/stat-search/files?statInfId=000040209863 の取得は未完了。
