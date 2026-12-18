@@ -903,3 +903,7 @@ JPSRE v20 e-Stat catalog 000001497969 resource 000011067624、2026-12-08公表�
 
 ## 第200段階：銀行口座・家計パネル原著候補
 第200段階 2026-12-18 22:52:00 JST 追加原著 Kubota et al. 2021 https://doi.org/10.1016/j.jebo.2021.05.006 Table1検索抽出：給付金N2832537、平均204125円、SD118615円、四分位100000/200000/300000円。2020年4月預金残高は説明属性、給付前後残高転帰未確認。Kaneda et al. 2021 https://doi.org/10.1007/s42973-021-00080-0 家計アプリ収支資産・受給日あり。両者とも個票公開・取得未確認、PMC全文再取得CAPTCHA。企業・困窮別転帰未取得。既存内閣府消費効果と区別、S2/分析許可維持。
+
+
+## 第201段階：企業支援の公表推計
+第201段階 2026-12-18 22:54:24 JST Honda et al. DP22-5 2022公開版 Table6 PDF47頁 https://risk.ier.hit-u.ac.jp/English/dp22-5_rcesr.pdf#page=47 4制度×10転帰40推計を data/analysis_ready/H06_FIRM_SUPPORT_PSM_DID_PUBLISHED_20261218.csv に保存。現預金比率効果0.020/0.021/0.081/0.010、退出-0.003/-0.006/-0.018/-0.001。原表星印保持、SE/NOB正40/40。2019–21 PSM-DID、絶対資金残高・個票・媒介効果未取得。査読版 DOI https://doi.org/10.1016/j.jjie.2022.101239 全表未照合。追加候補 Morikawa https://www.rieti.go.jp/en/publications/summary/25110006.html、植杉 https://www.rieti.go.jp/jp/publications/dp/21j029.pdf。REQ024/032/033 S2維持、分析許可不変。
