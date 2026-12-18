@@ -261,3 +261,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 第88段階 JST=2026-12-18T10:50:22.363+09:00：data/analysis_ready/H04_H06_H10_CREDIT_GUARANTEE_ANNUAL_20261218.csv 全国10年度・東京6年度、data/analysis_ready/H06_CREDIT_GUARANTEE_UTILIZATION_ANNUAL_20261218.csv 利用度5年。原典 https://www.zenshinhoren.or.jp/jfg/wp-content/uploads/2024/10/JP_Credit_Guarantee_System_in_Japan_2024.pdf#page=20 ; https://www.sangyo-rodo.metro.tokyo.lg.jp/documents/d/sangyo-rodo/5cf9370a4ce3fd5a8dcbb59f424137a4#page=183。全保証制度、年度単位、適格者申請率とは別。月次未取得、結合なし、NOT_AUTHORIZED。
 
 第89段階 JST=2026-12-18T10:52:18.873+09:00：data/analysis_ready/H04_H06_H10_FISCAL_YEAR_GUARANTEE_ECONOMY_CANDIDATE_20261218.csv 全国10年度、完全7概念候補2年度。4月～翌3月集計、部分年度補間なし、DI期末、利用度年定義未確認につき結合除外。原典再照合保留、NOT_AUTHORIZED、24/84維持。
+
+第90段階 JST=2026-12-18T10:54:22.571+09:00：data/analysis_ready/H04_H06_H10_GUARANTEE_ASSOCIATION_FY2020_PARTIAL_20261218.csv 中小企業庁2020年度原典の15協会8指標120値を部分移植。2022年度原典と旧全国値に承諾件数1件・金額9百万円差、原因未確定。平均残高と年度末残高区別。51協会全数・地域結合未完、NOT_AUTHORIZED。
