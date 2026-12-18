@@ -1,0 +1,593 @@
+{
+  "id": "DOT-AUD-20261218-315",
+  "recorded_jst": "2026-12-18T14:30:13+09:00",
+  "input_commit": "84098453fb03e4d4f00f4b34c734d1e66476735d",
+  "inputs": [
+    {
+      "path": "data/analysis_ready/H02_GMIS_FDMA_PREFECTURE_SNAPSHOT_WEEK_JOIN_20261217.csv",
+      "blob": "3c99c1715d5a23c97f24e16a76bc9aeaf3a4b96e",
+      "sha256": "715c9393143f6f043e3735d05420b61dffeef2d4c94821bf8d2e36b33f677d2d"
+    },
+    {
+      "path": "data/analysis_unified/rh10/derived/DERIVED-BED-OCCUPANCY.csv",
+      "blob": "de9c8767c8ce6c388f9acd8aa927a2764dea382a",
+      "sha256": "483de2b63ae2f64f790bb3f55901eeeaf5cbd914efc57ee82779eb157cc7cedc"
+    }
+  ],
+  "source": {
+    "url": "https://www.mhlw.go.jp/content/001123796.csv",
+    "path": "data/raw/mhlw/gmis_all_snapshots/2023-06-07_001123796.csv",
+    "blob": "708177b816d206af603f52044ea886519d6505eb",
+    "sha256": "49c108c8ef94fdda2486179e1230e1dbac9518e1b7a4cf7422a17ed3a8e20506",
+    "byte_identical": true,
+    "encoding": "CP932",
+    "size": 314100,
+    "header_record": 21,
+    "notice": "https://www.mhlw.go.jp/content/001089193.pdf#page=2",
+    "index": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00335.html"
+  },
+  "coverage": {
+    "date": "2023-06-07",
+    "N": 47,
+    "k": 47,
+    "rate": 1,
+    "matched": 47,
+    "mismatch": 0,
+    "indeterminate": 0,
+    "pre_transition": 1598,
+    "post_transition": 47,
+    "total": 1645,
+    "derived_numeric_fields": 376,
+    "join_numeric_fields": 141
+  },
+  "panel": {
+    "key": "prefecture number + published institution code; code changes not entity-matched",
+    "may": 3123,
+    "june": 3516,
+    "shared": 2948,
+    "may_only": 175,
+    "june_only": 568,
+    "same_csv_caveats_definitions_and_header": true
+  },
+  "totals": {
+    "listed": 3516,
+    "reported": 3426,
+    "beds": 22545,
+    "patients": 6419,
+    "paired": 3426,
+    "zero_beds": 374,
+    "zero_patients": 1665
+  },
+  "incomplete_reported": [],
+  "unreported_value_patterns": [
+    [
+      [
+        false,
+        false
+      ],
+      90
+    ]
+  ],
+  "per_prefecture": [
+    {
+      "code": "01000",
+      "listed": 228,
+      "reported": 225,
+      "beds": 1611,
+      "patients": 486,
+      "paired": 225,
+      "zero_beds": 7,
+      "zero_patients": 109,
+      "ratio": 30.16759776536313
+    },
+    {
+      "code": "02000",
+      "listed": 34,
+      "reported": 34,
+      "beds": 254,
+      "patients": 57,
+      "paired": 34,
+      "zero_beds": 1,
+      "zero_patients": 15,
+      "ratio": 22.440944881889763
+    },
+    {
+      "code": "03000",
+      "listed": 50,
+      "reported": 50,
+      "beds": 240,
+      "patients": 70,
+      "paired": 50,
+      "zero_beds": 2,
+      "zero_patients": 25,
+      "ratio": 29.166666666666668
+    },
+    {
+      "code": "04000",
+      "listed": 46,
+      "reported": 46,
+      "beds": 320,
+      "patients": 69,
+      "paired": 46,
+      "zero_beds": 3,
+      "zero_patients": 19,
+      "ratio": 21.5625
+    },
+    {
+      "code": "05000",
+      "listed": 21,
+      "reported": 21,
+      "beds": 63,
+      "patients": 28,
+      "paired": 21,
+      "zero_beds": 5,
+      "zero_patients": 10,
+      "ratio": 44.44444444444444
+    },
+    {
+      "code": "06000",
+      "listed": 11,
+      "reported": 11,
+      "beds": 109,
+      "patients": 34,
+      "paired": 11,
+      "zero_beds": 0,
+      "zero_patients": 2,
+      "ratio": 31.192660550458715
+    },
+    {
+      "code": "07000",
+      "listed": 51,
+      "reported": 51,
+      "beds": 649,
+      "patients": 74,
+      "paired": 51,
+      "zero_beds": 0,
+      "zero_patients": 23,
+      "ratio": 11.40215716486903
+    },
+    {
+      "code": "08000",
+      "listed": 55,
+      "reported": 55,
+      "beds": 143,
+      "patients": 98,
+      "paired": 55,
+      "zero_beds": 18,
+      "zero_patients": 23,
+      "ratio": 68.53146853146853
+    },
+    {
+      "code": "09000",
+      "listed": 31,
+      "reported": 31,
+      "beds": 247,
+      "patients": 64,
+      "paired": 31,
+      "zero_beds": 0,
+      "zero_patients": 11,
+      "ratio": 25.910931174089068
+    },
+    {
+      "code": "10000",
+      "listed": 71,
+      "reported": 70,
+      "beds": 388,
+      "patients": 104,
+      "paired": 70,
+      "zero_beds": 4,
+      "zero_patients": 37,
+      "ratio": 26.804123711340207
+    },
+    {
+      "code": "11000",
+      "listed": 207,
+      "reported": 201,
+      "beds": 991,
+      "patients": 335,
+      "paired": 201,
+      "zero_beds": 17,
+      "zero_patients": 114,
+      "ratio": 33.80423814328961
+    },
+    {
+      "code": "12000",
+      "listed": 116,
+      "reported": 114,
+      "beds": 916,
+      "patients": 332,
+      "paired": 114,
+      "zero_beds": 8,
+      "zero_patients": 35,
+      "ratio": 36.24454148471616
+    },
+    {
+      "code": "13000",
+      "listed": 203,
+      "reported": 201,
+      "beds": 2273,
+      "patients": 839,
+      "paired": 201,
+      "zero_beds": 13,
+      "zero_patients": 38,
+      "ratio": 36.911570611526614
+    },
+    {
+      "code": "14000",
+      "listed": 145,
+      "reported": 136,
+      "beds": 1006,
+      "patients": 361,
+      "paired": 136,
+      "zero_beds": 17,
+      "zero_patients": 44,
+      "ratio": 35.88469184890656
+    },
+    {
+      "code": "15000",
+      "listed": 58,
+      "reported": 56,
+      "beds": 407,
+      "patients": 92,
+      "paired": 56,
+      "zero_beds": 10,
+      "zero_patients": 23,
+      "ratio": 22.604422604422606
+    },
+    {
+      "code": "16000",
+      "listed": 24,
+      "reported": 24,
+      "beds": 153,
+      "patients": 59,
+      "paired": 24,
+      "zero_beds": 0,
+      "zero_patients": 8,
+      "ratio": 38.56209150326797
+    },
+    {
+      "code": "17000",
+      "listed": 33,
+      "reported": 31,
+      "beds": 300,
+      "patients": 68,
+      "paired": 31,
+      "zero_beds": 1,
+      "zero_patients": 13,
+      "ratio": 22.666666666666668
+    },
+    {
+      "code": "18000",
+      "listed": 34,
+      "reported": 34,
+      "beds": 71,
+      "patients": 39,
+      "paired": 34,
+      "zero_beds": 22,
+      "zero_patients": 19,
+      "ratio": 54.929577464788736
+    },
+    {
+      "code": "19000",
+      "listed": 21,
+      "reported": 21,
+      "beds": 107,
+      "patients": 41,
+      "paired": 21,
+      "zero_beds": 0,
+      "zero_patients": 9,
+      "ratio": 38.3177570093458
+    },
+    {
+      "code": "20000",
+      "listed": 58,
+      "reported": 56,
+      "beds": 351,
+      "patients": 118,
+      "paired": 56,
+      "zero_beds": 2,
+      "zero_patients": 19,
+      "ratio": 33.61823361823362
+    },
+    {
+      "code": "21000",
+      "listed": 38,
+      "reported": 38,
+      "beds": 350,
+      "patients": 116,
+      "paired": 38,
+      "zero_beds": 0,
+      "zero_patients": 12,
+      "ratio": 33.142857142857146
+    },
+    {
+      "code": "22000",
+      "listed": 51,
+      "reported": 51,
+      "beds": 340,
+      "patients": 90,
+      "paired": 51,
+      "zero_beds": 0,
+      "zero_patients": 22,
+      "ratio": 26.470588235294116
+    },
+    {
+      "code": "23000",
+      "listed": 88,
+      "reported": 88,
+      "beds": 1035,
+      "patients": 270,
+      "paired": 88,
+      "zero_beds": 6,
+      "zero_patients": 29,
+      "ratio": 26.08695652173913
+    },
+    {
+      "code": "24000",
+      "listed": 57,
+      "reported": 57,
+      "beds": 427,
+      "patients": 78,
+      "paired": 57,
+      "zero_beds": 2,
+      "zero_patients": 32,
+      "ratio": 18.26697892271663
+    },
+    {
+      "code": "25000",
+      "listed": 39,
+      "reported": 39,
+      "beds": 380,
+      "patients": 73,
+      "paired": 39,
+      "zero_beds": 1,
+      "zero_patients": 19,
+      "ratio": 19.210526315789473
+    },
+    {
+      "code": "26000",
+      "listed": 107,
+      "reported": 102,
+      "beds": 990,
+      "patients": 134,
+      "paired": 102,
+      "zero_beds": 7,
+      "zero_patients": 54,
+      "ratio": 13.535353535353535
+    },
+    {
+      "code": "27000",
+      "listed": 224,
+      "reported": 222,
+      "beds": 2017,
+      "patients": 529,
+      "paired": 222,
+      "zero_beds": 10,
+      "zero_patients": 80,
+      "ratio": 26.227069905800693
+    },
+    {
+      "code": "28000",
+      "listed": 144,
+      "reported": 129,
+      "beds": 851,
+      "patients": 186,
+      "paired": 129,
+      "zero_beds": 10,
+      "zero_patients": 65,
+      "ratio": 21.856639247943594
+    },
+    {
+      "code": "29000",
+      "listed": 41,
+      "reported": 41,
+      "beds": 300,
+      "patients": 92,
+      "paired": 41,
+      "zero_beds": 0,
+      "zero_patients": 19,
+      "ratio": 30.666666666666668
+    },
+    {
+      "code": "30000",
+      "listed": 41,
+      "reported": 41,
+      "beds": 303,
+      "patients": 37,
+      "paired": 41,
+      "zero_beds": 1,
+      "zero_patients": 20,
+      "ratio": 12.211221122112212
+    },
+    {
+      "code": "31000",
+      "listed": 8,
+      "reported": 8,
+      "beds": 109,
+      "patients": 25,
+      "paired": 8,
+      "zero_beds": 0,
+      "zero_patients": 0,
+      "ratio": 22.93577981651376
+    },
+    {
+      "code": "32000",
+      "listed": 35,
+      "reported": 35,
+      "beds": 148,
+      "patients": 19,
+      "paired": 35,
+      "zero_beds": 15,
+      "zero_patients": 27,
+      "ratio": 12.837837837837839
+    },
+    {
+      "code": "33000",
+      "listed": 152,
+      "reported": 137,
+      "beds": 249,
+      "patients": 77,
+      "paired": 137,
+      "zero_beds": 19,
+      "zero_patients": 100,
+      "ratio": 30.923694779116467
+    },
+    {
+      "code": "34000",
+      "listed": 112,
+      "reported": 111,
+      "beds": 492,
+      "patients": 93,
+      "paired": 111,
+      "zero_beds": 12,
+      "zero_patients": 71,
+      "ratio": 18.902439024390244
+    },
+    {
+      "code": "35000",
+      "listed": 35,
+      "reported": 35,
+      "beds": 268,
+      "patients": 36,
+      "paired": 35,
+      "zero_beds": 0,
+      "zero_patients": 20,
+      "ratio": 13.432835820895523
+    },
+    {
+      "code": "36000",
+      "listed": 54,
+      "reported": 54,
+      "beds": 192,
+      "patients": 18,
+      "paired": 54,
+      "zero_beds": 2,
+      "zero_patients": 45,
+      "ratio": 9.375
+    },
+    {
+      "code": "37000",
+      "listed": 37,
+      "reported": 37,
+      "beds": 216,
+      "patients": 40,
+      "paired": 37,
+      "zero_beds": 1,
+      "zero_patients": 24,
+      "ratio": 18.51851851851852
+    },
+    {
+      "code": "38000",
+      "listed": 107,
+      "reported": 104,
+      "beds": 451,
+      "patients": 41,
+      "paired": 104,
+      "zero_beds": 1,
+      "zero_patients": 82,
+      "ratio": 9.090909090909092
+    },
+    {
+      "code": "39000",
+      "listed": 24,
+      "reported": 23,
+      "beds": 175,
+      "patients": 40,
+      "paired": 23,
+      "zero_beds": 0,
+      "zero_patients": 12,
+      "ratio": 22.857142857142858
+    },
+    {
+      "code": "40000",
+      "listed": 211,
+      "reported": 194,
+      "beds": 488,
+      "patients": 279,
+      "paired": 194,
+      "zero_beds": 100,
+      "zero_patients": 110,
+      "ratio": 57.17213114754098
+    },
+    {
+      "code": "41000",
+      "listed": 24,
+      "reported": 24,
+      "beds": 112,
+      "patients": 31,
+      "paired": 24,
+      "zero_beds": 1,
+      "zero_patients": 11,
+      "ratio": 27.678571428571427
+    },
+    {
+      "code": "42000",
+      "listed": 81,
+      "reported": 79,
+      "beds": 243,
+      "patients": 67,
+      "paired": 79,
+      "zero_beds": 16,
+      "zero_patients": 55,
+      "ratio": 27.57201646090535
+    },
+    {
+      "code": "43000",
+      "listed": 81,
+      "reported": 81,
+      "beds": 646,
+      "patients": 82,
+      "paired": 81,
+      "zero_beds": 1,
+      "zero_patients": 46,
+      "ratio": 12.693498452012383
+    },
+    {
+      "code": "44000",
+      "listed": 46,
+      "reported": 46,
+      "beds": 299,
+      "patients": 49,
+      "paired": 46,
+      "zero_beds": 3,
+      "zero_patients": 25,
+      "ratio": 16.387959866220736
+    },
+    {
+      "code": "45000",
+      "listed": 43,
+      "reported": 43,
+      "beds": 180,
+      "patients": 41,
+      "paired": 43,
+      "zero_beds": 1,
+      "zero_patients": 30,
+      "ratio": 22.77777777777778
+    },
+    {
+      "code": "46000",
+      "listed": 104,
+      "reported": 104,
+      "beds": 308,
+      "patients": 173,
+      "paired": 104,
+      "zero_beds": 34,
+      "zero_patients": 56,
+      "ratio": 56.16883116883117
+    },
+    {
+      "code": "47000",
+      "listed": 35,
+      "reported": 35,
+      "beds": 377,
+      "patients": 335,
+      "paired": 35,
+      "zero_beds": 1,
+      "zero_patients": 3,
+      "ratio": 88.85941644562334
+    }
+  ],
+  "conclusion": "Published fields and caveats are unchanged for these files, but listed identifiers differ across the regime boundary; fixed facility coverage is not established. Notice p.2 distinguishes revised survey beginning May 8 and first-Wednesday publication beginning May. No cross-boundary equivalence, FDMA value verification, or change of research status.",
+  "status": "HOLD / NOT_AUTHORIZED",
+  "restart": "Audit July 5 and August 2 as post-transition snapshots, checking the July 12 clinic-system change separately from the July 5 snapshot."
+}
