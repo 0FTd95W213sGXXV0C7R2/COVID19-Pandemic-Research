@@ -489,3 +489,10 @@ data/analysis_ready/H07_LIFESTYLE_ACHIEVEMENT_PUBLISHED_20261218.csv に2019年�
 - 原著3件：https://link.springer.com/article/10.1186/s12889-024-18712-6 Table 6本文8推定値（調査全体1535+1125=2660人、モデル有効N未確認）、https://pubmed.ncbi.nlm.nih.gov/35106288/ 抄録3推定値（全体959人）、https://www.nature.com/articles/s41598-024-67138-y 抄録2推定値（N未確認）。学校満足度は補助転帰。画面時間単位・調整変数は全文表確認待ち。異なる研究のORを合算しない。休校前後比較はH07-E07の直接生活習慣関連と区別する。
 - 追加候補 https://pubmed.ncbi.nlm.nih.gov/37371175/ (4339人)、https://pubmed.ncbi.nlm.nih.gov/35190801/ (293人)、https://pubmed.ncbi.nlm.nih.gov/33792099/ (191人)。係数未抽出。
 - 正式確認24/84維持、NOT_AUTHORIZED。個票なし、因果未確認。変数管理正本反映未実施。
+
+
+## 第140段階：H07-E07原典再照合
+記録日時JST：2026-12-18T15:35:54.161+09:00
+- data/analysis_ready/H07_CHILD_HEALTH_PUBLISHED_OR_20261218.csv：既存8推定値24数値をKasai et al. 2024本文Resultsで照合、全一致。性別・学年の補助6推定値を追加、計19行。Blob 7e155b01a17b0c7eb2ddd67ee41461aa137ce31b、読み戻し一致 true。
+- https://link.springer.com/article/10.1186/s12889-024-18712-6 Methods：22公立小学校、6–12歳、2020年5月1535人、2021年5–7月1125人、欠測除外後2660人。反復横断、性別・学年・時期・生活習慣達成群を同時投入。身体活動毎日60分以上、娯楽画面2時間以下、睡眠9–11時間。モデル別N未確認。本文DiscussionとResultsの単独基準の記述に不整合があるため結果表確認まで解釈保留。
+- 追加候補37371175、33792099は書誌確認（DOI 10.3390/children10060943、10.1111/ped.14718）、35190801はアクセス制限。追加3論文の係数未取得。既存他論文5行も原典再照合未完了。正式24/84、NOT_AUTHORIZED維持。変数管理正本未更新。
