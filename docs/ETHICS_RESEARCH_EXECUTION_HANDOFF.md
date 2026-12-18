@@ -454,3 +454,7 @@ data/analysis_ready/H07_LIFESTYLE_ACHIEVEMENT_PUBLISHED_20261218.csv：52値、2
 
 ### 第132段階 (2026-12-18T14:50:35.792+09:00)
 既存 data/analysis_ready/H07_LIFESTYLE_ACHIEVEMENT_PUBLISHED_20261218.csv に2024朝食・就寝各16、2023就寝20を追記、計104行、Blob 8541ae22aa35622701492a9213e95dcc5db79f52。2023回答人数（区分1～4）：小学校朝食830907/100979/45664/14751、就寝378353/425914/156567/31292、中学校朝食728285/116085/54136/26879、就寝321925/400858/163395/38640。原典 https://www.nier.go.jp/23chousakekkahoukoku/report/data/23qn_04_k.pdf#page=2 および #page=5。回答人数は教科別有効標本数とは未照合、重み付け禁止。2021既存値の独立再照合未実施。年度間難易度差あり。2019・2022未取得、NOT_AUTHORIZED、正式昇格なし。
+
+
+### 第133段階 (2026-12-18T14:52:09.349+09:00)
+data/analysis_ready/H07_LIFESTYLE_ACHIEVEMENT_PUBLISHED_20261218.csv に2019年度朝食・就寝各20値追加、計144行、キー重複0、Blob 4ae82bdfc2579288e390622c5fd33affa4fa0dd5。原典 https://www.nier.go.jp/19chousakekkahoukoku/report/data/19qn_05.pdf#page=18 。回答人数区分1～4：小学校朝食902176/89956/37936/10550、就寝405117/442056/161113/32295（同PDF page=2）；中学校朝食804498/105025/48361/19479、就寝329766/432856/173839/40640（page=5）。教科別有効標本数とは未照合。2020年度調査中止 https://www.nier.go.jp/20chousa/20chousa.html 。2022未取得、年度間難易度差・交絡あり、H07-E08補助証拠、NOT_AUTHORIZED、正式昇格なし。
