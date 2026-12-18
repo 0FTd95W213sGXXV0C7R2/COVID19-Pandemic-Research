@@ -429,3 +429,9 @@ H05_MONTHLY_ECONOMY_EMPLOYMENT_ABSENCE_CANDIDATE_20261218.csv Blob 27f75e186c415
 記録日時JST：2026-12-18T14:24:11.817+09:00
 - REQ-019：厚生労働省令和7年版労働経済白書第1-(3)-1図から2017～2024年の所定内・所定外時間を転記し合計を算出。8年、調査産業計・就業形態計・性別計・5人以上。原典 https://www.mhlw.go.jp/wp/hakusyo/roudou/25/dl/25-1-1-3_01.pdf#page=2。
 - data/analysis_ready/H05_ANNUAL_WORKING_HOURS_2017_2024_20261218.csv Blob=880b2859990b277d4f78f5da0b700e836cda47ce 保存読み戻し一致。白書の指数・前年比による遡及算定系列であり月次原表とは区別。休業時間REQ-020は未取得。正式採用・分析許可なし。月次結合未実施。
+
+## 第113段階：H05年次実数値結合
+記録日時JST：2026-12-18T14:24:49.244+09:00
+- H05-E02 GDP成長率（経済活動の代理）×総実労働時間、H05-E03 総実労働時間×実質賃金指数：各2017～2023年7組。年キー重複なし、共通年のみ。2024年は既存経済CSVにないため除外。
+- 入力Blob 880b2859990b277d4f78f5da0b700e836cda47ce, e3b9ddaf567d52aabd2bacd9270efd9255348c18。成果 data/analysis_ready/H05_ANNUAL_HOURS_ECONOMY_WAGE_CANDIDATE_20261218.csv Blob=9f5b3649559b1716e0275bf4b736665db76a0e5a、読み戻し一致。
+- 年次暫定結合。原典再検証、月次原表、休業時間、変数管理正本反映は未完了。GDP水準とは区別し、正式関係確認率は据え置き。NOT_AUTHORIZED。
