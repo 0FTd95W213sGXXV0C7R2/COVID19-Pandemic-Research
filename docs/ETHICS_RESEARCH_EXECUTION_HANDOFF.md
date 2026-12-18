@@ -255,3 +255,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 第85段階 JST=2026-12-18T10:46:16.984+09:00：金融庁 https://www.fsa.go.jp/policy/chuukai/shiryou/questionnaire/220630/01.pdf#page=6 図表明記25月安定割合を data/analysis_ready/H04_FSA_CASHFLOW_STABILITY_MONTHLY_20261218.csv に保存、data/analysis_ready/H04_SEVEN_VARIABLE_MONTHLY_PROXY_20261218.csv 7変数代理19月（変更前19）。補数は資金不足割合ではない、回顧2波の比較可能性保留。REQ-018直接欠測維持、NOT_AUTHORIZED。
 
 第86段階 JST=2026-12-18T10:47:30.263+09:00：金融庁原典画像 https://www.fsa.go.jp/policy/chuukai/shiryou/questionnaire/220630/01.pdf#page=6 25値照合、2021-06 85.8→85.0訂正、R2 data/analysis_ready/H04_FSA_CASHFLOW_STABILITY_MONTHLY_20261218_R2.csv / data/analysis_ready/H04_SEVEN_VARIABLE_MONTHLY_PROXY_20261218_R2.csv 優先、旧版履歴保持。悪化理由32値 data/analysis_ready/H04_FSA_CASHFLOW_DETERIORATION_REASONS_20261218.csv 保存。後続月次未取得、他入力原典未照合、NOT_AUTHORIZED。
+
+第87段階 JST=2026-12-18T10:49:20.812+09:00：data/analysis_ready/H04_H06_H10_PRIVATE_ZERO_ZERO_LOAN_NATIONAL_20261218.csv 金融庁 https://www.fsa.go.jp/news/r5/ginkou/20240628/02.pdf#page=9 民間ゼロゼロ融資約137万件・約23兆円、申込2020-05～2021-03（実行期間とは区別）。返済本格化2023-07～2024-04。月次・政府系・協力金・適格者分母未取得、結合なし、NOT_AUTHORIZED、24/84維持。
