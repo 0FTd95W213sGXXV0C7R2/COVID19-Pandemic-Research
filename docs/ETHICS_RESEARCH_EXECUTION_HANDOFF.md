@@ -285,3 +285,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 第102段階 JST=2026-12-18T11:11:37.834+09:00：data/analysis_ready/H05_MONTHLY_ECONOMY_EMPLOYMENT_WAGE_CANDIDATE_20261218.csv 月次48行、10指標共通35月、失業率36件一致、政策36月一致。原典再照合・実労働時間未取得、NOT_AUTHORIZED。
 
 第103段階 JST=2026-12-18T11:13:23.818+09:00：data/analysis_ready/H05_MONTHLY_ECONOMY_EMPLOYMENT_ABSENCE_CANDIDATE_20261218.csv 月次休業者36件既存監査と一致、就業者分母一致36・差異0、11指標共通35月。監査分母保持、休業時間・実労働時間未抽出、NOT_AUTHORIZED。
+
+第104段階 JST=2026-12-18T11:14:58.299+09:00：data/analysis_ready/H05_EMPLOYMENT_WAGE_BASELINE_2017_2024_20261218.csv 2017–2024年96月、同月賃金基準2017–2019年、旧値照合 {"wage":[36,0],"employment":[36,0],"unemployment":[36,0],"rate":[36,0]}。原典再照合・労働時間抽出未完了、NOT_AUTHORIZED。
