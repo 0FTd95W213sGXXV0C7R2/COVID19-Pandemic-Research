@@ -253,3 +253,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 第84段階 JST=2026-12-18T10:44:42.998+09:00：data/analysis_ready/H04_SUPPORT_SIX_VARIABLE_MONTHLY_PROXY_20261218.csv 第43段階管理正本の支給決定額代理31月再利用、売上照合31/31、6変数代理28月、制度変更前24月。週終月帰属、実支給・暦月総額ではない。原典再照合・協力金融資未取得、NOT_AUTHORIZED。
 
 第85段階 JST=2026-12-18T10:46:16.984+09:00：金融庁 https://www.fsa.go.jp/policy/chuukai/shiryou/questionnaire/220630/01.pdf#page=6 図表明記25月安定割合を data/analysis_ready/H04_FSA_CASHFLOW_STABILITY_MONTHLY_20261218.csv に保存、data/analysis_ready/H04_SEVEN_VARIABLE_MONTHLY_PROXY_20261218.csv 7変数代理19月（変更前19）。補数は資金不足割合ではない、回顧2波の比較可能性保留。REQ-018直接欠測維持、NOT_AUTHORIZED。
+
+第86段階 JST=2026-12-18T10:47:30.263+09:00：金融庁原典画像 https://www.fsa.go.jp/policy/chuukai/shiryou/questionnaire/220630/01.pdf#page=6 25値照合、2021-06 85.8→85.0訂正、R2 data/analysis_ready/H04_FSA_CASHFLOW_STABILITY_MONTHLY_20261218_R2.csv / data/analysis_ready/H04_SEVEN_VARIABLE_MONTHLY_PROXY_20261218_R2.csv 優先、旧版履歴保持。悪化理由32値 data/analysis_ready/H04_FSA_CASHFLOW_DETERIORATION_REASONS_20261218.csv 保存。後続月次未取得、他入力原典未照合、NOT_AUTHORIZED。
