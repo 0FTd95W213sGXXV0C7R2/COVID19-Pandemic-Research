@@ -851,3 +851,7 @@ JPSRE v20 e-Stat catalog 000001497969 resource 000011067624、2026-12-08公表�
 
 ## 第186段階：実質賃金取得元再検証
 第186段階 2026-12-18 22:27:53 JST e-Stat検索41表、主要4表終了2008～2015年。現行CSV https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032189777&fileKind=1 HTTP200 RESPONSE_TOO_LARGE 16653823 bytes。2024年報表6 https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040445559&fileKind=4 特定、未取得。既存36月維持、新規0、基準年・定義未確認、S判定・分析許可不変。
+
+
+## 第187段階：実質賃金定義・年報取得試行
+第187段階 2026-12-18 22:29:06 JST JILPT https://www.jil.go.jp/kokunai/statistics/shuyo/0301.html は前年比系列で指数実額と区別。定義候補2020年平均100、5人以上、現金給与総額、持家帰属家賃除くCPI https://www.jil.go.jp/kokunai/blt/backnumber/2026/04/kokunai_01.html 。2024年報表6 43520 bytes SHA256 14e15712db330cfea03b08183c71fcb6018e9cae623b407217e0788bd9e8e6c6 recoveryId c132124e37a1ba72906b63375946aeda282abf84d149c4f72c75d6f768fd8ac1 ARCHIVE_EGRESS_DENIED、書込応答あり読み戻し未確認。新規指数0、既存36月の定義照合未完、S2維持。
