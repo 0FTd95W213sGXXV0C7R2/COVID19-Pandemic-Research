@@ -3481,3 +3481,94 @@ RESEARCH_INDEX、最上位計画、仮説正本、引継ぎ正本を再取得。
 | H10-E09 | 集団属性→H01–09損失 | A05-1.csv、A05-2.csv、X01-1.csv、X01-3.csv、X01-4.csv、X01-5.csv、X01-12.csv、X01-13.csv | 専用CSV未記載 | 07:既存損失の属性別推定 |
 | H10-E10 | H01–09損失→持続・回復 | 専用CSV未記載 | 専用CSV未記載 | 02/05:同一転帰・解除前後と比較期間 |
 追加候補7件は未承認のため正式表に混入しない。次工程は上流H10-E01/H01-E01の既存政策・感染・人流入力を照合し、立証条件を満たす実測観測を確定する。分析再開は明示指示後。新台帳なし、Notion未更新。
+
+
+## 第224段階：H10-E01/H01-E01 上流実測入力確定
+記録日時（JST）：2026-12-19T00:02:32.072+09:00
+研究統合管理ファイル及び第223段階を参照。既存2CSV全行を地域日キーで検査。政策上下限一致を確定日候補とし、不一致は除外。先行陽性報告は同県の暦日差で照合（欠測補間なし）。開始・終了は隣接両日上下限一致のみ。開始前7日と開始日含む7日について政策状態・人流・陽性数の全観測を確認。以下は入力適格性のみ、効果推定なし。
+```json
+{
+  "pref": {
+    "rows": 7755,
+    "unique": 7755,
+    "widthErrors": 0,
+    "prefs": 47,
+    "dates": 165,
+    "period": [
+      "2020-01-16",
+      "2020-06-28"
+    ],
+    "exact": 7708,
+    "ambiguous": 47,
+    "complete": 7708,
+    "policy": {
+      "0": 6253,
+      "1": 1455
+    },
+    "missingMobility": 0,
+    "missingCases": 0,
+    "lags": [
+      {
+        "days": 1,
+        "prior": 7661,
+        "priorAndMobility": 7661
+      },
+      {
+        "days": 7,
+        "prior": 7379,
+        "priorAndMobility": 7379
+      },
+      {
+        "days": 14,
+        "prior": 7050,
+        "priorAndMobility": 7050
+      },
+      {
+        "days": 28,
+        "prior": 6392,
+        "priorAndMobility": 6392
+      }
+    ],
+    "starts": {
+      "2020-04-16": 40,
+      "2020-04-07": 7
+    },
+    "ends": {},
+    "eventsWith7days": 47,
+    "permission": {
+      "NOT_AUTHORIZED": 7755
+    }
+  },
+  "national": {
+    "rows": 889,
+    "unique": 889,
+    "period": [
+      "2020-05-10",
+      "2022-10-15"
+    ],
+    "complete": 889,
+    "regime": {
+      "pre_20220926": 869,
+      "transition_20220926": 1,
+      "post_20220926": 19
+    },
+    "quality": {
+      "HOLD_MIRROR_UNVERIFIED": 889
+    },
+    "permission": {
+      "NOT_AUTHORIZED": 889
+    }
+  },
+  "sources": [
+    {
+      "name": "H01_EMERGENCY_STAYHOME_CASES_PREF_DAY_CANDIDATE_20261218.csv",
+      "sha": "c4ddc71e268a24bd5e1636d22efc7859cf753152"
+    },
+    {
+      "name": "H01_GOOGLE_MOBILITY_POLICY_EPI_NATIONAL_DAY_CANDIDATE_20261218.csv",
+      "sha": "9063ad635a7aefa6fc4a34ec1b5e3a5d3f381a59"
+    }
+  ]
+}
+```
+県日系列は2020年前半のみ、全国一斉指定日は時点固定効果で識別不能、政策選択には開始イベント単位の比較が必要。stayhomeの定義は原典照合未完了、全国Google系列と同一尺度としない。全国系列は報告制度を分離し、ミラー未検証のため許可しない。次工程は既存政策原典とstayhome出典の照合、開始イベント比較群・事前期間の確定。分析停止、許可変更なし、新規台帳なし、Notion未更新。
