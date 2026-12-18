@@ -287,3 +287,35 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 第103段階 JST=2026-12-18T11:13:23.818+09:00：data/analysis_ready/H05_MONTHLY_ECONOMY_EMPLOYMENT_ABSENCE_CANDIDATE_20261218.csv 月次休業者36件既存監査と一致、就業者分母一致36・差異0、11指標共通35月。監査分母保持、休業時間・実労働時間未抽出、NOT_AUTHORIZED。
 
 第104段階 JST=2026-12-18T11:14:58.299+09:00：data/analysis_ready/H05_EMPLOYMENT_WAGE_BASELINE_2017_2024_20261218.csv 2017–2024年96月、同月賃金基準2017–2019年、旧値照合 {"wage":[36,0],"employment":[36,0],"unemployment":[36,0],"rate":[36,0]}。原典再照合・労働時間抽出未完了、NOT_AUTHORIZED。
+
+
+## 第105段階：正式84関係の再抽出・既存成果の部分再照合
+
+記録日時JST：2026-12-18T14:16:12+09:00
+
+正式仮説正本の関係行を全数抽出：H01=8、H02=6、H03=9、H04=7、H05=8、H06=6、H07=8、H08=12、H09=10、H10=10、合計84。以下は既存CSV全行の有限数値ペア再集計（代理・母集団差・原典HOLDを含むため正式昇格ではない）。
+
+- data/analysis_ready/H01_POLICY_GOOGLE_MOBILITY_EPI_NATIONAL_DAILY_20200510_20221015_CANDIDATE.csv Blob=44b3f60efe95f500f13fb3891a8e985a304e60b3
+  - H01-E01 stringency_index × google_residential_pct_change n=889 2020-05-10～2022-10-15
+  - H01-E02 google_residential_pct_change × new_positive_reports n=889 2020-05-10～2022-10-15
+  - H01-E03 new_positive_reports × severe_prevalent n=889 2020-05-10～2022-10-15
+  - H01-E07 severe_prevalent × death_report_increment n=889 2020-05-10～2022-10-15
+- data/analysis_ready/H01_POLICY_GOOGLE_MOBILITY_EPI_FDMA_VRS_WEEKLY_CANDIDATE_20261218.csv Blob=fd630f76b8b5dc1b1cbe3605a7177caf1e4e6427
+  - H01-E04 vrs_second_week_sum × new_positive_reports_sum n=78 2021-04-12～2022-10-03
+  - H01-E05 vrs_second_week_sum × severe_daily_mean n=78 2021-04-12～2022-10-03
+  - H01-E06 severe_daily_mean × transport_difficulty_52_departments_sum n=125 2020-05-11～2022-10-03
+  - H01-E08 transport_difficulty_52_departments_sum × death_report_increment_sum n=125 2020-05-11～2022-10-03
+- data/analysis_ready/H04_SEVEN_VARIABLE_MONTHLY_PROXY_20261218_R2.csv Blob=5332ad193c4885324da3350a79e3be3615d27d40
+  - H04-E01 stringency_mean × real_consumption_yoy_pct n=36 2020-01～2022-12
+  - H04-E03 real_consumption_yoy_pct × restaurant_sales_million_jpy n=48 2020-01～2023-12
+  - H04-E04 restaurant_sales_million_jpy × fsa_stable_pct n=25 2020-02～2022-02
+  - H04-E05 support_decision_amount_100million_jpy_proxy × restaurant_sales_million_jpy n=31 2020-07～2023-03
+  - H04-E06 support_decision_amount_100million_jpy_proxy × fsa_stable_pct n=19 2020-07～2022-02
+  - H04-E07 fsa_stable_pct × restaurant_bankruptcies n=25 2020-02～2022-02
+- data/analysis_ready/H05_ANNUAL_EMPLOYMENT_INCOME_ECONOMY_CANDIDATE_20261218.csv Blob=e3b9ddaf567d52aabd2bacd9270efd9255348c18
+  - H05-E01 gdp_growth_pct × unemployment_pct n=7 2017～2023
+  - H05-E04 unemployment_pct × household_nominal_income_10000_jpy n=6 2017～2023
+  - H05-E05 real_wage_index_2020_100 × household_nominal_income_10000_jpy n=6 2017～2023
+  - H05-E08 household_nominal_income_10000_jpy × poverty_new_pct n=2 2018～2021
+
+H01住宅滞在は予防行動代理、重症ストックは重症化率ではない、接種件数は接種率ではない、搬送は52消防本部部分集計。H04消費世帯・飲食売上・全業種資金繰りの母集団差、支給決定額代理。H05全国集計は個票ではない。旧24/84は正式再判定完了まで維持。残66関係の全数再照合および既存判定との重複除去未完。本分析NOT_AUTHORIZED。新規台帳なし。
