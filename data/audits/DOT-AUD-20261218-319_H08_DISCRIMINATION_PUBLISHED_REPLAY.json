@@ -1,0 +1,245 @@
+{
+  "id": "DOT-AUD-20261218-319",
+  "recorded_jst": "2026-12-18T16:33:37.743+09:00",
+  "input_commit": "40c97cbb3add0a23000d0b7f4c34a7c4aad6cca7",
+  "inputs": {
+    "path": "data/analysis_ready/H08_DISCRIMINATION_HEALTH_PUBLISHED_20261218.csv",
+    "sha256_before": "d931a337e08b9aa85ee5398b82625241a7cfa3fc3593d88ef04a308a2e61f5de",
+    "sha256_after": "cb7b524237c6dbe29589cec3c6420001a7fa198d8f02dcb1190db604797830bd"
+  },
+  "coverage": {
+    "method": "complete enumeration of newly published candidate extract",
+    "N": 14,
+    "k": 14,
+    "rate": 1,
+    "effect_or_count_cells_matched": 34,
+    "effect_or_count_cells_mismatched": 0,
+    "group_n_before_matched": 10,
+    "group_n_before_incorrect": 3,
+    "group_n_before_contradicted_with_exact_n_unresolved": 1,
+    "group_n_after_verified": 13,
+    "group_n_after_blank_unresolved": 1,
+    "cumulative_this_file": 14
+  },
+  "sources": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38735739/",
+      "locator": "abstract: Sapporo cross-sectional, 3626; 63/321 and 152/3305; complements arithmetic only, probable PTSD not clinical diagnosis"
+    },
+    {
+      "url": "https://link.springer.com/article/10.1007/s00127-023-02460-w",
+      "locator": "Tables 1 and 3; October 2020 to March 2021; six centers; K6 >=13; occupational interaction p=0.28"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10020069.2/PMC10020069.2.xml",
+      "sha256": "ccb8fb8dc40434aa09eb95268376b3b96af4d973d5ece6a90d2583523289f504",
+      "locator": "Tab1 and Tab3"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10020069.1/PMC10020069.1.xml",
+      "sha256": "b50cd7e7ce37da165ecddbc1df1d3538709cc6ef0bfbec6de91e3aac6c492214",
+      "locator": "same relevant cells in v1"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36176263/",
+      "locator": "author abstract; 647 healthcare workers; beta coefficients, not OR"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38242539/",
+      "locator": "author abstract; 18,170 Japanese workers aged 20–60, December 2020, socioeconomic adjustment, exposure precedes outcome only as model labeling"
+    }
+  ],
+  "checks": [
+    {
+      "line": 2,
+      "group": "all",
+      "outcome": "probable_PTSD",
+      "statistic": "AOR",
+      "value_and_ci": [
+        4.68,
+        3.36,
+        6.53
+      ],
+      "n_before": "3626",
+      "n_after": "3626",
+      "provenance": "published_result"
+    },
+    {
+      "line": 3,
+      "group": "discrimination",
+      "outcome": "probable_PTSD",
+      "statistic": "count",
+      "value_and_ci": [
+        63
+      ],
+      "n_before": "321",
+      "n_after": "321",
+      "provenance": "published_result"
+    },
+    {
+      "line": 4,
+      "group": "discrimination",
+      "outcome": "no_probable_PTSD",
+      "statistic": "count",
+      "value_and_ci": [
+        258
+      ],
+      "n_before": "321",
+      "n_after": "321",
+      "provenance": "derived_by_subtraction"
+    },
+    {
+      "line": 5,
+      "group": "no_discrimination",
+      "outcome": "probable_PTSD",
+      "statistic": "count",
+      "value_and_ci": [
+        152
+      ],
+      "n_before": "3305",
+      "n_after": "3305",
+      "provenance": "published_result"
+    },
+    {
+      "line": 6,
+      "group": "no_discrimination",
+      "outcome": "no_probable_PTSD",
+      "statistic": "count",
+      "value_and_ci": [
+        3153
+      ],
+      "n_before": "3305",
+      "n_after": "3305",
+      "provenance": "derived_by_subtraction"
+    },
+    {
+      "line": 7,
+      "group": "all",
+      "outcome": "severe_distress",
+      "statistic": "AOR",
+      "value_and_ci": [
+        1.83,
+        1.29,
+        2.59
+      ],
+      "n_before": "5703",
+      "n_after": "5703",
+      "provenance": "published_result"
+    },
+    {
+      "line": 8,
+      "group": "doctor",
+      "outcome": "severe_distress",
+      "statistic": "AOR",
+      "value_and_ci": [
+        1.99,
+        1.15,
+        3.46
+      ],
+      "n_before": "5703",
+      "n_after": "806",
+      "provenance": "published_result"
+    },
+    {
+      "line": 9,
+      "group": "nurse",
+      "outcome": "severe_distress",
+      "statistic": "AOR",
+      "value_and_ci": [
+        1.83,
+        1.25,
+        2.68
+      ],
+      "n_before": "5703",
+      "n_after": "1895",
+      "provenance": "published_result"
+    },
+    {
+      "line": 10,
+      "group": "allied",
+      "outcome": "severe_distress",
+      "statistic": "AOR",
+      "value_and_ci": [
+        2.49,
+        1.62,
+        3.84
+      ],
+      "n_before": "5703",
+      "n_after": "998",
+      "provenance": "published_result"
+    },
+    {
+      "line": 11,
+      "group": "nonclinical",
+      "outcome": "severe_distress",
+      "statistic": "AOR",
+      "value_and_ci": [
+        1.38,
+        0.7,
+        2.68
+      ],
+      "n_before": "5703",
+      "n_after": "",
+      "provenance": "published_result"
+    },
+    {
+      "line": 12,
+      "group": "all",
+      "outcome": "PTSD_symptoms",
+      "statistic": "beta",
+      "value_and_ci": [
+        0.67,
+        0.1,
+        1.23
+      ],
+      "n_before": "647",
+      "n_after": "647",
+      "provenance": "published_result"
+    },
+    {
+      "line": 13,
+      "group": "all",
+      "outcome": "distress",
+      "statistic": "beta",
+      "value_and_ci": [
+        2.43,
+        0.91,
+        3.95
+      ],
+      "n_before": "647",
+      "n_after": "647",
+      "provenance": "published_result"
+    },
+    {
+      "line": 14,
+      "group": "all",
+      "outcome": "workplace_mistreatment",
+      "statistic": "AOR",
+      "value_and_ci": [
+        7.64,
+        5.52,
+        10.6
+      ],
+      "n_before": "18170",
+      "n_after": "18170",
+      "provenance": "published_result"
+    },
+    {
+      "line": 15,
+      "group": "all",
+      "outcome": "workplace_mistreatment",
+      "statistic": "AOR",
+      "value_and_ci": [
+        10.7,
+        8.44,
+        13.6
+      ],
+      "n_before": "18170",
+      "n_after": "18170",
+      "provenance": "published_result"
+    }
+  ],
+  "cause": "The extract repeated the study-wide N on subgroup rows. Exact nonclinical N for the regression cannot be adjudicated: Table 1 shows 2004, No 1088, Yes 63, whereas Table 3 shows 77 (9.0%); those do not give a consistent subgroup denominator. No reverse rounding or denominator imputation.",
+  "status": "READY_FOR_VALIDATION: metadata only; subgroup exact nonclinical N remains unresolved; NOT_AUTHORIZED and formal gates unchanged; no study analysis or pooled estimate",
+  "restart": "Confirm downstream use of corrected group N and check H08 disclosure Figure 4 original image against article body before choosing 41.2 vs 41.3; no duplicate G-MIS replay."
+}
