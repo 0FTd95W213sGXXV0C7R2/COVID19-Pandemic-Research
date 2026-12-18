@@ -1,0 +1,77 @@
+{
+  "id": "DOT-AUD-20261219-351",
+  "recorded_jst": "2026-12-19T08:32:22.801+09:00",
+  "input_commit": "7098d1896a730d8ebe957be8dcc0c17e6a8c5dec",
+  "source": {
+    "url": "https://www.mhlw.go.jp/content/001244169.zip",
+    "bytes": 4791183,
+    "sha256": "0981465ced4439d0c4c94d180006d8c4ff64f5364f0f57e4301765046af6fa88",
+    "saved_path": "data/raw/vrs/001244169.zip",
+    "blob": "017a798792ca19d287ff4047b50ff1cef831782b",
+    "physical_byte_match": true,
+    "inner": "prefecture (1).ndjson",
+    "spec": "https://www.mhlw.go.jp/content/001238245.pdf#page=3"
+  },
+  "inputs": [
+    {
+      "path": "data/analysis_unified/rh10/collection_v1/E00-13_age_daily_vrs_20240409/H01_VRS_prefecture_age_daily.csv.gz",
+      "sha256": "97f09de7cc1e4fc6042aa058c0a3d04f24a82df5c7fd136f11c587c41ff1091c"
+    },
+    {
+      "path": "data/analysis_ready/H01_VRS_PREF_WEEK_DOSE_OBSERVED_CANDIDATE_20261219.csv",
+      "sha256": "311631fd5274b2615e158eb33ea92b98ddb36a83439a2d52877407cdff34f872"
+    },
+    {
+      "path": "data/analysis_ready/H01_VRS_POLICY_PANEL_PREF_WEEK_DOSE_CANDIDATE_20261219.csv",
+      "sha256": "78d5079360d34373214bdeda8cdd13301505b82c3a82d3bdb8fd716794fae044"
+    }
+  ],
+  "coverage": {
+    "N": 496928,
+    "k": 496928,
+    "rate": 1,
+    "matching": 496928,
+    "mismatching": 0,
+    "indeterminate": 0,
+    "unique_cumulative": 496928,
+    "method": "原本830350行を全数走査し性別のみ合算して日×県×年齢×回次×死亡区分で全数照合。週・パネルは派生値として別集計。"
+  },
+  "results": {
+    "raw_rows": 830350,
+    "raw_flags": {
+      "False:False": 756124,
+      "False:True": 74226
+    },
+    "daily_rows": 496928,
+    "daily_mismatches": [],
+    "daily_mismatch_count": 0,
+    "daily_missing": 0,
+    "weekly_rows": 31813,
+    "weekly_expected": 31813,
+    "weekly_mismatches": 0,
+    "panel_rows": 41454,
+    "panel_mismatches": 0,
+    "panel_examples": [],
+    "panel_status": {
+      "BEFORE_SOURCE_START": 15792,
+      "OBSERVED": 10286,
+      "NO_RECORD": 15376
+    },
+    "all_counts": 423899226,
+    "sum_by_dose": {
+      "1": 97724739,
+      "2": 97171347,
+      "3": 82727196,
+      "4": 37016141,
+      "5": 102
+    }
+  },
+  "replay": "data/audits/dot_20261219_351/replay.py",
+  "limits": [
+    "医療従事者フラグtrueの原本行なし。別配信・全住民とは区別し、接種回数は人数・接種率ではない。",
+    "死亡フラグは接種者の死亡済み／存命の属性。死因、死亡日、接種との因果、死亡人数を示さない。未知年齢はUNKのまま。",
+    "記録のない回次週を0にせず、観測後の累積は記録分だけ。人口代理分母は割り算の確認のみ、採用適合は未判定。",
+    "対象原本・候補変換の品質確認のみ。正式採否・HOLD・分析許可不変。"
+  ],
+  "next": "ADB追加26週の省PDF直接照合または新規入力差分。"
+}
