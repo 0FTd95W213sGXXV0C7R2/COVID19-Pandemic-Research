@@ -821,3 +821,8 @@ JPSRE v20 e-Stat catalog 000001497969 resource 000011067624、2026-12-08公表�
 ## 第179段階：REQ-065四半期取得・管理正本反映
 記録日時：2026-12-18 22:15:25 JST
 年次原本保存試行：ARCHIVE_EGRESS_DENIED、recoveryId 5cb5e75e2c7f3e3bd9daeae6d036094f7ca2d373f453c86a481faeaa9cbcc0a7、読み戻し未確認。四半期原系列 https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040549084&fileKind=1 SHA256 f39538fe1557619160cd1741705e17fec8d623cb91813d36ec0a8cfc9569bf92、140×33セル、131値。候補CSV data/analysis_ready/H05_REAL_GDP_QUARTERLY_CANDIDATE_20261218.csv Blob 621322d310b8e7cf6e2cbad4264afea19a983afa 読み戻し true。年次と四半期合計差（10億円）[[1994,0],[1995,0.1],[1996,0.1],[1997,0],[1998,0.1],[1999,0.1],[2000,0],[2001,-0.1],[2002,0],[2003,0],[2004,0],[2005,0.1],[2006,0.1],[2007,-0.1],[2008,0],[2009,0],[2010,0],[2011,0],[2012,0],[2013,-0.1],[2014,0],[2015,0.1],[2016,-0.1],[2017,0],[2018,0],[2019,0],[2020,0.1],[2021,0],[2022,-0.1],[2023,0],[2024,0],[2025,0]]。管理正本読み戻し true。S1・分析許可維持、雇用等との四半期結合未実施。
+
+
+## 第180段階：四半期GDP・雇用・賃金候補結合
+記録日時：2026-12-18 22:16:46 JST
+入力 H05_MONTHLY_ECONOMY_EMPLOYMENT_ABSENCE_CANDIDATE_20261218.csv / H05_REAL_GDP_QUARTERLY_CANDIDATE_20261218.csv Blob 27f75e186c415d6c00e1d8118e3a8c3b0e2420df / 621322d310b8e7cf6e2cbad4264afea19a983afa。2020–2023年16四半期、3月全数値が揃う場合のみ単純平均（公式四半期失業率とは区別）、GDP前年同期比算出。共通観測 {"unemployment_rate_pct":12,"employment_10000":12,"labour_force_10000":12,"unemployed_10000":12,"real_wage_index":12,"absent_total_10000":12}。実労働時間・非正規雇用者数は年次値複製禁止、未結合。休業者数は実労働時間でない。賃金指数基準・季調原典未再照合。出力 data/analysis_ready/H05_QUARTERLY_GDP_EMPLOYMENT_WAGE_CANDIDATE_20261218.csv Blob 92655062c19763bdf3111d1f421a3f724118b21d 読み戻し true。S判定・分析許可変更なし。
