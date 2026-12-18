@@ -271,3 +271,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 第95段階 JST=2026-12-18T11:01:06.193+09:00：data/analysis_ready/H06_H10_GUARANTEE_WITHOUT_GUARANTOR_FY2018_2025_20261218.csv 全国2018～2025年度8行、割合丸め8/8一致。旧全国承諾件数との差を保持。原典 https://www.chusho.meti.go.jp/kinyu/keieihosyou/download/kyokai_all.pdf#page=1。適格者申請率ではない。地域別追加取得未完、2020年度HOLD維持、NOT_AUTHORIZED。
 
 第96段階 JST=2026-12-18T11:03:05.415+09:00：2022年度原典掲載協会順と2020年度保存CSVの名称順 51/51一致。原典 https://www.chusho.meti.go.jp/kinyu/shikinguri/hosho/jisseki/02/r4_all.pdf#page=1。PDF直接取得不可、通期数値なし。金融機関別上半期資料は掲載条件あり、代用せず。追加数値0、HOLD維持。
+
+第97段階 JST=2026-12-18T11:04:24.193+09:00：data/analysis_ready/H06_JFC_COVID_LOAN_DECISIONS_MONTHLY_20261218.csv 日本公庫融資決定累計21時点、月次差分20件。原典 https://www.jfc.go.jp/n/ir/pdf/2022jfs00.pdf#page=19。初月差分なし、実行額・地域別・適格者申請率とは区別。NOT_AUTHORIZED。
