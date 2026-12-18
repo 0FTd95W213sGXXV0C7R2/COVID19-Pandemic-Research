@@ -221,3 +221,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 第66段階 JST=2026-12-18T09:43:20.625+09:00：https://pmc.ncbi.nlm.nih.gov/articles/PMC8394951/pdf/#page=8 Table 5 確認可能な継続・新規孤立2群×4転帰8推定値を data/analysis_ready/H03_JACSIS_ISOLATION_MENTAL_HEALTH_PUBLISHED_20261218.csv に保存 Blob=29fce216007f3f06df5766d08228aa65c4b588d2 commit=68fdbe6cbadbacb6d51983a16a4c7f4699aa2b87。新規孤立の心理的苦痛・自殺念慮CIは1を含む。継続孤立の自殺念慮ORは1未満。孤独感・感染恐怖は標準化β、CI未収録。孤立解消群・調整因子詳細・原本PDF未取得。独自分析なし、24/84維持、NOT_AUTHORIZED。チェックポイント 4b8cd5132bd63af40c2bf9205dd9397883d51462。
 
 第67段階 JST=2026-12-18T09:44:32.437+09:00：第60–66段階成果6 CSVのBlob照合6/6一致、REQ-011/012/013既存行更新 27f70fcba5023eea876b7717064587017119092a、REQ-011/013限定取得、REQ-012直接規模未確認維持。原典独立再照合・孤立解消群未取得、24/84維持、NOT_AUTHORIZED。チェックポイント 4e8675d12b5b23e3b3d0fe3b323b24b149ab2a41。
+
+第68段階 JST=2026-12-18T09:47:01.721+09:00：既存S07 data/analysis_items/ethics_redesign_stage2_20261217/literature_evidence_8.csv Blob=a90ea97debb84bd2bb6a1844944894e634708070 の4分子分母を data/analysis_ready/REQ014_INFECTION_ANXIETY_MEDICAL_ACCESS_PUBLISHED_20261218.csv に構造化、Blob=cb5a330fad8fa071b7f68abd2b2aef0a974c8cca、659人の同一標本、原著独立照合なし、尺度詳細未確認。REQ-014更新、H04/H08直接関係未充足、24/84維持、NOT_AUTHORIZED。
