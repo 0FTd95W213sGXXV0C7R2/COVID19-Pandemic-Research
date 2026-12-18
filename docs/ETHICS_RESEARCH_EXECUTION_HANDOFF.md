@@ -458,3 +458,7 @@ data/analysis_ready/H07_LIFESTYLE_ACHIEVEMENT_PUBLISHED_20261218.csv：52値、2
 
 ### 第133段階 (2026-12-18T14:52:09.349+09:00)
 data/analysis_ready/H07_LIFESTYLE_ACHIEVEMENT_PUBLISHED_20261218.csv に2019年度朝食・就寝各20値追加、計144行、キー重複0、Blob 4ae82bdfc2579288e390622c5fd33affa4fa0dd5。原典 https://www.nier.go.jp/19chousakekkahoukoku/report/data/19qn_05.pdf#page=18 。回答人数区分1～4：小学校朝食902176/89956/37936/10550、就寝405117/442056/161113/32295（同PDF page=2）；中学校朝食804498/105025/48361/19479、就寝329766/432856/173839/40640（page=5）。教科別有効標本数とは未照合。2020年度調査中止 https://www.nier.go.jp/20chousa/20chousa.html 。2022未取得、年度間難易度差・交絡あり、H07-E08補助証拠、NOT_AUTHORIZED、正式昇格なし。
+
+
+### 第134段階 (2026-12-18T15:02:02.998+09:00)
+農林水産省食育白書から生活習慣公表割合18値を補助証拠として記録。年度順2019/2022/2023、単位%：朝食欠食小4.6/5.6/6.1、中6.9/8.1/8.7；就寝不規則小18.6/18.5/19.0、中22.0/20.0/21.8；起床不規則小8.4/9.6/9.4、中7.1/7.7/8.3。回答「あまりしていない」「全くしていない」の合計。出典 https://www.maff.go.jp/j/syokuiku/wpaper/r1/r1_h/book/part2/chap1/b2_c1_1_01.html ; https://www.maff.go.jp/j/syokuiku/wpaper/r4/r4_h/book/part2/chap1/b2_c1_1_01.html ; https://www.maff.go.jp/j/syokuiku/r5/r5_h/book/part2/chap1/b2_c1_1_01.html 。2022年度の正答率クロス集計は未取得、既存144行に混入させない。NOT_AUTHORIZED、正式昇格なし。
