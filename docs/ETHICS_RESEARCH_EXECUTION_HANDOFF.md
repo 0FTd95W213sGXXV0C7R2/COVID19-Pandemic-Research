@@ -235,3 +235,5 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 第75段階 JST=2026-12-18T09:56:57.290+09:00：TDB原典 https://www.tdb.co.jp/resource/files/assets/d4b8e8ee91d1489c9a2abd23a4bb5219/979c2e578b09490aa3c37abf300309c3/p210401.pdf#page=1 月別表24月、年度合計784/715一致。data/analysis_ready/H04_TDB_RESTAURANT_BANKRUPTCY_MONTHLY_20261218.csv と data/analysis_ready/H04_FIVE_VARIABLE_MONTHLY_CANDIDATE_20261218.csv 保存、完全5変数候補14月、前年比付き12月。法的整理・負債1000万円以上のみ、資金繰り・原本PDF・変数管理更新未完、24/84維持、NOT_AUTHORIZED。
 
 第76段階 JST=2026-12-18T09:58:28.704+09:00：日銀短観資金繰り判断DI全産業6時点24値を data/analysis_ready/H04_BOJ_CASHFLOW_DI_QUARTERLY_20261218.csv 保存、重複8値一致。REQ-017部分取得、REQ-018未取得。全産業と飲食業を区別、月次補間なし、支援・期間延長・結合未完、24/84維持、NOT_AUTHORIZED。出典 https://www.boj.or.jp/statistics/tk/yoshi/tk2003.htm;https://www.boj.or.jp/statistics/tk/yoshi/tk2006.htm;https://www.boj.or.jp/statistics/tk/yoshi/tk2012.htm;https://www.boj.or.jp/statistics/tk/yoshi/tk2103.htm。
+
+第77段階 JST=2026-12-18T09:59:39.524+09:00：既存5変数月次と全産業資金繰りDIを四半期候補 data/analysis_ready/H04_SIX_VARIABLE_QUARTERLY_CANDIDATE_20261218.csv に集計、5四半期中4完全候補。消費は月次前年比の単純平均（四半期前年比ではない）、DIは期末月調査値、2020Q1陽性欠測、補間なし。原典再照合・業種別DI・期間延長・支援指標・変数管理更新未完。24/84維持、NOT_AUTHORIZED。
