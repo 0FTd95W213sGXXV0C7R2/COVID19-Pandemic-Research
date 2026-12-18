@@ -3698,3 +3698,8 @@ P01-6既存統一CSVの2020年区間から解除境界を下限・上限とし�
 ## 第237段階：厚労省県週PCR実施件数の直接取得
 記録日時（JST）：2026-12-19T08:05:53.908+09:00
 原典 https://www.mhlw.go.jp/content/10906000/000877418.pdf、掲載元 https://www.mhlw.go.jp/stf/newpage_23287.html 。2021-12-27～2022-01-02、回答締切2022-01-06、公表2022-01-07、暫定値。47県47行、合計195293で原典一致。成果 data/analysis_ready/H01_MHLW_PCR_PREF_WEEK_CANDIDATE_20261219.csv Blob=72c5dfbdcceeb199a6b4d6a2f97b4725dc39f5df commit=ae5c554c14465ce1969bca2aa1befd3df331dc35 読戻し=true。人数と件数は別系列、陽性率算出なし。既存東洋経済系列との重複なし、直接照合未実施。対象内残88週、異種候補を含む期間カバー38/126週。次は日別報道発表の週次PDFリンクを探索し直接集計系列を拡張。分析停止・許可変更なし、Notion未更新。
+
+
+## 第238段階：国立保健医療科学院アーカイブから県週PCR追加
+記録日時（JST）：2026-12-19T08:06:59.585+09:00
+原典転載 https://h-crisis.niph.go.jp/wp-content/uploads/2022/02/000896611.pdf、2022-01-31～02-06、回答締切02-10、公表日未確認のため空欄。47県合計1073516原典一致。既存CSV data/analysis_ready/H01_MHLW_PCR_PREF_WEEK_CANDIDATE_20261219.csv に追記、計94行、commit=5f3ed20af2c4e13726b5fc0c77814f661e896af5 読戻し=true。追加候補 https://h-crisis.niph.go.jp/wp-content/uploads/2022/03/000911500.pdf (02-28～03-06) と https://h-crisis.niph.go.jp/archives/282675/ (01-24～01-30) を発見、未抽出。異種系列込み39/126週、残87週、公式直接系列2/126週。分析停止・許可変更なし、Notion未更新。
