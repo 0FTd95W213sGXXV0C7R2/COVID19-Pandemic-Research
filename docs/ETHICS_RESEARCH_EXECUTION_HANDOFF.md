@@ -867,3 +867,7 @@ JPSRE v20 e-Stat catalog 000001497969 resource 000011067624、2026-12-08公表�
 
 ## 第190段階：名目・実質賃金長期時系列取得試行
 第190段階 2026-12-18 22:33:30 JST 現行長期時系列表7 名目 https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032189720&fileKind=4 774144 bytes SHA256 d0210817db0046b41f32ba82e5003265d5e7bb2c8cb2bbd8248c3d04703ce5c9 recovery 6df162625a11dace6d84de44ac87b11b439c42500b37948e23f4861ef3c9a989；表25-1 実質 https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032189738&fileKind=4 100864 bytes SHA256 1d5c2093e18b8590f4f2652ec0fa6d25c39aea36f7d9973e86b770824ade3a36 recovery a1a09a05f7d1220234c0ba080a81cfd1473b5f9d56676ddc336ec1ee88cb9643。両方HTTP200 ARCHIVE_EGRESS_DENIED 書込未確認。CPI96月 data/analysis_ready/H05_CPI_EX_IMPUTED_RENT_MONTHLY_2017_2024_20261218.csv。名目・実質新規0、再構成0。REQ-021 S2維持、一時保留し他不足変数へ移行推奨。
+
+
+## 第191段階：医療中断公表値抽出
+第191段階 2026-12-18 22:37:13 JST Ishikawa 2025 https://pmc.ncbi.nlm.nih.gov/articles/PMC12087208/ Table2 疾患全体3行抽出 data/analysis_ready/H03_CHRONIC_CARE_INTERRUPTION_PUBLISHED_20261218.csv。割合再計算3/3丸め一致。高血圧イベント本文2519対表5061、糖尿病Table1 N合計23368対Table2 23357、脂質異常症28725対28670。410911は疾患別解析Nと区別。60日閾値は中断継続期間ではなくREQ010未充足。政策因果・身体健康転帰・支援との結合なし。S1維持、NOT_AUTHORIZED。
