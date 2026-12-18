@@ -1,0 +1,524 @@
+{
+  "id": "DOT-AUD-20261219-349",
+  "recorded_jst": "2026-12-19T07:31:17.069+09:00",
+  "input_commit": "ecfb2fa263dc1ea409620307330c7336977776db",
+  "inputs": [
+    {
+      "path": "data/analysis_ready/H04_H06_H10_FISCAL_YEAR_GUARANTEE_ECONOMY_CANDIDATE_20261218.csv",
+      "git_blob": "463132d04d99a822363ed0ad315616ed601a5364",
+      "sha256": "2a981b221555406cf1969a3cda1795ce0e3d8f28b47410502542eefbf7ddf830"
+    },
+    {
+      "path": "data/analysis_ready/H04_EXTENDED_FIVE_VARIABLE_MONTHLY_CANDIDATE_20261218.csv",
+      "git_blob": "601ef1d317de83ce4866eccf05dee23a188c77a2",
+      "sha256": "036517b0c9c46312c4f5826fac5452c8dd108327b8cb75d8f8a3989c1fc17470"
+    },
+    {
+      "path": "data/analysis_ready/H04_BOJ_CASHFLOW_DI_2017_2023_VERIFIED_20261218.csv",
+      "git_blob": "62a9988d6ca97915dd2e651d525a437afcf3c60b",
+      "sha256": "ce4e35f333f429c8cc6b4222495942f1a303f27e530918531a237cbfc437cd1f"
+    },
+    {
+      "path": "data/analysis_ready/H04_H06_H10_CREDIT_GUARANTEE_ANNUAL_20261218.csv",
+      "git_blob": "0f1de06fc0806c08dbb735af95759f7cf50b5317",
+      "sha256": "d3a3b745f3632fb55ceec781a625fa4dd5281623fd0abdd6948e763d33dc5543"
+    }
+  ],
+  "official_source": {
+    "url": "https://www.stat-search.boj.or.jp/ssi/mtshtml/co_q_7.html",
+    "sha256": "ccb9bea2b817160984e0e2ebb707b212e68d34ee8e5084994399f2a2f016e141",
+    "bytes": 33497,
+    "columns": [
+      "CO'TK99F0000609GCQ01000",
+      "CO'TK99F0000609GCQ02000",
+      "CO'TK99F0000609GCQ03000"
+    ],
+    "unit": "%ポイント",
+    "definition": "全国短観・全産業の実績、資金繰りが楽と答えた比率から苦しいと答えた比率を引いた値。大企業・中堅企業・中小企業別。",
+    "vintage_break_notice": "https://www.boj.or.jp/statistics/outline/notice_2022/not220301a.htm",
+    "definition_source": "https://www.boj.or.jp/statistics/tk/yoshi/tk2203.htm"
+  },
+  "direct": {
+    "N": 84,
+    "k": 84,
+    "rate": 1,
+    "matching": 84,
+    "mismatching": 0,
+    "indeterminate": 0,
+    "unique_cumulative": 84,
+    "method": "bounded purposive census; direct official HTML bytes parsed by table cells, same 28 dates in official-source web rendition.",
+    "coordinates": [
+      [
+        "2017-03",
+        24,
+        24,
+        9
+      ],
+      [
+        "2017-06",
+        25,
+        24,
+        11
+      ],
+      [
+        "2017-09",
+        24,
+        24,
+        11
+      ],
+      [
+        "2017-12",
+        24,
+        24,
+        11
+      ],
+      [
+        "2018-03",
+        23,
+        23,
+        12
+      ],
+      [
+        "2018-06",
+        24,
+        24,
+        13
+      ],
+      [
+        "2018-09",
+        23,
+        24,
+        12
+      ],
+      [
+        "2018-12",
+        23,
+        23,
+        12
+      ],
+      [
+        "2019-03",
+        22,
+        22,
+        12
+      ],
+      [
+        "2019-06",
+        21,
+        22,
+        12
+      ],
+      [
+        "2019-09",
+        22,
+        22,
+        12
+      ],
+      [
+        "2019-12",
+        21,
+        22,
+        11
+      ],
+      [
+        "2020-03",
+        18,
+        19,
+        8
+      ],
+      [
+        "2020-06",
+        10,
+        7,
+        -1
+      ],
+      [
+        "2020-09",
+        10,
+        7,
+        2
+      ],
+      [
+        "2020-12",
+        11,
+        10,
+        4
+      ],
+      [
+        "2021-03",
+        14,
+        11,
+        6
+      ],
+      [
+        "2021-06",
+        15,
+        14,
+        8
+      ],
+      [
+        "2021-09",
+        16,
+        13,
+        9
+      ],
+      [
+        "2021-12",
+        16,
+        14,
+        8
+      ],
+      [
+        "2022-03",
+        15,
+        13,
+        6
+      ],
+      [
+        "2022-06",
+        15,
+        14,
+        9
+      ],
+      [
+        "2022-09",
+        13,
+        14,
+        8
+      ],
+      [
+        "2022-12",
+        12,
+        13,
+        8
+      ],
+      [
+        "2023-03",
+        11,
+        13,
+        7
+      ],
+      [
+        "2023-06",
+        13,
+        13,
+        8
+      ],
+      [
+        "2023-09",
+        12,
+        15,
+        8
+      ],
+      [
+        "2023-12",
+        13,
+        15,
+        7
+      ]
+    ]
+  },
+  "derived_replay": {
+    "tested": 218,
+    "matching": 218,
+    "scope": "年度候補10行の既存結合・集計の再現。月次CSVとDOT347確認済み全国信用保証60値を再利用。短観の翌年3月21セルは原典84値の一部。218セルを新規原値監査として数えない。",
+    "formula": "4月から翌年3月。政策の同一年度日数加重平均は全12月の値がある場合のみ。消費の前年比は月別前年比の単純平均で年度実質消費前年比ではない。売上前年比は年度内12月合計どうし。倒産負債は全12月を要する。",
+    "checks": [
+      {
+        "FY": 2014,
+        "expected": {
+          "months": 0,
+          "guarantee_approvals_count": "714340",
+          "guarantee_approvals_million_jpy": "8939404",
+          "guarantee_outstanding_count": "2949589",
+          "guarantee_outstanding_million_jpy": "27701740",
+          "subrogation_count": "49771",
+          "subrogation_million_jpy": "526570",
+          "reporting_regime": "",
+          "calendar_days": "",
+          "policy_days": "",
+          "stringency_weighted_mean": "",
+          "cases_days": "",
+          "cases_sum": "",
+          "mean_monthly_real_consumption_yoy_pct": "",
+          "restaurant_sales_million_jpy": "",
+          "prior_year_sales_million_jpy": "",
+          "sales_yoy_pct": "",
+          "restaurant_bankruptcies": "",
+          "restaurant_debt_million_jpy": ""
+        },
+        "mismatches": [],
+        "months_with_debt": 0
+      },
+      {
+        "FY": 2015,
+        "expected": {
+          "months": 0,
+          "guarantee_approvals_count": "694526",
+          "guarantee_approvals_million_jpy": "8967054",
+          "guarantee_outstanding_count": "2796391",
+          "guarantee_outstanding_million_jpy": "25761647",
+          "subrogation_count": "44338",
+          "subrogation_million_jpy": "445256",
+          "reporting_regime": "",
+          "calendar_days": "",
+          "policy_days": "",
+          "stringency_weighted_mean": "",
+          "cases_days": "",
+          "cases_sum": "",
+          "mean_monthly_real_consumption_yoy_pct": "",
+          "restaurant_sales_million_jpy": "",
+          "prior_year_sales_million_jpy": "",
+          "sales_yoy_pct": "",
+          "restaurant_bankruptcies": "",
+          "restaurant_debt_million_jpy": ""
+        },
+        "mismatches": [],
+        "months_with_debt": 0
+      },
+      {
+        "FY": 2016,
+        "expected": {
+          "months": 0,
+          "guarantee_approvals_count": "663183",
+          "guarantee_approvals_million_jpy": "8534785",
+          "guarantee_outstanding_count": "2623498",
+          "guarantee_outstanding_million_jpy": "23873792",
+          "subrogation_count": "40439",
+          "subrogation_million_jpy": "397896",
+          "reporting_regime": "",
+          "large_di": 24,
+          "medium_di": 24,
+          "small_di": 9,
+          "di_survey_month": "2017-03",
+          "calendar_days": "",
+          "policy_days": "",
+          "stringency_weighted_mean": "",
+          "cases_days": "",
+          "cases_sum": "",
+          "mean_monthly_real_consumption_yoy_pct": "",
+          "restaurant_sales_million_jpy": "",
+          "prior_year_sales_million_jpy": "",
+          "sales_yoy_pct": "",
+          "restaurant_bankruptcies": "",
+          "restaurant_debt_million_jpy": ""
+        },
+        "mismatches": [],
+        "months_with_debt": 0
+      },
+      {
+        "FY": 2017,
+        "expected": {
+          "months": 0,
+          "guarantee_approvals_count": "632930",
+          "guarantee_approvals_million_jpy": "8051386",
+          "guarantee_outstanding_count": "2473377",
+          "guarantee_outstanding_million_jpy": "22215070",
+          "subrogation_count": "35984",
+          "subrogation_million_jpy": "351690",
+          "reporting_regime": "",
+          "large_di": 23,
+          "medium_di": 23,
+          "small_di": 12,
+          "di_survey_month": "2018-03",
+          "calendar_days": "",
+          "policy_days": "",
+          "stringency_weighted_mean": "",
+          "cases_days": "",
+          "cases_sum": "",
+          "mean_monthly_real_consumption_yoy_pct": "",
+          "restaurant_sales_million_jpy": "",
+          "prior_year_sales_million_jpy": "",
+          "sales_yoy_pct": "",
+          "restaurant_bankruptcies": "",
+          "restaurant_debt_million_jpy": ""
+        },
+        "mismatches": [],
+        "months_with_debt": 0
+      },
+      {
+        "FY": 2018,
+        "expected": {
+          "months": 0,
+          "guarantee_approvals_count": "633614",
+          "guarantee_approvals_million_jpy": "8072811",
+          "guarantee_outstanding_count": "2332923",
+          "guarantee_outstanding_million_jpy": "21080871",
+          "subrogation_count": "36036",
+          "subrogation_million_jpy": "345948",
+          "reporting_regime": "",
+          "large_di": 22,
+          "medium_di": 22,
+          "small_di": 12,
+          "di_survey_month": "2019-03",
+          "calendar_days": "",
+          "policy_days": "",
+          "stringency_weighted_mean": "",
+          "cases_days": "",
+          "cases_sum": "",
+          "mean_monthly_real_consumption_yoy_pct": "",
+          "restaurant_sales_million_jpy": "",
+          "prior_year_sales_million_jpy": "",
+          "sales_yoy_pct": "",
+          "restaurant_bankruptcies": "",
+          "restaurant_debt_million_jpy": ""
+        },
+        "mismatches": [],
+        "months_with_debt": 0
+      },
+      {
+        "FY": 2019,
+        "expected": {
+          "months": 3,
+          "guarantee_approvals_count": "671583",
+          "guarantee_approvals_million_jpy": "8938970",
+          "guarantee_outstanding_count": "2241042",
+          "guarantee_outstanding_million_jpy": "20805320",
+          "subrogation_count": "35337",
+          "subrogation_million_jpy": "338636",
+          "reporting_regime": "PRE_CHANGE",
+          "large_di": 18,
+          "medium_di": 19,
+          "small_di": 8,
+          "di_survey_month": "2020-03",
+          "calendar_days": "",
+          "policy_days": "",
+          "stringency_weighted_mean": "",
+          "cases_days": "",
+          "cases_sum": "",
+          "mean_monthly_real_consumption_yoy_pct": "",
+          "restaurant_sales_million_jpy": "",
+          "prior_year_sales_million_jpy": "",
+          "sales_yoy_pct": "",
+          "restaurant_bankruptcies": "",
+          "restaurant_debt_million_jpy": ""
+        },
+        "mismatches": [],
+        "months_with_debt": 0
+      },
+      {
+        "FY": 2020,
+        "expected": {
+          "months": 12,
+          "guarantee_approvals_count": "1946610",
+          "guarantee_approvals_million_jpy": "35123414",
+          "guarantee_outstanding_count": "3116098",
+          "guarantee_outstanding_million_jpy": "41981685",
+          "subrogation_count": "23213",
+          "subrogation_million_jpy": "242955",
+          "calendar_days": 365,
+          "policy_days": 365,
+          "stringency_weighted_mean": 38.985424657534246,
+          "cases_days": 365,
+          "cases_sum": 470656,
+          "mean_monthly_real_consumption_yoy_pct": -4.7333333333333325,
+          "restaurant_sales_million_jpy": 16579072,
+          "prior_year_sales_million_jpy": 24511624,
+          "sales_yoy_pct": -32.362408953401044,
+          "restaurant_bankruptcies": 715,
+          "restaurant_debt_million_jpy": "",
+          "reporting_regime": "PRE_CHANGE",
+          "large_di": 14,
+          "medium_di": 11,
+          "small_di": 6,
+          "di_survey_month": "2021-03"
+        },
+        "mismatches": [],
+        "months_with_debt": 3
+      },
+      {
+        "FY": 2021,
+        "expected": {
+          "months": 12,
+          "guarantee_approvals_count": "547134",
+          "guarantee_approvals_million_jpy": "7721985",
+          "guarantee_outstanding_count": "3155786",
+          "guarantee_outstanding_million_jpy": "41881733",
+          "subrogation_count": "20816",
+          "subrogation_million_jpy": "242551",
+          "calendar_days": 365,
+          "policy_days": 365,
+          "stringency_weighted_mean": 48.68843835616438,
+          "cases_days": 365,
+          "cases_sum": 6046972,
+          "mean_monthly_real_consumption_yoy_pct": 1.7916666666666663,
+          "restaurant_sales_million_jpy": 15043261,
+          "prior_year_sales_million_jpy": 16579072,
+          "sales_yoy_pct": -9.263552266375342,
+          "restaurant_bankruptcies": 534,
+          "restaurant_debt_million_jpy": 47367,
+          "reporting_regime": "PRE_CHANGE",
+          "large_di": 15,
+          "medium_di": 13,
+          "small_di": 6,
+          "di_survey_month": "2022-03"
+        },
+        "mismatches": [],
+        "months_with_debt": 12
+      },
+      {
+        "FY": 2022,
+        "expected": {
+          "months": 12,
+          "guarantee_approvals_count": "559867",
+          "guarantee_approvals_million_jpy": "8212285",
+          "guarantee_outstanding_count": "3164036",
+          "guarantee_outstanding_million_jpy": "40420202",
+          "subrogation_count": "30148",
+          "subrogation_million_jpy": "350955",
+          "calendar_days": 365,
+          "policy_days": 275,
+          "stringency_weighted_mean": "",
+          "cases_days": 365,
+          "cases_sum": 26872240,
+          "mean_monthly_real_consumption_yoy_pct": 0.8499999999999996,
+          "restaurant_sales_million_jpy": 18661039,
+          "prior_year_sales_million_jpy": 15043261,
+          "sales_yoy_pct": 24.04916061750175,
+          "restaurant_bankruptcies": 514,
+          "restaurant_debt_million_jpy": 44304,
+          "reporting_regime": "MIXED",
+          "large_di": 11,
+          "medium_di": 13,
+          "small_di": 7,
+          "di_survey_month": "2023-03"
+        },
+        "mismatches": [],
+        "months_with_debt": 12
+      },
+      {
+        "FY": 2023,
+        "expected": {
+          "months": 9,
+          "guarantee_approvals_count": "619782",
+          "guarantee_approvals_million_jpy": "9998343",
+          "guarantee_outstanding_count": "2943038",
+          "guarantee_outstanding_million_jpy": "36459694",
+          "subrogation_count": "43830",
+          "subrogation_million_jpy": "494647",
+          "reporting_regime": "POST_CHANGE",
+          "calendar_days": "",
+          "policy_days": "",
+          "stringency_weighted_mean": "",
+          "cases_days": "",
+          "cases_sum": "",
+          "mean_monthly_real_consumption_yoy_pct": "",
+          "restaurant_sales_million_jpy": "",
+          "prior_year_sales_million_jpy": "",
+          "sales_yoy_pct": "",
+          "restaurant_bankruptcies": "",
+          "restaurant_debt_million_jpy": ""
+        },
+        "mismatches": [],
+        "months_with_debt": 9
+      }
+    ]
+  },
+  "limits": [
+    "年度末信用保証残高と月末平均残高を置換しない。承諾・代位弁済は年度フロー、残高はストック。",
+    "短観の翌3月は期末に近い調査実績で、年度平均／会計残高／全国の全企業ではない。2022年3月対象見直しをまたぐ固定パネルとは扱わない。",
+    "FY2020の負債額は3/12月だけあり年度値は空欄。COMPLETE_7_CANDIDATEは全列充足を意味しない。FY2022は政策275/365日で年度平均空欄、報告制度混在。FY2019は3月分ではなく3か月分、FY2023は9か月分の入力範囲のみ、年度主系列を補間しない。",
+    "月次入力全列の一次原典監査、研究QA・HOLD・採否・分析許可の変更なし。"
+  ],
+  "next": "帝国データバンクの月次飲食店倒産と負債提供範囲、または新規・変更入力の独立原典監査。"
+}
