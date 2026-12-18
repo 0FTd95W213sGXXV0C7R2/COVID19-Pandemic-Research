@@ -1,0 +1,97 @@
+{
+  "id": "DOT-AUD-20261218-333",
+  "recorded_jst": "2026-12-18T23:30:17.614+09:00",
+  "input_commit": "19010971f65991366d0672f6f6b1cdaec4c402e0",
+  "input_path": "data/analysis_ready/H06_FIRM_SUPPORT_PSM_DID_PUBLISHED_20261218.csv",
+  "source": {
+    "url": "https://risk.ier.hit-u.ac.jp/English/dp22-5_rcesr.pdf",
+    "release": "RCESR DP22-5",
+    "table6_pdf_page": 47,
+    "table6_printed_page": 46,
+    "definitions_page": 41,
+    "method_pdf_pages": [
+      23,
+      24
+    ],
+    "bytes": 465838,
+    "sha256": "e9c3ff058e2f79f6204fc3c1cfed257d6cd65987abab92908b565e597624046f",
+    "verification": "発行元別GETとバイト一致。"
+  },
+  "coverage": {
+    "N": 40,
+    "k": 40,
+    "rate": 1,
+    "matching": 40,
+    "mismatching": 0,
+    "indeterminate": 0,
+    "cumulative_unique": 40,
+    "fields": {
+      "coefficient": 40,
+      "se": 40,
+      "NOB": 40,
+      "significance_stars": 40
+    },
+    "total_fields": 160,
+    "scope": "PDF表6全セル（10転帰×4制度×4属性）。同じPDF中の別表や雑誌版は範囲外。"
+  },
+  "outcomes": {
+    "dCashRatio": {
+      "programs": 4,
+      "fields_matching": 16,
+      "window": "2021年値と2019年基準の比較。"
+    },
+    "dLeverageRatio": {
+      "programs": 4,
+      "fields_matching": 16,
+      "window": "2021年値と2019年基準の比較。"
+    },
+    "Exit": {
+      "programs": 4,
+      "fields_matching": 16,
+      "window": "2021年の退出指標。2019年は全社稼働、差分をとらない。"
+    },
+    "dEmployment": {
+      "programs": 4,
+      "fields_matching": 16,
+      "window": "2021年値と2019年基準の比較。"
+    },
+    "dScore": {
+      "programs": 4,
+      "fields_matching": 16,
+      "window": "2021年値と2019年基準の比較。"
+    },
+    "dProfitRatio": {
+      "programs": 4,
+      "fields_matching": 16,
+      "window": "2021年値と2019年基準の比較。"
+    },
+    "dZombie_chk": {
+      "programs": 4,
+      "fields_matching": 16,
+      "window": "2021年値と2019年基準の比較。"
+    },
+    "dZombie_fn": {
+      "programs": 4,
+      "fields_matching": 16,
+      "window": "2021年値と2019年基準の比較。"
+    },
+    "dLowReturn_roa": {
+      "programs": 4,
+      "fields_matching": 16,
+      "window": "2021年値と2019年基準の比較。"
+    },
+    "dLowReturn_leverage": {
+      "programs": 4,
+      "fields_matching": 16,
+      "window": "2021年値と2019年基準の比較。"
+    }
+  },
+  "interpretation": {
+    "cash": "現金残高/総資産比率の2019→2021差の制度別推定値。円建ての資金残高ではない。",
+    "employment": "企業の従業者数の差で、失業者数・失業率ではない。",
+    "exit": "倒産・休廃業等の2021年指標。2019年はサンプルの条件で全社稼働、§3.3.2で差分しない。共通CSV期間2019–2021は研究設計の範囲で退出の2時点実測を意味しない。",
+    "design": "RIETI中小企業調査とTSRの企業アウトカム。制度別、受給企業と非受給の近傍照合（基準5-nearest）。NOBは原著の推定観測数で受給企業数・適格分母ではない。推定対象および共有回答者の制約により制度列の単純合算・再回帰は不可。",
+    "adjustments": "dCashRatio・dLeverageRatio・dEmployment・dProfitRatioは上下1%をウィンズライジング。星印は原著の表記を照合、丸め値から有意性を再判定しない。"
+  },
+  "remaining": "原著の推定再現に必要な企業個票、マッチングの適合性や設計仮定は未検証。表2の適格分母などは別範囲。CSV・取得状態・HOLD・採否・分析許可は変更なし。"
+}
