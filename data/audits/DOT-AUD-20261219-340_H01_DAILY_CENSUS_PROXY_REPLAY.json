@@ -1,0 +1,76 @@
+{
+  "id": "DOT-AUD-20261219-340",
+  "recorded_jst": "2026-12-19T03:00:42.670+09:00",
+  "input_commit": "017135690ce8d98570cc91af26f01047e094282e",
+  "files": [
+    {
+      "path": "data/analysis_ready/H01_EMERGENCY_STAYHOME_CASES_POPULATION_PREF_DAY_CANDIDATE_20261219.csv",
+      "local": "f0.csv",
+      "sha256": "ba31b8f12941df4e00a4b69bd3a69d00913977b0fca9232127e41f76c8a8d7fd"
+    },
+    {
+      "path": "data/raw/mhlw/covid19/newly_confirmed_cases_daily.csv",
+      "local": "f1.csv",
+      "sha256": "6493df56c3b46ee15bae36e69de1c176562e8535efd95b0aa15452d61e6ad9d7"
+    },
+    {
+      "path": "data/analysis_ready/priority_population_denominator_20261216.csv",
+      "local": "f2.csv",
+      "sha256": "95eeb5222a288aa0dede1b61dd21034ef1055d260ea5c067186f8fc064b6e589"
+    },
+    {
+      "path": "data/analysis_unified/rh10/collection_v1/P01-6.csv",
+      "local": "f3.csv",
+      "sha256": "c75abf7e2cf95b6a01a140ab0b32ef5407855076630378cca92384d9846017fe"
+    }
+  ],
+  "sources": {
+    "reports": "https://www.mhlw.go.jp/stf/covid-19/open-data.html",
+    "census": "https://www.stat.go.jp/data/kokusei/2020/kekka/pdf/summary_01.pdf",
+    "denominator_original_proof": "data/audits/DOT-AUD-20261216-228_PREFECTURE_POPULATION_DENOMINATOR_ORIGINALS.json",
+    "policy_original_proof": "data/audits/DOT-AUD-20261219-338_H01_WEEKLY_POLICY_BOUNDS_REPLAY.json",
+    "sensitivity_locator_original_2019": "https://www.stat.go.jp/data/jinsui/2019np/pdf/tables.pdf#page=3",
+    "sensitivity_locator_revised_2019": "https://www.stat.go.jp/data/jinsui/2-6.html"
+  },
+  "coverage": {
+    "N": 7755,
+    "k": 7755,
+    "rate": 1,
+    "matched": 7755,
+    "mismatched": 0,
+    "indeterminate": 0,
+    "cumulative_distinct_for_derived_rate": 7755,
+    "net_new_raw_population_coordinates": 0
+  },
+  "result": {
+    "rows": 7755,
+    "unique": 7755,
+    "dates": 165,
+    "period": [
+      "2020-01-16",
+      "2020-06-28"
+    ],
+    "match": {
+      "name": 7755,
+      "reports": 7755,
+      "denominator": 7755,
+      "rate": 7755,
+      "policy": 7755,
+      "permission": 7755
+    },
+    "mismatches": 0,
+    "examples": [],
+    "explicit_zero": 5705,
+    "policy_boundaries": {
+      "2020-05-25": 5,
+      "2020-05-14": 39,
+      "2020-05-21": 3
+    },
+    "total_reports": 18053,
+    "all_days_precede_population_reference": true,
+    "max_rate_abs_delta": "4.99108915932583125E-11"
+  },
+  "method": "47県・暦日の一意キーを固定し、厚労省保存原本から報告数を全数照合。既監査の2020年10月1日男女計総人口により10万人当たり報告数を丸め許容範囲内で独立再計算し、政策日付上下限と未許可も確認。既監査stayhomeは再検査しない。",
+  "limitation": "対象全日が2020年10月1日より前。人口は事後に観測した年固定の代理値、実測時点人口・真の感染率ではない。2019年10月人口には当時公表版と補間補正版があり別版・千人単位。事前期間分母の候補に留め、値の採用や感度分析はしていない。HOLD・分析許可不変。",
+  "restart": "候補が別分母で保存されたときに版・単位・欠測を検査。通常は他の新規・未監査入力を優先。"
+}
