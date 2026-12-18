@@ -3768,3 +3768,8 @@ artifact 17276471378 のPDFをpdftotext -layoutで再抽出。000803139 p32 2020
 ## 第254段階：ADB恒久保存確認・3系列実数値結合
 記録日時（JST）：2026-12-19T08:27:12.825+09:00
 run 50409906995/job 155533421029 SUCCESS。ADB CSV 2256行、blob ee713acc832a650ab4c57beed6d903a9f1b27f15、キー重複0、件数・比率欠測0。既存 H01_TESTING_SOURCE_SEPARATE_PREF_WEEK_CANDIDATE_20261219.csv にADB件数・公表比率・原典IDの3列を追加、5922行、1974行結合、東洋経済重複987行、3系列和集合2914行62週、未補完3008行64週。commit 6779e598382aebc8e04ef4b1e9df03fbdb189dd4、読戻し完全一致。比率は真の陽性率ではなく系列混合禁止。分析許可変更なし。次は2021-06-21以降のADB原典補完。今回原本PDF恒久保存は未確認、CSVのみ確認。
+
+
+## 第255段階：ADB追加26週原典候補・取得処理
+記録日時（JST）：2026-12-19T08:28:22.772+09:00
+原典候補 https://www.mhlw.go.jp/content/10900000/000928851.pdf#page=50 (16週)、https://www.mhlw.go.jp/content/10900000/000940726.pdf#page=48 (18週)、https://www.mhlw.go.jp/content/10900000/000892283.pdf#page=47 (16週)。2021-06-21～12-19の26週1222県週候補、年は原典再確認必要。既存取得処理を再利用した追加workflow .github/workflows/recover-adb-testing-extension.yml commit 02b6cbe6608dd2ac048015b5e425ed960eded136、読戻し一致。原典別2350行を保持、全国合計検証、既存CSV上書きなし。実行照会 {"workflow_runs":[{"id":50410478668,"name":"Recover ADB testing PDFs","status":"in_progress","conclusion":null,"run_number":1,"jobs_url":"https://api.github.com/repos/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50410478668/jobs","logs_url":"https://api.github.com/repos/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50410478668/logs","workflow_id":459860273}]}。新規実数値未確定、充足62/126週維持、分析停止維持。次は実行結果と原典年・県順・重複数値照合。
