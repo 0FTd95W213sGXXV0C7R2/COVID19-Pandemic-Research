@@ -166,3 +166,6 @@ H01の陽性・重症・死亡報告増分の全国日次結合は1095行、完�
 2026-12-17T21:59:13.569+09:00 NCC公式PDF https://www.ncc.go.jp/jp/information/pr_release/2021/1126/2020_innaigantouroku_zenkokusyukei.pdf 図2年次120行・図3月次比24行、計144行 data/analysis_unified/rh10/collection_v1/SUP-H02-HBCR-NCC.csv 保存読戻し一致=true Blob 3f03686e6f668959b2a2c13fc3a2b61ae20a8591。年次は拠点病院等、月次は735継続施設。月次実件数・地域別未取得。HOLD/NOT_AUTHORIZED、本分析なし。
 
 2026-12-17T22:00:58.601+09:00 H02補足7ファイル726行をMASTER_DATA_CATALOGに登録（追加7）。月次構造結合 data/analysis_ready/H02_HBCR_POLICY_EPI_MONTHLY_STRUCTURAL_JOIN_20261217.csv commit 53710bb70281b24fb117dd0567de5c832808f397、12月キー、政策12/12、疫学完全月7/12（6–12月）、5月23日分のみで月値欠測。人流は県別のため除外。NCC公式PDF再取得。SHA256・原典独立全数照合・縦断27列未完。HOLD/NOT_AUTHORIZED、候補昇格なし、本分析なし。
+
+第46段階成果記録（2026-12-18T09:05:10.894+09:00）：H01-E01/E02、P01-6×P02-1（外出頻度の代理）×E00-1、2020-01-16～06-28、47県×165日=7755組、0/0=6253、1/1=1455、0/1=47、期間外470、重複・数値異常0。X01-1と政策名称コード47/47一致、陽性原本列名と人流名称直接対応。入力Blob=3d56c83a911b0d4f3495b1dc840b6ba3a0b99fa8/c7cf1ac73e5029c6bbb7d9e90396e12f50976cea/0c5cc6b9c407230a5a2530bb784ddaaeda8e3de6/77693821bfe0802ba2f5cc896fefa10721c093e8。保存 data/analysis_ready/H01_EMERGENCY_STAYHOME_CASES_PREF_DAY_CANDIDATE_20261218.csv Blob=c4ddc71e268a24bd5e1636d22efc7859cf753152 commit=2e8f0233168310834205ad748c6f8cdd41628136、全行読戻し一致。HOLD/NOT_AUTHORIZED維持、因果未検証、84関係中24確認済（代理含む）、4範囲定義不足、11母集団不一致、45候補不足。
+次工程：重症・死亡・医療逼迫の地域別同期間データを確認。Notion同期は別途確認。
