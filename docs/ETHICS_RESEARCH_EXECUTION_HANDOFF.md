@@ -859,3 +859,7 @@ JPSRE v20 e-Stat catalog 000001497969 resource 000011067624、2026-12-08公表�
 
 ## 第188段階：実質賃金原典定義とベンチマーク更新
 第188段階 2026-12-18 22:30:35 JST 厚労省2024年度確報 https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r06/24fr/dl/pdf24fr.pdf 1頁、2頁注5、10頁確認。2020基準、5人以上、現金給与総額、帰属家賃除くCPI、2024年度指数98.7・前年度比-0.5%。2024年1月ベンチマーク更新により公表増減率と指数計算値は不一致の場合あり。年度値を暦年・月次に転用禁止。月次新規0、S2維持。2023年報表6 https://www.e-stat.go.jp/stat-search/files?stat_infid=000040282434 特定。
+
+
+## 第189段階：CPI月次取得
+第189段階 2026-12-18 22:32:04 JST CPI 0163 2020基準 全国 帰属家賃除く総合96月、原本SHA256 d8303b46e2cc61459538d13bfeaf8f16c2a669856fa4daa75ede2809bc81cdab、原本永続保存なし。data/analysis_ready/H05_CPI_EX_IMPUTED_RENT_MONTHLY_2017_2024_20261218.csv Blob f77b6e2b35d7904bb7d8acbf6f619eb03d47f693 readback true。名目指数未取得、再構成0。公式期間平均は名目平均/CPI平均×100 https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/sisuu/sisuu_h2203.html 。既存四半期実質指数単純平均は公式四半期指数ではない。S2維持。
