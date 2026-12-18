@@ -2966,3 +2966,77 @@ H10入力：P01-6/7全177行解析、解除境界内訳={"P01-6:release_decision
 記録日時：2026-12-18T23:11:25.892+09:00
 仮説正本の関係行から84件抽出、第202段階JSONの84件と全件一致、重複0、未分類0。第203段階分類に205・209の更新を適用。専用URL51、公表関連4、限定代理9、結合候補2、公表集計3、再利用8、未充足7。仮説別充足/全数 H01 8/8,H02 3/6,H03 8/9,H04 7/7,H05 8/8,H06 4/6,H07 8/8,H08 11/12,H09 10/10,H10 10/10。77/84は登録候補であり独立原典監査・実結合・分析許可ではない。
 取得終了判定：H02感染規模→医療需要、医療需要→医療逼迫は要請分母不足、受診控え→診療機会喪失は同一母集団不足。H03行動制限→医療中断は政策曝露対応不足。H06制度設計→支援アクセス、経済的損失→支援アクセスは適格分母・同一主体不足。H08社会的信頼→社会的孤立は同一標本不足。第206段階打切り方針に従い未充足のまま今回の研究の限界として扱う。不存在・仮説否定とはしない。第211段階では既存結合CSVを対象に独自観測・公表推計・代理・再利用を区別し分析入力を確定する。今回新規実数値結合・分析許可変更なし。新規台帳なし。
+
+
+## 第211段階：分析入力の選別（第1バッチ）
+記録日時：2026-12-18T23:12:31.777+09:00
+analysis_ready直下のH番号付き非圧縮CSVをファイル名で暫定分類（関係数ではない）：{"H01":{"total":26,"published":0,"candidate":24,"other":2},"H02":{"total":5,"published":1,"candidate":2,"other":2},"H03":{"total":11,"published":3,"candidate":1,"other":7},"H04":{"total":28,"published":1,"candidate":14,"other":13},"H05":{"total":22,"published":2,"candidate":15,"other":5},"H06":{"total":6,"published":3,"candidate":0,"other":3},"H07":{"total":10,"published":4,"candidate":0,"other":6},"H08":{"total":4,"published":4,"candidate":0,"other":0},"H10":{"total":1,"published":0,"candidate":1,"other":0}}。
+優先9ファイルの本体取得結果（rowsはヘッダー除外物理行数、CSV論理行数の保証なし）：
+```json
+[
+  {
+    "path": "data/analysis_ready/H01_WEEKLY_ADJUSTMENT_CANDIDATE_20261218.csv",
+    "sha": "0dae8df9d72180557741ebf540c9a326896b55c2",
+    "rows": 126,
+    "header": "week_start,week_end,days,reporting_fire_departments,nonmissing_fire_departments,stringency_mean,google_national_residential_pct_change_mean,new_positive_reports_sum,severe_daily_mean,death_report_increment_sum,transport_difficulty_52_departments_sum,positive_report_regime,quality,analysis_permission,prior_week_positive_reports,vrs_observed_days,vrs_first_week_sum,vrs_second_week_sum,vrs_third_week_sum,vrs_prior_week_second_sum,vrs_prior_week_third_sum,variant_original_week,sequenced_sample_count,dominant_exact_lineage,dominant_exact_lineage_share,observed_lineage_count,lineage_hhi,variant_week_status,alpha_count,beta_count,gamma_count,delta_count,omicron_count,other_count,recombinant_count,unknown_count,alpha_share,beta_share,gamma_share,delta_share,omicron_share,other_share,recombinant_share,unknown_share,season_sin,season_cos,prior_2week_positive_reports,prior_3week_positive_reports,prior_4week_positive_reports,prior_4week_positive_mean,week_index",
+    "sample": "2020-05-11,2020-05-17,7,52,52,43.51714285714286,12.571428571428571,408,226.85714285714286,122,1196,PRE_20220926,HOLD_MIRROR_FDMA_UNVERIFIED,NOT_AUTHORIZED,,0,,,,,,2020-20(w),70,B.1.1,0.9571428571428572,4,0.9167346938775511,HOLD_WEEK_CONVENTION_UNVERIFIED,0,0,0,0,1,69,0,0,0,0,0,0,0.014285714285714285,0.9857142857142858,0,0,0.7758295771442586,-0.6309425229196086,,,,,0"
+  },
+  {
+    "path": "data/analysis_ready/H02_GMIS_FDMA_PREFECTURE_COMMON_NUMERIC_20261217.csv",
+    "sha": "0b53fec40aaf9b0f42f589cd28fe26e0e83b1f89",
+    "rows": 1933,
+    "header": "snapshot_date,week_start,week_end,prefecture,prefecture_code,fdma_week_observed,fdma_selected_hq_expected,fdma_selected_hq_rows,fdma_selected_hq_numeric,fdma_selected_hq_weekly_count,fdma_missing_reason,fdma_hq_names,fdma_source_locators,gmis_reported_inpatients,gmis_reported_ready_beds,gmis_reported_ratio_pct,gmis_missing_reason,gmis_definition,gmis_source_url,gmis_source_locator,scope,quality,analysis_permission,recorded_jst",
+    "sample": "2021-12-01,2021-11-29,2021-12-05,北海道,01000,True,1,1,1,57,,札幌市消防局,搬送困難事案（今回）!CM6; input CSV record 4612,45,1210,3.71900826446281,,UNVERIFIED:GMIS-reported-batch07,https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/RH10_GMIS_REPORTED_BED_OCCUPANCY_BATCH07_20261216.csv,input CSV record 1,selected FDMA headquarters within prefecture; G-MIS reporting facilities snapshot; different populations; no daily interpolation,HOLD,NOT_AUTHORI"
+  },
+  {
+    "path": "data/analysis_ready/H03_POVERTY_SUICIDE_INCOME_CALENDAR_YEAR_JOIN_20261217.csv",
+    "sha": "a381ddf2f4f3260cc138e2e9160193989c1d56a1",
+    "rows": 2,
+    "header": "income_calendar_year,region_code,relative_poverty_new_pct,relative_poverty_old_pct,poverty_old_missing_reason,poverty_new_locator,poverty_old_locator,suicide_deaths_NPA_total,suicide_source,suicide_locator,prior_join_path,prior_join_blob,scope,quality,analysis_permission,recorded_jst",
+    "sample": "2018,00000,15.7,15.4,,0002042989; input CSV record 109; field value_raw,0002042989; input CSV record 100; field value_raw,20840,https://www.mhlw.go.jp/content/11907000/001536781.pdf；https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/data/curated/public_source_transcriptions/h02_npa_suicide_annual_final_2017_2024_24_published_cells_20261203.csv,保存CSV行5; input CSV record 4,data/analysis_ready/H05_GDP_EMPLOYMENT_WAGE_INCOME_POVERTY_YEAR_JOIN_20261217.csv,311b3e7bf5d8a36802e"
+  },
+  {
+    "path": "data/analysis_ready/H04_EXTENDED_FIVE_VARIABLE_MONTHLY_CANDIDATE_20261218.csv",
+    "sha": "601ef1d317de83ce4866eccf05dee23a188c77a2",
+    "rows": 48,
+    "header": "month,calendar_days,real_consumption_yoy_pct,nominal_household_jpy,consumption_vintage,policy_days,stringency_mean,cases_days,cases_sum,reporting_regime,restaurant_sales_million_jpy,prior_year_sales_million_jpy,sales_yoy_pct,restaurant_bankruptcies,four_coverage,five_coverage,source_status,analysis_permission,recorded_jst,bankruptcy_debt_million_jpy,new_bankruptcy_source,extension_recorded_jst",
+    "sample": "2020-01,31,-3.9,,EARLIER_RELEASE_NOT_RECHECKED,31,2.2419354838709684,16,,PRE_CHANGE,2035660,2020800,0.7353523357086278,75,PARTIAL,PARTIAL,SOURCE_REVALIDATION_PENDING,NOT_AUTHORIZED,2026-12-18T10:09:00.073+09:00,,,2026-12-18T10:37:51.873+09:00"
+  },
+  {
+    "path": "data/analysis_ready/H05_MONTHLY_ECONOMY_EMPLOYMENT_WAGE_CANDIDATE_20261218.csv",
+    "sha": "6f6ad30d5de8befbeb1fdb5bc30c95939700c5e3",
+    "rows": 48,
+    "header": "month,stringency_mean,cases_sum,real_consumption_yoy_pct,restaurant_sales_yoy_pct,restaurant_bankruptcies,real_wage_index,unemployment_rate_pct,labour_force_10000,employment_10000,unemployed_10000,reporting_regime,wage_source_id,count_source_id,rate_source_id,source_status,analysis_permission,recorded_jst",
+    "sample": "2020-01,2.2419354838709684,,-3.9,0.7353523357086278,75,86.0,2.3,6875,6716,160,PRE_CHANGE,000032189777,0003005798,0003005865,SOURCE_REVALIDATION_PENDING,NOT_AUTHORIZED,2026-12-18T11:11:37.834+09:00"
+  },
+  {
+    "path": "data/analysis_ready/H06_FIRM_SUPPORT_PSM_DID_PUBLISHED_20261218.csv",
+    "sha": "de09eeedca7afef9a072dc4d95eb6526dd61ccd1",
+    "rows": 40,
+    "header": "scheme,outcome,effect,se,nob,significance_stars,unit,start_year,end_year,method,source_table,source_url,analysis_permission,recorded_jst",
+    "sample": "GovLoan,dCashRatio,0.020,0.009,893,2,ratio,2019,2021,PSM_DID,DP22-5_Table6,https://risk.ier.hit-u.ac.jp/English/dp22-5_rcesr.pdf#page=47,NOT_AUTHORIZED,2026-12-18 22:54:24 JST"
+  },
+  {
+    "path": "data/analysis_ready/H07_PARENT_SES_SCORE_CROSSTAB_EXTENSION_20261217.csv",
+    "sha": "4a0901d9f8e90421f04c21877acdea8a0e3bebf7",
+    "rows": 66,
+    "header": "survey_year,school_stage,group_variable,group_category,subject,mean_standardized_score,standard_error,source_url,source_locator,analysis_permission,recorded_jst",
+    "sample": "2013,junior_high,parent_graduates,0,Japanese,47.64,.17,https://www.mext.go.jp/content/20230601-mxt_chousa02-000029720-1.pdf,PDF page 11 table 1.4,NOT_AUTHORIZED,2026-12-17T20:59:41.382+09:00"
+  },
+  {
+    "path": "data/analysis_ready/H08_GOVERNMENT_TRUST_PREVENTIVE_SCORE_PUBLISHED_20261218.csv",
+    "sha": "7fc0a855ca0918bb5b4476c67568e2fc5db8e14e",
+    "rows": 3,
+    "header": "outcome,sample_n,high_n,low_n,high_adjusted_pct,high_ci_lower,high_ci_upper,low_adjusted_pct,low_ci_lower,low_ci_upper,difference_pp,difference_ci_lower,difference_ci_upper,p_unadjusted,p_adjusted,source_url,source_location,analysis_permission,recorded_jst",
+    "sample": "composite_score,25482,10572,14910,83.8,82.7,84.9,79.5,78.7,80.3,4.3,2.4,6.2,<0.001,NA,https://pmc.ncbi.nlm.nih.gov/articles/PMC8218973/pdf/#page=6,Table 3 p3476,NOT_AUTHORIZED,2026-12-18 23:03:03 JST"
+  },
+  {
+    "path": "data/analysis_ready/H10_FDMA_POST_POLICY_RECOVERY_CANDIDATE_20261218.csv",
+    "sha": "47eab69bfdf2b0ea64e4b6990ea9e2ff984a7ca0",
+    "rows": 390,
+    "header": "interval_id,policy_id,prefecture_code,first_non_designation,post_weeks,pre4_mean,post_mean,change_count,window_status,analysis_permission,recorded_jst",
+    "sample": "P048,P01-6,24,2021-10-01,4,1,0.75,-0.25,COMPLETE,NOT_AUTHORIZED,2026-12-18 23:04:38 JST"
+  }
+]
+```
+公表推計は独自観測と混合しない。候補・代理・旧版の名称だけで分析許可を変更しない。H09及び他の既存結合、84関係への対応付け、全数値・キー検証は残る。新規結合なし、取得再開なし、新規台帳なし。第211段階は未完了。
