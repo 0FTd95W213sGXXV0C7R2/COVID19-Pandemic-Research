@@ -1,0 +1,52 @@
+name: Recover ADB testing PDFs
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths: ['.github/workflows/recover-adb-testing-pdfs.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: pip install requests==2.32.5 pymupdf==1.26.5
+      - run: |
+          python - <<'PY'
+          import requests, pathlib, hashlib, json, datetime, fitz
+          root=pathlib.Path('adb-pdfs')
+          root.mkdir(exist_ok=True)
+          manifest=[]
+          for ident,page in [('000803139',32),('000928851',49),('000970018',47),('000945975',44),('000983440',50)]:
+            url=f'https://www.mhlw.go.jp/content/10900000/{ident}.pdf'
+            rec={'url':url,'page':page,'quality':'HOLD'}
+            try:
+              with requests.get(url,timeout=(10,40),stream=True) as response:
+                response.raise_for_status()
+                b=bytearray()
+                for chunk in response.iter_content(65536):
+                  b.extend(chunk)
+                  if len(b)>64*1024*1024: raise ValueError('size limit')
+              if not b.startswith(b'%PDF-'): raise ValueError('not PDF')
+              with fitz.open(stream=bytes(b),filetype='pdf') as doc:
+                p=doc[page-1]
+                f=root/f'{ident}.pdf'
+                f.write_bytes(b)
+                sha=hashlib.sha256(b).hexdigest()
+                assert hashlib.sha256(f.read_bytes()).hexdigest()==sha
+                words=p.get_text('words')
+                (root/f'{ident}_words.json').write_text(json.dumps(words,ensure_ascii=False),encoding='utf-8')
+                p.get_pixmap(matrix=fitz.Matrix(2,2)).save(str(root/f'{ident}_page.png'))
+                rec.update(status='ACQUIRED',sha256=sha,bytes=len(b),pages=len(doc),words=len(words))
+            except Exception as e:
+              rec.update(status='FAILED',error=str(e))
+            manifest.append(rec)
+          (root/'manifest.json').write_text(json.dumps({'recorded_at_jst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'sources':manifest},indent=2),encoding='utf-8')
+          print(json.dumps(manifest,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adb-testing-originals
+          path: adb-pdfs/
+          retention-days: 30
