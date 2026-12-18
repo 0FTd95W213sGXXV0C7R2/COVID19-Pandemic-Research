@@ -2947,3 +2947,7 @@ H10入力：P01-6/7全177行解析、解除境界内訳={"P01-6:release_decision
 
 ## 第206段階：FDMA解除後回復候補
 2026-12-18 23:04:38 JST。入力Blob c7cf1ac73e5029c6bbb7d9e90396e12f50976cea/3fdbea4e2e6090d601929e89d7450a159b3a844c/6a0e4939062bf79d8f9232d288e9530131242754。177期間中非適用初日明記130件×3窓=390。解除前完全4週、解除後最初の完全月曜週から4/8/12週、他政策重複・基準期間の政策外・欠測・消防本部数変化を除外。{"4":{"COMPLETE":74,"OTHER_POLICY":42,"BASELINE_OUTSIDE_POLICY":14},"8":{"COMPLETE":64,"OTHER_POLICY":52,"BASELINE_OUTSIDE_POLICY":14},"12":{"COMPLETE":58,"OTHER_POLICY":58,"BASELINE_OUTSIDE_POLICY":14}}。差は後平均−前平均、季節調整なし、消防本部同一性は既存固定集合に依存、因果不可。data/analysis_ready/H10_FDMA_POST_POLICY_RECOVERY_CANDIDATE_20261218.csv commit=fcc5d732af756668a6bf71d2219cd15160be67ac blob=47eab69bfdf2b0ea64e4b6990ea9e2ff984a7ca0 readback=true。REQ042/044/048台帳更新=9bdce858b24dcebdbe3a3137cb399d21bb88ef10。S・分析許可変更なし、84関係の再集計保留。
+
+
+## 第207段階：FDMA回復指標独立数値照合
+記録日時：2026-12-18 23:05 JST（分精度）。候補CSV blob=47eab69bfdf2b0ea64e4b6990ea9e2ff984a7ca0、入力週次CSV blob=6a0e4939062bf79d8f9232d288e9530131242754。390行・期間ID×窓の重複0。COMPLETE196組の差分196/196一致、入力5922行から完全週の前後平均を独立再計算し392/392値一致、欠測0。不一致0。4/8/12週の減少・不変・増加は58/3/13、52/3/9、49/0/9、平均差は-32.483108108108105/-36.833984375/-42.72701149425287。窓間標本重複あり、季節・流行未調整、因果不可。政策重複除外の独立検証、境界不確定47期間の感度分析、他転帰拡張は未実施。H10-E10は限定的な回復代理候補として数値再現性PASS、正式84関係再集計・S・分析許可は変更なし。工程完了数は据置。
