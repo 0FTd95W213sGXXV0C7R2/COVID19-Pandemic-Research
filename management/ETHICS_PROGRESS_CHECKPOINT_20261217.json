@@ -4108,5 +4108,62 @@
     "analysis_permission": "NOT_AUTHORIZED",
     "verification": "GitHub content refs fetched and 2 candidate official source textual table excerpts verified; PDF screenshot endpoint unavailable",
     "next": "In H01, extract full MHLW 2022-04-18 to 2022-04-24 vaccine-status by age case/population table from official source with independent arithmetic QA; capture reporting-version transition. Separately inspect Osaka severe/death vaccinated-status cohort with short follow-up. Keep new candidates separate from existing longitudinal daily series. No M01-M09."
+  },
+  "stage351_h01_e04_mhlw_weekly_age_vaccine_history_full_table": {
+    "stage": 351,
+    "recorded_jst": "2026-12-19T19:51:18+09:00",
+    "scope": "H01 E04 official weekly national new-positive reports by age and vaccination history with matching VRS end-week status denominators; all published table numeric rows transcribed and one-decimal rounded rates audited; no formal statistical tests",
+    "source": {
+      "url": "https://www.mhlw.go.jp/content/10900000/000937646.pdf#page=3",
+      "page_1indexed": 3,
+      "verified": "PDF page screenshot and text visible",
+      "public_source": "MHLW ADB 83rd meeting, 2022-05-11",
+      "source_reference_date": "2022-05-02",
+      "positive_reporting_days": [
+        "2022-04-18",
+        "2022-04-24"
+      ],
+      "vaccination_denominator_reference_date": "2022-04-24"
+    },
+    "dataset": {
+      "path": "data/analysis_ready/H01_MHLW_VAX_HISTORY_AGE_CASES_WEEK_20220418_20220424_CANDIDATE.csv",
+      "sha": "6bbd12ea042636198d41b04ecf6b0d9adb4b8ac4",
+      "commit": "d269f920e28b0dde81e3769c7b22e8041855931c",
+      "readback": "PASS_EXACT",
+      "rows": 41,
+      "columns": 20,
+      "age_groups": 11,
+      "age_vaccine_history_rows_with_case_count": 41,
+      "rate_denominator_rows": 31,
+      "unknown_history_count_rows": 10,
+      "unknown_history_denominator_rows": 0,
+      "table_reported_cases_sum": 244312,
+      "published_rate_arithmetic_checks_pass": 31,
+      "published_rate_arithmetic_checks_fail": 0,
+      "age_0_11_missing_non_unvaccinated_categories": "NOT_PUBLISHED_NOT_ZERO"
+    },
+    "master_variable_register": {
+      "path": "management/ETHICS_REQUIRED_VARIABLE_REGISTER_20261217.csv",
+      "entry_id": "E00-13",
+      "rows": 138,
+      "sha": "8c0bacca5c7bc36724f5c008ddccf59e17ee185a",
+      "commit": "caedf4eb50f98cc048ee9762af88e130f0c67b71",
+      "readback": "PASS_EXACT",
+      "acquisition_status": "PARTIAL_ACQUISITION_UNCHANGED"
+    },
+    "measurement_limitations": [
+      "Published table is an age-group by vaccination-history 7-day report, not individual infection or controlled vaccine-effectiveness measurement.",
+      "Positive reports are HER-SYS registered cases; asymptomatic included, true infection ascertainment is incomplete.",
+      "VRS status-group population is a snapshot at end week; lag after vaccination and booster time not aligned with cases.",
+      "History not entered was categorized as unvaccinated in earlier ADB submissions through 2022-04-20, as unknown in ADB submissions from 2022-05-11; publication-version comparison requires explicit separation.",
+      "0-11 years has only a published row under unvaccinated category; other strata are structurally NOT_PUBLISHED, not zero.",
+      "Unknown vaccination history cases have no population denominator or published per-100k rates; never infer per-100k or put in unvaccinated.",
+      "End-week denominator does not fill the existing 629 daily VRS time-series denominator gap; do not merge cross-dataset without reference-period harmonization.",
+      "Source read is official PDF screenshot, but original HER-SYS/VRS microdata or independent source audit remains unavailable."
+    ],
+    "status": "H01_E04_OFFICIAL_ONE_WEEK_DIRECT_CANDIDATE_EXTRACTED_ARITHMETIC_PASS_HOLD_NOT_AUTHORIZED",
+    "formal_edges_promoted": 0,
+    "formal_analyses": "M01_M09_NOT_EXECUTED",
+    "next": "H01-E05: visually recheck official Osaka 2022-Apr diagnosed cohort vaccinated vs severe/death counts and extract full age/status/outcome table with overlap and incomplete follow-up; preserve difference from national ongoing incidence. Then compare source-definition periods and possible multiple E04 weekly reports."
   }
 }
