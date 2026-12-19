@@ -2445,3 +2445,6 @@
 
 
 - 2026-12-19T23:30:25+09:00（JST、Dot、起点 `f8b2926069a3dace8b0e5f812f68da0ffff92d0c`）：[DOT-AUD-20261219-381](../data/audits/DOT-AUD-20261219-381_H01_E01_WEIGHTED_DID_REPLAY.json)。E01の既報M08を全数再現。研究側の `null→None` 修正後も、除外ごとの尺度再計算で31条件中30が許容誤差外。全サンプルで尺度を固定し、除外ごとの群平均・重みは再計算：Python 3.12.16で31/31一致（最大差1.50×10⁻⁹）、イベント週12/12と偽介入・事前傾き2/2も一致。既報値・入力・許可・HOLD不変。次回：修正SHAで起動する既存Actionsの成否と成果物を確認し、期間外8週の検証は別扱いとする。
+
+
+- 2026-12-20T00:00:56+09:00（JST、Dot、HEAD `59ea609371fc29c9e89cc96e5b6978cf64413bf4`）：[E01 M08再現・CI成果物追記](../data/audits/DOT-AUD-20261219-381_H01_E01_WEIGHTED_DID_REPLAY.json)。修正SHAの[GitHub Actions](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50499210095)が成功。ZIPを取得して記録済みSHA-256との一致を確認。Python 3.11.11設定の成果物とDotの3.12.16出力を独立照合し、31条件のJSON数値1,385/1,385とイベント12/12が許容差1e-6内（最大7.53e-10未満）。バイトは同一でないため各SHAを別保存。因果・採否・HOLD不変。次回：研究側の独立確認と、新規ITS・比較設計等の保存済み実行証拠を確認する。
