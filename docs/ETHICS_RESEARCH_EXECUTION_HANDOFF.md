@@ -5080,3 +5080,9 @@ Nakamuraら（2025） PLOS Global Public Health https://journals.plos.org/global
 ## 第359段階：広島県診断後転帰の抽出
 
 Stage359 2026-12-19T20:11:01.034+09:00: data/analysis_ready/H01_HIROSHIMA_INITIAL_MILD_FOLLOWUP_20220223_CANDIDATE.csv; 56 rows, age and risk-factor counts pages 3–5 text extraction; age totals checked; wave6 cutoff 2022-02-16, variable followup; wave5 cutoff unknown. Wave6 overlaps Jan–Feb 2022 three-prefecture cohort geographically and temporally; no pooling. Risk-factor strata overlap. Source age50–79 denominators 3746/14439 differ from age-table sums 2015/8338; preserve and flag. Other tables pp6–11 and visual verification pending. HOLD/NOT_AUTHORIZED. Source https://www.mhlw.go.jp/content/10900000/000901901.pdf.
+
+
+## 第360段階：広島県リスク因子数別転帰
+記録日時JST：2026-12-19T20:12:53.646+09:00
+- data/analysis_ready/H01_HIROSHIMA_RISK_COUNT_FOLLOWUP_20220223_CANDIDATE.csv 68行、原典9–11頁の分母・公表率を保存。件数は逆算せず空欄。11頁全体表は見出しと転帰が不一致のためフラグ付与。第6波全体2因子重症死亡率1.78%。全体と接種者は重複。原典 https://www.mhlw.go.jp/content/10900000/000901901.pdf。
+- 6頁肥満別表は第6波相当表に第5波表記、70歳以上の分母が年齢表と不整合。7–8頁既報ORは確認したが全数CSV化・画像照合未実施。8頁にはCIとp値の不整合候補あり。HOLD/NOT_AUTHORIZED、正式分析なし。次は画像照合と残表抽出、既存変数管理更新。
