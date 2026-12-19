@@ -1737,3 +1737,10 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 
 
 - 2026-12-19T13:01:42+09:00（JST）／DOT-H01-RATIO-WEEK-LABEL-01：研究側が第277段階で原本27冊・1,269件の全件一致を確認し、26週の記述を訂正。週ラベルの記録問題のみRESOLVED。[研究側確認](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/616d33b901dc17a4566cbb784e19047ed1815117/docs/ETHICS_RESEARCH_EXECUTION_HANDOFF.md)。分析許可・HOLDおよび検査実数の欠測とは別。
+
+
+## DOT-H01-POP-2021-ROUNDING-01｜丸め済み前年差から逆算した年次人口
+
+- 2026-12-19T14:00:57+09:00（JST、Dot）、P1、READY_FOR_VALIDATION。第299–300段階で判明した月次・年次差を総務省確定原典で再現。2022年の概況にある丸め済み前年差の逆算は2021年の直接公表値と一致しない。年次候補2行の数値を訂正し、同年4行の来歴を更新。[原典・範囲・再検証](../data/audits/DOT-AUD-20261219-362_H01_POPULATION_DENOMINATOR.json)。月次72行は改変していない。研究側で下流転記がないか確認するまで当該管理問題は未解消扱い。適格人口、HOLD、分析許可は不変。
+
+- 並行で保存された[日次接種候補](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/295acab767a4a4a66a61921b6796b65381b06fb1/data/analysis_ready/H01_VRS_AGE_DAILY_TOTAL_POPULATION_RATE_CANDIDATE_20261219.csv)では2021年10月の分母は月次確定表由来。対象124行の分母種類は 0-64=89288000、65+=36214000。今回の旧年次逆算値は同候補に波及していない。
