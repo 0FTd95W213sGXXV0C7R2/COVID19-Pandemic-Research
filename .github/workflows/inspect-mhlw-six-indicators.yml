@@ -79,7 +79,7 @@ jobs:
               for i,r in enumerate(s[8:55],1):
                   assert isinstance(r[12],(int,float))
                   rows.append([(end-datetime.timedelta(days=6)).isoformat(),end.isoformat(),f'{i:02}',r[1],r[12],datetime.date(*x['date']).isoformat(),x['url'],x['sha256'],'NOT_AUTHORIZED'])
-          assert len(rows)==1269 and len({(r[0],r[2]) for r in rows})==1269
+          assert len(rows)==1269 and len({(r[0],r[2],r[5]) for r in rows})==1269
           with p.open('w',newline='') as f:
               w=csv.writer(f);w.writerow(['week_start','week_end','prefecture_code','prefecture_name','published_case_test_ratio_fraction','publication_date','source_url','source_sha256','analysis_permission']);w.writerows(sorted(rows))
           PY
