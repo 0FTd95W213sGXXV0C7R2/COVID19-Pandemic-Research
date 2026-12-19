@@ -87,3 +87,31 @@ assert len(events)==11
 assert max(abs(e["did"]-v) for e,v in zip(events,[.7081473214285721,.3068783068783074,.67989417989418,1.1071428571428568,.7270408163265305,.9999999999999993,1.1288265306122442,1.790178571428572,.8075674325674325,.4533549783549778,.5340909090909094]))<1e-6
 pathlib.Path("e01_multi_event.json").write_text(json.dumps(events,indent=2))
 print("PASS multi-event",len(events))
+
+# Multi-event covariate adjustment, exploratory. Same ridge penalty as single event.
+adjusted=[]
+for e in events:
+    i=allweeks.index(e["week"]); t=e["treated"]; d=e["controls"]
+    def yy(c,k): return float(rows[c,allweeks[k]]["residential_week_mean"])
+    def ff(c):
+        a=[yy(c,k) for k in range(i-8,i)]
+        z=[math.log1p(float(rows[c,allweeks[k]]["weekly_positive_reports_per_100k"])) for k in range(i-4,i)]
+        return [st.mean(a),z[-1],st.mean(z),math.log(float(rows[c,allweeks[i-1]]["population"])),sum((k-3.5)*v for k,v in enumerate(a))/42]
+    a=list(map(ff,t)); b=list(map(ff,d)); target=list(map(st.mean,zip(*a)))
+    scale=[st.stdev(v) for v in zip(*(a+b))]
+    x=[[(v-m)/s if s else 0 for v,m,s in zip(row,target,scale)] for row in b]
+    n=len(d); w=[1/n]*n
+    q=[[sum(v*z for v,z in zip(x[j],x[k]))+(.1 if j==k else 0) for k in range(n)] for j in range(n)]
+    for it in range(1000000):
+        g=[sum(v*z for v,z in zip(row,w)) for row in q]
+        j=max((j for j in range(n) if w[j]>0),key=lambda j:g[j]); k=min(range(n),key=lambda k:g[k])
+        gap=g[j]-g[k]
+        if gap<1e-10: break
+        delta=min(w[j],gap/(q[j][j]+q[k][k]-2*q[j][k]))
+        w[j]-=delta; w[k]+=delta
+    else: raise RuntimeError("nonconvergence")
+    def gg(k): return st.mean(yy(c,k) for c in t)-sum(v*yy(c,k) for c,v in zip(d,w))
+    pre=[gg(k) for k in range(i-8,i)]
+    adjusted.append(dict(week=e["week"],did=st.mean(gg(k) for k in range(i+1,i+5))-st.mean(pre),placebo=st.mean(pre[4:])-st.mean(pre[:4]),ess=1/sum(v*v for v in w),maxSMD=max(abs(sum(v*z for v,z in zip(w,col))) for col in zip(*x)),kkt=gap,weights=dict(zip(d,w))))
+pathlib.Path("e01_multi_event_adjusted.json").write_text(json.dumps(adjusted,indent=2))
+print("ADJUSTED",json.dumps(adjusted))
