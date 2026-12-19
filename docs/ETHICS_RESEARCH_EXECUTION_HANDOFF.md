@@ -3885,3 +3885,8 @@ run 50440574092/job 155635616180 SUCCESS。原本27、SHA256全一致、M7対象
 ## 第278段階：週間PCR実数原典追加特定
 記録日時（JST）：2026-12-19T13:04:01.673+09:00
 厚労省報道発表の週間PCR総実施件数リンク掲載を確認。2022-05-02 https://www.mhlw.go.jp/stf/newpage_25686.html 、05-30 https://www.mhlw.go.jp/stf/newpage_26248.html 、06-13 https://www.mhlw.go.jp/stf/newpage_26502.html 、06-27 https://www.mhlw.go.jp/stf/newpage_26704.html 、07-04 https://www.mhlw.go.jp/stf/newpage_26850.html 。5週235県週候補、欠測180件補完見込み。PDF本体・全国合計・数値未確認、実数5130/5922維持。PCR単独系列保持、比率逆算禁止、分析停止維持。
+
+
+## 第279段階：週間PCR原典一括取得処理
+記録日時（JST）：2026-12-19T13:06:04.586+09:00
+既存 recover-adb-testing-extension.yml を取得専用に更新。第278段階5報道発表ページのPDFリンク列挙、PCR検査関連PDF取得、SHA256、全ページテキスト、県別表画像、原典URLと失敗理由をartifact保存。commit a7392f1f58a75905a588887c297c1837ac8e7b0a、読み戻し一致。run [{"id":50441288380,"status":"in_progress","conclusion":null}]。原典取得結果・対象週・全国合計未確認、実数5130/5922維持。既存CSV変更なし、分析停止維持。
