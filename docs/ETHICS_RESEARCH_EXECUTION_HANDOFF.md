@@ -5058,3 +5058,11 @@ Nakamuraら（2025） PLOS Global Public Health https://journals.plos.org/global
 - [感染研2023-09-26](https://id-info.jihs.go.jp/niid/ja/2019-ncov-e/12266-2023-09-25-06-29-18.html)及び[衆議院2022-02-09議事録](https://www.shugiin.go.jp/Internet/itdb_kaigiroku.nsf/html/kaigiroku/000220820220209003.htm)から、HER-SYS届出時重症度は必須だが最終転帰は必須でなく、自治体追加追跡が必要だったことを確認。自治体報告も全重症例を網羅するとは限らない。
 - [厚労省重症化率資料](https://www.mhlw.go.jp/content/10900000/001169806.pdf#page=12)は療養・入院終了時等の転帰を用いる補完候補。全表未抽出、全国日次との互換性未確認。[感染研第17週資料](https://www.niid.go.jp/niid/images/epi/PDF/COVID-19_2023w17v2.pdf#page=7)は診断時重症定義に死亡を含み、2022-09-26以降は届出4類型に限定されるため連続比較不可。
 - 重症患者ストックの差分は新規重症化と離脱・訂正の純変化であり発生数に置換しない。全国新規重症化系列は未確保。H01-E03/E05 HOLD/NOT_AUTHORIZED、正式関係昇格なし、M01～M09未実施。次は厚労省重症化率資料の対象地域・年齢・期間・分母・追跡定義の全表抽出と既存候補との重複照合。新規台帳なし。
+
+
+## 第357段階：H01-E03/E05 既存3県表のPDF画像全数照合
+
+記録日時JST：2026-12-19T20:09:17.897+09:00
+
+- 厚労省 https://www.mhlw.go.jp/content/10900000/001169806.pdf#page=11 の画像を直接確認。既存3県補足CSVの40行×5項目（感染者数、重症死亡複合数、死亡数、公表両率）200/200一致。同一表の再掲載で新規観測0。5～6月6行9率の不整合は画像でも確認され、抽出誤りではない。原数値を保持し推定値への置換なし。
+- 既存 data/analysis_ready/H01_MHLW_3PREF_AGE_BIMONTH_SEVERE_DEATH_SUPPLEMENT_20261219.csv に画像照合2列を追記、Blob b9877b69b75a52b2ef211799c3d73b0dbc70c7eb、commit a75c2c3dd06520f97f1275d2c2c043aaf8141f57、全文読戻しPASS。12頁は同じ3県の年齢再集計を含み独立観測ではない。接種歴なし、全国日次新規重症発生なし。HOLD/NOT_AUTHORIZED、M01～M09未実施、正式関係昇格なし。次は原表訂正の有無とH01残存不足の整理。
