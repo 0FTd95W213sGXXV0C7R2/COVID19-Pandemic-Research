@@ -1,0 +1,77 @@
+{
+  "id": "DOT-AUD-20261219-364",
+  "started_jst": "2026-12-19T15:00:00+09:00",
+  "recorded_jst": "2026-12-19T15:00:48.555+09:00",
+  "base_commit": "c3e7e5a4aad46b9b3c5a1c3bdb4ed094f45ab07f",
+  "candidate": "data/analysis_ready/H01_OSAKA_VACCINATION_AGE_SEVERE_DEATH_PUBLISHED_20261219.csv",
+  "candidate_sha256": "27b15a80d3b19c0f26c2333751aea59b8fe4371cb3ee16ed4b18788c4dd81d41",
+  "sampling": "bounded full census, no probability sampling",
+  "N": 112,
+  "k": 112,
+  "sampling_rate": 1,
+  "matched": 112,
+  "unmatched": 0,
+  "indeterminate_count_rows": 0,
+  "cumulative_same_series": 112,
+  "counts_raw_distinct": 368,
+  "fields_in_csv_including_repeated_age_margins": 448,
+  "rates_computed_verified": 200,
+  "zero_denominator_rates_blank": 24,
+  "sources": [
+    {
+      "url": "https://www.mhlw.go.jp/content/10900000/000931584.pdf#page=25",
+      "page": 25,
+      "start": "2022-03-01",
+      "end": "2022-03-31",
+      "outcome_as_of": null,
+      "cases": 147714,
+      "severe": 160,
+      "deaths": 276,
+      "sha256": "21acbc53b5b48671b3b9a9dfdea2005654ba7d2227ad4cc0ff20ded1d20f27a0"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/10900000/000940739.pdf#page=30",
+      "page": 30,
+      "start": "2022-04-01",
+      "end": "2022-04-30",
+      "outcome_as_of": "2022-05-08",
+      "cases": 100340,
+      "severe": 37,
+      "deaths": 93,
+      "sha256": "db02dcee8016e97e021d04bf29f4c8792d666bc6c77c2a1d9d3067077967f366"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/10900000/000964398.pdf#page=22",
+      "page": 22,
+      "start": "2022-06-01",
+      "end": "2022-06-30",
+      "outcome_as_of": "2022-07-03",
+      "cases": 40373,
+      "severe": 13,
+      "deaths": 33,
+      "sha256": "355e8d43e8a2d8dd527be66a61dcf562faf586b2db1dc0c9b656235a8ef8969b"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/10900000/000990105.pdf#page=17",
+      "page": 17,
+      "start": "2022-06-25",
+      "end": "2022-08-21",
+      "outcome_as_of": "2022-08-21",
+      "cases": 767228,
+      "severe": 224,
+      "deaths": 579,
+      "sha256": "c3c802489a9fa5294cf751f1bcb4f83cb2de28b862c6493ccd383921926f0098"
+    }
+  ],
+  "verification": "all four official PDF text tables; visual confirmation of 000990105 p17 for column alignment and source notes",
+  "limits": [
+    "重症と死亡の重複があり、人数を単純加算しない。3月の転帰の別締切は不明。3月31日は陽性判明・接種状況の注記",
+    "6/25〜8/21収録は6月表と6日間重複し、6/30様式変更後の接種回数項目を使用。未接種・接種歴不明が分割。2回以下は接種あり（1回・2回・接種あり回数不明）で未接種・接種歴不明とは別。",
+    "年齢別全陽性者数の列は接種区分間で反復。率の分母は同じ区分の陽性者。同期間内の群差は有効性・政策効果・全住民発生率を表さない。",
+    "5月には本シリーズの独立した原典未確認。研究側の探索と重複させない。"
+  ],
+  "research_scope_or_HOLD_changed": false,
+  "analysis_performed": false,
+  "replay": "data/audits/dot_20261219_364/replay.py",
+  "next": "H01主系列の同定義候補を優先。第5/6波の別地域公表表、特に第6波の本文119109と表119038の差の影響を確認。H08補助表には展開しない。"
+}
