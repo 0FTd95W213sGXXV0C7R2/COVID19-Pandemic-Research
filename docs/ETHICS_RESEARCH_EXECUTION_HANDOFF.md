@@ -5103,3 +5103,9 @@ Stage359 2026-12-19T20:11:01.034+09:00: data/analysis_ready/H01_HIROSHIMA_INITIA
 記録日時JST：2026-12-19T20:17:21.866+09:00
 - 広島県原典 https://www.mhlw.go.jp/content/10900000/000901901.pdf の残り3/4/5/7/9/10頁を画像確認、対象9/9頁。全CSVセル照合は未完。4/5頁年齢分母不整合、7頁第5波CI見出し5%表記、9頁全体と接種者の重複を確認。原数値変更なし。
 - 正式方法論 management/METHODOLOGY_V1_2_FINAL_20261215.md を再読。M06偏相関、M07線形重回帰、M08差の差法、M09固定効果パネル。既存チェックポイント stage363_h01_method_screen に8×9=72条件の予備判定を保存。M01記述候補8、M08/M09設計未立証16条件。その他は条件付きまたは代理関連。正式採用・分析許可なし、昇格0。次は地域パネルの実測変動と比較群・事前期間を確認しM08/M09の可否を具体化。変数CSV・Notion・補足CSV未更新、新規台帳なし。
+
+
+## 第364段階：H01地域パネルM08/M09構造検査
+記録日時JST：2026-12-19T20:19:06.291+09:00
+- {"recorded_jst":"2026-12-19T20:19:06.291+09:00","source":"data/analysis_ready/H01_EMERGENCY_STAYHOME_CASES_POPULATION_PREF_DAY_CANDIDATE_20261219.csv","blob":"34faafd2ac9012d20260a81941ce08f52af708a9","rows":7755,"unique_keys":7755,"regions":47,"days":165,"within_policy_variation_regions":47,"boundary_disagreement_rows":47,"windows":[{"post_days":7,"treated":7,"controls":40},{"post_days":9,"treated":7,"controls":40},{"post_days":10,"treated":7,"controls":0},{"post_days":14,"treated":7,"controls":0}],"mixed_days":20,"clean_mixed_days":18,"first_mixed":"2020-04-07","last_mixed":"2020-05-24","missing_numeric":0,"M08":"HOLD: 28 pre/14 post no clean controls for either April start; short windows structural only, anticipation and parallel trends unresolved","M09":"conditional proxy panel E01/E02; two-way FE exposure variation exists but confounding, serial dependence and proxy validity unresolved","analysis_permission":"NOT_AUTHORIZED","formal_promotions":0}
+- 次は既存週次パネルの政策・検査・先行感染の共通観測と比較群を検査。正式分析なし、新規台帳なし。
