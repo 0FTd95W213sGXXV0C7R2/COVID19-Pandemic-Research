@@ -4091,3 +4091,8 @@ H01限定。方法論v1.2正本確認（M01記述、M02基準年比較、M03 Pea
 記録日時JST：2026-12-19T13:49:32.359+09:00
 既存2 CSV全行監査：[{"n":"H01_VRS_AGE_EPI_DAILY_STRUCTURAL_JOIN_20261217.csv","sha":"16ba3bd929674f6774b921f6301ebd795f108dbc","rows":757,"bad":0,"keys":757,"pre":532,"denominator":0,"pairs":{"le64_1":[757,532],"le64_2":[736,511],"le64_3":[524,299],"ge65_1":[756,532],"ge65_2":[735,511],"ge65_3":[523,299]},"ageOutcomeColumns":[]},{"n":"H01_VRS_AGE_POPULATION_SNAPSHOT_JOIN_20261217.csv","sha":"cc1d382e93b603097242eee465a96d7175ec3b6b","rows":2403,"bad":0,"valid":2403,"maxRecompute":4.440892098500626e-16,"maxPublished":0.0003196234442047752,"series":["age_at_publication","autumn_2023","pediatric_product"],"keys":2403,"regions":48}]
 日次接種件数は全国全齢の転帰と結合されているが年齢別転帰列なし。日次分母なし。R5人口の公表時点スナップショットは日次分母に転用しない。接種件数と累積接種率を区別、死亡者除外系列と全員系列を混合しない。次は同時期年齢別感染・重症・死亡と年齢別人口の既存原典を探索し定義整合を確認。正式分析なし、L3候補昇格なし、新規台帳なし、外部原典再照合なし。
+
+
+## 第298段階：年齢別転帰・人口分母の既存原典探索
+記録日時JST：2026-12-19T13:52:05.942+09:00
+RESEARCH_INDEX、変数正本、既存データディレクトリ14箇所を参照。A05-2既存監査は日本人人口304行（2017–2024年）、総人口21432行（2017–2020年）、計21736行。今回冒頭5行とBlob 4579240c428a81b84b739d1cc42a1e722afeb23b を確認、全行再監査ではない。日本人人口を全住民接種分母に転用しない。既存原本候補 data/raw/a05/population/estat-a05-population-46357554591.zip（表0004021108/0003448231）、data/raw/a05/annual/estat-a05-annual-46355050132.zip（data/metadata/a05_annual_candidate_crosswalk.csv）、data/raw/a05/monthly/estat-a05-monthly-46359877992.zip（表0004011640）。各README確認、ZIP内部未確認。data/raw/mhlw/covid19 は全国等の新規陽性CSVのみ、data/raw/e00 は累積死亡CSVとIDWRディレクトリ。今回探索範囲で年齢別COVID感染・重症・死亡の同時期直接系列を特定できず、全リポジトリ不存在とは判定しない。次は既存年次クロスウォーク・月次historicalを確認、必要なら厚労省アドバイザリーボード年齢別資料と総務省人口推計の2021–2023年総人口を追加調査し記録。新規数値取得0、正式分析なし、L3変更なし、新規台帳なし。
