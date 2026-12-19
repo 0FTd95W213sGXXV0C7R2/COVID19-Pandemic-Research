@@ -221,3 +221,30 @@ cov_results=[cov_scm(lam) for lam in (0,.1,1,10)]
 assert abs(cov_results[0]["adjusted"]-base["adjusted"])<1e-6
 pathlib.Path("e01_scm_covariates.json").write_text(json.dumps(cov_results,indent=2))
 print("SCM_COVARIATES",json.dumps(cov_results))
+
+# M10 exploratory controlled interrupted time series, fixed training-only SCM weights.
+def solve4(a,b):
+    m=[list(row)+[v] for row,v in zip(a,b)]
+    for j in range(4):
+        k=max(range(j,4),key=lambda k:abs(m[k][j]))
+        m[j],m[k]=m[k],m[j]
+        v=m[j][j]
+        if abs(v)<1e-12: raise ValueError("singular")
+        m[j]=[x/v for x in m[j]]
+        for k in range(4):
+            if k!=j:
+                v=m[k][j]; m[k]=[x-v*y for x,y in zip(m[k],m[j])]
+    return [row[-1] for row in m]
+its=[]
+for fit in cov_results:
+    for pre in (8,16):
+        ks=list(range(-pre,0))+list(range(1,5))
+        X=[[1,k,int(k>0),max(k,0)] for k in ks]
+        Y=[st.mean(float(rows[c,allweeks[i+k]]["residential_week_mean"]) for c in T0)-sum(w*float(rows[c,allweeks[i+k]]["residential_week_mean"]) for c,w in fit["weights"].items()) for k in ks]
+        beta=solve4([[sum(x[j]*x[l] for x in X) for l in range(4)] for j in range(4)],[sum(x[j]*y for x,y in zip(X,Y)) for j in range(4)])
+        resid=[y-sum(a*b for a,b in zip(x,beta)) for x,y in zip(X,Y)]
+        # Exclude the missing transition-week pair from lag-one diagnostic.
+        pairs=[(resid[j-1],resid[j]) for j in range(1,len(ks)) if ks[j]-ks[j-1]==1]
+        its.append(dict(lam=fit["lam"],pre=pre,post=4,level=beta[2],slope_change=beta[3],mean_post_contrast=beta[2]+2.5*beta[3],pre_slope=beta[1],rmse=math.sqrt(st.mean(v*v for v in resid)),lag1_crossproduct=sum(a*b for a,b in pairs),n=len(Y)))
+pathlib.Path("e01_controlled_its.json").write_text(json.dumps(its,indent=2))
+print("CONTROLLED_ITS",json.dumps(its))
