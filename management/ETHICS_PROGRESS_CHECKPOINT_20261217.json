@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-19T18:53:57.805+09:00",
+  "recorded_jst": "2026-12-19T18:57:32.340+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -254,7 +254,7 @@
     }
   ],
   "stage": "H02 42 snapshots acquired; 125 candidate readiness lower-bound baseline registered",
-  "next": "H01-E01/E02継続：東京都iCDCは1県×2複数週調査のため、5,828県週パネルへ直接結合・1週補間禁止。優先は(1) 既存LINE第5回2020-08-12～13調査の県別予防行動の正確な公開数値/定義/標本比率を直接特定、(2) 著者公開大阪・福岡の接触調査は公開RDSに県別・調査日別の観測が実在するか確認、存在しても県別2地域・10波の限定補助データとする、(3) 同一県週マスク/手洗い/接触頻度が見つからない場合は住宅滞在代理と正式H01-E01/E02の概念未充足を明示。残108県週検査は新しい同定義同期間原典が見つかった場合のみ。M01-M09正式実行・H08以降へ移行しない。",
+  "next": "H01の正式8関係を上から継続。E01/E02の同一47県週マスク・手洗い・直接接触は公表RDS/東京調査/LINE確認範囲では未充足。E01/E02をL3候補・概念未充足として保持し、H01-E03『感染規模→重症化』の重症ストックと新規発生の差、時間差、週次共同観測、利用可能な公表新規重症者指標を優先監査。NakamuraのRDSは再探索不要（県別識別なしの2縦断・2023-02のみ県別）。残108県週検査は新しい同定義一次資料のみ。正式M01–M09分析とH08独立ターンには進まない。",
   "analysis_permission": "NOT_GRANTED",
   "h01_vrs_daily_preparation": {
     "recorded_jst": "2026-12-17T18:22:11.900+09:00",
@@ -3113,5 +3113,109 @@
       "new_ledger": 0,
       "H08_independent_work": 0
     }
+  },
+  "stage336_h01_nakamura_rds_publication_granularity": {
+    "recorded_jst": "2026-12-19T18:57:32.340+09:00",
+    "stage": 336,
+    "formal_relationships": [
+      "H01-E01",
+      "H01-E02"
+    ],
+    "research_priority": "H01 only; source-granularity gate before downstream H01-E03",
+    "reproducibility_repository": "https://github.com/tomokanakamura/jp_contactsurvey",
+    "published_article": "https://journals.plos.org/globalpublichealth/article?id=10.1371/journal.pgph.0004600",
+    "publication_date": "2025-09-24",
+    "sample_scope": "10 cross-sectional social-contact survey waves from Feb2021 to Feb2023; Osaka and Fukuoka; ~1513–1721 participants per survey (published paper); cannot generalize automatically to 47 prefectures",
+    "technical_method": "GitHub fetch_file encoding=base64 at main revision; base64 decoded in memory; GZIP DEFLATE binary-stream independently inflated in memory (custom canonical Huffman decoder); R serialized ASCII field string presence checked; no actual R data frame decoding or regression done. Metadata and author R plotting scripts compared.",
+    "observed_rds": [
+      {
+        "path": "RDS/Frequency_Contacts_byAge_Weekday_Weekend_2021-2023.RDS",
+        "blob": "ae16a956b59ededddd7d42f79393ca2b121efc81",
+        "compressed_bytes": 77844,
+        "uncompressed_bytes": 770922,
+        "found_fields": [
+          "survey_timept",
+          "age.cat",
+          "grandtotal_contacts_wkday",
+          "grandtotal_contacts_wkend"
+        ],
+        "literal_prefecture_field_found": false,
+        "literal_mask_field_found": false,
+        "literal_handwash_field_found": false,
+        "conclusion": "Age-by-survey-wave contact frequency source; prefecture-stratified 47-region weeks not available from this public processed RDS."
+      },
+      {
+        "path": "RDS/Duration_Contacts_byAge_Weekday_Weekend_2021-2023.RDS",
+        "blob": "236220483a206b21f47a49af4defaa2beecab2ce",
+        "compressed_bytes": 98556,
+        "uncompressed_bytes": 770910,
+        "found_fields": [
+          "survey_timept",
+          "age.cat",
+          "totalduration_wkday",
+          "totalduration_wkend"
+        ],
+        "literal_prefecture_field_found": false,
+        "literal_mask_field_found": false,
+        "literal_handwash_field_found": false,
+        "conclusion": "Age-by-survey-wave contact duration source; prefecture-stratified 47-region weeks not available from this public processed RDS."
+      },
+      {
+        "path": "RDS/Feb2023_Contacts_Multivariable_Regression.RDS",
+        "blob": "8cd2f69b15747de12315cd09978b540d16469500",
+        "compressed_bytes": 19264,
+        "uncompressed_bytes": 354855,
+        "found_fields": [
+          "survey_timept",
+          "prefecture",
+          "age.cat",
+          "mask.cat",
+          "handwashing_cat",
+          "workplace_location"
+        ],
+        "literal_prefecture_field_found": true,
+        "literal_mask_field_found": true,
+        "literal_handwash_field_found": true,
+        "period": "Feb2023",
+        "conclusion": "Geographically separable February 2023 limited Osaka/Fukuoka sample can distinguish mask and handwashing fields, but entirely after H01 pre-2022-09-26 policy/mobility/case panel."
+      }
+    ],
+    "script_checks": [
+      {
+        "path": "Fig3_freq_contacts_bargraph_2021-23_clean.R",
+        "observed": "readRDS frequency data; select survey_timept age.cat grandtotal_contacts_wkday; aggregate survey_timept and age.cat, no prefecture grouping"
+      },
+      {
+        "path": "Fig4_duration_contacts_bargraph_2021-23_clean.R",
+        "observed": "readRDS duration data; select survey_timept age.cat totalduration_wkday; group_by survey_timept age.cat, no prefecture grouping"
+      },
+      {
+        "path": "Fig2_Table3_Multivariable_Regression_Model_clean.R",
+        "observed": "readRDS Feb2023 model; prefecture + mask.cat + handwashing_cat used among covariates; 2023 outside pref-week panel"
+      }
+    ],
+    "direct_behavior_conclusion": "No publicly checked source yields time-aligned prefecture-level weekly measured mask compliance, handwashing or social-contact frequency for 47 prefectures and H01 panel 2020-05-11 to 2022-09-19. This does not prove non-existence outside checked sources. Tokyo iCDC 2 waves are multiweek and regional, LINE wave5 prefecture-question but response-by-prefecture quantitative dataset not identified.",
+    "panel_status": {
+      "n_pref_week": 5828,
+      "period": "2020-05-11 to 2022-09-19",
+      "observed_relevant_direct_pref_week_keys": "NOT_CONFIRMED",
+      "google_residential_mobility": "PROXY_ONLY",
+      "testing_coverage_candidate": 5720,
+      "testing_remaining_unfilled": 108,
+      "formal_h01_e01_e02": "L3_JOIN_CANDIDATE_NOT_MEASUREMENT_VALIDATED"
+    },
+    "next_step": "H01-E03 infection-to-severe-outcome measurement audit: differentiate prevalent severe patients versus incident progression; verify weekly period, lag and outcome definitions; no statistical execution unless explicitly approved",
+    "evidence_limitations": [
+      "Binary RDS deserialization and column values not fully reconstructed; field-name presence and script semantics checked, no R model or weighted inference",
+      "Author's complete original questionnaire microdata not proven available; processed figure data are not the 47xweek source",
+      "Do not map Feb2023 sample backwards to 2020-2022 or assume same policy conditions",
+      "Do not copy age/wave pooled RDS values as separate Osaka/Fukuoka figures",
+      "Publication is 2025, measurements occurred 2021-2023"
+    ],
+    "formal_method_permission": "NOT_AUTHORIZED",
+    "formal_84_upgrades": 0,
+    "new_data_rows": 0,
+    "new_ledgers": 0,
+    "independent_H08_work": 0
   }
 }
