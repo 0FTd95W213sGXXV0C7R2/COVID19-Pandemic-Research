@@ -23,7 +23,7 @@ def features(c):
 def fit(t,c):
     a=list(map(features,t)); b=list(map(features,c))
     target=list(map(st.mean,zip(*a)))
-    scale=[math.sqrt((st.variance(x)+st.variance(z))/2) for x,z in zip(zip(*a),zip(*b))]
+    scale=[math.sqrt((st.variance(x)+st.variance(z))/2) for x,z in zip(zip(*map(features,T)),zip(*map(features,C)))]
     x=[[(v-m)/s for v,m,s in zip(row,target,scale)] for row in b]
     n=len(c); w=[1/n]*n
     q=[[sum(v*z for v,z in zip(x[i],x[j]))+(.1 if i==j else 0) for j in range(n)] for i in range(n)]

@@ -1773,3 +1773,8 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 ## DOT-H01-E06-DUPLICATE-PERMISSION-HEADER-01｜H01重症ストック・FDMA結合CSVの許可列重複
 
 - 2026-12-19T21:32:06.743+09:00（JST、Dot、P2、READY_FOR_VALIDATION）。両入力の許可列が結合に残った状態と整合。重複列を許さない読み込み系では失敗し、許す系では片側を暗黙選択する。47行の二列が全て同値NOT_AUTHORIZEDであると確認後、後方の重複列だけ削除。数値・期間・定義・許可不変。[検証](../data/audits/DOT-AUD-20261219-377_H01_SEVERE_STOCK_FDMA_JOIN.json)。研究側の下流読戻しを完了条件とする。
+
+
+## DOT-H01-E01-DID-REPLAY-SCALE-01｜E01加重差の差の再現コードで除外時に尺度が変わる
+
+- 2026-12-19T23:30:25+09:00（JST、Dot）、P1、READY_FOR_VALIDATION。研究側のPythonリテラル修正は保持。その後に残った再現不一致を確認し、全対象群の標準化尺度だけ固定。既報の除外条件31/31、イベント週12/12、偽介入・事前傾き2/2を再現。[実行証拠](../data/audits/DOT-AUD-20261219-381_H01_E01_WEIGHTED_DID_REPLAY.json)。修正SHAの既存Actions成功と研究側読み戻しが完了条件。因果判定・採否・HOLDは変更なし。

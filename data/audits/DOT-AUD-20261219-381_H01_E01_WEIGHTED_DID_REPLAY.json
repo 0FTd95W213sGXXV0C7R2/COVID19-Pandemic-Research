@@ -1,0 +1,61 @@
+{
+  "audit_id": "DOT-AUD-20261219-381",
+  "recorded_jst": "2026-12-19T23:30:25+09:00",
+  "input_commit": "685230884b94d2a34511ec76bc2990f03fbab2a4",
+  "base_commit": "f8b2926069a3dace8b0e5f812f68da0ffff92d0c",
+  "scope": "Reproduction of already published H01-E01 descriptive weighted DID, not a new analysis or identification approval",
+  "status": "READY_FOR_VALIDATION",
+  "input": {
+    "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv",
+    "git_blob": "4f34a76126d33fa64cb9dce28f7b64b469dde5b1",
+    "sha256": "de30fa0e6912717dcaddab4d043e10fd310f8ceb1c873a724583fcf002f2174e"
+  },
+  "ci_before": {
+    "run": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50498991032",
+    "conclusion": "failure",
+    "failed_step": "python scripts/reproduce_h01_e01_weighted_did.py"
+  },
+  "reproduction_before": {
+    "original_error": "NameError: null",
+    "after_concurrent_none_fix": {
+      "case": "02",
+      "actual": 0.46017109364585124,
+      "expected": 0.459561220569519
+    },
+    "refit_scale_diagnostic": {
+      "n": 31,
+      "within_tolerance": 1,
+      "outside_tolerance": 30,
+      "max_abs_difference": 0.028575358970033937
+    }
+  },
+  "fix": {
+    "path": "scripts/reproduce_h01_e01_weighted_did.py",
+    "meaning": "Keep pooled scaling fixed to the full design; recompute group means and reoptimize weights for each exclusion. The existing thresholds and reference values are unchanged.",
+    "git_blob": "f5b44efa80bd60efc3914a72e0bd699ab74cdfee",
+    "sha256": "196392300a50ce94a3e6a8a9a25399345a21c06d8a6d89e3e5fdfb2dc41c715c"
+  },
+  "execution": {
+    "python": "3.12.16",
+    "command": "python3 scripts/reproduce_h01_e01_weighted_did.py",
+    "threshold": 0.000001,
+    "did_checks": {
+      "eligible": 31,
+      "matched": 31,
+      "max_abs_difference": 1.4998734476634468e-9
+    },
+    "event_profile_checks": {
+      "eligible": 12,
+      "matched": 12
+    },
+    "additional_checks": {
+      "placebo": 1,
+      "pretrend_slope": 1
+    },
+    "main_did": 0.4595612195323976,
+    "result_json_sha256": "74443785f46b22a5564cc39ed2d72f66151c910045cf08aa1899d6339cf17c62",
+    "event_csv_path": "data/audits/dot_20261219_381/e01_event_profile.csv",
+    "event_csv_sha256": "c7c0b8f9771bf4f6c3ff264ffbef5cc5fa2439a63ce0f05809cf1d6ac4c04833"
+  },
+  "limits": "CI Python 3.11.11 remains separate; the out-of-fitting-period diagnostic is not included. No changes to input, published targets, policy identification, HOLD or analysis permission."
+}
