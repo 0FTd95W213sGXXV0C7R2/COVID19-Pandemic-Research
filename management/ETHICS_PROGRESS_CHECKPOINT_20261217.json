@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-19T19:13:17.347+09:00",
+  "recorded_jst": "2026-12-19T19:14:55.277+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -254,7 +254,7 @@
     }
   ],
   "stage": "H02 42 snapshots acquired; 125 candidate readiness lower-bound baseline registered",
-  "next": "Decode YouGov Japan CSV, inspect codebook and aggregate weighted survey-wave direct behavior, without forcing prefecture-week granularity. Preserve existing main panel. No formal M01–M09.",
+  "next": "Verify codebook mappings, qweek/endtime range, valid weight distribution, and create national/8-region survey-wave weighted direct behavior candidate aggregates with denominators and missing counts; no formal M01–M09.",
   "analysis_permission": "NOT_GRANTED",
   "h01_vrs_daily_preparation": {
     "recorded_jst": "2026-12-17T18:22:11.900+09:00",
@@ -3252,5 +3252,74 @@
       "license": "educational and academic research only"
     },
     "next": "Decode YouGov Japan CSV, inspect codebook and aggregate weighted survey-wave direct behavior, without forcing prefecture-week granularity. Preserve existing main panel. No formal M01–M09."
+  },
+  "stage338_h01_yougov_full_csv_qa": {
+    "stage": 338,
+    "recorded_jst": "2026-12-19T19:14:55.277+09:00",
+    "source": "https://github.com/YouGov-Data/covid-19-tracker/blob/master/data/japan.zip",
+    "blob": "fe49ae48a058b901ec41a12058a9c0aa7fe345dd",
+    "uncompressed_bytes": 32821025,
+    "crc32": "e60d9771",
+    "crc_match": true,
+    "rows": 25997,
+    "columns": 422,
+    "malformed_rows": 0,
+    "unique_record_ids": 25997,
+    "region_counts": {
+      "Kanto": 8998,
+      "Kansai": 4615,
+      "Chubu": 4422,
+      "Kyushu": 2806,
+      "Tohoku": 1756,
+      "Chugoku": 1528,
+      "Hokkaido": 1134,
+      "Shikoku": 738
+    },
+    "region_missing": 0,
+    "weight_empty_or_NA": 0,
+    "fields": [
+      "endtime",
+      "qweek",
+      "region",
+      "weight",
+      "age",
+      "gender",
+      "i12_health_1",
+      "i12_health_2",
+      "i12_health_3",
+      "i12_health_4",
+      "i12_health_5",
+      "i12_health_6",
+      "i12_health_7",
+      "i12_health_8",
+      "i12_health_9"
+    ],
+    "response_counts": {
+      "i12_health_1": {
+        "Always": 21682,
+        "Frequently": 1749,
+        "Sometimes": 1444,
+        "Rarely": 496,
+        "Not at all": 626
+      },
+      "i12_health_2": {
+        "Always": 16921,
+        "Frequently": 4959,
+        "Sometimes": 2435,
+        "Rarely": 591,
+        "Not at all": 589,
+        "blank_space": 502
+      },
+      "i12_health_9": {
+        "Always": 2592,
+        "Frequently": 2740,
+        "Sometimes": 4631,
+        "Rarely": 3898,
+        "Not at all": 2962,
+        "blank_space": 9174
+      }
+    },
+    "limitations": "Question definitions require official codebook verification; counts are unweighted QA only. Whitespace-only responses excluded from valid denominators. Exact date range, wave sample counts, positive finite weights and regional representativeness not yet checked. Eight regions cannot be assigned to 47 prefectures. Container DNS failed; independent JS DEFLATE and CRC32 succeeded. No formal analysis or new ledger.",
+    "next": "Verify codebook mappings, qweek/endtime range, valid weight distribution, and create national/8-region survey-wave weighted direct behavior candidate aggregates with denominators and missing counts; no formal M01–M09."
   }
 }
