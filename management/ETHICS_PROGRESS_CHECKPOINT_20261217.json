@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-19T15:02:33.713+09:00",
+  "recorded_jst": "2026-12-19T15:05:26.541+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -254,7 +254,7 @@
     }
   ],
   "stage": "H02 42 snapshots acquired; 125 candidate readiness lower-bound baseline registered",
-  "next": "H01を継続：E01/E02の直接予防行動・政策曝露境界・検査別定義とラグを先に確認し、E03–E08は重症化発生・年齢別接種率・共通母集団・医療逼迫指標のギャップ解消。H08移行禁止。正式分析はユーザー明示許可まで停止。",
+  "next": "H01-E01/E02を継続：直接予防行動の同一県週公表系列の有無を確認し、2020年5月政策解除日境界と検査系列の2022年5–9月36県×19週欠測を優先補完候補にする。既存翌週・翌2週候補の定義は保持し、正式M05/M08/M09・因果/統計分析は明示許可まで停止。H08へ移行しない。",
   "analysis_permission": "NOT_GRANTED",
   "h01_vrs_daily_preparation": {
     "recorded_jst": "2026-12-17T18:22:11.900+09:00",
@@ -2574,5 +2574,111 @@
     "analysis_authorized": 0,
     "legacy_handoff_stage": "第296段階の数値を原本から独立再計算。E04/E05調整列75は当初ワクチン開始週2021-04-12の前週接種数欠測による（制度変更前ペア76）。",
     "published_behavior_caution": "Kusama 2023 2,251-row literature data is not joint prefecture-week policy-behavior-case observations; H08/H10 latent class estimates not valid E01/E02 main input."
+  },
+  "stage331_h01_e01_e02_lag_testing_design": {
+    "recorded_jst": "2026-12-19T15:05:26.541+09:00",
+    "hypotheses": [
+      "H01-E01",
+      "H01-E02"
+    ],
+    "research_phase": "H01_ONLY",
+    "base_file": {
+      "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv",
+      "old_blob": "325e299eb9dfce065b621c394a5375c0232ee3a9",
+      "new_blob": "f876ca863e33137d7f96146ba9d92ffd224f786c",
+      "write_commit": "a118948e3e13d30f718d7bdd572e7140f424bda4",
+      "rows_before": 5828,
+      "rows_after": 5828,
+      "columns_before": 20,
+      "columns_after": 28,
+      "original_first_20_columns_exact": true,
+      "all_original_values_unchanged": true,
+      "added_columns": [
+        "next_1week_residential_week_mean",
+        "next_1week_positive_reports_per_100k",
+        "next_2week_positive_reports_per_100k",
+        "prior_1week_residential_week_mean",
+        "next_1week_test_source_available_flag",
+        "next_2week_test_source_available_flag",
+        "current_test_source_available_flag",
+        "emergency_lower_upper_disagreement_flag"
+      ],
+      "future_out_of_period_blank_not_zero": true
+    },
+    "original_validation": {
+      "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_PREF_WEEK_LAG_SEASON_CANDIDATE_20261219.csv",
+      "blob": "87dfc19f0e5d4943996ddb10d1107a1fce53e7a0",
+      "lead_lag_cells_matched": 23077,
+      "lead_lag_mismatch": 0,
+      "source_flag_cells_recomputed": 17484,
+      "source_flag_mismatch": 0,
+      "policy_lower_upper_discrepancies": 47,
+      "all_one_day": true,
+      "policy_discrepancy_weeks": {
+        "2020-05-11": 39,
+        "2020-05-18": 3,
+        "2020-05-25": 5
+      },
+      "policy_interval_source": {
+        "path": "data/policy/verified/policy_intervals.csv",
+        "blob": "cb070fc3f37f8b1988c8e0101f7cf89b80174cb7",
+        "semantics": "release_decision_boundary",
+        "caution": "Release decision boundary is not automatically an inclusive designation end; both exposure bounds preserved"
+      }
+    },
+    "testing_coverage": {
+      "sources": {
+        "toyokeizai_cumulative_difference_nonnegative": 1733,
+        "mhlw_pcr_test_events_nonnegative": 235,
+        "adb_test_events_nonnegative": 4089,
+        "adb_selected_pref_test_events_nonnegative": 220
+      },
+      "any_source_present": 5142,
+      "all_sources_absent": 686,
+      "late_2022_may_september_19weeks_36prefectures": 684,
+      "other_missing_keys": [
+        [
+          "2020-08-10",
+          "29"
+        ],
+        [
+          "2020-08-31",
+          "47"
+        ]
+      ],
+      "never_sum_different_testing_definitions": true,
+      "flags_mean_source_availability_not_zero_tests": true
+    },
+    "temporal_alignment": {
+      "E01_policy_t_to_residential_t_plus_1": 5781,
+      "E01_unambiguous_policy_boundary_and_t_plus_1": 5734,
+      "E01_unambiguous_and_4week_prior_cases": 5593,
+      "E02_residential_t_to_cases_t_plus_1": 5781,
+      "E02_residential_t_to_cases_t_plus_2": 5734,
+      "E02_cases_t_plus_1_any_valid_testing_source": 5095,
+      "E02_cases_t_plus_2_any_valid_testing_source": 5048,
+      "E02_cases_t_plus_1_testing_and_prior_4week_cases": 4907,
+      "E02_cases_t_plus_2_testing_and_prior_4week_cases": 4860,
+      "chain_policy_t_to_mobility_t_plus_1_to_cases_t_plus_2_testing": 5048,
+      "chain_also_policy_boundary_unambiguous_prior_4week_cases": 4860,
+      "chain_n_treated_week_policy_positive": 315,
+      "chain_n_controls_week_policy_zero": 4545,
+      "chain_n_week_values": 118,
+      "chain_weeks_with_both_treated_and_controls": 35,
+      "phase": "joint row coverage only; lag windows are candidate not prespecified effective lags, reverse causation and selection unresolved"
+    },
+    "method_eligibility": {
+      "M01": "CONDITIONAL_DESCRIPTIVE_ONLY",
+      "M02": "HOLD_COMPARABLE_PREPANDEMIC_BASELINE",
+      "M03_M04": "HOLD_CORRELATED_PANEL_AND_SOURCE_QUALITY",
+      "M05": "HOLD_LAG_PREDEFINITION_UNDERLYING_DELAY",
+      "M06_M07": "HOLD_ENDOGENEITY_AND_ADJUSTMENT",
+      "M08": "HOLD_TREATMENT_ASSIGNMENT_AND_PARALLEL_TRENDS; 35 treated-control weeks not sufficient",
+      "M09": "HOLD_REGION_AND_WEEK_FE_DESIGN_SE_POLICY_VARIATION_AND_CLUSTERS"
+    },
+    "direct_behavior_evidence": "Separate repeated nationwide survey published tables are not linked prefecture-week exposure-outcome records. Residential mobility remains proxy; no replacement of direct mask or handwashing.",
+    "formal_network_edge_upgrades": 0,
+    "analysis_permission": "NOT_AUTHORIZED",
+    "new_ledgers_created": 0
   }
 }
