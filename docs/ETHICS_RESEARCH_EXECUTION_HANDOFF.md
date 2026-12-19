@@ -5075,3 +5075,8 @@ Nakamuraら（2025） PLOS Global Public Health https://journals.plos.org/global
 - 第350段階の8関係を基礎に第351～357段階の補足を既存チェックポイント stage358_h01_readiness_refresh に記録。訂正版は今回の厚労省検索で特定できず（不存在の断定なし）。
 - 新規候補 https://www.mhlw.go.jp/content/10900000/000901901.pdf#page=5 広島県の判明時軽症以下からの重症化/死亡：第5波10496人中82、第6波42532人中174。全表抽出・追跡期間・既存3県との重複確認は次段階。独立観測として加算しない。
 - 全8関係HOLD維持、正式分析未許可、昇格0。既存変数CSV変更なし、新規台帳なし。チェックポイントcommit d29f2a4413bea25eb11ae25815c521b61e609f22。
+
+
+## 第359段階：広島県診断後転帰の抽出
+
+Stage359 2026-12-19T20:11:01.034+09:00: data/analysis_ready/H01_HIROSHIMA_INITIAL_MILD_FOLLOWUP_20220223_CANDIDATE.csv; 56 rows, age and risk-factor counts pages 3–5 text extraction; age totals checked; wave6 cutoff 2022-02-16, variable followup; wave5 cutoff unknown. Wave6 overlaps Jan–Feb 2022 three-prefecture cohort geographically and temporally; no pooling. Risk-factor strata overlap. Source age50–79 denominators 3746/14439 differ from age-table sums 2015/8338; preserve and flag. Other tables pp6–11 and visual verification pending. HOLD/NOT_AUTHORIZED. Source https://www.mhlw.go.jp/content/10900000/000901901.pdf.
