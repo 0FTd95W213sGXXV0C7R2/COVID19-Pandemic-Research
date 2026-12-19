@@ -3899,5 +3899,72 @@
     "status": "L3_CANDIDATE_HOLD_NOT_AUTHORIZED",
     "formal_methods": "M01_TO_M09_NOT_EXECUTED",
     "next": "H01 E07 severe patient stock -> reported death increments and E08 G-MIS/FDMA limited medical strain -> death increments; use real observed weeks and snapshot dates, preserve differences and no M01-M09."
+  },
+  "stage349_h01_e07_e08_lagged_death_readiness": {
+    "stage": 349,
+    "recorded_jst": "2026-12-19T19:47:26+09:00",
+    "scope": "H01-E07 severe prevalent patient stock to reported death weekly increments and H01-E08 FDMA emergency transport difficulty / G-MIS reporting-facility bed ratio to reported death weekly increments: structural exact-week lag QA only; no formal analysis",
+    "dataset_path": "data/analysis_ready/H01_WEEKLY_ADJUSTMENT_CANDIDATE_20261218.csv",
+    "dataset_old_blob_sha": "ceea7575d5fbff343fd6090fb1dc952a000cdfff",
+    "dataset_new_blob_sha": "9e115ed994e6c3a7872857cab389f1faa193861b",
+    "dataset_commit": "10df3343938ae6d765647629ca5cfc5cad2eeb22",
+    "dataset_readback": "PASS_EXACT",
+    "rows": 126,
+    "columns_before": 86,
+    "columns_after": 108,
+    "lag_weeks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "valid_exact_week_pairs": {
+      "e07_severe_stock_to_reported_death_increment": [
+        126,
+        125,
+        124,
+        123
+      ],
+      "e08_fdma_52_departments_to_reported_death_increment": [
+        125,
+        124,
+        123,
+        122
+      ],
+      "e08_gmis_reported_facility_snapshot_to_reported_death_increment": [
+        20,
+        19,
+        19,
+        18
+      ]
+    },
+    "e07_lag_strict_pre_20220926": [
+      123,
+      122,
+      121
+    ],
+    "death_increments_numeric_weeks": 126,
+    "deaths_measure": "weekly sum of reported death increments, not verified confirmed COVID underlying-cause mortality, individual severe-to-death transition, death dates, or clinical case fatality",
+    "notable_missingness": "FDMA weekly transport difficulty 2022-03-07 missing; not filled. G-MIS only 20 distinct actual snapshot weeks in weekly observation span.",
+    "sources": [
+      "https://www.mhlw.go.jp/stf/newpage_30110.html",
+      "https://www.mhlw.go.jp/content/000997634.pdf#page=8"
+    ],
+    "limits": [
+      "Severe-patient prevalence stock is not new severe onset or a cohort of individuals who died.",
+      "Weekly reported deaths may include reporting delays or date assignment differences; severity cases and death reports not patient-linked.",
+      "FDMA counts are from 52 fire departments, not nationally representative proven total; no patient link to deaths.",
+      "G-MIS ratio based on reporting facilities in 47 prefectures, one instantaneous day per observed week, not national weekly average occupancy.",
+      "2022-09-26 changed positive surveillance reporting; cannot assume unchanged observation system or denominator; death reporting need independent version verification.",
+      "All source versions historical HOLD/UNVERIFIED; time trends, infection scale, vaccination, age, variants and medical resources confounding unresolved.",
+      "Valid lagged pairs overlap and cannot be treated as independent sample size; no causal identification."
+    ],
+    "status": {
+      "H01_E07": "L3_CANDIDATE_HOLD_NOT_AUTHORIZED",
+      "H01_E08": "L3_CANDIDATE_HOLD_NOT_AUTHORIZED",
+      "M01_to_M09": "NOT_EXECUTED",
+      "formal_84_edges_promotions": 0
+    },
+    "next": "H01 edges E01-E08 initial structural readiness all reviewed (E01-E08 NOT formaly promoted). Prioritize source and measurement validity gaps for E03/E04/E05 and weekly deaths/FDMA/G-MIS; verify next high-impact direct endpoints and eligible comparison designs before requesting explicit formal analysis permission. Follow canonical H01 priority then H08."
   }
 }
