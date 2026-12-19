@@ -1,6 +1,6 @@
 # 研究実行計画・引継ぎ
 
-更新日時 JST：2026-12-19T19:13:17.347+09:00
+更新日時 JST：2026-12-19T19:14:55.277+09:00
 
 ## 目的・優先順位
 日本のCOVID-19対応の有効性と悪影響の5W1Hを実証的に検討し、倫理的課題と将来の政策改善につなげる。最上位計画を変更しない。Type Iは有効性、Type IIは悪影響・実態。結果を先取りしない。H01感染抑制、H02医療提供、H03健康、H04経済、H05雇用家計、H06支援、H07教育、H08社会構造、H09人権医療倫理、H10格差・代替（横断評価）。3変数以上も最終倫理アウトカムを明示する。
@@ -4494,4 +4494,75 @@ Nakamuraら（2025） PLOS Global Public Health https://journals.plos.org/global
     "license": "educational and academic research only"
   },
   "next": "Decode YouGov Japan CSV, inspect codebook and aggregate weighted survey-wave direct behavior, without forcing prefecture-week granularity. Preserve existing main panel. No formal M01–M09."
+}
+
+## 第338段階：YouGov日本CSV全行展開・地域構造検査
+{
+  "stage": 338,
+  "recorded_jst": "2026-12-19T19:14:55.277+09:00",
+  "source": "https://github.com/YouGov-Data/covid-19-tracker/blob/master/data/japan.zip",
+  "blob": "fe49ae48a058b901ec41a12058a9c0aa7fe345dd",
+  "uncompressed_bytes": 32821025,
+  "crc32": "e60d9771",
+  "crc_match": true,
+  "rows": 25997,
+  "columns": 422,
+  "malformed_rows": 0,
+  "unique_record_ids": 25997,
+  "region_counts": {
+    "Kanto": 8998,
+    "Kansai": 4615,
+    "Chubu": 4422,
+    "Kyushu": 2806,
+    "Tohoku": 1756,
+    "Chugoku": 1528,
+    "Hokkaido": 1134,
+    "Shikoku": 738
+  },
+  "region_missing": 0,
+  "weight_empty_or_NA": 0,
+  "fields": [
+    "endtime",
+    "qweek",
+    "region",
+    "weight",
+    "age",
+    "gender",
+    "i12_health_1",
+    "i12_health_2",
+    "i12_health_3",
+    "i12_health_4",
+    "i12_health_5",
+    "i12_health_6",
+    "i12_health_7",
+    "i12_health_8",
+    "i12_health_9"
+  ],
+  "response_counts": {
+    "i12_health_1": {
+      "Always": 21682,
+      "Frequently": 1749,
+      "Sometimes": 1444,
+      "Rarely": 496,
+      "Not at all": 626
+    },
+    "i12_health_2": {
+      "Always": 16921,
+      "Frequently": 4959,
+      "Sometimes": 2435,
+      "Rarely": 591,
+      "Not at all": 589,
+      "blank_space": 502
+    },
+    "i12_health_9": {
+      "Always": 2592,
+      "Frequently": 2740,
+      "Sometimes": 4631,
+      "Rarely": 3898,
+      "Not at all": 2962,
+      "blank_space": 9174
+    }
+  },
+  "limitations": "Question definitions require official codebook verification; counts are unweighted QA only. Whitespace-only responses excluded from valid denominators. Exact date range, wave sample counts, positive finite weights and regional representativeness not yet checked. Eight regions cannot be assigned to 47 prefectures. Container DNS failed; independent JS DEFLATE and CRC32 succeeded. No formal analysis or new ledger.",
+  "next": "Verify codebook mappings, qweek/endtime range, valid weight distribution, and create national/8-region survey-wave weighted direct behavior candidate aggregates with denominators and missing counts; no formal M01–M09."
 }
