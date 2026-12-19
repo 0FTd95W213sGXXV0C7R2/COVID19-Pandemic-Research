@@ -15697,5 +15697,170 @@
     "analysis_permission": "NOT_AUTHORIZED",
     "formal_promotions": 0,
     "design": "Total policy effect: exclude post-policy mobility and testing if mediator; pre-policy case/test covariates only with explicit timing, prior cases may be affected by earlier interventions. E01 mobility outcome, E02 mobility exposure with prior confounding and policy history; not formal mediation."
+  },
+  "stage382_h01_matched_sample_method_qa": {
+    "recorded_jst": "2026-12-19T21:00:01.587+09:00",
+    "source": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv",
+    "blob": "4f34a76126d33fa64cb9dce28f7b64b469dde5b1",
+    "designs": [
+      {
+        "edge": "E01",
+        "lag": 0,
+        "all": {
+          "n": 5640,
+          "active": 820,
+          "regions": 47,
+          "weeks": 120,
+          "first": "2020-06-08",
+          "last": "2022-09-19"
+        },
+        "matched": {
+          "n": 3948,
+          "active": 820,
+          "regions": 47,
+          "weeks": 84,
+          "first": "2020-06-08",
+          "last": "2022-05-02"
+        },
+        "excluded": {
+          "n": 1692,
+          "active": 0,
+          "regions": 47,
+          "weeks": 36,
+          "first": "2020-08-10",
+          "last": "2022-09-19"
+        },
+        "test_timing": "t-1 only; may reflect earlier policy; no contemporaneous or future test adjustment"
+      },
+      {
+        "edge": "E01",
+        "lag": 1,
+        "all": {
+          "n": 5593,
+          "active": 820,
+          "regions": 47,
+          "weeks": 119,
+          "first": "2020-06-08",
+          "last": "2022-09-12"
+        },
+        "matched": {
+          "n": 3948,
+          "active": 820,
+          "regions": 47,
+          "weeks": 84,
+          "first": "2020-06-08",
+          "last": "2022-05-02"
+        },
+        "excluded": {
+          "n": 1645,
+          "active": 0,
+          "regions": 47,
+          "weeks": 35,
+          "first": "2020-08-10",
+          "last": "2022-09-12"
+        },
+        "test_timing": "t-1 only; may reflect earlier policy; no contemporaneous or future test adjustment"
+      },
+      {
+        "edge": "E02",
+        "lag": 1,
+        "all": {
+          "n": 5593,
+          "active": 820,
+          "regions": 47,
+          "weeks": 119,
+          "first": "2020-06-08",
+          "last": "2022-09-12"
+        },
+        "matched": {
+          "n": 3948,
+          "active": 820,
+          "regions": 47,
+          "weeks": 84,
+          "first": "2020-06-08",
+          "last": "2022-05-02"
+        },
+        "excluded": {
+          "n": 1645,
+          "active": 0,
+          "regions": 47,
+          "weeks": 35,
+          "first": "2020-08-10",
+          "last": "2022-09-12"
+        },
+        "test_timing": "t-1 only; may reflect earlier policy; no contemporaneous or future test adjustment"
+      },
+      {
+        "edge": "E02",
+        "lag": 2,
+        "all": {
+          "n": 5546,
+          "active": 820,
+          "regions": 47,
+          "weeks": 118,
+          "first": "2020-06-08",
+          "last": "2022-09-05"
+        },
+        "matched": {
+          "n": 3948,
+          "active": 820,
+          "regions": 47,
+          "weeks": 84,
+          "first": "2020-06-08",
+          "last": "2022-05-02"
+        },
+        "excluded": {
+          "n": 1598,
+          "active": 0,
+          "regions": 47,
+          "weeks": 34,
+          "first": "2020-08-10",
+          "last": "2022-09-05"
+        },
+        "test_timing": "t-1 only; may reflect earlier policy; no contemporaneous or future test adjustment"
+      }
+    ],
+    "matrix": {
+      "E01": [
+        "D",
+        "H",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C"
+      ],
+      "E02": [
+        "D",
+        "H",
+        "C",
+        "C",
+        "C",
+        "C",
+        "C",
+        "H",
+        "C",
+        "H",
+        "H",
+        "H"
+      ]
+    },
+    "legend": {
+      "D": "descriptive candidate",
+      "C": "conditional candidate, not authorized",
+      "H": "hold for this edge/design"
+    },
+    "notes": [
+      "E01 regional residential mobility proxy; direct survey separate. E02 mobility exposure and reported cases, not infection incidence; policy DID/ITS/PSM/SCM cannot identify mobility effect by itself.",
+      "M02 comparable 2017–19 baseline absent; M08 pretrend, M11 balance and M12 prefit unresolved; M10 concurrent interventions; M09 time-varying confounding. M03–07 outcome diagnostics pending authorization.",
+      "A full eligible sample without tests; B same sample as C without tests; C prior-week ADB test adjustment only when estimand permits. Prior-week tests can be affected by previous policy. No mixing definitions."
+    ],
+    "formal_promotions": 0,
+    "analysis_permission": "NOT_AUTHORIZED"
   }
 }
