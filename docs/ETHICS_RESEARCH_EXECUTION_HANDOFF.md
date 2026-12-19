@@ -4186,3 +4186,8 @@ RESEARCH_INDEX、変数正本、既存データディレクトリ14箇所を参�
 ## 第316段階：大阪府5月欠月の会議別探索
 記録日時JST：2026-12-19T14:23:20.697+09:00
 厚労省会議索引 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00348.html から第87・88・89回藤井先生提出資料を取得（https://www.mhlw.go.jp/content/10900000/000948593.pdf 19頁、https://www.mhlw.go.jp/content/10900000/000955801.pdf 31頁、https://www.mhlw.go.jp/content/10900000/000959362.pdf 18頁）。3資料の抽出テキストで「ワクチン接種歴」一致なし。画像全頁確認は未実施、該当表不存在とは断定しない。第89回資料6頁の日別陽性者数から5月合計78692（6/29時点）を算出、接種歴別・重症死亡別内訳なしのため既存接種別CSVへ追加しない。欠月探索を一旦保留し、次はH01直接予防行動及び年齢別転帰の既存資料充足確認へ移行する方針。正式分析・L3変更なし、新規台帳なし。
+
+
+## 第317段階：直接予防行動の既存資料確認
+記録日時JST：2026-12-19T14:24:56.161+09:00
+索引・変数正本REQ-003/004確認。data/analysis_ready/H01_H08_JACSIS_BEHAVIOR_ENDPOINTS_20261218.csv 8行（8622人、2020/2023、外出等4行動）、H08_NORMS_PREVENTIVE_BEHAVIOR_PUBLISHED_20261218.csv 6行（1034人、手洗い係数3行うち1行ラベル矛盾保留）、H08_GOVERNMENT_TRUST_PREVENTIVE_SCORE_PUBLISHED_20261218.csv 3行（25482人、マスク高信頼96.6/低92.6%、社会的距離87.1/81.5%、調整済み割合）を全行確認。異なる標本を結合しない。REQ-003内閣官房 https://www.cas.go.jp/jp/seisaku/ful/bunkakai/corona19.pdf とREQ-004 https://www.jstage.jst.go.jp/article/jph/68/9/68_20-112/_pdf の直接取得は双方アクセス失敗。新規数値追加なし、原典未再照合。次は内閣官房資料の移転先・代替公表表を探索。正式分析・L3変更なし、新規台帳なし。
