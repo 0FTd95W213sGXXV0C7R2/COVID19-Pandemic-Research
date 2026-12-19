@@ -1,0 +1,53 @@
+{
+  "id": "DOT-AUD-20261219-378",
+  "recorded_jst": "2026-12-19T22:00:41.648+09:00",
+  "examined_head": "7351c2af5ab6385d2f3c1324cfad65b254e381b3",
+  "source": {
+    "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv",
+    "git_blob": "4f34a76126d33fa64cb9dce28f7b64b469dde5b1"
+  },
+  "reference_script": {
+    "path": "scripts/reproduce_h01_e01.py",
+    "git_blob": "986c9e586ccd377cbe8e99360132e84413381b39"
+  },
+  "coverage": {
+    "N": 6,
+    "k": 6,
+    "rate": 1,
+    "match": 6,
+    "mismatch": 0,
+    "indeterminate": 0,
+    "cumulative": "固定版のM03/M04/M06×2政策・6係数のみ。以前のPearson2値を二重加算しない。"
+  },
+  "result": {
+    "population": 5828,
+    "included": 5773,
+    "failures": {
+      "nonfinite_only": 8,
+      "boundary_only": 8,
+      "both": 39
+    },
+    "order": [
+      "Pearson",
+      "Spearman",
+      "partial correlation conditional on preceding week cases per 100k"
+    ],
+    "results": [
+      [
+        0.28122693139366156,
+        0.2734084426196113,
+        0.2987708408253009
+      ],
+      [
+        0.19495259172663726,
+        0.2618200785909636,
+        0.18554712868597129
+      ]
+    ],
+    "max_abs_difference": 5.329070518200751e-15
+  },
+  "note": "H01-E01の保存済み係数を別実装で再現。固定パネル5,828県週中5,773が一致し、55除外の内訳は非数値のみ8、政策境界差のみ8、両方39。Pearson、Spearman（同順位平均）、偏相関（先行週報告率からの残差相関）を2政策で再計算し6/6一致、最大絶対差5.33×10⁻¹⁵。研究用Pythonの実行、M05/M07/M09とイベント分析の再現、原典QAはこの検証に含めない。",
+  "replay": "data/audits/dot_20261219_378/replay.cjs",
+  "formal_analysis_extended": false,
+  "hold_unchanged": true
+}
