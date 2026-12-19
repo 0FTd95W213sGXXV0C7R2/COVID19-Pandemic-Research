@@ -1,0 +1,21 @@
+name: H01 E01 independent reproduction
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - scripts/reproduce_h01_e01.py
+      - .github/workflows/h01-e01-reproduction.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - run: python scripts/reproduce_h01_e01.py
