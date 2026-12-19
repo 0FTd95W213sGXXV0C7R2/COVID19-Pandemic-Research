@@ -1,0 +1,105 @@
+{
+  "id": "DOT-AUD-20261219-365",
+  "started_jst": "2026-12-19T15:30:00+09:00",
+  "recorded_jst": "2026-12-19T15:31:05.700+09:00",
+  "base_commit": "7e2c2f1f5acf2e3201cc1a91f3e34893ebec6ee4",
+  "inputs": {
+    "after_path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv",
+    "after_commit": "7e2c2f1f5acf2e3201cc1a91f3e34893ebec6ee4",
+    "before_commit": "0624e19484cee52c69bb8f19ae9075ef042dc4a7"
+  },
+  "source": {
+    "url": "https://www.mhlw.go.jp/content/10900000/000955784.pdf",
+    "publication_date": "2022-06-23",
+    "bytes": 15769662,
+    "sha256": "698b0425a144a8ae3ba46a0cf6b0b10bf8520d095478313b2db919232f1c220b",
+    "data_physical_page": 47,
+    "definition_physical_page": 46,
+    "visual_and_text": true
+  },
+  "sampling": {
+    "N": 2,
+    "k": 2,
+    "rate": 1,
+    "matched": 2,
+    "mismatch": 0,
+    "indeterminate": 0,
+    "cumulative_same_new_series": 2,
+    "method": "census of entire added retrospective series"
+  },
+  "coordinates": [
+    {
+      "week": "2020-08-10",
+      "code": "29",
+      "prefecture": "奈良県",
+      "original": 1404,
+      "old_toyokeizai": -4195,
+      "source_column_pair": 2
+    },
+    {
+      "week": "2020-08-31",
+      "code": "47",
+      "prefecture": "沖縄県",
+      "original": 3513,
+      "old_toyokeizai": -480,
+      "source_column_pair": 5
+    }
+  ],
+  "structure": {
+    "unchanged_old_rows": 5828,
+    "unchanged_old_columns": 38,
+    "unique_key": "prefecture/week",
+    "replayed_flags": {
+      "changes": [
+        2,
+        2,
+        2
+      ],
+      "nonblank": [
+        5828,
+        5781,
+        5734
+      ],
+      "matches": [
+        5828,
+        5828,
+        5828
+      ],
+      "failures": [],
+      "added": [
+        [
+          "2020-08-10",
+          "29",
+          "-4195",
+          "1404",
+          "https://www.mhlw.go.jp/content/10900000/000955784.pdf#page=47",
+          "2022-06-23",
+          "NOT_AUTHORIZED_MHLW_ADB_2020_PCR_RETROSPECTIVE_PARSED_PDF_TEXT"
+        ],
+        [
+          "2020-08-31",
+          "47",
+          "-480",
+          "3513",
+          "https://www.mhlw.go.jp/content/10900000/000955784.pdf#page=47",
+          "2022-06-23",
+          "NOT_AUTHORIZED_MHLW_ADB_2020_PCR_RETROSPECTIVE_PARSED_PDF_TEXT"
+        ]
+      ],
+      "old_available": 5718,
+      "available": 5720,
+      "missing": {
+        "2022-08-29": 36,
+        "2022-09-12": 36,
+        "2022-09-19": 36
+      }
+    }
+  },
+  "definition": "公表表の検査実施件数は退院時検査等を含む。2022-03-28の抗原検体採取人数の追加前の2020年PCR件数。個人の人数でも、隣接列の陽性者数/検査件数（真の陽性率ではない）でもない。",
+  "limits": [
+    "既存の負値を入れ替えず、後日公表PCRは別列。利用可フラグは出典候補の存在のみで、検査種の同等性や採用を表さない。",
+    "残108県週は3週×36県。異定義の新規統合・欠測補間・研究分析・HOLDの変更なし。"
+  ],
+  "replay": "data/audits/dot_20261219_365/replay.mjs",
+  "next": "H01-E01/E02を維持。第99・100回資料2-1のPDF画像/別紙を検査し、該当47県列の存在を確かめる。`893県週`の段階的既存独立監査との重複を省く。"
+}
