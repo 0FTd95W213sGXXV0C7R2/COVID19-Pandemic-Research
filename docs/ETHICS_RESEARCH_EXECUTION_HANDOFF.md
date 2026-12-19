@@ -3788,3 +3788,8 @@ run 50410478668 SUCCESS。原典artifact 17277046941（3 PDF、51830032 bytes）
 ## 第258–259段階：ADB追加統合・全数読戻し確認
 記録日時（JST）：2026-12-19T10:50:28.655+09:00
 workflow commit 77a15c5ac2f5790af44a5117b47411bae4c644b1、run 50427625412/job 155592984772 SUCCESS。追加1222県週の永続保存確認。全数再照合 {"sourceRows":3478,"sourceUnique":3478,"panelRows":5922,"panelUnique":5922,"mismatch":0,"permissions":["NOT_AUTHORIZED"],"sourceBlob":"079c1dd97a17fdc6bd60506fbce34ce7cb20b122","panelBlob":"2de108f77df97be2e2de7b208047e7c024f801de"}。ADB3196/5922、厚労省PCR188、東洋経済1739、異種和集合4136/5922（88/126週）、不足1786行38週。欠測ゼロ補完なし、系列混合禁止、分析停止維持。次は2021-12-20以降の不足原典取得。前段階の管理正本更新失敗を今回補記。
+
+
+## 第260段階：2022年前半ADB検査原典取得処理
+記録日時（JST）：2026-12-19T10:51:55.240+09:00
+原典 https://www.mhlw.go.jp/content/10900000/000977535.pdf#page=53 および https://www.mhlw.go.jp/content/10900000/000964383.pdf#page=52 。2021-12-20開始18週846県週、既取得PCR3週141件、新規和集合705件見込み。既存workflow更新 commit 8907d304c7e3f5735a0a66bbce96950d2486bf2a、読戻し一致。全国合計・重複一致・先頭3週全国値・結合件数検査を設定。実行照会 {"workflow_runs":[{"id":50427955779,"name":"Recover ADB testing PDFs","status":"queued","conclusion":null,"run_number":3,"jobs_url":"https://api.github.com/repos/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50427955779/jobs","logs_url":"https://api.github.com/repos/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50427955779/logs","workflow_id":459860273}]}。実数値保存未確認、現時点4136/5922維持。抗原追加境界は原典別確認、系列混合禁止、分析停止維持。
