@@ -4361,5 +4361,77 @@
     "formal_analyses": "NONE",
     "formal_edges_promoted": 0,
     "next": "Seek later follow-up with fixed cohort definition or health-registry observational data with exposure timing, unvaccinated separate from unknown, severe/death individual follow-up and age adjustment; verify whether original April table revised; do not add adjacent monthly cohort to April longitudinal panel or interpret vaccine efficacy."
+  },
+  "stage354_h01_e05_followup_source_harmonization": {
+    "stage": 354,
+    "recorded_jst": "2026-12-19T20:00:49+09:00",
+    "scope": "H01 E05 existing April/June Osaka cohort readback and external official clinically defined vaccine-onset outcome sources eligibility check; no M01-M09",
+    "verified_existing_csvs": [
+      {
+        "path": "data/analysis_ready/H01_OSAKA_VAX_HISTORY_AGE_SEVERE_DEATH_COHORT_202204_CANDIDATE.csv",
+        "blob": "46ad460b6bf212c12bb1391c64e79ee45700bdff",
+        "rows": 24,
+        "diagnosed": "2022-04-01 to 2022-04-30",
+        "last_outcome_followup": "2022-05-08",
+        "unvaccinated_history": "COMBINED_WITH_UNKNOWN"
+      },
+      {
+        "path": "data/analysis_ready/H01_OSAKA_VAX_HISTORY_AGE_SEVERE_DEATH_COHORT_202206_CANDIDATE.csv",
+        "blob": "92d57446e94fbcf243ac854e5562dd7d40d3e08b",
+        "rows": 24,
+        "diagnosed": "2022-06-01 to 2022-06-30",
+        "last_outcome_followup": "2022-07-03",
+        "unvaccinated_history": "COMBINED_WITH_UNKNOWN"
+      }
+    ],
+    "official_candidate_sources": [
+      {
+        "source": "NIID/JIHS multi-institution hospitalized acute respiratory failure test-negative study",
+        "url": "https://id-info.jihs.go.jp/relevant-information/covid-19/20230428/index.html",
+        "sample": "9 prefectures 21 hospitals 2021-08-01 to 2022-06-30; 2244 initially eligible, 1987 analyzed, SARS-CoV-2 positive 1511",
+        "exposure": "vaccine dose and elapsed time since final dose; eight categories, time intervals e.g. 14days to 6months",
+        "outcome": "acute respiratory failure with COVID; ventilated COVID case subset",
+        "design": "test-negative case-control; adjusted model for age, sex, risk factors, previous hospitalization, smoking, hospital-prefecture, calendar fortnight",
+        "evidence": "published summary table and adjusted odds ratios; no individual-level downloadable data established",
+        "suitability": "HIGH_VALUE_REFERENCE_FOR_DEFINITION_AND_CONFOUNDING; NOT_APRIL_OSAKA_COHORT_FOLLOWUP",
+        "next": "Inspect published tables 1-4 and whether underlying aggregated sex/age/dose/sample counts can be safely transcribed as a separate literature-evidence extraction, not mixed with Osaka rows."
+      },
+      {
+        "source": "MHLW published Tokyo Kita Ward matched HER-SYS and VRS case series",
+        "url": "https://www.mhlw.go.jp/content/10900000/000906091.pdf#page=51",
+        "sample": "Tokyo Kita Ward diagnosed 5801 during 2022-01-01 to 2022-02-07; 3-dose 114, 2-dose 4632, 1-dose-or-unvaccinated 1055",
+        "exposure": "among triple vaccinated, vaccination interval under 14 days 72 of 114, 14-30 days 16 of 114, 31-59 days 26 of 114",
+        "outcome": "recorded oxygen saturation, need for hospitalization, severity at report; severity known only for 89 triple-dose cases",
+        "suitability": "PRIMARY_AGGREGATED_LINKAGE_CANDIDATE_WITH_ELAPSED_DOSE_DATE_AND_KNOWN_MISSINGNESS; NOT_OSAKA_APRIL_LONGITUDINAL_FOLLOWUP",
+        "next": "Validate page 12-13 sample denominators and missingness; date-aligned target group and severity definition."
+      },
+      {
+        "source": "MHLW HER-SYS vaccine history and severe/death data limitations",
+        "url": "https://www.mhlw.go.jp/content/10900000/000931578.pdf#page=71",
+        "exposure": "HER-SYS unentered histories counted as none until week 47 of 2021, unknown from week 48; separate from later ADB publication classification revisions",
+        "outcome": "severe classified at original report not fully entered; death recording incomplete or delayed, deaths include if within 60 days from diagnosis",
+        "suitability": "SOURCE_DEFINITION_CONTROL_ONLY_NOT_DIRECT_OSAKA_COHORT_MEASUREMENT"
+      }
+    ],
+    "new_direct_followup_of_april_osaka_found": false,
+    "negative_search_scope": "only checked official public reports and linked research sources; absence NOT proven",
+    "unvaccinated_unknown_separated_in_osaka_existing": false,
+    "pdf_source_screenshots": "TOOL_INTERNAL_ERRORS, TEXT_EXTRACTED_NOT_VISUALLY_VERIFIED",
+    "existing_variable_register": {
+      "path": "management/ETHICS_REQUIRED_VARIABLE_REGISTER_20261217.csv",
+      "rows": 138,
+      "updated_ids": [
+        "E00-13",
+        "E00-7",
+        "E00-8"
+      ],
+      "commit": "ef102406c9f5594348c39fe1841ec0fa50c2d79a",
+      "blob": "01467e0124e919f9beb9820938d69137bad8e930",
+      "readback": "PASS_EXACT"
+    },
+    "status": "H01_E05_NEW_OFFICIAL_CLINICAL_DESIGN_REFERENCE_FOUND_NO_MATCHED_OSAKA_LONG_FOLLOWUP_HOLD_NOT_AUTHORIZED",
+    "formal_analyses": "M01-M09_NOT_EXECUTED",
+    "formal_relationships_promoted": 0,
+    "next": "For H01-E05, inspect the NIID/JIHS study tables for independent clinical evidence and the MHLW matched VRS/HER-SYS age/dose timing group counts, preserving case-control vs cohort distinction. Prioritize one actual quantified missingness and exposure-time QA in existing checkpoint or appropriate research data artifact; do not merge unrelated cohorts or calculate vaccine efficacy without authorization."
   }
 }
