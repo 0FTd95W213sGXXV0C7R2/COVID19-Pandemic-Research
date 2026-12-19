@@ -16274,5 +16274,80 @@
     "formal_promotions": 0,
     "analysis_permission": "NOT_AUTHORIZED",
     "external_search": false
+  },
+  "stage385_h01_patient_outcome_source_qa": {
+    "recorded_jst": "2026-12-19T21:11:01.336+09:00",
+    "sources": [
+      {
+        "url": "https://icrown-portal.jihs.go.jp/coviregi/",
+        "n": 93777,
+        "facilities": 648,
+        "as_of": "2024-05-13",
+        "scope": "voluntary inpatient registry; individual data not acquired"
+      },
+      {
+        "url": "https://www.tandfonline.com/doi/10.1080/22221751.2022.2155250",
+        "n": 937758,
+        "edge": "E03",
+        "scope": "claims cohort outpatient and inpatient, published study only"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/001169806.pdf#page=16",
+        "n": 19879,
+        "edge": "E05",
+        "scope": "inpatient mortality regression, not incident severe outcome; excludes unknown vaccination history/date"
+      },
+      {
+        "url": "https://doi.org/10.1093/ofid/ofac638",
+        "n": 56986,
+        "edge": "E07",
+        "scope": "4C mortality risk strata, not actual severe onset linkage; official summary https://icrown-portal.jihs.go.jp/coviregi/achievements/"
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12358257/",
+        "n": 58175,
+        "edge": "E08",
+        "scope": "registry inpatients May 2020-Nov 2022; all-cause in-hospital mortality; published association only",
+        "reported_or": [
+          {
+            "occupancy": "25–<50%",
+            "or": 1.35,
+            "ci": [
+              1.19,
+              1.54
+            ]
+          },
+          {
+            "occupancy": "50–<75%",
+            "or": 1.89,
+            "ci": [
+              1.66,
+              2.16
+            ]
+          },
+          {
+            "occupancy": ">=75%",
+            "or": 2.16,
+            "ci": [
+              1.8,
+              2.58
+            ]
+          }
+        ],
+        "reference": "<25%",
+        "summary_url": "https://icrown-portal.jihs.go.jp/coviregi/achievements/"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/000987073.pdf#page=3",
+        "scope": "death cases only, severity defined by oxygen/intubation/ECMO; not denominator for mortality risk"
+      },
+      {
+        "url": "https://www.ncgm.go.jp/pressrelease/2021/20220331.html",
+        "scope": "public aggregate dashboard, region and period filters, not verified downloadable individual records"
+      }
+    ],
+    "disposition": "Targeted public-source pass completed; no downloadable patient-level dataset with linked onset, severe onset, vaccine status and death verified. Retain E03/E05/E07 hold and existing proxy candidates. E08 published corroboration only; no causal attribution. No new CSV because no raw data acquired. Next priority E04 repeated age/status rates.",
+    "formal_promotions": 0,
+    "analysis_permission": "NOT_AUTHORIZED"
   }
 }
