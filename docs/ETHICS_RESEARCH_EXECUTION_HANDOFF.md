@@ -3793,3 +3793,8 @@ workflow commit 77a15c5ac2f5790af44a5117b47411bae4c644b1、run 50427625412/job 1
 ## 第260段階：2022年前半ADB検査原典取得処理
 記録日時（JST）：2026-12-19T10:51:55.240+09:00
 原典 https://www.mhlw.go.jp/content/10900000/000977535.pdf#page=53 および https://www.mhlw.go.jp/content/10900000/000964383.pdf#page=52 。2021-12-20開始18週846県週、既取得PCR3週141件、新規和集合705件見込み。既存workflow更新 commit 8907d304c7e3f5735a0a66bbce96950d2486bf2a、読戻し一致。全国合計・重複一致・先頭3週全国値・結合件数検査を設定。実行照会 {"workflow_runs":[{"id":50427955779,"name":"Recover ADB testing PDFs","status":"queued","conclusion":null,"run_number":3,"jobs_url":"https://api.github.com/repos/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50427955779/jobs","logs_url":"https://api.github.com/repos/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50427955779/logs","workflow_id":459860273}]}。実数値保存未確認、現時点4136/5922維持。抗原追加境界は原典別確認、系列混合禁止、分析停止維持。
+
+
+## 第261段階：残存期間原典探索・定義再確認
+記録日時（JST）：2026-12-19T10:53:12.294+09:00
+2022-04-25以降の原典探索。https://www.mhlw.go.jp/content/10900000/000955783.pdf#page=17 は3月21日以降PCR件数に抗原検体採取人数を追加と明記。https://www.mhlw.go.jp/content/10900000/001015872.pdf#page=1 は2022年11月までのグラフを収録するが全47県週次数表未確認。グラフからの推測抽出禁止。実行状態 [{"id":155594065309,"status":"in_progress","conclusion":null}]。新規数値未確定、4136/5922維持。分析停止維持。
