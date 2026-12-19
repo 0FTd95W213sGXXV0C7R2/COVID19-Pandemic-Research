@@ -1,0 +1,82 @@
+{
+  "id": "DOT-AUD-20261219-369",
+  "started_jst": "2026-12-19T17:30:00+09:00",
+  "recorded_jst": "2026-12-19T17:31:58.828+09:00",
+  "base_commit": "e21e4f19ae1b570b85ebe22610ce4587d45d0795",
+  "candidate": "data/analysis_ready/H01_ADB_WAVE5_WAVE6_VACCINATION_OUTCOMES_PUBLISHED_20261219.csv",
+  "candidate_sha256": "b999627e5df427bc4ceb1bcaf11504efc13d8a06d26f5440397c2db19043601e",
+  "scope": {
+    "method": "両公表表から転記した全行",
+    "N": 76,
+    "k": 76,
+    "rate": 1,
+    "matched": 76,
+    "mismatched": 0,
+    "indeterminate_count_rows": 0,
+    "cumulative_same_candidate": 76,
+    "count_cells": 228,
+    "recomputed_rates_matched": 148,
+    "zero_denominator_blank_correct": 4
+  },
+  "sources": [
+    {
+      "wave": 5,
+      "url": "https://www.mhlw.go.jp/content/10900000/000892299.pdf",
+      "bytes": 508856,
+      "sha256": "3670f73c7e3ed503362bb5cde5add1cf9449d385e71a94fed20176f44c9f966f",
+      "table_all": [
+        28446,
+        279,
+        89
+      ],
+      "text_n": 28446,
+      "period": [
+        "2021-07-01",
+        "2021-10-31"
+      ],
+      "outcome_as_of": null,
+      "geography": "茨城県・広島県等（全協力自治体名は本文にない）",
+      "dose_control": "未接種と不明を合算"
+    },
+    {
+      "wave": 6,
+      "url": "https://www.mhlw.go.jp/content/10900000/000929082.pdf",
+      "bytes": 608338,
+      "sha256": "900bfa946f64896f875caee12e768435fd1ae39bf30b14097b9a202beb3607d6",
+      "table_all": [
+        119038,
+        483,
+        371
+      ],
+      "text_n": 119109,
+      "period": [
+        "2022-01-01",
+        "2022-02-28"
+      ],
+      "outcome_as_of": "2022-03-31",
+      "geography": "石川県・茨城県・広島県",
+      "dose_control": "不明はまとめに含む。未接種群とは分離。1回・2回は一群。"
+    }
+  ],
+  "source_variance": {
+    "difference_persons": 71,
+    "classification": "原典本文と表見出しの母数差。差を年齢不明または接種歴不明と断定不可。",
+    "table_minus_known_vax_groups": [
+      35639,
+      111,
+      89
+    ],
+    "limit": "表間の算術差で直接公表された群の値ではない。本文との差71人とは別。",
+    "later_reuse": "https://www.mhlw.go.jp/content/10900000/000964719.pdf#page=26 は119,109表記を再掲する推定資料。明細差の説明、訂正とは確認できない。"
+  },
+  "semantic_limits": [
+    "重症または死亡は重症なしで死亡した者を含むので重症単独に転用しない。死亡件数を重症または死亡の合計に足さない。",
+    "第6波の死亡は陽性者の全死因。第5波の死亡死因は同資料だけでは未確認。対象・期間・接種区分の差を保つ。",
+    "原典の分母0に表示0.00%があるが、本候補では再計算率を空欄で保持。原典表示0と再計算不能を区別。"
+  ],
+  "replay": "data/audits/dot_20261219_369/replay.py",
+  "research_hold": "unchanged",
+  "data_changed": false,
+  "analysis_performed": false,
+  "next": "原典側の訂正や集計範囲を明記した新資料、または下流使用の証拠が出た場合にのみ本文と表の差を再確認。"
+}
