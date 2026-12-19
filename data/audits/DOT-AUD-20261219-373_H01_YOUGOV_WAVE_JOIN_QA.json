@@ -1,0 +1,48 @@
+{
+  "id": "DOT-AUD-20261219-373",
+  "recorded_jst": "2026-12-19T19:31:13.429+09:00",
+  "examined_head": "65984c847ef42539b4cbf87c1231e489d83b8ee9",
+  "sources": [
+    {
+      "path": "data/analysis_ready/H01_YOUGOV_WAVE_NATIONAL_MOBILITY_EPI_CANDIDATE_20261219.csv",
+      "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/65984c847ef42539b4cbf87c1231e489d83b8ee9/data/analysis_ready/H01_YOUGOV_WAVE_NATIONAL_MOBILITY_EPI_CANDIDATE_20261219.csv"
+    },
+    {
+      "path": "data/analysis_ready/H01_YOUGOV_JAPAN_REGION_WAVE_WEIGHTED_CANDIDATE_20261219.csv",
+      "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/65984c847ef42539b4cbf87c1231e489d83b8ee9/data/analysis_ready/H01_YOUGOV_JAPAN_REGION_WAVE_WEIGHTED_CANDIDATE_20261219.csv"
+    },
+    {
+      "path": "data/analysis_ready/H01_GOOGLE_MOBILITY_POLICY_EPI_NATIONAL_DAY_CANDIDATE_20261218.csv",
+      "url": "https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/65984c847ef42539b4cbf87c1231e489d83b8ee9/data/analysis_ready/H01_GOOGLE_MOBILITY_POLICY_EPI_NATIONAL_DAY_CANDIDATE_20261218.csv"
+    }
+  ],
+  "method": "固定版候補間の独立全数構造QA。前後の日次区間は初回回答日の前、最終回答日の後を基点に再計算し、欠損日のある区間を空欄のまま検査。公式原典や個票からの再計算ではない。",
+  "population": {
+    "N": 588,
+    "k": 588,
+    "rate": 1,
+    "matched": 588,
+    "mismatch": 0,
+    "indeterminate": 0,
+    "cumulative": "固定版の構造588/588"
+  },
+  "result": {
+    "rows": 588,
+    "aggregate_rows": 588,
+    "fields": 5292,
+    "coverage_checks": 1176,
+    "lag_fields": 8232,
+    "issues": [],
+    "missing_output": [],
+    "waves": 49,
+    "respondent_days": 232,
+    "gap_waves": 25,
+    "full_policy_case": 47,
+    "waves_wrong_size": 0,
+    "rows_eligible_count_only": 563
+  },
+  "summary": "YouGov全国49波の結合候補588行を全数検査。既存全国集計への転記5,292セル、政策・陽性の日次有無1,176フラグ、前後7区間の値と日数8,232セルが一致。25波では暦範囲内に回答のない日がある。記録された回答日の政策・陽性報告は47波で全日あり。加重値は政策・陽性の日別値の範囲のみ確認した。",
+  "replay": "data/audits/dot_20261219_373/replay.cjs",
+  "next": "回答原票の日別ウェイトと公式原典に対する独立検算、ラグ適格フラグの定義確認は未実施。県週への展開・分析は行わない。",
+  "changes_to_data_approval_or_hold": false
+}
