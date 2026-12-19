@@ -1,0 +1,185 @@
+{
+  "id": "DOT-AUD-20261219-374",
+  "issue": "DOT-H01-E04-PUBLISHED-PRECISION-01",
+  "recorded_jst": "2026-12-19T20:00:29.039+09:00",
+  "head": "709d94e9b13b8cbee64a54affeacc6ce22ace115",
+  "parent": "709d94e9b13b8cbee64a54affeacc6ce22ace115",
+  "scope": {
+    "N": 89,
+    "k": 89,
+    "rate": 1,
+    "matched_before": 87,
+    "format_mismatch_before": 2,
+    "matched_after": 89,
+    "indeterminate": 0,
+    "cumulative": "89/89新候補転記行。元原典監査済みの座標を再加算しない。"
+  },
+  "before": {
+    "out": [
+      {
+        "candidate": "national",
+        "rows": 41,
+        "derived_rates": 31
+      },
+      {
+        "candidate": "2022-04",
+        "rows": 24,
+        "age_cells": 21,
+        "overlaps": 1,
+        "zero_positive_rows": 3,
+        "totals": {
+          "three_doses": [
+            "11172",
+            "10",
+            "13"
+          ],
+          "vaccinated_one_or_two_doses": [
+            "32315",
+            "9",
+            "23"
+          ],
+          "unvaccinated_or_history_unknown": [
+            "56853",
+            "18",
+            "57"
+          ]
+        }
+      },
+      {
+        "candidate": "2022-06",
+        "rows": 24,
+        "age_cells": 21,
+        "overlaps": 0,
+        "zero_positive_rows": 2,
+        "totals": {
+          "three_doses": [
+            "8576",
+            "2",
+            "10"
+          ],
+          "vaccinated_one_or_two_doses": [
+            "9707",
+            "2",
+            "6"
+          ],
+          "unvaccinated_or_history_unknown": [
+            "22090",
+            "9",
+            "17"
+          ]
+        }
+      }
+    ],
+    "errors": [
+      {
+        "label": "30-39|second_dose_not_third:published_per_100k",
+        "a": "232",
+        "b": "232.0"
+      },
+      {
+        "label": "30-39|second_dose_not_third:rate",
+        "a": "232.0",
+        "b": "232"
+      },
+      {
+        "label": "40-49|unvaccinated:published_per_100k",
+        "a": "140",
+        "b": "140.0"
+      },
+      {
+        "label": "40-49|unvaccinated:rate",
+        "a": "140.0",
+        "b": "140"
+      }
+    ]
+  },
+  "after": {
+    "out": [
+      {
+        "candidate": "national",
+        "rows": 41,
+        "derived_rates": 31
+      },
+      {
+        "candidate": "2022-04",
+        "rows": 24,
+        "age_cells": 21,
+        "overlaps": 1,
+        "zero_positive_rows": 3,
+        "totals": {
+          "three_doses": [
+            "11172",
+            "10",
+            "13"
+          ],
+          "vaccinated_one_or_two_doses": [
+            "32315",
+            "9",
+            "23"
+          ],
+          "unvaccinated_or_history_unknown": [
+            "56853",
+            "18",
+            "57"
+          ]
+        }
+      },
+      {
+        "candidate": "2022-06",
+        "rows": 24,
+        "age_cells": 21,
+        "overlaps": 0,
+        "zero_positive_rows": 2,
+        "totals": {
+          "three_doses": [
+            "8576",
+            "2",
+            "10"
+          ],
+          "vaccinated_one_or_two_doses": [
+            "9707",
+            "2",
+            "6"
+          ],
+          "unvaccinated_or_history_unknown": [
+            "22090",
+            "9",
+            "17"
+          ]
+        }
+      }
+    ],
+    "errors": []
+  },
+  "targets": [
+    {
+      "path": "data/analysis_ready/H01_MHLW_VAX_HISTORY_AGE_CASES_WEEK_20220418_20220424_CANDIDATE.csv",
+      "previous_blob": "6bbd12ea042636198d41b04ecf6b0d9adb4b8ac4"
+    },
+    {
+      "path": "data/analysis_ready/H01_OSAKA_VAX_HISTORY_AGE_SEVERE_DEATH_COHORT_202204_CANDIDATE.csv",
+      "previous_blob": "46ad460b6bf212c12bb1391c64e79ee45700bdff"
+    },
+    {
+      "path": "data/analysis_ready/H01_OSAKA_VAX_HISTORY_AGE_SEVERE_DEATH_COHORT_202206_CANDIDATE.csv",
+      "previous_blob": "92d57446e94fbcf243ac854e5562dd7d40d3e08b"
+    }
+  ],
+  "reference_candidates": [
+    "data/analysis_ready/H01_OSAKA_VACCINATION_AGE_SEVERE_DEATH_PUBLISHED_20261219.csv",
+    "data/analysis_ready/H01_VACCINATION_STATUS_AGE_CASES_PUBLISHED_20261219.csv"
+  ],
+  "reference_audits": [
+    "DOT-AUD-20261219-364",
+    "DOT-AUD-20261219-371"
+  ],
+  "osaka_primary": [
+    "https://www.mhlw.go.jp/content/10900000/000940739.pdf#page=30",
+    "https://www.pref.osaka.lg.jp/documents/4749/1-1_kansenzyoukyou0711.pdf#page=22"
+  ],
+  "cause": "新しい単週転記ファイルで公表率の小数表記が省略された。具体的生成処理は未確認。",
+  "changed": "候補CSVのpublished_per_100k 2セルのみ。数値内容不変。",
+  "summary": "全国接種歴別1週41行と大阪接種歴・重症死亡2コホート各24行の新候補、計89行を既存の独立原典照合済み系列と突合。全国表の公表率2セルは原典の小数末尾0が脱落していたため232→232.0、140→140.0に修正。数値・分母に差はなく修正後89/89一致。大阪は別コホートで、4月3回群のみ重複2人を確認。6月や他群に適用しない。",
+  "replay": "data/audits/dot_20261219_374/replay.cjs",
+  "hold_unchanged": true
+}
