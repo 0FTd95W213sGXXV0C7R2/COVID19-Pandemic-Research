@@ -1,0 +1,59 @@
+name: Inspect MHLW six indicators
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/inspect-mhlw-six-indicators.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: pip install requests beautifulsoup4 xlrd openpyxl
+      - run: |
+          mkdir -p audit
+          python - <<'PY'
+          import requests, re, json, hashlib, pathlib, concurrent.futures
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
+          import xlrd, openpyxl, io
+          url='https://www.mhlw.go.jp/stf/seisakunitsuite/newpage_00035.html'
+          response=requests.get(url,timeout=60); response.raise_for_status()
+          soup=BeautifulSoup(response.content,'html.parser')
+          targets={}
+          date=None
+          for a in soup.find_all('a',href=True):
+              t=a.get_text(strip=True)
+              m=re.search(r'(202[23])年\s*(\d+)月\s*(\d+)日',t)
+              if m: date=tuple(map(int,m.groups()))
+              u=urljoin(url,a['href'])
+              if date and date[0]==2022 and 5<=date[1]<=10 and re.search(r'\.xlsx?$',u,re.I):
+                  targets[u]=date
+          def inspect(item):
+              u,d=item
+              try:
+                  res=requests.get(u,timeout=60);res.raise_for_status()
+                  b=res.content
+                  p=pathlib.Path('audit')/(u.split('/')[-1]);p.write_bytes(b)
+                  if b[:2]==b'PK':
+                      w=openpyxl.load_workbook(io.BytesIO(b),data_only=True)
+                      sheets={s.title:list(s.values) for s in w}
+                  else:
+                      w=xlrd.open_workbook(file_contents=b)
+                      sheets={s.name:[s.row_values(i) for i in range(s.nrows)] for s in w.sheets()}
+                  return dict(url=u,date=d,sha256=hashlib.sha256(b).hexdigest(),sheets=sheets)
+              except Exception as e: return dict(url=u,date=d,error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(inspect,targets.items()))
+          pathlib.Path('audit/manifest.json').write_text(json.dumps(results,ensure_ascii=False,default=str))
+          print('targets',len(targets),'success',sum('sheets' in x for x in results))
+          for x in results:
+              print(x['date'],x['url'],{k:len(v) for k,v in x.get('sheets',{}).items()},x.get('error',''))
+          assert targets and any('sheets' in x for x in results)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: six-indicator-originals-and-cells
+          path: audit/
