@@ -3838,3 +3838,8 @@ run 50428479093/job 155595796898 SUCCESS。パネル5922行、固有5922、ADB40
 ## 第269段階：5–6月検査部分補完
 記録日時（JST）：2026-12-19T11:05:56.633+09:00
 原典 https://www.mhlw.go.jp/content/10900000/000955783.pdf#page=6 および https://www.mhlw.go.jp/content/10900000/000964382.pdf#page=6 の検索抽出から5週27県週54数値追加。commit 880335c58d977c8d9c450cf578dabf4a9f783c78、読戻し true。異種和集合 5091/5922、残831。全県表未取得、PDF独立再抽出未実施、分析停止維持。
+
+
+## 第270段階：最終未取得週の部分補完
+記録日時（JST）：2026-12-19T11:07:12.055+09:00
+原典 https://www.mhlw.go.jp/content/10900000/001005814.pdf#page=6 から10/3週11県22数値追加。全国760258件、27.4%。commit aa5f0b5abdc97dcc7a15ac9e6cbeaab5d37a00fa、読戻し true。異種和集合5102/5922、残820、全126週に少なくとも1県。全県原典未取得、独立PDF再抽出未実施。全県候補 https://www.mhlw.go.jp/stf/seisakunitsuite/newpage_00035.html のExcel版は比率指標の可能性があり検査件数の収録未確認。分析停止維持。
