@@ -4265,5 +4265,101 @@
     "formal_methods": "M01-M09_NOT_EXECUTED",
     "formal_relationships_changed": 0,
     "next": "H01-E03/E05: locate a longer-followup cohort or official corrected version, verify source image/definition, and identify region- and age-matched vaccination status / true severe onset / denominator. For E04 use national weekly tables only with version-consistent age/status history. No H08 switch or formal M01–M09 without researcher's permission."
+  },
+  "stage353_h01_e05_osaka_april_followup_search_and_june_independent_cohort": {
+    "stage": 353,
+    "recorded_jst": "2026-12-19T19:57:28+09:00",
+    "scope": "H01-E05 search for April cohort later follow-up / vaccinated-status separation; verify official prefectural original April table, add distinct June Osaka diagnosed cohort, avoid treating June as extended April follow-up; no formal analysis",
+    "sources": [
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/000940739.pdf#page=30",
+        "role": "April cohort published in MHLW; outcomes ascertained through May 8"
+      },
+      {
+        "url": "https://www.pref.osaka.lg.jp/documents/4747/ikkatsu_1.pdf#page=19",
+        "role": "Osaka 76th original official prefectural meeting reprint of same April-cohort table, not independent data; matching April total and overlap figures"
+      },
+      {
+        "url": "https://www.pref.osaka.lg.jp/documents/4749/1-1_kansenzyoukyou0711.pdf#page=22",
+        "role": "Osaka 78th meeting June 2022 newly diagnosed cohort; outcomes ascertained through July 3; text table full numeric extraction"
+      },
+      {
+        "url": "https://www.pref.osaka.lg.jp/o020090/kikaku_keikaku/sarscov2/77kaigi.html",
+        "role": "Osaka 77th meeting May 23 2022, predates completion of May; no verified later-April cohort followup table from searched materials"
+      }
+    ],
+    "june": {
+      "start": "2022-06-01",
+      "end": "2022-06-30",
+      "status_asof": "2022-06-30",
+      "severe_and_deaths_asof": "2022-07-03",
+      "followup_at_last_diagnosis_days": 3,
+      "distinct_diagnosed_people": 40373,
+      "age_bands": 7,
+      "vax_status_groups": 3,
+      "measured_age_status_cells": 21,
+      "published_total_rows_duplicated_as_summary": 3,
+      "positive_status_totals": {
+        "three_doses": 8576,
+        "one_or_two_doses": 9707,
+        "unvaccinated_or_unknown": 22090
+      },
+      "severe_status_totals": {
+        "three_doses": 2,
+        "one_or_two_doses": 2,
+        "unvaccinated_or_unknown": 9
+      },
+      "death_status_totals": {
+        "three_doses": 10,
+        "one_or_two_doses": 6,
+        "unvaccinated_or_unknown": 17
+      },
+      "severe_total": 13,
+      "death_total": 33,
+      "severe_death_overlap": "NOT_PUBLISHED; CANNOT_DERIVE_UNIQUE_COMPOSITE",
+      "data_path": "data/analysis_ready/H01_OSAKA_VAX_HISTORY_AGE_SEVERE_DEATH_COHORT_202206_CANDIDATE.csv",
+      "csv_rows": 24,
+      "csv_columns": 27,
+      "blob": "92d57446e94fbcf243ac854e5562dd7d40d3e08b",
+      "commit": "5eddd6ab735896fc0dd9bf9877fec3ecdd3bdfc3",
+      "readback": "PASS_EXACT",
+      "qa": "PASS: age-band cases split, all three status totals positives/severe/deaths; no statistical comparison"
+    },
+    "april": {
+      "diagnosis_period": [
+        "2022-04-01",
+        "2022-04-30"
+      ],
+      "severity_asof": "2022-05-08",
+      "published_positive": 100340,
+      "original_pref_reprint_verified": "SOURCE_TEXT_MATCH_ORIGINAL_REPORT_COUNTS; NOT_INDEPENDENT_MICRODATA",
+      "later_april_cohort_followup": "NOT_FOUND_IN_CHECKED_MHLW_AND_OSAKA_76_78_MATERIALS; DO_NOT_ASSERT_NONEXISTENCE",
+      "separated_unvaccinated_unknown": "NOT_AVAILABLE_IN_THE_CHECKED_APRIL_OR_JUNE_TABLES"
+    },
+    "existing_variable_master": {
+      "path": "management/ETHICS_REQUIRED_VARIABLE_REGISTER_20261217.csv",
+      "ids": [
+        "E00-13",
+        "E00-7",
+        "E00-8"
+      ],
+      "rows_unchanged": 138,
+      "blob": "f23e115022b3ece4394b4d1f142283f4cdfb8b68",
+      "commit": "09b3b8b2a7e5a5551b5e2223dab88bddce52607c",
+      "readback": "PASS_EXACT"
+    },
+    "limitations": [
+      "The June 2022 data is a different incident-positive cohort, NOT follow-up of the April 2022 positive cohort.",
+      "June diagnoses end June 30, severity and deaths only updated through July 3; severe follow-up right-censored, even shorter than April final diagnosis to May 8 window.",
+      "Unvaccinated and vaccination-status-unknown are grouped; no clean unvaccinated counterfactual.",
+      "Age/status population in each cohort is reported positives rather than total vaccine-status-specific population; cannot infer vaccination effectiveness.",
+      "Death and severe overlap in June not reported; cannot assume mutually exclusive or sum as unique endpoint.",
+      "Original web PDF image screenshot returned internal error; published text and structured extracted table can be checked, no direct patient-level data.",
+      "April and June cover separate epidemic phases; no within-patient longitudinal or adjusted comparative inference, no M01-M09."
+    ],
+    "status": "H01_E05_DIRECT_COHORT_MONTHS_APR_JUN_SEPARATE_QUALITY_HOLD_NOT_AUTHORIZED",
+    "formal_analyses": "NONE",
+    "formal_edges_promoted": 0,
+    "next": "Seek later follow-up with fixed cohort definition or health-registry observational data with exposure timing, unvaccinated separate from unknown, severe/death individual follow-up and age adjustment; verify whether original April table revised; do not add adjacent monthly cohort to April longitudinal panel or interpret vaccine efficacy."
   }
 }
