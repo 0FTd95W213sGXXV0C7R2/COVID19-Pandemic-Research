@@ -5,12 +5,13 @@ on:
     paths:
       - '.github/workflows/inspect-mhlw-six-indicators.yml'
 permissions:
-  contents: read
+  contents: write
 jobs:
   inspect:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
       - run: pip install requests beautifulsoup4 xlrd openpyxl
       - run: |
           mkdir -p audit
@@ -57,3 +58,34 @@ jobs:
         with:
           name: six-indicator-originals-and-cells
           path: audit/
+      - run: |
+          python - <<'PY'
+          import csv,json,datetime,pathlib,hashlib
+          m=json.loads(pathlib.Path('audit/manifest.json').read_text())
+          assert len(m)==27
+          p=pathlib.Path('data/analysis_ready/H01_MHLW_CASE_TEST_RATIO_PREF_WEEK_CANDIDATE_20261219.csv')
+          rows=[]
+          names=[r[1] for r in m[0]['sheets']['Sheet1'][8:55]]
+          assert len(set(names))==47
+          import re
+          for x in m:
+              s=x['sheets']['Sheet1']
+              assert '陽性者数・検査件数比' in s[3][12]
+              assert [r[1] for r in s[8:55]]==names
+              assert hashlib.sha256((pathlib.Path('audit')/x['url'].split('/')[-1]).read_bytes()).hexdigest()==x['sha256']
+              month,day=map(int,re.search(r'(\d+)/(\d+)',s[6][12]).groups())
+              end=datetime.date(2022,month,day)
+              assert end.weekday()==6
+              for i,r in enumerate(s[8:55],1):
+                  assert isinstance(r[12],(int,float))
+                  rows.append([(end-datetime.timedelta(days=6)).isoformat(),end.isoformat(),f'{i:02}',r[1],r[12],datetime.date(*x['date']).isoformat(),x['url'],x['sha256'],'NOT_AUTHORIZED'])
+          assert len(rows)==1269 and len({(r[0],r[2]) for r in rows})==1269
+          with p.open('w',newline='') as f:
+              w=csv.writer(f);w.writerow(['week_start','week_end','prefecture_code','prefecture_name','published_case_test_ratio_fraction','publication_date','source_url','source_sha256','analysis_permission']);w.writerows(sorted(rows))
+          PY
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add data/analysis_ready/H01_MHLW_CASE_TEST_RATIO_PREF_WEEK_CANDIDATE_20261219.csv
+          git commit -m "Preserve separate official case test ratio candidate" || exit 0
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
