@@ -7,6 +7,9 @@
 ## 最上位計画
 [最上位研究計画](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/main/docs/RESEARCH_MASTER_PLAN_20261217.md)
 
+## 正式分析方法論
+[正式分析方法論v1.3](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/management/METHODOLOGY_V1_3_FINAL_20261219.md)（承認済み、M01–M12）
+
 ## 1. 仮説・立証過程
 [Notion](https://app.notion.com/p/439ffd9b973581b8b538c54afc265fe1)
 [GitHub正本](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/docs/ETHICS_HYPOTHESES_VERIFICATION_VARIABLE_REGISTER_20261217.md)
