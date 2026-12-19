@@ -38,3 +38,47 @@ for i in range(2):
     results.append(dict(zip(("pearson","spearman","partial"),vals)))
 desc=[dict(term=k,n=len(v),mean=st.mean(v),sd=st.stdev(v),min=min(v),max=max(v)) for k,v in zip(keys,x)]
 print(json.dumps(dict(recorded_jst=datetime.now(timezone(timedelta(hours=9))).isoformat(),source_blob=sha,n=len(a),descriptive=desc,associations=results,status="conditional_reproduction_not_source_approval"),indent=2))
+
+# Exact-key lag reproduction and independent NumPy regression.
+import numpy as np
+from datetime import date
+lookup={(r["prefecture_code"],r["week_start"]):r for r in rows}
+assert len(lookup)==len(rows)
+lag=[]
+for r in a:
+    k=(r["prefecture_code"],(date.fromisoformat(r["week_start"])+timedelta(days=7)).isoformat())
+    if k in lookup:
+        v=float(lookup[k]["residential_week_mean"])
+        assert math.isclose(v,float(r["next_1week_residential_week_mean"]),abs_tol=1e-9)
+        lag.append((float(r[keys[0]])/7,float(r[keys[1]])/7,v))
+assert len(lag)==5726
+lag_r=[st.correlation([r[i] for r in lag],[r[2] for r in lag]) for i in range(2)]
+np.testing.assert_allclose(lag_r,[.24565833530182854,.17540789563736514],rtol=1e-9)
+def fit(X,y,groups,k):
+    beta=np.linalg.lstsq(X,y,rcond=None)[0]
+    e=y-X@beta
+    bread=np.linalg.inv(X.T@X)
+    scores=np.array([X[groups==g].T@e[groups==g] for g in np.unique(groups)])
+    G=len(scores); N=len(y)
+    cov=bread@(scores.T@scores)@bread*(G/(G-1))*((N-1)/(N-k))
+    return beta,np.sqrt(np.diag(cov))
+g=np.array([r["prefecture_code"] for r in a])
+w=np.array([r["week_start"] for r in a])
+X=np.column_stack([np.ones(len(a)),x[0],x[1],np.array(x[3])/100])
+y=np.array(x[2])
+beta,se=fit(X,y,g,4)
+np.testing.assert_allclose(beta,[4.827194568043176,4.023098780087311,2.135834430092274,.212725831990474],rtol=1e-8)
+np.testing.assert_allclose(se,[.12954260122277875,.5240134434977562,.15169114069252576,.00992726996283625],rtol=1e-8)
+Z=np.column_stack([x[0],x[1],x[3],y])
+for iteration in range(1000):
+    old=Z.copy()
+    for group in (g,w):
+        for label in np.unique(group):
+            mask=group==label
+            Z[mask]-=Z[mask].mean(axis=0)
+    if np.max(np.abs(Z-old))<1e-10: break
+else: raise RuntimeError("FE did not converge")
+fb,fs=fit(Z[:,:3],Z[:,3],g,3+len(np.unique(g))+len(np.unique(w))-1)
+np.testing.assert_allclose(fb,[1.9484492613875326,.7262027940063298,.0008679669620325796],rtol=1e-8)
+np.testing.assert_allclose(fs,[.16136463801942558,.075047871618281,.0002741145762035713],rtol=1e-7)
+print(json.dumps(dict(lag_n=len(lag),lag_r=lag_r,M07_beta=beta.tolist(),M07_se=se.tolist(),M09_beta=fb.tolist(),M09_se=fs.tolist()),indent=2))
