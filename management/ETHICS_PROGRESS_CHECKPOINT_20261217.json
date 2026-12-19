@@ -5698,5 +5698,42 @@
     "definition": "Four pre/two post complete weeks; signed mobility allowed; treated starts after four untreated weeks; marginal min-max overlap of prior one-week and four-week mean reports per 100k and prior week ADB tests per 100k; not joint support or causal analysis; eight-week sensitivity counts not matched; ADB regional definition unverified",
     "analysis_permission": "NOT_AUTHORIZED",
     "formal_promotions": 0
+  },
+  "stage368_methodology_v13_review": {
+    "recorded_jst": "2026-12-19T20:30:05.248+09:00",
+    "status": "DRAFT_PENDING_FINAL_APPROVAL",
+    "base": "management/METHODOLOGY_V1_2_FINAL_20261215.md",
+    "retain": "M01–M09 and all existing QA rules",
+    "proposed": {
+      "M10": {
+        "name": "ITS",
+        "conditions": "clear intervention, adequate pre/post observations, seasonality/autocorrelation, concurrent shocks, prespecified lag; controlled ITS preferred; no universal minimum"
+      },
+      "M11": {
+        "name": "PSM",
+        "conditions": "pre-exposure covariates, overlap, no post-treatment variables, balance SMD absolute 0.1 heuristic, matched inference and repeated episodes accounted for; no unmeasured confounding assumption"
+      },
+      "M12": {
+        "name": "SCM",
+        "conditions": "unaffected donors, sufficient preperiod, prefit and placebo diagnostics, no spillover, leave-one-out sensitivity; poor prefit excludes causal interpretation"
+      }
+    },
+    "rules": [
+      "Specify estimand and causal diagram before outcome analysis; distinguish total effect from mediator adjustment.",
+      "M09 fixed effects alone do not identify causal effects; M08 staggered/repeated exposure must avoid invalid already-treated controls.",
+      "Primary method selected by design before results; secondary method only if assumptions plausible; disagreement reported; no vote counting.",
+      "Report effect sizes and 95% CI where valid, uncertainty, effective sample and exclusions; retain v1.2 FDR and dependence rules.",
+      "Main text plain-language figures and interpretation; technical assumptions and reproducible code in appendix.",
+      "No automatic 84×12 analysis; screen per relation, prioritize H01; formal analysis not authorized."
+    ],
+    "references": [
+      "https://doi.org/10.1093/ije/dyw098",
+      "https://doi.org/10.1093/biomet/70.1.41",
+      "https://doi.org/10.1198/jasa.2009.ap08746",
+      "https://doi.org/10.1016/j.jeconom.2020.12.001",
+      "https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/"
+    ],
+    "reference_status": "Bibliographic references from prior conversation; original full text not newly verified in this stage",
+    "next": "Verify primary references and H01 design feasibility, then present final approval proposal; do not change v1.2 until explicit approval."
   }
 }
