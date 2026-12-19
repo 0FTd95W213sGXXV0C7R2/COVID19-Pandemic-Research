@@ -16858,5 +16858,88 @@
     "analysis_permission": "NOT_AUTHORIZED_PENDING_EXPLICIT_APPROVAL",
     "next": "H01 formal analysis design and explicit approval; execute eligible methods, document ineligible methods and unresolved edges; obtain acceptance before H02",
     "formal_analysis_completed": false
+  },
+  "h01_formal_analysis_design": {
+    "stage": "H01 formal analysis design proposal",
+    "recorded_jst": "2026-12-19T21:41:18.313+09:00",
+    "status": "PROPOSED_PENDING_APPROVAL",
+    "sources": {
+      "regional": {
+        "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv",
+        "blob": "4f34a76126d33fa64cb9dce28f7b64b469dde5b1"
+      },
+      "national": {
+        "path": "data/analysis_ready/H01_WEEKLY_ADJUSTMENT_CANDIDATE_20261218.csv",
+        "blob": "9e115ed994e6c3a7872857cab389f1faa193861b"
+      }
+    },
+    "designs": [
+      [
+        "E01",
+        "emergency_days_lower/7 and priority_days_lower/7 separately in same model",
+        "residential_week_mean",
+        "0 primary,1 sensitivity",
+        "M09 primary adjusted association; M08/10/11/12 conditional separate event designs"
+      ],
+      [
+        "E02",
+        "residential_week_mean",
+        "weekly_positive_reports_per_100k",
+        "1 primary,2 sensitivity",
+        "M09 adjusted association"
+      ],
+      [
+        "E03",
+        "new_positive_reports_sum",
+        "severe_daily_mean",
+        "1 primary,0/2/3 sensitivity",
+        "M07 proxy"
+      ],
+      [
+        "E04",
+        "vrs_second_week_sum",
+        "new_positive_reports_sum",
+        "2 primary,0/1/3 sensitivity",
+        "M07 proxy; age/status M01 separate"
+      ],
+      [
+        "E05",
+        "vrs_second_week_sum",
+        "severe_daily_mean",
+        "3 primary,0/1/2 sensitivity",
+        "M07 proxy; local cohorts separate"
+      ],
+      [
+        "E06",
+        "severe_daily_mean",
+        "transport_difficulty_52_departments_sum",
+        "0 primary,1/2/3 sensitivity",
+        "M07 proxy; snapshot separate"
+      ],
+      [
+        "E07",
+        "severe_daily_mean",
+        "death_report_increment_sum",
+        "1 primary,0/2/3 sensitivity",
+        "M07 proxy"
+      ],
+      [
+        "E08",
+        "transport_difficulty_52_departments_sum",
+        "death_report_increment_sum",
+        "1 primary,0/2/3 sensitivity",
+        "M07 proxy"
+      ]
+    ],
+    "rules": [
+      "Regional pre-2022-09-26, both exposure and outcome weeks; region and week FE, region-cluster SE; prior-week case rate primary covariate; prior-four-week mean alternative not simultaneous; E02 policy exposure as potential common cause, sensitivity for prior testing separately by source; no contemporaneous testing adjustment for total policy effect.",
+      "National pre-change, exact lag keys; season sin/cos and time trend; prior cases only if temporally antecedent and not mediator or redundant exposure; variant shares only after week convention QA, age unavailable explicit limitation; no causal inference. HAC lag 4 weeks proposed, 2/8 sensitivity; counts as counts only if linear assumptions and population scope justified, otherwise descriptive or suitable rates.",
+      "M01 descriptive, M03/04/05 association with dependence-aware inference or descriptive only; M06/07 conditional on covariate validity and residual diagnostics; M02 hold absent comparable baseline; M08/10/11/12 E01 only after event-specific design checks; M08 April 14-day post design held due no controls. No automatic promotion of 54 candidates.",
+      "Primary family one prespecified coefficient per edge, BH across estimable primary tests, secondary family separately; report effect units, n, CI, raw p and q, missingness, diagnostic failure; no p fabrication. Proposed lags not preregistered, prior exploratory work disclosed.",
+      "HOLD source flags must be resolved or explicitly excluded; unverified FDMA provenance and original visual checks not assumed cleared by arithmetic QA. No individual VE, severity risk or fatality inference from stock/flow. No multiplication of edge coefficients or mediation claims without identification.",
+      "Completion: all eight edges results or justified nonestimability, 96 method dispositions, sensitivity and network synthesis, ethical judgment separate, user acceptance before H02."
+    ],
+    "analysis_permission": "NOT_AUTHORIZED",
+    "formal_analysis_completed": false
   }
 }
