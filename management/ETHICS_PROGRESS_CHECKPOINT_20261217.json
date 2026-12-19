@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-20T01:42:48.506+09:00",
+  "recorded_jst": "2026-12-20T01:46:35.018+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -18005,7 +18005,25 @@
       "trigger": "push",
       "ci_run_id": 50512578274,
       "ci_status_at_record": "IN_PROGRESS",
-      "independent_js_math": "Within-transformation by prefecture and Monday–Sunday week to convergence; OLS for emergency exposure days /7, priority days /7, prior one-week positive reports per 100k; CR1 covariance with G/(G−1)*(N−1)/(N−K), K=3+G+W−1; no numerical p-value invented."
+      "independent_js_math": "Within-transformation by prefecture and Monday–Sunday week to convergence; OLS for emergency exposure days /7, priority days /7, prior one-week positive reports per 100k; CR1 covariance with G/(G−1)*(N−1)/(N−K), K=3+G+W−1; no numerical p-value invented.",
+      "final_fixed_script_commit": "2bde80dc50d916fd795a1ce67fad608bf7658629",
+      "final_fixed_script_blob": "7eb3d00e0c80ec356f382ee5592b999dc235bd1e",
+      "run_initial": {
+        "id": 50512578274,
+        "conclusion": "failure",
+        "root_cause": "Python variable a shadowed by existing loop for event diagnostics, new list comprehension iterated dictionary keys",
+        "status": "FIXED"
+      },
+      "run_final": {
+        "id": 50512764690,
+        "conclusion": "success",
+        "status": "PASS",
+        "file": "scripts/reproduce_h01_e01.py",
+        "previous_model_replay": "PASS",
+        "previous_sensitivity_replay": "PASS",
+        "new_prepost_regime_selfcheck": "PASS"
+      },
+      "ci_status_final": "SUCCESS"
     },
     "main": [
       {
@@ -18120,5 +18138,98 @@
       "H02": "PAUSED"
     },
     "next": "Use already verified nationwide government summary to verify 2020/2022 absent-designation intervals and distinguish proxy behavior vs direct YouGov; do not repeat E01 numeric QA or refit invalid method."
+  },
+  "h01_e01_all_mixed_week_negative_reconciliation_and_ci_20261220": {
+    "recorded_jst": "2026-12-20T01:46:35.018+09:00",
+    "edge": "H01-E01",
+    "task": "Batch independent official-area non-designation reconciliation of ALL 52 mixed national-policy designation weeks; finish 2020 and 2022 gaps using prior 2021 audit; no formal analysis promotion.",
+    "source_policy_panel": {
+      "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv",
+      "blob": "4f34a76126d33fa64cb9dce28f7b64b469dde5b1"
+    },
+    "source_official_2020": {
+      "prior_gov_crosschecked_audit": "data/audits/DOT-AUD-20261211-43_P01_2020_TRANSITIONS_RESULT.json",
+      "blob": "7493ba29c1ce12cea5179b0be0b35c7c792415ae",
+      "further_existing_original": "data/audits/P01_2020_RELEASE_LEGAL_R156_20261208.json",
+      "government_refs": [
+        "https://www.caicm.go.jp/news/pdf/kinkyujitaisengen_houkoku0604.pdf#page=3",
+        "https://www.kantei.go.jp/jp/singi/novel_coronavirus/th_siryou/kihon_h_0525.pdf#page=3",
+        "https://www8.cao.go.jp/shougai/whitepaper/r02hakusho/zenbun/hosyo_03.html"
+      ],
+      "release_events": {
+        "2020-05-14": 39,
+        "2020-05-21": 3,
+        "2020-05-25": 5
+      },
+      "evidence_method": "For each prefecture compare Monday weekly start strictly later than last official national release decision; do not assume on-decision-day full-day designation code. 2020 May18 39; May25 42.",
+      "mixed_weeks": 3,
+      "zero_prefweeks": 81,
+      "confirmed_official_zero_prefweeks": 81,
+      "mismatches": 0,
+      "boundary_ambiguity_47_prefweek": "REMAINS_AS_EXPOSURE_DAYS_WIDTH_NOT_ZERO_MISCLASSIFICATION"
+    },
+    "source_official_2021": {
+      "prior_record": "h01_e01_2021_all_mixed_policy_official_bulk_replay_20261220",
+      "source": "https://www5.cao.go.jp/j-j/cr/cr22/pdf/chr22_4-1.pdf#page=3",
+      "supplement": "https://www.mhlw.go.jp/content/11601000/000810687.pdf#page=2",
+      "mixed_weeks": 37,
+      "rows": 1739,
+      "zero_prefweeks": 1198,
+      "matched": 1739,
+      "mismatch": 0
+    },
+    "source_official_2022": {
+      "source": "https://www5.cao.go.jp/j-j/cr/cr22/pdf/chr22_4-1.pdf#page=5",
+      "official_title": "地域の経済2022 付図2-1 都道府県別まん延防止等重点措置実施期間（2022年）, printed page 106",
+      "verification": "Web PDF parsed table text read; web screenshot attempt failed, therefore NOT_VISUALLY_VERIFIED",
+      "listed_prefectures": 47,
+      "priority_designated_prefectures": 36,
+      "never_designated_prefectures": 11,
+      "period_weeks": "2022-01-03 through 2022-03-21 Monday starts",
+      "weeks": 12,
+      "prefecture_weeks": 564,
+      "negative_prefecture_weeks": 285,
+      "positive_prefecture_weeks": 279,
+      "matched": 564,
+      "mismatch": 0,
+      "comparison_method": "Independently transcribed 47 government prefecture start/end windows into a day-wise original list and compared both panel priority bounds and both emergency bounds (zero) for each 7-day week. No policy V7 input in official table."
+    },
+    "all_mixed": {
+      "mixed_weeks": 52,
+      "prefecture_weeks": 2444,
+      "government_non_designated_confirmed": 1564,
+      "positive_designated_consistent": 880,
+      "negative_mismatches": 0,
+      "zero_breakdown": {
+        "2020": 81,
+        "2021": 1198,
+        "2022": 285
+      },
+      "mixed_region_zero_percent": 100
+    },
+    "full_national_non_designated": {
+      "remaining_weeks": 72,
+      "candidate_negative_prefecture_weeks": 3384,
+      "classification": "HOLD_OFFICIAL_EXHAUSTIVE_INTERMEDIATE_TIMELINE",
+      "prior_candidate": "data/analysis_unified/rh10/policy_share_v1/NATIONAL_NON_DESIGNATION_EVIDENCE_CANDIDATE.csv",
+      "note": "Source identifies possible non-designation spans but exhaustiveness of no government later declaration throughout full windows not formally certified."
+    },
+    "reproduction_ci": {
+      "workflow": "H01 E01 independent reproduction",
+      "workflow_file": ".github/workflows/h01-e01-reproduction.yml",
+      "commit": "2bde80dc50d916fd795a1ce67fad608bf7658629",
+      "run_id": 50512764690,
+      "conclusion": "success",
+      "first_failed_run_id": 50512578274,
+      "first_failure_cause": "loop-variable shadowing fixed",
+      "script_sha": "7eb3d00e0c80ec356f382ee5592b999dc235bd1e",
+      "status": "PASS"
+    },
+    "formal_adoption": "HOLD",
+    "reason": "Remaining national 72 all-zero weeks complete-history government coverage and source-use gates; direct behavior construct and reporting regime/heterogeneity limitation. Source data numerical QA and reproducibility pass do not imply a causal study.",
+    "permission": "H01_AUTHORIZED_ONLY__E02_AND_H02_PAUSED",
+    "new_original_binary_saved": false,
+    "new_ledger_created": false,
+    "notion_sync": "PENDING"
   }
 }
