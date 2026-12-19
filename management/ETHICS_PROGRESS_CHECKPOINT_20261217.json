@@ -5735,5 +5735,73 @@
     ],
     "reference_status": "Bibliographic references from prior conversation; original full text not newly verified in this stage",
     "next": "Verify primary references and H01 design feasibility, then present final approval proposal; do not change v1.2 until explicit approval."
+  },
+  "stage369_methodology_v13_evidence": {
+    "recorded_jst": "2026-12-19T20:34:47.410+09:00",
+    "status": "DRAFT_CONDITIONAL_ADOPTION",
+    "references": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5407170/",
+        "scope": "tutorial text",
+        "finding": "ITS requires prespecified impact model, adequate sequential data, seasonality, autocorrelation, time-varying confounding; no universal minimum"
+      },
+      {
+        "url": "https://academic.oup.com/biomet/article-abstract/70/1/41/240879",
+        "scope": "abstract",
+        "finding": "propensity score balances observed covariates under assumptions; not unmeasured confounding"
+      },
+      {
+        "url": "https://dspace.mit.edu/entities/publication/89e84a6e-7bb5-4327-bfef-53a86a0c8bab",
+        "scope": "repository abstract",
+        "finding": "SCM comparative regional case study; prefit and donor diagnostics remain required"
+      },
+      {
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0304407620303948",
+        "scope": "abstract/introduction/setup excerpt",
+        "finding": "Callaway-SantAnna assumes irreversible treatment; cannot directly apply to repeated emergency declarations"
+      }
+    ],
+    "daily_source": "data/analysis_ready/H01_EMERGENCY_STAYHOME_CASES_POPULATION_PREF_DAY_CANDIDATE_20261219.csv",
+    "blob": "34faafd2ac9012d20260a81941ce08f52af708a9",
+    "rows": 7755,
+    "windows": [
+      {
+        "date": "2020-04-07",
+        "pre_calendar_days": 82,
+        "remaining_days_including_start": 83,
+        "starts": 7,
+        "donors_pre28_post7": 40,
+        "post9": 40,
+        "post14": 0,
+        "post28": 0
+      },
+      {
+        "date": "2020-04-16",
+        "pre_calendar_days": 91,
+        "remaining_days_including_start": 74,
+        "starts": 40,
+        "donors_pre28_post7": 0,
+        "post9": 0,
+        "post14": 0,
+        "post28": 0
+      }
+    ],
+    "donor_definition": "upper emergency flag zero throughout 28 days before and k days including start; does not establish absence of other policies or spillovers",
+    "weekly_prior_qa": {
+      "events": 15,
+      "episodes": 88,
+      "marginal_support": 54,
+      "pre8_episodes": 67,
+      "source": "stage367; not newly recomputed"
+    },
+    "decisions": {
+      "M10": "conditional candidate for short-term mobility; repeated intervention and infection-driven timing require explicit modeling; no single uninterrupted post period assumed",
+      "M11": "conditional supplement only; event-specific pre-exposure covariates, joint overlap and balance required; no match fitted",
+      "M12": "hold for April 14/28-day windows; short 7/9-day donor candidates only; weekly prefit and spillovers untested",
+      "M08": "repeated exposure design required; no direct absorbing-treatment estimator"
+    },
+    "analysis_permission": "NOT_AUTHORIZED",
+    "formal_promotions": 0,
+    "next": "Finalize approval proposal with explicit primary/secondary method rules; verify joint support and pretrend as design QA before formal analysis."
   }
 }
