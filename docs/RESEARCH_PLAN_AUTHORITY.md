@@ -10,3 +10,7 @@
 置換：2026-11-29旧最上位計画を本書・新正本に更新。旧固定取得順序・有効期限の過ぎた12月15日提出日程・v1.2にない標準分析候補・旧方針の現行拘束力を解除。旧資料を現行の計画として参照しない。個別分析の再開は別途明示指示及び許可が必要。
 旧正本の完全版：[README](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/43106932f708eb2d9c7973b707a7ffb36633a6e5/README.md)／[拡張取得計画v2](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/43106932f708eb2d9c7973b707a7ffb36633a6e5/docs/RESEARCH_DATA_ACQUISITION_EXPANDED_PLAN_20261129.md)／[旧確定記録](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/43106932f708eb2d9c7973b707a7ffb36633a6e5/docs/RESEARCH_PLAN_AUTHORITY.md)。
 承認前設計：[10仮説](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/fdbb0f4e625da0d2161325459c676712444ff504/management/ETHICS_INTEGRATED_HYPOTHESES_10_REDESIGN_DRAFT_20261217.md)／[二系統・5W1H](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/fdbb0f4e625da0d2161325459c676712444ff504/management/ETHICS_HYPOTHESES_TWO_TYPES_5W1H_20261217.md)。
+
+### 分析方法論の後続承認（2026-12-19 JST）
+
+[正式分析方法論v1.3](../management/METHODOLOGY_V1_3_FINAL_20261219.md)を現行とし、v1.2は履歴とする。12月17日承認時点の記載は当時の記録。研究範囲・正式採用・HOLD・個別の分析許可は変更しない。

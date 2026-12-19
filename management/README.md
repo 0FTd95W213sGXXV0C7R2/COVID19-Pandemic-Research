@@ -2,7 +2,7 @@
 
 更新日時（JST）：2026-12-08T22:11:29.200+09:00
 
-対象ブランチ：`research/acquisition-qa-r142`。研究計画の最上位規程は[ルートREADME](../README.md)。
+対象ブランチ：`research/acquisition-qa-r142`。研究計画の最上位規程は[ルートREADME](../README.md)。分析手法の現行正本は[正式分析方法論v1.3](METHODOLOGY_V1_3_FINAL_20261219.md)。手法の承認は個別分析の許可ではない。
 
 | No. | 管理領域 | 正式ページ |
 |---|---|---|
