@@ -5558,3 +5558,8 @@ M11独立照合は残存。因果HOLD、E02停止。
 ## E01 第10章第12条件・利用規約確認
 記録日時JST：2026-12-20T00:54:36.631+09:00
 公式規約確認：厚労省 https://www.mhlw.go.jp/chosakuken/ 、統計局 https://www.stat.go.jp/info/riyou.html 、内閣官房 https://www.cas.go.jp/jp/tyosakuken/link.html はPDL1.0、e-Stat https://www.e-stat.go.jp/terms-of-use は出典・加工明示等の条件付き利用可。個別例外・第三者権利は別確認。Google https://www.google.com/covid19/mobility/index.html は研究目的公開、https://www.google.com/covid19/mobility/data_documentation.html?hl=en-GB は結果公表時の引用指定、地域間比較注意。Google規約 https://policies.google.com/terms は取得結果が米国版であり日本適用版未確認、原本・派生全行再配布の明示許諾未確認。研究結果公表とデータ再配布を分離。新規公開・外部転送なし、既存公開範囲未確認。第12条件HOLDからPARTIALへ暫定変更、研究利用条件確認済、再配布未確定。正式採用HOLD、Notion未更新、重複台帳なし。
+
+
+## E01 政策比較再現コード保存
+記録日時JST：2026-12-20T00:58:08.494+09:00
+Python 3.11.11標準ライブラリ、入力Blob固定、既存比較辞書の再実行。scripts/reproduce_h01_e01_policy_comparison.py commit 40bb5d98657311addd4bf8af495a202e0eb5da87、workflow bab3c1fe8894f1525d57d1d03cd7b0d0ca258e4c、双方読み戻し一致。run 50507957771 status=in_progress conclusion=null。原典補強 https://www.chisou.go.jp/tiiki/rinjikoufukin/pdf/korona_soukatu_hokoku.pdf#page=5 および https://www5.cao.go.jp/j-j/cr/cr22/pdf/chr22_4-1.pdf#page=5 。比較辞書の独立性と全法定公示確認は別。正式採用HOLD、Notion未更新。
