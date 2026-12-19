@@ -1,0 +1,71 @@
+{
+  "id": "DOT-AUD-20261219-363",
+  "started_jst": "2026-12-19T14:30:16+09:00",
+  "recorded_jst": "2026-12-19T14:31:52.458+09:00",
+  "base_commit": "b7b7fed148156efc7feb9875a73f4d41d2ca142e",
+  "candidate": {
+    "path": "data/analysis_ready/H01_HERSYS_AGE_VACCINATION_OUTCOMES_PUBLISHED_20261219.csv",
+    "sha256": "1b0c20b7320dde038ce476da4f945145335d9545192b8fda391bd27081651c2d",
+    "population": 6,
+    "checked": 6,
+    "rate": 1,
+    "match": 6,
+    "difference": 0,
+    "indeterminate": 0,
+    "cumulative_same_file": 6,
+    "numeric_fields": 17
+  },
+  "source": {
+    "url": "https://www.mhlw.go.jp/content/10900000/000818356.pdf",
+    "bytes": 849419,
+    "sha256": "c5c9e9d97fe977f4b41a95087b27635d4cafe80d0f9fbb76af08d35f9121dc42",
+    "physical_pages": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "image_verified_page": 4
+  },
+  "scope": {
+    "period": [
+      "2021-06-01",
+      "2021-06-30"
+    ],
+    "series": "HER-SYS集計（全国公表死亡月系列ではない）",
+    "death_timing": "初回入力月ベース（p3注記）",
+    "unit_counts": "人",
+    "cfr_denominator": "各年齢・接種群の陽性者。住民人口でも接種者総数でもない。"
+  },
+  "candidate_notes": [
+    "p2の65歳以上4%は原文の丸め値。p4は4.069%。全年齢の空欄はp2で率が表示されないためで、p4では0.601%あり。ゼロや非公表とはみなさない。",
+    "p3は接種歴不明の陽性者3,172人の除外を明記。p4とp5の差は全年齢3172/27、65歳以上575/23、65歳未満2597/4（陽性/死亡）。年齢別および死亡の差は直接公表値でなく、集計表の算術差。不明群の直接測定値としては未登録。未接種に含めない。"
+  ],
+  "source_arithmetic": {
+    "scope": "p4 致死率列（年齢14区分と集計3、計17）",
+    "checked": 17,
+    "published_precision_matches": 15,
+    "discrepancies": [
+      {
+        "age": "80-84",
+        "cases": 994,
+        "deaths": 58,
+        "published": 4.835,
+        "recomputed": 5.83501
+      },
+      {
+        "age": "60-64",
+        "cases": 2237,
+        "deaths": 10,
+        "published": 0.457,
+        "recomputed": 0.447027
+      }
+    ],
+    "indeterminate": 0,
+    "status": "原典内部不整合、訂正資料未確認。再計算値と公表値を分離。対象二率は候補6行の外、HOLD。"
+  },
+  "research_hold": "unchanged",
+  "analysis": "not_performed",
+  "replay": "data/audits/dot_20261219_363/replay.py",
+  "next": "第319段階Kusama原著Table 1の数値・波分母・図系列との相違を独立照合。年齢別2率の訂正資料または取込証拠が出た場合に問題再調査。"
+}
