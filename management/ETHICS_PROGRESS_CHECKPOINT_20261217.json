@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-18T10:43:00.471+09:00",
+  "recorded_jst": "2026-12-19T15:02:33.713+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -254,7 +254,7 @@
     }
   ],
   "stage": "H02 42 snapshots acquired; 125 candidate readiness lower-bound baseline registered",
-  "next": "Verify existing candidate joins and definitions, prioritize H02 and H01 expanded joins; no analysis",
+  "next": "H01を継続：E01/E02の直接予防行動・政策曝露境界・検査別定義とラグを先に確認し、E03–E08は重症化発生・年齢別接種率・共通母集団・医療逼迫指標のギャップ解消。H08移行禁止。正式分析はユーザー明示許可まで停止。",
   "analysis_permission": "NOT_GRANTED",
   "h01_vrs_daily_preparation": {
     "recorded_jst": "2026-12-17T18:22:11.900+09:00",
@@ -2428,5 +2428,151 @@
     },
     "limitations": "stored transcriptions only; same-month baseline descriptive not causal; hours not extracted; vintage differences preserved",
     "analysis_permission": "NOT_AUTHORIZED"
+  },
+  "stage330_h01_formal_edge_readiness": {
+    "recorded_jst": "2026-12-19T15:02:33.713+09:00",
+    "execution_order": "H01→H08→H02→H09→H04(before)→H05(before)→H06→H04/H05(after)→H07→H03→H10",
+    "formal_h01_edges": 8,
+    "status": "ALL_EIGHT_HAVE_CANDIDATE_NUMERIC_PAIRS_NOT_EIGHT_VALIDATED_EFFECTS",
+    "note": "L3候補8/8は過去の判定を保持したもの。新たに適格性・因果効果・採用状態を保証しない。",
+    "panels": [
+      {
+        "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_PREF_WEEK_LAG_SEASON_CANDIDATE_20261219.csv",
+        "sha": "87dfc19f0e5d4943996ddb10d1107a1fce53e7a0",
+        "rows": 5922,
+        "pre_reporting_rows": 5828,
+        "unit": "prefecture-week"
+      },
+      {
+        "path": "data/analysis_ready/H01_WEEKLY_ADJUSTMENT_CANDIDATE_20261218.csv",
+        "sha": "0dae8df9d72180557741ebf540c9a326896b55c2",
+        "rows": 126,
+        "pre_reporting_rows": 124,
+        "unit": "national-week with FDMA 52 fire-department partial"
+      },
+      {
+        "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv",
+        "sha": "325e299eb9dfce065b621c394a5375c0232ee3a9",
+        "rows": 5828,
+        "any_nonnegative_test_source": 5142,
+        "missing_any_source": 686
+      }
+    ],
+    "policy_bounds_disagree_47_pref_week": 47,
+    "pre_policy_exposure_lower_nonzero_rows": 370,
+    "pre_policy_exposure_lower_zero_rows": 5458,
+    "eligibility_by_edge": [
+      {
+        "id": "H01-E01",
+        "relation": "政策→予防行動",
+        "panel": "PREF_WEEK",
+        "all_pairs": 5922,
+        "pre_pairs": 5828,
+        "pre_with_existing_covariates": 5640,
+        "measurements": "emergency_days_lower×residential_week_mean",
+        "limitations": "住宅滞在率は予防行動の代理; 政策上限下限不一致47県週; 非同時曝露/先行流行の調整未確定",
+        "status": "L3_CANDIDATE_NOT_FORMALLY_READY",
+        "analysis_permission": "NOT_AUTHORIZED"
+      },
+      {
+        "id": "H01-E02",
+        "relation": "予防行動→感染規模",
+        "panel": "PREF_WEEK",
+        "all_pairs": 5922,
+        "pre_pairs": 5828,
+        "pre_with_existing_covariates": 5640,
+        "measurements": "residential_week_mean×weekly_positive_reports_per_100k",
+        "limitations": "住宅滞在は直接のマスク・手洗い・接触頻度ではない; 検査・報告過程調整及びラグ未確定",
+        "status": "L3_CANDIDATE_NOT_FORMALLY_READY",
+        "analysis_permission": "NOT_AUTHORIZED"
+      },
+      {
+        "id": "H01-E03",
+        "relation": "感染規模→重症化",
+        "panel": "NATIONAL_WEEK",
+        "all_pairs": 126,
+        "pre_pairs": 124,
+        "pre_with_existing_covariates": 120,
+        "measurements": "new_positive_reports_sum×severe_daily_mean",
+        "limitations": "重症者ストックと新規重症化を区別; 陽性報告/重症観測の時間差・定義未確定",
+        "status": "L3_CANDIDATE_NOT_FORMALLY_READY",
+        "analysis_permission": "NOT_AUTHORIZED"
+      },
+      {
+        "id": "H01-E04",
+        "relation": "ワクチン→感染規模",
+        "panel": "NATIONAL_WEEK",
+        "all_pairs": 78,
+        "pre_pairs": 76,
+        "pre_with_existing_covariates": 75,
+        "measurements": "vrs_second_week_sum×new_positive_reports_sum",
+        "limitations": "当週の第2回接種件数は接種率/免疫保護人口ではない; 接種→感染の適切なラグ、年齢・変異株・交絡が未確定",
+        "status": "L3_CANDIDATE_NOT_FORMALLY_READY",
+        "analysis_permission": "NOT_AUTHORIZED"
+      },
+      {
+        "id": "H01-E05",
+        "relation": "ワクチン→重症化",
+        "panel": "NATIONAL_WEEK",
+        "all_pairs": 78,
+        "pre_pairs": 76,
+        "pre_with_existing_covariates": 75,
+        "measurements": "vrs_second_week_sum×severe_daily_mean",
+        "limitations": "接種件数/重症者ストックの定義差; 年齢・接種状態別重症化リスクと適切な分母・時間差不足",
+        "status": "L3_CANDIDATE_NOT_FORMALLY_READY",
+        "analysis_permission": "NOT_AUTHORIZED"
+      },
+      {
+        "id": "H01-E06",
+        "relation": "重症化→医療逼迫",
+        "panel": "NATIONAL_WEEK",
+        "all_pairs": 125,
+        "pre_pairs": 123,
+        "pre_with_existing_covariates": 119,
+        "measurements": "severe_daily_mean×transport_difficulty_52_departments_sum",
+        "limitations": "52消防本部部分集計は全国医療逼迫と一致せず代理; 新規重症化が未測定",
+        "status": "L3_CANDIDATE_NOT_FORMALLY_READY",
+        "analysis_permission": "NOT_AUTHORIZED"
+      },
+      {
+        "id": "H01-E07",
+        "relation": "重症化→死亡",
+        "panel": "NATIONAL_WEEK",
+        "all_pairs": 126,
+        "pre_pairs": 124,
+        "pre_with_existing_covariates": 120,
+        "measurements": "severe_daily_mean×death_report_increment_sum",
+        "limitations": "重症ストック/死亡報告増分の時間差、死亡日の差、年齢調整未確定",
+        "status": "L3_CANDIDATE_NOT_FORMALLY_READY",
+        "analysis_permission": "NOT_AUTHORIZED"
+      },
+      {
+        "id": "H01-E08",
+        "relation": "医療逼迫→死亡",
+        "panel": "NATIONAL_WEEK",
+        "all_pairs": 125,
+        "pre_pairs": 123,
+        "pre_with_existing_covariates": 119,
+        "measurements": "transport_difficulty_52_departments_sum×death_report_increment_sum",
+        "limitations": "救急搬送困難52消防本部と全国死亡の母集団不一致; 医療逼迫代理/交絡・ラグ未確定",
+        "status": "L3_CANDIDATE_NOT_FORMALLY_READY",
+        "analysis_permission": "NOT_AUTHORIZED"
+      }
+    ],
+    "method_screen": {
+      "M01": "CONDITIONAL_DESCRIPTIVE_ONLY; formal execution not authorized",
+      "M02": "HOLD_BASELINE_2017_2019_NOT_COMPARABLE_IN_THESE_PANELS",
+      "M03_M04": "POSSIBLE_EXPLORATORY_ASSOCIATION_ONLY; dependence and source QA unresolved",
+      "M05": "HOLD_PRESPECIFIED_LAGS_AND_TIMESTAMP_ALIGNMENT",
+      "M06_M07": "HOLD_CAUSAL_ADJUSTMENT_SET_SAMPLE_AND_ERROR_MODEL",
+      "M08": "HOLD_TREATMENT_COMPARISON_AND_PARALLEL_TRENDS",
+      "M09": "PREFECTURE_PANEL_DESIGN_POSSIBLE_E01_E02_ONLY_CONDITIONALLY; national weekly E03_E08 not unit FE",
+      "M09_caution": "policy exposure lower/upper discrepancy 47; region-level policy variation must be verified"
+    },
+    "latest_data_addition": 0,
+    "formal_84_changes": 0,
+    "analysis_authorized": 0,
+    "legacy_handoff_stage": "第296段階の数値を原本から独立再計算。E04/E05調整列75は当初ワクチン開始週2021-04-12の前週接種数欠測による（制度変更前ペア76）。",
+    "published_behavior_caution": "Kusama 2023 2,251-row literature data is not joint prefecture-week policy-behavior-case observations; H08/H10 latent class estimates not valid E01/E02 main input."
   }
 }
