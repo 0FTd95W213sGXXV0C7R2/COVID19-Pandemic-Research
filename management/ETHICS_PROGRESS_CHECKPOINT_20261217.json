@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-19T19:21:30.398+09:00",
+  "recorded_jst": "2026-12-19T19:22:57.631+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -254,7 +254,7 @@
     }
   ],
   "stage": "H02 42 snapshots acquired; 125 candidate readiness lower-bound baseline registered",
-  "next": "Use source codebook XLSX to verify selected question labels and date coverage, check per-wave/region counts and source weights, then align survey windows to 8-region mobility periods without inventing unobserved weekly values; remain NOT_AUTHORIZED.",
+  "next": "H01 E01/E02: check observed wave timing and group n across all 49 qweeks; compare direct behavior with 8-region human mobility only at supported observation windows; do not impute weeks or promote formal edges.",
   "analysis_permission": "NOT_GRANTED",
   "h01_vrs_daily_preparation": {
     "recorded_jst": "2026-12-17T18:22:11.900+09:00",
@@ -3330,7 +3330,7 @@
     "codebook_url": "https://github.com/YouGov-Data/covid-19-tracker/blob/master/codebook.xlsx",
     "codebook_blob_sha": "b391f3b36e83f4942e46a6d9f4c9870f6a645365",
     "output_path": "data/analysis_ready/H01_YOUGOV_JAPAN_REGION_WAVE_WEIGHTED_CANDIDATE_20261219.csv",
-    "output_blob_sha": "e73dfd8d7bec9a74d8869164f98d887c10b71742",
+    "output_blob_sha": "e454a4325bac3156c7f5b17cd006e7e5278e094c",
     "output_commit": "3d1ad24bf8ce1b6514ded35fe8d57a020b993960",
     "readback": "PASS_EXACT",
     "source_crc32": "e60d9771",
@@ -3392,9 +3392,39 @@
       "survey wave unequal intervals and no interpolation",
       "some groups n<30 suppressed",
       "survey self-reports, selection and representativeness caveats",
-      "full codebook mappings for all 12 variables not independently extracted from XLSX; raw codes retained and adoption held",
       "no join to Google mobility or cases; wave end/start not reallocated to calendar weeks"
     ],
-    "next": "Use source codebook XLSX to verify selected question labels and date coverage, check per-wave/region counts and source weights, then align survey windows to 8-region mobility periods without inventing unobserved weekly values; remain NOT_AUTHORIZED."
+    "next": "Use source codebook XLSX to verify selected question labels and date coverage, check per-wave/region counts and source weights, then align survey windows to 8-region mobility periods without inventing unobserved weekly values; remain NOT_AUTHORIZED.",
+    "codebook_mapping_verification": {
+      "recorded_jst": "2026-12-19T19:22:57.631+09:00",
+      "source_codebook_url": "https://github.com/YouGov-Data/covid-19-tracker/blob/master/codebook.xlsx",
+      "source_codebook_blob": "b391f3b36e83f4942e46a6d9f4c9870f6a645365",
+      "mapping_verified_all_12": true,
+      "variable_definitions": {
+        "i12_health_1": "Worn a face mask outside your home",
+        "i12_health_2": "Washed hands with soap and water",
+        "i12_health_3": "Used hand sanitiser",
+        "i12_health_4": "Covered your nose and mouth when sneezing or coughing",
+        "i12_health_5": "Avoided contact with people who have symptoms or may have been exposed",
+        "i12_health_6": "Avoided going out in general",
+        "i12_health_7": "Avoided going to hospital or other healthcare settings",
+        "i12_health_8": "Avoided taking public transport",
+        "i12_health_12": "Avoided small social gatherings (not more than 2 people)",
+        "i12_health_13": "Avoided medium social gatherings (3 to 10 people)",
+        "i12_health_14": "Avoided large social gatherings (more than 10 people)",
+        "i12_health_15": "Avoided crowded areas"
+      },
+      "final_data_sha": "e454a4325bac3156c7f5b17cd006e7e5278e094c",
+      "data_commit": "e05eb078a5a572a0b6babf4245ede770382eab5c",
+      "data_readback": "PASS_EXACT",
+      "status_updated_rows": 3953,
+      "low_n_suppression_rows": 1339,
+      "limitations_remaining": [
+        "representativeness by wave or small 8-region cells",
+        "qweek denotes survey wave and may span multiple calendar weeks",
+        "no formal analysis or prefecture-week join permitted"
+      ]
+    },
+    "output_final_commit": "e05eb078a5a572a0b6babf4245ede770382eab5c"
   }
 }
