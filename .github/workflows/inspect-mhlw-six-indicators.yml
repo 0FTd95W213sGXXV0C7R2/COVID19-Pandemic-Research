@@ -86,6 +86,37 @@ jobs:
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git add data/analysis_ready/H01_MHLW_CASE_TEST_RATIO_PREF_WEEK_CANDIDATE_20261219.csv
-          git commit -m "Preserve separate official case test ratio candidate" || exit 0
-          git pull --rebase origin research/acquisition-qa-r142
-          git push origin HEAD:research/acquisition-qa-r142
+          git diff --cached --exit-code || (git commit -m "Preserve separate official case test ratio candidate" && git pull --rebase origin research/acquisition-qa-r142 && git push origin HEAD:research/acquisition-qa-r142)
+
+      - name: Independent workbook cell audit
+        run: |
+          python - <<'PY'
+          import csv, pathlib, openpyxl, hashlib, re, datetime, collections, json
+          p=pathlib.Path('data/analysis_ready/H01_MHLW_CASE_TEST_RATIO_PREF_WEEK_CANDIDATE_20261219.csv')
+          rows=list(csv.DictReader(p.open()))
+          groups=collections.defaultdict(list)
+          for r in rows: groups[r['source_url']].append(r)
+          report=[]
+          for url, group in sorted(groups.items()):
+              f=pathlib.Path('audit')/url.split('/')[-1]
+              assert hashlib.sha256(f.read_bytes()).hexdigest()==group[0]['source_sha256']
+              s=openpyxl.load_workbook(f,data_only=True)['Sheet1']
+              label=str(s['M7'].value)
+              dates=re.findall(r'(\d+)/(\d+)',label)
+              assert dates
+              end=datetime.date(2022,*map(int,dates[0]))
+              assert len(group)==47
+              for r in group:
+                  i=int(r['prefecture_code'])+8
+                  assert s.cell(i,2).value==r['prefecture_name']
+                  assert float(s.cell(i,13).value)==float(r['published_case_test_ratio_fraction'])
+                  assert end.isoformat()==r['week_end']
+              report.append(dict(url=url,label=label,week_end=end.isoformat(),publication=group[0]['publication_date'],above_one=sum(float(r['published_case_test_ratio_fraction'])>1 for r in group)))
+          print(json.dumps(report,ensure_ascii=False))
+          print('INDEPENDENT_CELL_AUDIT',len(report),len(rows),len(set(x['week_end'] for x in report)))
+          pathlib.Path('audit/independent-cell-audit.json').write_text(json.dumps(report,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-cell-audit
+          path: audit/independent-cell-audit.json
