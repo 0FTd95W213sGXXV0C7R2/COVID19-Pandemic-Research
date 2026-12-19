@@ -1734,3 +1734,6 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 
 - 2026-12-19T12:02:13+09:00（JST、Dot）、P1、READY_FOR_VALIDATION。第269段階で部分抽出された000955783 p6・000964382 p6の対象5週で、元表に実在する28県週が全検査候補列で空欄。公開欠測ではなく収録範囲の取りこぼし。抽出元の検索応答の欠落機構自体は未再現。
 - [証拠・再検証](../data/audits/DOT-AUD-20261219-358_H01_ADB_SELECTED_PDF.json)：検査数・公表比率・原典の3列のみ28行更新。既存全行・他列を維持、SHA-256 `9b923d684fcdfb0d0181a28313c4f56bd471ed20ca5af4feb265685622fca40d`。研究側確認待ち。上記以外の792県週は残件であり、主要11県限定の原典から外挿しない。分析許可・HOLD不変。
+
+
+- 2026-12-19T13:01:42+09:00（JST）／DOT-H01-RATIO-WEEK-LABEL-01：研究側が第277段階で原本27冊・1,269件の全件一致を確認し、26週の記述を訂正。週ラベルの記録問題のみRESOLVED。[研究側確認](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/616d33b901dc17a4566cbb784e19047ed1815117/docs/ETHICS_RESEARCH_EXECUTION_HANDOFF.md)。分析許可・HOLDおよび検査実数の欠測とは別。
