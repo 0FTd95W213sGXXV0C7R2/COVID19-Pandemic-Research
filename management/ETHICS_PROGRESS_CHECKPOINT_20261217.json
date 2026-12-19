@@ -4165,5 +4165,105 @@
     "formal_edges_promoted": 0,
     "formal_analyses": "M01_M09_NOT_EXECUTED",
     "next": "H01-E05: visually recheck official Osaka 2022-Apr diagnosed cohort vaccinated vs severe/death counts and extract full age/status/outcome table with overlap and incomplete follow-up; preserve difference from national ongoing incidence. Then compare source-definition periods and possible multiple E04 weekly reports."
+  },
+  "stage352_h01_e05_osaka_cohort_age_vax_severe_death": {
+    "stage": 352,
+    "recorded_jst": "2026-12-19T19:54:17+09:00",
+    "scope": "H01-E05 Osaka prefecture April 2022 diagnosed cases by age and vaccine history, severe and deaths as ascertained through 2022-05-08; exact source-table textual transcription + arithmetic reconciliation only, not formal statistics",
+    "source_pdf": "https://www.mhlw.go.jp/content/10900000/000940739.pdf#page=30",
+    "source_pdf_page_1indexed": 30,
+    "source_quality": "OFFICIAL_PDF_PARSED_TEXT_READ; SCREENSHOT_TOOL_ERROR; ORIGINAL_PDF_IMAGE_UNAVAILABLE; SOURCE_CELL_TRANSCRIPTION_NOT_VISUALLY_VERIFIED",
+    "study_population": {
+      "area": "Osaka Prefecture Japan",
+      "diagnosis_period_start": "2022-04-01",
+      "diagnosis_period_end": "2022-04-30",
+      "vaccine_history_asof": "2022-04-30",
+      "severity_and_death_asof": "2022-05-08",
+      "positives_total": 100340,
+      "age_categories": 7,
+      "vaccine_history_categories": 3,
+      "individual_age_history_cells": 21,
+      "published_group_total_rows": 3,
+      "ages": [
+        "preschool",
+        "school_age",
+        "teens",
+        "twenties_thirties",
+        "forties_fifties",
+        "sixty_plus",
+        "age_under_investigation"
+      ],
+      "vaccine_history_status": [
+        "3 doses",
+        "vaccinated 1 or 2 doses",
+        "unvaccinated or vaccination history unknown"
+      ]
+    },
+    "table_totals": {
+      "three_doses": {
+        "positive": 11172,
+        "severe": 10,
+        "death": 13,
+        "known_overlap_severe_and_death": 2
+      },
+      "one_or_two_doses": {
+        "positive": 32315,
+        "severe": 9,
+        "death": 23,
+        "known_overlap_severe_and_death": null
+      },
+      "not_vaccinated_or_unknown": {
+        "positive": 56853,
+        "severe": 18,
+        "death": 57,
+        "known_overlap_severe_and_death": null
+      },
+      "overall": {
+        "positive": 100340,
+        "severe": 37,
+        "death": 93,
+        "unique_severe_or_death_people": "NOT_COMPUTABLE_OVERLAP_UNPUBLISHED_FOR_OTHER_CATEGORIES"
+      }
+    },
+    "numerical_qa": {
+      "all_seven_age_group_positive_subtotals_equal_published": true,
+      "all_three_vaccine_status_group_positive_severe_death_totals_equal_published": true,
+      "rows_with_source_counts": 21,
+      "non_independent_published_total_rows": 3,
+      "rows_in_file": 24,
+      "columns_in_file": 27,
+      "unexpected_missing_count_cells": 0
+    },
+    "dataset": {
+      "path": "data/analysis_ready/H01_OSAKA_VAX_HISTORY_AGE_SEVERE_DEATH_COHORT_202204_CANDIDATE.csv",
+      "blob_sha": "46ad460b6bf212c12bb1391c64e79ee45700bdff",
+      "commit": "d6d5a83723f3619c791a5b302a5ab8bbc7182d63",
+      "readback": "PASS_EXACT"
+    },
+    "existing_variable_master": {
+      "path": "management/ETHICS_REQUIRED_VARIABLE_REGISTER_20261217.csv",
+      "updated_id_rows": [
+        "E00-13",
+        "E00-7",
+        "E00-8"
+      ],
+      "blob_sha": "946995c556865dd377dca525ac23e1bcb4e049cc",
+      "commit": "0a33dff4bd5ec2fb5b275f42fbf91d877cc829be",
+      "readback": "PASS_EXACT",
+      "rows_unchanged": 138
+    },
+    "interpretation_limits": [
+      "Severe and death are different partially overlapping endpoints; 2 three-dose severe/death overlaps explicitly documented; do not sum to unique composite without overlap data for other strata.",
+      "Outcome follow-up only to May 8 after diagnoses as late as Apr 30, causing right censoring, do not interpret observed proportions as final risk.",
+      "Three-category vaccination status self-reported by public health inquiry or HER-SYS; unvaccinated grouped with unknown vaccination history and cannot be clean control.",
+      "Reported positive denominator is detected cases, not vaccinated population; cannot infer vaccine infection prevention or individual causal vaccine efficacy.",
+      "Categories are Osaka-specific and not directly compatible with national MHLW E04 2022-April-18 to 24 history classifications.",
+      "National severe prevalence stock is not Osaka diagnosed-case subsequent severe onset; no forced join.",
+      "PDF parsed text corroboration only; visual screenshot inaccessible, original patient-level data unavailable; source figures provisional."
+    ],
+    "status": "H01_E05_OSAKA_SOURCE_FULL_AGE_STATUS_TABLE_TEXT_EXTRACTED_ARITHMETIC_PASS_IMAGE_UNVERIFIED_HOLD_NOT_AUTHORIZED",
+    "formal_methods": "M01-M09_NOT_EXECUTED",
+    "formal_relationships_changed": 0,
+    "next": "H01-E03/E05: locate a longer-followup cohort or official corrected version, verify source image/definition, and identify region- and age-matched vaccination status / true severe onset / denominator. For E04 use national weekly tables only with version-consistent age/status history. No H08 switch or formal M01–M09 without researcher's permission."
   }
 }
