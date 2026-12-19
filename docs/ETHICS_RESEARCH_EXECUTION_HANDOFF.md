@@ -4191,3 +4191,8 @@ RESEARCH_INDEX、変数正本、既存データディレクトリ14箇所を参�
 ## 第317段階：直接予防行動の既存資料確認
 記録日時JST：2026-12-19T14:24:56.161+09:00
 索引・変数正本REQ-003/004確認。data/analysis_ready/H01_H08_JACSIS_BEHAVIOR_ENDPOINTS_20261218.csv 8行（8622人、2020/2023、外出等4行動）、H08_NORMS_PREVENTIVE_BEHAVIOR_PUBLISHED_20261218.csv 6行（1034人、手洗い係数3行うち1行ラベル矛盾保留）、H08_GOVERNMENT_TRUST_PREVENTIVE_SCORE_PUBLISHED_20261218.csv 3行（25482人、マスク高信頼96.6/低92.6%、社会的距離87.1/81.5%、調整済み割合）を全行確認。異なる標本を結合しない。REQ-003内閣官房 https://www.cas.go.jp/jp/seisaku/ful/bunkakai/corona19.pdf とREQ-004 https://www.jstage.jst.go.jp/article/jph/68/9/68_20-112/_pdf の直接取得は双方アクセス失敗。新規数値追加なし、原典未再照合。次は内閣官房資料の移転先・代替公表表を探索。正式分析・L3変更なし、新規台帳なし。
+
+
+## 第318段階：直接予防行動公表値補完
+記録日時JST：2026-12-19T14:26:58.322+09:00
+索引・引継ぎ確認後、ESRI図表2 https://www.esri.cao.go.jp/jp/esri/content/e_dis383.pdf#page=8 から10行、Shimizu https://pubmed.ncbi.nlm.nih.gov/34894762/ から7行、CDC EID図1 https://wwwnc.cdc.gov/eid/article/29/9/pdfs/22-1754.pdf#page=5 から28行、計45行を取得・保存。抽出テキスト確認、画像未照合。ESRI手洗い・うがい複合、Shimizu自己申告CLIで確定感染ではない。CDC調査波の正確な実施日・標本数未確認。内閣官房旧URL https://www.cas.go.jp/jp/seisaku/ful/bunkakai/corona19.pdf#page=141 の月次マスクグラフ抽出テキスト確認、系列対応不明のため未転記。異なる調査を連結しない。data/analysis_ready/H01_DIRECT_PREVENTIVE_BEHAVIOR_PUBLISHED_20261219.csv commit dff58050b53a555c74cfdacb3fbc4924573f97cf 読み戻し true。正式分析・L3変更なし、新規管理台帳なし。次は内閣官房グラフ画像照合とCDC調査期間確認。
