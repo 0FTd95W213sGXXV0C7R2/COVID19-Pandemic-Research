@@ -3843,3 +3843,8 @@ run 50428479093/job 155595796898 SUCCESS。パネル5922行、固有5922、ADB40
 ## 第270段階：最終未取得週の部分補完
 記録日時（JST）：2026-12-19T11:07:12.055+09:00
 原典 https://www.mhlw.go.jp/content/10900000/001005814.pdf#page=6 から10/3週11県22数値追加。全国760258件、27.4%。commit aa5f0b5abdc97dcc7a15ac9e6cbeaab5d37a00fa、読戻し true。異種和集合5102/5922、残820、全126週に少なくとも1県。全県原典未取得、独立PDF再抽出未実施。全県候補 https://www.mhlw.go.jp/stf/seisakunitsuite/newpage_00035.html のExcel版は比率指標の可能性があり検査件数の収録未確認。分析停止維持。
+
+
+## 第271段階：6指標Excel原本一括検査
+記録日時（JST）：2026-12-19T11:08:36.425+09:00
+厚労省 https://www.mhlw.go.jp/stf/seisakunitsuite/newpage_00035.html の2022年5–10月Excelを列挙、原本・SHA256・全シート全セルをartifactに保存するworkflowを追加。commit b37310373562e7e812b2727598ba540bfa623440。検査件数収録未確認、数値追加なし、5102/5922維持、分析停止維持。
