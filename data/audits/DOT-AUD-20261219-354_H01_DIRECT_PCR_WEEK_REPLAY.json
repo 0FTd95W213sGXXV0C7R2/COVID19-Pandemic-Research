@@ -1,0 +1,81 @@
+{
+  "id": "DOT-AUD-20261219-354",
+  "issue": "DOT-H01-PCR-WEEK-SOURCE-01",
+  "recorded_jst": "2026-12-19T10:03:02.007+09:00",
+  "input_commit": "c712d765c3e96df72cb5da84e081983f5af1270c",
+  "inputs": [
+    {
+      "path": "data/analysis_ready/H01_MHLW_PCR_PREF_WEEK_CANDIDATE_20261219.csv",
+      "sha256": "ce9b3dfd08092acd5033af23152c801b658ddffa0cab5eab7c2049699a329b88"
+    },
+    {
+      "path": "data/analysis_ready/H01_TESTING_SOURCE_SEPARATE_PREF_WEEK_CANDIDATE_20261219.csv",
+      "sha256": "6c8b7233cb3f09894578d1c7ec44434e9a446529509bb4236f00ee998a1c0460"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mhlw.go.jp/content/10906000/000877418.pdf",
+      "sha256": null,
+      "bytes": null,
+      "status": "HTTP_404"
+    },
+    {
+      "url": "https://h-crisis.niph.go.jp/wp-content/uploads/2022/02/000896611.pdf",
+      "sha256": "9654d20beedaa37eea206545c37c1d8cbc58546280553b979c787539d90641af",
+      "bytes": 95062,
+      "status": "DIRECT_PDF"
+    },
+    {
+      "url": "https://h-crisis.niph.go.jp/wp-content/uploads/2022/03/000911500.pdf",
+      "sha256": "efeae0d8083b2d149b379f632aad0a63af1251198a553e219e8c3264496b5979",
+      "bytes": 95062,
+      "status": "DIRECT_PDF"
+    },
+    {
+      "url": "https://h-crisis.niph.go.jp/wp-content/uploads/2022/09/000980965.pdf",
+      "sha256": "5d3bc4d2265fe124d9b27ab4c989d1de153404e9c09beeb7d681b6671569f9ba",
+      "bytes": 34755,
+      "status": "DIRECT_PDF"
+    }
+  ],
+  "coverage": {
+    "N": 188,
+    "k": 188,
+    "rate": 1,
+    "matching": 141,
+    "mismatching": 0,
+    "indeterminate": 47,
+    "unique_cumulative": 141
+  },
+  "details": {
+    "official": {
+      "2022-01-31": {
+        "total": 1073516,
+        "matching": 47,
+        "diff": []
+      },
+      "2022-02-28": {
+        "total": 997494,
+        "matching": 47,
+        "diff": []
+      },
+      "2022-08-15": {
+        "total": 1173741,
+        "matching": 47,
+        "diff": []
+      }
+    },
+    "panel": {
+      "empty": 5734,
+      "populated": 188
+    }
+  },
+  "replay": "data/audits/dot_20261219_354/replay.py",
+  "limits": [
+    "週別PCR実施件数（暫定）は検査人数、検査対象者の陽性率または公表日の日次値とは別。回答締切と観測期間を区分。",
+    "2021-12-27開始週の登録URLはHTTP 404。過去の厚労省掲載索引は2022-01-07版を指すが、一次PDFの47値は今回未再確認。登録値・採否は動かさず、必要時は独立照合済み3週に限定する。",
+    "下流188観測・5734空欄は入力転記の確認であり、判定不能47の原典確認ではない。HOLD・分析許可不変。"
+  ],
+  "next": "同一締切の官公庁アーカイブまたは保存原本が見つかった時点で未照合47を検証。"
+}

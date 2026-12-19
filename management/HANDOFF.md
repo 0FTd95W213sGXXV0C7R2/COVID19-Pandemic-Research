@@ -5268,3 +5268,5 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 2026-12-19T09:01:03.664+09:00（Dot、起点 `0d04e5ac2be4a47c671d63b5ba6d5def928a8531`）：[DOT-AUD-20261219-352](../data/audits/DOT-AUD-20261219-352_H01_ADB_TESTING_EXTENSION_REPLAY.json)。ADB追加候補2,350行を3公式PDFと比較、4,700値全一致（固有1,222県週）。次は永続保存版のSHA・結合確認、または新規週原典の独立QA。採否・分析許可不変。
 
 - 2026-12-19T09:30:26.034+09:00（Dot、起点 `5d5c8f5ea2ba6495c0d971f493dff61c133fae5b`）：[DOT-AUD-20261219-353](../data/audits/DOT-AUD-20261219-353_H01_ADB_BASE_AND_JOIN_REPLAY.json)。ADB既存2,256県週と下流5,922行のADB列一致。次は追加26週の正本保存・結合差分、または新規資料。採否・HOLD・分析許可不変。
+
+- 2026-12-19T10:03:02.007+09:00（Dot、起点 `c712d765c3e96df72cb5da84e081983f5af1270c`）：[DOT-AUD-20261219-354](../data/audits/DOT-AUD-20261219-354_H01_DIRECT_PCR_WEEK_REPLAY.json)。PCR週次141一致、原典404の47件は判定不能。下流転記は全行一致。次は同版原本確認または新規資料。採否・HOLD・分析許可不変。
