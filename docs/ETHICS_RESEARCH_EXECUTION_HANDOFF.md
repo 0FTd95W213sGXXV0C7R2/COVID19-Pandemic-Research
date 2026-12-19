@@ -5261,3 +5261,7 @@ M01–M12。v1.2は履歴保存。H01優先・84関係・分析許可NOT_AUTHORI
 
 ## H01正式分析開始承認
 {"recorded_jst":"2026-12-19T21:42:15.895+09:00","scope":"H01 only","user_approval":"H01の正式分析実行計画を承認します。正式分析方法論v1.3に従って、E01から正式分析を開始してください。","status":"AUTHORIZED","H02":"PAUSED"}
+
+
+## H01 E01 M09 初回推定
+{"recorded_jst":"2026-12-19T21:42:44.672+09:00","source":"data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv","blob":"4f34a76126d33fa64cb9dce28f7b64b469dde5b1","method":"M09 two-way FE, region clustered CR1, t46 critical 2.012896","n":5773,"regions":47,"weeks":123,"excluded":55,"terms":["emergency full week","priority full week","prior week cases per100k"],"beta":[1.9484492613875326,0.7262027940063298,0.0008679669620325796],"se":[0.16136463801942558,0.075047871618281,0.0002741145762035713],"ci":[[1.6236390269767829,2.2732594957982823],[0.5751392334173785,0.8772663545952811],[0.0003162028280507158,0.0014197310960144434]],"t":[12.074821877349436,9.676527506336813,3.166438553008519],"withinR2":0.18537472761850726,"limitations":"residential mobility proxy; prior cases may reflect earlier policy; no causal identification; source HOLD flags and sensitivity pending; BH pending; no final promotion"}
