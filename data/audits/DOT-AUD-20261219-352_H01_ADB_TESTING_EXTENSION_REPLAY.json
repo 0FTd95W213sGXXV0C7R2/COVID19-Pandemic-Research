@@ -1,0 +1,75 @@
+{
+  "id": "DOT-AUD-20261219-352",
+  "recorded_jst": "2026-12-19T09:01:03.664+09:00",
+  "input_commit": "0d04e5ac2be4a47c671d63b5ba6d5def928a8531",
+  "input": {
+    "name": "adb_extension.csv",
+    "bytes": 104970,
+    "sha256": "4b3503afbc7277451f1050595954b016414a464e7862deb6e9383787d07913eb",
+    "repository_persistence": "この監査は受領版の独立照合。研究正本へのCSV永続保存・結合は別工程。"
+  },
+  "sources": [
+    {
+      "url": "https://www.mhlw.go.jp/content/10900000/000892283.pdf#page=47",
+      "page": 47,
+      "bytes": 26317177,
+      "sha256": "36ece4bbdc008c5006acd72d914da78e9a3bb0994e35a3bb591e042f35c11b4c",
+      "meeting": 70,
+      "meeting_date": "2022-02-02"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/10900000/000928851.pdf#page=50",
+      "page": 50,
+      "bytes": 14701672,
+      "sha256": "1250a37c4923415bc2545181c63d31df1fe0c0b9d57b485872d80378a47551bd",
+      "meeting": 80,
+      "meeting_date": "2022-04-13"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/10900000/000940726.pdf#page=48",
+      "page": 48,
+      "bytes": 15071282,
+      "sha256": "481809a27e31a711338111a4b8f4403b0cdd45b17ec650ff7eed916dbba1f58e",
+      "meeting": 84,
+      "meeting_date": "2022-05-19"
+    }
+  ],
+  "coverage": {
+    "N": 2350,
+    "k": 2350,
+    "rate": 1,
+    "matching": 2350,
+    "mismatching": 0,
+    "indeterminate": 0,
+    "unique_cumulative": 1222,
+    "scope": "原典別県週2350行・件数と公表比率4700値。再掲載1128行を累積には加算しない。"
+  },
+  "details": {
+    "keys": 2350,
+    "source_rows": 2350,
+    "file_rows": 2350,
+    "source_only": 0,
+    "file_only": 0,
+    "diff": [],
+    "diff_count": 0,
+    "unique": 1222,
+    "dup_conflict": 0,
+    "national_checks": 50,
+    "national_diffs": [],
+    "max_ratio": 41.3,
+    "zero_display": 124,
+    "weeks": 26,
+    "range": [
+      "2021-06-21",
+      "2021-12-13"
+    ]
+  },
+  "method": "原典3本を厚労省から直接取得。PDF表の開始日・終了日、都道府県名（固定JISコード対応）、検査件数・公表比率を復元し、原典ID×週開始×県キーで全数比較。全国50欄は県件数和の補助確認。",
+  "replay": "data/audits/dot_20261219_352/replay.py",
+  "limits": [
+    "週ラベルは2021-06-21～2021-12-13の月曜日（最終週は12月19日終了）。会合日は2022年で観測年とは別。",
+    "検査実施件数は検査人数ではない。公表比率は陽性者数／検査件数であり、検査した個人の陽性率ではない。0.0%の表示を陽性者0人と断定しない。",
+    "別定義の累積差分・PCR人数と混合しない。政策効果分析、HOLD・採否・分析許可の変更なし。"
+  ],
+  "next": "研究側の永続保存後、同一SHAと追加範囲の結合を確認。新規期間候補は定義・原典座標の独立QAを優先。"
+}

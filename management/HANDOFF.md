@@ -5264,3 +5264,5 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 2026-12-19T08:01:02.564+09:00（Dot、起点 `ec8562ad81efb0250a5184d38983fda6590379b0`）：[DOT-AUD-20261219-350](../data/audits/DOT-AUD-20261219-350_H04_TDB_RESTAURANT_BANKRUPTCY.json)。TDB月次120/120一致、固有117、暦年と年度・欠損とゼロを区分。次回は第230段階の保存済みVRS県別原本・集約の独立検証。採否・HOLD・分析許可不変。
 
 - 2026-12-19T08:32:22.801+09:00（Dot、起点 `7098d1896a730d8ebe957be8dcc0c17e6a8c5dec`）：[DOT-AUD-20261219-351](../data/audits/DOT-AUD-20261219-351_H01_VRS_PREFECTURE_REPLAY.json)。厚労省VRS原本のバイト一致、県日496,928行と週次・県週回次の派生値一致。次回はADB追加26週の原典照合または新規入力。採否・HOLD・分析許可不変。
+
+- 2026-12-19T09:01:03.664+09:00（Dot、起点 `0d04e5ac2be4a47c671d63b5ba6d5def928a8531`）：[DOT-AUD-20261219-352](../data/audits/DOT-AUD-20261219-352_H01_ADB_TESTING_EXTENSION_REPLAY.json)。ADB追加候補2,350行を3公式PDFと比較、4,700値全一致（固有1,222県週）。次は永続保存版のSHA・結合確認、または新規週原典の独立QA。採否・分析許可不変。
