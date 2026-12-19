@@ -1,0 +1,79 @@
+{
+  "id": "DOT-AUD-20261219-353",
+  "recorded_jst": "2026-12-19T09:30:26.034+09:00",
+  "input_commit": "5d5c8f5ea2ba6495c0d971f493dff61c133fae5b",
+  "inputs": [
+    {
+      "path": "data/analysis_ready/H01_ADB_TESTING_PREF_WEEK_CANDIDATE_20261219.csv",
+      "sha256": "5ad2ea10500da7399eb5982234017f78b92a89c5ea7e80a76e670c604d0791f9"
+    },
+    {
+      "path": "data/analysis_ready/H01_TESTING_SOURCE_SEPARATE_PREF_WEEK_CANDIDATE_20261219.csv",
+      "sha256": "6c8b7233cb3f09894578d1c7ec44434e9a446529509bb4236f00ee998a1c0460"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mhlw.go.jp/content/10900000/000803139.pdf#page=32",
+      "page": 32,
+      "bytes": 19441048,
+      "sha256": "4bb465a19fcd336e701f6a437701a7f1fd79c3c3be1e53dcbe7cc5064b1d37c9"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/10900000/000928851.pdf#page=49",
+      "page": 49,
+      "bytes": 14701672,
+      "sha256": "1250a37c4923415bc2545181c63d31df1fe0c0b9d57b485872d80378a47551bd"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/10900000/000945975.pdf#page=44",
+      "page": 44,
+      "bytes": 14873227,
+      "sha256": "48f1ce919de722e59533f76be3abd4b0bc48a606732a1942de75210f41e25d4d"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/10900000/000970018.pdf#page=47",
+      "page": 47,
+      "bytes": 5284827,
+      "sha256": "a55f501cbeb5196a9f2755dc45a96b1c4496ac1c3f1a3c85006a27323784d68f"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/10900000/000983440.pdf#page=50",
+      "page": 50,
+      "bytes": 5485265,
+      "sha256": "4817b9ef39d53719316defad5fa9480ec123207c1881c319e73f7bd67b7e8641"
+    }
+  ],
+  "coverage": {
+    "N": 2256,
+    "k": 2256,
+    "rate": 1,
+    "matching": 2256,
+    "mismatching": 0,
+    "indeterminate": 0,
+    "unique_cumulative": 3478,
+    "scope": "2020-03-30～2021-06-14の県週。件数・公表比率4512値。前回DOT352の追加26週とは重複しない。"
+  },
+  "details": {
+    "unique": 2256,
+    "examples": [],
+    "diff": 0,
+    "national": 87,
+    "source_rows": 4089,
+    "panel": 5922,
+    "present": 1974,
+    "join_diff": 0,
+    "join_examples": [],
+    "range": [
+      "2020-03-30",
+      "2021-06-14"
+    ]
+  },
+  "replay": "data/audits/dot_20261219_353/replay.py",
+  "limits": [
+    "全国検査件数と47県合計は87/87資料週一致。全国公表比率は合算しない。別版で同じ期間の掲載は座標を重複計上しない。",
+    "結合5922行中1974行がADB観測、3948行のADB3欄は当該固定版で空欄。異なる定義の列は代替しない。公表比率は検査者単位の陽性率ではない。",
+    "資料原本の直接取得SHAを記録。恒久的原本格納・正式採否・HOLD・分析許可は変更しない。"
+  ],
+  "next": "追加26週の正本への保存・下流結合が確認できたら、既監査の同一座標を原典再取得せず差分照合。新規原典があれば別途。"
+}
