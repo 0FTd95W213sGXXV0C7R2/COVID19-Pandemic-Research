@@ -1,0 +1,74 @@
+{
+  "id": "DOT-AUD-20261219-356",
+  "recorded_jst": "2026-12-19T11:01:13.849+09:00",
+  "input_commit": "33274bdb017b875dfe817c5fb5608f9759ad439a",
+  "inputs": [
+    {
+      "path": "data/analysis_ready/H01_ADB_TESTING_PREF_WEEK_CANDIDATE_20261219.csv",
+      "sha256": "b87e03b6f1d1ffada19de2232dfda5bc9d857c2e4967f616b7b4a3217497dbba"
+    },
+    {
+      "path": "data/analysis_ready/H01_TESTING_SOURCE_SEPARATE_PREF_WEEK_CANDIDATE_20261219.csv",
+      "sha256": "80e690001beeabbbee7ed7b4e9b6bb892a56f4e9bd9e5ddcf2ca276a459c94f9"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mhlw.go.jp/content/10900000/000937640.pdf#page=54",
+      "page": 54,
+      "bytes": 14987886,
+      "sha256": "fbb03f08fb20cf599796397781b3f1822c0d31662ac5cefde077049181cdd2ed"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/10900000/000964383.pdf#page=52",
+      "page": 52,
+      "bytes": 9396788,
+      "sha256": "0966c1f96e31a1176e6f8b09323f0b5f0d2d7231deb0d841ea639da02a032956"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/10900000/000977535.pdf#page=53",
+      "page": 53,
+      "bytes": 5388949,
+      "sha256": "fce371415733e8cfc1fbe17dc8b6c8a91b1564fa4cda8978ca55837ac94164b6"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/10900000/000992296.pdf#page=6",
+      "page": 6,
+      "bytes": 2350931,
+      "sha256": "a1ffb06e28a08d490c2868dcb27c146aff0e98b2c992adc9abddffb5f2a86113"
+    }
+  ],
+  "coverage": {
+    "N": 926,
+    "k": 926,
+    "rate": 1,
+    "matching": 926,
+    "mismatching": 0,
+    "indeterminate": 0,
+    "unique_cumulative": 4404,
+    "scope": "2021-12-20～2022-04-25の893県週（2列）と2022-08-22/29・09-05の選定11県33県週（別2列）。以前監査した固有3478県週の再照合は省略。"
+  },
+  "details": {
+    "official_unique": 893,
+    "matched_saved": 893,
+    "source_errors": [],
+    "nerrors": 0,
+    "official_conflicts": 0,
+    "national": 50,
+    "panel": 5922,
+    "pop": 4089,
+    "pbad": 0,
+    "pbad_examples": [],
+    "selected": 33,
+    "selected_diff": [],
+    "selected_over100": 4,
+    "pcr_reprint_matching": 47
+  },
+  "replay": "data/audits/dot_20261219_356/replay.py",
+  "limits": [
+    "2022-09公表資料p6は3/21以降の抗原検査（検体採取）人数追加を明記。系列・公表版の適用範囲を混同しない。退院検査等を含む件数、発表日ベース陽性者数との公表比で、100%超は原値のまま。選定11県は全国推計には用いない。",
+    "2021-12-27週の旧PCR表は404継続。ADBの後日公表表とは47/47件数一致（合計195,293）したが、元PCR表の回答締切と配信版の同一性は未確認。",
+    "結合版5,922行のADB本系列・選定県系列を別々に確認。正式採否・HOLD・分析許可は変更なし。"
+  ],
+  "next": "未補完1001県週に新規の原典が得られた時に対象範囲を確認。または元PCR表の同一締切を特定。"
+}
