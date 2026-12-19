@@ -1,0 +1,54 @@
+{
+  "id": "DOT-AUD-20261219-380",
+  "recorded_jst": "2026-12-19T23:01:39.174+09:00",
+  "examined_head": "8f32cf2488d53cc39ceb8518b473bbeae3984ba6",
+  "source": {
+    "landing": "https://www.google.com/covid19/mobility/",
+    "documentation": "https://www.google.com/covid19/mobility/data_documentation.html",
+    "zip": "https://www.gstatic.com/covid19/mobility/Region_Mobility_Report_CSVs.zip",
+    "http": 200,
+    "bytes": 98167694
+  },
+  "coverage": {
+    "N": 45778,
+    "k": 45778,
+    "rate": 1,
+    "matched": 45778,
+    "mismatch": 0,
+    "indeterminate": 0,
+    "cumulative": 45778
+  },
+  "mirrors": [
+    "data/analysis_ready/SUP_P02_GOOGLE_MOBILITY_JP_2020.csv",
+    "data/analysis_ready/SUP_P02_GOOGLE_MOBILITY_JP_2021.csv",
+    "data/analysis_ready/SUP_P02_GOOGLE_MOBILITY_JP_2022.csv"
+  ],
+  "panel": {
+    "n": 5828,
+    "max": 0,
+    "unique": 5828,
+    "p": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv"
+  },
+  "exact_result": {
+    "official": 45778,
+    "mirror": 45778,
+    "missing": 0,
+    "differing": 0,
+    "first_differences": [],
+    "extra": 0,
+    "scope_rows": 40796,
+    "scope_differences": 0,
+    "scope_extra": 0,
+    "official_csv_sha256": {
+      "2020_JP_Region_Mobility_Report.csv": "84249d91242ae7f4502656c8070e829aad42f105231475575b99fcdd3864545f",
+      "2021_JP_Region_Mobility_Report.csv": "2099047d9161d0140cc4df703d6d9ae917fd10fe15679bbc42d4c81ae6826be1",
+      "2022_JP_Region_Mobility_Report.csv": "76cb7173929976289f76bdbebfb551e9bbb2bc22254c809ffcdf62dfc85eda28"
+    },
+    "official_zip_sha256": "303a1d7ba631c1e66b5c0ff7e1f7b29a121c717d7e040b0e39664f5de2059447"
+  },
+  "definition": "同じ地域・曜日の2020年1月3日～2月6日の基準に対する住宅滞在時間の変化率。週平均は日次変化率の単純平均であり、滞在者の比率・外出回数・感染予防行動の実測ではない。",
+  "note": "Google公式配布の地域別ZIPを直接GETし、日本2020–22各CSVの都道府県・日・住宅滞在の値を保存系列と全数照合。45,778/45,778一致、欠落・重複・余剰・値差なし。E01対象の40,796日県値は全件一致、7日平均5,828県週も全件一致。原典の入手・住宅滞在列の値同一性は確認済み。変換済CSVと公式CSVのファイル全体バイト同一性や他5系列の一致は主張しない。住宅滞在は実際のマスク・手洗いではなく、因果判断・正式採用・HOLDは変更しない。",
+  "replay": "data/audits/dot_20261219_380/replay.py",
+  "replay_inputs": "Unpack the 3 *_JP_Region_Mobility_Report.csv from official.zip in the working directory; copy the three pinned mirror CSVs there; execute Python 3. The weekly check used all seven exact Monday-through-Sunday values per prefecture and abs tolerance 1e-8.",
+  "next": "研究側で原典来歴を読み戻し、政策指定外の0の意味・比較設計と切り分けて確認。原典照合を因果推論の合格と扱わない。"
+}
