@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-20T01:31:33.511+09:00",
+  "recorded_jst": "2026-12-20T01:42:48.506+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -17987,5 +17987,138 @@
     "no_new_inference_executed": true,
     "notion_update": "PENDING",
     "existing_audit_replay": "NOT_DUPLICATED"
+  },
+  "h01_e01_boundary_and_reporting_epoch_sensitivity_20261220": {
+    "recorded_jst": "2026-12-20T01:42:48.506+09:00",
+    "edge": "H01-E01",
+    "purpose": "Independent JS finite-sample-corrected CR1 prefecture-cluster fixed effect sensitivity (boundary lower/upper and 2021 Sep13 reporting transition), separately appended independently reproducible Python self-check to existing script",
+    "input": {
+      "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv",
+      "blob": "4f34a76126d33fa64cb9dce28f7b64b469dde5b1",
+      "rows": 5828
+    },
+    "reproduction": {
+      "path": "scripts/reproduce_h01_e01.py",
+      "blob": "ed107e7824484b02c2d9876e916baa9a60b3f997",
+      "commit": "aedc66ba24601cd0699edce9e42ee142694f663a",
+      "ci_workflow": ".github/workflows/h01-e01-reproduction.yml",
+      "trigger": "push",
+      "ci_run_id": 50512578274,
+      "ci_status_at_record": "IN_PROGRESS",
+      "independent_js_math": "Within-transformation by prefecture and Monday–Sunday week to convergence; OLS for emergency exposure days /7, priority days /7, prior one-week positive reports per 100k; CR1 covariance with G/(G−1)*(N−1)/(N−K), K=3+G+W−1; no numerical p-value invented."
+    },
+    "main": [
+      {
+        "design": "strict_exclude_ambiguous",
+        "n": 5773,
+        "weeks": 123,
+        "regions": 47,
+        "beta": [
+          1.9484492613875233,
+          0.7262027940063329,
+          0.0008679669620325796
+        ],
+        "se": [
+          0.16136463801942658,
+          0.07504787161828111,
+          0.0002741145762035724
+        ]
+      },
+      {
+        "design": "2020_boundary_lower_all",
+        "n": 5781,
+        "weeks": 123,
+        "regions": 47,
+        "beta": [
+          1.9349722249339734,
+          0.7156730315276105,
+          0.0008562826338432798
+        ],
+        "se": [
+          0.15653280449680118,
+          0.07375014677885464,
+          0.0002783397403991277
+        ]
+      },
+      {
+        "design": "2020_boundary_upper_all",
+        "n": 5781,
+        "weeks": 123,
+        "regions": 47,
+        "beta": [
+          1.9517166839552442,
+          0.7199838513526616,
+          0.0008570187385185122
+        ],
+        "se": [
+          0.15852212801789578,
+          0.07419007259811272,
+          0.0002776631347637445
+        ]
+      }
+    ],
+    "strata": [
+      {
+        "label": "before_regime_change",
+        "start": "2020-05-11",
+        "through": "2021-09-06",
+        "n": 3235,
+        "weeks": 69,
+        "regions": 47,
+        "beta": [
+          1.4011000475430802,
+          0.6829467264598014,
+          0.0058440639358481854
+        ],
+        "se": [
+          0.1819323687074144,
+          0.11139822788073012,
+          0.0024498000895603576
+        ]
+      },
+      {
+        "label": "after_regime_change",
+        "start": "2021-09-20",
+        "through": "2022-09-19",
+        "n": 2491,
+        "weeks": 53,
+        "regions": 47,
+        "beta": [
+          2.0740923900818067,
+          0.43771706528901955,
+          0.0012930015584415068
+        ],
+        "se": [
+          0.167974099021246,
+          0.13676211646609052,
+          0.00016846772861433718
+        ]
+      }
+    ],
+    "cutoff_exclusion": {
+      "excluded_week_start": "2021-09-13",
+      "rows": 47,
+      "reason": "Prior-week case covariate spans source transition, so isolate before and after reporting regimes; not a causal model of the regime change."
+    },
+    "baseline_crosscheck": "All 3 strict, lower, and upper coefficients and SE agree with existing fixed target coefficients within floating-point precision; post/pre results are new independent stratified computations",
+    "findings": [
+      "2020 boundary ambiguity has small effect on main estimates and does not reverse signs.",
+      "Pre/post estimates show material sensitivity of effect sizes to time stratification; cannot ascribe differences to reporting change alone (variant, policies, vaccines, season, epidemic trends change concurrently).",
+      "All policy outcome coefficients remain positive for estimated strata, not causal."
+    ],
+    "formal_adoption": false,
+    "method_for_publication": "M09 adjusted ECOLOGICAL association candidate only, no direct preventive behavior or causal effects",
+    "quality_flags": {
+      "status": "HOLD",
+      "original_P01_countrywide_negative_2020_2022": "PENDING",
+      "source_binaries_and_rights": "PENDING",
+      "definition_and_reporting_regime": "REPORT_SEPARATELY",
+      "Notion_JST_sync": "PENDING"
+    },
+    "other_edges": {
+      "E02": "PAUSED",
+      "H02": "PAUSED"
+    },
+    "next": "Use already verified nationwide government summary to verify 2020/2022 absent-designation intervals and distinguish proxy behavior vs direct YouGov; do not repeat E01 numeric QA or refit invalid method."
   }
 }
