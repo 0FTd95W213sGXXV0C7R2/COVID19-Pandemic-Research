@@ -3750,5 +3750,55 @@
     "formal_edge_e03": "L3_CANDIDATE_NOT_FORMALLY_READY",
     "formal_methods": "NOT_AUTHORIZED",
     "next": "Obtain independent original 3-prefecture aggregate or publisher correction if accessible; retain printed and inferred counts separate. Do not block H01 E04 (vaccination->infection) and E05 (vaccination->severe): inspect existing VRS, definition-consistent population denominator, cases and severe incident availability for temporal and age comparability; no M01-M09."
+  },
+  "stage346_h01_e04_vrs_case_reporting_lag_qa": {
+    "stage": 346,
+    "recorded_jst": "2026-12-19T19:40:29+09:00",
+    "scope": "H01-E04 vaccine administered doses->subsequent reported cases exact-date lag candidate QA; descriptive structural joining only; NO M01-M09",
+    "base_data_path": "data/analysis_ready/H01_VRS_AGE_EPI_POLICY_DAILY_STRUCTURAL_JOIN_20261217.csv",
+    "base_data_previous_sha": "5ab6378e856e605ecac690888980edfc3716c054",
+    "base_data_new_sha": "7046edc7fede9a0e0ccead8d47ff44a01ec97b74",
+    "commit": "d93b6b0c9a5cd29fee08b30f3e59335f8fed4d39",
+    "readback": "PASS_EXACT",
+    "observations": 629,
+    "columns_before": 83,
+    "columns_after": 97,
+    "policy_epi_vrs_numeric_days": 629,
+    "epoch_pre_case_reporting_change_exposure_days": 532,
+    "transition_days": 3,
+    "post_days": 94,
+    "lag_days": [
+      7,
+      14,
+      21,
+      28
+    ],
+    "lag_all_epoch_any_pairs": {
+      "7": 622,
+      "14": 615,
+      "21": 608,
+      "28": 601
+    },
+    "lag_both_exposure_and_case_dates_strict_pre_20220926": {
+      "7": 525,
+      "14": 518,
+      "21": 511,
+      "28": 504
+    },
+    "lag_date_scope": "2021-04-12 through 2022-09-25; no cross-reporting-change pair promoted",
+    "source_vrs": "https://www.mhlw.go.jp/content/001244169.zip",
+    "source_vrs_reference": "https://www.mhlw.go.jp/content/001243481.csv",
+    "limits": [
+      "VRS records DAILY vaccine doses administered by dose number, not daily change in immune vaccinated population or per-capita vaccination coverage",
+      "one source wave from 2024 snapshot and another from detailed 2024 ZIP; cannot directly sum or mix",
+      "age-detail buckets <=64,>=65,unknown have no matched-age daily positive cases or definition-aligned denominators (0/629 days)",
+      "national daily single-country time series, unadjusted confounding by prior infection, changing variants, population susceptibility, other policies and testing",
+      "case source and policy definition flagged UNVERIFIED; vaccine status cannot be matched to individually confirmed cases",
+      "2022-09-26 official COVID case reporting change and transition excluded from strict lag candidates",
+      "observational count lag alone cannot identify vaccine efficacy or causal protection"
+    ],
+    "status": "L3_CANDIDATE_NOT_FORMALLY_READY_HOLD_NOT_AUTHORIZED",
+    "formal_methods": "NOT_AUTHORIZED",
+    "next": "Continue H01-E05 vaccination->severe measurement readiness with stock vs incident distinction and lag consistency, then E06-E08; do not formal-analysis or infer causal effects."
   }
 }
