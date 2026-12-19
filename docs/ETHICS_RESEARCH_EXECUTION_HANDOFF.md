@@ -1,6 +1,6 @@
 # 研究実行計画・引継ぎ
 
-更新日時 JST：2026-12-19T19:22:57.631+09:00
+更新日時 JST：2026-12-19T19:27:52.623+09:00
 
 ## 目的・優先順位
 日本のCOVID-19対応の有効性と悪影響の5W1Hを実証的に検討し、倫理的課題と将来の政策改善につなげる。最上位計画を変更しない。Type Iは有効性、Type IIは悪影響・実態。結果を先取りしない。H01感染抑制、H02医療提供、H03健康、H04経済、H05雇用家計、H06支援、H07教育、H08社会構造、H09人権医療倫理、H10格差・代替（横断評価）。3変数以上も最終倫理アウトカムを明示する。
@@ -4674,4 +4674,66 @@ Nakamuraら（2025） PLOS Global Public Health https://journals.plos.org/global
     "qweek denotes survey wave and may span multiple calendar weeks",
     "no formal analysis or prefecture-week join permitted"
   ]
+}
+
+## 第341段階：YouGov実回答日×全国人流・政策・疫学の構造結合
+{
+  "stage": 341,
+  "recorded_jst": "2026-12-19T19:27:52.623+09:00",
+  "objective": "H01 E01/E02 YouGov 49 survey waves national observed response dates aligned to official-sourced Google mobility and existing national daily policy/epidemiology candidates; linkage QA only",
+  "survey_source": "https://github.com/YouGov-Data/covid-19-tracker/blob/master/data/japan.zip",
+  "survey_original_blob": "fe49ae48a058b901ec41a12058a9c0aa7fe345dd",
+  "survey_aggregate_path": "data/analysis_ready/H01_YOUGOV_JAPAN_REGION_WAVE_WEIGHTED_CANDIDATE_20261219.csv",
+  "survey_aggregate_blob": "e454a4325bac3156c7f5b17cd006e7e5278e094c",
+  "google_source_paths": [
+    "data/analysis_ready/SUP_P02_GOOGLE_MOBILITY_JP_2020.csv",
+    "data/analysis_ready/SUP_P02_GOOGLE_MOBILITY_JP_2021.csv",
+    "data/analysis_ready/SUP_P02_GOOGLE_MOBILITY_JP_2022.csv"
+  ],
+  "google_source_blobs": [
+    "41b359e828d938e16838ee35b7d39ad84465d384",
+    "8c846565bb5f348445a882a5f910a97dd8edbcfc",
+    "7c2dc90057bc462e98efe68f873af822784d6dc1"
+  ],
+  "policy_epi_source_path": "data/analysis_ready/H01_GOOGLE_MOBILITY_POLICY_EPI_NATIONAL_DAY_CANDIDATE_20261218.csv",
+  "policy_epi_source_blob": "9063ad635a7aefa6fc4a34ec1b5e3a5d3f381a59",
+  "output_path": "data/analysis_ready/H01_YOUGOV_WAVE_NATIONAL_MOBILITY_EPI_CANDIDATE_20261219.csv",
+  "output_blob": "96134f5fc750e51cd2e5d3a86dcb568dc58c0a94",
+  "output_final_commit": "3a97106700eb2ade82e7f1aac7f3a590ef8dbc1d",
+  "readback": "PASS_EXACT",
+  "respondents": 25997,
+  "waves": 49,
+  "period": [
+    "2020-04-02",
+    "2022-03-23"
+  ],
+  "wave_region": "Japan national only; 8 survey regions remain unjoined",
+  "measurement_indicators": 12,
+  "output_rows": 588,
+  "output_columns": 58,
+  "respondent_observed_days_wave_summed": 232,
+  "waves_with_internal_nonresponse_calendar_days": 25,
+  "full_google_mobility_waves": 49,
+  "full_policy_epi_waves": 47,
+  "full_case_reporting_waves": 47,
+  "policy_epi_no_coverage_waves": [
+    1,
+    2
+  ],
+  "wave49_handwash_valid_n": 0,
+  "wave49_handwash_missing_n": 502,
+  "national_survey_behavior_rows_with_policy_epi_and_valid_n_min30": 563,
+  "method": "Date from YouGov endtime as DD/MM/YYYY; for each wave calculate actual days with responses; for each observed response day sum respondent survey weights; match daily Google mobility and daily policy/positive cases by exact date; compute daily external series means weighted by those day-level survey weights. Preserve independent prior inclusive-window metrics for QA; no interpolation.",
+  "disambiguation": "qweek is survey-wave identifier, not Monday-Sunday ISO calendar week; no respondent observation on gaps. Policy/epi available from 2020-05-10 onward. Earlier 2 waves have mobility only; handwash not asked/valid in wave49.",
+  "limitations": [
+    "Direct behavior is respondent self-report and national, not prefecture-week direct observation",
+    "Google mobility variables are relative-to-baseline percentage changes, not measured outings",
+    "Existing national policy/epi source quality HOLD_MIRROR_UNVERIFIED and formal analysis remains NOT_AUTHORIZED",
+    "National cases/day matched contemporaneously only: cannot imply temporal precedence or causal effect",
+    "Daily source matching uses raw survey recorded response dates; time zone not converted; dates are not policy effective dates",
+    "8 region survey categories are not yet proven equivalent to source prefecture grouping; do not map them without definition",
+    "Survey weights used for within-wave estimates and date-weighted external means; no weighting can resolve selection or design bias",
+    "Wave 49 handwashing all 502 response blanks; do not interpolate"
+  ],
+  "next": "H01 E01/E02: verify national wave weights and source quality, assess time-lag candidate using actual observed survey dates only, check existing official 8-region definition before any geography join. Then proceed H01 E03 infection to severe stock vs incidence. No formal M01–M09 without explicit authorization."
 }
