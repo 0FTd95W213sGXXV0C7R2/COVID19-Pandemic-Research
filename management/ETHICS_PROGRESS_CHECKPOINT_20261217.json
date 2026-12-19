@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-20T01:26:47.254+09:00",
+  "recorded_jst": "2026-12-20T01:31:33.511+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -17828,5 +17828,164 @@
     "efficiency_rule": "Stop duplicating policy 2021 and E01 source audits; reconcile all 8 H01 edges at once, measure independent units and directness before method choice, no invalid methods in paper and no duplicate ledgers",
     "notion_progress_sync": "PENDING",
     "handoff": "docs/ETHICS_RESEARCH_EXECUTION_HANDOFF.md"
+  },
+  "h01_e01_formal_adoption_decision_reconciled_20261220": {
+    "recorded_jst": "2026-12-20T01:31:33.511+09:00",
+    "edge": "H01-E01",
+    "decision": "HOLD_FOR_FORMAL_ADOPTION__NUMERIC_ANALYSIS_CLOSED",
+    "analysis_permission": "AUTHORIZED_H01_ONLY",
+    "quantitative_analysis_finished": true,
+    "formal_adoption": false,
+    "proceed_to_E02": "PAUSED_PENDING_E01_DISPOSITION",
+    "H02": "PAUSED",
+    "fixed_outdated_claims": [
+      "Previous h01_e01_final_disposition.source_audit.external incorrectly still claimed Google official distribution unverified. DOT-AUD-20261219-380 has independently compared official ZIP residence values 45778/45778, including all 40796 E01 day-prefecture values, and all 5828 E01 weekly values. Do not repeat old provenance HOLD as unverified after Dec19 23:01 JST.",
+      "E01 policy region 2021 mixed-designation 1739 prefecture-weeks was independently reconciled against official government aggregated chronology in h01_e01_2021_all_mixed_policy_official_bulk_replay_20261220, including 1198 absence candidates with government roster corroboration; do not relitigate the 2021 matching counts."
+    ],
+    "original_source_evidence": [
+      {
+        "artifact": "data/audits/DOT-AUD-20261219-380_H01_GOOGLE_OFFICIAL_RESIDENTIAL.json",
+        "official_entries": 45778,
+        "matched": 45778,
+        "panel_days": 40796,
+        "panel_weeks": 5828,
+        "discrepancies": 0,
+        "source_class": "OFFICIAL_CSV_VALUE_MATCH_COMPLETE",
+        "limit": "Google residential change relative to Jan-Feb 2020 same weekday, not direct preventive behavior or other Google mobility columns."
+      },
+      {
+        "artifact": "data/audits/DOT-AUD-20261220-383_H01_E01_POLICY_V7_REPLAY.json",
+        "panel_rows": 5828,
+        "exposure_cell_matches": 23312,
+        "limit": "Same V7 as panel derivation; verifies transfer not independent zero proof."
+      },
+      {
+        "artifact": "h01_e01_2021_all_mixed_policy_official_bulk_replay_20261220",
+        "region_weeks": 1739,
+        "matched": 1739,
+        "zero_region_weeks": 1198,
+        "limit": "Independent Cabinet Office policy graphic + government source correction; does not cover every 2020/2022 full-period official notice."
+      },
+      {
+        "artifact": "data/audits/DOT-AUD-20261220-384_H01_E01_POSITIVE_RATE_PROVENANCE.json",
+        "numeric_checks": 23077,
+        "structural_blanks": 235,
+        "discrepancies": 0,
+        "limit": "Verified reported positives are not onset cases; 2021-09-13 source dating transition and possible revisions still matter."
+      },
+      {
+        "artifact": "data/audits/DOT-AUD-20261219-378_H01_E01_REPRODUCIBILITY.json",
+        "coefficients_replayed": 6
+      },
+      {
+        "artifact": "data/audits/DOT-AUD-20261219-379_H01_E01_LAG_REGRESSION_REPLAY.json",
+        "coefficients_replayed": 16
+      },
+      {
+        "artifact": "data/audits/DOT-AUD-20261219-381_H01_E01_WEIGHTED_DID_REPLAY.json",
+        "reproduction": "CI success and 31/31 leave-one-group-out within tolerance; descriptive DID causal design still unsuitable"
+      }
+    ],
+    "panel": {
+      "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv",
+      "blob": "4f34a76126d33fa64cb9dce28f7b64b469dde5b1",
+      "prefecture_weeks": 5828,
+      "regions": 47,
+      "policy_zero_rows": 4948,
+      "policy_anypositive_rows": 880,
+      "release_boundary_disagreement_2020_rows": 47,
+      "stable_lower_upper_rows": 5781,
+      "analysis_permission_cells": "NOT_AUTHORIZED in all 5828 rows (unchanged)",
+      "model_used_rows": 5773,
+      "model_excluded_rows": 55,
+      "reporting_epoch_label": "pre_20220926 does NOT prove homogeneous data generation; 2021-09-13 change noted"
+    },
+    "estimates": {
+      "M09": {
+        "n": 5773,
+        "df": 46,
+        "regional_clusters": 47,
+        "emergency": {
+          "beta": 1.9484492613875326,
+          "se": 0.16136463801942558,
+          "ci95": [
+            1.6236390269767829,
+            2.2732594957982823
+          ],
+          "p": 7.290851732356286e-16
+        },
+        "priority": {
+          "beta": 0.7262027940063298,
+          "se": 0.075047871618281,
+          "ci95": [
+            0.5751392334173785,
+            0.8772663545952811
+          ],
+          "p": 1.1460033078630533e-12
+        }
+      },
+      "interpretation": "Conditional region-week adjusted association between national government designation and Google changes in residential stay length, not protective behavior execution, individual compliance or policy causal effect."
+    },
+    "methods_for_paper": {
+      "suitable_candidate": [
+        "M01 descriptive",
+        "M03/M04 exploratory association with dependence caveats",
+        "M05 pre-specified lag descriptive",
+        "M06 conditional partial correlation",
+        "M07 adjusted association",
+        "M09 prefecture and week FE adjusted association with prefecture cluster SE"
+      ],
+      "not_in_paper_due_ineligibility": [
+        "M02 no comparable 2017-2019 baseline",
+        "M08 no demonstrated parallel trends and repeated treatment controls; descriptive event contrast NOT causal DID",
+        "M10 no isolated intervention/time-trend identification",
+        "M11 no qualified balance and joint support",
+        "M12 no validated untreated donor and prefit/placebo"
+      ],
+      "M09_note": "Clustered region errors do not automatically control shared national time shocks or arbitrary spatiotemporal dependence; no causal identification inferred."
+    },
+    "remaining_decision_critical_gates": [
+      {
+        "code": "MEASUREMENT_CONSTRUCT",
+        "type": "HARD_LIMIT_OR_DESIGN_SCOPE",
+        "note": "Operationalize as 'national designation -> Google residential duration change' only (ecological mobility proxy). If direct prevention behavior is essential for E01, use direct YouGov self-report as separate observational source. Cannot relabel as mask/handwashing."
+      },
+      {
+        "code": "P01_ZERO_2020_2022",
+        "type": "SOURCE_COVERAGE",
+        "note": "2021 mixed 1198 negative region-weeks independently verified; remaining 2020/2022 mixed 366 zero region-weeks and 3384 full-week national absence candidates require official government contemporaneous global coverage. Official P01 starts/ends event audit verified, but absence of recorded rows alone not proof."
+      },
+      {
+        "code": "P01_BOUNDARY_2020",
+        "type": "MEASUREMENT_AMBIGUITY",
+        "note": "47 May11 2020 region-weeks have emergency_days_lower!=upper due government's release decision date vs full legal effective boundary; source audits flag transition day ambiguity. Existing model used lower bound; sensitivity across upper bounds required for research adoptability."
+      },
+      {
+        "code": "SURVEILLANCE_VERSION_20210913",
+        "type": "REPORTING_DEFINITION",
+        "note": "Contemporaneous notification data switched to HER-SYS under a September 2021 notice; panel pre_20220926 is only a cutoff, not a guarantee of a homogeneous case report ascertainment system."
+      },
+      {
+        "code": "REPRODUCIBLE_GATES",
+        "type": "SOURCE_COMPLETION",
+        "note": "Original policy notices individually not all archive-byte verified, licensing/distribution and Notion JST progress not yet completed. Google official per-cell provenance verified; do not re-open that item. Google original ZIP archived in DOT380 audit as hashes, not established direct GitHub raw binary mirror."
+      },
+      {
+        "code": "MULTIPLE_TESTING",
+        "type": "INFERENCE_SCOPE",
+        "note": "H01-family BH correction cannot be marked final until primary test family is determined consistently for all eligible H01 edges; estimates exploratory conditional."
+      }
+    ],
+    "chapter10_gate_status": {
+      "PASS": 9,
+      "PARTIAL": 6,
+      "HOLD": 1
+    },
+    "formal_adoption_gate": "HOLD",
+    "incomplete_source_not_equal_no_statistical_result": true,
+    "followup_priority": "Address policy zero historical official completeness, 2020 47 boundary sensitivity, study-measure construct and surveillance-version; do one batched disposition rather than per-notice microtasks.",
+    "no_new_inference_executed": true,
+    "notion_update": "PENDING",
+    "existing_audit_replay": "NOT_DUPLICATED"
   }
 }
