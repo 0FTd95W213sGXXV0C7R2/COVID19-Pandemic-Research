@@ -4211,3 +4211,8 @@ Kusama DOI 10.3201/eid2909.221754 原著 https://wwwnc.cdc.gov/eid/article/29/9/
 ## 第321段階：補足表5–7調整済み推定値（第1バッチ）
 記録日時JST：2026-12-19T14:36:38.491+09:00
 原著補足 https://wwwnc.cdc.gov/eid/article/29/9/22-1754-app1.pdf を確認。14行動×4比較（波、JASTIS対JACSIS、女性対男性、低人口密度対上位20%）56推定値×4指標=224行追加。有意45/56、CI範囲外0。GEE/IPW公表値、103312延べ回答、単位pp、p不等号保持。Table3の順序尺度モデルと別扱い。年齢5・教育3・所得4比較の残り168推定値は次段階。画像未照合、参照頁は表の所在頁（複数頁にまたがる）。data/analysis_ready/H01_DIRECT_PREVENTIVE_BEHAVIOR_PUBLISHED_20261219.csv commit 2f67430b4139e3f5f0312fbf74e9216732f8fcea 読み戻し true。正式分析・L3変更なし、新規台帳なし。
+
+
+## 第322段階：補足表5–7残り168推定値取得
+記録日時JST：2026-12-19T14:40:50.161+09:00
+原著補足 https://wwwnc.cdc.gov/eid/article/29/9/22-1754-app1.pdf 物理4–6頁から年齢70・教育42・所得56（未回答14含む）の168推定値×4=672行追加。有意数（未補正p<.05）59/23/32、CI範囲外0。比較基準20–29歳、中高卒、200万円未満。所得最上位は原表>600万円表記保持。延べ103312回答。抽出テキスト使用、画像未照合。前段階56と合わせ224推定値。CSV計1151行。data/analysis_ready/H01_DIRECT_PREVENTIVE_BEHAVIOR_PUBLISHED_20261219.csv commit 2a825b33e3600b3ac7fdfc8cb9f05a31b7d02ca2 読み戻し true。正式分析・L3変更なし、新規台帳なし。次は補足表2の行動間phi係数91組をネットワーク補助証拠として取得。
