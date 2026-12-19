@@ -3845,5 +3845,59 @@
       "Do not combine distinct VRS snapshot variants or mix severe stock with 3-prefecture bimonthly composite rates."
     ],
     "next": "Proceed in H01 sequentially to E06 severe patient stock->medical strain (FDMA weekly emergency transport difficulty, G-MIS reported bed load) exact overlap and matching granularity; maintain proxy definitions; then E07/E08. No formal statistics until explicit authorization."
+  },
+  "stage348_h01_e06_severe_stock_fdma_gmis_overlap": {
+    "stage": 348,
+    "recorded_jst": "2026-12-19T19:44:58+09:00",
+    "scope": "H01-E06 nationwide severe patient stock weekly mean vs FDMA 52-fire-department transfer difficulty weekly sum, plus G-MIS reported inpatient/ready-bed snapshot structural linkage; no formal M01-M09",
+    "sources": {
+      "weekly": "data/analysis_ready/H01_WEEKLY_ADJUSTMENT_CANDIDATE_20261218.csv",
+      "weekly_previous_blob": "b79db5e359ac45d219f47650012f5079eaa7520c",
+      "weekly_updated_blob": "ceea7575d5fbff343fd6090fb1dc952a000cdfff",
+      "gmis": "data/analysis_unified/rh10/derived/DERIVED-BED-OCCUPANCY.csv",
+      "gmis_blob": "de9c8767c8ce6c388f9acd8aa927a2764dea382a",
+      "update_commit": "54db537589433321f61b1950af7141ed55cc70bf"
+    },
+    "weekly": {
+      "weeks": 126,
+      "columns_before": 68,
+      "columns_after": 86,
+      "added_fields": 18,
+      "severe_stock_fdma_sameweek_valid": 125,
+      "severe_stock_to_fdma_followup_week_valid": {
+        "lag1": 124,
+        "lag2": 123,
+        "lag3": 122
+      },
+      "fdma_missing_week_start": "2022-03-07",
+      "sameweek_pairs_pre_case_reporting_change": 123,
+      "reporting_change_cutoff": "2022-09-26"
+    },
+    "gmis": {
+      "total_prefecture_snapshot_rows": 1974,
+      "dates": 42,
+      "snapshot_dates_matching_weekly_span": 20,
+      "distinct_overlap_weeks": 20,
+      "matching_snapshots_valid_prefecture_pairs_per_day": 47,
+      "matching_period": [
+        "2021-12-01",
+        "2022-10-05"
+      ],
+      "aggregation": "same observed snapshot date (47 prefecture rows) report facility inpatients sum / matching ready beds sum ×100, not unweighted prefectural percentage mean",
+      "source_scope": "reporting facilities in 47 prefectures, not national all-facility bed occupancy; some later nonoverlap ratios >100 possible and not used"
+    },
+    "readback": "PASS_EXACT",
+    "measurement_limits": [
+      "Nationwide severe patient count is prevalent STOCK not incident severe onset.",
+      "FDMA 52 sampled fire-department transport-difficulty sum is neither national total nor a clinical bed-strain rate.",
+      "G-MIS uses reporting facility populations, on selected actual snapshot dates (not daily interpolated).",
+      "Weekly severe mean and same-week G-MIS snapshot differ in temporal aggregation.",
+      "Weekly data origin HOLD_MIRROR_FDMA_UNVERIFIED and G-MIS facility scope/definition UNVERIFIED.",
+      "Overlapping time-lag pairs not independent observations; causal direction untested and confounders unadjusted.",
+      "2022-09-26 case notification regime change requires epoch checks in multivariable pathways."
+    ],
+    "status": "L3_CANDIDATE_HOLD_NOT_AUTHORIZED",
+    "formal_methods": "M01_TO_M09_NOT_EXECUTED",
+    "next": "H01 E07 severe patient stock -> reported death increments and E08 G-MIS/FDMA limited medical strain -> death increments; use real observed weeks and snapshot dates, preserve differences and no M01-M09."
   }
 }
