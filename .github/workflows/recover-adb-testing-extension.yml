@@ -5,7 +5,7 @@ on:
     branches: [research/acquisition-qa-r142]
     paths: ['.github/workflows/recover-adb-testing-extension.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   recover:
     runs-on: ubuntu-latest
@@ -82,3 +82,48 @@ jobs:
         with:
           name: adb-testing-extension-extracted
           path: adb-pdfs/extension.csv
+      - run: |
+          python - <<'PY'
+          import csv, pathlib, collections
+          root=pathlib.Path('data/analysis_ready')
+          source=root/'H01_ADB_TESTING_PREF_WEEK_CANDIDATE_20261219.csv'
+          panel=root/'H01_TESTING_SOURCE_SEPARATE_PREF_WEEK_CANDIDATE_20261219.csv'
+          def read(p):
+              with p.open(encoding='utf-8',newline='') as f:
+                  reader=csv.DictReader(f)
+                  return reader.fieldnames,list(reader)
+          h,old=read(source)
+          ph,base=read(panel)
+          _,ext=read(pathlib.Path('adb-pdfs/extension.csv'))
+          groups=collections.defaultdict(list)
+          for row in ext: groups[(row['week_start'],row['prefecture_code'])].append(row)
+          assert len(ext)==2350 and len(groups)==1222
+          def key(r): return r['week_start'],r['prefecture_code']
+          assert len(old)==len(set(map(key,old)))==2256
+          assert len(base)==len(set(map(key,base)))==5922
+          assert not set(groups)&set(map(key,old))
+          additions={}
+          for k,rs in groups.items():
+              assert len({(r['prefecture_name'],r['test_events'],r['published_case_test_ratio_pct']) for r in rs})==1
+              r=rs[0]
+              additions[k]=dict(week_start=k[0],prefecture_code=k[1],prefecture_name=r['prefecture_name'],test_events=r['test_events'],published_case_test_ratio_pct=r['published_case_test_ratio_pct'],source_pdf_ids=';'.join(sorted({x['source_pdf_id'] for x in rs})),analysis_permission='NOT_AUTHORIZED')
+          assert set(additions)<=set(map(key,base))
+          for row in base:
+              if key(row) in additions:
+                  assert not row['adb_test_events']
+                  x=additions[key(row)]
+                  row.update(adb_test_events=x['test_events'],adb_published_case_test_ratio_pct=x['published_case_test_ratio_pct'],adb_source_pdf_ids=x['source_pdf_ids'])
+          assert sum(bool(r['adb_test_events']) for r in base)==3196
+          assert sum(any(r[c] for c in ['adb_test_events','mhlw_pcr_test_events','toyokeizai_cumulative_difference']) for r in base)==4136
+          for p,fields,rows in [(source,h,sorted(old+list(additions.values()),key=key)),(panel,ph,base)]:
+              with p.open('w',encoding='utf-8',newline='') as f:
+                  w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
+              assert read(p)==(fields,rows)
+          print('PASS: 3478 source rows; 5922 panel rows; 3196 ADB; 4136 union')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/analysis_ready/H01_ADB_TESTING_PREF_WEEK_CANDIDATE_20261219.csv data/analysis_ready/H01_TESTING_SOURCE_SEPARATE_PREF_WEEK_CANDIDATE_20261219.csv
+          git commit -m 'Integrate verified ADB extension 1222 prefecture weeks'
+          git pull --rebase origin research/acquisition-qa-r142
+          git push origin HEAD:research/acquisition-qa-r142
