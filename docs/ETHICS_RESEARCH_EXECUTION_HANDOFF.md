@@ -4020,3 +4020,8 @@ run 50441431581/job 155638389147 はHTTP403、原本0件、空取得失敗判定
 ## 第286段階：正式84関係の最新充足監査・第4バッチ
 記録日時（JST）：2026-12-19T13:22:24.890+09:00
 既存11 CSV、495物理行取得（8+4+13+197+40+108+96+6+14+3+6）。H06-E02: SINGLE_MOTHER_FINANCIAL_OUTCOMES 108行、雇用形態別貯蓄等の限定代理。H06-E05: FIRM_SUPPORT_PSM_DID 40行中現金比率等、公表効果量。H08-E03: NORMS_PREVENTIVE_BEHAVIOR 6行中規範係数3行。H08-E05: GOVERNMENT_TRUST_PREVENTIVE_SCORE 3行、政府信頼は限定代理。H08-E08: DISCLOSURE_RELUCTANCE 6行、仮想意向の周辺集計のみ、直接結合なし。H08-E10: DISCRIMINATION_HEALTH 14行、PTSD・苦痛の公表効果量。以上6関係を公表資料実体確認別枠に追加（直接関係充足ではない）。H06-E04: SUPPORT_ACCESS_SURVEY 96行、HOUSEHOLD_CASH_BENEFIT 13行、SPECIAL_LOAN_EVALUATION 197行は母集団一致未確認につき未再検証枠維持。H06-E06直接関係未確認。JACSIS_BEHAVIOR_ENDPOINTS 8行、SOCIAL_PARTICIPATION_SUPPORT_ANNUAL 4行は単独集計。H09専用CSVは今回のanalysis_ready一覧で確認できず、他ディレクトリ探索未実施。原典独立照合なし。累計L3候補23、公表資料実体確認12、L1以上未再検証42、旧L0 7、計84。L4/L5新規0。分析停止、新規台帳なし。
+
+
+## 第287段階：正式84関係の最新充足監査・第5バッチ
+記録日時（JST）：2026-12-19T13:24:22.493+09:00
+既存17 CSV計347物理行（H02/H07 8ファイル300行、H09関連統一CSV9ファイル47行）を取得し、正式仮説の関係定義とヘッダー・先頭レコードを照合。全行数値監査ではない。H07-E05: INCOME_BREAKFAST 15行（生活環境の限定代理）、E06: COMPARABLE_ACHIEVEMENT_STUDYTIME 73行（学習時間別得点の公表集計）、E07: CHILD_HEALTH 31行（身体活動等と健康の公表OR）を公表資料実体確認別枠に追加。H07 HOME_LEARNING_PROVIDER 13行は提供予定/実施で児童学習機会との直接結合なし。EDUCATION_SPENDING_SCORE 84行、PARENT_SES_SCORE 66行は家庭資源と得点の補助資料。H02 HBCR 12行は政策と登録比で正式関係の直接測定ではない。TAKAKUBO 6行は受診減少等と疾病悪化の公表ORで診断遅延の直接測定ではない。H09関連 B02-1 4行、B02-4 2行、B02-6 7行、B02-12 2行、B03-1 2行、B03-10 6行、B03-9 3行、B01-7 7行、B01-11 14行（計47行）。B03-1定性資料、B02-4/B02-12同一出典重複候補、各調査母集団不一致・直接関係未確認につきH09新規昇格なし。既存H09-E02は維持。累計L3候補23、公表資料実体確認15、L1以上未再検証39、旧L0 7、計84。L4/L5新規0。原典独立照合なし、分析停止、新規台帳なし。
