@@ -1,6 +1,6 @@
 # 研究実行計画・引継ぎ
 
-更新日時 JST：2026-12-19T19:14:55.277+09:00
+更新日時 JST：2026-12-19T19:21:30.398+09:00
 
 ## 目的・優先順位
 日本のCOVID-19対応の有効性と悪影響の5W1Hを実証的に検討し、倫理的課題と将来の政策改善につなげる。最上位計画を変更しない。Type Iは有効性、Type IIは悪影響・実態。結果を先取りしない。H01感染抑制、H02医療提供、H03健康、H04経済、H05雇用家計、H06支援、H07教育、H08社会構造、H09人権医療倫理、H10格差・代替（横断評価）。3変数以上も最終倫理アウトカムを明示する。
@@ -4565,4 +4565,81 @@ Nakamuraら（2025） PLOS Global Public Health https://journals.plos.org/global
   },
   "limitations": "Question definitions require official codebook verification; counts are unweighted QA only. Whitespace-only responses excluded from valid denominators. Exact date range, wave sample counts, positive finite weights and regional representativeness not yet checked. Eight regions cannot be assigned to 47 prefectures. Container DNS failed; independent JS DEFLATE and CRC32 succeeded. No formal analysis or new ledger.",
   "next": "Verify codebook mappings, qweek/endtime range, valid weight distribution, and create national/8-region survey-wave weighted direct behavior candidate aggregates with denominators and missing counts; no formal M01–M09."
+}
+
+## 第340段階：YouGov日本49調査回・全国8地方12予防行動の回答ウェイト集計
+{
+  "stage": 340,
+  "recorded_jst": "2026-12-19T19:21:30.398+09:00",
+  "source_url": "https://github.com/YouGov-Data/covid-19-tracker/blob/master/data/japan.zip",
+  "source_blob_sha": "fe49ae48a058b901ec41a12058a9c0aa7fe345dd",
+  "codebook_url": "https://github.com/YouGov-Data/covid-19-tracker/blob/master/codebook.xlsx",
+  "codebook_blob_sha": "b391f3b36e83f4942e46a6d9f4c9870f6a645365",
+  "output_path": "data/analysis_ready/H01_YOUGOV_JAPAN_REGION_WAVE_WEIGHTED_CANDIDATE_20261219.csv",
+  "output_blob_sha": "e73dfd8d7bec9a74d8869164f98d887c10b71742",
+  "output_commit": "3d1ad24bf8ce1b6514ded35fe8d57a020b993960",
+  "readback": "PASS_EXACT",
+  "source_crc32": "e60d9771",
+  "source_crc32_pass": true,
+  "respondents": 25997,
+  "unique_ids": 25997,
+  "source_columns": 422,
+  "source_csv_malformed_rows": 0,
+  "waves": 49,
+  "date_min": "2020-04-02",
+  "date_max": "2022-03-23",
+  "groups": {
+    "national": 1,
+    "regional": 8,
+    "geo_wave": 441
+  },
+  "behavior_variables": [
+    "i12_health_1",
+    "i12_health_2",
+    "i12_health_3",
+    "i12_health_4",
+    "i12_health_5",
+    "i12_health_6",
+    "i12_health_7",
+    "i12_health_8",
+    "i12_health_12",
+    "i12_health_13",
+    "i12_health_14",
+    "i12_health_15"
+  ],
+  "output_rows": 5292,
+  "output_columns": 19,
+  "regions": {
+    "Kanto": 8998,
+    "Kansai": 4615,
+    "Chubu": 4422,
+    "Kyushu": 2806,
+    "Tohoku": 1756,
+    "Chugoku": 1528,
+    "Hokkaido": 1134,
+    "Shikoku": 738
+  },
+  "survey_weight_min": 0.545684515,
+  "survey_weight_max": 2.662510766,
+  "survey_weight_missing": 0,
+  "survey_weight_invalid_or_nonpositive": 0,
+  "survey_weight_total": 25996.999999488125,
+  "unknown_behavior_codes": 0,
+  "missing_behavior_answer": {
+    "i12_health_2": 502,
+    "other_selected_11": 0
+  },
+  "low_sample_cells_suppressed_lt30": 1339,
+  "calculation": "weighted percentage = 100*(sum respondent weights for Always or Always+Frequently)/(sum respondent weights of valid answers); blank for valid_n<30. Nonweighted percentages separately recorded.",
+  "date_interpretation": "DD/MM/YYYY HH:mm from endtime; wave dates use minimum and maximum observed respondent dates; qweek is survey wave, NOT ISO epidemiological week",
+  "status": "NOT_AUTHORIZED; survey-wave regional/national descriptive QA candidate; no formal methods applied",
+  "limitations": [
+    "47 prefectures cannot be recovered from 8 regions",
+    "survey wave unequal intervals and no interpolation",
+    "some groups n<30 suppressed",
+    "survey self-reports, selection and representativeness caveats",
+    "full codebook mappings for all 12 variables not independently extracted from XLSX; raw codes retained and adoption held",
+    "no join to Google mobility or cases; wave end/start not reallocated to calendar weeks"
+  ],
+  "next": "Use source codebook XLSX to verify selected question labels and date coverage, check per-wave/region counts and source weights, then align survey windows to 8-region mobility periods without inventing unobserved weekly values; remain NOT_AUTHORIZED."
 }
