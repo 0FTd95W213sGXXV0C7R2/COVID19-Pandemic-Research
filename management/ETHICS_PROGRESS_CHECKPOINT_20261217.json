@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-20T01:19:18.561+09:00",
+  "recorded_jst": "2026-12-20T01:24:07.206+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -17632,5 +17632,105 @@
     "notion_sync": "PENDING",
     "next": "Reconstruct April–September 2021 government combined emergency/priority prefecture-day exposure from official decision-effective amendments, while separate archive egress problems remain HOLD",
     "source_handoff": "docs/ETHICS_RESEARCH_EXECUTION_HANDOFF.md"
+  },
+  "h01_e01_2021_all_mixed_policy_official_bulk_replay_20261220": {
+    "recorded_jst": "2026-12-20T01:24:07.206+09:00",
+    "hypothesis": "H01",
+    "edge": "E01",
+    "scope": "All 2021 mixed emergency/priority national policy designation weeks; independent Cabinet Office 2022 official illustrated area history, corrected one documented omission using MHLW and Gifu government",
+    "sources": [
+      {
+        "url": "https://www5.cao.go.jp/j-j/cr/cr22/pdf/chr22_4-1.pdf#page=3",
+        "page_printed": "103-105",
+        "classification": "independent official prefecture-by-interval aggregate; not all original notice bytes"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/11601000/000810687.pdf#page=2",
+        "correction": "Gifu priority 2021-05-09 through 2021-06-20"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/000796748.pdf#page=7",
+        "correction": "Gifu and Mie extension through 2021-06-20"
+      },
+      {
+        "url": "https://www.pref.gifu.lg.jp/site/covid19/155605.html",
+        "correction": "Gifu regional official confirmation"
+      }
+    ],
+    "panel": {
+      "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv",
+      "blob": "4f34a76126d33fa64cb9dce28f7b64b469dde5b1"
+    },
+    "periods": {
+      "jan_mar": {
+        "weeks": 11,
+        "prefecture_weeks": 517,
+        "matches": 517,
+        "zero_weeks": 427,
+        "nonzero_weeks": 90,
+        "official_independent": "Cabinet Office official chronology and FDMA original, previous checkpoint"
+      },
+      "apr_sep": {
+        "weeks": 26,
+        "prefecture_weeks": 1222,
+        "official_graph_matches_before_correction": 1215,
+        "official_graph_discrepancies_before_correction": 7,
+        "all_gifu_priority_missing_in_graph": true,
+        "gifu_week_starts": [
+          "2021-05-03",
+          "2021-05-10",
+          "2021-05-17",
+          "2021-05-24",
+          "2021-05-31",
+          "2021-06-07",
+          "2021-06-14"
+        ],
+        "corrected_gifu_days": [
+          1,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "matches_after_official_correction": 1222,
+        "unresolved_mismatches": 0,
+        "zero_weeks": 771,
+        "nonzero_weeks": 451,
+        "monthly_counts": {
+          "2021-04": 188,
+          "2021-05": 235,
+          "2021-06": 188,
+          "2021-07": 188,
+          "2021-08": 235,
+          "2021-09": 188
+        }
+      }
+    },
+    "total": {
+      "mixed_weeks": 37,
+      "prefecture_weeks": 1739,
+      "matched": 1739,
+      "mismatched": 0,
+      "zero_prefecture_weeks": 1198,
+      "nonzero_prefecture_weeks": 541
+    },
+    "provenance_granularity": "Government secondary official graphic plus primary government correction; originals complete legal notice byte acquisition/editions and licence still pending",
+    "defect_in_reference": "Cabinet Office 2022 Appendix Fig2-1 p104 omits 2021 May-Jun Gifu priority period; do not overwrite V7 from erroneous graphic",
+    "quality_classification": "POLICY_REGION_DAY_AGGREGATE_QA_PASS__FULL_SOURCE_COMPLETION_HOLD",
+    "chapter10": {
+      "PASS": 9,
+      "PARTIAL": 6,
+      "HOLD": 1
+    },
+    "gates_1_3_8": "PARTIAL",
+    "formal_adoption": "HOLD",
+    "analysis_permission": "UNCHANGED",
+    "causal_claims": "NOT_AUTHORIZED",
+    "E02": "PAUSED",
+    "H02": "PAUSED",
+    "notion_sync": "PENDING",
+    "operational_efficiency": "No more per-notice repeated H01 E01 region QA; batch official source region-by-day all periods, resolve only exceptions, distinguish numerical QA pass from full original provenance, survey all H01 relations in existing index rather than micro-audits. No new ledgers or unauthorized analysis."
   }
 }
