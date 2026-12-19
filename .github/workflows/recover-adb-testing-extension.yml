@@ -1,131 +1,57 @@
-name: Recover ADB testing PDFs
+name: Recover weekly PCR originals
 on:
   workflow_dispatch:
   push:
     branches: [research/acquisition-qa-r142]
     paths: ['.github/workflows/recover-adb-testing-extension.yml']
 permissions:
-  contents: write
+  contents: read
 jobs:
   recover:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
-      - run: pip install requests==2.32.5 pymupdf==1.26.5
+      - run: pip install requests==2.32.5 beautifulsoup4==4.13.5 pymupdf==1.26.5
       - run: |
           python - <<'PY'
-          import requests, pathlib, hashlib, json, datetime, fitz
-          root=pathlib.Path('adb-pdfs')
-          root.mkdir(exist_ok=True)
-          manifest=[]
-          for ident,page in [('000937640',54)]:
-            url=f'https://www.mhlw.go.jp/content/10900000/{ident}.pdf'
-            rec={'url':url,'page':page,'quality':'HOLD'}
-            try:
-              with requests.get(url,timeout=(10,40),stream=True) as response:
-                response.raise_for_status()
-                b=bytearray()
-                for chunk in response.iter_content(65536):
-                  b.extend(chunk)
-                  if len(b)>64*1024*1024: raise ValueError('size limit')
-              if not b.startswith(b'%PDF-'): raise ValueError('not PDF')
-              with fitz.open(stream=bytes(b),filetype='pdf') as doc:
-                p=doc[page-1]
-                f=root/f'{ident}.pdf'
-                f.write_bytes(b)
-                sha=hashlib.sha256(b).hexdigest()
-                assert hashlib.sha256(f.read_bytes()).hexdigest()==sha
-                words=p.get_text('words')
-                (root/f'{ident}_words.json').write_text(json.dumps(words,ensure_ascii=False),encoding='utf-8')
-                p.get_pixmap(matrix=fitz.Matrix(2,2)).save(str(root/f'{ident}_page.png'))
-                rec.update(status='ACQUIRED',sha256=sha,bytes=len(b),pages=len(doc),words=len(words))
-            except Exception as e:
-              rec.update(status='FAILED',error=str(e))
-            manifest.append(rec)
-          (root/'manifest.json').write_text(json.dumps({'recorded_at_jst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'sources':manifest},indent=2),encoding='utf-8')
-          print(json.dumps(manifest,ensure_ascii=False))
+          import requests, pathlib, hashlib, json, datetime, fitz, re
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
+          root=pathlib.Path('pcr-originals')
+          root.mkdir()
+          records=[]
+          for week,ident in [('2022-05-02','25686'),('2022-05-30','26248'),('2022-06-13','26502'),('2022-06-27','26704'),('2022-07-04','26850')]:
+              url=f'https://www.mhlw.go.jp/stf/newpage_{ident}.html'
+              rec={'week_candidate':week,'landing':url,'files':[]}
+              records.append(rec)
+              try:
+                  response=requests.get(url,timeout=30);response.raise_for_status()
+                  soup=BeautifulSoup(response.content,'html.parser')
+                  links=[(urljoin(url,a['href']),a.get_text(' ',strip=True)) for a in soup.select('a[href]') if '.pdf' in a['href'].lower()]
+                  rec['all_pdf_links']=links
+                  for link,label in links:
+                      if not ('検査' in label and ('PCR' in label.upper() or 'ＰＣＲ' in label)): continue
+                      if not link.startswith('https://www.mhlw.go.jp/'): continue
+                      try:
+                          b=requests.get(link,timeout=40);b.raise_for_status()
+                          assert b.content.startswith(b'%PDF-') and len(b.content)<64*1024*1024
+                          stem=week+'_'+link.split('/')[-1].removesuffix('.pdf')
+                          (root/(stem+'.pdf')).write_bytes(b.content)
+                          with fitz.open(stream=b.content,filetype='pdf') as doc:
+                              pages=[]
+                              for i,p in enumerate(doc):
+                                  t=p.get_text(sort=True)
+                                  pages.append(t)
+                                  if '北海道' in t and '沖縄' in t: p.get_pixmap(matrix=fitz.Matrix(2,2)).save(str(root/(stem+f'_{i+1}.png')))
+                              (root/(stem+'.txt')).write_text('\n\f\n'.join(pages),encoding='utf-8')
+                          rec['files'].append({'url':link,'label':label,'sha256':hashlib.sha256(b.content).hexdigest(),'bytes':len(b.content),'pages':len(pages)})
+                      except Exception as e: rec['files'].append({'url':link,'error':str(e)})
+              except Exception as e: rec['error']=str(e)
+          (root/'manifest.json').write_text(json.dumps({'recorded_at_jst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'records':records},ensure_ascii=False,indent=2),encoding='utf-8')
+          print(json.dumps(records,ensure_ascii=False))
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: adb-testing-extension-originals
-          path: adb-pdfs/
+          name: weekly-pcr-originals
+          path: pcr-originals/
           retention-days: 30
-      - run: |
-          python - <<'PY'
-          import csv, datetime as dt, pathlib, re, subprocess
-          root=pathlib.Path('adb-pdfs')
-          rows={}
-          for ident,page,start,n in [('000937640',54,'2022-01-24',14)]:
-              txt=subprocess.check_output(['pdftotext','-f',str(page),'-l',str(page),'-layout',str(root/f'{ident}.pdf'),'-'],text=True)
-              table=[]
-              for line in txt.splitlines():
-                  m=re.match(r'^\s*(日本|北海道|\S+?[都府県])\s+(\d.*)$',line)
-                  if not m: continue
-                  pairs=re.findall(r'(\d[\d,]*)\s+(\d+(?:\.\d+)?)%',m[2])
-                  if len(pairs)==n: table.append((m[1],pairs))
-              assert len(table)==48,(ident,len(table))
-              assert [int(p[0].replace(',','')) for p in table[0][1]][:3]==[1314229,1073516,952399]
-              for j in range(n):
-                  assert sum(int(p[j][0].replace(',','')) for _,p in table[1:])==int(table[0][1][j][0].replace(',',''))
-                  week=str(dt.date.fromisoformat(start)+dt.timedelta(weeks=j))
-                  if week!='2022-04-25': continue
-                  for i,(name,p) in enumerate(table[1:],1):
-                      k=(week,f'{i:02d}',ident)
-                      rows[k]=(name,p[j][0].replace(',',''),p[j][1])
-          out=root/'extension.csv'
-          with out.open('w',encoding='utf-8',newline='') as f:
-              w=csv.writer(f); w.writerow(['week_start','prefecture_code','source_pdf_id','prefecture_name','test_events','published_case_test_ratio_pct'])
-              for k,v in sorted(rows.items()): w.writerow([*k,*v])
-          assert len(rows)==47
-          PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: adb-testing-extension-extracted
-          path: adb-pdfs/extension.csv
-      - run: |
-          python - <<'PY'
-          import csv, pathlib, collections
-          root=pathlib.Path('data/analysis_ready')
-          source=root/'H01_ADB_TESTING_PREF_WEEK_CANDIDATE_20261219.csv'
-          panel=root/'H01_TESTING_SOURCE_SEPARATE_PREF_WEEK_CANDIDATE_20261219.csv'
-          def read(p):
-              with p.open(encoding='utf-8',newline='') as f:
-                  reader=csv.DictReader(f)
-                  return reader.fieldnames,list(reader)
-          h,old=read(source)
-          ph,base=read(panel)
-          _,ext=read(pathlib.Path('adb-pdfs/extension.csv'))
-          groups=collections.defaultdict(list)
-          for row in ext: groups[(row['week_start'],row['prefecture_code'])].append(row)
-          assert len(ext)==47 and len(groups)==47
-          def key(r): return r['week_start'],r['prefecture_code']
-          assert len(old)==len(set(map(key,old)))==4324
-          assert len(base)==len(set(map(key,base)))==5922
-          assert not set(groups)&set(map(key,old))
-          additions={}
-          for k,rs in groups.items():
-              assert len({(r['prefecture_name'],r['test_events'],r['published_case_test_ratio_pct']) for r in rs})==1
-              r=rs[0]
-              additions[k]=dict(week_start=k[0],prefecture_code=k[1],prefecture_name=r['prefecture_name'],test_events=r['test_events'],published_case_test_ratio_pct=r['published_case_test_ratio_pct'],source_pdf_ids=';'.join(sorted({x['source_pdf_id'] for x in rs})),analysis_permission='NOT_AUTHORIZED')
-          assert set(additions)<=set(map(key,base))
-          for row in base:
-              if key(row) in additions:
-                  assert not row['adb_test_events']
-                  x=additions[key(row)]
-                  row.update(adb_test_events=x['test_events'],adb_published_case_test_ratio_pct=x['published_case_test_ratio_pct'],adb_source_pdf_ids=x['source_pdf_ids'])
-          assert sum(bool(r['adb_test_events']) for r in base)==4089
-          assert sum(any(r[c] for c in ['adb_test_events','mhlw_pcr_test_events','toyokeizai_cumulative_difference']) for r in base)==4888
-          for p,fields,rows in [(source,h,sorted(old+list(additions.values()),key=key)),(panel,ph,base)]:
-              with p.open('w',encoding='utf-8',newline='') as f:
-                  w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
-              assert read(p)==(fields,rows)
-          print('PASS: 4371 source rows; 5922 panel rows; 4089 ADB; 4888 union')
-          PY
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/analysis_ready/H01_ADB_TESTING_PREF_WEEK_CANDIDATE_20261219.csv data/analysis_ready/H01_TESTING_SOURCE_SEPARATE_PREF_WEEK_CANDIDATE_20261219.csv
-          git commit -m 'Integrate verified ADB extension 47 prefecture weeks'
-          git pull --rebase origin research/acquisition-qa-r142
-          git push origin HEAD:research/acquisition-qa-r142
