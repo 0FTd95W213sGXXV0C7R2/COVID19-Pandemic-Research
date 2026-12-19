@@ -3870,3 +3870,8 @@ run 50429972814 は並行更新によるpush拒否でfailure。ただし対象CS
 ## 第275段階：公表比率抽出処理・県週結合監査
 記録日時（JST）：2026-12-19T12:56:43.747+09:00
 既存workflow inspect-mhlw-six-indicators.yml は原典Sheet1[6][12]から対象週末を抽出、公表日と区別、SHA256検査を実装。artifact 17285159330 の存在確認。原本セル独立再読込未実施、26/27週差は保留。現行検査実数パネル d05b874da6dc9bd5e8b5c1be8b2a1f91b4d117a4 と比率CSV 41c8a33eee9958a0c25c68d9bdae45e4b37f168d の県週キー全数照合 {"panel":5922,"ratio":1269,"matched":1175,"outside":94,"countUnion":5130,"ratioOnly":792,"neither":0,"ratioAboveOne":34,"allRatioAboveOne":34}。比率のみの行は実数充足に算入しない。原典日付確定まで比率の正式結合・分析停止。新規台帳なし。
+
+
+## 第276段階：Excel原典独立セル監査実装
+記録日時（JST）：2026-12-19T12:58:34.238+09:00
+既存 inspect-mhlw-six-indicators.yml に原本直接再読込、SHA256、M7原文、県名・M9:M55数値、対象週末、100%超件数の全数照合を追加。commit 2390ba1e6be7718efda1a8514d7e828186f77bb4、workflow読み戻し一致。実行状況 [{"id":50440574092,"status":"in_progress","conclusion":null}]。原典監査結果未確定、実数新規追加なし、5130/5922維持、比率逆算禁止、分析停止維持。
