@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-20T01:24:07.206+09:00",
+  "recorded_jst": "2026-12-20T01:26:47.254+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -17732,5 +17732,101 @@
     "H02": "PAUSED",
     "notion_sync": "PENDING",
     "operational_efficiency": "No more per-notice repeated H01 E01 region QA; batch official source region-by-day all periods, resolve only exceptions, distinguish numerical QA pass from full original provenance, survey all H01 relations in existing index rather than micro-audits. No new ledgers or unauthorized analysis."
+  },
+  "h01_e02_direct_wave_and_all_edge_batch_disposition_20261220": {
+    "recorded_jst": "2026-12-20T01:26:47.254+09:00",
+    "hypothesis": "H01",
+    "scope": "E02 YouGov 588-row full numeric temporal-coverage audit, plus single-pass decision synthesis for H01 E03-E08 from preexisting stage383/384/394. No inference run and no E01 region re-audit.",
+    "E02": {
+      "source": "data/analysis_ready/H01_YOUGOV_WAVE_NATIONAL_MOBILITY_EPI_CANDIDATE_20261219.csv",
+      "sha": "e9c697a166f65c58bc3f9315626e513936cd906e",
+      "source_origin": "https://github.com/YouGov-Data/covid-19-tracker/blob/master/data/japan.zip",
+      "survey_codebook": "https://github.com/YouGov-Data/covid-19-tracker/blob/master/codebook.xlsx",
+      "full_rows": 588,
+      "cols": 77,
+      "waves": 49,
+      "variables": 12,
+      "malformed_rows": 0,
+      "eligibility": "valid_n >= 30 and prior_first_response_policy_7d complete and next four distinct 7d infection report periods complete",
+      "eligible_rows": 551,
+      "distinct_eligible_waves": 46,
+      "eligible_wave_range": [
+        4,
+        49
+      ],
+      "eligible_by_year": {
+        "2020": 13,
+        "2021": 27,
+        "2022": 6
+      },
+      "variables_with_46_eligible_waves": 11,
+      "handwashing_eligible_waves": 45,
+      "handwashing_wave49_missing_n": 502,
+      "ineligible_all_waves": [
+        1,
+        2,
+        3
+      ],
+      "dependent_rows_not_independent_n": 551,
+      "maximum_independent_timepoints": 46,
+      "measures": [
+        "mask outside",
+        "handwash",
+        "hand sanitiser",
+        "cover sneeze",
+        "avoid symptomatic contacts",
+        "avoid outings",
+        "avoid health settings",
+        "avoid public transport",
+        "avoid small gatherings",
+        "avoid medium gatherings",
+        "avoid large gatherings",
+        "avoid crowding"
+      ],
+      "issue": "National survey-wave 12 behaviors share the same national post-survey reported-case outcome. Do not report 551 independent inferential observations; irregular wave spacing, self-report and surveillance reporting/confounding need explicit treatment.",
+      "prioritization": "Direct self-reported behavior per item before Google residential time at home proxy for E02 conceptual aim; keep ecological proxy separate.",
+      "method_candidate": "M01 descriptive; M03/M04/M05 only if time dependence, pre-defined lags and source quality addressed. No automatic M08/M10/M11/M12."
+    },
+    "cross_edges": {
+      "source": "management/ETHICS_PROGRESS_CHECKPOINT_20261217.json",
+      "reused_stages": [
+        "stage383_h01_full_method_screen",
+        "stage384_h01_evidence_disposition",
+        "stage394_h01_gap_disposition"
+      ],
+      "weekly_file": "data/analysis_ready/H01_WEEKLY_ADJUSTMENT_CANDIDATE_20261218.csv",
+      "weekly_sha": "9e115ed994e6c3a7872857cab389f1faa193861b",
+      "pre_change_numeric_pair_counts": {
+        "E03_cases_to_next_week_severe_stock": 123,
+        "E04_vaccine_second_doses_to_case_reports_lag2": 74,
+        "E05_vaccine_second_doses_to_severe_stock_lag3": 73,
+        "E06_sameweek_national_severe_stock_FDMA52": 123,
+        "E07_severe_stock_to_next_week_death_reports": 123,
+        "E08_FDMA52_to_next_week_national_death_reports": 123
+      },
+      "type_limits": {
+        "E03": "Severe stock, not incident severe onset",
+        "E04": "Dose flow, not immune coverage; 7 nonconsecutive official age/status report weeks and 287 existing rows",
+        "E05": "Severe stock without individual vaccine followup",
+        "E06": "National stock versus 52 reporting fire departments, not population-matched",
+        "E07": "Ecological stock and death reports; not patient transition",
+        "E08": "FDMA subset vs national death reports, attribution unsupported"
+      }
+    },
+    "permissions": {
+      "H01": "AUTHORIZED_H01_ONLY_PREVIOUS_USER_APPROVAL",
+      "E01_formal_adoption": "HOLD",
+      "E02": "PAUSED_NO_NEW_INFERENCE",
+      "H02": "PAUSED",
+      "formal_method_status": "NO_NEW_TESTS_OR_CAUSAL_CLAIMS"
+    },
+    "chapter10_previous_status": {
+      "PASS": 9,
+      "PARTIAL": 6,
+      "HOLD": 1
+    },
+    "efficiency_rule": "Stop duplicating policy 2021 and E01 source audits; reconcile all 8 H01 edges at once, measure independent units and directness before method choice, no invalid methods in paper and no duplicate ledgers",
+    "notion_progress_sync": "PENDING",
+    "handoff": "docs/ETHICS_RESEARCH_EXECUTION_HANDOFF.md"
   }
 }
