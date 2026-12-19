@@ -63,3 +63,27 @@ for week in holdweeks:
 assert abs((st.mean(hold[4:])-st.mean(hold[:4]))-(-0.2424183770902758))<1e-6
 assert abs(sum((i-3.5)*v for i,v in enumerate(hold))/42-(-0.06576056925412213))<1e-6
 print("PASS",len(out),"DID",base["did"],"holdout",hold)
+
+# Exploratory multi-event screen; transition week excluded from outcome contrast.
+allweeks=sorted({week for c,week in rows})
+codes=sorted({c for c,week in rows})
+def clean(c,i):
+    r=rows[c,allweeks[i]]
+    return float(r["emergency_days_upper"])==float(r["priority_days_upper"])==0 and math.isfinite(float(r["residential_week_mean"]))
+def active(c,i,minimum):
+    r=rows[c,allweeks[i]]
+    return float(r["emergency_days_upper"])==0 and float(r["priority_days_lower"])==float(r["priority_days_upper"])>=minimum and math.isfinite(float(r["residential_week_mean"]))
+events=[]
+for i in range(8,len(allweeks)-4):
+    pre=[c for c in codes if all(clean(c,k) for k in range(i-8,i))]
+    t=[c for c in pre if active(c,i,1) and all(active(c,k,7) for k in range(i+1,i+5))]
+    d=[c for c in pre if all(clean(c,k) for k in range(i,i+5))]
+    if not t: continue
+    def g(k):
+        return st.mean(float(rows[c,allweeks[k]]["residential_week_mean"]) for c in t)-st.mean(float(rows[c,allweeks[k]]["residential_week_mean"]) for c in d)
+    a=[g(k) for k in range(i-8,i)]
+    events.append(dict(week=allweeks[i],treated=t,controls=d,did=st.mean(g(k) for k in range(i+1,i+5))-st.mean(a),placebo=st.mean(a[4:])-st.mean(a[:4])))
+assert len(events)==11
+assert max(abs(e["did"]-v) for e,v in zip(events,[.7081473214285721,.3068783068783074,.67989417989418,1.1071428571428568,.7270408163265305,.9999999999999993,1.1288265306122442,1.790178571428572,.8075674325674325,.4533549783549778,.5340909090909094]))<1e-6
+pathlib.Path("e01_multi_event.json").write_text(json.dumps(events,indent=2))
+print("PASS multi-event",len(events))
