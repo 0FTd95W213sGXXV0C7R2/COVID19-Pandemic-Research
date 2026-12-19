@@ -149,3 +149,63 @@ for a,e in zip(actual,expected_events):
     for k in ("preGap","postGap","preSlope","preRms"): np.testing.assert_allclose(a[k],e[k],atol=1e-9,rtol=1e-8)
     print(json.dumps(dict(event=a["week"],policy=a["policy"],treated=len(a["treated"]),controls=len(a["controls"]),preSlope=a["preSlope"],preRms=a["preRms"],status="PASS")))
 print("EVENT_SCREEN_PASS_16_OF_16")
+
+
+# Independent pre/post 2021-09-13 reporting-regime stratification (E01 sensitivity, non-causal).
+# The 2021-09-13 week is omitted because the preceding-case covariate crosses regimes.
+# The strata may also differ in variant, vaccine, policy, and season; coefficient
+# differences must NEVER be interpreted as effects caused by the reporting change.
+epoch_targets={
+    "before_20210913": {
+        "n":3235, "weeks":69,
+        "beta":[1.4011000475430802,0.6829467264598014,0.0058440639358481854],
+        "se":[0.1819323687074144,0.11139822788073012,0.0024498000895603576],
+    },
+    "after_20210913": {
+        "n":2491, "weeks":53,
+        "beta":[2.0740923900818067,0.43771706528901955,0.0012930015584415068],
+        "se":[0.167974099021246,0.13676211646609052,0.00016846772861433718],
+    },
+}
+for epoch,expected_epoch in epoch_targets.items():
+    selected=[
+        r for r in a
+        if (r["week_start"]<="2021-09-06" if epoch=="before_20210913"
+            else r["week_start"]>="2021-09-20")
+    ]
+    # a already requires exact emergency/priority exposure and finite prior case reports.
+    assert len(selected)==expected_epoch["n"],(epoch,len(selected))
+    ee=np.array([
+        [float(r["emergency_days_lower"])/7,
+         float(r["priority_days_lower"])/7,
+         float(r["prior_1week_reports_per_100k"]),
+         float(r["residential_week_mean"])]
+        for r in selected
+    ])
+    ge=np.array([r["prefecture_code"] for r in selected])
+    we=np.array([r["week_start"] for r in selected])
+    assert len(np.unique(ge))==47 and len(np.unique(we))==expected_epoch["weeks"]
+    for iteration in range(1000):
+        old=ee.copy()
+        for group in (ge,we):
+            for label in np.unique(group):
+                mask=group==label
+                ee[mask]-=ee[mask].mean(axis=0)
+        if np.max(np.abs(ee-old))<1e-10: break
+    else: raise RuntimeError("FE did not converge for epoch "+epoch)
+    pe,pse=fit(
+        ee[:,:3],ee[:,3],ge,
+        3+len(np.unique(ge))+len(np.unique(we))-1
+    )
+    np.testing.assert_allclose(pe,expected_epoch["beta"],rtol=1e-7,atol=1e-10)
+    np.testing.assert_allclose(pse,expected_epoch["se"],rtol=1e-7,atol=1e-10)
+    print(json.dumps({
+        "sensitivity":"reporting_epoch_"+epoch,
+        "n":len(selected),
+        "prefectures":len(np.unique(ge)),
+        "weeks":len(np.unique(we)),
+        "beta":pe.tolist(),
+        "se":pse.tolist(),
+        "status":"PASS_NONCAUSAL_SENSITIVITY",
+    }))
+print("H01_E01_REPORTING_EPOCH_SENSITIVITY_PASS_2_OF_2")
