@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-19T19:31:23.943+09:00",
+  "recorded_jst": "2026-12-19T19:32:00+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -254,7 +254,7 @@
     }
   ],
   "stage": "H02 42 snapshots acquired; 125 candidate readiness lower-bound baseline registered",
-  "next": "In H01-E03 check whether official source contains incident new severe admissions / age-adjusted onset definition for the same period. If not, retain stock outcome as burden proxy only and document its limitations. Then continue H01 E04–E08 readiness in hypothesis order. Do not run M01–M09.",
+  "next": "Extract complete age-specific two-month cohort table from MHLW 001062913 p21 and verify denominator/composite definition; preserve regional scope, then continue H01 E04–E08. No formal M01–M09.",
   "analysis_permission": "NOT_GRANTED",
   "h01_vrs_daily_preparation": {
     "recorded_jst": "2026-12-17T18:22:11.900+09:00",
@@ -3561,5 +3561,42 @@
       "promoted_formal_edges": 0
     },
     "next": "In H01-E03 check whether official source contains incident new severe admissions / age-adjusted onset definition for the same period. If not, retain stock outcome as burden proxy only and document its limitations. Then continue H01 E04–E08 readiness in hypothesis order. Do not run M01–M09."
+  },
+  "stage343_h01_e03_official_severity_source_review": {
+    "stage": 343,
+    "recorded_jst": "2026-12-19T19:32:00+09:00",
+    "scope": "H01-E03 official-source gap review; no formal analysis",
+    "sources": [
+      {
+        "url": "https://www.mhlw.go.jp/content/10906000/001062913.pdf#page=21",
+        "measurement": "Ishikawa, Ibaraki, Hiroshima diagnosed cases Jan-Aug 2022, age strata, two-month notification cohorts, follow-up through treatment end or 30 days after period end; composite severe or death including deaths without severe criteria; not national incident severe onset series",
+        "status": "SUPPLEMENT_CANDIDATE_TABLE_NOT_EXTRACTED"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10601000/000887500.pdf#page=4",
+        "measurement": "HER-SYS age and period severity category report counts; Jan 2022 partial and subject to updates",
+        "status": "SUPPLEMENT_CANDIDATE"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/000877239.pdf#page=46",
+        "measurement": "severity at notification, approximately 60% severity entry coverage, seven-day moving average, not subsequent severe onset",
+        "status": "DISTINCT_MEASUREMENT"
+      },
+      {
+        "url": "https://covid19.mhlw.go.jp/public/aboutdata.html",
+        "measurement": "official surveillance data definitions and small-cell suppression",
+        "status": "SOURCE_DEFINITION"
+      }
+    ],
+    "existing_stock_weeks": 126,
+    "pre_reporting_change_weeks": 124,
+    "lag_weeks": [
+      123,
+      122,
+      121
+    ],
+    "national_incident_severe_series": "NOT_LOCATED_IN_REVIEWED_SOURCES",
+    "formal_status": "UNCHANGED_NOT_AUTHORIZED",
+    "next": "Extract complete age-specific two-month cohort table from MHLW 001062913 p21 and verify denominator/composite definition; preserve regional scope, then continue H01 E04–E08. No formal M01–M09."
   }
 }
