@@ -1,0 +1,77 @@
+{
+  "audit_id": "DOT-AUD-20261220-384",
+  "recorded_jst": "2026-12-20T01:00:34+09:00",
+  "pinned_head": "3725affaeb54e3bfb837896345023fd0c2b628c2",
+  "scope": "Bounded full census, E01 current and lagged reported positive rates, May 11 2020–September 25 2022, 47 prefectures, 124 Monday–Sunday weeks. Independent computation from previously directly authenticated original, not a second source retrieval.",
+  "sample": {
+    "N": 5828,
+    "k": 5828,
+    "rate": 1,
+    "numeric_checks": 23077,
+    "expected_structural_blanks": 235,
+    "discrepancies": 0
+  },
+  "inputs": {
+    "panel": {
+      "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv",
+      "blob": "4f34a76126d33fa64cb9dce28f7b64b469dde5b1"
+    },
+    "numerator": {
+      "path": "data/raw/mhlw/covid19/newly_confirmed_cases_daily.csv",
+      "blob": "0c5cc6b9c407230a5a2530bb784ddaaeda8e3de6",
+      "sha256": "6493df56c3b46ee15bae36e69de1c176562e8535efd95b0aa15452d61e6ad9d7",
+      "source": "https://www.mhlw.go.jp/stf/covid-19/open-data.html",
+      "prior_original_audit": "data/audits/DOT-AUD-20261216-227_E00_1_PREFECTURE_CASE_OFFICIAL_BYTES.json"
+    },
+    "denominator": {
+      "path": "data/analysis_ready/priority_population_denominator_20261216.csv",
+      "blob": "59fc6ec3f3ae639167f8e8b523b701aad54f80c1",
+      "prior_original_audit": "data/audits/DOT-AUD-20261216-228_PREFECTURE_POPULATION_DENOMINATOR_ORIGINALS.json"
+    }
+  },
+  "method": "Date×prefecture by explicit Roman-name-to-JIS-order mapping; sum published daily counts and divide by Oct 1 population of each contributing week's year, times 100,000. Mean four distinct prior weekly rates. Keep out-of-panel lag slots blank; do not treat as zero. Tolerance 1e-6; exact denominator.",
+  "results": {
+    "N": 5828,
+    "sourceDailyCoordinates": 40796,
+    "epochs": {
+      "pre_20220926": 5828
+    },
+    "pre": 3290,
+    "post": 2538,
+    "stats": {
+      "population": {
+        "match": 5828,
+        "mismatch": 0,
+        "blank": 0,
+        "max": 0
+      },
+      "weekly_positive_reports_per_100k": {
+        "match": 5828,
+        "mismatch": 0,
+        "blank": 0,
+        "max": 4.998730540606289e-9
+      },
+      "prior_1week_reports_per_100k": {
+        "match": 5781,
+        "mismatch": 0,
+        "blank": 47,
+        "max": 4.998730540606289e-9
+      },
+      "prior_4week_mean_reports_per_100k": {
+        "match": 5640,
+        "mismatch": 0,
+        "blank": 188,
+        "max": 4.891175686694282e-9
+      }
+    },
+    "mismatches": []
+  },
+  "source_definition": {
+    "notice": "https://www.mhlw.go.jp/content/000830402.pdf#page=1",
+    "notice_date": "2021-09-03",
+    "effective_date": "2021-09-13",
+    "note": "The notice states local provisional figures stay for 14 days and the series switches to HER-SYS at day 15 from the indicated operational date. The two numbers use different dating conventions. This establishes a publication/revision rule, not the precise historical rows affected in this archived version. Pre_20220926 is only a cutoff label, not a proof of homogeneous origin. Reported positive cases are not infection-onset counts or all infections."
+  },
+  "replay": "node data/audits/dot_20261220_384/replay.mjs data/raw/mhlw/covid19/newly_confirmed_cases_daily.csv data/analysis_ready/priority_population_denominator_20261216.csv data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv",
+  "next": "Confirm archived-version date/backfill rules before claiming stable reporting. Do not promote or recode based on notice alone. No fresh inference, permission or HOLD changes."
+}
