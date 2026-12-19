@@ -169,8 +169,8 @@ epoch_targets={
 }
 for epoch,expected_epoch in epoch_targets.items():
     selected=[
-        r for r in a
-        if (r["week_start"]<="2021-09-06" if epoch=="before_20210913"
+        r for r in rows
+        if valid(r) and (r["week_start"]<="2021-09-06" if epoch=="before_20210913"
             else r["week_start"]>="2021-09-20")
     ]
     # a already requires exact emergency/priority exposure and finite prior case reports.
