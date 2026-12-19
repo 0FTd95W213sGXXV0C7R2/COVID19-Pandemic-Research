@@ -4196,3 +4196,8 @@ RESEARCH_INDEX、変数正本、既存データディレクトリ14箇所を参�
 ## 第318段階：直接予防行動公表値補完
 記録日時JST：2026-12-19T14:26:58.322+09:00
 索引・引継ぎ確認後、ESRI図表2 https://www.esri.cao.go.jp/jp/esri/content/e_dis383.pdf#page=8 から10行、Shimizu https://pubmed.ncbi.nlm.nih.gov/34894762/ から7行、CDC EID図1 https://wwwnc.cdc.gov/eid/article/29/9/pdfs/22-1754.pdf#page=5 から28行、計45行を取得・保存。抽出テキスト確認、画像未照合。ESRI手洗い・うがい複合、Shimizu自己申告CLIで確定感染ではない。CDC調査波の正確な実施日・標本数未確認。内閣官房旧URL https://www.cas.go.jp/jp/seisaku/ful/bunkakai/corona19.pdf#page=141 の月次マスクグラフ抽出テキスト確認、系列対応不明のため未転記。異なる調査を連結しない。data/analysis_ready/H01_DIRECT_PREVENTIVE_BEHAVIOR_PUBLISHED_20261219.csv commit dff58050b53a555c74cfdacb3fbc4924573f97cf 読み戻し true。正式分析・L3変更なし、新規管理台帳なし。次は内閣官房グラフ画像照合とCDC調査期間確認。
+
+
+## 第319段階：予防行動原著表の全14指標補完
+記録日時JST：2026-12-19T14:29:01.912+09:00
+Kusama DOI 10.3201/eid2909.221754 原著 https://wwwnc.cdc.gov/eid/article/29/9/22-1754_article とPDF物理3頁Table1から14指標×4波×人数・割合112行追加、計157行。各波期間・分母 2020-08-25_to_2020-09-30:24651; 2021-02-08_to_2021-02-26:22350; 2021-09-27_to_2021-10-29:27348; 2022-02-01_to_2022-02-28:28963。延べ103312、実人数41510、全4波11804、20–79歳、常時実施。既存図系列28行は別保持・未許可。2020社会的距離41.8対既存41.9、うがい44.0対44.1、図画像未照合。人数から割合再計算最大差0.05233289454438861pt、許容超過[["social_distance",0,0.052257514908120584],["surface_sanitation",2,0.05233289454438861],["avoid_close_talking",2,0.051543074447863546]]。内閣官房旧PDFアクセス不能。表抽出テキスト使用、画像未照合。data/analysis_ready/H01_DIRECT_PREVENTIVE_BEHAVIOR_PUBLISHED_20261219.csv commit af20627f3442d6a0b17d072b084d370a98e9c4bf 読み戻し true。正式分析・L3変更なし、新規台帳なし。次は原著Table3社会属性別調整済み効果確認。
