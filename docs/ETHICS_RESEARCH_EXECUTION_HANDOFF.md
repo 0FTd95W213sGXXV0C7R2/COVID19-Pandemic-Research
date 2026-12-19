@@ -4913,3 +4913,14 @@ Nakamuraら（2025） PLOS Global Public Health https://journals.plos.org/global
   "next": "Reinspect source PDF page 20 visually or obtain alternate official table to resolve May-June rate/count discrepancies. Only if reconciled promote supplementary cohort candidate; then in H01 order check E04-E08 measurement readiness. Never overwrite existing weekly 126-row stock series."
 }
 ```
+
+
+## 第345段階：H01-E03 厚労省原典・公式転載とClopper–Pearson 95%CIの不整合検証
+
+記録日時（JST）：2026-12-19T19:38:11+09:00
+
+- [原典](https://www.mhlw.go.jp/content/10906000/001062913.pdf#page=21) と [別の厚労省公式転載](https://www.mhlw.go.jp/content/10900000/001232479.pdf#page=36) で2022年5～6月の公表数値の表記が一致。転載は独立原データではない。PDFページ画像の直接確認は未達で、テキスト表の照合に限定。
+- 年齢10階級×4二か月期間の40行、2022年5～6月に重症・死亡複合件数6行、死亡件数3行（合計9セル、重複を除き6行）の内部算術不整合を特定。公表率およびClopper–Pearson正確二項95%信頼区間を0.01パーセントポイント表示で同時再現する整数件数を検査したところ、20代1→2、30代5→3、50代4→3、60代7/2→9/3、70代14/7→12/6、90代以上16/15→20/19。これらは**率・CIからの逆算候補であり実測値の確定や訂正ではない**。
+- [既存補足CSV（23列に拡張）](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/H01_MHLW_3PREF_AGE_BIMONTH_SEVERE_DEATH_SUPPLEMENT_20261219.csv) に原典件数を保持したまま別掲載資料URL、転載一致フラグ、逆算候補、保留理由を追加。Blob `6bdb65409b80125d7d417baec168cc6a3d27530b`、コミット `d2dedeff684e74f2b887fb416cbe84aecf2917d0`、GitHub全文読戻し `PASS_EXACT`。
+- 真の件数・不整合原因の特定は未達。E03の全国週次126週重症**ストック**は変更なし。3県の二か月診断者コホート重症・死亡複合割合とは母集団・粒度が異なるため置換不可。`HOLD/NOT_AUTHORIZED`、正式84関係・方法論・分析許可変更なし。本分析M01～M09なし。
+- 次は独立元表訂正が取得できれば同表を再照合し、並行してH01-E04→E05の既存VRS・分母・感染報告/重症化発生指標の同定義可否を評価する。原資料不備のみを理由にH01全体の前進を停止しない。
