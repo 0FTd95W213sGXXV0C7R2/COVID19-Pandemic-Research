@@ -1,0 +1,25 @@
+name: Reproduce H01 E01 weighted DID
+on:
+  push:
+    branches: [research/acquisition-qa-r142]
+    paths:
+      - '.github/workflows/reproduce-h01-e01-did.yml'
+      - 'scripts/reproduce_h01_e01_weighted_did.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.11'
+      - run: python scripts/reproduce_h01_e01_weighted_did.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e01-numerical-reproduction
+          path: |
+            e01_reproduction.json
+            e01_event_profile.csv
