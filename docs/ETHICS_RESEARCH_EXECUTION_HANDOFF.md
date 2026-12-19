@@ -5013,3 +5013,15 @@ Nakamuraら（2025） PLOS Global Public Health https://journals.plos.org/global
 - 年齢7区分の陽性セル加算は全行公表総数に一致、3接種区分について陽性・重症・死亡の3指標計数を全て公表総数と一致確認。フォローアップは最大でも5月8日まで（4月末判明症例の追跡は短い）なので、接種群の真の最終重症化率・死亡率ではない。`接種なし・不明`を純粋な未接種対照に読み替えず、年齢・検査・既往感染・発症後観察期間も調整しない。
 - [補足データCSV 24行×27列](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/H01_OSAKA_VAX_HISTORY_AGE_SEVERE_DEATH_COHORT_202204_CANDIDATE.csv)を保存：Blob `46ad460b6bf212c12bb1391c64e79ee45700bdff`、commit `d6d5a83723f3619c791a5b302a5ab8bbc7182d63`、全文読戻しPASS。[既存変数一覧CSV正本](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/management/ETHICS_REQUIRED_VARIABLE_REGISTER_20261217.csv)のE00-13、E00-7、E00-8の備考に出典・保存CSV・限定事項・JST日時を追記し既存138行維持、Blob `946995c556865dd377dca525ac23e1bcb4e049cc`、commit `0a33dff4bd5ec2fb5b275f42fbf91d877cc829be`、全文読戻しPASS。
 - 本件は**大阪府の陽性者を条件とした観察コホート**であり、全国接種者人口・真の新規重症化発生の日次系列ではない。全国E04単週表や全国重症者ストックとの集団/測定互換性なし。正式H01-E05 `HOLD/NOT_AUTHORIZED`、正式84関係の昇格0、M01～M09未実施。次は長期追跡データの有無と未接種・不明分離可能性、重症化発症日/診断日/年齢の対応を優先検証。
+
+
+## 第353段階：H01-E05 大阪府4月コホート再掲載照合・別個の6月陽性コホート取得
+
+記録日時JST：2026-12-19T19:57:28+09:00
+
+- [大阪府第76回対策本部会議公式一括資料（該当ページ）](https://www.pref.osaka.lg.jp/documents/4747/ikkatsu_1.pdf#page=19)に第352段階の[厚労省掲載大阪府4月表](https://www.mhlw.go.jp/content/10900000/000940739.pdf#page=30)と一致する100,340陽性／3回接種11,172／重症10・死亡13（2人重複）の記述が存在することを確認。**これは同じ大阪府報告の転載元であり、独立の患者原票や4月集団の追跡延長ではない**。4月陽性者の重症死亡期限5/8を延ばした対応原表は今回確認した公開資料では見つからず、存在しないとは断定しない。
+- [大阪府第78回対策本部会議・2022年6月の年齢×接種歴×重症死亡表](https://www.pref.osaka.lg.jp/documents/4749/1-1_kansenzyoukyou0711.pdf#page=22)を追加取得。2022/6/1～6/30新規陽性40,373、重症13、死亡33（7/3時点）。接種歴別：3回 8,576陽性・2重症・10死亡、1～2回 9,707陽性・2重症・6死亡、未接種又は接種歴不明 22,090陽性・9重症・17死亡。**6月は4月100,340人の追加追跡ではなく、別人からなる別期間の新規陽性者コホート。** 従って共通患者IDで結合・追跡期間を延長・単純リスク差計算は不可。
+- 年齢7区分×接種歴3区分=21実測セルを転記、3接種区分の公表総計は独立観測ではない3行で保存。年齢別新規陽性者内訳7/7一致、接種歴別の陽性・重症・死亡総計9/9一致。重症・死亡が重複する人数は6月表では不明、両者を加算して一意の死亡・重症複合イベントにしない。6月末の陽性者は7/3まで高々3日しか追跡されていない可能性がある。未接種/不明も分離できず、調整群も未設定。
+- [2022年6月・別コホート補足CSV、24行×27列](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/H01_OSAKA_VAX_HISTORY_AGE_SEVERE_DEATH_COHORT_202206_CANDIDATE.csv)新規保存、Blob `92d57446e94fbcf243ac854e5562dd7d40d3e08b`、commit `5eddd6ab735896fc0dd9bf9877fec3ecdd3bdfc3`、全文読み戻しPASS。[既存変数管理CSV正本](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/management/ETHICS_REQUIRED_VARIABLE_REGISTER_20261217.csv)はE00-13/E00-7/E00-8の3行のみ追記、全138行維持、Blob `f23e115022b3ece4394b4d1f142283f4cdfb8b68`、commit `09b3b8b2a7e5a5551b5e2223dab88bddce52607c`、読戻しPASS。
+- PDF画像スクリーンショットがエラーで取得不能のためPDFテキスト/抽出テーブル照合のみ。原典や個票にアクセスできたとの主張はしない。重症定義、接種履歴不明/未接種混在、追跡欠損、感染発見率を区別する。**H01-E05 HOLD/NOT_AUTHORIZED、M01～M09未実施、正式84関係の昇格なし。**
+- 次は固定コホートを継続追跡する公式修正表や接種歴不明の独立集計を、公開医療統計・観察研究の範囲で再探索する。直接効果を主張せず、まず定義・接種時期・年齢・真の重症発症日・比較母集団を揃える。
