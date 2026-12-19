@@ -193,3 +193,31 @@ remaining=[c for c in D0 if c not in neighbors]
 border=scm_fit(T0,remaining)
 pathlib.Path("e01_scm_quality_border.json").write_text(json.dumps(dict(quality=quality,excluded=sorted(set(D0)&neighbors),remaining=remaining,border=border),indent=2))
 print("SCM_QUALITY_BORDER",json.dumps(dict(quality=quality,excluded=sorted(set(D0)&neighbors),remaining=remaining,border=border)))
+
+# Covariate-augmented SCM: training-only covariates, equal block weights.
+def cov_scm(lam):
+    t=T0; d=D0; n=len(d)
+    def yy(c,k): return float(rows[c,allweeks[i+k]]["residential_week_mean"])
+    def cov(c):
+        return [math.log(float(rows[c,allweeks[i-9]]["population"])),st.mean(math.log1p(float(rows[c,allweeks[i+k]]["weekly_positive_reports_per_100k"])) for k in range(-16,-8))]
+    cv={c:cov(c) for c in t+d}
+    scales=[st.stdev(cv[c][j] for c in t+d) for j in range(2)]
+    x=[[yy(c,k)-st.mean(yy(j,k) for j in t) for k in range(-16,-8)] for c in d]
+    z=[[(cv[c][j]-st.mean(cv[a][j] for a in t))/scales[j] for j in range(2)] for c in d]
+    q=[[st.mean(a*b for a,b in zip(x[j],x[k]))+lam*st.mean(a*b for a,b in zip(z[j],z[k]))+(.1 if j==k else 0) for k in range(n)] for j in range(n)]
+    w=[1/n]*n
+    for it in range(1000000):
+        g=[sum(a*b for a,b in zip(row,w)) for row in q]
+        j=max((j for j in range(n) if w[j]>0),key=lambda j:g[j]); k=min(range(n),key=lambda k:g[k])
+        residual=g[j]-g[k]
+        if residual<1e-10: break
+        delta=min(w[j],residual/(q[j][j]+q[k][k]-2*q[j][k]))
+        w[j]-=delta; w[k]+=delta
+    else: raise RuntimeError("cov SCM nonconvergence")
+    def gg(k): return st.mean(yy(c,k) for c in t)-sum(v*yy(c,k) for c,v in zip(d,w))
+    a=[gg(k) for k in range(-16,-8)]; v=[gg(k) for k in range(-8,0)]; p=[gg(k) for k in range(1,5)]
+    return dict(lam=lam,train=math.sqrt(st.mean(a0*a0 for a0 in a)),holdout=math.sqrt(st.mean(v0*v0 for v0 in v)),adjusted=st.mean(p)-st.mean(v),post=st.mean(p),balance=[sum(w[k]*z[k][j] for k in range(n)) for j in range(2)],ess=1/sum(a0*a0 for a0 in w),kkt=residual,weights=dict(zip(d,w)))
+cov_results=[cov_scm(lam) for lam in (0,.1,1,10)]
+assert abs(cov_results[0]["adjusted"]-base["adjusted"])<1e-6
+pathlib.Path("e01_scm_covariates.json").write_text(json.dumps(cov_results,indent=2))
+print("SCM_COVARIATES",json.dumps(cov_results))
