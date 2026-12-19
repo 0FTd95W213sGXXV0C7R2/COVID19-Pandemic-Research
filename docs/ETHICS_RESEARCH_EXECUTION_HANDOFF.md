@@ -4131,3 +4131,8 @@ RESEARCH_INDEX、変数正本、既存データディレクトリ14箇所を参�
 ## 第305段階：HER-SYS追加資料と定義変更の確認
 記録日時JST：2026-12-19T14:03:56.834+09:00
 索引・引継ぎ・既存HER-SYS 6行確認後追加調査。集計時点2022-01-24 https://www.mhlw.go.jp/content/10900000/000888039.pdf#page=72 、03-14 https://www.mhlw.go.jp/content/10900000/000922127.pdf#page=71 、04-04 https://www.mhlw.go.jp/content/10900000/000926428.pdf#page=71 、04-11 https://www.mhlw.go.jp/content/10900000/000928856.pdf#page=71 。2021年第48週から接種歴未入力を不明として分離（以前は未接種扱い）、重症は発生届時点で不完全、死亡は診断後60日以内で入力遅延・漏れ、接種から感染までの日数未考慮。集計時点を独立観測期間と扱わない。4月11日資料72頁画像取得失敗、数値未抽出、年齢区分整合未確認。VRS行政資料 https://cio.go.jp/sites/default/files/uploads/documents/covid19_vaccine_explanatory_meeting_21210310_1830.pdf#page=6 は住民票消除に伴う死亡フラグ更新（コード2）を確認、公開NDJSONのdeceasedとの厳密対応は未確認。死亡フラグを接種起因死亡と解釈しない。新規数値0、正式分析・L3変更なし、新規台帳なし。次は最新HER-SYS資料71–72頁の実数値取得を優先し、図のみなら精密値を捏造しない。直接予防行動の同資料75頁も候補。
+
+
+## 第306段階：接種歴別陽性者数と分母の直接取得
+記録日時JST：2026-12-19T14:05:05.309+09:00
+索引・引継ぎ確認。4月11日PDF本体取得不可、代替厚労省資料 https://www.mhlw.go.jp/content/10900000/000937646.pdf#page=3 の2022-04-18〜24集計から検索で表示された2年齢区分5セルを保存 data/analysis_ready/H01_VACCINATION_STATUS_AGE_CASES_PUBLISHED_20261219.csv、commit 056db0a8d44582567f4ce18c99c3f4a8e74245d3、読み戻し true。再計算 [{"age":"0-11","status":"unvaccinated","recomputed":433.71444554600777,"published":433.7},{"age":"12-19","status":"unvaccinated","recomputed":352.2889016614912,"published":352.3},{"age":"12-19","status":"dose2_excluding_dose3","recomputed":263.134732411005,"published":263.1},{"age":"12-19","status":"dose3","recomputed":94.56140581289975,"published":94.6}]。0–11歳の接種別内訳は非掲載、ゼロ補完禁止。12–19歳接種歴不明13111、分母なし。5月2日参照、期間末分母、住民基本台帳人口とVRS使用。感染研資料の2021年第48週変更と厚労省ADB資料の2022-05-11提出分変更を区別（https://www.mhlw.go.jp/stf/kaiken/daijin/0000194708_00456.html）。他年齢・他週・重症死亡未取得。正式分析なし、L3変更なし、新規台帳なし。次は同表残余年齢と複数週の取得。
