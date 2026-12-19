@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-19T15:12:25.834+09:00",
+  "recorded_jst": "2026-12-19T15:19:08.532+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -254,7 +254,7 @@
     }
   ],
   "stage": "H02 42 snapshots acquired; 125 candidate readiness lower-bound baseline registered",
-  "next": "H01-E01/E02を継続。ADB検査の893県週について原資料ごとの全数値照合（今回は別時点PDFの9セルのみPASS）、9/26以前の検査報告・自治体ごとの定義整合を優先。残110県週は欠測のまま、8/29・9/12・9/19各36県について第99・100・101回ADB資料２－１の47県表をPDF画像で独立確認できた場合のみ追加入力（同列の数値置換は不可）。2020年の2県週は原典探索。直接予防行動同一県週は引き続き未確認。正式統計分析は禁止、H08へ移行しない。",
+  "next": "H01-E01/E02継続。残る2022年8月29日・9月12日・9月19日開始週×36県＝108県週は、ADB第99・100・101回資料から47県分の数値・7日週を確証できる場合のみ補完。第99/100回PDFの解析テキストでは不足36県値を検証できなかったため未収録を保持。既存893県週の公表元別の独立数値照合、直接マスク等の県週データの探索に注力。正式分析M01–M09未許可、H08独立ターンは行わない。",
   "analysis_permission": "NOT_GRANTED",
   "h01_vrs_daily_preparation": {
     "recorded_jst": "2026-12-17T18:22:11.900+09:00",
@@ -2892,5 +2892,97 @@
       "new_ledgers_created": 0,
       "independent_H08_work": 0
     }
+  },
+  "stage334_h01_test_recovery": {
+    "recorded_jst": "2026-12-19T15:19:08.532+09:00",
+    "scope": "H01-E01/E02 ONLY",
+    "source": {
+      "title": "MHLW COVID-19 Advisory Board 2022-06-23 compiled prefecture weekly PCR test table (retrospective 2020 observations)",
+      "url": "https://www.mhlw.go.jp/content/10900000/000955784.pdf#page=47",
+      "published_date": "2022-06-23",
+      "method": "Official MHLW PDF parsed table text; PDF screenshot unavailable via web; two specific year-2020 province/week cells inspected. No guesswork."
+    },
+    "new_cells": [
+      {
+        "week_start": "2020-08-10",
+        "prefecture_code": "29",
+        "prefecture": "奈良県",
+        "week_end": "2020-08-16",
+        "mhlw_retrospective_2020_pcr_test_events": 1404,
+        "existing_toyokeizai_negative_difference": -4195
+      },
+      {
+        "week_start": "2020-08-31",
+        "prefecture_code": "47",
+        "prefecture": "沖縄県",
+        "week_end": "2020-09-06",
+        "mhlw_retrospective_2020_pcr_test_events": 3513,
+        "existing_toyokeizai_negative_difference": -480
+      }
+    ],
+    "main_csv": {
+      "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv",
+      "old_blob": "1cb7b1e337e05ea3944161b74ff352ea948b42c8",
+      "new_blob": "462b8f331817b9999e4f7fb1c9ffe4f11dbe4479",
+      "commit": "78e33ce4267643211cfaaf3fa6becfc837fdaa2a",
+      "rows": 5828,
+      "columns_before": 38,
+      "columns_after": 45,
+      "original_38_columns_preserved_exactly": true,
+      "added_columns": [
+        "mhlw_retrospective_2020_pcr_test_events",
+        "mhlw_retrospective_2020_source_url",
+        "mhlw_retrospective_2020_publication_date",
+        "mhlw_retrospective_2020_data_status",
+        "current_any_test_including_retro_flag",
+        "next_1week_any_test_including_retro_flag",
+        "next_2week_any_test_including_retro_flag"
+      ],
+      "new_values_status": "NOT_AUTHORIZED_MHLW_ADB_2020_PCR_RETROSPECTIVE_PARSED_PDF_TEXT",
+      "readback_exact": true
+    },
+    "coverage": {
+      "old_test_candidate_coverage": 5718,
+      "new_coverage": 5720,
+      "old_missing": 110,
+      "new_missing": 108,
+      "missing_by_week": {
+        "2022-08-29": 36,
+        "2022-09-12": 36,
+        "2022-09-19": 36
+      },
+      "future_flag_one_week_yes": 5673,
+      "future_flag_one_week_missing_as_out_of_window": 47,
+      "future_flag_two_weeks_yes": 5626,
+      "future_flag_two_weeks_missing_as_out_of_window": 94
+    },
+    "lagged_network": {
+      "exposure": "policy(t)",
+      "mediator": "residential mobility(t+1) proxy",
+      "outcome": "reported cases(t+2)",
+      "previous_joint_candidates": 5436,
+      "now_joint_candidates": 5438,
+      "added_exposure_keys": [
+        "2020-07-27|29",
+        "2020-08-17|47"
+      ],
+      "both_policy_zero": true,
+      "no_effect_estimated": true
+    },
+    "source_mismatch": {
+      "mhlw_adb_2022_pcr_antigen_total_vs_mhlw_pcr_only_47": "UNRESOLVED_SEPARATE_SERIES",
+      "two_2020_toyokeizai_negative_differences": "unchanged in original column; negative reports do not qualify as valid testing counts",
+      "population_scope": "MHLW PCR 2020 retrospective and ADB combined PCR+antigen 2022 are never pooled as a homogeneous series"
+    },
+    "further_2022_evidence": {
+      "candidate_99_100_adb_pdf": "looked up; 47 prefecture weekly table for the 108 missing keys not verified; no numeric values added",
+      "candidate_101": "contains selected 11 region series, not 36 missing",
+      "count_retained": 108
+    },
+    "analysis_permission": "NOT_AUTHORIZED",
+    "formal_84_relation_promotions": 0,
+    "formal_statistical_tests": 0,
+    "new_ledgers": 0,
+    "independent_h08_work": 0
   }
 }
