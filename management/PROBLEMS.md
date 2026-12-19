@@ -1780,3 +1780,8 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 - 2026-12-19T23:30:25+09:00（JST、Dot）、P1、READY_FOR_VALIDATION。研究側のPythonリテラル修正は保持。その後に残った再現不一致を確認し、全対象群の標準化尺度だけ固定。既報の除外条件31/31、イベント週12/12、偽介入・事前傾き2/2を再現。[実行証拠](../data/audits/DOT-AUD-20261219-381_H01_E01_WEIGHTED_DID_REPLAY.json)。修正SHAの既存Actions成功と研究側読み戻しが完了条件。因果判定・採否・HOLDは変更なし。
 
 - 2026-12-20T00:00:56+09:00（JST、Dot）／DOT-H01-E01-DID-REPLAY-SCALE-01：[修正後Actions](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/actions/runs/50499210095)成功。ZIPハッシュ一致、独立環境とのJSON数値1,385/1,385・イベント12/12一致（許容差1e-6）。[成果物・照合](../data/audits/DOT-AUD-20261219-381_H01_E01_WEIGHTED_DID_REPLAY.json)。研究側の明示確認待ちのためREADY_FOR_VALIDATIONを維持。
+
+
+## DOT-H01-YOUGOV-REGIONAL-WINDOW-01｜YouGovの地方別実回答範囲に全国の回答日が転記
+
+- 2026-12-20T01:32:37+09:00（JST、Dot）、P1、READY_FOR_VALIDATION。元CSVでは地方の `response_min_date`／`response_max_date` が全件全国波の範囲と一致し、うち168地方×調査回で原票の地方別実回答と異なる。地域の政策・感染報告に結合する場合に期間がずれる。2列2,088セルのみ修正、率・件数・欠測・全国結合候補不変。発生機構は全国波範囲の流用と整合し、元実装は未確認。[原典・再検証](../data/audits/DOT-AUD-20261220-385_H01_YOUGOV_ORIGINAL_WEIGHT_WINDOWS.json)。研究側で地方範囲の既存転記を確認するまで未解消扱い、地域・期間を使う推定は追加しない。
