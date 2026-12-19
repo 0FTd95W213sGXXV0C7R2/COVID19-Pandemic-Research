@@ -5434,3 +5434,8 @@ run50500158094 job155821503872、run50500328741 job155822029032 とも全ステ�
 ## H01 E01 M12 感染・人口共変量感度実装、外部図表候補確認
 記録日時JST：2026-12-19T23:46:29.773+09:00
 学習8週のみのlog1p週次陽性報告率平均とlog人口を参加地域SDで標準化、住宅誤差平均+lambda×共変量誤差平均+ridge .1、lambda 0,.1,1,10全報告。検証8週は最適化不使用。lambda0基準照合1e-6。探索的、感染実数ではなく報告率。コード 4b8accecf8144a95ec40833863798afb3569dbaa 読み戻し true、workflow 2cd408c327aac0d6f915a84f23a0fbc6977eb1a1、実行未確認。図表候補Posit Cloud無料枠25時間/月、1GB、1CPU、最大1時間/実行、ブラウザRStudio https://posit.cloud/plans/free https://posit.cloud/ ; ggplot2 PDF SVG TIFF PNG 対応、寸法dpi指定 https://ggplot2.tidyverse.org/reference/ggsave.html 。公式資料確認、iPad実地・接続未確認、ユーザー承認待ち、図表生成なし。因果HOLD、E02停止。
+
+
+## 外部図表環境承認・共変量SCM実行確認
+記録日時JST：2026-12-19T23:48:37.636+09:00
+ユーザー明示承認によりPosit Cloud＋ggplot2正式採用。main最上位計画commit ae9823b403d240476e0861e8812e44ca6c029ab0 読み戻しPASS。実接続・iPad・出力品質未検証。run50500763470 状態 in_progress。数値未取得。 因果HOLD、E02停止。
