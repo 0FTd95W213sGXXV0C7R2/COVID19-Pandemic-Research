@@ -145,3 +145,38 @@ assert abs(diagnostics[0]["placebo"]-.030328133874299557)<1e-6
 assert abs(diagnostics[1]["placebo"]-(-.21990764882822023))<1e-6
 pathlib.Path("e01_scm_diagnostics.json").write_text(json.dumps(dict(holdout=diagnostics,scm=scm),indent=2))
 print("SCM_DIAGNOSTICS",json.dumps(dict(holdout=diagnostics,scm=scm)))
+
+# SCM donor exclusion and same-size pseudo-treated groups.
+import itertools
+i=allweeks.index("2021-05-10")
+T0=["10","17","43"]; D0=scm[0]["donors"]
+def scm_fit(t,d):
+    def y0(c,k): return float(rows[c,allweeks[i+k]]["residential_week_mean"])
+    x=[[y0(c,k)-st.mean(y0(j,k) for j in t) for k in range(-16,-8)] for c in d]
+    n=len(d); w=[1/n]*n
+    q=[[st.mean(v*z for v,z in zip(x[j],x[k]))+(.1 if j==k else 0) for k in range(n)] for j in range(n)]
+    g=[sum(v*z for v,z in zip(row,w)) for row in q]
+    for it in range(1000000):
+        j=max((j for j in range(n) if w[j]>0),key=lambda j:g[j]); k=min(range(n),key=lambda k:g[k])
+        residual=g[j]-g[k]
+        if residual<1e-10: break
+        delta=min(w[j],residual/(q[j][j]+q[k][k]-2*q[j][k]))
+        w[j]-=delta; w[k]+=delta
+        g=[sum(v*z for v,z in zip(row,w)) for row in q]
+    else: raise RuntimeError("SCM nonconvergence")
+    def gg(k): return st.mean(y0(c,k) for c in t)-sum(v*y0(c,k) for c,v in zip(d,w))
+    a=[gg(k) for k in range(-16,-8)]; v=[gg(k) for k in range(-8,0)]; p=[gg(k) for k in range(1,5)]
+    return dict(train=math.sqrt(st.mean(z*z for z in a)),holdout=math.sqrt(st.mean(z*z for z in v)),post=st.mean(p),adjusted=st.mean(p)-st.mean(v),ess=1/sum(z*z for z in w),gap=residual)
+loo=[dict(excluded=c,**scm_fit(T0,[d for d in D0 if d!=c])) for c in D0]
+expected=[{"excluded":"02","train":0.06350140910180914,"holdout":0.21550180672204283,"post":0.7306567261192194,"adjusted":0.8903298154415409,"ess":8.428760078103883,"gap":9.206291284868939e-11},{"excluded":"03","train":0.06350140910180914,"holdout":0.21550180672204283,"post":0.7306567261192194,"adjusted":0.8903298154415409,"ess":8.428760078103883,"gap":9.206291284868939e-11},{"excluded":"05","train":0.06350140910180914,"holdout":0.21550180672204283,"post":0.7306567261192194,"adjusted":0.8903298154415409,"ess":8.428760078103883,"gap":9.206291284868939e-11},{"excluded":"06","train":0.06350140910180914,"holdout":0.21550180672204283,"post":0.7306567261192194,"adjusted":0.8903298154415409,"ess":8.428760078103883,"gap":9.206291284868939e-11},{"excluded":"07","train":0.06245271418805961,"holdout":0.2134512204184665,"post":0.7335100393483458,"adjusted":0.8893416165218468,"ess":8.290988555509323,"gap":8.061494527478175e-11},{"excluded":"08","train":0.1379732468485303,"holdout":0.37439211640209025,"post":0.6015882168972437,"adjusted":0.8927670862588653,"ess":4.874863851246965,"gap":8.074872714924908e-11},{"excluded":"15","train":0.06350140917149355,"holdout":0.21550180684763248,"post":0.7306567257241563,"adjusted":0.8903298153409505,"ess":8.428760084391374,"gap":8.991144981318477e-11},{"excluded":"16","train":0.06136082936803432,"holdout":0.2304952238391146,"post":0.7138578932005484,"adjusted":0.8871626433485268,"ess":7.941541150218384,"gap":8.88014731192932e-11},{"excluded":"18","train":0.06328118831513971,"holdout":0.20190521852592844,"post":0.7236288988050397,"adjusted":0.8667684808894973,"ess":8.3456878461014,"gap":9.934343278561464e-11},{"excluded":"19","train":0.06244066112319137,"holdout":0.22211482367598373,"post":0.7194296540752465,"adjusted":0.8863790442862272,"ess":8.326852984714701,"gap":9.176505041952332e-11},{"excluded":"20","train":0.06410015589674845,"holdout":0.21443462156533666,"post":0.6656950175111047,"adjusted":0.8235753176315773,"ess":8.166170856058997,"gap":9.655486132853497e-11},{"excluded":"22","train":0.06350140911160344,"holdout":0.215501806588804,"post":0.7306567260082033,"adjusted":0.8903298153129403,"ess":8.428760078987615,"gap":9.21781748153272e-11},{"excluded":"25","train":0.06550632465243475,"holdout":0.19595284412079414,"post":0.7166961133427157,"adjusted":0.848894917757843,"ess":7.59106079836608,"gap":9.741963138965026e-11},{"excluded":"29","train":0.0726383252856947,"holdout":0.1288684249316185,"post":0.8427555434084417,"adjusted":0.8943956042785697,"ess":7.460214067076497,"gap":9.497406680547549e-11},{"excluded":"30","train":0.06350140911147707,"holdout":0.21550180639782918,"post":0.730656726640637,"adjusted":0.8903298156662172,"ess":8.42876007897616,"gap":9.024085298459106e-11},{"excluded":"31","train":0.06402058911700301,"holdout":0.21703187808083463,"post":0.7213056341442958,"adjusted":0.8850377995440624,"ess":8.432507219359035,"gap":6.609445282745874e-11},{"excluded":"32","train":0.0646838283880544,"holdout":0.21972616518682586,"post":0.720241493336317,"adjusted":0.8861597525451725,"ess":8.497178553496916,"gap":9.632748765309174e-11},{"excluded":"35","train":0.06335894100711154,"holdout":0.2205826587861915,"post":0.7453723232145448,"adjusted":0.9082640613129057,"ess":8.34428169756879,"gap":9.645314061335064e-11},{"excluded":"36","train":0.06350140910180914,"holdout":0.21550180672204283,"post":0.7306567261192194,"adjusted":0.8903298154415409,"ess":8.428760078103883,"gap":9.206291284868939e-11},{"excluded":"37","train":0.0637722675898395,"holdout":0.20454019188548336,"post":0.7740427390429228,"adjusted":0.9189664119944866,"ess":8.249371859156502,"gap":8.010259122670504e-11},{"excluded":"39","train":0.06350140910180914,"holdout":0.21550180672204283,"post":0.7306567261192194,"adjusted":0.8903298154415409,"ess":8.428760078103883,"gap":9.206291284868939e-11},{"excluded":"41","train":0.0744205353894034,"holdout":0.24640030702259827,"post":0.7456353796308606,"adjusted":0.9188478010353878,"ess":8.001175921122929,"gap":9.65487863269221e-11},{"excluded":"42","train":0.06798928488482232,"holdout":0.2337539933898887,"post":0.7700975622098198,"adjusted":0.9564412526769145,"ess":7.653860124549485,"gap":9.362740097107469e-11},{"excluded":"44","train":0.06350140906761965,"holdout":0.21550180675396813,"post":0.7306567257962178,"adjusted":0.8903298151263881,"ess":8.428760075018998,"gap":9.113159879503563e-11},{"excluded":"45","train":0.06095354654101113,"holdout":0.2117118155590565,"post":0.7485171558370334,"adjusted":0.9048307440232636,"ess":8.105209990475071,"gap":9.549968454924951e-11},{"excluded":"46","train":0.06350140911592486,"holdout":0.2155018066632929,"post":0.7306567265225437,"adjusted":0.8903298157914186,"ess":8.42876007937755,"gap":8.971180742722851e-11}]
+for a,b in zip(loo,expected):
+    assert a["excluded"]==b["excluded"]
+    assert max(abs(a[k]-b[k]) for k in ("train","holdout","post","adjusted","ess"))<1e-6
+# Deterministic exhaustive donor-only placebo groups, not a randomization test.
+placebos=[]
+for t in itertools.combinations(D0,3):
+    placebos.append(dict(treated=t,**scm_fit(t,[d for d in D0 if d not in t])))
+base=scm_fit(T0,D0)
+summary=dict(n=len(placebos),abs_exceed=sum(abs(p["adjusted"])>=abs(base["adjusted"]) for p in placebos),positive_exceed=sum(p["adjusted"]>=base["adjusted"] for p in placebos))
+pathlib.Path("e01_scm_sensitivity.json").write_text(json.dumps(dict(base=base,loo=loo,placebos=placebos,summary=summary),indent=2))
+print("SCM_SENSITIVITY",json.dumps(summary))
