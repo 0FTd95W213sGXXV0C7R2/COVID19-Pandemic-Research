@@ -180,3 +180,16 @@ base=scm_fit(T0,D0)
 summary=dict(n=len(placebos),abs_exceed=sum(abs(p["adjusted"])>=abs(base["adjusted"]) for p in placebos),positive_exceed=sum(p["adjusted"]>=base["adjusted"] for p in placebos))
 pathlib.Path("e01_scm_sensitivity.json").write_text(json.dumps(dict(base=base,loo=loo,placebos=placebos,summary=summary),indent=2))
 print("SCM_SENSITIVITY",json.dumps(summary))
+
+# Fit-quality sensitivity, descriptive only; no exchangeability assumption.
+quality=[]
+for multiplier in (1,2,3,5):
+    subset=[p for p in placebos if p["train"]<=multiplier*base["train"] and p["holdout"]<=multiplier*base["holdout"]]
+    quality.append(dict(multiplier=multiplier,n=len(subset),abs_exceed=sum(abs(p["adjusted"])>=abs(base["adjusted"]) for p in subset),positive_exceed=sum(p["adjusted"]>=base["adjusted"] for p in subset)))
+# Land-border neighbors of Gunma, Ishikawa, Kumamoto, excluding treated.
+# Geographic sensitivity only; not a measurement of actual spillovers.
+neighbors=set(["07","09","11","15","20","16","18","21","40","44","45","46"])
+remaining=[c for c in D0 if c not in neighbors]
+border=scm_fit(T0,remaining)
+pathlib.Path("e01_scm_quality_border.json").write_text(json.dumps(dict(quality=quality,excluded=sorted(set(D0)&neighbors),remaining=remaining,border=border),indent=2))
+print("SCM_QUALITY_BORDER",json.dumps(dict(quality=quality,excluded=sorted(set(D0)&neighbors),remaining=remaining,border=border)))
