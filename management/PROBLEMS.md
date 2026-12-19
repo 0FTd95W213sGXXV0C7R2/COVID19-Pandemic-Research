@@ -1722,3 +1722,9 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 
 
 - 2026-12-19T11:01:13.849+09:00／DOT-H01-PCR-WEEK-SOURCE-01追補（BLOCKED維持）：[DOT356](../data/audits/DOT-AUD-20261219-356_H01_ADB_2022_REPLAY.json)で2021-12-27週のPCR候補47値を厚労省ADB後日公表値で再確認し全一致（全国195,293）。同一回答締切・旧配信PDF実体は未確認。原本の解除条件は維持。
+
+
+## DOT-H01-RATIO-WEEK-LABEL-01｜公表比率の週ラベル記録の食い違い
+
+- 2026-12-19T11:30:58+09:00（JST）・Dot、P1、READY_FOR_VALIDATION（管理記述のみ）。第272段階は5/1の週末重複／26週と記述し、第274段階が食い違いを保留。[対象記録](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/e56795d67e182925b4b8ba90f5f3483f720caa0b/docs/ETHICS_RESEARCH_EXECUTION_HANDOFF.md)。
+- [独立再検証](../data/audits/DOT-AUD-20261219-357_H01_MHLW_RATIO_XLSX.json)：厚労省XLSXの比率列M7を数値とともに27冊全件で直接照合。5/2公表版の比率は4/24週で、5/1週は隣の陽性者数列の日付。5/10公表版の比率は5/1週。過去記述の原因ログは未確認だが、比率列と隣列の期間は別。確定：27週1,269県週、同一週重複なし。保存CSVは全件一致のため変更不要。研究側確認まではRESOLVEDとしない。HOLDおよび未取得の検査実数とは別。
