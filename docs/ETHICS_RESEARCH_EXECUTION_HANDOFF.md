@@ -5001,3 +5001,15 @@ Nakamuraら（2025） PLOS Global Public Health https://journals.plos.org/global
 - **接種歴未記入の再分類に重要な版差**：厚労省注記上、2022年4月20日までのADB提出資料は未接種に分類、同年5月11日以降のADB提出資料では接種歴不明に分類。したがって異なる公表版の未接種率をそのまま連続比較不可。接種後の日数・年齢・人口・政策・変異株交絡は未調整、真の感染率やワクチン有効性は示さない。0～11歳の「未接種」人口分母が実際の真の未接種母数と等しいかの独立検証なし。既存VRS全国日次629行の分母不足が解決したと誤認しない。
 - CSV：Blob `6bbd12ea042636198d41b04ecf6b0d9adb4b8ac4`、commit `d269f920e28b0dde81e3769c7b22e8041855931c`、GitHub全文読み戻しPASS。既存[必要変数管理CSV正本](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/management/ETHICS_REQUIRED_VARIABLE_REGISTER_20261217.csv) のE00-13行へ原典・保存パス・QA・版差・JST日時を追記、登録行数138のまま、Blob `8c0bacca5c7bc36724f5c008ddccf59e17ee185a`・commit `caedf4eb50f98cc048ee9762af88e130f0c67b71`、全文読戻しPASS。
 - E04は**公式週次1週の直接測定補助候補**として追加確認されたに過ぎない。既存全629日日次や正式84関係は昇格なし、`HOLD/NOT_AUTHORIZED`、M01～M09未実施、新規管理台帳なし。次はH01-E05大阪府2022年4月陽性者の接種歴×年齢×重症・死亡転帰をPDF画像から全表抽出し、追跡期限・死亡/重症重複を保持。
+
+
+## 第352段階：H01-E05 大阪府2022年4月陽性コホートの接種歴・年齢別重症／死亡全表抽出
+
+記録日時（JST）：2026-12-19T19:54:17+09:00
+
+- [厚労省掲載・大阪府資料のPDF通算30ページ（印刷30頁）](https://www.mhlw.go.jp/content/10900000/000940739.pdf#page=30)の「4月新規陽性者数と重症・死亡例のワクチン接種歴」を原典テキストから全行抽出。**PDFの画像スクリーンショット取得はツールエラー**のため、画像照合未完了。画像を見たと主張しない。
+- 2022年4月1～30日陽性診断者100,340人、重症・死亡の判明は5月8日時点まで。年齢7区分（未就学児／就学児／10代／20・30代／40・50代／60代以上／年齢調査中）×接種歴3区分（3回／接種あり2回以下／接種なし・不明）=**21実測セル**、公表総計3セルは`PUBLISHED_TOTAL_NOT_INDEPENDENT_OBSERVATION`として別行に保存。
+- 公表計：3回接種11,172陽性・10重症・13死亡、2回以下接種32,315陽性・9重症・23死亡、未接種または履歴不明56,853陽性・18重症・57死亡。**重症37・死亡93は個人ベースで一部重複**。3回接種群の重症10名と死亡13名に2名の重複があることが原典注記から確認可能。他2区分の重複は未公表・不明で、複合事象実人数は算出しない。
+- 年齢7区分の陽性セル加算は全行公表総数に一致、3接種区分について陽性・重症・死亡の3指標計数を全て公表総数と一致確認。フォローアップは最大でも5月8日まで（4月末判明症例の追跡は短い）なので、接種群の真の最終重症化率・死亡率ではない。`接種なし・不明`を純粋な未接種対照に読み替えず、年齢・検査・既往感染・発症後観察期間も調整しない。
+- [補足データCSV 24行×27列](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/H01_OSAKA_VAX_HISTORY_AGE_SEVERE_DEATH_COHORT_202204_CANDIDATE.csv)を保存：Blob `46ad460b6bf212c12bb1391c64e79ee45700bdff`、commit `d6d5a83723f3619c791a5b302a5ab8bbc7182d63`、全文読戻しPASS。[既存変数一覧CSV正本](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/management/ETHICS_REQUIRED_VARIABLE_REGISTER_20261217.csv)のE00-13、E00-7、E00-8の備考に出典・保存CSV・限定事項・JST日時を追記し既存138行維持、Blob `946995c556865dd377dca525ac23e1bcb4e049cc`、commit `0a33dff4bd5ec2fb5b275f42fbf91d877cc829be`、全文読戻しPASS。
+- 本件は**大阪府の陽性者を条件とした観察コホート**であり、全国接種者人口・真の新規重症化発生の日次系列ではない。全国E04単週表や全国重症者ストックとの集団/測定互換性なし。正式H01-E05 `HOLD/NOT_AUTHORIZED`、正式84関係の昇格0、M01～M09未実施。次は長期追跡データの有無と未接種・不明分離可能性、重症化発症日/診断日/年齢の対応を優先検証。
