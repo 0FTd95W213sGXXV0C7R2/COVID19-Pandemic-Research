@@ -4965,3 +4965,28 @@ Nakamuraら（2025） PLOS Global Public Health https://journals.plos.org/global
 - 解釈：E07重症者は特定時点ストックで新規重症発症でも個人追跡コホートでもない。死亡は報告数の週合計でありCOVID原死因死亡・個人転帰・死亡日と一致を未確認。E08は消防52本部という部分集合とG-MIS報告施設の限定分母で全国死亡との範囲不一致。原典UNVERIFIED、FDMA 2022-03-07週欠測維持、交絡・感染数・年齢・ワクチン・変異株調整未実施。共同観測数は独立標本数ではない。
 - データBlob `9e115ed994e6c3a7872857cab389f1faa193861b`、コミット `10df3343938ae6d765647629ca5cfc5cad2eeb22`、CSV全文読み戻しPASS。E07/E08とも `L3_CANDIDATE_HOLD_NOT_AUTHORIZED`。H01 E01～E08は概念上の構造照合候補段階を通過、正式検証・採用は未完了。84関係、研究計画、分析許可は変更せず、M01～M09は未実施。
 - 出典・定義確認：https://www.mhlw.go.jp/stf/newpage_30110.html （公表数の集計方法変更）／https://www.mhlw.go.jp/content/000997634.pdf#page=8 （2022年9月26日届出見直し）。次の優先作業はH01内の定義一致・原典照合・直接測定データの不足確認と正式分析要件判定。H08への移行はH01の不足・引継ぎ判定を整理した後。
+
+
+## 第350段階：H01 E01〜E08充足・直接測定ソースの優先順位確定
+
+記録日時（JST）：2026-12-19T19:49:54+09:00
+
+| 正式関係 | 既存の実数結合・出典候補 | 正式検証の障害 | 補完優先 |
+|---|---|---|---|
+| H01-E01 | 49-wave YouGov survey × policy, 588 wave-behavior rows; 551 rows passing strict lag source coverage, nested behaviors/waves | Wave observations not independent; prior policy does not equate to individual respondent exposure; survey behavior validation and confounding unresolved | P2 |
+| H01-E02 | 551 wave-behavior candidate rows with policy before survey and future reported cases after survey; 46 fully covered survey waves | Respondents not matched to confirmed cases, national trend/ascertainment confounding; 551 dependent rows not N=551 independent | P2 |
+| H01-E03 | 126 weekly cases × mean severe prevalent stock; no observed new severe onset, plus 40 rows 3-prefecture 2022 bimonthly composite severe-or-death candidate | Direct severe incidence zero in existing weekly series; 2022 May-Jun MHLW composite 6 age rows have 9 count/rate inconsistencies; source scope differs | P1 |
+| H01-E04 | 629 national daily vaccine-dose counts × positives; +7/+14/+21/+28d pre-2022-09-26 pairs 525/518/511/504; NEW official MHLW April 18-24 2022 national age × vaccine-status weekly cases with same-category population denominator | Daily dose counts are not immune coverage; source confirmed weekly age-vaccination denominators apply only to published snapshot and definition, not entire 629 daily rows. Unknown vaccine history classification changed; raw observational rates are not effectiveness. | P1 |
+| H01-E05 | 629 national daily vaccine doses × prevalent severe stock; +7/+14/+21/+28d 525/518/511/504 pre-change pairs. NEW Osaka April 2022 diagnosed cohort n=100340, triple-vaccinated n=11172, severe 10/death 13 (2 overlap), age >=60 3-dose cases 3851 severe 9 death 13; 2-or-fewer 1901 severe 4 death 23; no-vaccine-or-unknown 3369 severe 14 death 56 | Existing national direct severe onset zero; Osaka sample follows 4/1-4/30 positives only to 5/8/2022, vaccination status unknown combined with unvaccinated, severe/death overlap; no nationally representative individual vaccine-effectiveness inference. | P1 |
+| H01-E06 | 126 national severe-stock weeks × 52 FDMA centers: 125 same-week pairs, 124/123/122 following 1/2/3 weeks; 20 G-MIS snapshots matched to 20 weeks | Prevalent severe vs true onset, 52 fire centers vs national population, G-MIS reporting facilities and snapshot vs week mismatch | P3 |
+| H01-E07 | 126 same-week national severe stock × reported death increments, 125/124/123 following 1/2/3 weeks | No patient-linked severe-onset-to-death follow-up; deaths reported not confirmed underlying-cause cohort mortality; reporting date and severity definitions | P2 |
+| H01-E08 | FDMA × reported death same-week 125; lag1/2/3 =124/123/122; G-MIS snapshots × death 20; lag1/2/3 =19/19/18 | Different sampled facilities versus nationwide death reports; reporting-only measure, ecological confounding, no clinical death attribution | P2 |
+
+### 今回新たに確認した公式一次資料
+
+- **E04：接種歴別・年齢別の週次陽性報告数と接種区分別人数分母の両方が存在**。[厚労省2022年4月18～24日（PDF p3）](https://www.mhlw.go.jp/content/10900000/000937646.pdf#page=3)。30～39歳を抽出して公表10万人当たり数値と計算値を確認：未接種6,293/2,791,050→225.4707（公表225.5）、2回のみ15,186/6,544,943→232.0265（232.0）、3回6,490/4,948,302→131.1561（131.2）。3区分とも小数1位で一致。ただし**公開週次表の分母に限る**。既存VRS日次629行に同一定義の人口分母があるという意味ではない。接種歴未記載の未接種/不明扱いにADB提出時点で変更があるため、時系列接続前に版差を区別。観察率の差をワクチン有効性や因果に換算しない。
+- **E05：大阪府の2022年4月陽性者の接種歴別重症・死亡転帰表**。[厚労省掲載、大阪府提出資料（PDF p30）](https://www.mhlw.go.jp/content/10900000/000940739.pdf#page=30)。陽性100,340人、3回接種11,172人、重症10人、死亡13人（うち2人は重症との重複）。60代以上：3回接種3,851人・重症9・死亡13、2回以下1,901人・重症4・死亡23、接種なし又は不明3,369人・重症14・死亡56。重症・死亡は2022年5月8日現在で追跡期間が短く、最終転帰未確定、非接種/不明が混在する。この地方コホートを全国日次重症新規発生数の代用品にしない。
+
+以上2件は公式掲載資料の**取得元・定義・例示数値の確認**であって、全行抽出・独立原票照合・採用まで達していない。WebテキストPDF表の数値であり画像スクリーンショットは利用不可。E03・E05新規重症化日次未確保、E04/E05全国縦断の年齢対応分母未確保、死亡や救急の地域・施設定義を保持。8関係全てHOLD/NOT_AUTHORIZED、正式84関係0昇格、M01～M09未実施。新規統合台帳作成なし。
+
+**次の作業：**E04の厚労省年齢×接種歴×週次陽性と分母の全表を原典から取得・数値再計算して補助観測として保存。その後E05大阪府表の年齢別重症・死亡コホートを抽出。分析許可なし、H08へはまだ移動しない。
