@@ -4433,5 +4433,184 @@
     "formal_analyses": "M01-M09_NOT_EXECUTED",
     "formal_relationships_promoted": 0,
     "next": "For H01-E05, inspect the NIID/JIHS study tables for independent clinical evidence and the MHLW matched VRS/HER-SYS age/dose timing group counts, preserving case-control vs cohort distinction. Prioritize one actual quantified missingness and exposure-time QA in existing checkpoint or appropriate research data artifact; do not merge unrelated cohorts or calculate vaccine efficacy without authorization."
+  },
+  "stage355_h01_e05_niid_kita_severity_missingness_qa": {
+    "stage": 355,
+    "recorded_jst": "2026-12-19T20:03:36+09:00",
+    "scope": "H01-E05 directly extract published Tokyo Kita VRS/HER-SYS vaccination group observation/missingness including dose3 lag, verify NIID/JIHS published design and already published adjusted effect estimates; QA and source audit only; no new formal statistics",
+    "official_kita_source": {
+      "url": "https://www.mhlw.go.jp/content/10900000/000906091.pdf#page=52",
+      "population": "2022-01-01 to 2022-02-07 Tokyo Kita Ward confirmed positives age>=12",
+      "n": 5801,
+      "groups": [
+        {
+          "status": "3 doses",
+          "n": 114,
+          "spo2_observed": 66,
+          "spo2_missing": 48,
+          "spo2_le95": 5,
+          "spo2_le93": 1,
+          "hospital_need_observed": 94,
+          "hospital_need_missing": 20,
+          "hospital_need_yes": 5,
+          "severity_observed": 89,
+          "severity_missing": 25,
+          "mild": 88,
+          "moderate_I": 0,
+          "moderate_II": 1,
+          "dose3_lt14days": 72,
+          "dose3_14to30days": 16,
+          "dose3_31to59days": 26
+        },
+        {
+          "status": "2 doses",
+          "n": 4632,
+          "spo2_observed": 3313,
+          "spo2_missing": 1319,
+          "spo2_le95": 123,
+          "spo2_le93": 34,
+          "hospital_need_observed": 3545,
+          "hospital_need_missing": 1087,
+          "hospital_need_yes": 133,
+          "severity_observed": 3573,
+          "severity_missing": 1059,
+          "mild": 3495,
+          "moderate_I": 63,
+          "moderate_II": 15
+        },
+        {
+          "status": "1 dose OR unvaccinated combined",
+          "n": 1055,
+          "spo2_observed": 743,
+          "spo2_missing": 312,
+          "spo2_le95": 18,
+          "spo2_le93": 6,
+          "hospital_need_observed": 796,
+          "hospital_need_missing": 259,
+          "hospital_need_yes": 28,
+          "severity_observed": 800,
+          "severity_missing": 255,
+          "mild": 784,
+          "moderate_I": 9,
+          "moderate_II": 7
+        }
+      ],
+      "totals": {
+        "spo2_observed": 4122,
+        "spo2_missing": 1679,
+        "spo2_missing_percent": 28.9433,
+        "hospital_need_observed": 4435,
+        "hospital_need_missing": 1366,
+        "hospital_need_missing_percent": 23.5477,
+        "severity_observed": 4462,
+        "severity_missing": 1339,
+        "severity_missing_percent": 23.0819,
+        "third_dose_early_lt14days": 72,
+        "third_dose_n": 114,
+        "third_dose_early_percent": 63.1579
+      },
+      "counts_qa": "PASS: within group severity category counts sum to documented, documented+missing=group n; all groups sum to 5801; dose3 lag groups 72+16+26=114",
+      "qualification": "Documented severity is mild / moderate I / moderate II at reporting time, not prospective incident clinical severe onset. Some printed PDF percentages fail or misalign in extraction: retain source integer counts and recompute QA only; do not interpret missing as negative outcomes.",
+      "source_pdf_visual": "web screenshot attempted for PDF pp44,49,51-54 but failed internal error; PDF parsed text and counts only"
+    },
+    "new_data": {
+      "path": "data/analysis_ready/H01_KITA_HERSYS_VRS_VAX_HISTORY_SEVERITY_MISSINGNESS_20220101_20220207_CANDIDATE.csv",
+      "rows": 3,
+      "columns": 31,
+      "sha": "661a2b9bcd8a1a83121bb5e8550cc903ad8a0060",
+      "commit": "07f8224f739c36cecbf043be7794c6a285101a70",
+      "readback": "PASS_EXACT"
+    },
+    "niid_published_study": {
+      "url": "https://id-info.jihs.go.jp/relevant-information/covid-19/20230428/index.html",
+      "publication_date": "2023-04-28",
+      "population": "21 hospitals in 9 prefectures adults age>=16 admitted with acute respiratory failure 2021-08-01 to 2022-06-30",
+      "initial_n": 2244,
+      "analysis_population_n": 1987,
+      "excluded_n": 257,
+      "pcr_antigen_positive_n": 1511,
+      "negative_n": 476,
+      "delta_phase_n": 1025,
+      "omicron_early_n": 909,
+      "dec_2021_transition_n": 53,
+      "final_dose_date_unknown_n": 217,
+      "unknown_percent_of_1987": 10.92099,
+      "exposure_categories": 8,
+      "excluded_last_dose_unknown_from_elapsed_timing_models": true,
+      "outcomes": [
+        "COVID-19 pneumonia with oxygen-demanding respiratory failure",
+        "COVID-19 pneumonia requiring invasive/noninvasive mechanical ventilation"
+      ],
+      "covariates": [
+        "age group",
+        "sex",
+        "risk score",
+        "prior hospitalizations",
+        "smoking",
+        "hospital prefecture",
+        "fortnight time"
+      ],
+      "reported_original_adjusted_odds_ratios": [
+        {
+          "epidemic": "delta",
+          "outcome": "respiratory_failure",
+          "exposure": "dose2 14-181 days",
+          "adj_OR": 0.04,
+          "ci95": [
+            0.016,
+            0.099
+          ]
+        },
+        {
+          "epidemic": "omicron BA.1 BA.2",
+          "outcome": "respiratory_failure",
+          "exposure": "dose3 14-181 days",
+          "adj_OR": 0.144,
+          "ci95": [
+            0.065,
+            0.319
+          ]
+        },
+        {
+          "epidemic": "omicron BA.1 BA.2",
+          "outcome": "respiratory_failure",
+          "exposure": "dose2 >=181 days",
+          "adj_OR": 0.578,
+          "ci95": [
+            0.28,
+            1.193
+          ]
+        },
+        {
+          "epidemic": "omicron BA.1 BA.2",
+          "outcome": "ventilator_need",
+          "exposure": "dose3 14-181 days",
+          "adj_OR": 0.004,
+          "ci95": [
+            0,
+            0.069
+          ]
+        }
+      ],
+      "table1_image_seen": "Official HTML linked image table1 accessible visually; tables2-4 images inaccessible via web click, quoted numeric OR independently available in official HTML body; no full numeric table transcription falsely claimed",
+      "sparse_data_bias": "Study explicitly warns extreme ventilator outcome adjusted odds ratio may be exaggerated, wide confidence intervals, unmeasured confounding",
+      "model_provenance": "PUBLISHED_BY_NIID_NOT_COMPUTED_IN_THIS_PROJECT"
+    },
+    "master_register": {
+      "path": "management/ETHICS_REQUIRED_VARIABLE_REGISTER_20261217.csv",
+      "rows": 138,
+      "ids": [
+        "E00-13",
+        "E00-7"
+      ],
+      "commit": "d152c5631a8a90f29652209f07ad55090b3afbb2",
+      "sha": "42dcdbe354e5ef1ecdae32ae69d96482090d81f2",
+      "readback": "PASS_EXACT"
+    },
+    "same_population_join": "NO: Kita Ward 2022 Jan-Feb confirmed cases, NIID 2021-Aug to 2022-Jun hospitalized respiratory failure matched test-negative study, Osaka 2022 April/June confirmed cases distinct. Never concatenate or pool sample sizes.",
+    "status": "H01_E05_INDEPENDENT_HERSYS_VRS_SEVERITY_MISSINGNESS_VERIFIED_HOLD_NOT_AUTHORIZED",
+    "formal_analyses": "M01-M09_NOT_EXECUTED",
+    "formal_edge_promotions": 0,
+    "next": "Resolve clinical severity outcome definition and retrospective onset vs severity-at-report, assess published NIID design as cited prior study (not raw data). Search same-cohort followup or age/time matched vaccine history for H01-E05, and prioritize H01-E03 incident severe onset without changing H01 network scope."
   }
 }
