@@ -4924,3 +4924,13 @@ Nakamuraら（2025） PLOS Global Public Health https://journals.plos.org/global
 - [既存補足CSV（23列に拡張）](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/H01_MHLW_3PREF_AGE_BIMONTH_SEVERE_DEATH_SUPPLEMENT_20261219.csv) に原典件数を保持したまま別掲載資料URL、転載一致フラグ、逆算候補、保留理由を追加。Blob `6bdb65409b80125d7d417baec168cc6a3d27530b`、コミット `d2dedeff684e74f2b887fb416cbe84aecf2917d0`、GitHub全文読戻し `PASS_EXACT`。
 - 真の件数・不整合原因の特定は未達。E03の全国週次126週重症**ストック**は変更なし。3県の二か月診断者コホート重症・死亡複合割合とは母集団・粒度が異なるため置換不可。`HOLD/NOT_AUTHORIZED`、正式84関係・方法論・分析許可変更なし。本分析M01～M09なし。
 - 次は独立元表訂正が取得できれば同表を再照合し、並行してH01-E04→E05の既存VRS・分母・感染報告/重症化発生指標の同定義可否を評価する。原資料不備のみを理由にH01全体の前進を停止しない。
+
+
+## 第346段階：H01-E04 接種回数→後続感染報告の時間差構造結合・品質判定
+
+記録日時JST：2026-12-19T19:40:29+09:00
+
+- [既存VRS年齢別×疫学×政策全国日次CSV](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/H01_VRS_AGE_EPI_POLICY_DAILY_STRUCTURAL_JOIN_20261217.csv) の629行・83列を維持して14列追加（97列）。接種日から7/14/21/28日後の感染報告数を実在日付で照合。報告制度変更前の曝露日532、前後とも2022-09-26以前にある有効ペアは7日525、14日518、21日511、28日504。全国単一時系列でありペア数は独立標本数ではない。
+- 元列と値を維持。年齢別詳細VRS接種日次には<=64歳・65歳以上の各接種回数候補がある一方、同一定義・同一参照時点の人口分母0/629日、接種者と対応する年齢別感染報告0/629日。よって**接種率・ワクチン有効性・個人重症化率は計算しない**。接種回数日次は曝露済免疫人口を表さない。変異株・先行流行・報告制度・検査・交絡の調整なし。
+- 2022年9月26日報告制度変更の前後は跨がない。政策・感染データの出典はUNVERIFIED、全体HOLD/NOT_AUTHORIZED。正式E04はL3候補止まり。M01～M09未実施。
+- CSV保存Blob `7046edc7fede9a0e0ccead8d47ff44a01ec97b74`・コミット `d93b6b0c9a5cd29fee08b30f3e59335f8fed4d39`、全文読み戻しPASS。次はH01-E05接種→重症化を新規重症化発生数と重症ストックを区別して確認、その後E06～E08。管理体系・正式84関係・分析許可不変。
