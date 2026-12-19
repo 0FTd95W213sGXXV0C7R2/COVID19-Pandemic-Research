@@ -1,6 +1,6 @@
 # 研究実行計画・引継ぎ
 
-更新日時 JST：2026-12-19T18:54:25.529+09:00
+更新日時 JST：2026-12-19T18:58:17.754+09:00
 
 ## 目的・優先順位
 日本のCOVID-19対応の有効性と悪影響の5W1Hを実証的に検討し、倫理的課題と将来の政策改善につなげる。最上位計画を変更しない。Type Iは有効性、Type IIは悪影響・実態。結果を先取りしない。H01感染抑制、H02医療提供、H03健康、H04経済、H05雇用家計、H06支援、H07教育、H08社会構造、H09人権医療倫理、H10格差・代替（横断評価）。3変数以上も最終倫理アウトカムを明示する。
@@ -4442,3 +4442,19 @@ Nakamuraら（2025） PLOS Global Public Health https://journals.plos.org/global
 進捗管理正本 management/ETHICS_PROGRESS_CHECKPOINT_20261217.json に stage335_h01_direct_behavior_prefecture_survey_evidence として東京原著日付・標本・4値・出典・全候補の県週適合性・禁止事項・原本SHA・日本時間を保存。コミット4f06ad0b978f143c14f965a495c6a9787e847435、読み戻しBlob 9316ba24135dadf389678b4bf22ebcb3551e170f、全文一致PASS。
 
 次段階はH01-E01/E02で、優先順：LINE第5回の都道府県別設問4に数値表が存在するかを原典画像または公式公開統計で確認（速報の非補正とサンプル重み留意）、Nakamura再現RDSの実際のprefecture・survey_timept列・県別集計が公表済みかを確認して地域・期間の測定適格性を判断。両者が直接47県週に結合できなければ住宅滞在という代理のみの限界を明記したまま、H01のE03以降の主要生命倫理アウトカム結合・交絡セットの不足に進め、H08の独立分析はしない。不要な補助文献を大量収集してH01の順序から逸れない。
+
+
+## 第336段階：H01-E01/E02の大阪・福岡接触調査公開RDSの地域・時間粒度独立検査
+記録日時JST：2026-12-19T18:58:17.754+09:00
+対象：RESEARCH_INDEX.mdおよび仮説正本のH01-E01「政策→予防行動」とH01-E02「予防行動→感染規模」。管理チェックポイント第335段階の残題であるNakamuraら公開RDSに府県別・週次の直接予防行動が収録されるかを、著者公開の元バイトから検証した。H08独立研究・正式M01～M09統計推定は実施しない。
+
+【出典と独立バイト検証】Nakamura et al. 2025 PLOS Global Public Health, DOI 10.1371/journal.pgph.0004600、原著 https://journals.plos.org/globalpublichealth/article?id=10.1371/journal.pgph.0004600 。2021年2月～2023年2月の大阪府・福岡県で計10回、各回1513～1721人の接触回数・接触時間を調査した横断研究。著者公開データ https://github.com/tomokanakamura/jp_contactsurvey のREADME、Figure3/4およびFigure2/Table3のRスクリプトを読み、公開RDS3本の元ファイルをGitHub fetch_file encoding=base64 で取得。取得バイトをメモリ上でbase64復号、GZIP/DEFLATE（Huffman展開）してR保存形式中のフィールド名文字列を走査。Rデータフレームを完全にシリアライズ復元し統計実行したわけではないため、構造と名前の監査の範囲を越えて主張しない。
+
+1. RDS/Frequency_Contacts_byAge_Weekday_Weekend_2021-2023.RDS。Git blob ae16a956b59ededddd7d42f79393ca2b121efc81、圧縮77844バイト→解凍770922バイト。survey_timept、age.cat、grandtotal_contacts_wkday、grandtotal_contacts_wkend を確認。prefecture、Osaka、Fukuoka、mask、handwashing名は検出されない。Figure3の著者Rコードもsurvey_timept×age.catで集計し、府県別列を使用しない。従って府県週別の直接系列としてこの公開ファイルは採用できない。
+2. RDS/Duration_Contacts_byAge_Weekday_Weekend_2021-2023.RDS。Git blob 236220483a206b21f47a49af4defaa2beecab2ce、圧縮98556→解凍770910バイト。survey_timept、age.cat、totalduration_wkday、totalduration_wkend を確認。prefecture・都府県名・mask・handwashingフィールドは検出されない。Figure4も年齢区分×調査波の接触時間を集計し、府県別・週次の直接観測ではない。
+3. RDS/Feb2023_Contacts_Multivariable_Regression.RDS。Git blob 8cd2f69b15747de12315cd09978b540d16469500、圧縮19264→解凍354855バイト。prefecture、survey_timept、age.cat、mask.cat、handwashing_cat、workplace_locationの変数名を確認し、Figure2/Table3の著者Rコードでも説明変数として使われる。しかし調査時点は2023年2月単波であり、H01県週パネルの2020-05-11～2022-09-19の対象期間と重ならない。2023年の観測値を2021～22年に遡及させない。
+
+【実際の適合性の結論】公開の10波頻度・時間データは対象府県キーを持たず、県別カラムのある回帰用標本は2023年2月のみで研究期間外。上記公開3本の範囲では47県×124週の同一県週に直接測定したマスク/手洗い/接触頻度を取得できない。東京都iCDCの2調査4公表値は複数週・1県のみとして前段階の2255行CSVに保留し、LINE第5回の47県別具体的な数値も未特定。全世界の非公開資料・著者原票の不存在は証明していない。Google住宅滞在変化率は予防行動全般の直接測定でなく外出・移動系の代理という未解決の測定差を保持する。E01/E02の5,828県週数値はL3代理候補で、正式関係昇格0。残108県週の検査欠測値も変更なし。新規CSV行0、台帳0、分析許可変更0、正式M01–M09実施0、H08への独立移行0。
+
+【記録と引継ぎ】management/ETHICS_PROGRESS_CHECKPOINT_20261217.jsonにstage336_h01_nakamura_rds_publication_granularityを追加し、公表元のURL、3本のblob、解凍バイト長、構造判定、県週に対応しない理由、調査対象制限、JST日時を記録。commit 2805627d32ea3cbba3a460437f100860764b529d、読み戻し blob acadccdcec1dd960c80022109ca1f33258b53e5a、完全一致PASS。
+次段階：H01内で正式関係の順序に沿い、H01-E03「感染規模→重症化」の変数定義・共同観測・発生とストックの違い・時間差・交絡を確認。新たな直接予防行動の原典が現れた場合にのみE01/E02へ戻り、不確かな県週外挿や同一でない定義の混合は行わない。
