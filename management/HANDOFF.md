@@ -5270,3 +5270,5 @@ JPSRE開発・修正・回帰試験・配備はCodexへ引き継ぐ。専用台�
 - 2026-12-19T09:30:26.034+09:00（Dot、起点 `5d5c8f5ea2ba6495c0d971f493dff61c133fae5b`）：[DOT-AUD-20261219-353](../data/audits/DOT-AUD-20261219-353_H01_ADB_BASE_AND_JOIN_REPLAY.json)。ADB既存2,256県週と下流5,922行のADB列一致。次は追加26週の正本保存・結合差分、または新規資料。採否・HOLD・分析許可不変。
 
 - 2026-12-19T10:03:02.007+09:00（Dot、起点 `c712d765c3e96df72cb5da84e081983f5af1270c`）：[DOT-AUD-20261219-354](../data/audits/DOT-AUD-20261219-354_H01_DIRECT_PCR_WEEK_REPLAY.json)。PCR週次141一致、原典404の47件は判定不能。下流転記は全行一致。次は同版原本確認または新規資料。採否・HOLD・分析許可不変。
+
+- 2026-12-19T10:30:34.411+09:00（Dot、起点 `cdadfc58c833902c0cb7476160fc4044b58411dc`）：[DOT-AUD-20261219-355](../data/audits/DOT-AUD-20261219-355_H01_TOYOKEIZAI_DIFFERENCE_REPLAY.json)。東洋経済1,739県週を刊行者版から再現、下流全行一致。次は追加ADBの正本保存・結合差分、または公式新規系列。採否・HOLD・分析許可不変。

@@ -1,0 +1,102 @@
+{
+  "id": "DOT-AUD-20261219-355",
+  "recorded_jst": "2026-12-19T10:30:34.411+09:00",
+  "input_commit": "cdadfc58c833902c0cb7476160fc4044b58411dc",
+  "source": {
+    "url": "https://github.com/kaz-ogiwara/covid19/blob/355fc4f67a882cd1c5f74e091d79d321702ff153/data/prefectures.csv",
+    "blob": "48b34017dd8b8954886253eda1cadef6dfbf48b7",
+    "sha256": "adccb8c9efa4ff9cb65d34998970952f7b22a8755eb26f3e99866da43adf69cc",
+    "bytes": 903435,
+    "column": "peopleTested",
+    "kind": "民間刊行者の配信正本。個々の自治体原典を直接照合したものではない。",
+    "publisher_context": "https://toyokeizai.net/articles/-/409835?display=b"
+  },
+  "inputs": [
+    {
+      "path": "data/analysis_ready/H01_TOYOKEIZAI_TESTED_PREF_WEEK_CANDIDATE_20261219.csv",
+      "sha256": "e14f815d93ccc79118f744750fa56aaf6ad5ee624e6431e784e29692b75deb46"
+    },
+    {
+      "path": "data/analysis_ready/H01_TESTING_SOURCE_SEPARATE_PREF_WEEK_CANDIDATE_20261219.csv",
+      "sha256": "6c8b7233cb3f09894578d1c7ec44434e9a446529509bb4236f00ee998a1c0460"
+    }
+  ],
+  "coverage": {
+    "N": 1739,
+    "k": 1739,
+    "rate": 1,
+    "matching": 1739,
+    "mismatching": 0,
+    "indeterminate": 0,
+    "unique_cumulative": 1739
+  },
+  "method": "供給元にある日付・JIS順名称に基づく県コードで座標を固定。各月曜の前日曜・当週日曜の整数値（.0表記を数値として等価比較）の両端と差分および負差分フラグを全数照合。結合版では両列と空欄を照合。",
+  "results": {
+    "sourceRows": 15412,
+    "expected": 1739,
+    "dif": [],
+    "neg": [
+      [
+        "2020-05-11",
+        "21",
+        "3482",
+        "3059",
+        "-423"
+      ],
+      [
+        "2020-05-25",
+        "29",
+        "2754",
+        "2545",
+        "-209"
+      ],
+      [
+        "2020-06-01",
+        "06",
+        "2659",
+        "2452",
+        "-207"
+      ],
+      [
+        "2020-08-10",
+        "29",
+        "15767",
+        "11572",
+        "-4195"
+      ],
+      [
+        "2020-08-31",
+        "47",
+        "25614",
+        "25134",
+        "-480"
+      ],
+      [
+        "2021-01-11",
+        "39",
+        "6652",
+        "6309",
+        "-343"
+      ]
+    ],
+    "zeroCount": 12,
+    "panel": 5922,
+    "populated": 1739,
+    "panelDiff": [],
+    "period": [
+      "2020-05-11",
+      "2021-01-18"
+    ],
+    "normalizedEndpointRows": 1739,
+    "uniqueEndpointCoordinates": 1786,
+    "numericPublisherRows": 15289,
+    "lastNumericDate": "2021-01-30",
+    "jan31NumericEntries": 0
+  },
+  "limits": [
+    "当週の累積報告値と前週の差で、実施週の直接測定ではない。負6件は改訂等が疑われる減少であり負の実施人数ではない。差0の12件も検査ゼロとはいえない。",
+    "原配信の数値終端2021-01-30（土）。1/31（日）値が無いため1/25開始週は47県未充足、土曜で代用しない。",
+    "厚労省PCR件数・ADBとは別系列。正式な原本QA・採否・HOLD・分析許可は変更しない。"
+  ],
+  "next": "追加ADB候補の正本保存と結合差分が確認できた時点、または検査の別定義の新規公式系列。"
+}
