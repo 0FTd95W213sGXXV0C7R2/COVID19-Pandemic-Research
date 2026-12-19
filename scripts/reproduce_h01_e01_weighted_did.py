@@ -115,3 +115,33 @@ for e in events:
     adjusted.append(dict(week=e["week"],did=st.mean(gg(k) for k in range(i+1,i+5))-st.mean(pre),placebo=st.mean(pre[4:])-st.mean(pre[:4]),ess=1/sum(v*v for v in w),maxSMD=max(abs(sum(v*z for v,z in zip(w,col))) for col in zip(*x)),kkt=gap,weights=dict(zip(d,w))))
 pathlib.Path("e01_multi_event_adjusted.json").write_text(json.dumps(adjusted,indent=2))
 print("ADJUSTED",json.dumps(adjusted))
+
+# Out-of-fit diagnostics and exploratory SCM, fit first 8 of 16 clean weeks.
+diagnostics=[]; scm=[]
+for e,z in zip(events,adjusted):
+    if e["week"] not in ("2021-05-03","2021-05-10"): continue
+    i=allweeks.index(e["week"]); t=e["treated"]; d=e["controls"]
+    def yy(c,k): return float(rows[c,allweeks[k]]["residential_week_mean"])
+    def gap(k,w): return st.mean(yy(c,k) for c in t)-sum(v*yy(c,k) for c,v in w.items())
+    a=[gap(k,z["weights"]) for k in range(i-16,i-8)]
+    diagnostics.append(dict(week=e["week"],slope=sum((k-3.5)*v for k,v in enumerate(a))/42,placebo=st.mean(a[4:])-st.mean(a[:4])))
+    if not all(clean(c,k) for c in t for k in range(i-16,i)): continue
+    d=[c for c in d if all(clean(c,k) for k in range(i-16,i))]
+    if not d: continue
+    x=[[yy(c,k)-st.mean(yy(j,k) for j in t) for k in range(i-16,i-8)] for c in d]
+    n=len(d); w=[1/n]*n
+    q=[[sum(v*z for v,z in zip(x[j],x[k]))/8+(.1 if j==k else 0) for k in range(n)] for j in range(n)]
+    for it in range(1000000):
+        g=[sum(v*z for v,z in zip(row,w)) for row in q]
+        j=max((j for j in range(n) if w[j]>0),key=lambda j:g[j]); k=min(range(n),key=lambda k:g[k])
+        residual=g[j]-g[k]
+        if residual<1e-10: break
+        delta=min(w[j],residual/(q[j][j]+q[k][k]-2*q[j][k]))
+        w[j]-=delta; w[k]+=delta
+    else: raise RuntimeError("SCM nonconvergence")
+    ww=dict(zip(d,w)); train=[gap(k,ww) for k in range(i-16,i-8)]; test=[gap(k,ww) for k in range(i-8,i)]; post=[gap(k,ww) for k in range(i+1,i+5)]
+    scm.append(dict(week=e["week"],donors=d,weights=ww,train_rmse=math.sqrt(st.mean(v*v for v in train)),holdout_rmse=math.sqrt(st.mean(v*v for v in test)),holdout_mean=st.mean(test),post_mean=st.mean(post),baseline_adjusted=st.mean(post)-st.mean(test),ess=1/sum(v*v for v in w),kkt=residual))
+assert abs(diagnostics[0]["placebo"]-.030328133874299557)<1e-6
+assert abs(diagnostics[1]["placebo"]-(-.21990764882822023))<1e-6
+pathlib.Path("e01_scm_diagnostics.json").write_text(json.dumps(dict(holdout=diagnostics,scm=scm),indent=2))
+print("SCM_DIAGNOSTICS",json.dumps(dict(holdout=diagnostics,scm=scm)))
