@@ -5553,3 +5553,8 @@ M11独立照合は残存。因果HOLD、E02停止。
 ## E01 パネル開始境界の先行感染照合
 記録日時JST：2026-12-20T00:27:21.437+09:00
 保存日次原本 0c5cc6b9c407230a5a2530bb784ddaaeda8e3de6 と人口 59fc6ec3f3ae639167f8e8b523b701aad54f80c1 からパネル外先行週を再計算、既存空欄は維持。結果 [{"col":9,"k":1,"n":47,"empty":47,"match":0,"bad":0,"examples":[]},{"col":10,"k":4,"n":188,"empty":188,"match":0,"bad":0,"examples":[]}]。空欄は数値一致に算入しない。正式採用HOLD、Notion未更新。
+
+
+## E01 第10章第12条件・利用規約確認
+記録日時JST：2026-12-20T00:54:36.631+09:00
+公式規約確認：厚労省 https://www.mhlw.go.jp/chosakuken/ 、統計局 https://www.stat.go.jp/info/riyou.html 、内閣官房 https://www.cas.go.jp/jp/tyosakuken/link.html はPDL1.0、e-Stat https://www.e-stat.go.jp/terms-of-use は出典・加工明示等の条件付き利用可。個別例外・第三者権利は別確認。Google https://www.google.com/covid19/mobility/index.html は研究目的公開、https://www.google.com/covid19/mobility/data_documentation.html?hl=en-GB は結果公表時の引用指定、地域間比較注意。Google規約 https://policies.google.com/terms は取得結果が米国版であり日本適用版未確認、原本・派生全行再配布の明示許諾未確認。研究結果公表とデータ再配布を分離。新規公開・外部転送なし、既存公開範囲未確認。第12条件HOLDからPARTIALへ暫定変更、研究利用条件確認済、再配布未確定。正式採用HOLD、Notion未更新、重複台帳なし。
