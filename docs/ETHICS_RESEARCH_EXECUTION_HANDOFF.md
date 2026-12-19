@@ -1,6 +1,6 @@
 # 研究実行計画・引継ぎ
 
-更新日時 JST：2026-12-19T18:58:17.754+09:00
+更新日時 JST：2026-12-19T19:13:17.347+09:00
 
 ## 目的・優先順位
 日本のCOVID-19対応の有効性と悪影響の5W1Hを実証的に検討し、倫理的課題と将来の政策改善につなげる。最上位計画を変更しない。Type Iは有効性、Type IIは悪影響・実態。結果を先取りしない。H01感染抑制、H02医療提供、H03健康、H04経済、H05雇用家計、H06支援、H07教育、H08社会構造、H09人権医療倫理、H10格差・代替（横断評価）。3変数以上も最終倫理アウトカムを明示する。
@@ -4458,3 +4458,40 @@ Nakamuraら（2025） PLOS Global Public Health https://journals.plos.org/global
 
 【記録と引継ぎ】management/ETHICS_PROGRESS_CHECKPOINT_20261217.jsonにstage336_h01_nakamura_rds_publication_granularityを追加し、公表元のURL、3本のblob、解凍バイト長、構造判定、県週に対応しない理由、調査対象制限、JST日時を記録。commit 2805627d32ea3cbba3a460437f100860764b529d、読み戻し blob acadccdcec1dd960c80022109ca1f33258b53e5a、完全一致PASS。
 次段階：H01内で正式関係の順序に沿い、H01-E03「感染規模→重症化」の変数定義・共同観測・発生とストックの違い・時間差・交絡を確認。新たな直接予防行動の原典が現れた場合にのみE01/E02へ戻り、不確かな県週外挿や同一でない定義の混合は行わない。
+
+## 第337段階：提示資料とYouGov日本原本の取得
+{
+  "recorded_jst": "2026-12-19T19:13:17.347+09:00",
+  "stage": 337,
+  "scope": "H01 E01/E02 supplementary evidence; no formal analysis",
+  "mhlw": {
+    "url": "https://www.mhlw.go.jp/content/10900000/000948582.pdf#page=2",
+    "values": [
+      16.3,
+      12.8,
+      8.1,
+      5.9
+    ],
+    "order": "2011 weekday/weekend; 2021-02 to 2022-03 weekday/weekend",
+    "rows_added": 4,
+    "total_rows": 2259,
+    "commit": "afd11801090c2f0eed4cc62a21e5932eef30136e",
+    "readback": "PASS",
+    "limitations": "Different contact definitions; overlapping Nakamura survey, not independent; pooled Osaka/Fukuoka"
+  },
+  "nrc": {
+    "url": "https://www.nrc.co.jp/report/260610.html",
+    "period": "2023-03 to 2026-05",
+    "status": "outside current panel; not transcribed"
+  },
+  "yougov": {
+    "url": "https://github.com/YouGov-Data/covid-19-tracker/blob/master/data/japan.zip",
+    "blob": "fe49ae48a058b901ec41a12058a9c0aa7fe345dd",
+    "zip_bytes": 2388110,
+    "entry": "japan.csv",
+    "uncompressed_bytes": 32821025,
+    "status": "ZIP acquired and central directory checked; CSV not yet decoded; date range, geography, response codes, weights and missingness not yet independently verified",
+    "license": "educational and academic research only"
+  },
+  "next": "Decode YouGov Japan CSV, inspect codebook and aggregate weighted survey-wave direct behavior, without forcing prefecture-week granularity. Preserve existing main panel. No formal M01–M09."
+}
