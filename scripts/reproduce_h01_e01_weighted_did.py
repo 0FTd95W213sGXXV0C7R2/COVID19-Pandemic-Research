@@ -55,4 +55,11 @@ pathlib.Path("e01_reproduction.json").write_text(json.dumps(out,indent=2))
 with open("e01_event_profile.csv","w",newline="") as f:
     w=csv.writer(f); w.writerow(["week_start","event_week","relative_pre_mean_percentage_points"])
     w.writerows((week,i-8,v) for i,(week,v) in enumerate(zip(weeks,base["profile"])))
-print("PASS",len(out),"DID",base["did"])
+holdweeks=["2021-01-18","2021-01-25","2021-02-01","2021-02-08","2021-02-15","2021-02-22","2021-03-01","2021-03-08"]
+hold=[]
+for week in holdweeks:
+    def yy(c): return float(rows[c,week]["residential_week_mean"])
+    hold.append(st.mean(map(yy,T))-sum(w*yy(c) for c,w in base["weights"].items()))
+assert abs((st.mean(hold[4:])-st.mean(hold[:4]))-(-0.2424183770902758))<1e-6
+assert abs(sum((i-3.5)*v for i,v in enumerate(hold))/42-(-0.06576056925412213))<1e-6
+print("PASS",len(out),"DID",base["did"],"holdout",hold)
