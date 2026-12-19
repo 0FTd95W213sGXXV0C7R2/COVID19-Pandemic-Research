@@ -4853,3 +4853,63 @@ Nakamuraら（2025） PLOS Global Public Health https://journals.plos.org/global
   "formal_status": "UNCHANGED_NOT_AUTHORIZED",
   "next": "Extract complete age-specific two-month cohort table from MHLW 001062913 p21 and verify denominator/composite definition; preserve regional scope, then continue H01 E04–E08. No formal M01–M09."
 }
+
+
+## 第344段階：H01-E03 厚労省3県・年齢別2か月コホート重症/死亡の抽出と数値QA
+```json
+{
+  "stage": 344,
+  "recorded_jst": "2026-12-19T19:36:14+09:00",
+  "scope": "H01-E03: extract MHLW 3-prefecture age-specific two-month diagnosed-cohort severity/death candidate (text-based; visual page verification incomplete). Numerical QA only; no formal M01–M09.",
+  "source_url": "https://www.mhlw.go.jp/content/10906000/001062913.pdf#page=21",
+  "source_printed_page": 20,
+  "source_pdf_zero_based_page": 20,
+  "source_institution": "MHLW",
+  "source_publication_date": "2023-02-24",
+  "dataset_path": "data/analysis_ready/H01_MHLW_3PREF_AGE_BIMONTH_SEVERE_DEATH_SUPPLEMENT_20261219.csv",
+  "dataset_blob_sha": "d53939f344bac572e1cb6c06f150d26cec953b22",
+  "dataset_commit": "6f5b26853b047c8a4c2a6baf365dc7aa7680c588",
+  "readback": "PASS_EXACT",
+  "rows": 40,
+  "age_groups": 10,
+  "cohort_periods": [
+    "2022-01 to 2022-02",
+    "2022-03 to 2022-04",
+    "2022-05 to 2022-06",
+    "2022-07 to 2022-08"
+  ],
+  "geographic_scope": [
+    "Ishikawa",
+    "Ibaraki",
+    "Hiroshima"
+  ],
+  "measurement": "Severe-or-death composite in diagnosed case notification cohorts, not severe onset incidence; severe includes ECMO, ventilation, ICU; deceased without severe criteria included in composite; death recorded separately.",
+  "denominator": "reported diagnosed positives in three cooperating prefectures; not all infections",
+  "integrity_qa": {
+    "composite_published_percent_mismatch_rows": 6,
+    "mismatch_period": "2022-05 to 2022-06",
+    "mismatch_age_groups": [
+      "20-29",
+      "30-39",
+      "50-59",
+      "60-69",
+      "70-79",
+      "90+"
+    ],
+    "death_published_percent_mismatch_rows": 3,
+    "rounding_tolerance_percentage_points": 0.005001,
+    "visual_pdf_table_inspection": "FAILED_UNAVAILABLE",
+    "root_cause": "NOT_DETERMINED"
+  },
+  "restrictions": [
+    "No direct national incident-severity series",
+    "No age-adjusted severity risk identified",
+    "Do not mix 3-prefecture bimonthly cohort series with national weekly severe stock",
+    "Severity definition includes some deaths without severe criteria",
+    "Potential text-extraction anomalies in May-June; QA HOLD",
+    "No formal M01-M09 without authorization"
+  ],
+  "status": "SUPPLEMENT_TEXT_EXTRACTED_HOLD_NOT_AUTHORIZED",
+  "next": "Reinspect source PDF page 20 visually or obtain alternate official table to resolve May-June rate/count discrepancies. Only if reconciled promote supplementary cohort candidate; then in H01 order check E04-E08 measurement readiness. Never overwrite existing weekly 126-row stock series."
+}
+```
