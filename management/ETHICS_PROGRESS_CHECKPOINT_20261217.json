@@ -4612,5 +4612,83 @@
     "formal_analyses": "M01-M09_NOT_EXECUTED",
     "formal_edge_promotions": 0,
     "next": "Resolve clinical severity outcome definition and retrospective onset vs severity-at-report, assess published NIID design as cited prior study (not raw data). Search same-cohort followup or age/time matched vaccine history for H01-E05, and prioritize H01-E03 incident severe onset without changing H01 network scope."
+  },
+  "stage358_h01_readiness_refresh": {
+    "stage": 358,
+    "recorded_jst": "2026-12-19T20:09:59.920+09:00",
+    "edges": [
+      {
+        "id": "H01-E01",
+        "direction": "policy -> prevention behavior",
+        "data": "49-wave YouGov survey × policy, 588 wave-behavior rows; 551 rows passing strict lag source coverage, nested behaviors/waves",
+        "unresolved": "Wave observations not independent; prior policy does not equate to individual respondent exposure; survey behavior validation and confounding unresolved",
+        "priority": "P2",
+        "status": "HOLD_SOURCE_DEFINITION_AND_TEMPORAL_EXPOSURE"
+      },
+      {
+        "id": "H01-E02",
+        "direction": "prevention behavior -> reported positives",
+        "data": "551 wave-behavior candidate rows with policy before survey and future reported cases after survey; 46 fully covered survey waves",
+        "unresolved": "Respondents not matched to confirmed cases, national trend/ascertainment confounding; 551 dependent rows not N=551 independent",
+        "priority": "P2",
+        "status": "HOLD_OUTCOME_LINKAGE_AND_CONFOUNDING"
+      },
+      {
+        "id": "H01-E03",
+        "direction": "reported cases -> severe onset",
+        "data": "126 weekly cases × mean severe prevalent stock; no observed new severe onset, plus 40 rows 3-prefecture 2022 bimonthly composite severe-or-death candidate",
+        "unresolved": "Direct severe incidence zero in existing weekly series; 2022 May-Jun MHLW composite 6 age rows have 9 count/rate inconsistencies; source scope differs",
+        "priority": "P1",
+        "status": "HOLD_DIRECT_SEVERE_INCIDENCE_NOT_FOUND",
+        "update": "Stage357 200/200 source fields verified; 9 discrepancies remain; new Hiroshima candidate https://www.mhlw.go.jp/content/10900000/000901901.pdf#page=5 initially mild cohorts 10496/82 and 42532/174 severe-or-death; full extraction and overlap audit pending"
+      },
+      {
+        "id": "H01-E04",
+        "direction": "vaccine status -> reported positives",
+        "data": "629 national daily vaccine-dose counts × positives; +7/+14/+21/+28d pre-2022-09-26 pairs 525/518/511/504; NEW official MHLW April 18-24 2022 national age × vaccine-status weekly cases with same-category population denominator",
+        "unresolved": "Daily dose counts are not immune coverage; source confirmed weekly age-vaccination denominators apply only to published snapshot and definition, not entire 629 daily rows. Unknown vaccine history classification changed; raw observational rates are not effectiveness.",
+        "priority": "P1",
+        "status": "HOLD_NEW_DIRECT_AGE_STATUS_RATES_SOURCE_TO_EXTRACT",
+        "update": "Stage351 41 rows extracted, 31 rate checks pass, 10 unknown denominators; single week"
+      },
+      {
+        "id": "H01-E05",
+        "direction": "vaccine status -> severe outcome",
+        "data": "629 national daily vaccine doses × prevalent severe stock; +7/+14/+21/+28d 525/518/511/504 pre-change pairs. NEW Osaka April 2022 diagnosed cohort n=100340, triple-vaccinated n=11172, severe 10/death 13 (2 overlap), age >=60 3-dose cases 3851 severe 9 death 13; 2-or-fewer 1901 severe 4 death 23; no-vaccine-or-unknown 3369 severe 14 death 56",
+        "unresolved": "Existing national direct severe onset zero; Osaka sample follows 4/1-4/30 positives only to 5/8/2022, vaccination status unknown combined with unvaccinated, severe/death overlap; no nationally representative individual vaccine-effectiveness inference.",
+        "priority": "P1",
+        "status": "HOLD_NEW_LOCAL_DIRECT_OUTCOME_TABLE_TO_EXTRACT",
+        "update": "Stages352–355 Osaka April/June 24 rows each, Kita 3 rows, NIID published study only; no matched national incident severity"
+      },
+      {
+        "id": "H01-E06",
+        "direction": "severe onset -> medical strain",
+        "data": "126 national severe-stock weeks × 52 FDMA centers: 125 same-week pairs, 124/123/122 following 1/2/3 weeks; 20 G-MIS snapshots matched to 20 weeks",
+        "unresolved": "Prevalent severe vs true onset, 52 fire centers vs national population, G-MIS reporting facilities and snapshot vs week mismatch",
+        "priority": "P3",
+        "status": "HOLD_PROXY_GEOGRAPHY_AND_DENOMINATOR"
+      },
+      {
+        "id": "H01-E07",
+        "direction": "severe onset -> death",
+        "data": "126 same-week national severe stock × reported death increments, 125/124/123 following 1/2/3 weeks",
+        "unresolved": "No patient-linked severe-onset-to-death follow-up; deaths reported not confirmed underlying-cause cohort mortality; reporting date and severity definitions",
+        "priority": "P2",
+        "status": "HOLD_PATIENT_LINK_AND_DEATH_DEFINITION"
+      },
+      {
+        "id": "H01-E08",
+        "direction": "medical strain -> death",
+        "data": "FDMA × reported death same-week 125; lag1/2/3 =124/123/122; G-MIS snapshots × death 20; lag1/2/3 =19/19/18",
+        "unresolved": "Different sampled facilities versus nationwide death reports; reporting-only measure, ecological confounding, no clinical death attribution",
+        "priority": "P2",
+        "status": "HOLD_POPULATION_AND_OUTCOME_DEFINITION"
+      }
+    ],
+    "correction_search": "Targeted MHLW search did not establish corrected May-June table; absence not proven",
+    "new_candidate": "https://www.mhlw.go.jp/content/10900000/000901901.pdf#page=5",
+    "formal_edges_promoted": 0,
+    "analysis_permission": "NOT_AUTHORIZED",
+    "next": "Extract Hiroshima initially mild cohort table, verify definitions and overlap with existing three-prefecture cohort; no pooling."
   }
 }
