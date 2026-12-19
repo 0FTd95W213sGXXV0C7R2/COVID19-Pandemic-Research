@@ -20,18 +20,18 @@ jobs:
           root=pathlib.Path('pcr-originals')
           root.mkdir()
           records=[]
-          for week,ident in [('2022-05-02','25686'),('2022-05-30','26248'),('2022-06-13','26502'),('2022-06-27','26704'),('2022-07-04','26850')]:
-              url=f'https://www.mhlw.go.jp/stf/newpage_{ident}.html'
+          for week,url in [('2022-08-08','https://h-crisis.niph.go.jp/wp-content/uploads/2022/08/000977686.pdf')]:
               rec={'week_candidate':week,'landing':url,'files':[]}
               records.append(rec)
               try:
                   response=requests.get(url,timeout=30);response.raise_for_status()
                   soup=BeautifulSoup(response.content,'html.parser')
                   links=[(urljoin(url,a['href']),a.get_text(' ',strip=True)) for a in soup.select('a[href]') if '.pdf' in a['href'].lower()]
+                  if response.content.startswith(b'%PDF-'): links=[(url,'PCR検査')]
                   rec['all_pdf_links']=links
                   for link,label in links:
                       if not ('検査' in label and ('PCR' in label.upper() or 'ＰＣＲ' in label)): continue
-                      if not link.startswith('https://www.mhlw.go.jp/'): continue
+                      if not link.startswith(('https://www.mhlw.go.jp/','https://h-crisis.niph.go.jp/')): continue
                       try:
                           b=requests.get(link,timeout=40);b.raise_for_status()
                           assert b.content.startswith(b'%PDF-') and len(b.content)<64*1024*1024
@@ -49,8 +49,10 @@ jobs:
               except Exception as e: rec['error']=str(e)
           (root/'manifest.json').write_text(json.dumps({'recorded_at_jst':datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(),'records':records},ensure_ascii=False,indent=2),encoding='utf-8')
           print(json.dumps(records,ensure_ascii=False))
+          assert any('sha256' in f for r in records for f in r['files']), 'No original PDF acquired'
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: weekly-pcr-originals
           path: pcr-originals/
