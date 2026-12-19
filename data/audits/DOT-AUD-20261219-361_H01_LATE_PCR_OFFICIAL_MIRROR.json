@@ -1,0 +1,42 @@
+{
+  "audit_id": "DOT-AUD-20261219-361",
+  "recorded_at_jst": "2026-12-19T13:32:29+09:00",
+  "input_commit": "0f7bf2e77bbf260080f7426039eb8ab2976537ab",
+  "output_path": "data/analysis_ready/H01_TESTING_SOURCE_SEPARATE_PREF_WEEK_CANDIDATE_20261219.csv",
+  "replay": "data/audits/dot_20261219_361/replay.py",
+  "scope": "All values in each of two NIPH official-hosted archive copies",
+  "sources": [
+    {
+      "url": "https://h-crisis.niph.go.jp/wp-content/uploads/2022/09/000990873.pdf",
+      "sha256": "e075bd9183b50f8c336cf75f2849da4f687473bdb3ac329da9b304593560e180",
+      "bytes": 95078,
+      "official_index": "https://www.mhlw.go.jp/stf/newpage_28084.html",
+      "original_url": "https://www.mhlw.go.jp/content/10906000/000990873.pdf",
+      "national": 789734,
+      "week_start": "2022-09-05",
+      "week_end": "2022-09-11",
+      "response_cutoff": "2022-09-15",
+      "published_date": "2022-09-16"
+    },
+    {
+      "url": "https://h-crisis.niph.go.jp/wp-content/uploads/2022/10/001001516.pdf",
+      "sha256": "297d8d0104ea9305ad6a53216c92fa243915d2a713b1d7255f71a22321306405",
+      "bytes": 95080,
+      "official_index": "https://www.mhlw.go.jp/stf/newpage_28625.html",
+      "original_url": "https://www.mhlw.go.jp/content/10906000/001001516.pdf",
+      "national": 436579,
+      "week_start": "2022-10-03",
+      "week_end": "2022-10-09",
+      "response_cutoff": "2022-10-13",
+      "published_date": "2022-10-14"
+    }
+  ],
+  "rows": 94,
+  "added_coordinates_without_prior_measure": 72,
+  "output_sha256": "67b4665d491dcd71f8eaba7be6f7d2ed1d30170c0ec90111804e0d6c0a4109eb",
+  "input_sha256": "9b923d684fcdfb0d0181a28313c4f56bd471ed20ca5af4feb265685622fca40d",
+  "mixed_candidate_uncovered": 144,
+  "same_definition_uncovered": 216,
+  "summary": "厚労省リンクの配布PDFが404のため国立保健医療科学院H・CRISISの保存版を取得。9/5週と10/3週のPCR公表47県×2＝94件（全数）、県コード・期間・回答締切・全国合計2/2一致。暫定PCR件数94件のみを既存パネルのPCR専用列へ追加（公表済み抗原込み22県週は併記、未収録72県週を補足）。別保存のADB候補も含む異種実数候補の残は216→144県週。ただし抗原込み同定義の未確認は216県週のまま。比率逆算・置換・採用・分析なし。",
+  "next": "8/29・9/12・9/19・9/26週のPCR保存版を探索。9/19週000996094は厚労省の索引に全県値・全国457,592を確認したが原本バイト未取得、9/26週000998976は厚労省PDFリンク確認のみ。両方ともCSV投入していない。"
+}
