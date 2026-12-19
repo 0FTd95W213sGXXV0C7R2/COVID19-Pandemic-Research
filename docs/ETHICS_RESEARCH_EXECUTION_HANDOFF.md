@@ -3890,3 +3890,8 @@ run 50440574092/job 155635616180 SUCCESS。原本27、SHA256全一致、M7対象
 ## 第279段階：週間PCR原典一括取得処理
 記録日時（JST）：2026-12-19T13:06:04.586+09:00
 既存 recover-adb-testing-extension.yml を取得専用に更新。第278段階5報道発表ページのPDFリンク列挙、PCR検査関連PDF取得、SHA256、全ページテキスト、県別表画像、原典URLと失敗理由をartifact保存。commit a7392f1f58a75905a588887c297c1837ac8e7b0a、読み戻し一致。run [{"id":50441288380,"status":"in_progress","conclusion":null}]。原典取得結果・対象週・全国合計未確認、実数5130/5922維持。既存CSV変更なし、分析停止維持。
+
+
+## 第280段階：原典取得失敗の確定・直接取得への切替
+記録日時（JST）：2026-12-19T13:07:21.246+09:00
+run 50441288380/job 155637919912 は処理SUCCESSだが5ページ全404、PDF 0、artifact 17290433439（397 bytes）。第278段階のURL有効性未確認、180件は見込みのみ。既知の公的アーカイブPDF https://h-crisis.niph.go.jp/wp-content/uploads/2022/08/000977686.pdf を直接取得するよう既存workflow更新、空取得時は失敗扱い、ログはalways保存。commit 2dcb54b02e2f4e6b48327750d87aefc5d6b84f44。実数5130/5922維持、欠測792、分析停止維持。
