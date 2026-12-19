@@ -4216,3 +4216,9 @@ Kusama DOI 10.3201/eid2909.221754 原著 https://wwwnc.cdc.gov/eid/article/29/9/
 ## 第322段階：補足表5–7残り168推定値取得
 記録日時JST：2026-12-19T14:40:50.161+09:00
 原著補足 https://wwwnc.cdc.gov/eid/article/29/9/22-1754-app1.pdf 物理4–6頁から年齢70・教育42・所得56（未回答14含む）の168推定値×4=672行追加。有意数（未補正p<.05）59/23/32、CI範囲外0。比較基準20–29歳、中高卒、200万円未満。所得最上位は原表>600万円表記保持。延べ103312回答。抽出テキスト使用、画像未照合。前段階56と合わせ224推定値。CSV計1151行。data/analysis_ready/H01_DIRECT_PREVENTIVE_BEHAVIOR_PUBLISHED_20261219.csv commit 2a825b33e3600b3ac7fdfc8cb9f05a31b7d02ca2 読み戻し true。正式分析・L3変更なし、新規台帳なし。次は補足表2の行動間phi係数91組をネットワーク補助証拠として取得。
+
+
+## 第323段階：予防行動間φ係数91組の取得と検証
+記録日時JST：2026-12-19T14:40:00+09:00（作業記録上の時刻。実保存秒は未取得）
+既存第322段階までのCSV1151行及び方法論v1.2を確認し、Kusamaら（2023）のCDC原著補足 https://wwwnc.cdc.gov/eid/article/29/9/22-1754-app1.pdf#page=2 （Appendix Table 2）をテキスト・PDF頁画像で照合。14種の予防行動の無方向の組合せ14×13/2=91組のφ係数を全件取得。対角14個の1.00は独立関係ではなく対象外、上三角NAも対象外。値は0.15〜0.71、全91値は正である。最大：social_distance×avoid_close_talking=0.71、次いでavoid_crowds×avoid_high_risk_contacts=0.59、avoid_travel×avoid_going_out=0.54。103312は延べ回答で独立人数ではない。原著掲載2桁値でありp値・95%CIはAppendix Table 2に掲載されない。行動間のφは因果・政策効果を示さず、重複する個人・調査波を独立観測に換算しない。
+既存 data/analysis_ready/H01_DIRECT_PREVENTIVE_BEHAVIOR_PUBLISHED_20261219.csv へ91行追加（合計1242行）。source=CDC_EID_APPENDIX_T2、measure=phi_with_{相手行動}、analysis_status=NOT_AUTHORIZED_PUBLISHED_ASSOCIATION。行キー91件一意、値域チェック0.15〜0.71、全14行動対の組合せ完備91/91。CSVコミット b4aaafd7689d0d34ce93f4e83602d7d910bcb4e1、GitHub読み戻し件数・一意性確認済。H01/H08/H10の補助関連に限定し、正式84関係・QA採用・正式統計分析の許可判定は変更なし、新規台帳なし。次は同補足Table 4の社会属性別記述割合と既存Table 3/Appendix Tables 5–7の独立照合、不一致があれば原典意味・原値を検証する。
