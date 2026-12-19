@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-19T15:08:54.052+09:00",
+  "recorded_jst": "2026-12-19T15:12:25.834+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -254,7 +254,7 @@
     }
   ],
   "stage": "H02 42 snapshots acquired; 125 candidate readiness lower-bound baseline registered",
-  "next": "H01-E01/E02を継続：既存ADB構成検査数候補576県週のS/T定義・PDF原典・発表日と検査対象の整合を確認し、未取得110県週（2022年8/29・9/12・9/19各36県、2020年2県週）を根拠がある場合のみ補完する。直接予防行動の都道府県週次系列の探索を継続。正式M01–M09分析・L3昇格は許可されるまで停止、H08に移行しない。",
+  "next": "H01-E01/E02を継続。ADB検査の893県週について原資料ごとの全数値照合（今回は別時点PDFの9セルのみPASS）、9/26以前の検査報告・自治体ごとの定義整合を優先。残110県週は欠測のまま、8/29・9/12・9/19各36県について第99・100・101回ADB資料２－１の47県表をPDF画像で独立確認できた場合のみ追加入力（同列の数値置換は不可）。2020年の2県週は原典探索。直接予防行動同一県週は引き続き未確認。正式統計分析は禁止、H08へ移行しない。",
   "analysis_permission": "NOT_GRANTED",
   "h01_vrs_daily_preparation": {
     "recorded_jst": "2026-12-17T18:22:11.900+09:00",
@@ -2773,6 +2773,124 @@
       "new_ledgers": 0,
       "formal_statistics_executed": false,
       "external_publication_pdf_independently_verified": false
+    }
+  },
+  "stage333_h01_adb_definition_and_sample_verification": {
+    "recorded_jst": "2026-12-19T15:12:25.834+09:00",
+    "scope": "H01-E01/E02 ONLY",
+    "source": "MHLW Advisory Board original publication, source PDF notes",
+    "official_definition_sources": [
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/000987053.pdf#page=50",
+        "facts": "検査実施件数: 退院時検査等を含む総件数。令和4年3月28日以降、PCR検査件数＋抗原検査実施(検体採取)人数、ただし提供者・対象の集計範囲に限定。『陽性者数/検査件数』は公式にいわゆる陽性率ではない。ウェブPDF parsed text confirmed, web screenshot server error."
+      },
+      {
+        "url": "https://www.mhlw.go.jp/content/10900000/000997744.pdf#page=6",
+        "facts": "第101回2022-10-05資料。2022-03-21以降PCR+抗原という脚注も確認。3/21対3/28の文書間記載差があり正確な切替日を一意化しない。2022/9/5–9/25の11地域検査数を掲載し全国47県の欠測36件×3週をそのまま埋める資料ではない。"
+      },
+      {
+        "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000121431_00348.html",
+        "facts": "第99回2022-09-14および第100回2022-09-21資料2-1公表索引。PDF実表の47県全数抽出・画像確認は未完了。"
+      }
+    ],
+    "existing_csv": {
+      "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv",
+      "old_blob": "f493394d0fc7f66c167e273400517541ee09208b",
+      "new_blob": "1cb7b1e337e05ea3944161b74ff352ea948b42c8",
+      "commit": "0624e19484cee52c69bb8f19ae9075ef042dc4a7",
+      "rows": 5828,
+      "columns": 38,
+      "source_rows_classified": 893,
+      "candidate_data_status_full_values_QA_pending": 884,
+      "candidate_data_status_later_official_pdf_9spotchecks": 9,
+      "all_nonstatus_fields_identical": true,
+      "readback_exact": true
+    },
+    "spot_checks": {
+      "cross_document_pdf": "https://www.mhlw.go.jp/content/10900000/000987053.pdf#page=56",
+      "n": 9,
+      "passed": 9,
+      "method": "same prefecture/week values in later MHLW ADB document compared with CSV; original individual listed source PDFs not independently imaged",
+      "by_week_prefecture": [
+        [
+          "2022-05-02",
+          "02",
+          3944
+        ],
+        [
+          "2022-05-02",
+          "03",
+          6021
+        ],
+        [
+          "2022-05-02",
+          "04",
+          12792
+        ],
+        [
+          "2022-08-15",
+          "01",
+          75851
+        ],
+        [
+          "2022-08-15",
+          "02",
+          13078
+        ],
+        [
+          "2022-08-15",
+          "03",
+          17989
+        ],
+        [
+          "2022-08-22",
+          "01",
+          70838
+        ],
+        [
+          "2022-08-22",
+          "02",
+          11696
+        ],
+        [
+          "2022-08-22",
+          "03",
+          16767
+        ]
+      ],
+      "caution": "Verification is a nine-cell cross-publication spotcheck, not 576/893 full inspection; web PDF screenshots failed, parsed extracted PDF text used. The referenced PDF spans 2022 and contains these values on original physical page 55."
+    },
+    "source_overlap_discrepancy": {
+      "n": 47,
+      "week": "2022-08-15",
+      "ADB_total_vs_MHLW_PCR_note": "PCR-only or otherwise different source coverage; PCR+antigen and revision/time-lag differences plausibly contribute, but exact attribution is not identified",
+      "action": "keep both independent columns; no auto replace, subtract or pool"
+    },
+    "missing_coverage": {
+      "candidate_after_previous_stage": 5718,
+      "remaining": 110,
+      "missing_per_week": {
+        "2020-08-10": 1,
+        "2020-08-31": 1,
+        "2022-08-29": 36,
+        "2022-09-12": 36,
+        "2022-09-19": 36
+      },
+      "new_numeric_cells_added_this_stage": 0,
+      "cannot_assert_no_later_sources": true
+    },
+    "data_interpretation": {
+      "source_column_S_T": "source spreadsheet/table positional column references for weekly snapshots; NOT PCR versus antigen test modality labels",
+      "case_test_ratio": "DO NOT CALL POSITIVITY RATE; non-synchronous numerator/denominator, can exceed 100 percent",
+      "method_switch_exact_date": "MHLW official publications label 2022-03-21 vs 2022-03-28 differently: not reconciled",
+      "selection_bias": "Missing 36 prefectures in later weeks not missing completely at random; avoid artificially altering model sample"
+    },
+    "permissions": {
+      "formal_M01_M09": "NOT_AUTHORIZED",
+      "H01_status": "L3_CANDIDATE_NOT_FORMALLY_VALIDATED",
+      "formal_84_upgrades": 0,
+      "new_ledgers_created": 0,
+      "independent_H08_work": 0
     }
   }
 }
