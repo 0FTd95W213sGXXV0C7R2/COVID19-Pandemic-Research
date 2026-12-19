@@ -1,6 +1,6 @@
 # 研究実行計画・引継ぎ
 
-更新日時 JST：2026-12-19T19:21:30.398+09:00
+更新日時 JST：2026-12-19T19:22:57.631+09:00
 
 ## 目的・優先順位
 日本のCOVID-19対応の有効性と悪影響の5W1Hを実証的に検討し、倫理的課題と将来の政策改善につなげる。最上位計画を変更しない。Type Iは有効性、Type IIは悪影響・実態。結果を先取りしない。H01感染抑制、H02医療提供、H03健康、H04経済、H05雇用家計、H06支援、H07教育、H08社会構造、H09人権医療倫理、H10格差・代替（横断評価）。3変数以上も最終倫理アウトカムを明示する。
@@ -4642,4 +4642,36 @@ Nakamuraら（2025） PLOS Global Public Health https://journals.plos.org/global
     "no join to Google mobility or cases; wave end/start not reallocated to calendar weeks"
   ],
   "next": "Use source codebook XLSX to verify selected question labels and date coverage, check per-wave/region counts and source weights, then align survey windows to 8-region mobility periods without inventing unobserved weekly values; remain NOT_AUTHORIZED."
+}
+
+### 第340段階追補：YouGov公式コードブック12項目の直接照合
+{
+  "recorded_jst": "2026-12-19T19:22:57.631+09:00",
+  "source_codebook_url": "https://github.com/YouGov-Data/covid-19-tracker/blob/master/codebook.xlsx",
+  "source_codebook_blob": "b391f3b36e83f4942e46a6d9f4c9870f6a645365",
+  "mapping_verified_all_12": true,
+  "variable_definitions": {
+    "i12_health_1": "Worn a face mask outside your home",
+    "i12_health_2": "Washed hands with soap and water",
+    "i12_health_3": "Used hand sanitiser",
+    "i12_health_4": "Covered your nose and mouth when sneezing or coughing",
+    "i12_health_5": "Avoided contact with people who have symptoms or may have been exposed",
+    "i12_health_6": "Avoided going out in general",
+    "i12_health_7": "Avoided going to hospital or other healthcare settings",
+    "i12_health_8": "Avoided taking public transport",
+    "i12_health_12": "Avoided small social gatherings (not more than 2 people)",
+    "i12_health_13": "Avoided medium social gatherings (3 to 10 people)",
+    "i12_health_14": "Avoided large social gatherings (more than 10 people)",
+    "i12_health_15": "Avoided crowded areas"
+  },
+  "final_data_sha": "e454a4325bac3156c7f5b17cd006e7e5278e094c",
+  "data_commit": "e05eb078a5a572a0b6babf4245ede770382eab5c",
+  "data_readback": "PASS_EXACT",
+  "status_updated_rows": 3953,
+  "low_n_suppression_rows": 1339,
+  "limitations_remaining": [
+    "representativeness by wave or small 8-region cells",
+    "qweek denotes survey wave and may span multiple calendar weeks",
+    "no formal analysis or prefecture-week join permitted"
+  ]
 }
