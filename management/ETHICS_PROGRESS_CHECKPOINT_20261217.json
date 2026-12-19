@@ -3653,5 +3653,102 @@
     ],
     "status": "SUPPLEMENT_TEXT_EXTRACTED_HOLD_NOT_AUTHORIZED",
     "next": "Reinspect source PDF page 20 visually or obtain alternate official table to resolve May-June rate/count discrepancies. Only if reconciled promote supplementary cohort candidate; then in H01 order check E04-E08 measurement readiness. Never overwrite existing weekly 126-row stock series."
+  },
+  "stage345_h01_e03_official_table_conflict_audit": {
+    "stage": 345,
+    "recorded_jst": "2026-12-19T19:38:11+09:00",
+    "scope": "H01-E03 MHLW 3-prefecture 2022 age-bimonthly cohort official table cross-reprint + exact binomial CI arithmetic QA; formal analysis forbidden",
+    "source_primary": "https://www.mhlw.go.jp/content/10906000/001062913.pdf#page=21",
+    "source_reprint": "https://www.mhlw.go.jp/content/10900000/001232479.pdf#page=36",
+    "source_crosscheck": "The publicly indexed textual tables in both MHLW official documents reproduce the same May-June printed counts, rates and Clopper-Pearson CI; reprint NOT an independent reanalysis or raw data.",
+    "method": "For each May-June age band, enumerate integer counts 0..denominator whose 100*k/n, exact Clopper-Pearson 95% binomial lower and upper bounds, after independent 0.01 percentage-point rounding, equal all 3 published displayed quantities. Each reported-rate/CI pair maps uniquely to candidate counts in checked May-June age bands. Numerical audit only, NOT M01-M09.",
+    "qa": {
+      "data_rows": 40,
+      "age_groups": 10,
+      "periods": 4,
+      "may_june_composite_count_conflict_rows": 6,
+      "may_june_death_count_conflict_rows": 3,
+      "distinct_conflict_rows": 6,
+      "total_conflicting_event_count_cells": 9,
+      "printed_values_preserved": true,
+      "may_june_inferred_count_pairs": {
+        "20-29": {
+          "published": [
+            1,
+            0
+          ],
+          "rate_ci_implied": [
+            2,
+            0
+          ]
+        },
+        "30-39": {
+          "published": [
+            5,
+            0
+          ],
+          "rate_ci_implied": [
+            3,
+            0
+          ]
+        },
+        "50-59": {
+          "published": [
+            4,
+            2
+          ],
+          "rate_ci_implied": [
+            3,
+            2
+          ]
+        },
+        "60-69": {
+          "published": [
+            7,
+            2
+          ],
+          "rate_ci_implied": [
+            9,
+            3
+          ]
+        },
+        "70-79": {
+          "published": [
+            14,
+            7
+          ],
+          "rate_ci_implied": [
+            12,
+            6
+          ]
+        },
+        "90+": {
+          "published": [
+            16,
+            15
+          ],
+          "rate_ci_implied": [
+            20,
+            19
+          ]
+        }
+      }
+    },
+    "updated_dataset_path": "data/analysis_ready/H01_MHLW_3PREF_AGE_BIMONTH_SEVERE_DEATH_SUPPLEMENT_20261219.csv",
+    "dataset_columns_before": 17,
+    "dataset_columns_after": 23,
+    "dataset_blob_sha": "6bdb65409b80125d7d417baec168cc6a3d27530b",
+    "dataset_commit": "d2dedeff684e74f2b887fb416cbe84aecf2917d0",
+    "dataset_readback": "PASS_EXACT",
+    "uncertainties": [
+      "Original PDF screenshot endpoint unavailable; text tables only",
+      "True event counts unresolved: official count and percent/CI cannot both be true for 9 cells under published assumptions",
+      "Cannot infer published cause (transcription, mixed revisions, unknown)",
+      "No independent microdata validated"
+    ],
+    "status": "HOLD_OFFICIAL_TABLE_INTERNAL_CONFLICT_NOT_AUTHORIZED",
+    "formal_edge_e03": "L3_CANDIDATE_NOT_FORMALLY_READY",
+    "formal_methods": "NOT_AUTHORIZED",
+    "next": "Obtain independent original 3-prefecture aggregate or publisher correction if accessible; retain printed and inferred counts separate. Do not block H01 E04 (vaccination->infection) and E05 (vaccination->severe): inspect existing VRS, definition-consistent population denominator, cases and severe incident availability for temporal and age comparability; no M01-M09."
   }
 }
