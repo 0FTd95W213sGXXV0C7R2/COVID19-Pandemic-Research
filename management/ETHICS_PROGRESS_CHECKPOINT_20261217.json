@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-19T15:19:08.532+09:00",
+  "recorded_jst": "2026-12-19T18:53:57.805+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -254,7 +254,7 @@
     }
   ],
   "stage": "H02 42 snapshots acquired; 125 candidate readiness lower-bound baseline registered",
-  "next": "H01-E01/E02継続。残る2022年8月29日・9月12日・9月19日開始週×36県＝108県週は、ADB第99・100・101回資料から47県分の数値・7日週を確証できる場合のみ補完。第99/100回PDFの解析テキストでは不足36県値を検証できなかったため未収録を保持。既存893県週の公表元別の独立数値照合、直接マスク等の県週データの探索に注力。正式分析M01–M09未許可、H08独立ターンは行わない。",
+  "next": "H01-E01/E02継続：東京都iCDCは1県×2複数週調査のため、5,828県週パネルへ直接結合・1週補間禁止。優先は(1) 既存LINE第5回2020-08-12～13調査の県別予防行動の正確な公開数値/定義/標本比率を直接特定、(2) 著者公開大阪・福岡の接触調査は公開RDSに県別・調査日別の観測が実在するか確認、存在しても県別2地域・10波の限定補助データとする、(3) 同一県週マスク/手洗い/接触頻度が見つからない場合は住宅滞在代理と正式H01-E01/E02の概念未充足を明示。残108県週検査は新しい同定義同期間原典が見つかった場合のみ。M01-M09正式実行・H08以降へ移行しない。",
   "analysis_permission": "NOT_GRANTED",
   "h01_vrs_daily_preparation": {
     "recorded_jst": "2026-12-17T18:22:11.900+09:00",
@@ -2984,5 +2984,134 @@
     "formal_statistical_tests": 0,
     "new_ledgers": 0,
     "independent_h08_work": 0
+  },
+  "stage335_h01_direct_behavior_prefecture_survey_evidence": {
+    "recorded_jst": "2026-12-19T18:53:57.805+09:00",
+    "stage": 335,
+    "hypotheses": [
+      "H01-E01",
+      "H01-E02"
+    ],
+    "priority": "3.13 H01 current turn; direct prevention behavior variable identification",
+    "scope_status": "H01_ONLY_NOT_FORMAL_STATISTICS",
+    "direct_data_file": {
+      "path": "data/analysis_ready/H01_DIRECT_PREVENTIVE_BEHAVIOR_PUBLISHED_20261219.csv",
+      "old_blob": "b5fa440b66fc9d01ba09c77226ddaea2437b2ac5",
+      "new_blob": "3b276ccc9f36af3be869fffb53c689cbac6ce230",
+      "commit": "4145652e47285f013923220b1f90e900d9d1b875",
+      "rows_before": 2251,
+      "rows_after": 2255,
+      "appended_4_primary_source_percentages": 4,
+      "old_rows_all_exact": true,
+      "re_read_whole_file_exact": true,
+      "original_national_data_kept": true,
+      "analysis_permission": "NOT_AUTHORIZED"
+    },
+    "tokyo_2021": {
+      "source_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/20210415_05-1#page=3",
+      "source_pdf_sha256_from_independent_dot_check": "94ffc695f73f85226574abc114933187e0744757ed33e7d653c50bf5fa2931d1",
+      "study_dates": [
+        "2021-02-26",
+        "2021-03-03"
+      ],
+      "province": "Tokyo 13",
+      "respondents": 10000,
+      "age_scope": "20-79 Tokyo residents, quota web survey",
+      "mask_occasionally_self_reported_always_careful_percent": 81.1,
+      "handwash_or_disinfect_self_reported_always_careful_percent": 66.6,
+      "overlap_monday_weeks": [
+        "2021-02-22",
+        "2021-03-01"
+      ],
+      "not_weekly_measure": true
+    },
+    "tokyo_2022": {
+      "source_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/20220421_11#page=4",
+      "source_pdf_sha256_from_independent_dot_check": "c3299aae63219ddcb6ff54501d9e9f6b2aff17ddaa18d4cceb977c3f100111f8",
+      "study_dates": [
+        "2022-03-15",
+        "2022-03-25"
+      ],
+      "province": "Tokyo 13",
+      "respondents": 10000,
+      "age_scope": "20-79 Tokyo residents, quota web survey",
+      "mask_occasionally_self_reported_always_careful_percent": 86.7,
+      "handwash_or_disinfect_self_reported_always_careful_percent": 67.8,
+      "overlap_monday_weeks": [
+        "2022-03-14",
+        "2022-03-21"
+      ],
+      "warning": "2022-03-21 marked final day of priority measures for Tokyo; wave crosses policy boundary; not assignable to a single policy-week exposure",
+      "not_weekly_measure": true
+    },
+    "survey_semantic_restrictions": [
+      "81.1 and 86.7 are ‘always mindful of wearing a mask as much as possible’, not observation-based wearing frequency",
+      "66.6 and 67.8 are handwashing OR hand disinfection, not isolated handwashing",
+      "two distinct web quota cross-sections, not identical longitudinal respondents; sample_n 10000 each wave and each behavior row are shared respondents, do not sum",
+      "Tokyo only, not 47-prefecture weekly panel",
+      "no assumption that Google residential mobility represents mask or handwashing",
+      "Tokyo 2022 survey date spans two weekly bins and priority-measure end, use distinct nonweekly source only"
+    ],
+    "available_external_candidates": [
+      {
+        "source": "MHLW / LINE national COVID prevention survey",
+        "url": "https://guide.line.me/ja/coronavirus-survey.html",
+        "waves": [
+          [
+            "2020-03-31",
+            "2020-04-01"
+          ],
+          [
+            "2020-04-05",
+            "2020-04-06"
+          ],
+          [
+            "2020-04-12",
+            "2020-04-13"
+          ],
+          [
+            "2020-05-01",
+            "2020-05-02"
+          ],
+          [
+            "2020-08-12",
+            "2020-08-13"
+          ]
+        ],
+        "n_wave5": 15393822,
+        "first_4_before_pref_week_panel_start": "2020-05-11",
+        "fifth_2020_august_within_panel_but_one_survey_wave": true,
+        "prefecture_week_47_numeric_behavior": "NOT_FOUND_IN_OFFICIAL_SOURCE_PAGE",
+        "caveat": "wave5 released as uncorrected preliminary; 47 prefecture region questions in questionnaire does not establish public prefecture-level behavior values",
+        "rating": "SOURCE_LEAD_ONLY"
+      },
+      {
+        "source": "Nakamura et al., PLOS Global Public Health 2025 original social contact survey, Osaka and Fukuoka",
+        "url": "https://journals.plos.org/globalpublichealth/article?id=10.1371/journal.pgph.0004600",
+        "source_git_repo": "https://github.com/tomokanakamura/jp_contactsurvey",
+        "public_reproducibility": "CSV epidemic curves, R scripts, RDS processed contact-by-age and wave data, 10 survey waves 2021–2023",
+        "original_raw_responses": "NOT_PUBLIC; available upon request",
+        "r_script_validation": "Fig3 frequency/ Fig4 duration scripts group by survey_timept and age.cat, no prefecture stratification in published plotting code; Fig2/Table3 code uses prefecture in Feb2023 model",
+        "prefecture_week_47_numeric_behavior": "NOT_MATCHED",
+        "rating": "POTENTIAL_LIMITED_TWO_PREFECTURE_WAVE_SOURCE"
+      }
+    ],
+    "coverage": {
+      "direct_prefecture_7day_mask_or_handwashing_with_comparable_week": "0_CONFIRMED_NATIONWIDE_47x124_IN_SCOPED_SOURCES",
+      "published_4_direct_tokyo_source_observations": true,
+      "google_mobility_proxy_active": true,
+      "old_pref_week_panel": 5828,
+      "positive_reporting_pre_20220926": true,
+      "testing_candidate_coverage": 5720,
+      "testing_missing": 108
+    },
+    "qa_gate": {
+      "original_source_2021_2022_bytes_checked_by_prior_DOT": true,
+      "whole_panel_rejoin": "BLOCKED_MISMATCHED_GRAIN_AND_SAMPLE",
+      "methodology_M01_to_M09": "NOT_AUTHORIZED",
+      "L3_promotion": 0,
+      "new_ledger": 0,
+      "H08_independent_work": 0
+    }
   }
 }
