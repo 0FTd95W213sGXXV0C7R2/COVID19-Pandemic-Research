@@ -5563,3 +5563,8 @@ M11独立照合は残存。因果HOLD、E02停止。
 ## E01 政策比較再現コード保存
 記録日時JST：2026-12-20T00:58:08.494+09:00
 Python 3.11.11標準ライブラリ、入力Blob固定、既存比較辞書の再実行。scripts/reproduce_h01_e01_policy_comparison.py commit 40bb5d98657311addd4bf8af495a202e0eb5da87、workflow bab3c1fe8894f1525d57d1d03cd7b0d0ca258e4c、双方読み戻し一致。run 50507957771 status=in_progress conclusion=null。原典補強 https://www.chisou.go.jp/tiiki/rinjikoufukin/pdf/korona_soukatu_hokoku.pdf#page=5 および https://www5.cao.go.jp/j-j/cr/cr22/pdf/chr22_4-1.pdf#page=5 。比較辞書の独立性と全法定公示確認は別。正式採用HOLD、Notion未更新。
+
+
+## E01 政策再現環境修正
+記録日時JST：2026-12-20T00:59:37.356+09:00
+初回run 50507957771 job 155845633070 failure: Ubuntu 26.04向けPython 3.11.11未提供、数値コード未実行。既存成功workflowに合わせUbuntu 24.04固定、Python・入力・コード不変。修正commit 3725affaeb54e3bfb837896345023fd0c2b628c2 読戻し一致。再実行 [{"id":50508112301,"status":"in_progress","conclusion":null}]。第13条件独立実行確認待ち、正式採用HOLD、Notion未更新。
