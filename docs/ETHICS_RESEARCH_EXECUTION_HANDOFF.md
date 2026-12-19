@@ -5291,3 +5291,6 @@ M01–M12。v1.2は履歴保存。H01優先・84関係・分析許可NOT_AUTHORI
 
 ## H01再現性確保・第3段階
 {"recorded_jst":"2026-12-19T22:04:02.650+09:00","script":"scripts/reproduce_h01_e01.py","script_commit":"de678b1cb4b97e15467588e061dd41d7ffde4ca9","script_readback":true,"added":["M05 exact key lag","M07 primary pooled OLS CR1","M09 primary two-way FE CR1"],"python_execution":"PENDING","scope":"primary models only; sensitivity and event screen not yet reproduced; no new estimates or source approval","next":"execute script with NumPy and verify assertions; correct any discrepancies; then sensitivity and event screen"}
+
+## H01再現性確保・第4段階
+{"recorded_jst":"2026-12-19T22:07:41.281+09:00","workflow":".github/workflows/h01-e01-reproduction.yml","commit":"ce7bc74ac369ad94fb068835fa018dd5443a04dd","readback":true,"runs":[{"id":50491097038,"name":"H01 E01 independent reproduction","status":"queued","conclusion":null}],"python_execution":"NOT_VERIFIED","next":"check workflow run and logs; if absent investigate trigger; no new analysis or H02 transition"}
