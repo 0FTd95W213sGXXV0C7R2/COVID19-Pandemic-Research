@@ -248,3 +248,37 @@ for fit in cov_results:
         its.append(dict(lam=fit["lam"],pre=pre,post=4,level=beta[2],slope_change=beta[3],mean_post_contrast=beta[2]+2.5*beta[3],pre_slope=beta[1],rmse=math.sqrt(st.mean(v*v for v in resid)),lag1_crossproduct=sum(a*b for a,b in pairs),n=len(Y)))
 pathlib.Path("e01_controlled_its.json").write_text(json.dumps(its,indent=2))
 print("CONTROLLED_ITS",json.dumps(its))
+
+# M11 design-only ridge logistic propensity score, three treated regions.
+# No causal inference from this tiny sample; all calipers reported.
+def ps_features(c):
+    return [math.log(float(rows[c,allweeks[i-1]]["population"])),st.mean(math.log1p(float(rows[c,allweeks[i+k]]["weekly_positive_reports_per_100k"])) for k in range(-4,0)),st.mean(float(rows[c,allweeks[i+k]]["residential_week_mean"]) for k in range(-8,0))]
+cs=T0+D0
+raw=[ps_features(c) for c in cs]
+mu=[st.mean(v[j] for v in raw) for j in range(3)]
+sd=[st.stdev(v[j] for v in raw) for j in range(3)]
+X=[[1]+[(v[j]-mu[j])/sd[j] for j in range(3)] for v in raw]
+Y=[int(c in T0) for c in cs]
+beta=[0.0]*4
+for it in range(10000):
+    prob=[1/(1+math.exp(-sum(a*b for a,b in zip(x,beta)))) for x in X]
+    g=[sum(x[j]*(y-p) for x,y,p in zip(X,Y,prob))-(beta[j] if j else 0) for j in range(4)]
+    if max(map(abs,g))<1e-9: break
+    H=[[sum(x[j]*x[k]*p*(1-p) for x,p in zip(X,prob))+(1 if j==k and j else 0) for k in range(4)] for j in range(4)]
+    step=solve4(H,g)
+    beta=[a+b for a,b in zip(beta,step)]
+else: raise RuntimeError("PS nonconvergence")
+scores=dict(zip(cs,[sum(a*b for a,b in zip(x,beta)) for x in X]))
+scale=st.stdev(scores.values())
+support=[min(scores[c] for c in D0),max(scores[c] for c in D0)]
+psm=[]
+for cal in (.1,.2,.5):
+    pairs=[]
+    for t in T0:
+        d=min(D0,key=lambda d:(abs(scores[t]-scores[d]),d))
+        if support[0]<=scores[t]<=support[1] and abs(scores[t]-scores[d])<=cal*scale: pairs.append((t,d))
+    balance=[st.mean((raw[cs.index(t)][j]-raw[cs.index(d)][j])/sd[j] for t,d in pairs) for j in range(3)] if pairs else None
+    def change(c): return st.mean(float(rows[c,allweeks[i+k]]["residential_week_mean"]) for k in range(1,5))-st.mean(float(rows[c,allweeks[i+k]]["residential_week_mean"]) for k in range(-8,0))
+    psm.append(dict(caliper=cal,pairs=pairs,balance=balance,matched=len(pairs),unique_controls=len(set(d for t,d in pairs)),did=st.mean(change(t)-change(d) for t,d in pairs) if pairs else None,design_pass=len(pairs)==3 and len(set(d for t,d in pairs))==3 and max(map(abs,balance))<=.1))
+pathlib.Path("e01_psm_design.json").write_text(json.dumps(dict(scores=scores,support=support,results=psm),indent=2))
+print("PSM_DESIGN",json.dumps(dict(scores=scores,support=support,results=psm)))
