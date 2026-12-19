@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-19T15:05:26.541+09:00",
+  "recorded_jst": "2026-12-19T15:08:54.052+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -254,7 +254,7 @@
     }
   ],
   "stage": "H02 42 snapshots acquired; 125 candidate readiness lower-bound baseline registered",
-  "next": "H01-E01/E02を継続：直接予防行動の同一県週公表系列の有無を確認し、2020年5月政策解除日境界と検査系列の2022年5–9月36県×19週欠測を優先補完候補にする。既存翌週・翌2週候補の定義は保持し、正式M05/M08/M09・因果/統計分析は明示許可まで停止。H08へ移行しない。",
+  "next": "H01-E01/E02を継続：既存ADB構成検査数候補576県週のS/T定義・PDF原典・発表日と検査対象の整合を確認し、未取得110県週（2022年8/29・9/12・9/19各36県、2020年2県週）を根拠がある場合のみ補完する。直接予防行動の都道府県週次系列の探索を継続。正式M01–M09分析・L3昇格は許可されるまで停止、H08に移行しない。",
   "analysis_permission": "NOT_GRANTED",
   "h01_vrs_daily_preparation": {
     "recorded_jst": "2026-12-17T18:22:11.900+09:00",
@@ -2680,5 +2680,99 @@
     "formal_network_edge_upgrades": 0,
     "analysis_permission": "NOT_AUTHORIZED",
     "new_ledgers_created": 0
+  },
+  "stage332_h01_e01_e02_existing_testing_recovery": {
+    "recorded_jst": "2026-12-19T15:08:54.052+09:00",
+    "phase": "H01-E01/E02_ONLY",
+    "source_existing_construction": {
+      "path": "data/analysis_ready/H01_ADB_TEST_CONSTRUCTION_PREF_WEEK_CANDIDATE_20261219.csv",
+      "blob": "33cc4960bf73c6d96f59188b6d4cd5dd1d1a7876",
+      "rows": 1504,
+      "distinct_pref_week": 893,
+      "weeks": 19,
+      "region_count": 47,
+      "duplicate_keys": 611,
+      "duplicate_numeric_disagreements": 0,
+      "recorded_columns": [
+        "source_column",
+        "source_url",
+        "source_sha256",
+        "publication_date"
+      ],
+      "source_count_status": "NOT_AUTHORIZED_CONSTRUCTION_UNVERIFIED_SOURCE_DEFINITION"
+    },
+    "updated_join_csv": {
+      "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv",
+      "old_blob": "f876ca863e33137d7f96146ba9d92ffd224f786c",
+      "new_blob": "f493394d0fc7f66c167e273400517541ee09208b",
+      "commit": "e2e34d65da4146c57d62307682d7b2c1e9c5759c",
+      "rows": 5828,
+      "old_columns": 28,
+      "new_columns": [
+        "adb_constructed_test_count",
+        "adb_constructed_source_columns",
+        "adb_constructed_source_urls",
+        "adb_constructed_source_sha256s",
+        "adb_constructed_publication_dates",
+        "adb_constructed_overlap_class",
+        "adb_constructed_data_status",
+        "current_any_test_including_constructed_flag",
+        "next_1week_any_test_including_constructed_flag",
+        "next_2week_any_test_including_constructed_flag"
+      ],
+      "original_columns_exact": true,
+      "readback_exact": true
+    },
+    "source_comparison": {
+      "gap_recovered_candidate_pref_week": 576,
+      "overlap_equal_numeric_though_not_independently_verified": 270,
+      "overlap_disagree_and_not_merged": 47,
+      "overlap_disagree_week": "2022-08-15",
+      "reason": "different source definitions including MHLW PCR vs ADB constructed; numerical disagreement is not proof which is correct"
+    },
+    "coverage": {
+      "original_any_testing_source": 5142,
+      "candidate_including_construction": 5718,
+      "base_pref_week": 5828,
+      "old_missing": 686,
+      "new_missing_candidates": 110,
+      "remaining_missing_by_week": {
+        "2020-08-10": 1,
+        "2020-08-31": 1,
+        "2022-08-29": 36,
+        "2022-09-12": 36,
+        "2022-09-19": 36
+      }
+    },
+    "temporal_network": {
+      "policy_t_mobility_t_plus_1_cases_t_plus_2_with_prior4_policy_boundaries_and_outcome_week_any_test_old": 4860,
+      "new_candidate": 5436,
+      "gain": 576,
+      "treated": 315,
+      "controls": 5121,
+      "observation_weeks": 118,
+      "weeks_with_both_exposure_groups": 35,
+      "caution": "576 new candidates are control exposure weeks; overlap for M08 comparison did not increase; candidate source unverified and cross-definition pooling forbidden"
+    },
+    "direct_behavior_audit": {
+      "files_checked": [
+        "data/analysis_ready/H01_H08_JACSIS_BEHAVIOR_ENDPOINTS_20261218.csv",
+        "data/analysis_ready/H01_DIRECT_PREVENTIVE_BEHAVIOR_PUBLISHED_20261219.csv",
+        "data/analysis_ready/H08_NORMS_PREVENTIVE_BEHAVIOR_PUBLISHED_20261218.csv",
+        "data/analysis_ready/P01_6_P02_1_JOIN_CANDIDATE_20261215.csv"
+      ],
+      "same_prefecture_week_direct_mask_handwashing_or_contact_measure": "NOT_IDENTIFIED_IN_SCOPED_FILES",
+      "e01_e02_behavior_measure": "Google residential-week change (proxy), not directly measured prevention compliance",
+      "claim_scope": "not an exhaustive absence proof for all repository or external datasets"
+    },
+    "validation": {
+      "duplicate_candidate_numeric_differences": 0,
+      "original28cols_unmodified": true,
+      "analysis_permission": "NOT_AUTHORIZED",
+      "new_84_edge_promotions": 0,
+      "new_ledgers": 0,
+      "formal_statistics_executed": false,
+      "external_publication_pdf_independently_verified": false
+    }
   }
 }
