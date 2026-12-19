@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-19T19:27:52.623+09:00",
+  "recorded_jst": "2026-12-19T19:31:23.943+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -254,7 +254,7 @@
     }
   ],
   "stage": "H02 42 snapshots acquired; 125 candidate readiness lower-bound baseline registered",
-  "next": "H01 E01/E02: verify national wave weights and source quality, assess time-lag candidate using actual observed survey dates only, check existing official 8-region definition before any geography join. Then proceed H01 E03 infection to severe stock vs incidence. No formal M01–M09 without explicit authorization.",
+  "next": "In H01-E03 check whether official source contains incident new severe admissions / age-adjusted onset definition for the same period. If not, retain stock outcome as burden proxy only and document its limitations. Then continue H01 E04–E08 readiness in hypothesis order. Do not run M01–M09.",
   "analysis_permission": "NOT_GRANTED",
   "h01_vrs_daily_preparation": {
     "recorded_jst": "2026-12-17T18:22:11.900+09:00",
@@ -3486,5 +3486,80 @@
       "Wave 49 handwashing all 502 response blanks; do not interpolate"
     ],
     "next": "H01 E01/E02: verify national wave weights and source quality, assess time-lag candidate using actual observed survey dates only, check existing official 8-region definition before any geography join. Then proceed H01 E03 infection to severe stock vs incidence. No formal M01–M09 without explicit authorization."
+  },
+  "stage342_h01_e01_e02_e03_lag_and_severity_readiness": {
+    "stage": 342,
+    "recorded_jst": "2026-12-19T19:31:23.943+09:00",
+    "scope": "H01 E01/E02 pre-survey policy to direct protective behavior to subsequent infection reports; E03 national cases to severe stock observation-lag readiness. Structural matching only; official M01-M09 NOT_AUTHORIZED.",
+    "E01_E02": {
+      "dataset_path": "data/analysis_ready/H01_YOUGOV_WAVE_NATIONAL_MOBILITY_EPI_CANDIDATE_20261219.csv",
+      "data_sha": "e9c697a166f65c58bc3f9315626e513936cd906e",
+      "commit": "65984c847ef42539b4cbf87c1231e489d83b8ee9",
+      "readback": "PASS_EXACT",
+      "input_daily_path": "data/analysis_ready/H01_GOOGLE_MOBILITY_POLICY_EPI_NATIONAL_DAY_CANDIDATE_20261218.csv",
+      "input_daily_sha": "9063ad635a7aefa6fc4a34ec1b5e3a5d3f381a59",
+      "rows": 588,
+      "columns_before": 58,
+      "columns_after": 77,
+      "waves": 49,
+      "policy_7day_before_first_respondent_full_waves": 46,
+      "policy_14day_before_first_respondent_full_waves": 46,
+      "post_last_respondent_1to7_8to14_15to21_22to28_case_full_waves": 47,
+      "policy_and_cases_complete_waves": 46,
+      "valid_behavior_rows_for_post_cases": 563,
+      "valid_behavior_rows_for_pre_policy_and_post_cases": 551,
+      "policy_pre7_incomplete_waves": [
+        1,
+        2,
+        3
+      ],
+      "case_lag_incomplete_waves": [
+        1,
+        2
+      ],
+      "handwash_wave49_missing": 502,
+      "method": "Use seven and fourteen calendar days strictly preceding wave earliest response for policy (prior policy summary); use four consecutive seven-day windows strictly AFTER wave last response for reported new positives; preserve counts and valid days; do not interpolate and do not mix actual respondent days with unobserved survey days.",
+      "interpretation_limits": [
+        "A wave has up to twelve dependent behaviors, NOT twelve independent outcome series; do not call 551 independent sample size.",
+        "Policy 7-day period before earliest survey response is a strict pre-wave proxy, not each respondent's exact preceding seven exposure days.",
+        "Survey behavior reference interval, changing epidemic trends, testing/reporting, reporting lags, vaccination, age, variant and other confounding remain unresolved.",
+        "COVID surveillance source flagged HOLD_MIRROR_UNVERIFIED; noncausal observational candidate only."
+      ]
+    },
+    "E03": {
+      "dataset_path": "data/analysis_ready/H01_WEEKLY_ADJUSTMENT_CANDIDATE_20261218.csv",
+      "data_sha": "b79db5e359ac45d219f47650012f5079eaa7520c",
+      "commit": "1216e3b9d3dc6f97ad4db9d6c2bc6a688ca56c16",
+      "readback": "PASS_EXACT",
+      "rows": 126,
+      "columns_before": 51,
+      "columns_after": 68,
+      "period_start": "2020-05-11",
+      "period_end": "2022-10-09",
+      "cases_numeric": 126,
+      "severe_prevalent_stock_numeric": 126,
+      "case_pre_20220926_reporting_week": 124,
+      "case_post_change_reporting_week": 2,
+      "case_to_next_1week_severe_stock_lag_pre_pre_numeric": 123,
+      "case_to_next_2week_severe_stock_lag_pre_pre_numeric": 122,
+      "case_to_next_3week_severe_stock_lag_pre_pre_numeric": 121,
+      "severe_new_incidence_direct_series_covered": 0,
+      "week_sequence_verified_contiguous": 126,
+      "method": "Same consecutive Monday-Sunday weeks +1/+2/+3 used for stock severity follow-up; mask/reporting epoch required before and after lag; report mean severe PATIENT STOCK, not new incidence. Stock week-on-week mean change is not newly severe admissions.",
+      "interpretation_limits": [
+        "S(t) stock depends on new severe admissions minus discharge, recovery and deaths, and changes in reporting definitions; dS cannot substitute severity incidence.",
+        "Reported positive numbers depend on testing/reporting and undergo Sep 26 2022 regime change.",
+        "COVID cases and severe stock both nationally aggregated; age, vaccination, variant, detection bias, baseline epidemic, serial correlation unresolved.",
+        "Historical weekly input flagged HOLD_MIRROR_FDMA_UNVERIFIED; do not claim case severity risk or infection→severe causality."
+      ]
+    },
+    "formal_status": {
+      "H01_E01": "L3_CANDIDATE_NOT_FORMALLY_READY",
+      "H01_E02": "L3_CANDIDATE_NOT_FORMALLY_READY",
+      "H01_E03": "L3_CANDIDATE_NOT_FORMALLY_READY",
+      "M01_to_M09": "NOT_AUTHORIZED",
+      "promoted_formal_edges": 0
+    },
+    "next": "In H01-E03 check whether official source contains incident new severe admissions / age-adjusted onset definition for the same period. If not, retain stock outcome as burden proxy only and document its limitations. Then continue H01 E04–E08 readiness in hypothesis order. Do not run M01–M09."
   }
 }
