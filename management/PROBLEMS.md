@@ -1769,3 +1769,7 @@ JPSRE #52 は未解決。PR #53 の隔離BIFF処理はローカルで実原本2�
 ## DOT-METHOD-V13-REFERENCE-01｜v1.3承認後の方法論参照不一致
 
 - 2026-12-19T21:00:25.610+09:00（JST、Dot、P1、READY_FOR_VALIDATION）。v1.3承認後もルートREADMEと最上位計画がv1.2・9手法を現行と表示していた。正本・研究索引・第371段階の承認記録を照合し、入口と計画の現行参照をv1.3・12手法に揃えた。既存データ、旧履歴、手法条件、許可、HOLDは変更なし。 [照合証拠](../data/audits/DOT-AUD-20261219-376_METHODOLOGY_REFERENCE_QA.json)。研究側の現行入口読み戻しで解消を確認する。
+
+## DOT-H01-E06-DUPLICATE-PERMISSION-HEADER-01｜H01重症ストック・FDMA結合CSVの許可列重複
+
+- 2026-12-19T21:32:06.743+09:00（JST、Dot、P2、READY_FOR_VALIDATION）。両入力の許可列が結合に残った状態と整合。重複列を許さない読み込み系では失敗し、許す系では片側を暗黙選択する。47行の二列が全て同値NOT_AUTHORIZEDであると確認後、後方の重複列だけ削除。数値・期間・定義・許可不変。[検証](../data/audits/DOT-AUD-20261219-377_H01_SEVERE_STOCK_FDMA_JOIN.json)。研究側の下流読戻しを完了条件とする。
