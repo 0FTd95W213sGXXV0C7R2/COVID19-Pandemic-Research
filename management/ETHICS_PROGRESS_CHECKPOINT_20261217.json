@@ -3800,5 +3800,50 @@
     "status": "L3_CANDIDATE_NOT_FORMALLY_READY_HOLD_NOT_AUTHORIZED",
     "formal_methods": "NOT_AUTHORIZED",
     "next": "Continue H01-E05 vaccination->severe measurement readiness with stock vs incident distinction and lag consistency, then E06-E08; do not formal-analysis or infer causal effects."
+  },
+  "stage347_h01_e05_vrs_severe_stock_lag_qa": {
+    "stage": 347,
+    "recorded_jst": "2026-12-19T19:43:08+09:00",
+    "scope": "H01-E05 vaccine administered dose counts to subsequent national prevalent severe-patient stock exact calendar day lag structural QA; not severe incidence nor vaccine effectiveness analysis",
+    "input_output_path": "data/analysis_ready/H01_VRS_AGE_EPI_POLICY_DAILY_STRUCTURAL_JOIN_20261217.csv",
+    "input_blob_sha": "7046edc7fede9a0e0ccead8d47ff44a01ec97b74",
+    "output_blob_sha": "07e3cc16a685272b7e06fba3d3a99e1d4331ab31",
+    "data_commit": "00347b0d1c19c1ede2465b386b3d5775bd13e749",
+    "data_readback": "PASS_EXACT",
+    "source": "https://www.mhlw.go.jp/content/001244169.zip",
+    "rows": 629,
+    "columns_before": 97,
+    "columns_after": 112,
+    "series_date_min": "2021-04-12",
+    "series_date_max": "2022-12-31",
+    "strict_reporting_change_boundary": "2022-09-26",
+    "pre_change_exposure_days": 532,
+    "lag_days": [
+      7,
+      14,
+      21,
+      28
+    ],
+    "strict_pre_change_pairs": {
+      "7": 525,
+      "14": 518,
+      "21": 511,
+      "28": 504
+    },
+    "severe_direct_new_incidence_observed_rows": 0,
+    "age_matched_severe_incidence_rows": 0,
+    "age_definition_matched_vaccination_denominator_rows": 0,
+    "endpoint_kind": "PREVALENT_SEVERE_PATIENT_STOCK_DAILY_NOT_NEW_ONSET",
+    "status": "L3_CANDIDATE_HOLD_NOT_AUTHORIZED",
+    "formal_methods": "M01-M09_NOT_EXECUTED",
+    "limitations": [
+      "Stock of currently severe cases is not incident progression or a vaccine severe-disease risk. Differences of stock are not new severe incidence.",
+      "Vaccination administration counts are dose flows, not contemporaneous immune population, individual dose history, or vaccination rates.",
+      "Existing source severity and epidemiological versions flagged UNVERIFIED; 2022-09-26 case-reporting epoch restricts joint H01 pathways.",
+      "National single-country temporal sample; each lag pair overlaps, no causal inference or independent-sample claim.",
+      "No age-matched progression outcomes or population denominators; variants, baseline cases, testing, and secular trends unadjusted.",
+      "Do not combine distinct VRS snapshot variants or mix severe stock with 3-prefecture bimonthly composite rates."
+    ],
+    "next": "Proceed in H01 sequentially to E06 severe patient stock->medical strain (FDMA weekly emergency transport difficulty, G-MIS reported bed load) exact overlap and matching granularity; maintain proxy definitions; then E07/E08. No formal statistics until explicit authorization."
   }
 }
