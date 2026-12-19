@@ -1,5 +1,5 @@
 {
-  "recorded_jst": "2026-12-19T19:32:00+09:00",
+  "recorded_jst": "2026-12-19T22:24:51.957+09:00",
   "source": {
     "path": "management/ETHICS_HYPOTHESIS_MEASUREMENT_EVIDENCE_20261217.json",
     "blob": "9dd81f0b4f0b0482540c1482b375e8a98bb25d98"
@@ -254,8 +254,8 @@
     }
   ],
   "stage": "H02 42 snapshots acquired; 125 candidate readiness lower-bound baseline registered",
-  "next": "Extract complete age-specific two-month cohort table from MHLW 001062913 p21 and verify denominator/composite definition; preserve regional scope, then continue H01 E04–E08. No formal M01–M09.",
-  "analysis_permission": "NOT_GRANTED",
+  "next": "resolve regional source provenance and then E02; H02 paused",
+  "analysis_permission": "AUTHORIZED_H01_ONLY",
   "h01_vrs_daily_preparation": {
     "recorded_jst": "2026-12-17T18:22:11.900+09:00",
     "analysis_permission": "NOT_GRANTED",
@@ -16862,7 +16862,7 @@
   "h01_formal_analysis_design": {
     "stage": "H01 formal analysis design proposal",
     "recorded_jst": "2026-12-19T21:41:18.313+09:00",
-    "status": "PROPOSED_PENDING_APPROVAL",
+    "status": "AUTHORIZED",
     "sources": {
       "regional": {
         "path": "data/analysis_ready/H01_POLICY_MOBILITY_CASES_TESTING_PREF_WEEK_PRE20220926_CANDIDATE_20261219.csv",
@@ -16939,7 +16939,7 @@
       "HOLD source flags must be resolved or explicitly excluded; unverified FDMA provenance and original visual checks not assumed cleared by arithmetic QA. No individual VE, severity risk or fatality inference from stock/flow. No multiplication of edge coefficients or mediation claims without identification.",
       "Completion: all eight edges results or justified nonestimability, 96 method dispositions, sensitivity and network synthesis, ethical judgment separate, user acceptance before H02."
     ],
-    "analysis_permission": "NOT_AUTHORIZED",
+    "analysis_permission": "AUTHORIZED_H01_ONLY",
     "formal_analysis_completed": false
   },
   "h01_formal_analysis_authorization": {
@@ -16948,5 +16948,62 @@
     "user_approval": "H01の正式分析実行計画を承認します。正式分析方法論v1.3に従って、E01から正式分析を開始してください。",
     "status": "AUTHORIZED",
     "H02": "PAUSED"
+  },
+  "h01_e01_inference": {
+    "recorded_jst": "2026-12-19T22:24:51.957+09:00",
+    "event_run": 50492082939,
+    "event_job": 155796694086,
+    "event_execution": "SUCCESS",
+    "event_group_overlap": 0,
+    "primary_model": "M09",
+    "df": 46,
+    "n": 5773,
+    "terms": [
+      "emergency",
+      "priority"
+    ],
+    "M09": [
+      {
+        "beta": 1.9484492613875326,
+        "se": 0.16136463801942558,
+        "ci": [
+          1.6236390269767829,
+          2.2732594957982823
+        ],
+        "p": 7.290851732356286e-16
+      },
+      {
+        "beta": 0.7262027940063298,
+        "se": 0.075047871618281,
+        "ci": [
+          0.5751392334173785,
+          0.8772663545952811
+        ],
+        "p": 1.1460033078630533e-12
+      }
+    ],
+    "M07": [
+      {
+        "beta": 4.023098780087311,
+        "se": 0.5240134434977562,
+        "ci": [
+          2.968314215724452,
+          5.0778833444501705
+        ],
+        "p": 8.873591198308362e-10
+      },
+      {
+        "beta": 2.135834430092274,
+        "se": 0.15169114069252576,
+        "ci": [
+          1.8304959397568514,
+          2.441172920427696
+        ],
+        "p": 2.720458800730433e-18
+      }
+    ],
+    "BH": "pending all H01 edges; E01 emergency designated primary for one-per-edge family after exploration, priority secondary; not preregistered; report both; nominal p conditional on cluster assumptions",
+    "source_QA": "unresolved; candidate only; no causal or final promotion",
+    "next": "resolve regional source provenance and then E02; H02 paused"
   }
 }
