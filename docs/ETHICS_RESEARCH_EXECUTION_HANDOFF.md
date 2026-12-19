@@ -5025,3 +5025,15 @@ Nakamuraら（2025） PLOS Global Public Health https://journals.plos.org/global
 - [2022年6月・別コホート補足CSV、24行×27列](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/H01_OSAKA_VAX_HISTORY_AGE_SEVERE_DEATH_COHORT_202206_CANDIDATE.csv)新規保存、Blob `92d57446e94fbcf243ac854e5562dd7d40d3e08b`、commit `5eddd6ab735896fc0dd9bf9877fec3ecdd3bdfc3`、全文読み戻しPASS。[既存変数管理CSV正本](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/management/ETHICS_REQUIRED_VARIABLE_REGISTER_20261217.csv)はE00-13/E00-7/E00-8の3行のみ追記、全138行維持、Blob `f23e115022b3ece4394b4d1f142283f4cdfb8b68`、commit `09b3b8b2a7e5a5551b5e2223dab88bddce52607c`、読戻しPASS。
 - PDF画像スクリーンショットがエラーで取得不能のためPDFテキスト/抽出テーブル照合のみ。原典や個票にアクセスできたとの主張はしない。重症定義、接種履歴不明/未接種混在、追跡欠損、感染発見率を区別する。**H01-E05 HOLD/NOT_AUTHORIZED、M01～M09未実施、正式84関係の昇格なし。**
 - 次は固定コホートを継続追跡する公式修正表や接種歴不明の独立集計を、公開医療統計・観察研究の範囲で再探索する。直接効果を主張せず、まず定義・接種時期・年齢・真の重症発症日・比較母集団を揃える。
+
+
+## 第354段階：H01-E05 固定患者集団の追跡延長可否・接種歴不明分離と新たな直接測定原典の適合性
+
+記録日時JST：2026-12-19T20:00:49+09:00
+
+- 既存[大阪府2022年4月陽性コホートCSV](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/H01_OSAKA_VAX_HISTORY_AGE_SEVERE_DEATH_COHORT_202204_CANDIDATE.csv)（24行・追跡5/8まで）と[独立6月陽性コホートCSV](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/data/analysis_ready/H01_OSAKA_VAX_HISTORY_AGE_SEVERE_DEATH_COHORT_202206_CANDIDATE.csv)（24行・追跡7/3まで）をGitHubから読み戻した。**同じ人を追跡した2時点ではない**。同一4月患者群の追跡延長表や接種なし/不明の分離集計は今回確認した公表資料では特定できず、存在しないとの断定はしない。
+- [国立感染症研究所（現JIHS掲載）の2023年4月28日・多施設症例対照研究](https://id-info.jihs.go.jp/relevant-information/covid-19/20230428/index.html)では2021/8/1～2022/6/30の9都府県・21医療機関から1,987名を解析し、うちSARS-CoV-2陽性1,511名。接種回数と接種後14日～6か月などの曝露時期、人工呼吸を要する重症COVID-19や呼吸不全の定義が明確で、年齢・性別・重症化リスク・喫煙・病院所在地・時間等の交絡調整を記述。公表の解析結果を研究設計参考として採録候補にするが、**大阪府4月陽性者の追跡版でも公開患者個票でもなく**、独立データとしての再解析に使えない。
+- [厚労省・東京都北区VRS×HER-SYS照合資料](https://www.mhlw.go.jp/content/10900000/000906091.pdf#page=52)には2022/1/1～2/7陽性5,801名中、3回接種114名、2回接種4,632名、1回または未接種1,055名を記載。3回接種者114名のうち接種後14日未満72名（約63.2%）、14～30日16名、31～59日26名。重症度記載は3回群89名のみで、**接種回数だけで免疫獲得済みとみなせず、欠測分母を区別すべき**ことを裏付ける。資料は別地域・別期間・別母集団。1回接種者と未接種者も混合集計のため適切な未接種対照にはならない。
+- [厚労省HER-SYS接種歴別資料](https://www.mhlw.go.jp/content/10900000/000931578.pdf#page=71)は接種歴未入力の「接種なし」→「不明」分類が2021年第48週に変更したこと、発生届時重症度や死亡の入力不全・死亡60日以内抽出を明示。**HER-SYS内部の集計方法変更とADB提出表の公表分類変更（2022/5/11）を同一イベントと扱わない**。
+- いずれも公式公開資料であるがPDFスクリーンショットは内部エラー、数値と注意文は公開HTML/テキスト抽出で確認。個票レベル追加取得、接種歴不明と未接種の完全分離、同一患者固定長追跡、因果推定、M01～M09は行っていない。全国日次や大阪府CSVに異なる公表研究結果を上書き・結合しない。
+- 既存[必要変数管理CSV正本](https://github.com/0FTd95W213sGXXV0C7R2/COVID19-Pandemic-Research/blob/research/acquisition-qa-r142/management/ETHICS_REQUIRED_VARIABLE_REGISTER_20261217.csv)のE00-13/E00-7/E00-8の3行のみ更新。138行維持、Blob `01467e0124e919f9beb9820938d69137bad8e930`、commit `ef102406c9f5594348c39fe1841ec0fa50c2d79a`、全文読戻しPASS。H01-E05 `HOLD/NOT_AUTHORIZED`、正式84関係変更なし。次はNIID研究の掲載表や東京都北区の欠測・曝露時点を定義面から精査し、研究上の独立エビデンスと欠測率の厳密な違いを記録する。
