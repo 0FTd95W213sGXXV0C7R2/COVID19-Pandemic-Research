@@ -4222,3 +4222,12 @@ Kusama DOI 10.3201/eid2909.221754 原著 https://wwwnc.cdc.gov/eid/article/29/9/
 記録日時JST：2026-12-19T14:40:00+09:00（作業記録上の時刻。実保存秒は未取得）
 既存第322段階までのCSV1151行及び方法論v1.2を確認し、Kusamaら（2023）のCDC原著補足 https://wwwnc.cdc.gov/eid/article/29/9/22-1754-app1.pdf#page=2 （Appendix Table 2）をテキスト・PDF頁画像で照合。14種の予防行動の無方向の組合せ14×13/2=91組のφ係数を全件取得。対角14個の1.00は独立関係ではなく対象外、上三角NAも対象外。値は0.15〜0.71、全91値は正である。最大：social_distance×avoid_close_talking=0.71、次いでavoid_crowds×avoid_high_risk_contacts=0.59、avoid_travel×avoid_going_out=0.54。103312は延べ回答で独立人数ではない。原著掲載2桁値でありp値・95%CIはAppendix Table 2に掲載されない。行動間のφは因果・政策効果を示さず、重複する個人・調査波を独立観測に換算しない。
 既存 data/analysis_ready/H01_DIRECT_PREVENTIVE_BEHAVIOR_PUBLISHED_20261219.csv へ91行追加（合計1242行）。source=CDC_EID_APPENDIX_T2、measure=phi_with_{相手行動}、analysis_status=NOT_AUTHORIZED_PUBLISHED_ASSOCIATION。行キー91件一意、値域チェック0.15〜0.71、全14行動対の組合せ完備91/91。CSVコミット b4aaafd7689d0d34ce93f4e83602d7d910bcb4e1、GitHub読み戻し件数・一意性確認済。H01/H08/H10の補助関連に限定し、正式84関係・QA採用・正式統計分析の許可判定は変更なし、新規台帳なし。次は同補足Table 4の社会属性別記述割合と既存Table 3/Appendix Tables 5–7の独立照合、不一致があれば原典意味・原値を検証する。
+
+
+## 第324段階：社会属性別予防行動実施割合280セル取得・初期照合
+記録日時JST：2026-12-19T14:45:33.238+09:00
+既存研究入口・第323段階正本・CSVを読み、Kusamaら（2023）CDC原著補足Appendix Table 4（https://wwwnc.cdc.gov/eid/article/29/9/22-1754-app1.pdf#page=3 、PDF物理3頁）を本文抽出と原著PDF頁画像で照合。全体1区分、性別2、20–79歳年齢階級6、最終学歴4、等価所得5（無回答含む）、居住都道府県人口密度2の計20区分×14種類の予防行動=280公表割合を読み取った。原表は小数第1位、単位%。14行動の原典分類は「3密」「個人衛生」「社会的接触回避」。すべて調整前の記述割合であり、GEE/IPW調整済み推定値との混同禁止。
+既存 data/analysis_ready/H01_DIRECT_PREVENTIVE_BEHAVIOR_PUBLISHED_20261219.csv にsource=CDC_EID_APPENDIX_T4、measure=compliance_percent_{原表区分識別子}、status=NOT_AUTHORIZED_PUBLISHED_UNADJUSTEDで280行追加（1242→1522行）。20×14の全キー一意・行数一致、値は15.6〜94.3%、全280行が0〜100%かつ数値、小数第1位の形。公表「103312」は4調査波の延べ回答件数であり独立人数でも各属性区分のnでもないので、属性別行のsample_n欄は空欄、全体14行のみ延べ回答数を付した。原表の高所得端点はPDF画像で「≥6.00 million JPY」と読め、テキスト抽出に「>6.00」表記の差があるため区分識別子をincome_ge_6m_jpyとし、厳密な境界の確定と補足表5–7との同一性は保留する。
+性別についてTable 4の女性－男性の単純割合差は14行動すべて正（7.1〜17.7パーセントポイント）。原著Table 3の女性対男性の方向分類も全14行動正（+++ 10件、++ 4件）、方向一致14/14。既存Appendix Tables 5–7の女性対男性の調整済み差も14/14取得済みで全て正、ただし原表間の単純差は同一量でなく数値一致を要求しない。これらの結果は政策効果・因果立証ではなくH01/H08/H10の補助情報に限定。
+保存コミット：39a96685d059dc7461671acc9b260d99e3c64e18。CSV GitHub読み戻し：blob a2a4a0a939282ea39cf7080bb86449b48bd1adf8、総1522行・Table 4 280行・20区分×14行動・重複0。新規管理台帳0件。正式84関係充足判定・分析許可・M01〜M09の正式実行・他の正本のQA判定は変更なし。
+次段階：Table 4の高所得区分境界の原著表・脚注の意味確認、Table 3の原記号方向と調整済み差の対応を属性全体へ拡張したQA、過去Table 1で0.05ポイント超の3セルと報告済みの属性別集計1件差の独立再照合を優先する。必要な差だけ再確認し、既存ファイルへ追記する。
